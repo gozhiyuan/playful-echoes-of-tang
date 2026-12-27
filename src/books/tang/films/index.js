@@ -2,7 +2,7 @@
 const F = import.meta.glob('./[cx]*_*.js');
 const byId = {}; for (const [k, load] of Object.entries(F)) { const id = k.slice(2, -3); byId[id] = { load: async () => (await load()).default }; }
 // 有哪些版本（不必先把稿子下载下来）
-export const HAVE = { c6_baidi: ['story', 'doc'] };
+export const HAVE = { c5_chunwang: ['story'], c7_wenyue: ['story'], x_huixiang: ['story'], x_weicheng: ['story'], c1_lushan: ['story'], c2_yuexia: ['story'], c3_luzhai: ['story'], c4_jiangjinjiu: ['story'], c6_baidi: ['story', 'doc'] };
 for (const [id, l] of Object.entries(HAVE)) if (byId[id]) for (const m of l) byId[id][m] = true;
 // 存档 → 拍片要用的摘要。名字、诗句只上画面，不念出来
 const CH = ['c0', 'c1_lushan', 'c2_yuexia', 'c3_luzhai', 'c4_jiangjinjiu', 'c5_chunwang', 'c6_baidi', 'c7_wenyue', 'c8'];

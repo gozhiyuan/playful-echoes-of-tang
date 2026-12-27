@@ -1,0 +1,25 @@
+// 《将进酒》：故事版约四分钟（诗本身两分钟）。出处见 docs/films/c4_jiangjinjiu.md
+const R = 'libai_mid', S = { set: 'songshan', time: 'night' };
+const YEAR = { born: 701, from: 725, to: 762, marks: [[736, '说法一', 'one view'], [742, '入长安', 'called to court'], [744, '离长安', 'sent away'], [752, '说法二', 'another view']] };
+
+const story = { bed: 'songshan', beats: [
+  { id: 's1', name: ['一封信', 'A letter'], say: ['有个叫岑勋的人，很想见李白，走了很远的路来找他。没找到李白，先碰上了李白的老朋友，元丹丘。', 'A man named Cen Xun wanted very much to meet Li Bai, and came a long way to find him. He did not find Li Bai. He ran into Li Bai’s old friend, Yuan Danqiu.'], tag: '史', tagZh: '见李白诗', tagEn: 'From Li Bai’s poems', shots: [
+    { set: 'songshan', time: 'day', actors: { ce: ['cenxun', 'gate', 'bow', { dx: -.9, at: 'da', track: [[0, 'bow'], [.5, 'talk']] }], da: ['yuandanqiu', 'gate', 'idle', { dx: .9, at: 'ce', face: 'smile' }] }, cam: { on: 'gate', pk: 1.7, keys: [[0, 0, 1.9, 5.4, 0, 1.2, 0, 38], [1, 0, 1.7, 4.2, 0, 1.3, 0, 36]] } }] },
+  { id: 's2', say: ['两个人上山喝酒，喝着喝着想起他来，就写了封信。李白收到信，牵出马，趁着月亮就去了。', 'The two of them went up the mountain to drink. Halfway through they thought of him, and wrote a letter. Li Bai got it, led out his horse, and set off by moonlight.'], tag: '史', tagZh: '见李白诗', tagEn: 'From Li Bai’s poems', shots: [
+    { quote: { zh: '对酒忽思我，长啸临清飙。', src: '李白《酬岑勋见寻……》', srcEn: 'Li Bai, in reply to Cen Xun', en: 'Over the wine they suddenly thought of me, and gave a long whistle into the clean wind.' }, w: .8 },
+    { ...S, actors: { li: [R, 'exit', 'walk', { dz: -13, walk: [[0, 9]], speed: 1.2, face: 'smile' }], ho: ['horse', 'exit', 'walk', { dx: 1.3, dz: -12.7, walk: [[0, 9]], speed: 1.2 }] }, cam: { on: 'li', follow: true, pk: 1.5, keys: [[0, -.6, 1.8, 5.0, .5, 1.1, 0, 40], [1, -.4, 1.7, 4.0, .5, 1.15, 0, 38]] } }] },
+  { id: 's3', say: ['很多人相信，《将进酒》就是那一次写的。诗里喊的岑夫子，丹丘生，就是这两位。', 'Many people believe that Bring In the Wine was written on that visit. The Master Cen and the Danqiu he shouts at in the poem are these two men.'], tag: '疑', shots: [
+    { ...S, time: 'dusk', actors: { li: [R, 'seat1', 'toast_sit', { face: 'laugh' }], da: ['yuandanqiu', 'seat5', 'drink_sit', { face: 'smile' }], ce: ['cenxun', 'seat2', 'clap_sit', { face: 'smile' }] }, cam: { on: 'table', free: true, pk: 1.75, keys: [[0, .4, 1.7, -1.2, 0, .75, 3.6, 50], [1, .2, 1.55, -.6, 0, .8, 3.7, 48]] } }] },
+  { id: 's4', name: ['哪一年', 'Which year'], say: ['是哪一年，说法不一。有人说他三十多岁，还没见过皇帝，到处写信求人推荐，没有结果。有人说是他被请出长安以后，四十多，甚至过了五十。', 'Which year it was, nobody agrees. Some say he was in his thirties, had never seen the emperor, and was writing letters to anyone who might recommend him, with no result. Others say it was after he had been shown out of the capital, in his forties, or even past fifty.'], tag: '疑', tagZh: '作年有争议', tagEn: 'The date is disputed', shots: [
+    { years: { ...YEAR, zoom: .8, at: [[0, 733], [.2, 736], [.5, 736], [.72, 744], [1, 752]] } }] },
+  { id: 's5', say: ['两种说法有一点相同：他都没有工作。', 'On one point both sides agree. He was out of work.'], pad: 1.1, tag: '史', shots: [
+    { ...S, actors: { li: [R, 'terrace', 'idle', { turn: 0, faces: [[0, 'sad'], [.6, 'smile']] }] }, cam: { on: 'li', keys: [[0, 1.0, 1.65, 2.2, 0, 1.42, 0, 32], [1, .7, 1.62, 1.8, 0, 1.45, 0, 30]] } }] },
+  { poem: true, name: ['将进酒', 'Bring In the Wine'] },
+  { id: 's6', name: ['后来', 'Afterwards'], say: ['诗里的主人，大概是元丹丘，是他说没钱了。李白是客人，叫人把马和皮衣拿去换酒。是谁的马，诗里没有说。', 'The host in the poem is probably Yuan Danqiu. It is he who says the money has run out. Li Bai is the guest. He calls for the horse and the fur coat to be traded for wine. Whose horse it is, the poem does not say.'], tag: '疑', shots: [
+    { ...S, actors: { li: [R, 'seat1', 'point', { face: 'laugh' }], da: ['yuandanqiu', 'seat5', 'shake_sit', { face: 'surprise' }], ce: ['cenxun', 'seat2', 'laugh_sit', { face: 'laugh' }] }, cam: { on: 'table', free: true, pk: 1.75, keys: [[0, .5, 1.6, -1.4, .3, 1.0, 3.6, 50], [1, .4, 1.5, -.8, .3, 1.0, 3.7, 50]] } }] },
+  { id: 's7', say: ['一千多年以后，敦煌的山洞里找出几份唐朝人的抄本。题目叫《惜罇空》，那句最有名的，写法也不一样。', 'More than a thousand years later, copies made in Tang times turned up in a cave at Dunhuang. There the poem is called Pity the Empty Cup, and its most famous line reads differently.'], tag: '史', shots: [
+    { quote: { zh: '天生吾徒有俊才，千金散尽还复来。', src: '敦煌写本《惜罇空》', srcEn: 'Dunhuang manuscript, “Pity the Empty Cup”', en: 'Heaven gave our sort fine talents. A thousand in gold, scattered, will all come back.' } }] },
+  { id: 's8', say: ['岑勋还写过一篇碑文，由颜真卿写成字，那块碑还在西安。元丹丘，史书上几乎没有记载。大家记得他们，是因为那天晚上喝了酒。', 'Cen Xun also composed the text for a stone tablet, in Yan Zhenqing’s hand, and it still stands in Xi’an. Of Yuan Danqiu the histories say almost nothing. People remember the two of them because, one night, they had a drink.'], tag: '疑', tagZh: '一般认为是同一人', tagEn: 'Generally held to be the same man', pad: 2.2, shots: [
+    { set: 'songshan', time: 'dawn', actors: { li: [R, 'terrace', 'sit'], da: ['yuandanqiu', 'terrace', 'sit', { dx: 1.4 }], ce: ['cenxun', 'terrace', 'sit', { dx: -1.4 }] }, cam: { on: 'terrace', pk: 1.6, keys: [[0, .3, 1.7, -4.0, 0, .7, 3, 42], [1, .6, 2.6, -7, 0, .7, 4, 44]] } }] },
+] };
+export default { story };
