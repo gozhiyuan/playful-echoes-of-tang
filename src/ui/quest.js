@@ -63,4 +63,4 @@ export async function chapterEnd(ui, ch, s) {
 }
 
 /** 残页：地点 pages:[codexId…]，拾得标记 flag.x_pg_<地点>_<n>（n 从 1 起） */
-export function pagesAt(ui, id, s = ui.state) { const F = { ...ui.game?.meta?.xf, ...s?.flags }, P = ui.book_.places || {}; let n = 0, all = 0; const list = []; for (const [k, p] of Object.entries(P)) { if (id && k !== id) continue; (p.pages || []).forEach((c, i) => { const ok = !!F[`x_pg_${k}_${i + 1}`]; all++; if (ok) n++; list.push({ id: c, ok }); }); } return { n, all, list }; }
+export function pagesAt(ui, id, s = ui.state) { const F = { ...ui.game?.meta?.xf, ...s?.flags }, P = ui.book_.places || {}; let n = 0, all = 0; const list = []; for (const [k, p] of Object.entries(P)) { if (id && k !== id) continue; (p.pages || []).forEach((c, i) => { const ok = !!F[`x_pg_${k}_${i + 1}`]; all++; if (ok) n++; list.push({ id: c, ok }); }); (ui.book_.pages?.[k] || []).forEach((c, i) => { const ok = !!F[`pg_${k}_${i}`]; all++; if (ok) n++; list.push({ id: c.codex, ok }); }); /* 故事里沿路拾的残页：books/tang/pages.js */ } return { n, all, list }; }
