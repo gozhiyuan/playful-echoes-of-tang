@@ -2,7 +2,7 @@
 // {title, place(places.js id), scene, variant, at, time, weather, desc, stars:[一星,二星,三星条件], unit, low(分数越低越好), ch(遇到它的章节)}
 export default {
   shoe_chase: { title: '追鞋', place: 'lushan', scene: 'lushan', variant: null, at: 'pool_b', time: 'day', weather: 'none', ch: 'ch1', desc: '李白的鞋下山了。踩着石头追上去，捞它！', stars: ['追到溪水尽头', '够着鞋两次', '够着四次，落水不过两回'], unit: '分' },
-  lantern_riddles: { title: '灯谜街', place: 'changan', scene: 'changan', variant: 'sheng', at: 'lantern', time: 'night', weather: 'none', ch: 'ch2', desc: '谜底写在灯上。抢在崔九郎前头，站到对的灯底下。', stars: ['猜中两盏', '赢过崔九郎', '五盏里猜中四盏，一次没走错'], unit: '分' },
+  lantern_riddles: { title: '灯谜街', place: 'changan', scene: 'changan', variant: 'sheng', at: 'lantern', time: 'night', weather: 'none', ch: 'ch2', desc: '谜底写在灯上。抢在崔九郎前头，站到对的灯底下。', stars: ['猜中两盏', '赢过崔九郎', '六盏里猜中五盏，一次没走错'], unit: '分' },
   huxuan: { title: '胡旋', place: 'changan', scene: 'changan', variant: 'sheng', at: 'stage', time: 'night', weather: 'none', ch: 'ch2', desc: '鼓点从哪边来，就往哪边踏。脚别出毯子。', stars: ['转到曲终', '踏准七成', '踏准九成，连转三十'], unit: '分' },
   stealth_curfew: { title: '宵禁', place: 'changan', scene: 'changan', variant: 'sheng', at: 'alley1', time: 'night', weather: 'none', ch: 'ch2', desc: '更鼓响过，街上不许有人。背着醉倒的李白，躲开武侯，回坊里去。', stars: ['把李白送到家（被逮三回也算）', '至多被撞见一回', '一回也没被撞见'], unit: '秒', low: true },
   echo_seek: { title: '循声', place: 'wangchuan', scene: 'wangchuan', variant: null, at: 'bamboo', time: 'day', weather: 'none', ch: 'ch3', desc: '空山里有人在喊。站住，听墨纹从哪边推来。', stars: ['找到裴迪', '三分钟以内', '两分钟以内，没被回声骗过'], unit: '秒', low: true },

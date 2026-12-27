@@ -1017,6 +1017,7 @@
 @pose yuandanqiu lie
 @pose libai sit
 @cam dufu near
+@prop zhang at dufu+-.04,0,.5 model=zhang
 @pose dufu write
 杜甫: 裘一领。这个怎么记？
 李白: 千金！
@@ -1028,14 +1029,27 @@
 ? “记千金吧。”
   @bond libai 4
   @heart hao 1
-  @cam dufu hands
-  : 他写了“千金”，又在旁边点了极小的一点。
+  @act dufu write 2.4 &
+  @cam dufu ink
+  @wait 1300
+  @prop zhang at dufu+-.04,0,.5 model=zhang2
+  @wait 500
+  : 他写了“千金”。笔提起来，停住了。
+  @cam dufu near
+  杜甫: 旁边还差一点。极小的一点。你来。
+  @cam dufu ink
+  @wait 500
+  @prop zhang at dufu+-.04,0,.5 model=zhang3
+  @sfx brush
+  @wait 500
+  : 我接过笔，在“千金”旁边轻轻点了一下。墨洇开，芝麻那么大。
   > 我后来懂了，那是他的记号：此处存疑。
 ? “如实记。”
   @bond dufu 4
   @heart jing 1
   李白|sad: 贾淳！
   杜甫: 那写“值千金，换三坛”。都是真的。
+@prop zhang off
 @cam libai mid
 李白: 贾淳！二十年前在庐山，你跟我斗过一回，记得吧？
 李白: 那时候我让着你。
@@ -1055,6 +1069,13 @@
 @cam libai mid
 @act libai pointup 1.4 &
 李白: 杜二这条规矩，千古！
+@if flag.my_verse
+  @cam libai near
+  李白: 慢着。“{verse}”，这一句是你的吧？
+  我: 你怎么知道？
+  李白: 贺监走前抄给我的。我拿它下了三个月的酒。
+  李白|laugh: 今天写句比它好的。写不出，这句归我！
+@end
 @prop cup off
 @prop jar1 off
 @music duel

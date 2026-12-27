@@ -63,6 +63,7 @@ export class World {
     } else if (c.mode === 'shot') { const k = 1 - Math.exp(-dt * c.k); c.pos.lerp(c.sp, k); c.look.lerp(c.sl, k); }
     else if (c.mode === 'gaze' && player) { c.yaw -= input.look.dx * .0032; c.gp = clamp(-1.0, 1.35, (c.gp ?? .1) - input.look.dy * .003); const e = V(player.pos.x, player.pos.y + 1.55, player.pos.z); c.pos.lerp(e, Math.min(1, dt * 8)); const a = c.yaw + Math.PI; c.look.copy(c.pos).add(V(Math.sin(a) * Math.cos(c.gp) * 10, Math.sin(c.gp) * 10, Math.cos(a) * Math.cos(c.gp) * 10)); }
     cam.position.copy(c.pos); if (this.shake > 0) { this.shake -= dt; cam.position.x += (Math.random() - .5) * this.shake * .25; cam.position.y += (Math.random() - .5) * this.shake * .25; } cam.lookAt(c.look); const port = cam.aspect < 1 ? 1.32 : 1; cam.fov += (Math.min(82, c.fov * port) - cam.fov) * Math.min(1, dt * 5); cam.updateProjectionMatrix();
+    const cut = G.uCut.value, on = c.mode === 'follow' && player; if (on) cut.set(c.tgt.x, c.tgt.y - .25, c.tgt.z, Math.min(1, cut.w + dt * 5)); else cut.w = Math.max(0, cut.w - dt * 6);
   }
   /** 屋顶：w.ceils=[{x,z,hw,hd,deg,y}]，镜头不得穿到 y 之上（出檐范围内） */
   ceiled(x, y, z) { for (const b of this.ceils || []) { const a = (b.deg || 0) * Math.PI / 180, dx = x - b.x, dz = z - b.z; if (y > b.y && y < b.y + 6 && Math.abs(dx * Math.cos(a) - dz * Math.sin(a)) < b.hw && Math.abs(dx * Math.sin(a) + dz * Math.cos(a)) < b.hd) return true; } return false; }

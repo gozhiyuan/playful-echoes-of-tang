@@ -598,12 +598,22 @@
 @paint pool 16 2600
 @paint falls 26 3600
 @cam falls low
-@wait 1400
 @goto libai pool now face=falls
 @goto me pool_me now face=libai
 @pose libai idle
 @face libai falls
+@wait 1300
+: “日照香炉……”
+: 瀑布底下有人在喊。水声太大，后半句给冲走了。
+: “日照香炉，什么烟！你倒是说啊！”
+@goto cat pool_shoes+-.6,0,.25 now face=pool_shoes
+@cam pool_shoes cat cut
+@sfx cat
+: 猫比我先到。它蹲在一双湿透的鞋旁边，替谁看着似的。
+@wait 500
 @cam libai back
+@wait 1100
+: 有个人背对着我，站在水雾里。衣裳贴在身上，头发还在滴水。
 @act libai angry 2.6 &
 李白: 你再说一遍！
 : 瀑布又说了一遍。
