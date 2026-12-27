@@ -62,7 +62,37 @@ def jacket():
     b=P_('prop_jacket'); f=lambda P:np.minimum(smin(box(P,(0,.045,0),(.17,.050,.13),.045)-.010*np.abs(np.sin(P[:,2]*32))**.6,box(P,(.03,.108,.01),(.12,.035,.10),.032)-.008*np.abs(np.sin(P[:,0]*36))**.6,.008),torus(P*V(1,.7,1),(0,.112*.7,-.095),.055,.020)); shape(b,f,V(-.22,-.02,-.20),V(.22,.18,.18),.0085,900,lambda V,N:mix('#9fb2bd','#e8efec',ss(-.6,.6,N[:,1])),ne=.003); b.tube([(.05,.150,.06,.004),(.055,.153,.03,.004)],'#e07a34','r',6,2); return b
 def phone():
     b=P_('prop_phone'); shape(b,lambda P:box(P,(0,0,0),(.037,.0045,.076),.004),V(-.05,-.015,-.09),V(.05,.015,.09),.0045,200,'#23262c'); P=np.array([[V(x*.0335,.0049,z*.0715) for x in (-1,1)] for z in (-1,1)]); b.m.grid(P,(0,0),lin(hexc('#9fc4d6')),'r',N=np.zeros(P.shape)+[0,1,0]); return b
-ALLP=dict(gourd=gourd,cup=cup,jar=jar,brush=brush,sword=sword,qin=qin,lantern=lantern,umbrella=umbrella,scroll=scroll,jacket=jacket,phone=phone)
+def fishrod():
+    b=P_('prop_fishrod'); d=lambda s:V(0,.10*s**2*0+s*2.15*.42-.16*s**3,s*2.15*.90)
+    b.tube([(*d(s),.0125*(1-s)+.0022) for s in np.linspace(-.06,1,9)],lambda x:mix('#6f5a30','#b79a58',.5+.5*np.sin(x*46)),'r',6,28); b.tube([(*d(-.06),.0145),(*d(.05),.0140)],'#4a2e1c','r',7,2)
+    e=d(1.); b.tube([(*e,.0016),(e[0],e[1]-.5,e[2]+.03,.0013),(e[0],e[1]-1.05,e[2]+.02,.0013)],'#efe9da','r',3,6); b.tube([(e[0],e[1]-1.02,e[2]+.02,.001),(e[0],e[1]-1.05,e[2]+.02,.011),(e[0],e[1]-1.10,e[2]+.02,.002)],'#c8432b','r',6,4); return b
+def letter():
+    b=P_('prop_letter'); x=np.linspace(-.075,.075,5); y=np.linspace(-.13,.13,7); X,Y=np.meshgrid(x,y)
+    for s in (1,-1): P=np.stack([X,Y,.010*np.cos(Y*13)+.004*np.cos(X*30)+s*.0012],-1); G=gridnormals(P,False); b.m.grid(P,(0,0),lin(hexc('#efe4c8' if s>0 else '#ddcfae')),'r',flip=(G[...,2].mean()*s)<0)
+    for i in range(4):
+        for j in range(6):
+            cx=.052-.034*i; cy=.095-.034*j; 
+            if i==3 and j>2: continue
+            z=.010*np.cos(cy*13)+.004*np.cos(cx*30)+.0032; P=np.array([[V(cx+u*.0085*(1-.25*((i+j)%2)),cy+v*.0105,z) for u in (-1,1)] for v in (1,-1)]); b.m.grid(P,(0,0),lin(hexc('#2a2622')),'r',N=np.zeros(P.shape)+[0,0,1])
+    P=np.array([[V(-.052+u*.012,-.075+v*.012,.0135) for u in (-1,1)] for v in (1,-1)]); b.m.grid(P,(0,0),lin(hexc('#c8332a')),'r',N=np.zeros(P.shape)+[0,0,1]); return b
+def drum():
+    b=P_('prop_drum'); lathe(b,[(.0,.0),(.155,.0),(.165,.012),(.205,.10),(.218,.18),(.205,.26),(.165,.348),(.155,.36)],lambda x:mix('#7a1f18','#b93a28',np.sin(PI*np.clip(x,0,1))),24,22); lathe(b,[(.158,.352),(.166,.362),(.150,.372),(.0,.374)],'#e6d3a6',24,9)
+    for i in range(20):
+        a=i/20*2*PI
+        for y in (.028,.334): b.tube([(.176*np.sin(a),y,.176*np.cos(a),.0075),(.190*np.sin(a),y,.190*np.cos(a),.003)],'#d9b25e','r',5,2)
+    for s in (1,-1): b.tube([(s*.216,.21,-.03,.007),(s*.250,.18,-.02,.007),(s*.250,.18,.02,.007),(s*.216,.21,.03,.007)],'#c79a4b','r',5,8)
+    return b
+def broom():
+    b=P_('prop_broom'); b.tube([(0,.30,0,.0125),(.006,.85,0,.0115),(0,1.42,0,.0105)],lambda x:mix('#8a6a3c','#b08d54',.5+.5*np.sin(x*30)),'r',7,14); r=np.random.default_rng(4)
+    for i in range(26): a=i*2.4; q=np.sqrt((i+.5)/26); x,z=q*np.sin(a),q*np.cos(a)*.55; b.tube([(x*.018,.44,z*.018,.004),(x*.05,.22,z*.05,.0055),(x*(.16+.03*r.random()),.0+.04*r.random(),z*.14,.0018)],['#a5854c','#8d6d3a','#bd9c5e'][i%3],'r',4,5)
+    for y in (.40,.33): b.tube([(0,y-.012,0,.030+.06*(.42-y)),(0,y+.012,0,.028+.06*(.42-y))],'#5a3a24','r',9,2)
+    return b
+def basket():
+    b=P_('prop_basket'); a=np.linspace(0,2*PI,33); v=np.linspace(0,1,9); A,Vv=np.meshgrid(a,v)
+    for s in (1,-1): r=(.115+.055*Vv**.7)-(.006 if s<0 else 0); P=np.stack([r*np.sin(A),.17*Vv+.004,r*np.cos(A)],-1); c=mix('#8d6a38','#c9a566',np.clip(.5+.5*np.sign(np.sin(A*16))*np.sign(np.sin(Vv*PI*8+.3)),0,1))*(1 if s>0 else .5); G=gridnormals(P,True); b.m.grid(P,(0,0),lin(np.clip(c,0,1)),'r',flip=((G[4]*P[4]*[1,0,1]).sum()*s)<0)
+    P=np.stack([np.zeros((33,3))+[0,.008,0],np.stack([np.sin(a)*.11,np.full(33,.008),np.cos(a)*.11],-1)]); b.m.grid(P,(0,0),lin(hexc('#6b4f2a')),'r',N=np.zeros(P.shape)+[0,1,0])
+    t=np.linspace(0,2*PI,21); b.tube([(.170*np.sin(x),.172,.170*np.cos(x),.0085) for x in t],'#a5803f','r',5,40); t=np.linspace(-PI/2,PI/2,9); b.tube([(.165*np.sin(x),.165+.21*np.cos(x),0,.0075) for x in t],'#8d6a38','r',5,20); return b
+ALLP=dict(fishrod=fishrod,letter=letter,drum=drum,broom=broom,basket=basket,gourd=gourd,cup=cup,jar=jar,brush=brush,sword=sword,qin=qin,lantern=lantern,umbrella=umbrella,scroll=scroll,jacket=jacket,phone=phone)
 def attach():
     """prop pose in hand_R local space so that the prop has the wanted world orientation at a reference moment of a clip"""
     M=V(-1,1,1); palm=V(-f0[1]*0,0,0)
@@ -72,7 +102,11 @@ def attach():
     for c,t in (('drink',.30),('drink_sit',.30)): at('cup',c,t,E(),(0,.030,0)); at('gourd',c,t,E(-55),(0,.12,0))
     at('cup','idle',0,E(),(0,.030,0)); at('brush','write',.2,E(-14,0,-10),(0,.085,0),.082,.026); at('sword','idle',0,E(100),(0,-.045,0),.068,.022); at('sword','point',0,E(82,-15),(0,-.045,0),.068,.022); at('gourd','idle',0,E(0,0,0),(0,.113,0)); at('umbrella','idle',0,E(4),(0,-.06,0),.068,.022); at('umbrella','talk',0,E(4),(0,-.06,0),.068,.022); at('umbrella','walk',.25,E(4),(0,-.06,0),.068,.022); at('umbrella','idle_robe',0,E(4),(0,-.06,0),.068,.022)
     for c in ('idle','walk','idle_robe','walk_robe'): at('lantern',c,.25,E(-28),(0,.0,-.38),.068,.022); at('scroll',c,.25,E(0,20),(0,0,0),.068,.030)
-    for k in A: A[k]['default']=A[k][next(iter(A[k]))]
+    for c in ('toast','toast_sit'): at('cup',c,.4,E(-6),(0,.030,0)); at('gourd',c,.4,E(-10),(0,.12,0))
+    at('sword','swordform',.29,E(86,-6),(0,-.045,0),.068,.022); at('sword','draw',.8,E(84,8),(0,-.045,0),.068,.022); at('fishrod','fish',0,E(6,-6),(0,.04,.09),.068,.022)
+    at('letter','idle_robe',0,E(-38,0),(-.02,-.10,0),.085,.02); at('letter','talk',0,E(-38,0),(-.02,-.10,0),.085,.02); at('letter','give',.36,E(-70,0),(0,-.10,0),.085,.02)
+    at('broom','idle_robe',0,E(8,0,10),(0,1.0,0),.068,.022); at('broom','row',.25,E(24,0,14),(0,1.0,0),.068,.022); at('basket','idle',0,E(),(0,.372,0),.068,.022); at('basket','walk',.25,E(),(0,.372,0),.068,.022); at('basket','carry',0,E(),(-.10,.0,0),.068,.03)
+    for k in A: A[k]['default']=A[k][dict(cup='drink',gourd='drink').get(k,next(iter(A[k])))]
     return A
 def build():
     r={}; at=attach()

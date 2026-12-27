@@ -56,7 +56,7 @@ def solve(P):
         G[f'thigh_{sd}']=frame(nrm(k-hp),n)@frame(t0,hz).T; G[f'shin_{sd}']=frame(nrm(f-k),n if abs(n@nrm(f-k))<.98 else d)@frame(t1,hz).T; X[f'shin_{sd}']=k;X[f'foot_{sd}']=f; G[f'foot_{sd}']=E(pitch,yaw) if P.legsfk is None else P.legsfk[sd]
     return G,X
 def bake(fn,dur,loop=True):
-    n=int(round(dur*FPS)); ts=np.arange(n+1)/n; GX=[(P:=fn(t),)+solve(P) for t in ts[:-1]]; out={b:[] for b in BONES}; pos={'hips':[],'lids':[]}
+    n=int(round(dur*FPS)); ts=np.arange(n+1)/n; GX=[(P:=fn(t),)+solve(P) for t in (ts[:-1] if loop else np.r_[np.zeros(24),ts])]; pre=0 if loop else 24; out={b:[] for b in BONES}; pos={'hips':[],'lids':[]}
     st={}; dt=dur/n; scl={}
     def spring(key,target,k=70.,c=9.):
         """second-order follow of a unit direction"""
@@ -64,17 +64,17 @@ def bake(fn,dur,loop=True):
         for _ in range(sub): v=v+(k*(target-x)-c*v)*h; x=x+v*h
         x=nrm(x); st[key]=(x,v); return x
     for rep in range(4):
-        prev=GX[-1]
+        if not loop and rep<3: continue
         for i,(P,G,X) in enumerate(GX):
             W=dict(G); im=1/dt
-            acc=lambda b:(X[b]-GX[i-1][2][b])*im          # velocity drag
+            pv=GX[i-1] if (loop or i) else GX[0]
             up=V(0,1,0)
             # sleeves hang
             for sd,m in (('L',1),('R',-1)):
-                F=G[f'forearm_{sd}']; vel=(X[f'hand_{sd}']-GX[i-1][2][f'hand_{sd}'])*im; fd=F@(f0*V(m,1,1)); g=-up-vel*.42; 
+                F=G[f'forearm_{sd}']; vel=(X[f'hand_{sd}']-pv[2][f'hand_{sd}'])*im; fd=F@(f0*V(m,1,1)); g=-up-vel*.42; 
                 g=g+fd*.10; tgt=nrm(g); s_=spring('s'+sd,tgt,60,7.5); cur=F@-up; W[f'sleeve_{sd}']=Ro.from_rotvec(Ro.from_matrix(arc(cur,s_)).as_rotvec()*.92).as_matrix()@F
             # hair & beard
-            Hh=G['head']; v=(X['head']-GX[i-1][2]['head'])*im; g=nrm(lerp(-up,nrm(G['chest']@-up),.8 if P.grav else 1)-v*.30-(G['chest']@V(0,0,1))*.05); 
+            Hh=G['head']; v=(X['head']-pv[2]['head'])*im; g=nrm(lerp(-up,nrm(G['chest']@-up),.8-.42*float(ss(.85,.35,(G['chest']@up)[1])) if P.grav else 1)-v*.30-(G['chest']@V(0,0,1))*.05); 
             a=spring('h1',g,55,6.5); W['hair']=arc(Hh@-up,a)@Hh if not P.hairpin else Hh; b=spring('h2',nrm(g-v*.2),32,4.6); W['hair2']=arc(W['hair']@-up,b)@W['hair'] if not P.hairpin else W['hair']
             bd=spring('b',nrm(lerp(-up,Hh@-up,.45)+(Hh@V(0,0,1))*.10-v*.22),60,7); W['beard']=arc(Hh@-up,bd)@Hh if P.grav else Hh; W['lids']=Hh
             # skirt
@@ -82,22 +82,45 @@ def bake(fn,dur,loop=True):
             if P.sk is not None:
                 for d,(A,B) in P.sk.items(): W[f'skirt_{d}']=Hp@A; W[f'skirt2_{d}']=Hp@B
             else:
-                v=(X['hips']-GX[i-1][2]['hips'])*im+P.__dict__.get('vel',V(0,0,0)); o={}
+                v=(X['hips']-pv[2]['hips'])*im+P.__dict__.get('vel',V(0,0,0)); o={}
                 for sd in 'LR':
                     k=X[f'shin_{sd}']-X[f'thigh_{sd}']; ft=X[f'foot_{sd}']-X[f'thigh_{sd}']; q=Hp.T@k; q2=Hp.T@ft; o[sd]=(np.degrees(np.arctan2(q[2],-q[1])),np.degrees(np.arctan2(q2[2],-q2[1])),X[f'foot_{sd}'][1]-.075)
                 f1=max(o['L'][0],o['R'][0],0);f2=max(o['L'][1],o['R'][1],0);b1=max(-o['L'][1],-o['R'][1],0)
                 tg={'F':(-f1*.86,-f2*.95),'B':(b1*.55,b1*1.0),'L':(-o['L'][0]*.55,-o['L'][1]*.60),'R':(-o['R'][0]*.55,-o['R'][1]*.60)}
+                hy=P.hips[1]+.01; lift={}; sq=1-.30*float(ss(.78,.32,P.hips[1])); P.sks=sq; l1_,l2_=.41*sq,.40*sq
+                for d,(a1,a2) in tg.items():   # hem never sinks into the floor: spread the panels until they clear it
+                    s1=1 if a1>=0 else -1; q1,q2=abs(a1),abs(a2)
+                    if d in 'FB':
+                        s1={'F':-1,'B':1}[d]
+                        for _ in range(60):
+                            if hy-l1_*np.cos(np.radians(q1))-l2_*np.cos(np.radians(q2))>-.05: break
+                            if q2<84: q2+=3
+                            else: q1+=3
+                        tg[d]=(s1*q1,s1*q2)
+                    e1=e2=0.
+                    if d in 'LR':
+                        for _ in range(60):
+                            if hy-l1_*np.cos(np.radians(e1))*np.cos(np.radians(a1))-l2_*np.cos(np.radians(e2))*np.cos(np.radians(a2))>-.05: break
+                            if e2<80: e2+=3
+                            else: e1+=3
+                    lift[d]=(e1,e2)
+                fl=getattr(P,'flare',0.)
                 for d,(a1,a2) in tg.items():
+                    m_={'L':1,'R':-1}.get(d,0); e1,e2=lift[d]; e1+=fl;e2+=fl*1.15
+                    if d in 'FB': a1+=fl*(-1 if d=='F' else 1);a2+=fl*1.15*(-1 if d=='F' else 1); e1=e2=0
                     a1=spring('k1'+d,V(np.sin(np.radians(a1)),np.cos(np.radians(a1)),0),150,20);a2=spring('k2'+d,V(np.sin(np.radians(a2)),np.cos(np.radians(a2)),0),70,10); x1=np.degrees(np.arctan2(a1[0],a1[1]));x2=np.degrees(np.arctan2(a2[0],a2[1]))
                     br=.9*S(i/n,1,{'F':0,'L':.2,'B':.45,'R':.7}[d]); z={'L':2,'R':-2}.get(d,0); zz=np.clip(-(Hp.T@v)[0]*10,-9,9); base=E() if P.grav else Hp
-                    Y=E(0,np.degrees(np.arctan2(Hp[0,2],Hp[2,2]))); W[f'skirt_{d}']=Y@E(x1,0,z+zz*.3); W[f'skirt2_{d}']=Y@E(x2+br,0,z*1.2+zz+br*.5)
-            if rep==3:
+                    Y=E(0,np.degrees(np.arctan2(Hp[0,2],Hp[2,2]))); W[f'skirt_{d}']=Y@E(x1,0,z+zz*.3+m_*e1); W[f'skirt2_{d}']=Y@E(x2+br,0,z*1.2+zz+br*.5+m_*e2)
+            if rep==3 and i>=pre:
                 for b,par,_ in SKEL: out[b].append(W[par].T@W[b] if par else W[b])
                 pos['hips'].append(P.hips); pos['lids'].append(JP['lids']-JP['head']+V(0,0,.035)*P.lid)
-    rot={b:np.array([Ro.from_matrix(m).as_quat() for m in M+M[:1]]) for b,M in out.items()}
-    if any(hasattr(g[0],'sks') for g in GX):
-        for d in 'FBLR': scl['skirt_'+d]=np.full((n+1,3),GX[0][0].sks)
-    return dict(t=ts*dur,rot=rot,scl=scl,pos={k:np.array(v+v[:1]) for k,v in pos.items()})
+    if loop:
+        for M in list(out.values())+list(pos.values()): M.append(M[0])
+    rot={b:np.array([Ro.from_matrix(m).as_quat() for m in M]) for b,M in out.items()}
+    if any(getattr(g[0],'sks',1.)<.999 for g in GX):
+        k=[getattr(g[0],'sks',1.) for g in GX][pre:]; k=k+k[:1] if loop else k
+        for d in 'FBLR': scl['skirt_'+d]=np.array(k)[:,None]*np.ones(3)
+    return dict(t=ts*dur,rot=rot,scl=scl,pos={k:np.array(v) for k,v in pos.items()})
 # ---------- helpers
 def breathe(p,t,k=1,a=1.):
     b=S(t,k); p.r['chest']=p.r['chest']@E(-1.1*a*b); p.r['spine']=p.r['spine']@E(.5*a*b); p.r['neck']=p.r['neck']@E(.5*a*b); p.hips=p.hips+V(0,-.0022*a*(1+b),0); return b
@@ -110,7 +133,7 @@ def sitpose(p,lean=4):
     p.hips=V(0,SIT_HIP,-.05); p.r['hips']=E(-6); p.r['spine']=E(lean+3); p.r['chest']=E(3)
     p.foot={'L':(V(-.13,.055,.17),0,0),'R':(V(.12,.060,.24),0,0)}; p.knee={'L':V(1,.10,.35),'R':V(-1,.10,.35)}; p.legsfk={'L':E(10,-70,-70),'R':E(10,70,70)}
     p.sk=dict(F=(E(-75),E(-36)),B=(E(50),E(38)),L=(E(-16,0,66),E(-8,0,44)),R=(E(-16,0,-66),E(-8,0,-44))); p.sks=.80
-C={}
+C={}; ONCE=set()
 def clip(dur):
     def d(f): C[f.__name__]=(f,dur); return f
     return d
@@ -216,6 +239,4 @@ def cheer(t):
 def sad(t):
     p=Pose(); w=S(t); p.hips=V(.004*w,.853,-.01); p.r['hips']=E(3,0,.8*w);p.r['spine']=E(7);p.r['chest']=E(8);p.r['neck']=E(10);p.r['head']=E(15+2*w,4*S(t,1,.2),-3); breathe(p,t,2,1.2)
     p.h('L',(.150,.850,.13),(.7,-.3,-.7),8,16); p.h('R',(-.160,.835,.12),(-.7,-.3,-.7),8,16); p.lid=1. if .28<t<.46 or .8<t<.83 else 0.; return p
-if __name__=='__main__':
-    import os,sys; out=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../public/assets/models/anims_human.glb')
-    print(export(out,None,SKEL,clips={k:bake(f,d) for k,(f,d) in C.items()},name='anims_human')//1024,'KB',len(C),'clips')
+import anims_act

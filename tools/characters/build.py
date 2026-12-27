@@ -26,7 +26,7 @@ if __name__=='__main__':
     if 'all' in a: a=['anims','animals','props']+list(humans.CH)
     for i in a:
         if i=='anims':
-            import anims; C={k:anims.bake(f,d) for k,(f,d) in anims.C.items()}; print('anims_human',export(f'{OUT}/anims_human.glb',None,SKEL,clips=C,name='anims_human')//1024,'KB',flush=True); manifest({'anims_human':dict(clips={k:d for k,(f,d) in anims.C.items()},bones=BONES,speed=dict(walk=.90,walk_robe=.85,run=2.45))})
+            import anims; C={k:anims.bake(f,d,k not in anims.ONCE) for k,(f,d) in anims.C.items()}; print('anims_human',export(f'{OUT}/anims_human.glb',None,SKEL,clips=C,name='anims_human')//1024,'KB',flush=True); manifest({'anims_human':dict(clips={k:d for k,(f,d) in anims.C.items()},bones=BONES,speed=anims.SPEED)})
         elif i=='animals' or i in ('cat','deer','horse','monkey','crow','crane'):
             import animals; r=animals.build(None if i=='animals' else [i]); sp=dict(cat=dict(walk=.21,run=1.24),deer=dict(walk=.66,run=3.6),horse=dict(walk=.77))
             for k in r: r[k]['speed']=sp.get(k,{})

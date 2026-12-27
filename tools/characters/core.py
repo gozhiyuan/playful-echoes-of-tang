@@ -215,22 +215,38 @@ def export(path,mesh=None,skel=None,atlas=None,clips=None,scale=1.,rough=.88,nam
         j['materials']=[m]; j['meshes']=[{'name':name,'primitives':[{'attributes':at,'indices':g.acc(F.reshape(-1),'u2','SCALAR',target=34963),'material':0}]}]
         mn=g.node(name=name+'_mesh',mesh=0); j['nodes'][root]['children'].append(mn)
         if skel:j['nodes'][mn]['skin']=0
-    if clips:
-        j['animations']=[]; tc={}
+    if clips:   # tracks at rest are dropped, dense tracks thinned to the largest stride that stays within tolerance, equal data shared
+        from scipy.spatial.transform import Rotation as Ro
+        j['animations']=[]; pool={}; buf=bytearray(); acs=[]
+        def put(a,dt,typ,norm=False,mm=False):
+            a=np.ascontiguousarray(a.astype('<'+dt)); k=(a.tobytes(),typ)
+            if k not in pool:
+                while len(buf)%4: buf.append(0)
+                A={'byteOffset':len(buf),'componentType':CT[dt],'count':len(a),'type':typ}
+                if norm: A['normalized']=True
+                if mm: A['min']=[float(a.min())];A['max']=[float(a.max())]
+                buf.extend(k[0]); j['accessors'].append(A); acs.append(A); pool[k]=len(j['accessors'])-1
+            return pool[k]
+        rest={b:np.asarray(p,float)-(pos[par] if par else 0) for b,par,p in skel}
         for cn,c in clips.items():
-            S=[];H=[]; T=np.asarray(c['t']); kt=T.tobytes(); 
-            if kt not in tc: tc[kt]=g.acc(T,'f4','SCALAR',mm=True)
-            ti=tc[kt]; t2=None
+            S=[];H=[]; T=np.asarray(c['t']); n=len(T)-1
             for path_,typ in (('rot','rotation'),('pos','translation'),('scl','scale')):
                 for b,Q in c.get(path_,{}).items():
-                    Q=np.asarray(Q); inp=ti
-                    if np.abs(Q-Q[0]).max()<1e-4: 
-                        Q=Q[[0,-1]]; k2=T[[0,-1]].tobytes()
-                        if k2 not in tc: tc[k2]=g.acc(T[[0,-1]],'f4','SCALAR',mm=True)
-                        inp=tc[k2]
-                    o=g.acc(np.round(qslerp_fix(Q)*32767),'i2','VEC4',True) if typ=='rotation' else g.acc(Q,'f4','VEC3')
-                    S.append({'input':inp,'output':o,'interpolation':'LINEAR'}); H.append({'sampler':len(S)-1,'target':{'node':bn[b],'path':typ}})
+                    Q=np.asarray(Q,float); r=typ=='rotation'
+                    if r: Q=qslerp_fix(Q)
+                    ref=np.array([0,0,0,1.]) if r else rest[b] if typ=='translation' else np.ones(3)
+                    if min(np.abs(Q-ref).max(),np.abs(Q+ref).max() if r else 9)<(.0012 if r else 2e-4): continue
+                    tol=.0045 if r else .0012; ix=np.arange(n+1)
+                    if np.abs(Q-Q[0]).max()<(.0008 if r else 2e-4): ix=np.array([0,n])
+                    elif b!='lids':
+                        for st in (6,5,4,3,2):
+                            I=np.unique(np.r_[np.arange(0,n+1,st),n]); q=np.stack([np.interp(np.arange(n+1),I,Q[I,k]) for k in range(Q.shape[1])],1); q=nrm(q) if r else q
+                            if np.abs(q-Q).max()<tol: ix=I; break
+                    ti=put(T[ix],'f4','SCALAR',mm=True); o=put(np.round(Q[ix]*32767),'i2','VEC4',True) if r else put(Q[ix],'f4','VEC3')
+                    S.append({'input':ti,'output':o}); H.append({'sampler':len(S)-1,'target':{'node':bn[b],'path':typ}})
             j['animations'].append({'name':cn,'samplers':S,'channels':H})
+        v=g.view(bytes(buf))
+        for A in acs: A['bufferView']=v
     return g.save(path)
 def bleed(atlas,rects):
     """extend every island into the gutters so mip-maps never pick up a foreign colour"""
