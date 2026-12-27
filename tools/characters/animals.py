@@ -329,7 +329,7 @@ def crane():
     o['idle']=idle; return birdclips(b,o,1.5,(30,4,.06))
 def donkey():
     """贾岛's donkey: short, big-headed, long ears, pale muzzle and belly, dark cross on the shoulders"""
-    o=dict(w=.125,neck0=(0,1.10,.42),neck1=(0,1.33,.60),head=(0,1.50,.68),ear=(.045,1.63,.64),tail=((0,1.12,-.66),(0,.90,-.75)),st=.24,graze=1,grazeang=(56,40,-6))
+    o=dict(w=.125,neck0=(0,1.10,.42),neck1=(0,1.33,.60),head=(0,1.50,.68),ear=(.045,1.63,.64),tail=((0,1.12,-.66),(0,.90,-.75)),st=.24,graze=1,grazeang=(18,12,-4))
     b=ungulate('donkey',.74,o)
     b.add('hips',lambda P:ell(P,(0,1.0,-.42),(.225,.225,.28))).add('spine',lambda P:ell(P,(0,.950,-.05),(.245,.245,.38))).add('chest',lambda P:ell(P,(0,.965,.30),(.205,.235,.24)))
     b.add('neck',lambda P:ell(P,(0,1.16,.45),(.105,.25,.185),rot('x',38)),.09).add('neck2',lambda P:ell(P,(0,1.36,.60),(.085,.19,.150),rot('x',26)),.08).add('head',lambda P:smin(ell(P,(0,1.535,.715),(.092,.110,.125)),cone(P,(0,1.50,.78),(0,1.345,.990),.080,.064),.05),.05)
