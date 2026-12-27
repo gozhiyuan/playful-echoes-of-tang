@@ -72,6 +72,7 @@ export function paintMat(o = {}) {
         if(uStrata>0.){float st=texture2D(uNoise,vec2(dot(vWP.xz,vec2(.7,.71))*.07,vWP.y*.018)).b;float stm=smoothstep(.52,.68,st+(nA.g-.5)*.12)*(1.-an.y*.8);c=mix(c,c*.55,stm*uStrata);}
         float sky=.5+.5*wn.y;
         vec3 lit=mix(uShade*(.82+.18*sky),uSunCol,sh)+lamps(vWP,wn);
+        {float hi=max(lit.r,max(lit.g,lit.b));if(hi>.92)lit*=(.92+.34*(1.-exp(-(hi-.92)/.5)))/hi;} // 灯下压高光：贴着炭火脸也不发白
         vec3 col=mix(c*lit,pBase,uEmis);
         float vd=length(vViewPosition);
         col=mistMix(col,vWP,vd*(1.-.6*uEmis));
@@ -85,7 +86,7 @@ export function paintMat(o = {}) {
       .replace('#include <normal_fragment_begin>', foliage ? THREE.ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0', '1.0') : '#include <normal_fragment_begin>')
       .replace('#include <tonemapping_fragment>', '').replace('#include <colorspace_fragment>', '').replace('#include <fog_fragment>', '');
   };
-  m.customProgramCacheKey = () => 'paint2' + (rest.transparent ? 't' : '') + (foliage ? 'f' : '');
+  m.customProgramCacheKey = () => 'paint3' + (rest.transparent ? 't' : '') + (foliage ? 'f' : '');
   return m;
 }
 /** 自定义 shader 材质（水、瀑布、粒子等），自动注入全局 uniform 与 PAINT_FNS */
