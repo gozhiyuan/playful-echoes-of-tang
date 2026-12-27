@@ -57,9 +57,9 @@ export class FX {
       gl_FragColor=o;}`, { P: { value: P }, Q: { value: Q }, asp: { value: w / h }, uMi: { value: mist }, uCun: { value: cun }, uMoss: { value: moss }, uRo: { value: rough }, uVe: { value: vert } }, w, h);
   }
   /** 水墨图层：颜料与墨分离，可从白描→设色→夜色。u: uInkC uHi uLo uLit uSha uPig(设色) uK(墨量) uFogC uFog uA uRev(晕开 0..1.2) uRc(晕开中心 uv) */
-  layer(tex, { w, h, pos = [0, 0, 0], order = 0, parent, flip = false, ink = '#26221f', hi = '#4d7f92', lo = '#c7ab7c', lit = '#fff6e2', sha = '#97a1a8', paper = '#efe6d2', fogC = '#efe6d2', fog = 0, pig = 1, k = 1, rev = 2, rc = [.5, .8], a = 1, pv = 3 }) {
-    const u = { t: { value: tex }, uInkC: { value: C(ink) }, uHi: { value: C(hi) }, uLo: { value: C(lo) }, uLit: { value: C(lit) }, uSha: { value: C(sha) }, uPa: { value: C(paper) }, uFogC: { value: C(fogC) }, uFg: { value: fog }, uPig: { value: pig }, uK: { value: k }, uRev: { value: rev }, uRc: { value: new THREE.Vector2(...rc) }, uPv: { value: pv }, uA: { value: a }, uAs: { value: w / h }, uFx: { value: flip ? -1 : 1 }, uRim: { value: 0 }, uRimC: { value: C('#ffffff') } };
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), rawMat({ transparent: true, side: THREE.DoubleSide, uniforms: u, vert: STDVERT, frag: FB + /* glsl */`uniform sampler2D t;uniform vec3 uInkC,uHi,uLo,uLit,uSha,uPa,uFogC,uRimC;uniform float uFg,uPig,uK,uRev,uA,uAs,uFx,uRim,uPv;uniform vec2 uRc;
+  layer(tex, { w, h, pos = [0, 0, 0], order = 0, parent, flip = false, ink = '#26221f', hi = '#4d7f92', lo = '#c7ab7c', lit = '#fff6e2', sha = '#97a1a8', paper = '#efe6d2', fogC = '#efe6d2', fog = 0, pig = 1, k = 1, rev = 2, rc = [.5, .8], a = 1, pv = 3, foot = 0 }) {
+    const u = { t: { value: tex }, uInkC: { value: C(ink) }, uHi: { value: C(hi) }, uLo: { value: C(lo) }, uLit: { value: C(lit) }, uSha: { value: C(sha) }, uPa: { value: C(paper) }, uFogC: { value: C(fogC) }, uFg: { value: fog }, uPig: { value: pig }, uK: { value: k }, uRev: { value: rev }, uRc: { value: new THREE.Vector2(...rc) }, uPv: { value: pv }, uFt: { value: foot }, uA: { value: a }, uAs: { value: w / h }, uFx: { value: flip ? -1 : 1 }, uRim: { value: 0 }, uRimC: { value: C('#ffffff') } };
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), rawMat({ transparent: true, side: THREE.DoubleSide, uniforms: u, vert: STDVERT, frag: FB + /* glsl */`uniform sampler2D t;uniform vec3 uInkC,uHi,uLo,uLit,uSha,uPa,uFogC,uRimC;uniform float uFg,uPig,uK,uRev,uA,uAs,uFx,uRim,uPv,uFt;uniform vec2 uRc;
       void main(){vec2 q=vec2(uFx>0.?vUv.x:1.-vUv.x,vUv.y);vec4 m=texture2D(t,q);if(m.a<.004)discard;
         vec2 w=vUv*vec2(uAs,1.);float n=fb(w*.55);float n2=fb(w*2.3+.2);
         float d=distance(w,uRc*vec2(uAs,1.))/uAs;float r=uRev*1.5-d-(n-.5)*.55;float rv=smoothstep(0.,.10,r);float wet=smoothstep(0.,.05,r)*smoothstep(.22,.06,r);
@@ -67,7 +67,7 @@ export class FX {
         c*=mix(uSha,uLit,smoothstep(.2,.8,m.b)*.8+.2*n2);
         c=mix(c,uInkC,clamp(m.r*uK*(.82+.4*n2)+wet*.35,0.,1.));
         c+=uRimC*uRim*smoothstep(.55,1.,m.b)*m.g*(1.-m.r);
-        c=mix(c,uFogC,uFg);float ed=smoothstep(0.,.05,vUv.y)*smoothstep(0.,.035,vUv.x)*smoothstep(1.,.965,vUv.x);gl_FragColor=vec4(c,m.a*rv*uA*ed);}` }));
+        c=mix(c,uFogC,uFg);float ed=smoothstep(0.,.05,vUv.y)*smoothstep(0.,.035,vUv.x)*smoothstep(1.,.965,vUv.x);if(uFt>0.)ed*=smoothstep(.04,1.,vWP.y/uFt-(n-.5)*.7);/*山脚化入雾中*/gl_FragColor=vec4(c,m.a*rv*uA*ed);}` }));
     m.position.set(...pos); m.renderOrder = order; m.u = u; m.frustumCulled = false; (parent || this.S.scene).add(m); return m;
   }
   /** 横向雾带 */
