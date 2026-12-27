@@ -1520,6 +1520,10 @@
 @act me bow at=hezhizhang
 @goto hezhizhang drum &
 @cam hezhizhang back
+@wait 900
+> 他说到做到。第二年正月，他真的告了老。到家以后，写了二十八个字。
+@cine x_huixiang
+@poem huixiang
 @set c2_drum true
 @show xiaoman xiaoman
 @wait 900

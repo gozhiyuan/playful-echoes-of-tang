@@ -15,7 +15,11 @@ def lexicon():
         for l in open(f'{D}/lexicon-{f}-en.txt',encoding='utf8'):
             if l.strip():d.setdefault(l.split()[0],l.strip())
     open(o,'w',encoding='utf8').write('\n'.join(d.values())+'\n');return o
+_N='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split();_T='x x twenty thirty forty fifty sixty seventy eighty ninety'.split()
+def _two(n):return _N[n] if n<20 else _T[n//10]+(' '+_N[n%10] if n%10 else '')
+def years(t):return re.sub(r'\b(\d)(\d\d)\b',lambda m:_N[int(m[1])]+' '+(_two(int(m[2])) if int(m[2])>9 else 'oh '+_N[int(m[2])]),t)
 def gen(text,sid,speed):
+    if re.search('[a-z]{2}',text):text=years(text)
     global _t
     if _t is None:
         _t=sherpa_onnx.OfflineTts(sherpa_onnx.OfflineTtsConfig(max_num_sentences=1,model=sherpa_onnx.OfflineTtsModelConfig(num_threads=3,kokoro=sherpa_onnx.OfflineTtsKokoroModelConfig(model=D+'/model.onnx',voices=D+'/voices.bin',tokens=D+'/tokens.txt',data_dir=D+'/espeak-ng-data',dict_dir=D+'/dict',lexicon=f'{lexicon()},{D}/lexicon-zh.txt'))))

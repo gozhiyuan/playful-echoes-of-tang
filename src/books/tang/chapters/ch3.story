@@ -959,6 +959,9 @@
 @unpaint 3500
 : 我这回走得很慢。走一步，看一眼。山跟着我，跟了好长一段。
 @wait 1500
+> 他也这样送过别人。那一回，他多倒了一杯酒。
+@cine x_weicheng
+@poem weicheng
 @fade paper 2500
 @chapter ch4
 

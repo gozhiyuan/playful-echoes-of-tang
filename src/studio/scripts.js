@@ -3,6 +3,7 @@
 // trailer.cuts=[[片内时刻, 秒, 朗诵句序号?], …]；hook 用一句话把人留下
 export default {
   c1_lushan: {
+    music: 'lushan',
     hook: ['一座山在冒紫烟。一条河从天上掉下来。二十五岁的李白站在山下，说：三千尺。他没有量过。', 'A mountain is smoking violet. A river is falling out of the sky. Li Bai is about twenty-five, standing at the foot of it, and he says: three thousand feet. He never measured it.'],
     groups: [
       { l: [0], gloss: [['香炉', '香炉峰。峰顶尖圆，常年有云气', 'Censer Peak, a summit wrapped in cloud'], ['生', '不是“有”烟，是烟长了出来', 'to grow, to be born'], ['紫烟', '日光穿过水汽，颜色发紫', 'violet haze: sunlight through mist']], say: ['香炉峰，因为像一只香炉。太阳一照，水汽发紫。别人写山上有雾，他写的是：香炉，点着了。', 'The peak is named after an incense burner. The sun touches the mist, and the mist turns violet. Others would say there was fog. He says someone lit the burner.'] },
@@ -14,6 +15,7 @@ export default {
     trailer: { hook: ['一条河，从天上掉了下来', 'A river fell out of the sky'], cuts: [[9.6, 2.6], [14.6, 2.6], [18.4, 3.2, 2], [28.9, 1.8], [33.2, 3], [36.6, 4.4, 3]], bed: 26.4 },
   },
   c2_yuexia: {
+    music: 'changan', dark: 1,
     hook: ['一个人喝酒，摆了两只杯子。没有人来。于是他抬起头，请了月亮。', 'A man sits down to drink alone, and puts out two cups. Nobody comes. So he looks up, and invites the moon.'],
     groups: [
       { l: [0, 1], gloss: [['一壶', '酒是有的', 'wine: one jar'], ['独酌', '自己倒，自己喝', 'to pour for oneself'], ['相亲', '亲近的人', 'someone close']], say: ['有花，有酒。什么都齐了，就差一个人。', 'Flowers, wine. Everything is ready, except company.'] },
@@ -28,6 +30,7 @@ export default {
     trailer: { hook: ['一个人喝酒，为什么摆两只杯子？', 'One man drinking. Why two cups?'], cuts: [[3, 2.6], [13.2, 3, 2], [18.4, 2.8, 3], [39.2, 3], [43.2, 3.4, 9], [58.6, 3.4]], bed: 36 },
   },
   c3_luzhai: {
+    music: 'wangchuan',
     hook: ['二十个字。没有人，有声音。没有太阳，有光。', 'Twenty syllables. There is nobody, but there is a voice. There is no sun, but there is light.'],
     groups: [
       { l: [0], gloss: [['空山', '不是没有东西，是静', 'an empty, quiet hill'], ['不见', '没看见，不等于没有', 'not seen, which is not “not there”']], say: ['先说清楚：山是空的，看不见人。注意，是看不见。他没有说没有。', 'First: the hill is empty, and nobody is in sight. In sight. He does not say there is nobody.'] },
@@ -39,6 +42,7 @@ export default {
     trailer: { hook: ['没有人。你听。', 'Nobody here. Listen.'], cuts: [[6.5, 3, 0], [17, 3.2, 1], [25, 3], [28.4, 3.4, 2], [36, 3.4, 3], [42, 2.4]], bed: 23.4 },
   },
   c4_jiangjinjiu: {
+    music: 'songshan', dark: 1,
     hook: ['这是中国诗里最响的一场酒局。主人说：没钱了。客人说：把你的马卖了。', 'This is the loudest drinking party in Chinese poetry. The host says: we are out of money. The guest says: sell your horse.'],
     groups: [
       { l: [0, 1], gloss: [['君不见', '“你没看见吗”，开口就喊', 'Can’t you see?! A shout'], ['天上来', '黄河从天上来', 'down from heaven'], ['不复回', '一去不回', 'never to return']], say: ['一开口，先扔出一条黄河。从天上来，到海里去，不回头。', 'He opens by throwing a whole river at you. Down from heaven, out to sea, and never back.'] },
@@ -53,6 +57,7 @@ export default {
     trailer: { hook: ['没钱了。那就卖马。', 'Out of money? Sell the horse.'], cuts: [[5.4, 3.2, 0], [20, 2.4], [32.4, 3, 6], [47.6, 2.2, 10], [51, 2.2, 11], [92.6, 2.6, 22], [102.6, 4.6]], bed: 83.6 },
   },
   c5_chunwang: {
+    music: 'ruin',
     hook: ['春天来了，长安城里草长得很好。因为没有人了。', 'Spring has come to the capital, and the grass is growing beautifully. That is because the people are gone.'],
     groups: [
       { l: [0, 1], gloss: [['国', '国都，长安', 'the capital; the state'], ['破', '被攻破', 'broken, fallen'], ['草木深', '草长得很深，说明没人', 'deep grass: no one left to walk on it']], say: ['国破了，山河没有破。春天照样来。“深”字最轻，也最狠：街上的草长深了，就是说，人没有了。', 'The state is broken; the hills are not. Spring turns up on schedule. The quietest word is the cruellest one. The grass is deep, because nobody is left to walk on it.'] },
@@ -64,6 +69,7 @@ export default {
     trailer: { hook: ['长安的草，为什么长得这么深？', 'Why is the grass so deep in Chang’an?'], cuts: [[8, 3, 0], [14.6, 2.6], [20, 2.8, 2], [31.8, 2.8], [38, 3.2, 5], [50, 3.6, 7]], bed: 25 },
   },
   c6_baidi: {
+    music: 'gorge',
     hook: ['五十九岁，流放路上，走到一半，有人追上来说：你被赦免了。你会怎么回家？', 'You are fifty-nine, and on your way into exile. Halfway there, someone catches up with you. You are pardoned. How fast do you go home?'],
     groups: [
       { l: [0], gloss: [['朝', '早晨', 'at dawn'], ['辞', '告别', 'to take leave of'], ['彩云间', '白帝城地势高，像在云里', 'among bright clouds: the town stands high']], say: ['早上出发，回头一看，白帝城在彩色的云里。昨天来的时候，大概不是这个颜色。', 'He leaves at dawn and looks back. The town is up among coloured clouds. I doubt they were that colour when he arrived.'] },
@@ -75,6 +81,7 @@ export default {
     trailer: { hook: ['流放到一半，忽然自由了', 'Halfway into exile, suddenly free'], cuts: [[5.2, 3, 0], [10, 2.8, 1], [15, 2.6], [20.8, 3.2, 3], [26.2, 3.8], [33, 2.8]], bed: 16.4 },
   },
   c7_wenyue: {
+    music: 'ending', dark: 1,
     hook: ['一千两百多年前，有人停下酒杯，问了月亮一个问题。你今天晚上，也可以问。', 'More than twelve hundred years ago, a man put down his cup, and asked the moon a question. You could ask it tonight.'],
     groups: [
       { l: [0, 1], gloss: [['几时', '什么时候', 'since when'], ['停杯', '放下酒杯', 'to set down the cup'], ['一问之', '问它一问', 'just ask it']], say: ['月亮，是从什么时候开始有的？他为了这个，停下了酒。对他来说，这很严重。', 'How long has there been a moon? To ask this, he stops drinking. For him, that is serious.'] },
@@ -87,5 +94,31 @@ export default {
     fact: ['题目下面有李白自己写的一行小字：故人贾淳令予问之。意思是，老朋友贾淳让我问的。贾淳是谁，没有人知道。', 'Under the title Li Bai left a note: my old friend Jia Chun told me to ask. Who Jia Chun was, nobody knows.'],
     lie: ['所以，这个问题不是李白想出来的。是一个没有留下别的痕迹的人。', 'So the question was not Li Bai’s. It came from someone who left no other trace at all.'],
     trailer: { hook: ['今晚的月亮，照过李白', 'Tonight’s moon once shone on Li Bai'], cuts: [[14, 3, 1], [28.4, 2.6], [38.4, 2.8], [63, 3.2, 10], [68, 3.4, 11], [83.4, 4.6]], bed: 81.6 },
+  },
+  x_huixiang: {
+    music: 'title',
+    hook: ['他三十多岁离开家，八十六岁回来。村里第一个跟他说话的，是个孩子。孩子问：客人，你从哪儿来？', 'He left home as a young man, and came back at eighty-six. The first person in the village to speak to him was a child. The child asked: sir, where are you from?'],
+    groups: [
+      { l: [0], gloss: [['少小', '年轻的时候', 'when young'], ['老大', '年纪大了，不是排行第一', 'grown old'], ['回', '回来', 'to come back']], say: ['七个字，一辈子过去了。走的时候年轻，回来的时候老了。中间的事，他一个字都没提。', 'Seven syllables, and a whole life has gone by. Young when he left, old when he came back. He does not say one word about what happened in between.'] },
+      { l: [1], gloss: [['乡音', '家乡的口音', 'the accent of home'], ['无改', '没有变', 'unchanged'], ['鬓毛', '耳朵边上的头发', 'hair at the temples'], ['衰', '稀疏，旧读“崔”', 'thinned']], say: ['他检查了一遍自己。口音，还在。头发，不多了。这就是他带回来的全部行李。', 'He checks what is left. The accent: still there. The hair: not much. That is all the luggage he brought home.'] },
+      { l: [2], gloss: [['儿童', '村里的孩子', 'the village children'], ['相见', '见了面', 'to meet'], ['不相识', '不认识', 'do not know me']], say: ['孩子们看见他了。看了一会儿，不认识。这很公平。他走的时候，这些孩子的爷爷，可能也还是孩子。', 'The children see him. They look for a while. They do not know him. Fair enough. When he left, their grandfathers may have been children too.'] },
+      { l: [3], gloss: [['笑问', '笑着问', 'to ask, smiling'], ['客', '客人，外乡人', 'a guest, a stranger'], ['何处', '什么地方', 'what place']], say: ['最要紧的是这个“客”字。孩子很有礼貌，一点恶意都没有。就这一声客人，他才知道，自己真的离开过。', 'The word that matters is guest. The child is polite, and means no harm at all. But it takes that one word to tell him how long he has been away.'] },
+    ],
+    fact: ['贺知章在天宝三载，也就是公元七四四年，辞官还乡，那年八十六岁。回去不久，他就去世了。这首诗原本有两首，这是第一首。', 'He Zhizhang resigned and went home in the year 744, at eighty-six. He died not long afterwards. There are two poems under this title; this is the first.'],
+    lie: ['诗里没有写他怎么回答。水里的那个倒影，是我们加的。', 'The poem does not tell us what he answered. The reflection in the water is our own addition.'],
+    trailer: { hook: ['孩子问他：客人从哪儿来？', '“Where are you from, sir?”'], cuts: [[3, 2.8], [8.2, 3.4, 0], [15, 2.4], [22.6, 3.2, 2], [29.6, 3.6, 3], [40.4, 3]], bed: 19.6 },
+  },
+  x_weicheng: {
+    music: 'wangchuan',
+    hook: ['两个朋友喝最后一杯酒。喝完，一个人回家，一个人去沙漠。', 'Two friends are having one last cup. After it, one of them goes home, and the other goes into the desert.'],
+    groups: [
+      { l: [0], gloss: [['渭城', '长安西边，送人常送到这里', 'just west of the capital, where people said goodbye'], ['朝雨', '早晨的雨', 'morning rain'], ['浥', '打湿，读作“意”', 'to dampen']], say: ['早上下了一点雨，不大，刚好把路上的土压住。这是个出门的好天气。可惜了。', 'A little rain in the morning, just enough to settle the dust on the road. Perfect weather for a journey. What a pity.'] },
+      { l: [1], gloss: [['客舍', '旅店', 'an inn'], ['青青', '很绿很绿', 'green upon green'], ['柳', '跟“留”字声音相近，古人折柳送别', 'willow, which sounds like “stay”']], say: ['旅店旁边，柳树洗得干干净净。柳，听上去像“留”。他没有说留下来。他只是告诉你，柳树很绿。', 'By the inn, the willows have been washed clean. In Chinese, willow sounds like stay. He never says stay. He only mentions that the willows are very green.'] },
+      { l: [2], gloss: [['劝君', '请你', 'I urge you'], ['更尽', '再喝完', 'finish one more'], ['一杯', '就一杯', 'just one cup']], say: ['然后他说，再喝一杯吧。这个“更”字说明，前面已经喝了不少。该说的都说完了，只好倒酒。', 'Then he says: have one more. One more, so there have been others. Everything there was to say has been said. So he pours.'] },
+      { l: [3], gloss: [['阳关', '在今天的敦煌西南', 'a frontier pass near Dunhuang'], ['故人', '老朋友', 'an old friend']], say: ['出了阳关，就没有熟人了。阳关离这里，还有三千多里。他已经替朋友，把那边的孤单想了一遍。', 'Beyond Yang Pass there will be nobody you know. The pass is weeks and weeks away. He has already gone ahead, in his mind, and felt the loneliness for his friend.'] },
+    ],
+    fact: ['这首诗在唐朝就被谱成曲子，送别的时候反复地唱，叫《阳关三叠》。元二，姓元，排行第二，名字没有留下来。他要去的安西，在今天的新疆库车一带。', 'It was set to music in the Tang, and sung again and again at partings, as Three Refrains on Yang Pass. We do not know Yuan Er’s given name. Anxi, where he was going, was near today’s Kucha in Xinjiang.'],
+    lie: ['元二后来有没有回来，史书没有写。片子最后那片柳叶，是我们放进去的。', 'History does not say whether Yuan Er ever came back. The willow leaf at the end is ours.'],
+    trailer: { hook: ['再喝一杯吧', 'One more cup'], cuts: [[2.6, 2.8], [15, 3, 1], [20.6, 2.4], [22.8, 3.4, 2], [28, 2.2], [32.8, 4.2, 3], [44, 2.4]], bed: 30.2 },
   },
 };

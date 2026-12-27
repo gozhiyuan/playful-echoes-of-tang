@@ -30,7 +30,7 @@ def synth(t,en,last,first):
     e,x=best;x=x/np.sqrt((x[abs(x)>.01]**2).mean())*.1;return x*(.88 if last else 1.04 if first else .97),e
 def story(id,sc):
     os.makedirs(PUB+'/studio',exist_ok=True)
-    for en in(0,1):
+    for en in((1,) if '--en' in sys.argv else (0,1)):
         P=[];t=.05;C={};bad=[]
         for k,txt in [('hook',sc['hook'])]+[(f'g{i}',g['say']) for i,g in enumerate(sc['groups'])]+[('fact',sc['fact']),('lie',sc['lie'])]:
             at=t;S=sents(txt[en],en);tm=[]
