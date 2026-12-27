@@ -10,7 +10,7 @@ export const PAGES = {
     P('stage', [-4.4, 3.4], 'p_aiwangsun', 'po'), P('canal', [2.4, 3], 'p_aijiangtou', 'po'), P('wangwei', [-2.6, 3], 'p_hukou', 'po'), P('gate', [4, 3], 'p_xiangji', 'po')],
   wangchuan: [P('bridge', [2.8, 2.2], 'p_songzhiwen'), P('lake', [2.4, -2], 'p_hongdou'), P('deep', [2.2, 2.4], 'p_mojiejing'), P('pine', [-2, 2.2], 'p_chacheng')],
   songshan: [P('gate', [-3, -2.4], 'p_touhu'), P('furnace', [2.6, 2.2], 'p_jinjian'), P('cliffpine', [2.2, -1.8], 'p_shaolin'), P('horse', [-2.4, 3], 'p_gaoshi')],
-  gorge: [P('start', [2.6, 2.4], 'p_yongan'), P('pier', [-2.4, -1.6], 'p_yanyu'), P('libai', [-2.6, 2.2], 'p_zhuzhi'), P('night', [2.8, 1.8], 'p_xuanguan')],
+  gorge: [P('start', [2.6, 2.4], 'p_yongan'), P('pier', [-2.4, -1.6], 'p_yanyu'), P('boatman', [2.6, -2.2], 'p_zhuzhi'), P('night', [2.8, 1.8], 'p_xuanguan')],
   caishi: [P('start', [-2.6, -2.4], 'p_yuyunwen'), P('path', [2.4, 1.6], 'p_yuanhong'), P('snowpine', [2.2, 1.8], 'p_ranxi'), P('river', [-3, 2.8], 'p_yuejin')],
 };
 /** 某场景（含 variant）能拾的序号 */
