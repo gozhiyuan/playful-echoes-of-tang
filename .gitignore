@@ -2,3 +2,4 @@ node_modules
 dist
 out
 tools/audio/out
+__pycache__
