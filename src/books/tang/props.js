@@ -10,12 +10,12 @@ const page = (T, N, w, h, draw, { bg = '#efe4c8', k = 700, flat = true, curl = 0
 const vtext = (x, s, cx, y0, f, d, col = 'rgba(38,30,26,.92)', font = FONT.brush) => { x.font = `${f}px ${font}`; x.fillStyle = col; [...s].forEach((c, i) => x.fillText(c, cx, y0 + i * d)); };
 const lines = (x, w, h, n, col = 'rgba(38,30,26,.8)', r = 5) => { x.strokeStyle = col; x.lineCap = 'round'; for (let i = 0; i < n; i++) { const cx = w * (1 - (i + .8) / (n + .6)); let y = h * .1; const e = h * (i === n - 1 ? .5 : .88); while (y < e) { const L = h * (.02 + ((i * 7 + y | 0) % r) * .008); x.lineWidth = w * .016; x.beginPath(); x.moveTo(cx - w * .02, y); x.lineTo(cx + w * .02, y + L * .3); x.moveTo(cx, y); x.lineTo(cx + w * .008, y + L); x.stroke(); y += L + h * .025; } } };
 // 第一人称的手：羽绒服袖口 + 右手，拿着 tool。原点在工具尖端，手臂伸向 +z（朝玩家）
-const myHand = (T, N, tool) => {
+const myHand = (T, N, tool, c1 = '#c4ccd2', c2 = '#d3dadf', c3 = '#9aa6b0') => {
   const S = '#e6b795', P = [], seg = (a, b, r0, r1) => { const A = new T.Vector3(...a), B = new T.Vector3(...b), d = B.clone().sub(A), g = new T.CylinderGeometry(r1, r0, d.length(), 10).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize())).translate((A.x + B.x) / 2, (A.y + B.y) / 2, (A.z + B.z) / 2); P.push([g, S], [ball(T, r0).translate(...a), S], [ball(T, r1).translate(...b), S]); };
   P.push([ball(T, .037, 1.05, .62, 1.25).rotateX(-.35).translate(.012, .083, .092), S]);
   for (let i = 0; i < 4; i++) { const u = (i - 1.2) * .0165 + .012; seg([u, .093, .062], [u * .8, .088 - i * .004, .024 + i * .008], .0095, .0088); seg([u * .8, .088 - i * .004, .024 + i * .008], [u * .45, .055 - i * .001, .014 + i * .012], .0088, .0068); }
   seg([-.022, .078, .088], [-.026, .064, .05], .0125, .0105); seg([-.026, .064, .05], [-.007, .05, .022], .0102, .008); seg([.013, .087, .115], [.022, .102, .17], .024, .025);
-  for (let i = 0; i < 4; i++) P.push([ball(T, .05 + i * .006, 1, .92, .62).rotateX(-.3).translate(.024 + i * .006, .108 + i * .017, .19 + i * .052), i % 2 ? '#c4ccd2' : '#d3dadf']); P.push([new T.TorusGeometry(.034, .011, 8, 18).rotateX(-.3).translate(.022, .1, .162), '#9aa6b0'], ...tool); return mesh(T, N, P, { line: .55 });
+  for (let i = 0; i < 4; i++) P.push([ball(T, .05 + i * .006, 1, .92, .62).rotateX(-.3).translate(.024 + i * .006, .108 + i * .017, .19 + i * .052), i % 2 ? c1 : c2]); P.push([new T.TorusGeometry(.034, .011, 8, 18).rotateX(-.3).translate(.022, .1, .162), c3], ...tool); return mesh(T, N, P, { line: .55 });
 };
 const tilt = (g, y) => g.translate(0, y, 0).rotateX(.42).rotateZ(-.12);
 // 纸灯：竹骨、暖光，一面写字（单字最后一笔戳破，漏一点光）
@@ -77,6 +77,7 @@ const P = {
   // ---- 序章：我的手（第一人称特写） ----
   hand_brush: (T, N) => myHand(T, N, [[tilt(cy(T, .0065, .0065, .2), .13), '#b98b56'], [tilt(cy(T, .011, .003, .04), .018), '#efe6d6']]),
   hand_tweezers: (T, N) => myHand(T, N, [-1, 1].map((q) => [cy(T, .0045, .0016, .13, 6).rotateZ(q * .05).translate(q * .004, .064, 0).rotateX(.42), '#c9cdcd'])),
+  hand_tweezers_z: (T, N) => myHand(T, N, [-1, 1].map((q) => [cy(T, .0045, .0016, .13, 6).rotateZ(q * .05).translate(q * .004, .064, 0).rotateX(.42), '#c9cdcd']), '#b5654a', '#c4765a', '#d8d4cc'),
   hand_pen: (T, N) => myHand(T, N, [[tilt(cy(T, .0058, .0062, .13), .088), '#23211f'], [tilt(cy(T, .004, .0012, .022), .011), '#d9b458']]),
   hand_bone: (T, N) => myHand(T, N, [[tilt(bx(T, .022, .16, .005), .08), '#ece2c8']]),
   // ---- 庐山 ----
@@ -88,6 +89,9 @@ const P = {
   shoes: (T, N) => { const g = new T.Group(); for (const q of [-1, 1]) { const o = P.shoe(T, N); o.position.set(q * .07, 0, q * .03); o.rotation.y = q * .12; g.add(o); } return g; },
   iou: (T, N) => page(T, N, .44, .56, (x, w, h) => { x.strokeStyle = '#c9b88e'; x.strokeRect(6, 6, w - 12, h - 12); vtext(x, '欠酒三壶', w * .8, h * .16, w * .2, h * .2); vtext(x, '来日还以金樽', w * .5, h * .12, w * .15, h * .145); vtext(x, '李白', w * .2, h * .55, w * .22, h * .23); }, { flat: false, curl: .02, bg: '#efe6cf' }),
   teapaper: (T, N) => page(T, N, .2, .27, () => { }, { curl: .006, bg: '#d9c39a' }),
+  // 胡饼炉：泥炉、炉口火光、背板（信贴在背板上）、案板
+  stove: (T, N) => { const g = new T.Group(); g.add(mesh(T, N, [[cy(T, .34, .42, .8, 16).translate(0, .4, 0), '#b98a62'], [new T.TorusGeometry(.27, .07, 8, 20).rotateX(Math.PI / 2).translate(0, .8, 0), '#a87850'], [bx(T, .95, .95, .04).translate(0, 1.35, -.42), '#7d5a40'], [bx(T, .06, 1.9, .06).translate(-.46, .95, -.42), '#5f4230'], [bx(T, .06, 1.9, .06).translate(.46, .95, -.42), '#5f4230'], [bx(T, .8, .05, .5).translate(.92, .72, 0), '#a9805a'], ...[[.6, -.2], [1.24, -.2], [.6, .2], [1.24, .2]].map(([x, z]) => [bx(T, .05, .72, .05).translate(x, .36, z), '#7d5a40']), ...[[.78, -.08], [1.0, .1], [1.12, -.12]].map(([x, z]) => [cy(T, .1, .11, .03, 14).translate(x, .76, z), '#e2b878'])])); g.add(mesh(T, N, [[cy(T, .22, .22, .02, 16).translate(0, .8, 0), '#ff9a4a']], { emissive: .9, line: 0 })); return g; },
+  granny_letter_up: (T, N) => page(T, N, .2, .27, (x, w, h) => lines(x, w, h, 5), { curl: .01, flat: false, bg: '#c4a873' }),
   granny_letter: (T, N) => page(T, N, .2, .27, (x, w, h) => lines(x, w, h, 5), { curl: .006, bg: '#d9c39a' }),
   firewood: (T, N) => mesh(T, N, [...Array.from({ length: 11 }, (_, i) => [cy(T, .028, .024, .62, 6).rotateZ(Math.PI / 2 + (i % 3 - 1) * .05).translate((i % 3) * .02, (i / 4 | 0) * .05, (i % 4 - 1.5) * .055), i % 2 ? '#8a6a4c' : '#735640']), ...[-.16, .18].map((x) => [new T.TorusGeometry(.12, .01, 5, 14).rotateY(Math.PI / 2).translate(x, .05, 0), '#c9ab6b'])]),
   // ---- 长安 ----
@@ -117,5 +121,7 @@ const P = {
   wjug: (T, N) => mesh(T, N, [[new T.LatheGeometry([[0, 0], [.055, 0], [.09, .05], [.095, .1], [.06, .165], [.03, .185], [.03, .22], [.042, .235]].map(([x, y]) => new T.Vector2(x, y)), 16).translate(0, -.1, 0), '#7d6a55'], [new T.SphereGeometry(.036, 10, 6).scale(1, .5, 1).translate(0, .14, 0), '#c9b48c'], [new T.TorusGeometry(.036, .008, 6, 14).rotateX(Math.PI / 2).translate(0, .1, 0), '#c23a2c'], [new T.TorusGeometry(.02, .006, 5, 10).translate(.012, .085, .045), '#c23a2c'], [new T.BoxGeometry(.007, .07, .007).rotateZ(.2).translate(-.012, .055, .058), '#c23a2c']]),
   phone_on: (T, N) => { const g = new T.Group(); g.add(mesh(T, N, [[new T.BoxGeometry(.082, .012, .165), '#22252b']])); const s = new T.Mesh(new T.PlaneGeometry(.072, .15).rotateX(-Math.PI / 2).translate(0, .0068, 0), new T.MeshBasicMaterial({ color: '#dfeaf6' })); g.add(s); return g; },
   phone_off: (T, N) => mesh(T, N, [[new T.BoxGeometry(.082, .012, .165), '#22252b'], [new T.BoxGeometry(.072, .002, .15).translate(0, .006, 0), '#0c0d10']]),
+  bookbox: (T, N) => mesh(T, N, [[bx(T, .36, .44, .22).translate(0, -.14, -.12), '#7a583c'], [bx(T, .4, .03, .26).translate(0, .1, -.12), '#8c6747'], [bx(T, .4, .03, .26).translate(0, -.37, -.12), '#5d4230'], ...[-.12, .12].map((x) => [bx(T, .035, .5, .235).translate(x, -.13, -.12), '#3f4d63']), [bx(T, .1, .14, .01).translate(0, -.12, -.235), '#efe4c8']]),
+  note_up: (T, N) => mesh(T, N, [[bx(T, .1, .085, .003), '#f2dc8a'], ...[-.018, .002, .022].map((y, i) => [bx(T, i ? .07 : .045, .005, .001).translate(i ? 0 : -.012, y, .002), '#3b3a40'])]),
 };
 export default P;

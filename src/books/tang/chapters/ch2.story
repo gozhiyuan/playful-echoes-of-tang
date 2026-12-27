@@ -107,7 +107,7 @@
 @cam xiaoman~laoru mid
 小满: 不买别挡灯。
 @goto laoru xm_far &
-@goto xiaoman xm_lampf face=badlamp
+@goto xiaoman xm_lampk face=badlamp
 @cam badlamp near
 @act xiaoman push 1.4 at=badlamp &
 @wait 400
@@ -144,7 +144,7 @@
 @prop pen to me/R 260 arc=.03
 @prop badlamp at xm_lamp model=lamp_wrong
 @goto me xm_lampf face=badlamp
-@goto xiaoman xm_lampf+.75,0,.1 face=badlamp &
+@goto xiaoman xm_lampk face=badlamp &
 @cam badlamp near
 @act me push hold at=badlamp &
 @wait 500
@@ -155,8 +155,8 @@
 : 天下太平。
 @rest me
 @prop pen off
-@goto xiaoman xm_lampf+.4,0,.25 face=badlamp
-@cam xiaoman side
+@goto xiaoman badlamp d=.55
+@cam xiaoman near
 : 她凑过去，鼻尖都要碰到墨了。
 @face xiaoman me
 @face me xiaoman
@@ -171,7 +171,7 @@
 @prop paper at xm_paper model=word_blank
 @prop box at xm_paper+0,-.42,0 model=stool scale=1.25
 @pose xiaoman write
-@cam xiaoman mid
+@cam xm_paper mid
 ? 人
   @set xiaoman_word '人'
   @call ch2_xm_guide
@@ -235,6 +235,7 @@
 ## ch2_xm_guide
 @cam xiaoman~me hands
 @goto me xm_guide now face=xm_paper
+@cam xm_paper mid
 @act me pat hold at=xiaoman &
 @wait 900
 @sfx brush
@@ -294,10 +295,13 @@
 @set c2_sign true
 @wait 500
 @prop fee to me/R 320 arc=.03 &
-@act me take &
+@act me take 5 hold &
 小满: 这个给你。不是送的，是学费。
+@cam me hands
+@prop fee to me+0,1.1,.5 300 arc=.03
 : 一盏小灯，上面是她刚写的“{word}”。最后一笔戳破了纸，漏出一点光。
 @prop fee off
+@rest me
 @bond xiaoman 5
 @codex a_xiaoman
 @cam free
@@ -431,7 +435,7 @@
 @act me point at=xiaoman &
 我: 那边卖灯的小姑娘……
 石生: 小满？又说是灯响吧。
-@act shisheng pickup at=market &
+@act shisheng take 1 at=stove &
 @wait 700
 @prop bing at shisheng/R model=leafbread
 : 他拣了最大的一个，拿干荷叶包了。
@@ -451,8 +455,9 @@
 > 断了一截。
 @if flag.granny_letter
 : 炉子上方，端端正正贴着一张发黄的包茶纸。
-@cam market near
+@cam sh_letter near
 : 那上面是我的字。对我来说，墨还没干透几天。
+@cam shisheng~me near
 我: 这信……
 石生: 我娘的！十八年啦。这字缺胳膊少腿的，我找了三个先生，凑一块儿才认全。
 @if flag.granny_letter=='said'
@@ -509,6 +514,8 @@
 @act shisheng startle &
 @cam shisheng close
 : 他手里的面停住了。
+@goto shisheng me d=1.1 &
+@cam shisheng~me near
 石生: 你见过我娘？什么时候？
 > 前天。十八年前。
 我: ……有些年头了。
@@ -516,7 +523,8 @@
 石生: 前年托人去问，说茶寮早没了。墙还在，墙上糊着张纸，字都叫雨洗没了。
 @wait 600
 @cam shisheng side
-@act shisheng throw at=market+0,0,-1 &
+@face shisheng stove
+@act shisheng throw at=stove &
 @wait 600
 @fx dust shisheng+0,.9,.6
 @sfx step_wood
@@ -583,12 +591,15 @@
 @act hezhizhang dust 1.6 &
 @cam hezhizhang hands
 : 老头在腰里摸了半天。
-@prop turtle at hezhizhang/R scale=1.4
-@cam huji~hezhizhang hands
-@act hezhizhang give at=huji &
+@goto huji hezhizhang d=.95 now
+@prop turtle at hezhizhang/R scale=1.6
+@act hezhizhang give 3 at=huji &
+@wait 420
+@cam turtle near
 @fx gold turtle .5
 @sfx clink
 贺知章: 押这个！
+@cam huji~hezhizhang near
 @act huji take at=hezhizhang &
 @wait 450
 @prop turtle to huji/R 260 arc=.03
@@ -615,9 +626,11 @@
 @act hezhizhang point at=libai &
 贺知章: 找他？你坐着他脚呢。
 @act me startle &
+@act libai shake .8 &
 @cam libai full
 @wait 900
 : 桌子底下伸出一双靴子。靴子的主人枕着酒坛，睡得很香。
+@cam hezhizhang~me mid
 贺知章: 我们俩说好了，[[谁先倒谁请客|d_yinzhong]]。他倒是倒了，也没钱。
 贺知章: 这样，咱们斗一场诗。谁输了，谁把他扛回家。
 ? “您多大年纪了？”
@@ -677,7 +690,7 @@
 ## ch2_reunion
 @goto me libai d=.8
 @cam libai~me near
-@act me crouch 5 at=libai &
+@pose me crouch
 @wait 500
 @act libai shake .7 &
 : 我蹲下来，推了推他的肩膀。
@@ -1240,10 +1253,12 @@
 @fade clear 700
 @cam lantern low
 灯客: 要点了要点了！别挤！
-@cam me mid
-@goto xiaoman me run d=1.1 &
+@cam xiaoman near
 @act xiaoman wave &
 小满: 师父！这儿！
+@goto me tw_me now face=xiaoman
+@cam me wide
+@goto xiaoman me run d=1.1
 : 小满从人缝里钻出来，怀里抱着一盏灯，裹得很严。
 @cam xiaoman~me near
 小满: 我问过了，最底下那层缺一盏，工匠说随便谁挂。
@@ -1274,8 +1289,9 @@
   @heart qi 1
 @set c2_hung true
 @bond xiaoman 4
+@goto xiaoman tw_hangk now face=tw_hang
 @cam tw_hang mid
-@goto xiaoman tw_hangk face=tw_hang
+@wait 400
 @act xiaoman pointup 1.6 at=tw_hang &
 @wait 700
 @prop mylamp to tw_hang 500 arc=.1
@@ -1285,6 +1301,7 @@
 @goto me tw_me face=tw_hang &
 @goto xiaoman tw_xm face=tw_hang &
 @music none
+@cam lantern wide
 : 鼓敲了一声。
 @sfx drum
 @wait 1400
@@ -1305,20 +1322,24 @@
 @fx gold tw_hang 1.2
 : 最先亮的，是左边数第三个。
 @wait 700
-@act xiaoman cheer 2 at=lantern+0,0,-1 &
-@cam xiaoman close
+@act xiaoman cheer 2 at=tw_hang &
+@cam xiaoman near
 : 小满张着嘴。灯火在她眼睛里，一层一层地亮上去。
 小满: 师父。我的字亮了。
 @wait 900
-@goto libai me+1,0,.2 face=tw_hang &
+@goto libai me+-1.05,0,.15 now face=tw_hang
 @cam libai near
 @act libai pointup 1.6 &
 李白: 疑是银河……
+@face libai me
+@face me libai
 @cam libai~me near
 我: 换一句。这句用过了。
 李白|laugh: 我自己的，用两回怎么了！
 @novel 上元的最后一夜，灯楼点起来了。五万盏灯，从底下往上亮。最底下左边数第三盏，写着一个“{word}”，最后一笔戳破了纸。皇帝在宫墙上看，百官在楼上看，八十五岁的贺知章骑在栏杆上看。没有人知道哪盏灯是谁写的。小满说，师父，我的字亮了。我说嗯。我摸了摸手机，没有拿出来。后来我觉得这样也对。
 @illus shot
+@goto hezhizhang me+1.4,0,-2.6 now face=me
+@cam hezhizhang near
 @act hezhizhang beckon &
 贺知章: 转起来了！胡旋台转起来了！快快快，扶我一把！
 @prop mylamp off
@@ -1388,7 +1409,7 @@
   @set c2_dancer 'me'
 ? 把李白推上去
   @goto me libai d=.8
-  @cam me~libai near
+  @cam me~libai mid
   @act me push &
   @wait 600
   @goto libai stage_d face=huji &
@@ -1400,9 +1421,11 @@
   @cam stage_c wide
   @prop boot at libai+0,.3,.2
   @wait 1200
-  @prop boot to stage_f+1.5,.05,-2.5 1100 arc=2.6 &
+  @prop boot to stage_f+-.6,.05,1.4 1100 arc=2.6 &
   : 他居然会。袖子甩开，像一只大鸟，转到第七圈，靴子飞了出去。
-  @fx dust stage_f+1.5,.05,-2.5
+  @cam stage_f wide
+  @wait 500
+  @fx dust boot
   灯客: 哎哟！
   @pose libai idle
   @act libai laugh 2 &
@@ -1459,12 +1482,21 @@
 @codex a_sangeng
 @sfx crowd
 @shake
+@fade paper 500
+@set c2_curfew true
+@goto hezhizhang stage_h now face=me
+@goto me stage_f+-1.6,0,-1.2 now face=hezhizhang
+@goto huji stage_c+1.2,0,-1.2 now
+@goto libai stage_x+-2.2,0,-3 now face=drum
+@hide xiaoman
+@fade clear 700
 @prop mess1 at stage_f+1.2,.02,.8 model=shoe rot=50
 @prop mess2 at stage_f+-1.4,.02,1.1 model=fan
 @prop mess3 at stage_f+.2,.06,1.7 model=lamp_ rot=30
 @cam stage_f wide
 : 刚才还挤不动的街，一下子全是空的。只剩下满地的鞋，扇子，和踩扁的灯。
-@goto hezhizhang me d=1.4 &
+@goto hezhizhang me d=1.4 now
+@face me hezhizhang
 @cam hezhizhang~me mid
 @act hezhizhang beckon &
 贺知章: 贾小友！他归你了，说好的！家在前头那个坊，花多的院子就是！
@@ -1489,6 +1521,7 @@
 @goto hezhizhang drum &
 @cam hezhizhang back
 @set c2_drum true
+@show xiaoman xiaoman
 @wait 900
 @cam xiaoman wide
 : 整条街只剩一个摊子还亮着。
@@ -1530,8 +1563,9 @@
 @bond xiaoman 4
 @act xiaoman wave at=me
 @goto xiaoman xm_home &
+@wait 700
 @cam xiaoman back
-@wait 1400
+@wait 1000
 : 她提着那串灯走了。巷子很黑，她走过的地方是亮的。
 @prop lamps off
 @hide xiaoman
@@ -1569,12 +1603,21 @@
 @act libai cough &
 李白|drunk: 我站起来了吗？
 ? 背上他
-  @pose libai idle
-  @act libai stumble &
-  @act me hug at=libai &
-  @wait 700
-  > 贺监说得对。真沉。
   @prop jar off
+  @fade black 350
+  @goto me cg_me now
+  @ride libai me .85 .3
+  @cam me~cg_wh near
+  @fade clear 400
+  @act me stumble &
+  @emote me 汗
+  > 贺监说得对。真沉。
+  @goto me cg_wh &
+  @wait 1200
+  @fade black 350
+  @ride libai none
+  @goto libai me d=.9 now
+  @fade clear 250 &
 ? 先歇口气
   我: 你先醒醒酒，我看看路。
   -> ch2_carry_wait
@@ -1592,11 +1635,10 @@
 
 ## ch2_caught
 @set c2_caught true
-@player alley2
-@show wuhou
-@warp wuhou alley2
-@goto wuhou me+0,0,2.4 now face=me
-@goto libai me+.8,0,-.2 now face=wuhou
+@goto me cg_me now
+@ride libai me .85 .3
+@show wuhou cg_wh
+@goto wuhou cg_wh now face=me
 @cam wuhou near
 @prop torch at wuhou/L model=torch
 @act wuhou scold at=me &
@@ -1609,11 +1651,12 @@
 > 律上说，有急病的不算犯夜。我修过那一卷。
 武侯: 什么病？
 李白|drunk: ……思乡……
-@goto libai wuhou d=.8
+@goto wuhou me d=.85
+@cam me~wuhou near
 @act libai cough &
-@fx breath libai+0,1.4,.4 2
+@fx breath me+0,1.6,.45 2
+@wait 400
 @act wuhou startle &
-@cam libai~wuhou near
 : 一股酒气喷了武侯一脸。
 武侯: 这叫思乡？
 ? “这是李翰林。”
@@ -1626,13 +1669,14 @@
 武侯: 口说无凭。叫他现作一首，作得出来，就是真的。
 @wait 500
 我: 太白，作诗。
-@cam libai mid
+@cam me near
 @act libai pointup 2 &
 李白|drunk: 嗯……你家……门槛……
 @wait 900
-@act libai stumble &
 李白|drunk: ……真高。
-@cam libai~wuhou mid
+@goto wuhou cg_wh face=me &
+@cam me~wuhou mid
+@fx leaf me 1.2
 @wait 1100
 : 夜风吹过去。两支火把都在等下一句。没有下一句了。
 武侯: 完了？
@@ -1653,13 +1697,20 @@
 -> ch2_home
 
 ## ch2_sneaked
+@goto me cg_me now
+@ride libai me .85 .3
+@cam me~cg_wh wide
+@goto me cg_wh+0,0,-3 &
 @wait 400
 : 最后一支火把拐过了街角。
 李白|drunk: 贾兄，刚才那只猫，走在前头给我们看路呢。
+@cam me near
 我: 你醒着？
 李白|drunk: 没有。
 我: 醒着你自己走。
 李白: 我睡着了。
+@act me stumble &
+@emote libai ♪
 > 我把他往上颠了颠。他在我背上哼起歌来，蜀地的调子。
 @bond libai 1
 @novel 长安的坊墙一道接一道，火把在墙外头走，我们在墙根底下走。他很沉，酒气热烘烘地喷在我脖子上，嘴里还哼着歌。有一回武侯离我们只有三步，他忽然不哼了，等人走远，又从断掉的地方接着哼。我这才知道他是醒着的。我没拆穿，接着背。
@@ -1667,6 +1718,7 @@
 
 ## ch2_home
 @fade black 900
+@ride libai none
 @set c2_home true
 @time night
 @warp libai garden_b
@@ -1793,7 +1845,7 @@
 @wait 900
 李白|sad: 他们[[叫我写花|d_qingping]]，我就写花。写人，就写人。写得真好，满屋子都夸。
 @pose libai idle
-@goto libai garden_b+-.7,0,-.8 face=peony
+@goto libai garden_b+.7,0,-.8 face=peony
 @cam libai side
 李白: 那天回来的路上，我经过一个水缸，往里头看了一眼。你猜我看见什么？
 我: 什么？
@@ -1839,7 +1891,7 @@
 @act me toast at=libai &
 李白: 喝。今天不写花，也不写人。
 @goto libai gd_open face=moon
-@cam libai low
+@cam gd_open low
 @act libai toast at=moon &
 : 他站起来，举起杯子，对着天上让了让，又低头对着地上让了让。
 @act libai toast at=libai+0,0,-2 &
@@ -1866,16 +1918,20 @@
 @fx breath note .5
 : 他写完，吹了吹墨，得意得很。我凑过去看。
 @pose me idle
-@goto me garden_b+.75,0,.35 face=note
+@goto me libai d=.85
+@face libai me
 @cam me~libai near
 我: “独酌无相亲”？
 李白: 怎么样？
 @act me point at=note &
 我: 我明明在这儿啊。
 @act libai shake &
+@cam libai near
 李白: 你不算。
+@cam me near
 @act me angry 1.6 at=libai &
 我: 我背了你半座城！
+@cam me~libai mid
 李白: 你是不会老的，写了没人信。人家要说，李白编的。
 @act libai pointup 1.6 &
 李白: 所以月亮，影子，和我。
@@ -1884,6 +1940,7 @@
 @cam libai close
 李白: 你是那个影子。
 @wait 900
+@cam me~libai near
 ? “那‘醒时同交欢’也有我一份？”
   我: 那“醒时同交欢”，也有我一份？
   李白: 有啊。下一句也有你一份。
@@ -1907,7 +1964,9 @@
 -> ch2_end
 
 ## ch2_end
+@cam garden wide
 @wait 500
+@cam libai near
 李白: 贾兄。
 我: 嗯。
 李白: 下回别隔十八年。
@@ -1928,7 +1987,7 @@
 @wait 1200
 @sfx cat
 @goto cat gd_table+.55,.02,0 now face=me
-@cam cat near
+@cam gd_table near
 : 墨团坐在石桌上，回头看我。
 @cam garden wide
 : 月光从石阶上漫过来，太白了。

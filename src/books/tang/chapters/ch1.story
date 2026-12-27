@@ -51,11 +51,13 @@
 @cam cat near
 @emote cat ？ 1100
 @wait 900
-@cam me~cat near
+@cam me back
 @act me beckon 1.2 at=cat
 @goto cat cat3 run &
 @fx ink cat2 1.2
 @paint cat3 10 1600
+@wait 500
+@cam me near
 @emote me 汗
 > 不是我捞它。是它遛我。
 
@@ -167,7 +169,8 @@
 > 他的字，此刻在堵一个漏风的窟窿。
 @wait 600
 @music lushan
-@goto granny me+.9,0,-.4 now face=me
+@face me me+0,0,-2
+@goto granny me+.3,0,1.1 now face=me
 @cam me~granny near
 阿婆: 怎么样？
 ? “写得真好。”
@@ -681,6 +684,7 @@
 @wait 600
 @fx drip me/L
 : 他一边说，一边揪着我的袖子看。水珠落在上面，滚下来，一点不湿。
+@act libai pat at=me &
 李白: 这是什么皮子？雨打不透的？
 @rest libai
 @cam me near
@@ -1130,6 +1134,7 @@
   @pose libai idle
   @act libai startle at=me &
   @emote libai ！
+  @face me libai
   @cam libai~me near
   : 说完他自己先吓了一跳，回过头来找我。
   李白|laugh: 贾兄！你听见没有？你听见了吧！
@@ -1305,11 +1310,19 @@
 ## ch1_trial_shoe
 @if !flag.c1_trial_shoe
 @set c1_trial_shoe
+@prop shoe at pool_w+0,.02,.1 float
+@goto me pool_edge face=shoe
 @cam pool_w side
+@act me reach at=shoe &
+@wait 900
+@fx splash shoe .6
+@prop shoe to pool_w+1.6,.02,-1.4 1300 arc=0 &
 : 我刚弯下腰，鞋打了个转，从水口溜了出去。
-@prop shoe off
 @emote me ！
+@cam libai near
+@act libai point at=pool_w &
 李白: 它下山了！追！
+@prop shoe off
 我: 你自己怎么不追？
 李白: 我只有一只鞋。
 @mode shoe_chase
