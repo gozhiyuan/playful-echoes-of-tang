@@ -54,7 +54,7 @@ export default {
       { l: [22, 23, 24], gloss: [['五花马', '名贵的马', 'a dappled thoroughbred'], ['将出', '拿出去', 'take it out'], ['销', '消掉', 'to melt away']], say: ['马，拿去。皮衣，拿去。都换成酒。写到最后一个字，才知道他为什么要喝：愁。万古的愁。', 'Take the horse. Take the fur coat. Trade them for wine. Only at the very last word do we learn why he is drinking. Sorrow. Ten thousand years of it.'] }],
     fact: ['这首诗的写作年份说法不一，有人说在天宝初年，有人说晚到天宝十一载。岑勋和元丹丘，史书里都确有其人。', 'The date is disputed: perhaps soon after he left the capital in 744, perhaps as late as 752. Both friends at the table were real people.'],
     lie: ['在我们的故事里，那件千金裘，是一件羽绒服。', 'In our story, the thousand-gold fur coat is a down jacket.'],
-    trailer: { hook: ['没钱了。那就卖马。', 'Out of money? Sell the horse.'], cuts: [[5.4, 3.2, 0], [20, 2.4], [32.4, 3, 6], [47.6, 2.2, 10], [51, 2.2, 11], [92.6, 2.6, 22], [102.6, 4.6]], bed: 83.6 },
+    trailer: { hook: ['没钱了。那就卖马。', 'Out of money? Sell the horse.'], cuts: [[5.4, 3.2, 0], [20, 2.4], [32.4, 3, 6], [47.6, 2.2, 10], [51, 2.2, 11], [92.6, 2.6, 22], [100.2, 4.6, 24]], bed: 80.8 },
   },
   c5_chunwang: {
     music: 'ruin',

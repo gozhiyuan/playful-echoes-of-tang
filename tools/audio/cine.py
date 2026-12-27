@@ -134,7 +134,8 @@ def c4_jiangjinjiu():
         a=i<4;z=i>=14;m.voice(K,i,t+.05,1. if a else 1.05 if not z else 1.12,0 if a else .35 if not z else .7,0 if a else .15 if not z else .3)
     tt=np.arange(125*SR)/SR
     m.add('env',water(125,r,.8,.7)*bedenv((0,0),(4,.5),(9,1.1),(13.5,.9),(16,.25),(24,.18),(26,0),(125,0))(tt)[:,None],0,.75)
-    m.add('env',windbed(125,r,300,.6,.15)*bedenv((0,0),(3,.7),(24,.4),(30,0),(106,0),(112,.55),(120,.5),(124.6,0))(tt)[:,None],0,.7)
+    # 风：开头有，圣贤那一段有，人散之后只剩它
+    m.add('env',windbed(125,r,300,.6,.15)*bedenv((0,0),(3,.7),(24,.4),(30,0),(61.3,0),(63,.75),(74,.7),(77,0),(99.2,0),(101,.9),(116,1.15),(123,.5),(124.6,0))(tt)[:,None],0,.7)
     m.cue('river',5.0);m.cue('mirror',15.0)
     # I. river and mirror : low, wide, out of time
     m.pl('guqin',"6,,o:1.5 3,/:1 6,~:2.5",.6,.8,k,.75,1.);m.hit('luo',4.7,.55,.6);m.hit('dagu',4.7,.8,.8);m.hit('dagu',9.6,.75,.7);m.hit('luo',9.6,.4,.5)
@@ -158,32 +159,35 @@ def c4_jiangjinjiu():
         if lv>=1:m.ch([x+7*0+12 for x in cc],t,bar,'str',.16+.1*lv,.2,.4)
         if lv>=3:m.ch([x+12 for x in cc],t,bar,'choir',.4,.15,.4)
     for i in range(32):
-        t=25+i*bar;lv=0 if i<3 else 1 if i<9 else 2 if i<20 else 3
+        t=25+i*bar;lv=0 if i<3 else 1 if i<9 else 2 if i<14 else 1 if i<22 else 3
         if i in(9,):lv=1
-        if t<104.9:
-            if i in(26,):                    # breath before 五花马
-                m.hit('dagu',t,.9);m.hit('luo',t,.6,.6);m.pat('tanggu',".... 4567 89",t,s/4,.6,-.3);continue
-            groove(i,t,lv)
+        if i==14:m.hit('dagu',t,.9);m.pat('tanggu',"45678",t+.2,.2,.5,-.3);continue
+        if 14<i<21 or t>99.9:continue
+        if i==26:                            # 壶空了：一滴。然后牵马来
+            m.hit('dagu',t,.9);m.hit('luo',t,.6,.6);m.pat('tanggu',"456789",t+1.75,.12,.6,-.3);continue
+        groove(i,t,lv)
     m.pat('tanggu',"3456789",24.0,.14,.6,-.3)
     # Li Bai's run, now in the yu mode, answering between lines
     A="3:.5 5:.5 6:.5 1':.5 3'~:2";B1="2':.5 1':.5 6:1 1'~:2";C1="5:1 6:.5 5:.5 3~:2";D1="2:.5 3:.5 5:1 6~:2"
-    for j,(q,t) in enumerate([(A,32.5),(B1,37.5),(C1,42.5),(D1,45.),(A,62.5),(B1,67.5),(A,72.5),(D1,77.5),(A,82.5),(B1,87.5)]):
+    for j,(q,t) in enumerate([(A,32.5),(B1,37.5),(C1,42.5),(D1,45.),(A,57.0),(D1,77.5),(A,82.5),(B1,87.5),(A,94.4)]):
         m.wd('dizi',q,t,s,k+12 if j>3 else k+12,.5+.03*j,.42+.02*j,.3)
         if j>3:m.wd('erhu',q,t,s,k,.6,.5,-.3)
     m.pl('zheng',"6,:.25 1:.25 2:.25 3:.25 5:.25 6:.25 1':.25 2':.25 3':.25 5':.25 6':1",46.1,s*.55,k,.6,.55,.3)
-    m.wd('erhu',"6,/:1 3~:3 | 2:1 3:.5 5~:2.5 | 6:1 5:1 3:1 5:1 | 3~:4",50,s,k,.62,.55,-.3)
-    # last climb -> 万古愁
-    m.ch([35,47],100,5.,'str',.8,.5,.1);m.ch([54,59,62,66],100,5,'str',.8,1.5,.1);m.ch([66,71,74,78],101,4,'choir',.8,2.5,.1)
-    m.add('rise',riser(4.4,r),100.4,.9)
-    m.cue('peak',105.0);P=105.0
-    for j in range(20):m.hit('dagu',102.4+2.4*(j/20)**.8,.35+.03*j,.55)
-    m.hit('dagu',P,1.1,1.2);m.hit('luo',P,1,.9);m.hit('bo',P,1,.8);m.hit('bianzhong',P,1,.9,0,hz(47)/196)
-    m.ch([35,47,54],P,3.4,'str',.9,.03,.06);m.ch([59,62,66,71],P,3.4,'str',.75,.03,.06);m.ch([71,74,78],P,3.4,'choir',.8,.05,.06)
-    m.wd('dizi',"3'!:1 5':.5 3':.5 6'~!:3.2",P,s*1.05,k,.85,.6,.25);m.wd('erhu',"3!:1 5:.5 3:.5 6~!:3.2",P,s*1.05,k,.9,.75,-.25)
-    for j in range(8):m.hit('dagu',P+s*[1,1.5,2,3,3.5,4,4.5,5][j],.8,.85)
-    m.cue('final',108.6);m.free|={'guqin','env'};m.gate=[(0,1),(108.42,1),(108.62,0),(125,0)]
-    m.pl('guqin',"r:1 6,/~~:2 3~:2.2 2:1 | 3:.6 5~:3 | 3\\:1 2:1 1:1.2 6,,o~:5",108.6,.86,k-0,.62,1.25,0)
-    m.set('voice',1,.10,'hall');m.set('env',.8,.1);m.set('guqin',1.15,.55);m.set('perc',.5,.22);m.set('pipa',.6,.22);m.set('ruan',.55,.15);m.set('dizi',.75,.45);m.set('erhu',.75,.4,body_='erhu');m.set('zheng',.6,.4);m.set('rise',.6,.2);m.set('pad',.75,.25)
+    m.wd('erhu',"6,/:1 3~:3 | 2:1 3:.5 5~:2.5 | 6:1 5:1 3~:2",50,s,k,.62,.55,-.3)
+    # 钟鼓不足贵：最后一声钟，乐声退净。心跳、风、一支埙。名字亮一个，泛音响一个
+    m.hit('bianzhong',61.35,.9,.8,0,hz(47)/196,'bell');m.hit('luo',61.35,.45,.5)
+    m.ch([35,42],61.8,13.6,'warm',.55,3,1.5);m.ch([47,54,59],68.6,6.6,'glass',.26,2.5,1.5)
+    for j in range(6):m.hit('dagu',63.4+2.2*j,.34,.6,0,.72);m.hit('dagu',63.75+2.2*j,.2,.45,0,.72)
+    m.wd('xun',"6/:1.2 1'~:2.2 7:.8 6~>:2.6",62.2,.8,k-5,.42,.6,.15);m.wd('xun',"3/:1 2:.6 6,~>:3",71.2,.8,k-5+12,.38,.5,.15)
+    for j,n in enumerate("6,^:1 1^:1 2^:1 3^:1 5^:1 6^:1".split()):m.pl('guqin',n,72.45+j*.42,1,k,.42,.75,-.4+.16*j)
+    # 又热闹起来，热闹得有点用力
+    m.pat('tanggu',"2.3.4.56 789",76.35,.104,.6,-.3)
+    # 呼儿：喊完，一刀切断。没有人应。往后只有风，和壶里最后几滴
+    m.add('drop',droplet(840,r,.05,.8,.32),91.55,1.)
+    m.hit('dagu',99.05,1.1,1.1);m.hit('bo',99.05,.7,.5)
+    m.cue('peak',105.0);m.cue('final',108.6);m.free|={'env','drop'};m.gate=[(0,1),(99.1,1),(99.34,0),(125,0)]
+    for t,f,g,p in((106.2,760,.75,.05),(110.0,720,.7,.05),(114.2,640,1.15,0),(121.4,980,.5,.25)):m.add('drop',droplet(f,r,.055,.8,.36),t,g,p)
+    m.set('voice',1,.10,'hall');m.set('env',.8,.1);m.set('guqin',1.15,.55);m.set('perc',.5,.22);m.set('pipa',.6,.22);m.set('ruan',.55,.15);m.set('dizi',.75,.45);m.set('erhu',.75,.4,body_='erhu');m.set('zheng',.6,.4);m.set('xun',.7,.8);m.set('bell',.8,.9,'temple');m.set('drop',.75,1.1,'temple',duck=0);m.set('pad',.75,.25)
     return m,-16.5
 def c5_chunwang():
     K='c5_chunwang';m=Mix(62,15);r=m.rng;tt=np.arange(62*SR)/SR;k=57
@@ -319,7 +323,7 @@ def x_weicheng():
     m.set('voice',1,.12,'hall');m.set('env',.8,.1);m.set('birds',.8,.6,'valley');m.set('foley2',.7,.6,'room');m.set('guqin',1,.5);m.set('xiao',.7,.6);m.set('erhu',.7,.55,body_='erhu');m.set('perc',.7,.35);m.set('pad',1.1,.3)
     return m,-17
 ALL=dict(c0_open=c0_open,c1_lushan=c1_lushan,c2_yuexia=c2_yuexia,c3_luzhai=c3_luzhai,c4_jiangjinjiu=c4_jiangjinjiu,c5_chunwang=c5_chunwang,c6_baidi=c6_baidi,c7_wenyue=c7_wenyue,x_huixiang=x_huixiang,x_weicheng=x_weicheng)
-ARC=dict(c1_lushan=[(0,0),(28.6,0),(28.7,3),(48,2)],c4_jiangjinjiu=[(0,0),(24,-1),(25,-4.5),(47,-3),(61,-1.5),(76,0),(100,0),(105,3.5),(108.5,4),(109,2),(125,2)],c6_baidi=[(0,0),(24.5,0),(24.6,3),(42,2)],c7_wenyue=[(0,-1),(58,-1),(72,0),(91,1),(91.6,4),(112,3)])   # dB on everything but the voice
+ARC=dict(c1_lushan=[(0,0),(28.6,0),(28.7,3),(48,2)],c4_jiangjinjiu=[(0,0),(24,-1),(25,-4.5),(47,-3),(61,-1.5),(61.3,1),(62,-3),(71.5,-2),(73,-1),(76,0),(76.3,-1),(90,0),(99,2),(99.4,0),(125,0)],c6_baidi=[(0,0),(24.5,0),(24.6,3),(42,2)],c7_wenyue=[(0,-1),(58,-1),(72,0),(91,1),(91.6,4),(112,3)])   # dB on everything but the voice
 def build(i):
     m,_=ALL[i]();target=-16.;n=int(m.dur*SR);x=m.render(duckdb=6.5,arc=ARC.get(i));x=master(glue(fade(x[:n],.02,1.6)),target,.70 if i=='c0_open' else .80)
     if '--check' not in sys.argv:
