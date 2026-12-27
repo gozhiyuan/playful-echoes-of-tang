@@ -11,6 +11,7 @@ def hexc(h):
     if not isinstance(h,str): return np.array(h,float)
     h=h.lstrip('#'); return np.array([int(h[i:i+2],16)/255 for i in (0,2,4)])
 def lin(c): c=np.asarray(c,float); return np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4)
+def srgb(c): c=np.clip(np.asarray(c,float),0,1); return np.where(c<=.0031308,c*12.92,1.055*c**(1/2.4)-.055)
 def mix(a,b,t):
     a=hexc(a);b=hexc(b);t=np.asarray(t,float)
     return a+(b-a)*(t[...,None] if t.ndim else t)
@@ -184,7 +185,7 @@ def qslerp_fix(Q):
     for i in range(1,len(Q)):
         if (Q[i]*Q[i-1]).sum()<0:Q[i]*=-1
     return Q
-def export(path,mesh=None,skel=None,atlas=None,clips=None,scale=1.,rough=.88,name='char',double=True,jpegq=88):
+def export(path,mesh=None,skel=None,atlas=None,clips=None,scale=1.,rough=.88,name='char',double=True,jpegq=88,morphs=None,u8col=False):
     """skel: list of (name,parent|None,pos(3) in model space); all rest rotations are identity.
     clips: {name:{'t':times,'rot':{bone:Q[n,4]},'pos':{bone:P local},'scl':{..}}}"""
     g=GLB(); j=g.j; j['extensionsUsed']=['KHR_mesh_quantization'];j['extensionsRequired']=['KHR_mesh_quantization']
@@ -201,7 +202,7 @@ def export(path,mesh=None,skel=None,atlas=None,clips=None,scale=1.,rough=.88,nam
         j['skins']=[{'joints':[bn[b] for b,_,_ in skel],'inverseBindMatrices':g.acc(ibm.transpose(0,2,1).reshape(-1,16),'f4','MAT4'),'skeleton':bn[skel[0][0]]}]
     if mesh:
         P,N,U,C,W,F=mesh.merged(); n=len(P)
-        at={'POSITION':g.acc(P,'f4','VEC3',target=34962,mm=True),'NORMAL':g.acc(np.round(nrm(N)*127),'i1','VEC3',True,34962),'COLOR_0':g.acc(np.round(np.clip(np.c_[C,np.ones(n)],0,1)*65535),'u2','VEC4',True,34962)}
+        at={'POSITION':g.acc(P,'f4','VEC3',target=34962,mm=True),'NORMAL':g.acc(np.round(nrm(N)*127),'i1','VEC3',True,34962),'COLOR_0':g.acc(np.round(np.clip(np.c_[srgb(C),np.ones(n)],0,1)*255),'u1','VEC4',True,34962) if u8col else g.acc(np.round(np.clip(np.c_[C,np.ones(n)],0,1)*65535),'u2','VEC4',True,34962)}   # 8-bit colours are stored display-referred (actors.js fetchGLB knows)
         if atlas is not None: at['TEXCOORD_0']=g.acc(np.round(np.clip(U,0,1)*65535),'u2','VEC2',True,34962)
         if skel:
             k=np.argsort(-W,1)[:,:4]; w=np.take_along_axis(W,k,1); w=w/w.sum(1,keepdims=True); q=np.round(w*255).astype(int); q[:,0]+=255-q.sum(1); k=np.where(q>0,k,0)
@@ -213,6 +214,17 @@ def export(path,mesh=None,skel=None,atlas=None,clips=None,scale=1.,rough=.88,nam
             j['images']=[{'mimeType':'image/jpeg','bufferView':g.view(bio.getvalue()),'name':name+'_atlas'}]; j['samplers']=[{'magFilter':9729,'minFilter':9987,'wrapS':33071,'wrapT':33071}]
             j['textures']=[{'source':0,'sampler':0}]; m['pbrMetallicRoughness']['baseColorTexture']={'index':0}
         j['materials']=[m]; j['meshes']=[{'name':name,'primitives':[{'attributes':at,'indices':g.acc(F.reshape(-1),'u2','SCALAR',target=34963),'material':0}]}]
+        if morphs:   # shape keys, stored sparsely: only the skirt moves
+            tg=[]
+            for ix,dP,dN in morphs.values():
+                vi=g.view(np.asarray(ix,'<u2').tobytes()); t={}
+                for k,a,ct,nm in (('POSITION',dP.astype('<f4'),5126,0),('NORMAL',np.round(dN*32767).astype('<i2'),5122,1)):
+                    A={'componentType':ct,'count':n,'type':'VEC3','sparse':{'count':len(ix),'indices':{'bufferView':vi,'componentType':5123},'values':{'bufferView':g.view(a.tobytes())}}}
+                    if nm: A['normalized']=True
+                    else: A['min']=np.minimum(dP.min(0),0).tolist();A['max']=np.maximum(dP.max(0),0).tolist()
+                    j['accessors'].append(A); t[k]=len(j['accessors'])-1
+                tg.append(t)
+            j['meshes'][0]['primitives'][0]['targets']=tg; j['meshes'][0]['weights']=[0]*len(tg); j['meshes'][0]['extras']={'targetNames':list(morphs)}
         mn=g.node(name=name+'_mesh',mesh=0); j['nodes'][root]['children'].append(mn)
         if skel:j['nodes'][mn]['skin']=0
     if clips:   # tracks at rest are dropped, dense tracks thinned to the largest stride that stays within tolerance, equal data shared

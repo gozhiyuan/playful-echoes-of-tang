@@ -97,15 +97,15 @@ def attach():
     """prop pose in hand_R local space so that the prop has the wanted world orientation at a reference moment of a clip"""
     M=V(-1,1,1); palm=V(-f0[1]*0,0,0)
     fR=f0*M; pn=nrm(V(0,-1,0)-fR*(-fR[1])); A={}
-    def at(prop,clip,t,world,grip,along=.066,pal=.030):
-        p=anims.C[clip][0](t); G,X=anims.solve(p); R=G['hand_R']; q=R.T@np.asarray(world,float); pos=fR*along+pn*pal-q@V(*grip); A.setdefault(prop,{})[clip]=dict(bone='hand_R',pos=[round(float(x),4) for x in pos],quat=[round(float(x),5) for x in Ro.from_matrix(q).as_quat()])
-    for c,t in (('drink',.30),('drink_sit',.30)): at('cup',c,t,E(),(0,.030,0)); at('gourd',c,t,E(-55),(0,.12,0))
-    at('cup','idle',0,E(),(0,.030,0)); at('brush','write',.2,E(-14,0,-10),(0,.085,0),.082,.026); at('sword','idle',0,E(100),(0,-.045,0),.068,.022); at('sword','point',0,E(82,-15),(0,-.045,0),.068,.022); at('gourd','idle',0,E(0,0,0),(0,.113,0)); at('umbrella','idle',0,E(4),(0,-.06,0),.068,.022); at('umbrella','talk',0,E(4),(0,-.06,0),.068,.022); at('umbrella','walk',.25,E(4),(0,-.06,0),.068,.022); at('umbrella','idle_robe',0,E(4),(0,-.06,0),.068,.022)
-    for c in ('idle','walk','idle_robe','walk_robe'): at('lantern',c,.25,E(-28),(0,.0,-.38),.068,.022); at('scroll',c,.25,E(0,20),(0,0,0),.068,.030)
-    for c in ('toast','toast_sit'): at('cup',c,.4,E(-6),(0,.030,0)); at('gourd',c,.4,E(-10),(0,.12,0))
-    at('sword','swordform',.29,E(86,-6),(0,-.045,0),.068,.022); at('sword','draw',.8,E(84,8),(0,-.045,0),.068,.022); at('fishrod','fish',0,E(6,-6),(0,.04,.09),.068,.022)
+    def at(prop,clip,t,world,grip,along=.076,pal=.036,th=0.):   # along the hand, out from the palm, towards the thumb
+        p=anims.C[clip][0](t); G,X=anims.solve(p); R=G['hand_R']; q=anims.arc(V(0,1,0),anims.CUP_UP) if prop=='cup' else R.T@np.asarray(world,float); pos=fR*along+pn*pal+V(0,0,th)-q@V(*grip); A.setdefault(prop,{})[clip]=dict(bone='hand_R',pos=[round(float(x),4) for x in pos],quat=[round(float(x),5) for x in Ro.from_matrix(q).as_quat()])
+    for c,t in (('drink',.30),('drink_sit',.30)): at('cup',c,t,E(),(0,.016,0),.085,.045,.030); at('gourd',c,t,E(-55),(0,.12,0))
+    at('cup','idle',0,E(),(0,.016,0),.085,.045,.030); at('brush','write',.2,E(10,0,-12),(0,.088,0),.087,.046,.031); at('sword','idle',0,E(100),(0,-.045,0),.076,.036); at('sword','point',0,E(82,-15),(0,-.045,0),.076,.036); at('gourd','idle',0,E(0,0,0),(0,.113,0)); at('umbrella','idle',0,E(4),(0,-.06,0),.076,.036); at('umbrella','talk',0,E(4),(0,-.06,0),.076,.036); at('umbrella','walk',.25,E(4),(0,-.06,0),.076,.036); at('umbrella','idle_robe',0,E(4),(0,-.06,0),.076,.036)
+    for c in ('idle','walk','idle_robe','walk_robe'): at('lantern',c,.25,E(-28),(0,.0,-.38),.076,.036); at('scroll',c,.25,E(0,20),(0,0,0),.076,.036)
+    for c in ('toast','toast_sit'): at('cup',c,.4,E(-6),(0,.016,0),.085,.045,.030); at('gourd',c,.4,E(-10),(0,.12,0))
+    at('sword','swordform',.29,E(86,-6),(0,-.045,0),.076,.036); at('sword','draw',.8,E(84,8),(0,-.045,0),.076,.036); at('fishrod','fish',0,E(6,-6),(0,.04,.09),.076,.036)
     at('letter','idle_robe',0,E(-38,0),(-.02,-.10,0),.085,.02); at('letter','talk',0,E(-38,0),(-.02,-.10,0),.085,.02); at('letter','give',.36,E(-70,0),(0,-.10,0),.085,.02)
-    at('broom','idle_robe',0,E(8,0,10),(0,1.0,0),.068,.022); at('broom','row',.25,E(24,0,14),(0,1.0,0),.068,.022); at('basket','idle',0,E(),(0,.372,0),.068,.022); at('basket','walk',.25,E(),(0,.372,0),.068,.022); at('basket','carry',0,E(),(-.10,.0,0),.068,.03)
+    at('broom','idle_robe',0,E(8,0,10),(0,1.0,0),.076,.036); at('broom','row',.25,E(24,0,14),(0,1.0,0),.076,.036); at('basket','idle',0,E(),(0,.372,0),.076,.036); at('basket','walk',.25,E(),(0,.372,0),.076,.036); at('basket','carry',0,E(),(-.10,.0,0),.076,.036)
     for k in A: A[k]['default']=A[k][dict(cup='drink',gourd='drink').get(k,next(iter(A[k])))]
     return A
 def build():

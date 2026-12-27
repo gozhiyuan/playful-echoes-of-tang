@@ -21,7 +21,7 @@ class Pose:
     """model space, metres. hands: wrist target (L = +x). 'space' chest: target moves with chest"""
     def __init__(s):
         s.hips=V(0,.86,0); s.r=dict(hips=E(),spine=E(),chest=E(),neck=E(),head=E()); s.hand={}; s.lid=0.; s.foot={'L':(V(.088,.075,-.012),0,0),'R':(V(-.088,.075,-.012),0,0)}
-        s.knee={'L':V(.25,0,1),'R':V(-.25,0,1)}; s.sk=None; s.beard=0; s.legsfk=None; s.grav=1.; s.hairpin=0.
+        s.knee={'L':V(.25,0,1),'R':V(-.25,0,1)}; s.sk=None; s.beard=0; s.legsfk=None; s.grav=1.; s.hairpin=0.; s.lay=None
     def h(s,sd,pos,pole=None,twist=0,bend=0,dev=0,space='chest',fdir=None):
         m=1 if sd=='L' else -1; pole=V(m*.8,-.55,-.55) if pole is None else V(*pole); s.hand[sd]=(V(*pos),nrm(pole),twist,bend,dev,space); return s
 def solve(P):
@@ -58,7 +58,7 @@ def solve(P):
     return G,X
 def bake(fn,dur,loop=True):
     n=int(round(dur*FPS)); ts=np.arange(n+1)/n; GX=[(P:=fn(t),)+solve(P) for t in (ts[:-1] if loop else np.r_[np.zeros(24),ts])]; pre=0 if loop else 24; out={b:[] for b in BONES}; pos={'hips':[],'lids':[]}
-    st={}; dt=dur/n; scl={}
+    st={}; dt=dur/n; scl={}; lay={}
     def spring(key,target,k=70.,c=9.):
         """second-order follow of a unit direction"""
         x,v=st.get(key,(target,np.zeros(3))); sub=4;h=dt/sub
@@ -80,7 +80,13 @@ def bake(fn,dur,loop=True):
             bd=spring('b',nrm(lerp(-up,Hh@-up,.45)+(Hh@V(0,0,1))*.10-v*.22),60,7); W['beard']=arc(Hh@-up,bd)@Hh if P.grav else Hh; W['lids']=Hh
             # skirt
             Hp=G['hips']
-            if P.sk is not None:
+            if P.lay:   # seated cloth: (pose, amount) – bones fitted by drape.py, the shape key fades in through lids x (sit) / y (kneel)
+                a=LAY(*P.lay); Bs=E(0,np.degrees(np.arctan2(Hp[0,2],Hp[2,2])))@E({'sit':-6,'kneel':0}[P.lay[0]]*P.lay[1]); rel=Hp.T@Bs
+                for d in 'FBLR':
+                    A=a['skirt_'+d];B=a['skirt2_'+d]; W['skirt_'+d]=Bs@A[0]; W['skirt2_'+d]=Bs@A[0]@B[0]
+                if rep==3 and i>=pre:
+                    for b,(r_,p_,s_) in a.items(): lay.setdefault(b,[]).append((i-pre,p_,s_,rel))
+            elif P.sk is not None:
                 for d,(A,B) in P.sk.items(): W[f'skirt_{d}']=Hp@A; W[f'skirt2_{d}']=Hp@B
             else:
                 v=(X['hips']-pv[2]['hips'])*im+P.__dict__.get('vel',V(0,0,0)); o={}
@@ -114,11 +120,18 @@ def bake(fn,dur,loop=True):
                     Y=E(0,np.degrees(np.arctan2(Hp[0,2],Hp[2,2]))); W[f'skirt_{d}']=Y@E(x1,0,z+zz*.3+m_*e1); W[f'skirt2_{d}']=Y@E(x2+br,0,z*1.2+zz+br*.5+m_*e2)
             if rep==3 and i>=pre:
                 for b,par,_ in SKEL: out[b].append(W[par].T@W[b] if par else W[b])
-                pos['hips'].append(P.hips); pos['lids'].append(JP['lids']-JP['head']+V(0,0,.035)*P.lid)
+                pos['hips'].append(P.hips); pos['lids'].append(JP['lids']-JP['head']+V(0,0,.035)*P.lid+(V(*{'sit':(.1,0,0),'kneel':(0,.1,0)}[P.lay[0]])*P.lay[1] if P.lay else 0))
     if loop:
         for M in list(out.values())+list(pos.values()): M.append(M[0])
     rot={b:np.array([Ro.from_matrix(m).as_quat() for m in M]) for b,M in out.items()}
-    if any(getattr(g[0],'sks',1.)<.999 for g in GX):
+    if lay:
+        N_=len(GX)-pre
+        for b,L_ in lay.items():
+            par=dict((x,y) for x,y,_ in SKEL)[b]; o=JP[b]-JP[par]; pp=np.tile(o,(N_,1)); sc=np.ones((N_,3))
+            for i,p_,s_,rel in L_: pp[i]=rel@(o+p_) if par=='hips' else o+p_; sc[i]=s_
+            if loop: pp=np.vstack([pp,pp[:1]]); sc=np.vstack([sc,sc[:1]])
+            pos[b]=pp; scl[b]=sc
+    elif any(getattr(g[0],'sks',1.)<.999 for g in GX):
         k=[getattr(g[0],'sks',1.) for g in GX][pre:]; k=k+k[:1] if loop else k
         for d in 'FBLR': scl['skirt_'+d]=np.array(k)[:,None]*np.ones(3)
     return dict(t=ts*dur,rot=rot,scl=scl,pos={k:np.array(v) for k,v in pos.items()})
@@ -129,11 +142,22 @@ def blink(p,t,*at,w=.022):
     for a in at:
         d=abs((t-a+.5)%1-.5); p.lid=max(p.lid,1. if d<w else 0.)
 SIT_HIP=.155
+import drape as _dr
+_J=_dr.load() if os.path.exists(_dr.FN) else None; _AUTO={}
+def LAY(name,k,base=None):
+    """skirt bones part-way (k) from hanging to laid"""
+    out={}
+    for b,q in _J[name].items():
+        r=np.array(q['r'])
+        if k<1:
+            e=np.sin(PI*k)*.55; d=b[-1]; x,z=dict(F=(-1,0),B=(1,0),L=(0,1),R=(0,-1))[d]; g=dict(sit=(24,16),kneel=(16,10))[name][b[5]=='2']*(1-k)*e; r=(Ro.from_euler('YXZ',[0,np.radians(x*g),np.radians(z*g)])*Ro.from_rotvec(r*k)).as_rotvec()
+        out[b]=(Ro.from_rotvec(r).as_matrix(),np.array(q['p'])*k,1+(np.array(q['s'])-1)*k)
+    return out
 def sitpose(p,lean=4):
     """cross-legged; robe settles into a round mound"""
     p.hips=V(0,SIT_HIP,-.05); p.r['hips']=E(-6); p.r['spine']=E(lean+3); p.r['chest']=E(3)
-    p.foot={'L':(V(-.13,.055,.17),0,0),'R':(V(.12,.060,.24),0,0)}; p.knee={'L':V(1,.10,.35),'R':V(-1,.10,.35)}; p.legsfk={'L':E(10,-70,-70),'R':E(10,70,70)}
-    p.sk=dict(F=(E(-75),E(-36)),B=(E(50),E(38)),L=(E(-16,0,66),E(-8,0,44)),R=(E(-16,0,-66),E(-8,0,-44))); p.sks=.80
+    p.foot={'L':(V(-.060,.052,.215),0,0),'R':(V(.050,.058,.270),0,0)}; p.knee={'L':V(1,.06,.35),'R':V(-1,.06,.35)}; p.legsfk={'L':E(10,-70,-70),'R':E(10,70,70)}
+    p.lay=('sit',1.)
 C={}; ONCE=set()
 def clip(dur):
     def d(f): C[f.__name__]=(f,dur); return f
@@ -171,23 +195,39 @@ def run(t):
 @clip(4.)
 def sit(t):
     p=Pose(); sitpose(p); w=S(t); p.r['spine']=p.r['spine']@E(0,1.5*S(t,1,.2),-1.0*w); p.r['head']=E(1.5*S(t,1,.3),3*S(t,1,.1),.8*w); b=breathe(p,t)
-    p.h('L',(.150,.985+.002*b,.275),(.9,-.4,-.5),6,14); p.h('R',(-.135,.985+.002*b,.285),(-.9,-.4,-.5),6,14); blink(p,t,.31,.78); return p
+    p.h('L',(.185,.958+.003*b,.272),(.9,-.5,-.5),10,10); p.h('R',(-.168,.955+.003*b,.285),(-.9,-.5,-.5),14,12); blink(p,t,.31,.78); return p
 def seatedtalk(p,t): pass
 @clip(5.)
 def talk(t):
     p=Pose(); w=S(t); p.hips=V(.008*w,.857,0); p.r['hips']=E(0,2*S(t,1,.3),.8*w); p.r['spine']=E(2,2*S(t,1,.2),-1.0*w); p.r['head']=E(keys(t,(0,-1),(.12,4),(.22,-3),(.4,2),(.55,-3),(.68,5),(.82,0)),keys(t,(0,0),(.25,6),(.55,-6),(.8,2)),keys(t,(0,0),(.3,3),(.6,-3))); b=breathe(p,t,2,.7)
     r=keys(t,(0,(-.10,1.03,.23)),(.14,(-.17,1.12,.26)),(.24,(-.21,1.09,.27)),(.40,(-.11,1.05,.25)),(.56,(-.19,1.14,.25)),(.68,(-.20,1.09,.28)),(.88,(-.10,1.03,.23)))
-    p.h('R',r,(-.8,-.75,-.2),keys(t,(0,25),(.16,80),(.40,30),(.58,85),(.9,25)),keys(t,(0,18),(.16,2),(.26,14),(.40,16),(.56,-4),(.68,12)))
+    p.h('R',r,(-.8,-.75,-.2),keys(t,(0,25),(.16,118),(.40,40),(.58,122),(.9,25)),keys(t,(0,18),(.16,2),(.26,14),(.40,16),(.56,-4),(.68,12)))
     l=keys(t,(0,(.075,1.02,.22)),(.45,(.085,1.03,.22)),(.60,(.16,1.07,.25)),(.8,(.09,1.03,.225))); p.h('L',l,(.85,-.6,-.2),keys(t,(0,20),(.6,60),(.85,20)),14); blink(p,t,.13,.5,.83,w=.018); return p
 @clip(5.)
 def talk_sit(t):
-    p=talk(t); q=Pose(); sitpose(q,3); q.r['head']=p.r['head']; q.r['chest']=q.r['chest']@p.r['chest']; q.hand=p.hand; q.lid=p.lid; q.h('L',(.150,.985,.275),(.9,-.4,-.5),6,14); return q
+    p=talk(t); q=Pose(); sitpose(q,3); q.r['head']=p.r['head']; q.r['chest']=q.r['chest']@p.r['chest']; q.hand=p.hand; q.lid=p.lid; q.h('L',(.185,.958,.272),(.9,-.5,-.5),10,10); return q
+CUP_UP=nrm(V(.10,.36,.93))   # which way a held cup's rim faces, in the right hand
+def level(p,lean=0.,yaw=0.,free=(1.,.6,.9)):
+    """turn the right wrist so that the cup in it stays upright (lean° = tipped towards the drinker)"""
+    from scipy.optimize import minimize
+    h=p.hand['R']; up=E(-lean)@V(0,1,0); x0=np.array(h[2:5],float)
+    def f(d): q=x0+d*30; p.hand['R']=(h[0],h[1],*q,h[5]); return ((solve(p)[0]['hand_R']@CUP_UP-up)**2).sum()+.012*(d*d/np.array(free)).sum()
+    r=minimize(f,np.zeros(3),method='Powell',bounds=[(-3,3),(-1.2,1.6),(-1.3,1.3)],options=dict(maxfev=60,xtol=.02,ftol=1e-3)); p.hand['R']=(h[0],h[1],*(x0+r.x*30),h[5]); return p
+CUP_AT={s_:V(-f0[0],f0[1],0)*.085+nrm(V(0,-1,0)-V(-f0[0],f0[1],0)*(-f0[1]))*.045+V(0,0,.030) for s_ in 'R'}['R']   # where the cup's foot sits, from the right wrist
+def sip(p,lean):
+    """move the wrist until the rim of the levelled cup meets the lips"""
+    h=p.hand['R']
+    for i in range(3):
+        level(p,lean); G,X=solve(p); H=G['head']; lips=X['head']+H@V(0,.030,.112); up=G['hand_R']@CUP_UP; rim=X['hand_R']+G['hand_R']@CUP_AT+up*.036; d=lips+H@V(0,-.006,.036)-rim; q=p.hand['R']; p.hand['R']=(q[0]+G['chest'].T@d,)+h[1:]
+    return p.hand['R'][0]
 def _drink(t,p):
     # raise → tip back → lower → content sigh
     k=keys(t,(0,0),(.10,0),(.34,1),(.58,1),(.80,0)); tip=keys(t,(0,0),(.32,0),(.46,1),(.56,1),(.68,0)); sg=keys(t,(0,0),(.72,0),(.84,1),(.97,0))
     p.r['head']=E(-20*tip+4*sg,-3*k); p.r['neck']=E(-7*tip); p.r['chest']=p.r['chest']@E(-5*tip+2.5*sg); 
-    a=lerp((-.120,1.045,.245),(-.062,1.300,.205),k)+V(0,.030,-.012)*tip+V(-.02,.03,.03)*np.sin(PI*k); p.h('R',a,(-1,-.45,-.05),lerp(12,30,k),lerp(4,10,k)-14*tip,lerp(0,0,k))
-    b=lerp((.075,1.02,.215),(.045,1.225,.215),k); p.h('L',b,(1,-.5,-.05),25,12); p.lid=1. if tip>.45 or abs(t-.10)<.018 else 0.; return p
+    hi=V(-.098,1.345,.225)
+    if k>.02: p.h('R',hi,(-1,-.75,-.02),80,10,-8); hi=sip(p,26*tip)
+    a=lerp((-.150,1.045,.255),hi,k)+V(-.02,.0,.045)*np.sin(PI*k); p.h('R',a,(-1,lerp(-.62,-.75,k),-.02),lerp(66,80,k),lerp(4,10,k),lerp(0,-8,k))
+    b=lerp((.120,1.00,.235),(.050,1.215,.245),k); p.h('L',b,(1,-.6,-.05),lerp(20,66,k),lerp(10,6,k)); p.lid=1. if tip>.45 or abs(t-.10)<.018 else 0.; return level(p,26*tip)
 @clip(4.5)
 def drink(t): p=Pose(); p.r['spine']=E(1,0,.5*S(t)); breathe(p,t,1,.6); return _drink(t,p)
 @clip(4.5)

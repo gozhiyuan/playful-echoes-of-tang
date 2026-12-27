@@ -25,7 +25,7 @@ def kneel1(p,k):
     """drop on the right knee, left foot planted in front. k 0..1"""
     p.hips=V(0,.86-.43*k,-.02+.02*k); feet(p,(.03*k,0,.24*k),(-.02*k,.03*k,-.30*k),(0,6*k),(58*k,0)); p.knee={'L':V(.30,.1,1),'R':V(-.18,-.4*k,1)}
 def seiza(p):
-    p.hips=V(0,.255,-.06); feet(p,(-.015,0,-.17),(.015,0,-.17),(82,0),(82,0)); p.knee={'L':V(.14,0,1),'R':V(-.14,0,1)}
+    p.hips=V(0,.255,-.06); feet(p,(-.015,-.012,-.095),(.015,-.012,-.095),(82,0),(82,0)); p.knee={'L':V(.14,0,1),'R':V(-.14,0,1)}; p.lay=('kneel',1.)
 def squat(p,k=1.):
     p.hips=V(0,.86-.47*k,-.10*k); feet(p,(.05*k,.0,.05*k),(-.05*k,.03*k,-.10*k),(4*k,14*k),(30*k,-14*k)); p.knee={'L':V(.45,0,1),'R':V(-.40,0,1)}
 def solve_chest(p):
@@ -35,7 +35,7 @@ def solve_chest(p):
 # ================= one-shots =================
 @one(3.4)
 def bow_deep(s):   # 稽首: kneel, forehead to the hands
-    k=K(s,(0,0),(.7,1),(2.6,1),(3.4,0)); b=K(s,(.6,0),(1.2,1),(2.0,1),(2.6,0)); p=Pose(); p.hips=V(0,.86-.605*k,-.10*k); feet(p,(-.015*k,0,-.17*k),(.015*k,0,-.17*k),(82*k,0),(82*k,0)); p.knee={'L':V(.14,0,1),'R':V(-.14,0,1)}
+    k=K(s,(0,0),(.7,1),(2.6,1),(3.4,0)); b=K(s,(.6,0),(1.2,1),(2.0,1),(2.6,0)); p=Pose(); p.hips=V(0,.86-.605*k,-.10*k); feet(p,(-.015*k,-.012*k,-.135*k),(.015*k,-.012*k,-.135*k),(82*k,0),(82*k,0)); p.knee={'L':V(.14,0,1),'R':V(-.14,0,1)}; p.lay=('kneel',K(k,(.1,0),(1,1)))
     body(p,8*np.sin(PI*k)+34*b,10*k*(1-b)*.3+22*b,16*b,4*b,6*b); u=K(s,(0,0),(.5,1),(1.0,1),(1.3,2),(2.0,2),(2.5,1),(3.1,1),(3.4,0))
     for sd,m in (('L',1),('R',-1)):
         a=lerp((m*.062,1.03,.225),(m*.035,1.19,.33),min(u,1)); c=(m*.055,.075,.62)
@@ -103,7 +103,7 @@ def wave(s):
 @one(1.8)
 def toast(s):
     k=K(s,(0,0),(.12,-.08),(.5,1),(1.0,1),(1.35,.55),(1.8,0)); p=Pose(); p.hips=V(0,.858,.03*k); body(p,2*k,3*k,2*k,0,K(s,(0,0),(.5,-6),(.8,6),(1.05,6),(1.5,0))); p.r['chest']=p.r['chest']@E(0,-8*k)
-    p.h('R',lerp((-.09,1.04,.235),(-.055,1.315,.40),k),(-1,-.5,-.05),lerp(12,24,k),6); p.h('L',lerp((.075,1.02,.215),(.035,1.255,.375),k),(1,-.5,-.05),lerp(25,40,k),12); return p
+    p.h('R',lerp((-.09,1.04,.235),(-.055,1.315,.40),k),(-1,-.6,-.05),lerp(66,82,k),8); p.h('L',lerp((.075,1.02,.215),(.035,1.265,.385),k),(1,-.6,-.05),lerp(25,74,k),8); return level(p)
 @one(1.6)
 def stumble(s):
     a=K(s,(0,0),(.25,1),(.55,.5),(.85,-.55),(1.6,0)); st=K(s,(.12,0),(.42,1),(1.0,1),(1.6,0)); p=Pose(); p.hips=V(.03*a,.86-.10*st*K(s,(.3,0),(.5,1),(.9,.5),(1.6,0)),.10*st); lf=np.sin(PI*np.clip((s-.12)/.3,0,1)); feet(p,(.05*st,.0,-.02),(-.03*st,.10*lf,.32*st),(18*max(a,0),0),(-14*lf,0)); body(p,10*a,18*a,12*a,-6*a,-14*a,yaw=12*a,roll=16*a)
@@ -154,8 +154,7 @@ def _seatmix(k):
     for sd,m in (('L',1),('R',-1)):
         f=K(k,(0,0),(.35,.15),(1,1)); p.foot[sd]=(lerp(V(m*.088,.075,-.012),q.foot[sd][0],f)+V(0,.02*np.sin(PI*f),0),0,0); p.knee[sd]=nrm(lerp((m*.25,0,1),(m*1,.10,.35),K(k,(.2,0),(.9,1))))
     p.legsfk={sd:rv(q.legsfk[sd],K(k,(.45,0),(1,1))) for sd in 'LR'}
-    u=K(k,(.35,0),(1,1)); j=e*(1-u); p.sk={d:(rv(A,u),rv(B,u)) for d,(A,B) in q.sk.items()}; p.sks=lerp(1,.80,u)
-    for d,(x,z) in dict(F=(-1,0),B=(1,0),L=(0,1),R=(0,-1)).items(): p.sk[d]=(E(x*24*j,0,z*12*j)@p.sk[d][0],E(x*40*j,0,z*36*j)@p.sk[d][1])   # the skirt parts while the hips are low
+    p.lay=('sit',K(k,(.12,0),(1,1)))
     for sd,m in (('L',1),('R',-1)): p.h(sd,lerp(lerp((m*.075,1.02,.225),(m*.145,.985,.28),K(k,(.3,0),(1,1))),(m*.17,.93,.30),e),(m*.9,-.4,-.5),10,14)
     return p
 @one(1.4)
@@ -173,7 +172,7 @@ def fall(s):       # legs go, lands sitting, thrown back on the hands
 @clip(5.)
 def talk2(t):      # open, generous: both palms turned up, sweeping apart
     p=Pose(); w=S(t); o=keys(t,(0,0),(.12,1),(.26,.8),(.38,.05),(.50,.0),(.60,1),(.74,.9),(.88,0)); p.hips=V(.016*w,.856,.01*o); p.r['hips']=E(0,3*S(t,1,.3),1.2*w); p.r['spine']=E(-2*o,3*S(t,1,.2),-1.6*w); p.r['chest']=E(-3*o); p.r['head']=E(keys(t,(0,2),(.12,-5),(.30,3),(.60,-6),(.80,4)),keys(t,(0,-4),(.2,7),(.5,-2),(.65,-8),(.85,3)),keys(t,(0,0),(.2,5),(.6,-5))); breathe(p,t,2,.7)
-    b=.02*S(t,6)*o; p.h('R',lerp((-.085,1.03,.225),(-.315,1.145,.285),o)+V(0,b,0),(-.75,-.95,-.25),lerp(24,105,o),lerp(16,-14,o)); o2=keys(t,(0,0),(.16,1),(.28,.7),(.40,0),(.52,0),(.63,1),(.76,.85),(.90,0)); p.h('L',lerp((.080,1.02,.22),(.305,1.165,.275),o2)+V(0,b,0),(.75,-.95,-.25),lerp(24,105,o2),lerp(16,-14,o2)); blink(p,t,.09,.42,.8,w=.018); return p
+    b=.02*S(t,6)*o; p.h('R',lerp((-.085,1.03,.225),(-.315,1.145,.285),o)+V(0,b,0),(-.75,-.95,-.25),lerp(24,138,o),lerp(16,2,o)); o2=keys(t,(0,0),(.16,1),(.28,.7),(.40,0),(.52,0),(.63,1),(.76,.85),(.90,0)); p.h('L',lerp((.080,1.02,.22),(.305,1.165,.275),o2)+V(0,b,0),(.75,-.95,-.25),lerp(24,138,o2),lerp(16,2,o2)); blink(p,t,.09,.42,.8,w=.018); return p
 @clip(5.)
 def talk3(t):      # one hand behind the back, a finger marking each point in the air
     p=Pose(); w=S(t,1,.1); p.hips=V(-.020+.006*w,.855,.0); feet(p,(.02,0,.05),(0,0,-.03),(0,14),(0,-8)); p.r['hips']=E(0,-3,-1.8); p.r['spine']=E(3,3*w,1.4); p.r['chest']=E(2,3*S(t,1,.2)); beat=sum(np.exp(-((t-a)/.035)**2) for a in (.16,.30,.44,.70,.84)); up=keys(t,(0,.2),(.10,1),(.48,1),(.58,.15),(.65,1),(.88,1)); p.r['head']=E(-2+7*beat,keys(t,(0,4),(.2,-5),(.5,6),(.75,-4)),keys(t,(0,-3),(.35,4),(.7,-3))); breathe(p,t,2,.5)
@@ -260,9 +259,10 @@ def warm_sit(t): p=Pose(); sitpose(p,7); breathe(p,t,1,.7); _warm(p,t); return p
 def fish(t):       # 垂钓: patient, one little lift of the rod
     p=Pose(); sitpose(p,5); l=keys(t,(0,0),(.60,0),(.66,1),(.74,.2),(.80,.0)); breathe(p,t,2,.7); p.r['head']=E(9-3*l,4*S(t),2*S(t,1,.2)); p.h('R',(-.080,1.02+.07*l,.310-.02*l),(-1,-.35,-.35),6,20); p.h('L',(.055,.985+.05*l,.255-.02*l),(1,-.35,-.35),10,22); blink(p,t,.2,.45,.9); return p
 @clip(6.)
-def idle(t):       # weight drifts from one leg to the other, a slow look round
-    p=Pose(); c=keys(t,(0,1),(.40,1),(.52,-1),(.90,-1)); p.hips=V(.020*c,.853-.004*abs(c),0); feed=feet(p,(.012,0,-.01),(-.012,0,.02),(0,9),(0,-9)); p.r['hips']=E(0,2*c,2.2*c); p.r['spine']=E(0,-1.2*c,-2.6*c); p.r['chest']=E(0,0,-.4*c); p.r['head']=E(1.2*S(t,1,.3)-1,keys(t,(0,-3),(.18,7),(.40,5),(.58,-8),(.80,-5)),1.6*c); b=breathe(p,t,2)
-    p.h('L',(.205+.008*c,.835+.003*b,.085),(.6,-.2,-.8),8,12); p.h('R',(-.205+.008*c,.835+.003*b,.085),(-.6,-.2,-.8),8,12); blink(p,t,.12,.48,.55,.83,w=.012); return p
+def idle(t):       # weight sinks into one hip, drifts to the other; the free knee gives, shoulders answer the hips, a slow look round
+    p=Pose(); c=keys(t,(0,1),(.38,1),(.54,-1),(.88,-1)); tr=4*max(0,.25-(c/2)**2); p.hips=V(.031*c,.851-.005*abs(c)-.004*tr,.004*S(t,1,.4)); feet(p,(.006,0,-.012-.0*c),(-.010,0,.030),(0,11),(0,-13)); p.knee={'L':V(.16,0,1),'R':V(-.20,0,1)}
+    p.r['hips']=E(-1.5,3*c+1.2*S(t,1,.3),3.4*c); p.r['spine']=E(2.2,-2.2*c,-4.0*c); p.r['chest']=E(.6,-1.4*c+.8*S(t,2,.1),-1.0*c); p.r['neck']=E(1.5,keys(t,(0,-1),(.20,3),(.42,2),(.60,-4),(.82,-2)),.6*c); p.r['head']=E(keys(t,(0,-1),(.16,1.5),(.34,-1.5),(.58,2.5),(.78,-1)),keys(t,(0,-3),(.19,8),(.41,5),(.60,-9),(.82,-5)),2.0*c+1.2*S(t,1,.6)); b=breathe(p,t,2,1.7)
+    p.h('L',(.198+.010*c,.838+.005*b,.062+.008*S(t,1,.2)),(.45,-.2,-.9),14+3*S(t,1,.1),14+3*b); p.h('R',(-.198+.010*c,.834+.005*b,.078-.008*S(t,1,.2)),(-.45,-.2,-.9),12-3*S(t,1,.1),18+3*b); blink(p,t,.12,.40,.57,.83,w=.012); return p
 _idle=idle
 def _ride(p,t):
     """astride: hips stay at y .86, so put the rider at saddle height − .86"""
@@ -276,7 +276,7 @@ def ride_think(t): # 推敲: push … push … knock-knock, lost in it
     p.r['head']=E(9-5*k,keys(t,(0,-4),(.3,5),(.55,-9),(.9,-7)),keys(t,(0,0),(.3,6),(.7,-6))); p.h('R',lerp((-.055,.985,.30),lerp((-.12,1.22,.27+.15*a),(-.12,1.29,.32),k),u)+V(0,.01,.06)*r,(-.95,-.8,-.1),lerp(8,lerp(-84,-30,k),u),lerp(20,lerp(-52,24,k),u)); p.h('L',(.070,1.00,.29),(.9,-.4,-.4),8,20); blink(p,t,.12,.38,.56,w=.012); return p
 @clip(6.)
 def idle_robe(t):
-    p=_idle(t); b=S(t,2); p.h('L',(.062,1.035+.004*b,.215),(.85,-.55,-.15),18,18); p.h('R',(-.058,1.020+.004*b,.235),(-.85,-.55,-.15),18,18); return p
+    p=_idle(t); b=S(t,2); m=keys(t,(0,0),(.44,0),(.56,1),(.66,.3),(.90,0)); p.h('L',(.066,1.028+.007*b+.010*m,.205+.004*m),(.62,-.75,-.22),22,20+4*m); p.h('R',(-.054-.012*m,1.012+.007*b-.006*m,.226),(-.62,-.75,-.22),26,22-5*m); return p
 C['bow']=(C['bow'][0],2.8); ONCE.add('bow')
 # ================= seated variants =================
 def seat(name,lean=3,keep=.8):
@@ -284,7 +284,7 @@ def seat(name,lean=3,keep=.8):
     def g(t):
         p=f(t); q=Pose(); sitpose(q,lean); q.r['spine']=q.r['spine']@Ro.from_rotvec(Ro.from_matrix(p.r['spine']).as_rotvec()*keep).as_matrix(); q.r['chest']=q.r['chest']@p.r['chest']; q.r['neck']=p.r['neck']; q.r['head']=p.r['head']; q.lid=p.lid
         for sd,h in p.hand.items():
-            m=1 if sd=='L' else -1; low=np.clip((1.07-h[0][1])/.05,0,1)*(h[0][2]>0); q.hand[sd]=(lerp(h[0],V(m*max(m*h[0][0],.12),max(h[0][1],.985),max(h[0][2],.26)),low),*h[1:])   # resting hands go to the knees
+            m=1 if sd=='L' else -1; low=np.clip((1.07-h[0][1])/.05,0,1)*(h[0][2]>0); q.hand[sd]=(lerp(h[0],V(m*max(m*h[0][0],.15),max(h[0][1]-.05,.956),max(h[0][2],.26)),low),*h[1:])   # resting hands go to the knees
         return q
     C[name+'_sit']=(g,d)
     if name in ONCE: ONCE.add(name+'_sit')
