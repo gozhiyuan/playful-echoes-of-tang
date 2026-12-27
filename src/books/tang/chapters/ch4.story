@@ -137,7 +137,7 @@
     杜甫: 圣人[[赐的金子|c_cijin]]，他从长安出来，走到洛阳就散光了。
     杜甫: 他说[[千金散尽|d_qianjin]]，还会回来的。
     @prop acc at dufu+0,.62,.42 model=ledger
-    @act dufu give 1.4 hold &
+    @act dufu give hold=.4 &
     @prop acc to dufu~me+0,.95,0 500 arc=.05
     @cam dufu~me hands
     : 他把本子转过来给我看。
@@ -191,7 +191,7 @@
 @cam hall mid
 : 堂上三个人。一个道士躺着，一个老实人端着杯子正要说话。还有一个背对着门，拎着酒壶往下倒，一滴也没有。
 @cam libai back
-@act libai give 1.6 hold &
+@act libai give hold=.4 &
 @wait 700
 @fx drip libai/R .3
 @cam libai mid
@@ -261,7 +261,7 @@
 @act libai point 1.2 at=cenxun &
 @cam cenxun near
 李白: 端着杯子的是[[岑勋|c_cenxun]]。岑夫子，把那杯喝了！
-@act cenxun toast 1.8 hold &
+@act cenxun toast hold=.4 &
 岑勋: 初次见面，幸会幸会，在下本不善饮，今日实在是——
 李白: 他就是这样。那一杯端了一刻钟了。
 @rest cenxun
@@ -728,7 +728,7 @@
 @if flag.c4_grass1
   : 草里只有草。
 @elif !flag.c4_draft_ask
-  @cam pg1 near
+  @cam pg1+0,.3,0 mid
   @act me kneel 1.6 &
   @wait 700
   @prop pg1 to pg1+.2,.03,.25 400 arc=.12 &
@@ -762,7 +762,7 @@
 @if flag.c4_grass2
   : 草被压平了一块，看样子有人在这儿躺过。两个人。
 @elif !flag.c4_draft_ask
-  @cam pg2 near
+  @cam pg2+0,.3,0 mid
   : 一只蚂蚱停在一张纸上，像在看。
   @cam free
 @else
@@ -789,7 +789,7 @@
 @if flag.c4_grass3
   : 从这儿能看见堂屋的后窗。李白在里头大声说话，听不清，但能听出他很高兴。
 @elif !flag.c4_draft_ask
-  @cam pg3 near
+  @cam pg3+0,.3,0 mid
   : 悬在崖边的一丛草，挂着点白的。
   @cam free
 @else
@@ -1687,6 +1687,7 @@
 @cam libai~dufu wide
 @wait 900
 @fade paper 1500
+@prop packD off
 @time day
 @weather none
 @warp libai terrace
@@ -1855,7 +1856,7 @@
 杜甫: 今日是九月——
 @goto libai dufu d=.75 now
 @cam libai~dufu hands cut
-@act libai pickup 1.6 hold &
+@act libai pickup hold=.5 &
 @wait 1000
 : 李白伸手，把那一页按住了。
 @cam libai~dufu near
@@ -1965,15 +1966,15 @@
 @look me none
 @wait 900
 : 再抬头，他已经转过身去了。
-@goto dufu shimen_b~shimen_c:.12 now face=shimen_c
-@goto me shimen_b~shimen_c:.05 now face=shimen_c
+@goto dufu shimen+-2.6,0,5.4 now face=shimen+-9,0,12
+@goto me shimen+0,0,2.6 now face=shimen+-9,0,12
 @cam dufu over cut
-@goto dufu shimen_b~shimen_c:.2 face=me
+@goto dufu shimen+-4,0,7 face=me
 @wait 700
-@goto dufu shimen_b~shimen_c:.29 face=me
+@goto dufu shimen+-7.5,0,10 face=me
 @wait 700
 @cam dufu over
-@goto dufu shimen_b~shimen_c:.42 face=me
+@goto dufu shimen+-13,0,15 face=me
 @act dufu think 1.8 &
 @cam dufu wide
 @wait 1500
@@ -2073,8 +2074,7 @@
 @prop note at gate+.05,.44,.8 model=sheet
 @cam gate wide
 : 我一个人走回山门。小桌还在，砚台里的墨还没干透。
-@goto me gate+.1,0,1.6 face=gate
-@cam note near
+@cam note+0,.1,0 near cut
 : 桌上压着一片纸，字很小，写得很用力。
 @wait 1200
 : “贾淳。能饮。左鞋带常散。”
@@ -2082,8 +2082,10 @@
 @goto cat gate+.42,.44,.85 now face=note
 @cam cat~note near
 @fx ink gate+.15,.46,.82 .12
+@goto me gate+.1,0,1.6 now face=gate
 : 猫在“贾淳”旁边按了个爪印。
 @prop ph at me/R model=phone
+@act me think 2 &
 @cam me near
 > 手机。15%。
 @wait 1200

@@ -4,10 +4,15 @@ export default {
   scene: 'gorge', variant: null, spawn: 'start', time: 'dawn', weather: 'none', music: 'gorge', battery: 4,
   story, start: 'ch6_start', paint: 'full',
   actors: [
+    { id: 'libai', name: '李白', model: 'libai_old', at: 'night_b', pose: 'lie', if: 'flag.c6_night && flag.c6_fire', talk: 'ch6_libai', wander: 0 },
     { id: 'libai', name: '李白', model: 'libai_old', at: 'night_b', pose: 'sit', if: 'flag.c6_night', talk: 'ch6_libai', wander: 0 },
     { id: 'libai', name: '李白', model: 'libai_old', at: 'libai', pose: 'idle', talk: 'ch6_libai', wander: 0 },
     { id: 'boatman', name: '老艄公', model: 'boatman', at: 'night_c', pose: 'idle', if: 'flag.c6_night', talk: 'ch6_boatman', wander: 0 },
     { id: 'boatman', name: '老艄公', model: 'boatman', at: 'boatman', pose: 'idle', talk: 'ch6_boatman', wander: 0 },
+  ],
+  // 常驻道具：按条件摆/收（读档重进也在）
+  props: [
+    { id: 'coat6', model: 'cape', at: 'libai/B', if: 'flag.c6_coat' },
   ],
   hotspots: [
     { id: 'wall', at: 'start', r: 3, label: '城墙', node: 'ch6_wall', if: '!flag.c6_night', auto: false, once: true },

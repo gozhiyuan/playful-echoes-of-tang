@@ -87,7 +87,12 @@ export default {
     const p = (n, x, z, d, y) => w.point(n, x, z, d, y); p('start', -7.2, 28.6, 160); p('libai', 14.6, -22.9, 300); p('pier', 12.9, -19.6, 180); p('boatman', 17.6, -24.0, 285); p('boat', 18.2, -22.7, 95); p('view', -7.6, 26.4, 160);
     p('night', -80.3, 4.4, 205); p('night_b', -83.4, 2.3, 105); p('night_c', -77.6, -5.6, 140); p('fire', FX, FZ, 0, fy + .3);
     w.shots = { 'start wide': [[-13.6, 21.2, 38], [16, 14, -34], 52], 'libai mid': [[12.3, 2.75, -20.2], [14.8, 2.15, -23.1], 42], 'boat wide': [[5, 7, -12], [22, 1.5, -27], 46] };
-    w.api = { boat, moor, A, C,  };
+    // 剧情用：@api board 三个人上到停着的船里；@api shove 米 毫秒 撑离岸边（人跟船走）；换场或进模式时自动失效
+    let crewOn = null; const seatAll = () => { boat.updateMatrixWorld(true); for (const [x, k, ry] of crewOn) { x.path = null; x.fly = true; x.pos.set(...boat.userData.seat[k]).applyMatrix4(boat.matrixWorld); x.yaw = x.targetYaw = boat.rotation.y + ry; } };
+    const board = (g) => { crewOn = [[g.pl, 'player', 0], [g.actor('libai'), 'libai', 0], [g.actor('boatman'), 'boatman', .35]].filter((c) => c[0]); for (const [x] of crewOn) x.scripted = true; seatAll(); };
+    const shove = (g, m = 14, ms = 5200) => { if (!crewOn) board(g); if (g.fast) return; const z0 = boat.position.z, x0 = boat.position.x, sn = Math.sin(boat.rotation.y), cs = Math.cos(boat.rotation.y); return g.stage.tween(+ms, (k) => { const e = k * k * (1.6 - .6 * k); boat.position.x = x0 + sn * m * e; boat.position.z = z0 + cs * m * e; if (boat.userData.oar) boat.userData.oar.rotation.y = Math.sin(k * 14) * .3; seatAll(); }); };
+    const ashore = () => { if (!crewOn) return; for (const [x] of crewOn) x.fly = false; crewOn = null; boat.position.x = moor.x; boat.position.z = moor.z; };
+    w.api = { boat, moor, A, C, board, shove, ashore,  };
     w.amb = [{ id: 'river', at: [24, 0, -20], r: 60 }, { id: 'wind', at: [-14, 20, 32], r: 34 }, { id: 'fire', at: [FX, fy, FZ], r: 12 }, { id: 'river', at: [CX, 0, -16], r: 40 }];
   },
 };

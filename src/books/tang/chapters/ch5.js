@@ -16,10 +16,21 @@ export default {
     { id: 'dufu', name: '杜甫', model: 'dufu_old', at: 'cellar_c', pose: 'sit', if: 'flag.c5_letters && !flag.c5_dawn', talk: 'ch5_dufu', wander: 0 },
     { id: 'dufu', name: '杜甫', model: 'dufu_old', at: 'dufu', pose: 'sit', if: '!flag.c5_letters', talk: 'ch5_dufu', wander: 0 },
 
-    { id: 'shitou', name: '石头', model: 'child', at: 'cellar_b', pose: 'idle', if: 'flag.c5_met_xiaoman', talk: 'ch5_kid', wander: 1 },
-    { id: 'ajiu', name: '阿九', model: 'child', at: 'cellar_c', pose: 'sit', if: 'flag.c5_met_xiaoman', talk: 'ch5_ajiu', wander: 0 },
+    { id: 'shitou', name: '石头', model: 'child', at: 'cellar_g', pose: 'sit', if: 'flag.c5_met_xiaoman', talk: 'ch5_kid', wander: 0 },
+    { id: 'ajiu', name: '阿九', model: 'child', at: 'cellar_d', pose: 'sit', if: 'flag.c5_met_xiaoman', talk: 'ch5_ajiu', wander: 0 },
+    { id: 'kid1', name: '双儿', model: 'child', at: 'cellar_e', pose: 'sit', if: 'flag.c5_met_xiaoman', talk: 'ch5_kid', wander: 0 },
+    { id: 'kid2', name: '大头', model: 'child', at: 'cellar_f', pose: 'sit', if: 'flag.c5_met_xiaoman', talk: 'ch5_kid', wander: 0 },
     { id: 'peidi', name: '裴迪', model: 'peidi', at: 'peidi', pose: 'sit', if: 'flag.c5_read && !flag.c5_dawn', talk: 'ch5_peidi', wander: 0 },
     { id: 'soldier', name: '守街的兵', model: 'soldier_rebel', at: 'alley1', pose: 'idle', if: 'flag.c5_read && !flag.c5_dawn', talk: 'ch5_soldier', wander: 0 },
+    { id: 'soldier', name: '守门的兵', model: 'soldier_rebel', at: 'gate_s', pose: 'idle', if: 'flag.c5_song && !flag.c5_dufu_gone', talk: 'ch5_gate', wander: 0 },
+  ],
+
+  // 常驻道具：按条件摆/收（读档重进也在）
+  props: [
+    { id: 'ash', at: 'cellar_a+.3,.4,1.6', if: 'flag.c5_cold && !flag.burned && !flag.c5_fire && !flag.c5_dawn' },
+    { id: 'babe', at: 'cellar_a+0,.3,.3', if: 'flag.c5_cold && !flag.c5_dawn' },
+    { id: 'flame', at: 'cellar_a+.3,.44,1.6', if: '(flag.burned || flag.c5_fire) && !flag.c5_dawn' },
+    { id: 'bkD', model: 'ledger', at: 'dufu+0,.32,.42', if: '!flag.c5_letters' },
   ],
 
   hotspots: [
