@@ -7,13 +7,15 @@ const M = { liu: 'liuzongyuan_suoli', granny: 'granny' };
 function setup(w, game) {
   const S = boat(w), T = trail(w, game), a = on(1), b = on(-1), pine = [-2.1, -27.6];
   addPoints(w, {
-    x_jx_look: [6.4, 24.4, 200], x_jx_look2: [4, -20, 0], x_jx_path: [7, 14, 20], x_jx_stove: [-3.2, 19.7, 200], x_jx_door: [-1.4, 20.6, 180], x_jx_granny: [-.6, 20.4, 60],
+    x_jx_look: [6.4, 24.4, 200], x_jx_look2: [4, -20, 0], x_jx_path: [7, 14, 20], x_jx_stove: [-3.2, 19.7, 200], x_jx_door: [-1.3, 19.9, 180], x_jx_granny: [-.6, 20.4, 60],
     x_jx_shore: [4.7, -35.2, 170], x_jx_boat: [BOAT.x, BOAT.z, 180, .02], x_jx_far: [BOAT.x, BOAT.z, 150, .02], x_jx_high: [BOAT.x, BOAT.z, 180, .02], x_jx_boat_me: [b[0], b[1], 150, SIT], x_jx_liu: [a[0], a[1], 200, SIT],
     x_jx_wat: [BOAT.x - .4, BOAT.z - 2.2, 180, .02], x_jx_north: [BOAT.x + 9, BOAT.z - 22, 180, 1], x_crowpine: [...pine, 160, w.heightAt(...pine) + 2.5],
   });
-  const c = birds(w, [[pine[0], w.heightAt(...pine) + 3.9, pine[1]]], { size: 2.2, color: '#26242b' });
+  // 自动机位会被屋墙、松枝挡住的几处，定死
+  Object.assign(w.shots ||= {}, { 'x_jx_door wide': [[-1.4, 4.4, 27.2], [-1.3, 3.1, 20], 48], 'x_jx_door near': [[1.3, 3.9, 24.2], [-1.3, 3.2, 19.9], 40], 'x_crowpine near': [[1.8, 7, -31.2], [-2.5, 6.55, -26.8], 30], 'x_jx_far back': [[BOAT.x + .3, 2.5, BOAT.z + 4.6], [BOAT.x - .4, .9, BOAT.z - 1.5], 46] });
+  const c = birds(w, [[pine[0] - .49, w.heightAt(...pine) + 4.45, pine[1] + .82]], { size: 2.4, color: '#26242b' });
   const au = sounds(game); (w.api ||= {}).jxDogs = () => au.dogs(); w.api.jxRock = () => { S.rock = 1; };
-  onFlags(w, game, (f) => { if (f.jx_here && !f.jx_bury) T.all(); else if (f.jx_prints && !f.jx_bury) T.show(); if (f.jx_bury) T.bury(); if (f.jx_crowfly) c.fly(); });
+  onFlags(w, game, (f) => { if (f.jx_morning) T.all(); else if (f.jx_here && !f.jx_bury) T.all(); else if (f.jx_prints && !f.jx_bury) T.show(); if (f.jx_bury && !f.jx_morning) T.bury(); if (f.jx_crowfly) c.fly(); });
 }
 addArt({
   x_guzhou(b) { const { g } = b; b.wash([[0, 0], [300, 0], [300, 420], [0, 420]], '#eceae4', .5, 2); b.soft(b.blob(150, 70, 190, 40, .4), '#8fa0b2', .25, 30); g.strokeStyle = 'rgba(38,34,32,.9)'; g.lineWidth = 3.4; g.lineCap = 'round'; g.beginPath(); g.moveTo(118, 262); g.quadraticCurveTo(152, 276, 192, 260); g.stroke(); b.figure(158, 264, .8, { robe: '#6d675c' }); g.lineWidth = 1; g.beginPath(); g.moveTo(154, 244); g.quadraticCurveTo(120, 232, 104, 262); g.stroke(); b.waterline(292, 96, 210, '#7f909f', .3, 2, 1); },

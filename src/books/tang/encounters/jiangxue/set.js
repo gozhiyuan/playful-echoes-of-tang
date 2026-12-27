@@ -18,5 +18,5 @@ export function trail(w, game) {
   // 走到哪儿露到哪儿；埋的时候从屋门口那头一个一个平掉
   const m = N.mesh(parts); m.castShadow = false; m.frustumCulled = false; w.add(m); const G = m.geometry, n = parts.length, per = (G.index ? G.index.count : G.attributes.position.count) / n; let a = 0, b = 0, mode = 0; const draw = () => { m.visible = b > a; G.setDrawRange(Math.floor(a) * per, Math.max(0, Math.floor(b) - Math.floor(a)) * per); }; draw();
   w.onUpdate((t, dt) => { if (mode === 1 && b < n) { const p = game?.pl?.pos; if (p) { let best = 9, bi = 0; for (let i = 1; i < TRAIL.length; i++) { const A = TRAIL[i - 1], B = TRAIL[i], X = B[0] - A[0], Z = B[1] - A[1], u = Math.max(0, Math.min(1, ((p.x - A[0]) * X + (p.z - A[1]) * Z) / (X * X + Z * Z))), d = Math.hypot(p.x - A[0] - X * u, p.z - A[1] - Z * u); if (d < best) { best = d; bi = (S[i - 1] + (S[i] - S[i - 1]) * u) / .62; } } if (best < 6 && bi > b) { b = bi; draw(); } } } if (mode === 2 && a < n) { a += dt * 7; draw(); } });
-  return { show() { if (!mode) mode = 1; }, all() { mode = 1; b = n; draw(); }, bury() { mode = 2; }, m };
+  return { show() { if (!mode) mode = 1; }, all() { mode = 1; a = 0; b = n; draw(); }, bury() { mode = 2; }, m };
 }

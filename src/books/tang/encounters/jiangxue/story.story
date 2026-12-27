@@ -200,7 +200,7 @@
 ? 陪他坐着，什么也不说
   @set x_jx_sit 'quiet'
   @heart jing 1
-  @cam liu~me back
+  @cam x_jx_far back
   @look me x_jx_north
   @wait 2600
   : 我们一起看着北边。北边也是白的。
@@ -357,6 +357,9 @@
 @pose me idle
 @time dawn
 @set jx_morning true
+@hide granny
+@hide me
+@pose liu idle
 @warp liu x_jx_door
 @fade clear 1600
 @cam x_jx_door wide
@@ -364,7 +367,7 @@
 @weather none
 @wait 700
 @prop soup2 at liu/R model=bowl
-@cam liu back
+@cam x_jx_door near
 @act liu knock
 @wait 900
 @act liu knock 1.2
@@ -374,6 +377,7 @@
 @wait 1200
 @set x_jiangxue_done true
 @fade paper 1800
+@show me
 @leave
 
 ## jx_liu
