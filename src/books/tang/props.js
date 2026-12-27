@@ -86,10 +86,12 @@ const P = {
   eggs: (T, N) => mesh(T, N, [[ball(T, .024, 1, 1.28, 1).rotateZ(.5).translate(-.024, 0, 0), '#efdcc0'], [ball(T, .024, 1, 1.28, 1).rotateZ(-.6).translate(.024, .004, .012), '#e3c9a4']], { line: .25 }),
   egg: (T, N) => mesh(T, N, [[ball(T, .024, 1, 1.28, 1), '#efdcc0']], { line: .25 }),
   shoes: (T, N) => { const g = new T.Group(); for (const q of [-1, 1]) { const o = P.shoe(T, N); o.position.set(q * .07, 0, q * .03); o.rotation.y = q * .12; g.add(o); } return g; },
+  iou: (T, N) => page(T, N, .44, .56, (x, w, h) => { x.strokeStyle = '#c9b88e'; x.strokeRect(6, 6, w - 12, h - 12); vtext(x, '欠酒三壶', w * .8, h * .16, w * .2, h * .2); vtext(x, '来日还以金樽', w * .5, h * .12, w * .15, h * .145); vtext(x, '李白', w * .2, h * .55, w * .22, h * .23); }, { flat: false, curl: .02, bg: '#efe6cf' }),
   teapaper: (T, N) => page(T, N, .2, .27, () => { }, { curl: .006, bg: '#d9c39a' }),
   granny_letter: (T, N) => page(T, N, .2, .27, (x, w, h) => lines(x, w, h, 5), { curl: .006, bg: '#d9c39a' }),
   firewood: (T, N) => mesh(T, N, [...Array.from({ length: 11 }, (_, i) => [cy(T, .028, .024, .62, 6).rotateZ(Math.PI / 2 + (i % 3 - 1) * .05).translate((i % 3) * .02, (i / 4 | 0) * .05, (i % 4 - 1.5) * .055), i % 2 ? '#8a6a4c' : '#735640']), ...[-.16, .18].map((x) => [new T.TorusGeometry(.12, .01, 5, 14).rotateY(Math.PI / 2).translate(x, .05, 0), '#c9ab6b'])]),
   // ---- 长安 ----
+  lamp_: (T, N) => wordLamp(T, N, ''), torch: (T, N) => { const g = new T.Group(); g.add(mesh(T, N, [[cy(T, .016, .022, .6), '#6d4d36'], [cy(T, .034, .024, .1).translate(0, .32, 0), '#4a3428']]), mesh(T, N, [[ball(T, .05, 1, 1.7, 1).translate(0, .43, 0), '#ffb14a'], [ball(T, .028, 1, 1.8, 1).translate(.02, .5, 0), '#ffe08a']], { emissive: 1, line: 0 })); return g; },
   lamp_wrong: (T, N) => wordLamp(T, N, '大下大平', { r: .19, h: .38 }), lamp_right: (T, N) => wordLamp(T, N, '天下太平', { r: .19, h: .38 }),
   ...Object.fromEntries([...'人月家'].flatMap((c) => [['lamp_' + c, (T, N) => wordLamp(T, N, c)], ['word_' + c, (T, N) => page(T, N, .26, .26, (x, w, h) => vtext(x, c, w / 2, h * .52, w * .8, 0))]])),
   word_blank: (T, N) => page(T, N, .26, .26, () => { }),
@@ -107,3 +109,4 @@ const P = {
   purse: (T, N) => mesh(T, N, [[ball(T, .05, 1, .95, .8), '#8a5a3c'], [cy(T, .034, .018, .035).translate(0, .055, 0), '#8a5a3c'], [new T.TorusGeometry(.02, .005, 5, 12).rotateX(Math.PI / 2).translate(0, .044, 0), '#c9ab6b']]),
   stool: (T, N) => mesh(T, N, [[new T.BoxGeometry(.42, .05, .34).translate(0, .31, 0), '#6d4333'], ...[[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([x, z]) => [new T.CylinderGeometry(.022, .026, .3, 6).translate(x * .16, .15, z * .12), '#5a3a2c'])]),
 };
+export default P;

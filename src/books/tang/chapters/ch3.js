@@ -6,6 +6,15 @@ export default {
   paint: 'blank', ambient: 'stillness',   // 动则褪色，静则成画（剧情开头亦会 @mode stillness）
   story, start: 'ch3_start',
 
+  // 演出用的站位与机位
+  setup(w) {
+    const Q = w.points, p = (n, x, z, d = 0, y = null) => w.point(n, x, z, d, y), rel = (n, a, r, f, d = 0, up = null) => { const q = Q[a], s = Math.sin(q.yaw), c = Math.cos(q.yaw), x = q.x + r * c + f * s, z = q.z - r * s + f * c; p(n, x, z, q.yaw * 57.2958 + d, up == null ? null : w.heightAt(x, z) + up); };
+    rel('ww_me', 'wangwei', -.7, -1.9, 20); rel('ww_seat', 'wangwei', .75, 1.35, 205); rel('ww_cup', 'wangwei', .5, .95, 0, .06); rel('ww_far', 'wangwei', -5, 7); rel('ww_go', 'wangwei', 4, -5);
+    rel('pd_me', 'peidi3', -1.1, .5, 60); rel('pd_look', 'peidi3', 0, 5); rel('pd_wc', 'peidi3', .7, 2.1, 190); rel('pd_mid', 'peidi3', 0, .9, 0); rel('pd_left', 'peidi3', -5.5, 2.5, -80); rel('pd_right', 'peidi3', 5.5, 2.5, 80);
+    rel('tr_mud', 'deer', 0, 0); rel('tr_pd', 'deer', -.3, -.9); rel('tr_me', 'deer', .9, -.8);
+    rel('ms_me', 'moss', 1.6, .1); rel('ms_mid', 'moss', .8, 0); rel('ms_view', 'moss', .8, 7); rel('ms_deer', 'moss', -.6, 5); rel('ms_deer0', 'moss', -4, 12); rel('ms_back', 'moss', .8, -5); rel('ms_pd', 'moss', -.7, .9, 140); rel('ms_wc', 'moss', 2.4, 2, 200);
+    rel('fw_me', 'exit', 0, 1.9, 180); rel('fw_pd', 'exit', 1.2, -.3, -10); rel('fw_far', 'exit', 0, 9);
+  },
   actors: [
     { id: 'wangwei', name: '王维', model: 'wangwei', at: 'exit', pose: 'idle', if: 'flag.c3_poem', talk: 'ch3_wangwei', wander: 0 },
     { id: 'wangwei', name: '王维', model: 'wangwei', at: 'moss', pose: 'sit', if: 'flag.c3_dusk', talk: 'ch3_wangwei', wander: 0 },

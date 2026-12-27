@@ -3,6 +3,20 @@ export default {
   id: 'ch2', no: '第二章', title: '长安', sub: '天宝二年 · 上元夜 · 长安', scene: 'changan', variant: 'sheng',
   spawn: 'start', time: 'night', weather: 'none', music: 'changan', battery: 38,
   story, start: 'ch2_start', paint: 'blank',
+  // 演出用的站位与机位
+  setup(w) {
+    const p = (n, x, z, d = 0, y = null) => w.point(n, x, z, d, y), sh = (o) => { w.shots = { ...w.shots, ...o }; };
+    p('xm_lamp', 5.28, 25.8, 312, .98); p('xm_lampf', 4.5, 26.5, 132); p('xm_me', 3.6, 27.7, 140); p('xm_lao', 2.7, 25.7, 100); p('xm_far', .4, 31.5, 150);
+    p('xm_paper', 2.7, 28.1, 0, .44); p('xm_seat', 2.7, 28.8, 180); p('xm_seatb', 3.45, 28.35, 240); p('xm_guide', 3.0, 29.2, 190); p('xm_sign', 5.12, 25.94, 312, .4); p('xm_signf', 4.3, 26.7, 132); p('xm_home', 1.6, 37, 0);
+    sh({ 'badlamp near': [[4.1, 1.55, 27.2], [5.25, 1.0, 25.8], 40], 'xm_sign near': [[3.3, 1.5, 27.1], [5.1, .55, 25.9], 42], 'xm_paper near': [[2.95, 1.35, 28.95], [2.72, .42, 28.15], 40] });
+    p('tw_hang', -.7, -7.55, 0, 1.95); p('tw_hangf', -.7, -6.6, 180); p('tw_hangk', -.35, -6.65, 180); p('tw_from', 5, 4.5, 220); p('tw_lb', -2.4, -1.2, 180); p('tw_me', 0, -3.2, 180); p('tw_xm', .9, -4.6, 180);
+    sh({ 'tw_hang mid': [[1.5, 1.9, -4], [-.6, 1.5, -7.4], 42], 'tw_hang near': [[-.5, 1.9, -5.4], [-.7, 2.1, -7.7], 42], 'tw_hang close': [[-.6, 2.0, -6.3], [-.7, 2.05, -7.7], 40] });
+    p('stage_c', 16.7, -5.7, 270); p('stage_d', 15.4, -4.5, 90); p('stage_f', 12, -5.5, 90); p('stage_l', 12.2, -6.8, 90); p('stage_x', 12.3, -4.2, 90);
+    sh({ 'stage_c wide': [[9.6, 2.6, -2.4], [16.2, 1.2, -5.4], 40], 'stage_f wide': [[14.5, 2.4, -8.6], [11.6, .5, -4.2], 46] });
+    p('wall_mid', 20.55, -35.9, 0); p('wall_top', 20.55, -35.9, 0, 2.72); p('wall_eb', 21.25, -35.8, 270); p('wall_wb', 19.6, -36, 90); p('wall_me', 23.4, -34, 220);
+    sh({ 'wall_mid wide': [[20.5, 5.2, -29.4], [20.4, .9, -36], 44], 'wall_top near': [[22.9, 2.9, -34], [20.5, 2.5, -35.9], 40] });
+    p('gd_table', 48.6, 37.4, 0, .4); p('gd_me', 48.6, 38.5, 180); p('gd_open', 46.4, 37.2, 200);
+  },
   actors: [
     { id: 'xiaoman', name: '小满', model: 'xiaoman_child', at: 'lantern', pose: 'idle', if: 'flag.c2_tower && !flag.c2_drum', talk: 'ch2_xiaoman' },
     { id: 'xiaoman', name: '小满', model: 'xiaoman_child', at: 'xiaoman', pose: 'idle', if: '!flag.c2_promise', talk: 'ch2_xiaoman' },

@@ -3,6 +3,7 @@ export default {
   id: 'ch0', no: '序章', title: '留白', sub: '2026 · 冬夜 · 西安', scene: 'studio', variant: null,
   spawn: 'start', time: 'night', weather: 'none', music: 'studio', battery: 87,
   story, start: 'ch0_start', paint: 'full',
+  setup(w) { Object.assign(w.shots, { 'words near': [[-.55, 1.5, -.75], [-.62, .8, -1.12], 42], 'log near': [[.42, 1.42, -.55], [.42, .8, -1.08], 40], 'phone near': [[1.45, 1.75, -1.25], [1.72, 1.32, -.42], 40] }); },
   actors: [
     { id: 'cat', name: '墨团', model: 'cat', at: 'cat', if: 'flag.c0_signed', wander: 0 },
   ],

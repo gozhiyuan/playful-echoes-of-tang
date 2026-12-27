@@ -86,8 +86,7 @@ export default {
       const tx = new T.CanvasTexture(cv), [mx, mz] = at(-2.6, -2.84), mural = new T.Mesh(new T.PlaneGeometry(2.7, 1.75), w.paintMat({ map: tx, line: 0 })); mural.position.set(mx, Y + 1.55, mz); mural.rotation.y = 86 * Math.PI / 180; w.add(mural); h([0, 1, 2, 3, 4].map((i) => N.cyl(.09, .07, .03, { color: ['#3f6f8f', '#5f8f78', '#b8432f', '#d9a441', '#efe6d2'][i], pos: [i * .2, .1, 0] }, 9)), -3.2, -2.3);
       h(A.beam_pile(5, 3, { color: '#7d6352', l: 2.4 }), 2.7, .6); k.put(A.stele({ h: 1.6 }), -15.4, 5.4, 70); k.put(A.stonelantern({ lit: false }), -14.6, -3.6); k.put(A.incense({ s: 1.5 }), -14.4, 1.6); }
     k.flush();
-    // 剑与湿鞋（潭边）
-    { const x = -8, z = -30.6, y = height(x, z), P = [N.box(.07, .05, 1, { color: '#4d3a34', pos: [0, .1, 0], rot: [0, .5, 0] }), N.box(.2, .06, .05, { color: '#b99544', pos: [.26, .1, .46], rot: [0, .5, 0] }), N.cyl(.022, .022, .2, { color: '#7a3528', pos: [.31, .1, .57], rot: [1.57, .5, 0] }, 6), F.limb([[.36, .1, .66], [.5, .04, .7], [.6, .03, .62]], [.012, .035], { color: '#b8432f' }, 4, 4)]; for (const q of [-.1, .12]) P.push(N.ball(.13, { color: '#3b3a3f', pos: [q, .16, q * .4], scale: [.55, .5, 1.15], rot: [0, .9 + q, 0] }, 1)); w.add(N.mesh(P, N.sharedMat(), { pos: [x, y, z] })); }
+    // 剑与湿鞋（潭边）：见 chapters/ch1.js props
     // 断涧补白：不同意象，不同的桥
     w.blank('gully', { title: '断涧', hint: '山路断在这里，对岸画得好好的，中间是一道白。', apply: (card, W, instant) => bridge(W, card, -1, RZ(-1), base(15)) });
     w.amb = [{ id: 'waterfall', at: [1, 6, -48], r: 60 }, { id: 'stream', at: [9, 3, 20], r: 40 }, { id: 'wind', at: [36, 3, 28], r: 22 }];
