@@ -9,8 +9,8 @@ const packs = Object.values(import.meta.glob('./encounters/*/index.js', { eager:
 const strip = (g) => Object.fromEntries(Object.entries(g).map(([k, v]) => [k.split('/').pop().replace('.js', ''), v]));
 export default {
   id: 'tang', title: '梦回大唐', en: 'Echoes of Tang', cast: all('cast', cast), cards: all('cards', cards), poems: all('poems', poems), endings, codex: all('codex', { ...ca, ...cb, ...cc, ...cd, ...cp }), items: all('items', { ...ia, ...ib, ...ic }), props: all('props', props), trials: all('trials', trials), places, pages, tick, encounters: packs, chapters: [ch0, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8],
-  cinema: { c0_open: { title: '入画' }, ...Object.fromEntries(Object.entries(poems).map(([k, p]) => [k, { title: p.title, poem: k }])) },
-  cinemaModules: strip(import.meta.glob('./cinema/*.js')), scenes: strip(import.meta.glob('./scenes/*.js')), modes: { ...strip(import.meta.glob(['./modes/*.js', '!./modes/*_barks.js', '!./modes/_*.js'])), ...all('modes', {}) },
+  cinema: { c0_open: { title: '入画' }, ...Object.fromEntries(Object.entries(poems).map(([k, p]) => [k, { title: p.title, poem: k }])), ...all('cinema', {}) },
+  cinemaModules: { ...strip(import.meta.glob('./cinema/*.js')), ...all('films', {}) }, scenes: strip(import.meta.glob('./scenes/*.js')), modes: { ...strip(import.meta.glob(['./modes/*.js', '!./modes/*_barks.js', '!./modes/_*.js'])), ...all('modes', {}) },
   facts: () => import('./facts.js'),
   title3d: { scene: 'lushan', time: 'dusk', cam: [-3, 9.5, 9, 1, 15, -50], fov: 44, actors: [['libai', 'libai_young', 'ledge', 'sit']] },
 };

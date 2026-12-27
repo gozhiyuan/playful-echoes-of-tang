@@ -6,7 +6,7 @@ export * from '../modes/_fx.js';
 export const addPoints = (w, o) => { for (const [k, [x, z, d = 0, y = null]] of Object.entries(o)) w.point(k, x, z, d, y); };
 
 /** 剧情里每次 @set 之后（以及进场时）都会调用 f(flags) —— 用来让布景跟着 flag 变 */
-export const onFlags = (w, game, f) => { const api = (w.api ||= {}), old = api.sync; api.sync = (flags, ...r) => { old?.(flags, ...r); f(flags); }; f(game.state.flags); };
+export const onFlags = (w, game, f) => { const api = (w.api ||= {}), old = api.sync; api.sync = (flags, ...r) => { old?.call(api, flags, ...r); f(flags); }; f(game.state.flags); };
 
 /** 一对可以推开的门扇。o={x,z,deg 门面朝向,w 总宽,h,y,color}；返回 {open(k 0..1, 秒), shake(), k} */
 export function doorLeaves(w, o) {

@@ -85,7 +85,7 @@ ch7 jiangyue江月(shui,qi) guyan孤雁(tian,qing) kongbei空杯(ren,jing) dapen
 - 章节定义可写常驻道具 `props:[{id,at,if,model,scale,rot}]`：按条件自动摆/收，读档重进也在（剧情里可照常用 `@prop 名 …` 动它，条件变了会收走）。
 - `@fx splash|drip|dust|spark|petal|ink|breath|snow|leaf|gold 位置 [倍数]`
 - 镜头新增：`@cam 人 close|hands|side|back|full`（原有 near mid wide low over）。
-- **位置写法**：点名 `pool` ｜ 人物 `libai` ｜ 道具名 ｜ 两者之间 `a~b:0.3` ｜ 加偏移 `点+右,上,前`（米，以该点/人物朝向为准）｜ 手 `libai/R` `me/L`，背 `libai/B`。
+- **位置写法**：点名 `pool` ｜ 人物 `libai` ｜ 道具名 ｜ 两者之间 `a~b:0.3` ｜ 加偏移 `点+右,上,前`（米，以该点/人物朝向为准；默认贴地，写 `点+0,.02,.1,y` 则保持该点自己的高度，水面/桌面用）｜ 手 `libai/R` `me/L`，背 `libai/B`。
 - 说话时引擎已自动配手势：表情 laugh/sad/surprise/drunk/serious、句首“不/好”、感叹号会触发相应动作，听的人偶尔点头。
 - `node tools/act.cjs out.png <ch> <node> <玩家位置点> 1,2,3… "s.flags.x=true"` 播放一个节点并按秒截图。
 
@@ -100,6 +100,15 @@ ch7 jiangyue江月(shui,qi) guyan孤雁(tian,qing) kongbei空杯(ren,jing) dapen
 `game.explore(def,{trial})`：def 是“章节形状”的对象 `{id,title,sub,no,scene,variant,spawn,time,weather,music,story,start,actors,hotspots,gazes,goals,sides,flags}`。在主线之外另开临时状态（state._x=true，不写主线存档）；`game.leaveExplore()` 回到主线，所得意象/史料/诗、`x_` 开头的 flag 并回去，@novel 段落以 `{t:'side',id,title,sub,log}` 进主线 log。story 结尾用 `@set x_<id>_done true` 标记完成。没有 story 就不写 start。
 - `books/tang/places.js`：舆图地点。`id:{name, old:'古称', now:'今地', map:[x,y], blurb, unlock:'expr', scenes:[{id,label,scene,variant,time,weather,music,spawn,unlock,…其余章节字段}]}`
 - `books/tang/encounters/<id>/index.js`（自动登记）：`{id, title, poet, year, place:'places id', unlock, blurb, def:{…explore 的 def}, cast:{}, codex:{}, poems:{}, cards:{}, items:{}, props:{}, trials:{}, modes:{}}`
+
+### 外传包的补充约定（encounters）
+- 包还可以带：`models:{…}`（文档用）、`card`（舆图上的小图）、`cinema:{x_id:{title,poem}}` + `films:{x_id:()=>import('./film.js')}`（自己的诗影，剧情里 `@cine x_id`）。
+- `def.setup(w, game)`：场景建好、人物进场之前调用一次，可 `w.point(名,x,z,朝向,y?)` 加点、`w.add(mesh)` 加布景、`w.onUpdate((t,dt)=>{})`、`w.lamp(…)`、`w.circle/box(…)`。`def.models:['liuzongyuan',…]` 预加载。
+- `encounters/_kit.js`：`addPoints` `onFlags`（每次 @set 之后同步布景）`doorLeaves`（能推开的门）`birds`（惊鸟）`swingBar`（力道盘）`polyline`，并转出 modes/_fx.js 的全部小工具。
+- `@leave` 结束外传回到主线（主线里写了无效）。`@ride 人 坐骑|none [鞍高]` 骑上去/下来；坐骑可以照常 `@goto`，人跟着走。
+- `ui/cardart.js` 的 `addArt({卡id(b){…}})`：给自己的意象卡画图；不画就用默认画法。
+- `game.auto=true` 是自动试玩标记（tools/play_pack.cjs 会设）：玩法模式里见到它就自己打完，方便测试。
+- 检查：`node tools/check_pack.mjs [id]`（静态）；`tools/slot.sh node tools/play_pack.cjs <id> [--fast] [--pick 0,1]`（真跑一遍，出巡片，并核对主线存档没被动过）。
 
 ## 并行纪律（第二轮）
 - 只改自己名下的文件；别人的文件只允许用 Edit 做小范围、可说明的插入，改前重读。绝不整文件覆盖别人的文件，不要 git stash/checkout/reset。
