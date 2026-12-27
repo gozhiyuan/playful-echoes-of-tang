@@ -33,10 +33,11 @@ export class Face {
   set(expr) { this.expr = expr || 'normal'; }
   put(u, m) { if (u === this.u && m === this.m) return; const U = this.uv.array, dx = ((u % 4) - (this.u % 4)) * 128 / 512, dy = ((u >> 2) - (this.u >> 2)) * 68 / AH, dm = (m - this.m) * 64 / 512; for (const i of this.up) { U[i * 2] += dx; U[i * 2 + 1] += dy; } for (const i of this.mo) U[i * 2] += dm; this.uv.needsUpdate = true; this.u = u; this.m = m; }
   tick(t) {
-    if (t > this.next) { this.blink = t + 130; this.next = t + (Math.random() < .18 ? 260 : 2200 + Math.random() * 3800); }
+    const gap = t - (this.last || 0); this.last = t; /* 帧间隔太长（卡顿、截图）就不眨，免得正好定格在闭眼 */
+    if (t > this.next) { this.blink = gap < 120 ? t + 130 : 0; this.next = t + (Math.random() < .18 ? 260 : 2200 + Math.random() * 3800); }
     const base = this.pose.replace(/_sit$/, ''), e = this.expr !== 'normal' ? this.expr : POSE_FACE[base] || 'normal', ui = Math.max(0, UPS.indexOf(e)), shut = this.lid && this.lid.position.z - this.lz > .016;
     let m = Math.max(0, MOS.indexOf(e === 'drunk' ? 'smile' : e)); if (/^(talk|scold|recite)/.test(base)) { if (t > this.talkT) { /* 开合有快慢，隔几下一停，像在说话而不是机械开闭 */ const r = Math.random(); this.sh = this.sh ? (r < .55 ? 0 : 13 - this.sh) : r < .16 ? 0 : r < .62 ? 6 : 7; this.talkT = t + (this.sh ? 85 + Math.random() * 70 : r < .16 ? 240 + Math.random() * 260 : 60 + Math.random() * 60); } if (this.sh) m = this.sh; }
-    this.put(ui !== 3 && (shut || t < this.blink) ? 1 : ui, m);
+    this.put(ui !== 3 && (shut || t < this.blink && gap < 160) ? 1 : ui, m);
   }
 }
 let MAN = null; const manifest = () => MAN || (MAN = fetch(BASE + 'manifest.json').then((r) => r.json()).catch(() => ({})));
