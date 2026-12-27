@@ -327,7 +327,39 @@ def crane():
         g=np.interp(t,[0,.12,.30,.55,.70,1],[0,0,1,1,0,0]);g=g*g*(3-2*g); lk=np.interp(t,[0,.7,.78,.92,1],[0,0,28,28,0]); p['root']=J['hips']+V(.012,-.004*S(t,2),0); p['hips']=E(3*g+.8*S(t,2)); p['neck']=E(22*g+2*S(t),lk*.2); p['neck2']=E(-62*g+3*S(t,1,.2),lk*.3); p['head']=E(74*g-3*S(t),lk*.6+ (10*S(t,10) if .33<t<.52 else 0))
         p['W:lu_L']=np.eye(3); p['W:lu_R']=E(-62); p['ll_R']=E(118); p['ft_R']=E(38)
     o['idle']=idle; return birdclips(b,o,1.5,(30,4,.06))
-ALL=dict(cat=cat,deer=deer,horse=horse,monkey=monkey,crow=crow,crane=crane)
+def donkey():
+    """贾岛's donkey: short, big-headed, long ears, pale muzzle and belly, dark cross on the shoulders"""
+    o=dict(w=.125,neck0=(0,1.10,.42),neck1=(0,1.33,.60),head=(0,1.50,.68),ear=(.045,1.63,.64),tail=((0,1.12,-.66),(0,.90,-.75)),st=.24,graze=1,grazeang=(56,40,-6))
+    b=ungulate('donkey',.74,o)
+    b.add('hips',lambda P:ell(P,(0,1.0,-.42),(.225,.225,.28))).add('spine',lambda P:ell(P,(0,.950,-.05),(.245,.245,.38))).add('chest',lambda P:ell(P,(0,.965,.30),(.205,.235,.24)))
+    b.add('neck',lambda P:ell(P,(0,1.16,.45),(.105,.25,.185),rot('x',38)),.09).add('neck2',lambda P:ell(P,(0,1.36,.60),(.085,.19,.150),rot('x',26)),.08).add('head',lambda P:smin(ell(P,(0,1.535,.715),(.092,.110,.125)),cone(P,(0,1.50,.78),(0,1.345,.990),.080,.064),.05),.05)
+    b.add('neck2',lambda P:box(P,(0,1.51,.535),(.014,.13,.034),.012,rot('x',28)),.02).add('neck',lambda P:box(P,(0,1.30,.415),(.014,.13,.036),.012,rot('x',42)),.02)
+    legset(b,o,(.100,.062,.046,.034,.052))
+    for s,m in (('L',1),('R',-1)): b.add(f'ear_{s}',lambda P,m=m:smax(ell(P,(m*.082,1.755,.630),(.034,.150,.022),rot('z',-m*17)),-ell(P,(m*.086,1.770,.655),(.020,.120,.016),rot('z',-m*17)),.006),.016)
+    b.add('tail1',lambda P:cone(P,(0,1.12,-.63),(0,.94,-.745),.030,.018),.03).add('tail2',lambda P:smin(cone(P,(0,.94,-.745),(0,.74,-.77),.018,.015),ell(P,(0,.66,-.775),(.034,.10,.034)),.03),.02)
+    def col(P,N):
+        c=mix('#77706c','#a39a90',ss(-.7,.7,N[:,1])); d=lambda m,h:c+(hexc(h)-c)*np.clip(m,0,1)[:,None]; gr=np.sin(P[:,2]*60+9*np.sin(P[:,1]*23))*np.sin(P[:,1]*71); c=c*(1+.05*gr)[:,None]
+        c=d(.85*ss(-.25,-.85,N[:,1])*(P[:,1]>.6),'#e6ddcc'); c=d(ss(.90,.95,P[:,2]),'#eee6d8'); c=d(.8*ss(.45,.25,P[:,1]),'#8d8781'); c=d(ss(.075,.06,P[:,1]),'#332c2b')
+        c=d(.85*ss(.030,.018,np.abs(P[:,0]))*(N[:,1]>.2)*(P[:,2]<.4)*(P[:,1]>1.0),'#3f3836'); c=d(.8*ss(.030,.016,np.abs(P[:,2]-.26))*(P[:,1]>.93)*(P[:,2]<.34),'#3f3836')
+        cr=(np.abs(P[:,0])<.022)&(((P[:,1]-1.30)*.75-(P[:,2]-.43)*.65>.012)&(P[:,1]>1.18)&(P[:,1]<1.66)); c=np.where(cr[:,None],hexc('#332d2d'),c); c=d((P[:,2]<-.70)*(P[:,1]<.78),'#332d2d'); c=d(ss(1.83,1.88,P[:,1]),'#332d2d'); ie=(P[:,1]>1.64)&(N[:,2]>.55)&(np.abs(P[:,0])>.06); c=np.where(ie[:,None],hexc('#d9c4b4')*.95,c)
+        e=np.hypot(P[:,1]-1.545,P[:,2]-.775); c=d(.8*ss(.050,.030,e)*(np.abs(P[:,0])>.05),'#ece4d6'); nl=np.hypot(np.abs(P[:,0])-.036,P[:,1]-1.355); return d(ss(.016,.009,nl)*(P[:,2]>1.0),'#3a3030')
+    b.sculpt((-.28,-.01,-.88),(.28,1.95,1.10),.0180,3600,col,sharp=.04,ne=.008)
+    body=lambda P:b.field(P)
+    def cloth(u,v,off,z0,z1,drop):
+        a=u*drop; z=z0+(z1-z0)*v; P=np.stack([np.sin(a)*.5,1.0+np.cos(a)*.5,z],-1).reshape(-1,3); O=np.stack([0*z.ravel(),np.full(z.size,1.0),z.ravel()],-1); lo=np.zeros(len(P));hi=np.ones(len(P))
+        for _ in range(16): m_=(lo+hi)/2; Q=O+(P-O)*m_[:,None]; ins=body(Q)<0; lo=np.where(ins,m_,lo);hi=np.where(ins,hi,m_)
+        return ((O+(P-O)*hi[:,None])+nrm(P-O)*off).reshape(z.shape+(3,))
+    for (n1,n2,off,z0,z1,dr,cc,rim) in ((17,9,.022,-.27,.16,1.45,'#8d7a5c','#5a4a38'),(11,7,.046,-.18,.09,.85,'#6a5a48','#4a3a2c')):
+        U,Vv=np.meshgrid(np.linspace(-1,1,n1),np.linspace(0,1,n2),indexing='ij'); P=cloth(U,Vv,off,z0,z1,dr); G=gridnormals(P,False); ed=np.maximum(ss(.80,.9,np.abs(U)),ss(.36,.46,np.abs(Vv-.5))); b.m.grid(P,(0,0),lin(mix(cc,rim,ed)),'spine',flip=((G*(P-V(0,1.,0))).sum()<0))
+    for m in (1,-1):
+        c0=V(m*.0905,1.545,.775); b.decal(c0,V(m*.002,0,.023),V(0,.017,0),almond(10,.8,.6,-.2),'#2a2322','head',.002,2,.002); b.decal(c0+V(0,.006,.006),V(0,0,.006),V(0,.005,0),disc(6),'#ffffff','head',.006,1)
+    b.tube([(.078,1.42,.90,.007),(0,1.475,.935,.007),(-.078,1.42,.90,.007)],'#7a4a2a','head',5,8); b.tube([(.080,1.42,.90,.006),(.105,1.50,.79,.006),(.095,1.60,.70,.006)],'#7a4a2a','head',5,6); b.tube([(-.080,1.42,.90,.006),(-.105,1.50,.79,.006),(-.095,1.60,.70,.006)],'#7a4a2a','head',5,6)
+    # carry the head low, donkey-fashion: slide neck + head down/forward as one, and enlarge the head
+    def warp(P): P=np.array(P,float); k=(ss(1.02,1.42,P[...,1]+.25*(P[...,2]-.5))*ss(.25,.50,P[...,2]))[...,None]; c=V(0,1.50,.68); return P+k*(V(0,-.17,.07)+(P-c)*.10)
+    b.m.P=[warp(P) for P in b.m.P]; b.skel=[(n,p,tuple(warp(q)) if n in ('neck2','head','ear_L','ear_R') else q) for n,p,q in b.skel]
+    for n,_,q in b.skel: b.J[n]=np.array(q,float)
+    return b
+ALL=dict(donkey=donkey,cat=cat,deer=deer,horse=horse,monkey=monkey,crow=crow,crane=crane)
 def build(ids=None): return {i:ALL[i]().save() for i in (ids or ALL)}
 if __name__=='__main__':
     import sys; build(sys.argv[1:])

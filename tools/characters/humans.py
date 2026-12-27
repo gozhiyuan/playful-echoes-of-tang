@@ -265,16 +265,18 @@ def tunic_man(c,R,base,trim,legs,shade,shoe='#5a4334',bottom=.20,paint=None,cc=N
     add_robed(c,R,paint,hang=.025,rt=rt,trim=trim,trimw=.08,shade=shade,lining='#d9ccb0',hemcol=trim,hemw=.018,rows=16,cut=cut); cross_collar(c,R,cc or trim,w=.030,yx=1.17,spread=.056,inner=None); belt(c,R,.94,.036,sash,th=.008); sash_tails(c,R,sash,x=-.06,length=.22,w=.022); paint_legs(c,legs,shade=shade); add_legs(c,r=(.084,.074,.064,.054),wr=.007,bottom=bottom,puff=.006)
 def bareshin(c):
     for sd,sn in ((1,'L'),(-1,'R')): c.tube([(sd*.087,.30,-.004,.045,.046),(sd*.088,.18,-.012,.041,.043),(sd*.088,.09,-.012,.032,.034)],c.p['skin'],wleg(sn),nr=10,ns=6,caps=False)
-@char
-def boatman():
-    c=human(robe='#7a6a52',skin='#ddb18e',hair='#b5b1aa',brow='#a19c96',broww=15,browtilt=.003,browarch=.003,tilt=.0,eyeh=.0066,age=1.1,smile=.0045,mouthw=.0195,blush=.50,lip='#9c5444',head=dict(jaw=.16,cheek=1.0,nose=1.3,fw=1.02))
-    R=Robe(hem=.56,wide=1.05,folds=9,amp=.016,seed=161,flare=1.10); tunic_man(c,R,'#7a6a52','#5d4f3c','#6d7478','#4a4038',bottom=.27); bareshin(c); add_shoes(c,'#a98a52',toe=0,sole='#c9ab6e')
+def straw_cape(c,k=1.):
     # 蓑衣 straw cape
     R2=Robe(np.array([[1.34,.066,.066,-.008],[1.325,.085,.078,-.008],[1.30,.130,.095,-.008],[1.26,.185,.120,-.008],[1.20,.225,.145,-.010],[1.10,.255,.165,-.014],[1.0,.275,.180,-.018],[.94,.285,.186,-.02]]),hem=.95,folds=22,amp=0,torso=0,belt=2.,sag=0,seed=3)
     ph=np.linspace(-PI,PI,57)[4:-4]; ph=np.linspace(.55,2*PI-.55,40)
     for k,(y0,y1,o) in enumerate(((1.332,1.13,.018),(1.20,.93,.006))):
         ys=np.linspace(y0,y1,4); P=np.stack([R2.py(ph,np.full(40,yy)-(np.arange(40)%2)*.030*(i/3)**2-.012*np.sin(ph*9)*(i/3),o+.010*(i/3)+.007*(np.arange(40)%2)*(i/3)) for i,yy in enumerate(ys)])
         C=lin(hexc('#b08f52'))*(np.array([.55,1,1.0,.82])[:,None]*(.72+.28*(np.arange(40)%2)))[...,None]; c.m.grid(P,uv('white',np.full((4,40),.5),np.linspace(0,1,4)[:,None]*np.ones(40)),C,c.m.w(160,wbody(P.reshape(-1,3),.55)))
+@char
+def boatman():
+    c=human(robe='#7a6a52',skin='#ddb18e',hair='#b5b1aa',brow='#a19c96',broww=15,browtilt=.003,browarch=.003,tilt=.0,eyeh=.0066,age=1.1,smile=.0045,mouthw=.0195,blush=.50,lip='#9c5444',head=dict(jaw=.16,cheek=1.0,nose=1.3,fw=1.02))
+    R=Robe(hem=.56,wide=1.05,folds=9,amp=.016,seed=161,flare=1.10); tunic_man(c,R,'#7a6a52','#5d4f3c','#6d7478','#4a4038',bottom=.27); bareshin(c); add_shoes(c,'#a98a52',toe=0,sole='#c9ab6e')
+    straw_cape(c)
     add_haircap(c,thick=.009,hat=1.625); straw_hat(c); add_stache(c,length=.03,droop=.5,w=.007,col='#cbc7bf'); add_fullbeard(c,length=.075,col='#cfcbc3',rise=1.470,taper=.5); return c
 @char
 def woodcutter():
@@ -300,6 +302,53 @@ def monk():
         line=1.31-.52*(.16-t.x)/.32*1.0; k=np.where(t.front,ss(line-.0,line-.004,t.y)*0+ss(-.004,.004,(t.x+.165)*1.25+(1.045-t.y)*-.0+.0-(t.y-1.045)*.95),ss(-.004,.004,(t.x+.165)*1.25-(t.y-1.045)*.95)); k=k*ss(.22,.226,t.y); t.comp(k,'#c0702f')
         gx=np.abs(np.modf(t.arc/.105+50)[0]-.5);gy=np.abs(np.modf(t.y/.125+.3)[0]-.5); t.comp(k*np.maximum(ss(.455,.47,gx),ss(.46,.475,gy))*.9,'#e6b45a'); t.mul(.6*np.exp(-((t.y-.222)/.006)**2),'#4a3020')
     add_robed(c,R,p,hang=.24,rt=.056,trim='#6f6a62',shade='#5c5850',lining='#d9d2c0'); cross_collar(c,R,'#6f6a62',w=.030,yx=1.21,spread=.048); beads(c,R,'#5a3620',yb=.98,r=.0115,accent='#c79a4b'); add_shoes(c,'#8a8070',toe=.0); return c
+# ---------- 外传诗人
+@char
+def jiadao():      # 贾岛: ex-monk, hair grown out short under a soft cloth, thin, patched grey robe
+    c=human(robe='#a9a59b',skin='#ecc7a6',hair='#2a2625',brow='#2a2625',broww=12,browtilt=-.003,browarch=.004,browin=.0035,tilt=.0005,eyeh=.0078,smile=.0004,age=.22,blush=.16,lip='#a45f50',stub=.10,head=dict(jaw=.36,cheek=.15,fw=.94))
+    R=Robe(wide=.86,deep=.84,hem=.10,folds=13,amp=.018,seed=231,smoothfront=.3)
+    def p(t):
+        for (x,y,w,h,col) in ((.08,.50,.045,.055,'#8b8a86'),(-.09,.72,.036,.04,'#c0b8a4')):
+            m=ss(1.,.93,np.maximum(np.abs(t.x-x)/w,np.abs(t.y-y)/h))*t.front; t.comp(m*.9,col); t.comp(np.exp(-((np.maximum(np.abs(t.x-x)/w,np.abs(t.y-y)/h)-.88)/.035)**2)*t.front*(np.sin((t.x+t.y)*400)>0)*.7,'#ece4d2')
+        t.mul(.5*ss(.22,.05,t.y+.03*noise2(*t.y.shape,(8,10),6)),'#8a7a62')
+    add_robed(c,R,p,hang=.15,rt=.050,trim='#7e7a72',shade='#5f5c5a',lining='#cfc8b8'); cross_collar(c,R,'#7e7a72',w=.030,yx=1.20,spread=.050,inner='#e6dfce'); belt(c,R,.945,.022,'#5a4a3a',th=.006); sash_tails(c,R,'#5a4a3a',x=.03,length=.26,w=.014); add_shoes(c,'#7a684c',toe=0)
+    beads(c,R,'#5a3620',yb=1.08,r=.0085); add_haircap(c,thick=.010,hat=1.60)
+    f=lambda P:smin(smax(ell(P,(0,1.572,-.004),(.117,.088,.124)),-(P[:,1]-1.572+.02*ss(0,-.1,P[:,2])),.008),smin(ell(P,(0,1.655,-.045),(.042,.034,.044)),ell(P,(0,1.60,-.135),(.026,.022,.018)),.02),.02)
+    c.sdf(f,(-.14,1.53,-.17),(.14,1.72,.14),.0065,620,lambda V,N:np.outer(.7+.45*ss(-.3,1,N[:,1]),lin(hexc('#77746f')))*(1-.2*(np.abs(np.sin(V[:,1]*140+V[:,0]*22))<.2))[:,None],'head',head=True)
+    add_stache(c,length=.020,droop=.45,w=.0040); add_beard(c,length=.040,width=.011,depth=.008); return c
+@char
+def hanyu():       # 韩愈: broad, heavy-browed, crimson court robe
+    c=human(robe='#a3302c',skin='#efc7a4',hair='#4a4549',brow='#2f2a2d',broww=18,browtilt=.003,browarch=.003,browin=-.001,tilt=.001,eyeh=.0076,smile=.0004,mouthw=.0185,age=.62,blush=.40,lip='#a5554a',headk=1.16,head=dict(jaw=.10,cheek=1.7,fw=1.07,nose=1.2))
+    R=Robe(wide=1.13,deep=1.18,belly=.052,hem=.06,folds=12,amp=.016,seed=241,smoothfront=.7)
+    def p(t): medallions(t,'#e0b160',a=.36,r=.032); layline(t,'#4f1416')
+    add_robed(c,R,p,hang=.25,rt=.064,trim='#83241f',shade='#5a1a24',lining='#ecdcc0',hemcol='#83241f',hemw=.03,line='#e0b160'); round_collar(c,R,'#83241f'); belt(c,R,.920,.040,'#1f1a1e',plaques=('#d8b25a',9)); add_shoes(c,'#1c1a20',toe=.018)
+    add_haircap(c,thick=.008,hat=1.60); add_futou(c,lift=1.08); add_stache(c,length=.042,droop=.45,w=.0080); add_fullbeard(c,length=.095,rise=1.474,taper=.5); return c
+def _liuzy(c,R):
+    def p(t): t.comp(.35*ss(.5,.0,t.y),'#1f2c44')
+    add_robed(c,R,p,hang=.20,rt=.052,trim='#26344f',shade='#1c2740',lining='#b9c3cc',hemcol='#26344f',hemw=.02); cross_collar(c,R,'#26344f',w=.032,yx=1.205,spread=.050,inner='#e9edf0')
+LZY=dict(robe='#43597c',skin='#f3dcc8',hair=HY,brow=HY,broww=10,browtilt=-.005,browarch=.005,browin=.004,tilt=.0005,eyeh=.0072,smile=-.0008,age=.12,blush=.08,lip='#a87068',head=dict(jaw=.33,cheek=.25,fw=.95))
+@char
+def liuzongyuan():
+    c=human(**LZY); R=Robe(wide=.92,deep=.92,hem=.06,folds=15,amp=.019,seed=251); _liuzy(c,R); belt(c,R,.945,.034,'#1f2a40',th=.006); sash_tails(c,R,'#1f2a40',x=0,length=.44,w=.020); add_shoes(c,'#23262e',toe=.014)
+    add_haircap(c,thick=.014); add_topknot(c,r=.032,tie='#26344f',pin='#cfd8d6')
+    for s in (1,-1): lock(c,[s*.86,s*1.10,s*1.16],[1.575,1.52,1.44],w=.006,off=.012,ns=6)
+    add_stache(c,length=.028,droop=.55,w=.0046); add_beard(c,length=.062,width=.013,depth=.010); return c
+@char
+def liuzongyuan_suoli():   # 孤舟蓑笠翁
+    c=human(**LZY); R=Robe(wide=.96,deep=.96,hem=.10,folds=13,amp=.017,seed=252); _liuzy(c,R); belt(c,R,.945,.030,'#8a7348',th=.007); add_shoes(c,'#a98a52',toe=0,sole='#c9ab6e'); straw_cape(c); add_haircap(c,thick=.010,hat=1.625); straw_hat(c,r=.255,h=.125)
+    add_stache(c,length=.028,droop=.55,w=.0046); add_beard(c,length=.062,width=.013,depth=.010); return c
+@char
+def lishangyin():  # 李商隐: moon-grey, long eyes, sleeves like mist
+    c=human(robe='#d3d9df',skin='#f5d9c2',hair='#211d26',brow='#211d26',broww=10,browtilt=-.004,browarch=.0065,browin=.004,tilt=.003,eyeh=.0070,irisr=.0092,smile=.0006,age=.14,blush=.20,lip='#b5665e',head=dict(jaw=.34,cheek=.45,fw=.955))
+    R=Robe(wide=.94,flare=1.08,folds=18,amp=.022,seed=261)
+    def p(t):
+        n=noise2(*t.y.shape,(60,22),4,3); t.comp(.6*ss(.55,.02,t.y+.06*n),'#8f9ab4'); r=np.random.default_rng(6)
+        for i in range(26):   # drifting petals along the hem
+            x0=r.uniform(-PI,PI); y0=.08+.36*r.uniform(0,1)**1.6; d=np.hypot(np.angle(np.exp(1j*(t.PH-x0)))*.24/.013,(t.y-y0)/.008); t.comp(.75*ss(1.1,.7,d),'#c98f9c')
+    add_robed(c,R,p,hang=.36,rt=.054,trim='#6d7894',trimw=.05,shade='#6f7a96',hemcol='#5e6884',hemw=.014,lining='#b4bccd',line='#c98f9c'); cross_collar(c,R,'#6d7894',w=.034,yx=1.185,spread=.060); belt(c,R,.95,.042,'#4c5570',th=.006); sash_tails(c,R,'#4c5570',x=-.03,length=.52,w=.026); add_shoes(c,'#2c2f3a',toe=.020)
+    add_haircap(c,thick=.016); add_longhair(c,length=.30,width=.070,thick=.020); add_topknot(c,r=.034,tie='#4c5570',pin='#dfe5e2')
+    for s in (1,-1): c.ribbon([(s*.086,1.545,.050),(s*.100,1.49,.040),(s*.102,1.43,.038),(s*.096,1.35,.050)],(0,0,1),[.010,.016,.012,.003],'#ffffff',lambda P:dict(head=1.),ns=7,sw='hair',wave=.002)
+    add_stache(c,length=.024,droop=.4,w=.0038); return c
 # ---------- armour
 def lamellar(t,m,col,edge,w=.030,h=.034):
     row=np.floor(t.y/h); u=np.modf(t.arc/w+(row%2)*.5+80)[0]; v=np.modf(t.y/h)[0]; t.comp(m,col); d=np.hypot((u-.5)*1.05,(v-.75)*.95); t.mul(m*ss(.42,.60,d)*.75,edge); t.comp(m*.35*np.exp(-(((u-.38)/.15)**2+((v-.55)/.2)**2)),'#ffffff'); t.comp(m*.9*ss(.10,.06,np.hypot(u-.5,(v-.78)*.8)),'#d9b25e')

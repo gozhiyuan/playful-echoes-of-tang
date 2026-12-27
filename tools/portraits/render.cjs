@@ -6,7 +6,7 @@ for (let i = 0; i < a.length; i++) a[i].startsWith('--') ? (/preview|sheet/.test
 (async () => {
   const b = await chromium.launch(); try {
     const p = await b.newPage(); p.on('console', m => console.log(m.text())); p.on('pageerror', e => console.log('ERR', e.stack.slice(0, 500)));
-    await p.setContent('<body></body>'); for (const f of ['engine.js', 'face.js', 'kit.js', 'chars.js', 'chars2.js', 'chars3.js']) if (fs.existsSync(path.join(__dirname, f))) await p.addScriptTag({ path: path.join(__dirname, f) });
+    await p.setContent('<body></body>'); for (const f of ['engine.js', 'face.js', 'kit.js', 'chars.js', 'chars2.js', 'chars3.js', 'chars4.js']) if (fs.existsSync(path.join(__dirname, f))) await p.addScriptTag({ path: path.join(__dirname, f) });
     const list = await p.evaluate(() => Object.fromEntries(Object.entries(CHARS).map(([k, v]) => [k, v.exprs])));
     const ids = !pos[0] || pos[0] === 'all' ? Object.keys(list) : pos[0].split(','); let tot = 0;
     for (const id of ids) for (const ex of (!pos[1] || pos[1] === 'all' ? list[id] : pos[1].split(','))) {

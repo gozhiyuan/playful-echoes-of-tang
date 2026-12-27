@@ -4,7 +4,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as skClone } from 'three/addons/utils/SkeletonUtils.js';
 import { paintMat } from './paint.js';
 const loader = new GLTFLoader(), cache = new Map();
-export const ANIMALS = ['cat', 'deer', 'horse', 'monkey', 'crow', 'crane'];
+export const ANIMALS = ['cat', 'deer', 'horse', 'monkey', 'crow', 'crane', 'donkey'];
 const BASE = 'assets/models/';
 // 正式版的模型封成 JSON 文本（见 vite.config.js），任何静态托管都按普通数据发送
 const loadBytes = import.meta.env.PROD ? async (id) => { const r = await fetch(BASE + id + '.json'); if (!r.ok) throw new Error('model ' + id); const s = atob(await r.json()), u = new Uint8Array(s.length); for (let i = 0; i < u.length; i++) u[i] = s.charCodeAt(i); return loader.parseAsync(u.buffer, BASE); } : (id) => loader.loadAsync(BASE + id + '.glb');
