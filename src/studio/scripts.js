@@ -11,7 +11,7 @@ export default {
       { l: [3], src: [32.5, 41], gloss: [['疑是', '怀疑是，明知不是', 'I suspect, knowing better'], ['银河', '夜里横过天空的星河', 'the River of Stars, the Milky Way'], ['九天', '传说天有九重，这是最高一重', 'the ninth and highest heaven']], say: ['最好的是“疑”字。他知道那不是银河。他只是愣了一下，然后把那一下，写了下来。', 'The best word is the first: I suspect. He knows it is not the Milky Way. For one second he was not sure, and he wrote down that second.'] }],
     fact: ['这首诗原本有两首，这是第二首。写作年份有争议，通常认为，是他二十五岁前后离开四川，第一次上庐山的时候。', 'There are two poems under this title; this is the second. Scholars argue about the date. Most place it around the year 725, when Li Bai had just left home and was seeing Mount Lu for the first time.'],
     lie: ['在我们的故事里，银河那一句，是夜里躺在石头上看见的。这是我们编的。', 'In our story he sees the River of Stars at night, lying on a rock. That part, we made up.'],
-    trailer: { hook: ['一条河，从天上掉了下来', 'A river fell out of the sky'], cuts: [[9.6, 2.6], [15.2, 2.6], [18.4, 3.2, 2], [28.9, 1.8], [33.2, 3], [36.6, 4.4, 3]], bed: 26.4 },
+    trailer: { hook: ['一条河，从天上掉了下来', 'A river fell out of the sky'], cuts: [[9.6, 2.6], [14.6, 2.6], [18.4, 3.2, 2], [28.9, 1.8], [33.2, 3], [36.6, 4.4, 3]], bed: 26.4 },
   },
   c2_yuexia: {
     hook: ['一个人喝酒，摆了两只杯子。没有人来。于是他抬起头，请了月亮。', 'A man sits down to drink alone, and puts out two cups. Nobody comes. So he looks up, and invites the moon.'],
@@ -72,7 +72,7 @@ export default {
       { l: [3], gloss: [['轻舟', '船轻，是因为人轻', 'a light boat; a light heart'], ['已', '已经，不知不觉', 'already'], ['万重山', '一层又一层的山', 'ten thousand ranges']], say: ['船还是那条船。轻的，是人。“已”字最快：你刚想说山真多啊，山，已经过完了。', 'It is the same boat. What has become lighter is the man in it. And the quickest word is already. You open your mouth to say how many mountains there are, and they are behind you.'] }],
     fact: ['公元七五九年春天，李白因为卷进永王的案子，被判流放夜郎。走到白帝城，遇到大赦，掉头东归。', 'In the spring of 759 Li Bai was being sent to Yelang, in the far southwest, for having joined the wrong prince in a civil war. At Baidi, a general amnesty reached him, and he turned round.'],
     lie: ['在我们的故事里，路上不止一天，而且他晕船。但他说，我心里，只走了一天。', 'In our story it takes longer than a day, and he is seasick. In my heart, he says, it was only one.'],
-    trailer: { hook: ['流放到一半，忽然自由了', 'Halfway into exile, suddenly free'], cuts: [[5.2, 3, 0], [10, 2.8, 1], [15, 2.6], [20.8, 3.2, 3], [25, 4.6], [33, 2.6]], bed: 16.4 },
+    trailer: { hook: ['流放到一半，忽然自由了', 'Halfway into exile, suddenly free'], cuts: [[5.2, 3, 0], [10, 2.8, 1], [15, 2.6], [20.8, 3.2, 3], [26.2, 3.8], [33, 2.8]], bed: 16.4 },
   },
   c7_wenyue: {
     hook: ['一千两百多年前，有人停下酒杯，问了月亮一个问题。你今天晚上，也可以问。', 'More than twelve hundred years ago, a man put down his cup, and asked the moon a question. You could ask it tonight.'],

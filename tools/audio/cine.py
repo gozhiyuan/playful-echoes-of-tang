@@ -278,7 +278,47 @@ def c7_wenyue():
     m.pl('guqin',"6,^:1 3^:1.2 1'^:4",E+13.2,1.,k,.5,1.)
     m.set('voice',1,.12,'hall');m.set('guqin',1,.55);m.set('xiao',.7,.6);m.set('erhu',.5,.5,body_='erhu');m.set('dizi',.5,.5);m.set('zheng',.5,.45);m.set('bell',.45,.8,'temple');m.set('perc',.7,.3);m.set('env',.6,.1);m.set('pad',.95,.3)
     return m,-17.5
-ALL=dict(c0_open=c0_open,c1_lushan=c1_lushan,c2_yuexia=c2_yuexia,c3_luzhai=c3_luzhai,c4_jiangjinjiu=c4_jiangjinjiu,c5_chunwang=c5_chunwang,c6_baidi=c6_baidi,c7_wenyue=c7_wenyue)
+def x_huixiang():
+    # 徵调，三拍子里带一点桨声；孩子一出现，笛子就抢了拍子
+    K='huixiang';m=Mix(45,31);r=m.rng;k=62;L=[7.0,14.2,22.4,29.4];A=np.arange(45*SR)/SR
+    m.add('env',stream(45,r,12)*bedenv((0,0),(2,1),(40,.9),(44.6,0))(A)[:,None],0,.8);m.add('birds',birds(20,r,.4,1.),1.);m.add('birds',birds(10,r,.3,.8),33.)
+    for t in(3.2,5.6,10.6,13.0):m.add('foley',oar(r),t,.5,.2)
+    m.pl('guqin',"5,^:1 1^:1 2^:1 3~:3",1.0,.8,k,.55,.9,-.15)
+    m.wd('xiao',"5,/:1 1:.5 2:.5 3~:2 2:.5 1:.5 6,~:2",3.4,.75,k+5,.45,.5,.2)
+    m.ch([38,45,50],1.5,18.5,'warm',.38,4,3);m.ch([62,66,69],7,6,'glass',.1,2,3);m.ch([59,62,66],14,6,'glass',.1,2,3)
+    for i in(0,1):m.voice(K,i,L[i]);m.pl('guqin',["3^:1 5^:1 6^:2","2^:1 1^:1 6,^:2"][i],L[i]+4.2,.7,k,.4,.8)
+    m.cue('meet',19.8)
+    jig="5:.5 6:.5 1':.5 6:.5 5:.5 3:.5 | 5:.5 3:.5 2:.5 1:1.5"
+    m.wd('dizi',jig,19.6,.36,k+12,.5,.45,.3);m.pl('zheng',"1:.5 5:.5 3:.5 5:.5 1':.5 5:.5 2:.5 5:.5 3:.5 5:.5 1:1",19.6,.36,k,.42,.5,-.2)
+    m.voice(K,2,L[2]);m.pl('zheng',"6,:.5 3:.5 1:.5 3:.5 6:.5 3:.5 5,:.5 2:.5 5:.5 2:.5",22.6,.42,k,.34,.4,-.2)
+    m.ch([43,50,55],21.,7.6,'warm',.34,1.5,2)
+    end=m.voice(K,3,L[3]);m.cue('laugh',end+.35);m.wd('dizi',"1':.5 6:.5 5:.5 6:.5 1'~:1.5",end+.3,.3,k+12,.5,.42,.3)
+    # 笑完，安静下来：同一支曲子，慢一倍，换成老人听的
+    E=end+2.6;m.cue('still',E);m.ch([38,50,57],E,6.,'str',.42,1.5,3.5);m.ch([62,66,69,74],E+1,5,'choir',.26,2,3.5)
+    m.pl('guqin',"5,^:1 1^:1 2^:1 3~:2 1^:3",E,.85,k,.6,1.);m.wd('erhu',"5:1 6:1 5:.5 3:.5 2~:1.5 1~>:2.6",E+1.2,.8,k,.5,.4,-.2)
+    m.add('foley2',droplet(760,r,.06,.6,.3),E+.2,.9)
+    m.set('voice',1,.12,'valley');m.set('env',.7,.1);m.set('birds',.9,.7,'valley');m.set('foley',.5,.3);m.set('foley2',.7,.9,'valley');m.set('guqin',1,.5);m.set('xiao',.7,.6,'valley');m.set('dizi',.6,.4);m.set('zheng',.6,.35);m.set('erhu',.6,.5,body_='erhu');m.set('pad',1.1,.3)
+    return m,-17
+def x_weicheng():
+    # 羽调。雨是真的，曲子三叠：每叠都是同一句，少一件乐器
+    K='weicheng';m=Mix(48,32);r=m.rng;k=57;L=[6.6,14.0,22.6,32.6];A=np.arange(48*SR)/SR
+    m.add('env',stream(33,r,60)*bedenv((0,0),(1.5,1),(9,.9),(20,.35),(29.6,.25),(31,0),(33,0))(np.arange(33*SR)/SR)[:,None],0,.55)
+    m.add('env',windbed(48,r,420,.5,.35)*bedenv((0,0),(29.6,0),(31.2,1),(40.5,1.),(42,.12),(47.6,0))(A)[:,None],0,.8)
+    m.add('birds',birds(12,r,.35,.9),13.)
+    for t in(1.6,2.9,4.6,5.2):m.add('foley2',droplet(700+300*r.random(),r,.05,.5,.25),t,.6,r.random()-.5)
+    m.pl('guqin',"6,^:1 1^:1 3~:3 2^:1 1^:1 6,~:2",.9,.72,k+3,.55,.95,-.1)
+    m.ch([33,45,52],2,20,'warm',.42,4,4);m.ch([57,60,64],6.5,7,'glass',.1,2,3);m.ch([55,60,64],14,7,'glass',.1,2,3)
+    for i in(0,1):m.voice(K,i,L[i])
+    m.wd('xiao',"3:1 5:.5 6~:2 5:.5 3:1 2~:2",10.4,.62,k+15,.4,.42,.25);m.pl('guqin',"3^:.5 2^:.5 1^:1 6,^:2",18.0,.75,k+3,.5,.9)
+    m.cue('pour',20.4);m.add('foley2',water(2.0,r,.12,1.6)*bedenv((0,0),(.2,1),(1.6,.8),(2,0))(np.arange(2*SR)/SR)[:,None],20.4,.8)
+    m.voice(K,2,L[2]);m.pl('guqin',"6,^:1 3~:2",26.6,.8,k+3,.5,.9);m.cue('drop',28.2);m.add('foley2',droplet(980,r,.05,.6,.28),28.2,1.1)
+    m.cue('west',30.2);m.hit('dagu',30.2,.8,.9);m.ch([33,40,45],30.2,11.5,'str',.6,.6,2);m.ch([57,60,64,69],31,9.5,'choir',.34,2.5,2.2)
+    for i in range(18):m.hit('dagu',31.+i*.52,.18+.05*(i%2==0),.5,.2)
+    m.voice(K,3,L[3]);m.wd('erhu',"6,/:1 3~:2 2:.5 1:.5 6,~:2 5,:.5 6,~>:3",36.4,.62,k+15,.62,.6,-.2)
+    m.cue('back',41.8);m.pl('guqin',"6,^:1 1^:1 3~:4",42.,.85,k+3,.5,1.);m.ch([45,52,57],41.8,3,'warm',.22,.8,3);m.add('foley2',droplet(620,r,.07,.6,.3),44.6,.9)
+    m.set('voice',1,.12,'hall');m.set('env',.8,.1);m.set('birds',.8,.6,'valley');m.set('foley2',.7,.6,'room');m.set('guqin',1,.5);m.set('xiao',.7,.6);m.set('erhu',.7,.55,body_='erhu');m.set('perc',.7,.35);m.set('pad',1.1,.3)
+    return m,-17
+ALL=dict(c0_open=c0_open,c1_lushan=c1_lushan,c2_yuexia=c2_yuexia,c3_luzhai=c3_luzhai,c4_jiangjinjiu=c4_jiangjinjiu,c5_chunwang=c5_chunwang,c6_baidi=c6_baidi,c7_wenyue=c7_wenyue,x_huixiang=x_huixiang,x_weicheng=x_weicheng)
 ARC=dict(c1_lushan=[(0,0),(28.6,0),(28.7,3),(48,2)],c4_jiangjinjiu=[(0,0),(24,-1),(25,-4.5),(47,-3),(61,-1.5),(76,0),(100,0),(105,3.5),(108.5,4),(109,2),(125,2)],c6_baidi=[(0,0),(24.5,0),(24.6,3),(42,2)],c7_wenyue=[(0,-1),(58,-1),(72,0),(91,1),(91.6,4),(112,3)])   # dB on everything but the voice
 def build(i):
     m,_=ALL[i]();target=-16.;n=int(m.dur*SR);x=m.render(duckdb=6.5,arc=ARC.get(i));x=master(glue(fade(x[:n],.02,1.6)),target)
