@@ -8,9 +8,9 @@ export const sents = (s, en) => en ? s.match(/[^.!?]+[.!?]+["”’]?\s*/g)?.map
 /** 把一段旁白排成字幕：同语言按句对齐，另一种语言按字数摊开 */
 function spread(clip, at, zh, en, lang) {
   const out = [], own = lang === 'en' ? 'en' : 'zh';
-  const group = (arr, times, max) => { const g = []; arr.forEach((t, i) => { const l = g.at(-1), [a, b] = times[i]; if (l && (l.t + t).length <= max && l.t.length < max * .55) { l.t += (own === 'en' || / /.test(t) ? ' ' : '') + t; l.b = b; } else g.push({ t, a, b }); }); return g; };
+  const group = (arr, times, max, isEn) => { const g = []; arr.forEach((t, i) => { const l = g.at(-1), [a, b] = times[i]; if (l && (l.t + t).length <= max && l.t.length < max * .55) { l.t += (isEn ? ' ' : '') + t; l.b = b; } else g.push({ t, a, b }); }); return g; };
   const prop = (arr, d) => { const L = arr.map((x) => x.length + 3), T = L.reduce((a, b) => a + b, 0); let c = 0; return L.map((l) => { const a = c / T * d; c += l; return [a, c / T * d]; }); };
-  const mk = (txt, isEn) => { const a = sents(txt, isEn), same = (isEn ? 'en' : 'zh') === own && clip.s?.length === a.length; return group(a, same ? clip.s : prop(a, clip.dur), isEn ? 66 : 24); };
+  const mk = (txt, isEn) => { const a = sents(txt, isEn), same = (isEn ? 'en' : 'zh') === own && clip.s?.length === a.length; return group(a, same ? clip.s : prop(a, clip.dur), isEn ? 66 : 24, isEn); };
   for (const [k, txt] of [['zh', zh], ['en', en]]) { const g = mk(txt, k === 'en'); g.forEach((q, i) => out.push({ a: at + q.a, b: i < g.length - 1 ? at + g[i + 1].a - .04 : at + q.b + .5, [k]: q.t, kind: 'say', row: k })); }
   return out;
 }
