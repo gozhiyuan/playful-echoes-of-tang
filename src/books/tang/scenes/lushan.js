@@ -95,11 +95,17 @@ export default {
 };
 /** 补白之桥：按意象生成 */
 export function bridge(w, card, x, z, y) {
-  const { N } = w, L = 12, parts = []; const wood = '#8a6448'; let mat = N.sharedMat();
-  if (card === 'gusong') { parts.push(N.tube([[0, .1, 7.5], [.3, .35, 3], [-.2, .42, -2], [.1, .15, -7.5]], [.75, .62, .55, .42], { color: '#6b5546', jitter: .6 }, 12)); w.add(N.mesh([0, 1, 2].map((i) => N.card('pine', 2.6, 2, { color: '#3e6b5c', pos: [(i % 2 ? .9 : -.9), 1.1, -5.5 + i * 1.6], rot: [-.5, i * 2, 0] })), N.foliageMat(), { pos: [x, y - .1, z] })); }
+  const { N } = w, L = 12, parts = [];
+  // 桥面顺着两岸的实际高度倾斜；top(lz) 是模型顶面相对两岸连线的高度，脚就踩在这上面
+  const E = L * .575, hs = w.hf(x, z + E), hn = w.hf(x, z - E), k = (hn - hs) / (2 * E), tilt = Math.atan(k); y = (hs + hn) / 2;
+  const top = card === 'gusong' ? (q) => Math.cos(q / 4.6) * .34 - .02 : ['feiliu', 'yunhai', 'ziyan'].includes(card) ? (q) => Math.cos(q / 4.6) * .35 - .2 : card === 'bailu' ? () => -.05 : card === 'gudeng' || card === 'yinhe' ? (q) => Math.cos(q / 4.01) * .45 - .12 : (q) => Math.cos(q / 4.4) * .55 - .305;
+  const R = (q) => .84 + q * .014; // 松干半径：根粗梢细（根在南岸 +z）
+ const wood = '#8a6448'; let mat = N.sharedMat();
+  if (card === 'gusong') { { const Q = [7.9, 5, 2.5, 0, -2.5, -5, -7.9]; parts.push(N.tube(Q.map((q) => [Math.sin(q * .6) * .12, top(q) - R(q) + .12 - (Math.abs(q) > 6 ? .25 : 0), q]), Q.map(R), { color: '#6b5546', jitter: .6 }, 14)); } w.add(N.mesh([0, 1, 2].map((i) => N.card('pine', 2.2, 1.6, { color: '#3e6b5c', pos: [(i % 2 ? 1.5 : -1.5), .1, -4.6 + i * 1.5], rot: [-.5, i * 2, 0] })), N.foliageMat(), { pos: [x, y - .1, z] })).rotation.x = tilt; }
   else if (card === 'feiliu' || card === 'yunhai' || card === 'ziyan') { const c = { feiliu: '#dfe9e4', yunhai: '#f7f3ea', ziyan: '#cdb6d2' }[card]; for (let i = 0; i < 26; i++) { const t = i / 25 - .5; parts.push(N.ball(.85 + .35 * Math.sin(i * 2.3), { color: i % 3 ? c : '#f7f3ea', pos: [Math.sin(i * 1.7) * .7, -.62 + Math.cos(t * 3) * .35, t * L * 1.15], scale: [1.25, .55, 1] }, 2)); } w.add(N.puffs({ n: 34, at: [x, y + .05, z], spread: [1.3, .35, 6], size: [1.4, 3], rise: .05, alpha: .5, life: 7, drift: [.12, 0], color: c, seed: 6 })); }
   else if (card === 'bailu') { for (let i = 0; i < 9; i++) parts.push(N.ball(.95, { color: '#e9e6da', pos: [Math.sin(i * 2) * .5, -.32, -5.6 + i * 1.4], scale: [1.1, .4, .8] }, 2)); }
   else if (card === 'gudeng' || card === 'yinhe') { for (let i = 0; i < 15; i++) parts.push(N.box(2.2, .1, .55, { color: i % 2 ? '#ffdf9a' : '#f7cf80', pos: [0, .05 + Math.cos((i / 14 - .5) * 3) * .45 - .1, -6 + i * .86] })); mat = N.solidMat({ emissive: .75 }); w.lamp(x, y + 1.6, z, 9, '#ffcf80', .7, false); }
   else { const arc = (t) => Math.cos(t * 3) * .55 - .25; for (let i = 0; i < 22; i++) { const t = i / 21 - .5; parts.push(N.box(2.3, .13, .52, { color: i % 3 ? wood : '#7a563d', pos: [0, arc(t), t * L * 1.1], jitter: .3 })); if (i % 5 === 0) for (const s of [-1, 1]) parts.push(N.cyl(.06, .07, 1.05, { color: '#6b4a36', pos: [s * 1.08, arc(t) + .5, t * L * 1.1] }, 6)); } for (const s of [-1, 1]) parts.push(N.tube([-.5, -.25, 0, .25, .5].map((t) => [s * 1.08, arc(t) + .98, t * L * 1.1]), [.045, .045], { color: '#6b4a36' }, 5)); }
-  const m = N.mesh(parts, mat, { pos: [x, y - .12, z] }); w.add(m); w.deck({ x, z, w: 2.1, d: L * 1.15, y: (lx, lz) => y + (['feiliu', 'yunhai', 'ziyan', 'gudeng', 'yinhe'].includes(card) ? .1 : 0) + Math.cos(lz / L * 2.7) * .3, force: true }); w.navDirty = true; return m;
+  const m = N.mesh(parts, mat, { pos: [x, y - .12, z] }); m.rotation.x = tilt; w.add(m);
+  w.deck({ x, z, w: card === 'gusong' ? 1.5 : 2.1, d: L * 1.15, y: (lx, lz) => y - lz * k + top(lz) - (card === 'gusong' ? R(lz) - Math.sqrt(R(lz) ** 2 - lx * lx) : 0) }); w.navDirty = true; return m;
 }
