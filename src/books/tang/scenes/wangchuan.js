@@ -52,7 +52,7 @@ export default {
     // ---------- 地点 ----------
     const p = (n, x, z, d, y) => w.point(n, x, z, d, y);
     p('start', 2.6, 58, 184); p('stream', 7.4, 12.2, 232); p('bridge', 0, 12.4, 216); p('bamboo', 31.8, 5.6, 75); p('wangwei', 29.4, 6.9, 82); p('wangwei_b', 30.6, 9.2, 205);
-    p('lake', -15.2, -4, 262); p('moss', .4, -38, 262); p('deep', -14, -45, 235); p('deer', -9.5, -27.5, 60); p('peidi1', 45.5, -17, 262); p('peidi2', -27, 48, 40); p('peidi3', -32, -50, 60); p('woodcutter', -26.5, -43.5, 220); p('pine', 35.2, -39.4, 145); p('exit', 30, 50, 210);
+    p('lake', -15.2, -4, 262); p('lake_edge', -20.65, -.85, 300); p('lake_w', -22.3, .1, 120, 0); p('moss', .4, -38, 262); p('deep', -14, -45, 235); p('deer', -9.5, -27.5, 60); p('peidi1', 45.5, -17, 262); p('peidi2', -27, 48, 40); p('peidi3', -32, -50, 60); p('woodcutter', -26.5, -43.5, 220); p('pine', 35.2, -39.4, 145); p('exit', 30, 50, 210);
     // ---------- 树木 ----------
     const slope = (x, z) => Math.abs(height(x + 1, z) - height(x - 1, z)) + Math.abs(height(x, z + 1) - height(x, z - 1));
     const land = (x, z) => elli(x, z) > 1.07 && st.dist(x, z) > 3.4, clear = (x, z, k = 2.4) => land(x, z) && pathD(x, z) > k && !w.blocked(x, z, .8);

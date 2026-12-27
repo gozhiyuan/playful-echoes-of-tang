@@ -42,7 +42,7 @@ export default {
     w.add(N.farHills({ layers: 5, r0: 170, r1: 430, h: 95, seed: 4, color: '#5f8494', y: -12 }));
     // 地点
     const p = (n, x, z, d, y) => w.point(n, x, z, d, y);
-    p('start', 1.6, 51, 180); p('tea', -8.6, 32.4, 262); p('granny', -10.6, 30.2, 80); p('woodcutter', -4, 24, 200); p('gully', -1, RZ(-1) + 5.2, 180); p('gully_far', -1, RZ(-1) - 5.4, 180); p('shrine', -16.2, .6, 268); p('pine', 30.6, 23.8, 70); p('deer', -26, -13.5, 40); p('pool', -4.5, -30.5, 170); p('pool_b', -7.2, -29.2, 160); p('falls', 1, -52, 0); p('censer', -26, -62, 0); p('ledge', -17, -27.5, 146); p('ledge_b', -15.2, -26.6, 146); p('cloud', 35.6, 31.5, 90); p('exit', 0, -26, 0);
+    p('start', 1.6, 51, 180); p('tea', -8.6, 32.4, 262); p('granny', -10.6, 30.2, 80); p('woodcutter', -4, 24, 200); p('gully', -1, RZ(-1) + 5.2, 180); p('gully_far', -1, RZ(-1) - 5.4, 180); p('shrine', -16.2, .6, 268); p('pine', 30.6, 23.8, 70); p('deer', -26, -13.5, 40); p('pool', -4.5, -30.5, 170); p('pool_b', -7.2, -29.2, 160); p('falls', 1, -52, 0); p('censer', -26, -62, 0); p('ledge', -17, -27.5, 146); p('ledge_b', -15.2, -26.6, 146); p('cloud', 35.6, 31.5, 90); p('exit', 0, -26, 0); p('pool_edge', -3.6, -33.85, 165); p('pool_w', -3.2, -35.35, 345, base(-40) - .85);
     const cc = F.camClear(w, 8, 2.1), vista = (x, z) => Math.abs(x - lerp(1.6, 1, (51 - z) / 100)) < 7.4 - (51 - z) * .015 && z > -44;   // 自溪口直望瀑布的视廊
     // 石、树、草
     const rk = [1, 2].map((q) => N.rock(q)); const free = (x, z) => !w.blocked(x, z, 1.2) && Math.abs(x - PX(z)) > 2.6 && path2.dist(x, z) > 2;
