@@ -51,8 +51,9 @@
 @if !flag.c0_phone
 @set c0_phone true
 @prop phone at me/R model=phone
-@act me drink hold &
-@cam me near
+@api phoneAt hand
+@act me take 1 hold &
+@cam me close
 小周: 还没走？门卫大爷问我，三楼那盏灯是不是忘关了。
 小周: 我说那不是灯，那是我们科室的人。
 ? “闷着命纸呢，走不开。”
@@ -61,6 +62,8 @@
 ? “你先替我关了吧。”
   我: 你先替我关了吧。
   小周: 关你还是关灯？……算了，饺子放门卫那儿了，韭菜的。
+@act me take 1 hold &
+@cam me hands
 小周: 对了，上周小学讲座的录音你还留着吗？老师想要一份。
 > 留着。三十几个孩子，背《静夜思》。
 ? 点开听两秒
@@ -72,6 +75,7 @@
 ? 明天再发
   > 明天再发吧。手机还剩87%的电，够用。
 @prop phone off
+@api phoneAt desk
 @rest me
 @cam free
 @elif !flag.c0_lifted

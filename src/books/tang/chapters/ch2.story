@@ -626,7 +626,6 @@
 @act hezhizhang point at=libai &
 贺知章: 找他？你坐着他脚呢。
 @act me startle &
-@act libai shake .8 &
 @cam libai full
 @wait 900
 : 桌子底下伸出一双靴子。靴子的主人枕着酒坛，睡得很香。
@@ -1648,7 +1647,7 @@
 @act wuhou scold at=me &
 @act me startle &
 武侯: 站住！犯夜！
-@cam wuhou~me mid
+@cam me~wuhou mid
 : 两支火把，一左一右。领头那位胡子比刀还硬。
 武侯: [[犯夜者，笞二十|a_xiaojin]]。背上那个，也算一个，四十。
 我: 军爷，他病了。
@@ -1657,8 +1656,7 @@
 李白|drunk: ……思乡……
 @goto wuhou me d=.85
 @cam me~wuhou near
-@act libai cough &
-@fx breath me+0,1.6,.45 2
+@fx breath me+.2,1.6,.6 1.2
 @wait 400
 @act wuhou startle &
 : 一股酒气喷了武侯一脸。

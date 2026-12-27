@@ -599,6 +599,8 @@
 @paint falls 26 3600
 @cam falls low
 @wait 1400
+@goto libai pool now face=falls
+@goto me pool_me now face=libai
 @pose libai idle
 @face libai falls
 @cam libai back
@@ -613,6 +615,7 @@
 @cam libai near
 李白: 你是人？
 我: 应该是。
+@cam me~libai near
 @goto libai me d=1.1 &
 李白: 那正好，来评评理。我在这儿坐了三天，四句诗，它就是不肯给全。
 @fx drip libai/R
@@ -628,6 +631,7 @@
 @item wine -1
 李白|laugh: 好人！
 我: 她还说，再不给钱，就上来拿你的剑。
+@cam libai~me mid
 @goto libai pool_sit
 @pose libai sit
 @face libai me
@@ -1059,16 +1063,22 @@
   @heart jing 1
 @pose libai sit
 @pose me sit
+@face me libai
 @cam libai near
 李白: 我爹是做买卖的。这样的出身，[[考不了功名|a_shangren]]。
 李白: 所以我得写得特别好。好到他们没法假装没看见。
 @wait 700
+@cam libai close
 李白|sad: 可要是写得特别好，还是没人看见呢？
 @wait 1000
+@cam me near
 > 我张了张嘴。这个问题我知道答案，全世界都知道答案。
 > 只有他不知道。
+@cam me~libai mid
 @act libai pointup 1.6 at=falls &
 李白: 算了，看天。最后一句就在那上头，我闻见了。
+@goto libai ledge now face=falls
+@goto me ledge_me now face=falls
 @pose libai lie
 @pose player lie
 @set c1_night true

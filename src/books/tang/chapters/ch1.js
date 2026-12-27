@@ -12,7 +12,7 @@ export default {
     p('lt_desk', -7.2, 29.6, 0); p('lt_seat', -7.2, 30.25, 180); p('lt_gran', -8.15, 29.0, 60); p('lt_wood0', -4.4, 33.2, 220); p('lt_wood', -6.0, 30.6, 250);
     p('mural', -24.61, 2.4, 86, H(-21.6, 0) + .5); p('mural_f', -23.5, 1.55, 300); w.shots['mural near'] = [[-22.3, H(-21.6, 0) + 2, 3.5], [-24.6, H(-21.6, 0) + 1.7, 2.2], 42];
     { const a = Q.ledge, b = Q.ledge_b, x = (a.x + b.x) / 2, z = (a.z + b.z) / 2, y = H(x, z); w.shots['ledge_top wide'] = [[x + 1.6, y + 3.4, z + 2.4], [x, y + .1, z], 46]; w.shots['ledge_top near'] = [[x + .5, y + 2.1, z + 1.1], [x, y + .15, z - .1], 44]; }
-    p('pool_kick', -5.0, -31.0, 165);
+    p('pool_kick', -5.0, -31.0, 165); p('pool_me', Q.pool.x - 1.75, Q.pool.z + 1.1, 120);
     { const y = H(-5, -32); Object.assign(w.shots, { 'pool_shoes near': [[-1.5, y + 1.9, -28.8], [-4.8, y + .8, -32.4], 46], 'pool_w near': [[-4.9, y + 1.5, -32.9], [-3.1, 6.3, -35.4], 42], 'pool_w side': [[-.6, y + 1.35, -32.2], [-3.5, y + .45, -34.4], 42] }); }
     p('ledge_top', (Q.ledge.x + Q.ledge_b.x) / 2, (Q.ledge.z + Q.ledge_b.z) / 2, 146); p('ledge_me', Q.ledge.x + (Q.ledge_b.x - Q.ledge.x) * .6, Q.ledge.z + (Q.ledge_b.z - Q.ledge.z) * .6, 146); p('pool_sit', Q.pool.x, Q.pool.z, 20); p('pool_shoes', -5.6, -31.3, 60);
   },

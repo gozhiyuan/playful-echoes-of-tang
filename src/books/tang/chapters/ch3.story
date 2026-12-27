@@ -124,7 +124,7 @@
 @cam wangwei mid
 王维: 你走得太快了。
 王维: 山来不及长出来。
-@cam wangwei wide
+@cam wangwei~me wide
 @paint wangwei 12 3500
 @wait 2200
 : 他说这话的口气，跟说今天的菜淡了差不多。
@@ -792,7 +792,7 @@
   @fx leaf ms_deer 2
   : 它一跳就没了。树枝晃了三下。
   裴迪: ……什么在那儿？你在哪儿？我在哪儿？
-  @cam wangwei near
+  @cam ms_ww near
   @wait 900
   @act wangwei laugh 2 &
   : 王维笑了。没有出声，肩膀在动。这是我头一回见他笑成这样。
@@ -806,11 +806,11 @@
   @goto deer ms_deer+.9,0,.4 &
   @wait 1500
   : 它吃完那一丛，又吃了旁边一丛。
-  @cam ms_mid wide
-  @goto deer ms_mid
   @cam ms_mid near
+  @goto deer ms_in now face=ms_mid
+  @goto deer ms_mid speed=1
   : 然后它从我们中间走了过去。
-  @goto deer ms_back
+  @goto deer ms_out speed=1.1
   @hide deer
   @cam me close
   : 我闻到它了。湿的，热的，有一点草汁味。
@@ -844,13 +844,13 @@
 @goto wangwei moss now face=ms_view
 @pose wangwei sit
 @pose player idle
-@goto peidi ms_view now face=wangwei
-@cam peidi mid
+@goto peidi ms_back now face=wangwei
+@cam ms_mid near
 @prop page at wangwei/R model=poem_luzhai
 @goto peidi ms_pd face=wangwei run
 @fx leaf peidi 1.5
 @pose peidi crouch
-@cam peidi~wangwei near
+@cam ms_pd near
 : 裴迪一头草屑地钻出来，凑过去看王维手里的纸。
 @pose peidi idle
 @act wangwei give at=peidi &
@@ -859,10 +859,11 @@
 裴迪: “空山不见人”。
 @wait 1200
 @act peidi scold at=wangwei &
-@cam peidi mid
 裴迪|surprise: 不见人？我呢？辛伯呢？贾兄不是人？
-@act wangwei point at=page &
+@cam ms_ww near
+@act wangwei give &
 王维: 你往下看。
+@cam ms_pd near
 裴迪: “但闻人语响”……
 @wait 900
 @cam wangwei close
@@ -872,7 +873,7 @@
 @wait 1300
 @prop page off
 @pose wangwei idle
-@face peidi me
+@goto peidi ms_ask face=ms_me &
 @cam ms_mid wide
 @if flag.c3_deer=='kept'
   裴迪: 那你们这边，看见鹿没有？
