@@ -1090,6 +1090,11 @@
   @wait 2200
   守街的兵: ……写，娘，我不想打猎了。
   @wait 1500
+  @act me write 1.6
+  @act soldier nod 1.2 &
+  @wait 500
+  @act me write 1 &
+  @sfx brush
   : 我照着写了。他叫我念一遍，听完点点头，又叫我把那句划掉。
   @wait 900
   守街的兵: 别划太黑。

@@ -219,8 +219,8 @@
     @heart qing 1
   @end
 ? 先不听。
-@rest me
-@act me nod 1 &
+  @rest me
+  @act me nod 1 &
   > 留着。这回电是满的。
 
 ## ch8_window
@@ -409,13 +409,13 @@
 @act xiaozhou think 1.6 &
 小周: ……谁啊？
 ? 几个老朋友。
-@cam me near
+  @cam me near
 ? 说了你也不信。
-@act xiaozhou laugh 1.4 &
-@cam me~xiaozhou near
+  @act xiaozhou laugh 1.4 &
+  @cam me~xiaozhou near
 ? 我徒弟。
-@act me pat 1.4 at=desk+0,0,1 &
-@cam me near
+  @act me pat 1.4 at=desk+0,0,1 &
+  @cam me near
 @if flag.told_line
   @novel 他的诗，我十岁以前就会背几十首。背的时候从来没有想过，那是写给谁看的，写的时候边上有没有人。《把酒问月》我也读过，题目下面那行小字，眼睛扫过去就算了，跟所有人一样。注家说此人生平不详。这话不算错。他的生平统共只有那么几天，散在三十七年里，每回来都空着手，走的时候也不打招呼。
 @else

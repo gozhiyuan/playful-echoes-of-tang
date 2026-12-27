@@ -14,7 +14,7 @@
 > 手机还剩百分之四。屏幕暗得像在省话。
 @prop ph off
 @cam cat mid
-: 墨团蹲在墙垛上，尾巴垂着，往江边看。
+: 墨团蹲在墙根底下，尾巴绕着脚，往江边看。
 @cam libai wide
 @act boatman scold 1.8 &
 @act libai laugh 2.4 &
@@ -250,10 +250,12 @@
   @sfx oar
   @wait 500
   @sfx splash
-  @api shove 13 5200 &
+  @api shove 15 6000 &
   @wait 1500
-  @act libai cheer 2 &
-  @wait 2300
+  @wait 700
+  @act libai cheer 2.4 &
+  @cam libai low cut
+  @wait 2600
   -> ch6_rapids
 ? 再看一眼白帝城。
   李白: 看吧看吧。看完就不许回头了。

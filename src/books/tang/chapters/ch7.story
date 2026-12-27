@@ -11,6 +11,14 @@
 : 墨团在雪地里走，一步一个梅花印，走出去老远，回头等我。
 > 宝应元年，冬，当涂。
 > 我修过一部他的集子。这个地名，在最后几页。
+@prop ph at me/R model=phone_on
+@cam me hands
+@act me think 1.2 &
+@wait 900
+@prop ph at me/R model=phone_off
+@act me dust 1.3 &
+@wait 800
+@prop ph off
 : 手机还剩百分之一。我把它关了，揣进最里面那层衣裳。
 @cam free
 @novel 雪停在我到之前。当涂是个小县，靠着江，江边一块大石头伸进水里，叫采石矶。我认得这个地名。从前修一部旧诗集，翻到末几页，纸忽然比前头干净，因为少有人翻到那里。我那时还想，这几页真好修。
@@ -289,9 +297,9 @@
 @tremble libai none
 李白: 你先。
 ? 喝一口。
-@prop cp off
-@cam me near
-@act me drink 1.8
+  @prop cp off
+  @cam me near
+  @act me drink 1.8
   : 确实是水。水里有一点酒，还记得自己是酒。
   我: 好酒。
   李白|laugh: 你看，你也会了！
@@ -384,12 +392,12 @@
   @heart qing 1
   小满: 二十九了，师父。再长就出房顶了。
 ? 箱子给我。
-@act me take 1.8 at=xiaoman &
-@act xiaoman dust 1.6 &
-@wait 600
-@prop bx to me~xiaoman+0,1.05,.1 500 arc=.08
-@cam xiaoman~me hands
-@act xiaoman pat 1.4 at=me &
+  @act me take 1.8 at=xiaoman &
+  @act xiaoman dust 1.6 &
+  @wait 600
+  @prop bx to me~xiaoman+0,1.05,.1 500 arc=.08
+  @cam xiaoman~me hands
+  @act xiaoman pat 1.4 at=me &
   @heart jing 1
   小满: 别抢，左边的带子是断的，得托着底……对，就这样。
   @prop bx to me/B 500 arc=.15
@@ -987,6 +995,7 @@
 ? 要我去跟他们说吗？
   李白: 三十几个，嗓门那么大。你说得过谁。
 ? （没有说话）
+@act libai recite 2.6 &
 : 他嘴唇动了动，把两句放在一起，念了一遍，又念了一遍。
 @look libai libai+-1.2,1.6,-.6
 @cam libai near
@@ -1473,7 +1482,7 @@
   @set final return
   -> ch7_return
 ? 再站一会儿。
-@cam me back
+  @cam me back
   : 她没有催。江水从她脚边过去，带着一点墨色。
   @prop wb off
   @prop ys off
@@ -1731,17 +1740,21 @@
   李白: 贾兄，你又来了。三十七年，见面还是这一句。
   王维: 纸上没有写不是。
 ? （倒满自己的杯子）
-@prop pt to me/R 400 arc=.2
-@act me give 1.6 at=banquet &
-@wait 600
-@sfx pour
-@fx drip banquet+.1,.95,.36 .4
-@wait 800
-@prop pt to banquet+.42,.78,.1 400 arc=.1
+  @prop pt to me/R 400 arc=.2
+  @act me give 1.6 at=banquet &
+  @wait 600
+  @sfx pour
+  @fx drip banquet+.1,.95,.36 .4
+  @wait 800
+  @prop pt to banquet+.42,.78,.1 400 arc=.1
   @heart hao 1
   杜甫: 慢些喝。今晚长。
 ? （数一数，人齐了没有）
   @heart qing 1
+  @prop stc at banquet_d+.75,0,0 model=stool
+  @goto cat banquet_d+.75,.33,0 now face=banquet
+  @pose cat sit
+  @cam cat mid
   : 一个，两个，三个。都在。连猫也在，占了一张凳子。
 @cam xiaoman near
 @act xiaoman pat 1.4 at=me &
