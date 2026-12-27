@@ -10,5 +10,5 @@ export default {
   stealth_ruin: { title: '荒城取信', place: 'changan', scene: 'changan', variant: 'po', at: 'dufu', time: 'day', weather: 'none', ch: 'ch5', desc: '伏在荒草里，绕过巡街的叛军，去坊墙根取杜甫的家书。', stars: ['取到信（被逮三回也算）', '至多被撞见一回', '一回也没被撞见'], unit: '秒', low: true },
   cold_night: { title: '寒夜', place: 'changan', scene: 'changan', variant: 'po', at: 'cellar_b', time: 'night', weather: 'snow', ch: 'ch5', desc: '六块炭，一床毯子，三个最冷的孩子。撑到炭烧完。', stars: ['撑过这一夜', '没有孩子冷到不再发抖', '炭尽时，每个孩子都还是暖的'], unit: '暖' },
   rapids: { title: '过峡', place: 'gorge', scene: 'gorge', variant: null, at: 'boat', time: 'dawn', weather: 'none', ch: 'ch6', desc: '千里江陵一日还。避礁、借浪、收诗意。', stars: ['船到江陵', '船没进水，撞礁不过两回', '一礁未碰，诗意收得七成'], unit: '分' },
-  moon_boat: { title: '捞月', place: 'caishi', scene: 'caishi', variant: null, at: 'river_b', time: 'night', weather: 'none', ch: 'ch7', desc: '江里的月亮碎了。慢慢划，把它们一片一片拢回来。', stars: ['把月亮拢圆', '没有惊散过五回', '几乎没有惊动江水'], unit: '静' },
+  moon_boat: { title: '捞月', place: 'caishi', scene: 'caishi', variant: null, at: 'river_b', time: 'night', weather: 'none', ch: 'ch7', desc: '江里的月亮碎了。慢慢划，把它们一片一片拢回来。', stars: ['把月亮拢圆', '惊散不过六回', '惊散不过一回'], unit: '静' },
 };
