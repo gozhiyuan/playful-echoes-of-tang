@@ -93,6 +93,8 @@ def display_text():
             p = os.path.join(r, f)
             if f.endswith('.js'):
                 for m in re.finditer(r"'([^'\n]{1,18})'|\"([^\"\n]{1,18})\"|`([^`\n]{1,18})`", open(p, encoding='utf8').read()): t |= set(''.join(x or '' for x in m.groups()))
+                if '/films' in r: # 影阁的引文、大字、原句，不限长短
+                    for m in re.finditer(r"\b(?:zh|big|line)\s*:\s*'([^'\n]*)'", open(p, encoding='utf8').read()): t |= set(m.group(1))
             elif f.endswith('.story'):
                 for l in open(p, encoding='utf8'):
                     m = re.match(r'\s*([^\s:：|>?@#/]{1,8})(\|\w+)?\s*[:：]', l)

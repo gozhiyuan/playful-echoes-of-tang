@@ -17,7 +17,7 @@ export const story = { bed: 'title', beats: [
   { id: 's5', say: ['送元二是哪一年，说不准。多半是在安史之乱以前，那时候往西的路还通着。', 'We cannot say what year this was. Most likely it was before the An Lushan rebellion, when the road west was still open.'], tag: '疑', tagZh: '作年不详', tagEn: 'Date uncertain', shots: [
     { ...INN, actors: { ma: ['horse', [-6.2, 30.6, 300], 'idle'], yu: [Y, [-5.0, 31.2, 280], 'pat', { at: 'ma', track: [[0, 'idle'], [.3, 'pat'], [.7, 'pat']] }] }, cam: { on: { x: -5.8, z: 30.8 }, keys: [[0, 2.8, 1.7, -4.4, 0, 1.2, 0, 40], [1, 2.2, 1.6, -3.6, 0, 1.25, 0, 38]] } }] },
   { id: 's6', name: ['再喝一杯', 'One more cup'], say: ['早上下了点小雨，路上的土压住了，正好走。马备好了，酒也喝过了。王维又给他倒了一杯。', 'A little rain had fallen that morning, enough to settle the dust. It was good weather for the road. The horse was ready, and they had already had their wine. Wang Wei poured him another cup.'], tag: '演', pad: 1, shots: [
-    { ...INN, actors: pair({ track: [[0, 'sit'], [.45, 'give_sit'], [.7, 'toast_sit']] }, { track: [[0, 'sit'], [.55, 'take_sit'], [.8, 'drink_sit']] }), cam: { on: T, pk: 1.9, keys: [[0, .8, 1.8, -4.4, 0, .9, 0, 40], [1, .4, 1.6, -3.4, 0, .95, 0, 38]] } }] },
+    { ...INN, actors: pair({ track: [[0, 'sit'], [.45, 'give_sit'], [.7, 'toast_sit']] }, { track: [[0, 'sit'], [.55, 'take_sit'], [.8, 'drink_sit']] }), cam: { on: T, pk: 1.9, pf: 1.25, keys: [[0, .8, 1.8, -4.4, 0, .9, 0, 40], [1, .4, 1.6, -3.4, 0, .95, 0, 38]] } }] },
   { poem: true, name: ['送元二使安西', 'Seeing Yuan Er Off to Anxi'] },
   { id: 's7', name: ['以后', 'Afterwards'], music: 'title', say: ['元二走了。他到没到安西，后来回没回来，都不知道。', 'Yuan rode away. Whether he reached Anxi, and whether he ever came back, we do not know.'], tag: '史', tagZh: '没有记载', tagEn: 'Not recorded', shots: [
     { film: ['x_weicheng', 34.5, 41] }] },
