@@ -14,7 +14,15 @@
 @cam gate mid
 @paint gate 14 2500
 : 山门口摆着一张小桌。桌后坐着个瘦高的人，三十出头，正拿笔往本子上记什么。
-: 一根白色的羽毛从门里飘出来，落在他的砚台上。他把羽毛捏起来，记了一笔。
+@prop feather at gate+-1.9,2.1,3.2
+@prop feather to gate+.32,.5,.92 2400 arc=.35 &
+@cam gate+.1,.45,.9 near
+@wait 1500
+: 一根白色的羽毛从门里飘出来，落在他的砚台上。
+@prop feather to dufu/L 500 arc=.12 &
+@act dufu take 1.2
+: 他把羽毛捏起来，记了一笔。
+@prop feather off
 @cam free
 
 // ---------- 杜甫初见 ----------
@@ -42,20 +50,32 @@
 杜甫: 上个月有人喝完就走，连是谁都没弄清。柴米总得有个去处。
 ? “贾淳。能喝……一点。”
   @heart qing 1
+  @cam dufu hands
   : 他写了个“贾”，笔停住了。
 ? “你这本子记的都是什么？”
   @heart qi 1
   杜甫: 酒，米，盐，灯油。还有太白兄说过的话。
   杜甫: 分开记的。前头是花出去的，后头是挣回来的。
+  @prop acc at dufu+0,.62,.42 model=ledger
+  @prop acc to dufu~me+0,.85,0 500 arc=.05
   我: 挺好。我叫贾淳。
+  @prop acc off
   : 他的笔停住了。
+  @look dufu me
 @wait 1200
+@act dufu standup .9
+@pose dufu idle
+@cam dufu near
 杜甫|surprise: 贾淳？不老的那位？
 杜甫: 太白兄每回喝到第七杯，就说你。说你在庐山接过他的话，说你在长安背过他回家。
 杜甫: 我一直以为，你是个比喻。
 @wait 1000
-: 他站起来，端端正正行了个礼。行到一半，眼睛落在我脚上。
-@pose dufu bow
+@cam dufu full
+@act dufu bow_deep 2.2 &
+@wait 1300
+: 他端端正正行了个礼。行到一半，眼睛落在我脚上。
+@act dufu point 1.6 at=me &
+@cam dufu near
 杜甫: 贾兄，你左边的鞋带散了。
 > 他是唐朝第一个看出来这叫鞋带的人。
 杜甫|smile: 在下杜甫，杜子美。排行第二，他们叫我杜二。
@@ -70,11 +90,22 @@
   @bond dufu 6
   杜甫: 想？贾兄从前想过我？
   我: ……听人提过。
+  @act dufu nod
+  @cam dufu hands
   : 他很高兴，又不好意思高兴，低头去翻本子。那一页是空白的。
 ? 弯腰系鞋带，系了很久
   @bond dufu 5
   @heart jing 1
+  @cam dufu~me mid
+  @act me kneel 2.4 &
+  @wait 900
   : 我需要一点时间。
+  @goto dufu me d=.75
+  @act dufu kneel 2.4 &
+  @act me kneel 3 &
+  @cam dufu~me near
+  @wait 900
+  @fx dust me+.1,.05,.2 .5
   : 他也蹲下来，拿袖子把我鞋面上的泥擦了。擦完才想起来这样有点唐突。
 @set c4_met_dufu
 @novel 山门口的小桌后头坐着一个记账的人，三十四岁，瘦，袖口有墨。他问我能喝多少。他说李白每喝到第七杯就讲起我，他一直以为我是个比喻。然后他告诉我鞋带散了。这就是我和杜甫说的头几句话。我书架上有他六个版本，没有一个版本告诉过我，他是这样的人：别人先看脸，他先看你的鞋。
@@ -105,9 +136,15 @@
     @bond dufu 2
     杜甫: 圣人[[赐的金子|c_cijin]]，他从长安出来，走到洛阳就散光了。
     杜甫: 他说千金散尽，还会回来的。
+    @prop acc at dufu+0,.62,.42 model=ledger
+    @act dufu give 1.4 hold &
+    @prop acc to dufu~me+0,.95,0 500 arc=.05
+    @cam dufu~me hands
     : 他把本子转过来给我看。
     杜甫: 这一栏是“散”。这一栏是“还来”。
     > “还来”那一栏，干净得能当镜子。
+    @prop acc off
+    @rest dufu
 @elif !flag.c4_draft_ask
   -> ch4_draft_ask
 @elif !flag.c4_dufu2
@@ -118,6 +155,8 @@
   杜甫: 风是往西北坡吹的。一共三张。
   杜甫: ……若是叫羊吃了，就算了。
 @else
+  @look dufu me+0,0,.4
+  @act dufu point 1.4 at=me &
   杜甫: 贾兄的鞋底，外侧磨得多。走路是不是总急着往前赶？
   @if flag.c3_met_wang
     > 去年也有人这么说我。他们俩要是坐一块儿，我就不用走路了。
@@ -133,6 +172,9 @@
 @elif flag.c4_morning
   -> ch4_shimen
 @elif flag.c4_song
+  @act me take 1.4 at=libai &
+  @cam libai hands
+  @wait 700
   : 他趴在桌上睡了，手里还握着杯子。我试着抽了一下，抽不动。
 @elif flag.c4_feast
   -> ch4_terrace
@@ -143,22 +185,51 @@
 @end
 
 ## ch4_libai_meet
+@goto libai seat1+0,0,.1 now face=seat1+0,0,-3
+@prop pot at libai/R model=gourd
+@goto me table+-2.2,0,-2.2 face=libai now
 @cam hall mid
 : 堂上三个人。一个道士躺着，一个老实人端着杯子正要说话。还有一个背对着门，拎着酒壶往下倒，一滴也没有。
+@cam libai back
+@act libai give 1.6 hold &
+@wait 700
+@fx drip libai/R .3
 @cam libai mid
-: 他身上穿着我的羽绒服。
+> ……他身上那件，是我的羽绒服。
 @wait 1600
 : 二十年了。藏青色洗成了灰，拉链早坏了，换成一排盘扣。肩膀上补了一块绸子，绣着半只鹤。
+@rest libai
+@prop fe1 at libai/B model=feather
+@prop fe2 at libai/B model=feather
+@face libai player
+@prop fe1 to libai+-.7,.05,.5 1900 arc=.5 &
+@prop fe2 to libai+.6,.05,.2 2300 arc=.7 &
+@cam libai mid
+@wait 1000
 : 他一转身，后背飘出两根毛。
 @wait 700
 李白|surprise: ……
 @wait 1500
+@prop fe1 off
+@prop fe2 off
+@act libai point 1.4 at=dufu &
 李白|laugh: 杜二！给钱！
 @face dufu libai
 杜甫|smile: 是我押的认得。该你给我。
 李白: 那就记上！
 @wait 900
 李白: 贾淳。你过来。站到亮的地方。
+@act libai beckon 1.1 &
+@goto me table+-2.1,0,-1.7 face=libai
+@prop pot to table+-.75,.42,1.6 500 &
+@goto libai me+.95,0,.35 now
+@cam me full
+@look me libai
+@goto libai me+.75,0,-.75
+@goto libai me+-.75,0,-.75
+@goto libai me+-.8,0,.6 face=me
+@look me none
+@cam libai near
 : 他绕着我走了一圈，像人家买马。
 李白: 一条都没多。
 我: 什么？
@@ -179,26 +250,49 @@
   : 满堂寂静。杜甫闭上了眼睛。
   李白|surprise: 二十年，你就练了这个本事？
 @wait 700
+@act libai pat 1.4 at=me &
+@cam libai~me mid
 李白: 来，都见见！这位就是贾淳！
+@act libai point 1.4 at=yuandanqiu &
+@cam yuandanqiu mid
 李白: 躺着的是[[元丹丘|c_yuandanqiu]]，这山的主人。他是修道的，正在修躺着。
 元丹丘|drunk: 失礼。起来一趟不容易。
+@hold cenxun cup
+@act libai point 1.2 at=cenxun &
+@cam cenxun near
 李白: 端着杯子的是[[岑勋|c_cenxun]]。岑夫子，把那杯喝了！
+@act cenxun toast 1.8 hold &
 岑勋: 初次见面，幸会幸会，在下本不善饮，今日实在是——
 李白: 他就是这样。那一杯端了一刻钟了。
+@rest cenxun
+@hold cenxun none
 @bond libai 3
 @set c4_met_libai
 @quote 李白: 皱纹。一条都没多。
 @novel 李白四十五岁，穿着我二十年前落在庐山的那件羽绒服。拉链坏了，换成一排盘扣，肩上补了块绸子，绣着半只鹤。他绕着我看了一圈，说一条都没多。说的是皱纹。然后他向满屋的人介绍我，得意得好像我是他种出来的。他是去年春天离开长安的，史书上写“赐金放还”，四个字，很体面。金子已经散光了。
+@goto libai seat1 face=table
+@cam table wide
 李白: 贾淳说酒没了。丹丘，酒没了？
 元丹丘: 窖里还有十二坛。
 杜甫: 那是初三的数目。今日十九。
 @wait 1200
-: 李白把空壶轻轻放在桌上，放得很慢，像放一个睡着的孩子。
+@prop pot at libai/R model=gourd
+@cam libai hands
+@act libai give 1.4 &
+@wait 500
+@prop pot to seat1+.35,.42,1.35 1100 arc=.02
+@wait 400
+: 他把空壶放回桌上，放得很慢，像放一个睡着的孩子。
 李白|serious: 故人二十年来一回，没有酒，没有肉。
 李白: 杜二，这一笔你别记。丢人。
+@cam dufu mid
 杜甫: 沽酒的孩子就在门外马棚边上，等着结上回的账。
 元丹丘: 肉……我那丹炉，贾兄有空去看看。别声张。
+@cam libai mid
+@act libai point 1.4 at=me &
 李白: 贾淳，你去！我在这儿替你想一句话！
+@prop pot off
+@pose libai drink
 @paintall 4000
 @cam free
 
@@ -215,11 +309,14 @@
     @wait 1000
     李白: 我在长安写了三年牡丹。
     李白: 牡丹很好看。可是贾淳，三年。
+    @cam libai hands
+    @act libai nod 1
     : 他转了转空杯子。
     李白: 肉呢？
 @elif !flag.c4_libai2
   @set c4_libai2
   李白: 杜二这个人，好。就是太认真。
+  @act libai pointup 1.6 &
   李白: 我说我梦见骑鲸，他问我，鲸鱼什么价。
   我: 他很敬你。
   李白: 我知道。所以我每天早上起来，先想想今天别丢人。

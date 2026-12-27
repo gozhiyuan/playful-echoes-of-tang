@@ -28,6 +28,23 @@ export default {
     { id: 'horse', name: '五花马', model: 'horse', at: 'horse', pose: 'idle', if: '!flag.c4_wine', wander: 0 },
   ],
 
+  // 常驻道具：按条件摆/收（读档重进也在）
+  props: [
+    { id: 'puffer', at: 'libai/B', if: 'flag.c4_met_dufu && !flag.c4_wine' },
+    { id: 'coat', model: 'jacket', at: 'horse+-4.6,1.55,4.1', if: 'flag.c4_wine && !flag.c4_feast' },
+    { id: 'jarA', model: 'jar', at: 'table+1.9,0,1.3', if: 'flag.c4_feast && !flag.c4_morning' },
+    { id: 'jarB', model: 'jar', at: 'table+2.3,0,.9', rot: 70, if: 'flag.c4_feast && !flag.c4_morning' },
+    { id: 'jarT', model: 'jar', at: 'terrace+.5,0,-.55', if: 'flag.c4_feast && !flag.c4_song' },
+    { id: 'pg1', model: 'sheet', at: 'grass1+.3,.05,.3', rot: 25, if: '!flag.c4_grass1' },
+    { id: 'pg2', model: 'sheet', at: 'grass2+.2,.05,.4', rot: -40, if: '!flag.c4_grass2 && !(' + DAY2 + ')' },
+    { id: 'pg3', model: 'sheet', at: 'grass3+0,.3,.9', rot: 60, if: '!flag.c4_grass3' },
+    { id: 'robe', model: 'cape', at: 'libai/B', if: 'flag.c4_song && flag.c4_dufu_night && !flag.c4_morning' },
+    { id: 'packL', model: 'bundle', at: 'libai/B', if: 'flag.c4_morning && !flag.c4_parted && !(' + DAY2 + ')' },
+    { id: 'packD', model: 'bundle', at: 'dufu/B', if: 'flag.c4_morning && !flag.c4_parted && !(' + DAY2 + ')' },
+    { id: 'leg', model: 'lambleg', scale: 1.5, at: 'table+0,.43,1.75', rot: 90, if: DAY2 },
+    { id: 'legcup', model: 'cup', scale: 2.4, at: 'table+.5,.42,1.6', if: DAY2 },
+  ],
+
   hotspots: [
     { id: 'c4_gate_auto', at: 'gate', r: 5, label: '山门', node: 'ch4_dufu', if: '!flag.c4_met_dufu', auto: true, once: true },
     { id: 'c4_desk', at: 'gate', r: 3, label: '账桌', node: 'ch4_h_desk', if: 'flag.c4_met_dufu && !flag.c4_parted' },

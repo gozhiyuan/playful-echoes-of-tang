@@ -78,7 +78,7 @@ ch7 jiangyue江月(shui,qi) guyan孤雁(tian,qing) kongbei空杯(ren,jing) dapen
 ## 演出命令（engine/stage.js）
 凡是台词/旁白里写到的动作，都要真的演出来：先动作，后台词；动作段不超过 6 秒，宁可一次一拍。
 - `@act 人 动作 [秒] [hold] [at=位置] [&]` 演一个动作。一次性动作等做完，循环动作演 N 秒，然后回到基本姿势；`hold` 停在末帧（之后用 `@rest 人` 放开）；`&` 不等待（可以边说话边做）。`me` = 玩家。
-- `@goto 人 位置 [run] [face=位置] [d=米] [&]` 走到某处/某人跟前（目标是人时默认停在 1.15m 外并面向他）。
+- `@goto 人 位置 [run] [face=位置] [d=米] [now] [&]` 走到某处/某人跟前（目标是人时默认停在 1.15m 外并面向他）；`now` = 直接放到那儿（可带高度，如站上凳子）。
 - `@prop 名 at 位置 [model=模型] [scale=] [rot=度] [float]` 放道具；`@prop 名 to 位置 [毫秒] [arc=抛高] [&]` 移动/抛/递（目标是手就落进手里）；`@prop 名 off` 收走。道具模型：public/assets/models/prop_<id>.glb 或 books/tang/props.js 的程序化模型。
 - `@hold 人 道具|none` 长期拿着。`@look 人 位置|none` 只转头看。`@emote 人 ！|？|…|♪|怒|汗|笑|泪` 头顶一笔墨。
 - `@tremble 人 [幅度=.05]|none` 手发抖（叠在动作上）。`@cam 甲~乙 hands|near|mid` 侧面拍两人之间，甲总在画左（递东西、递杯子都用它）。
