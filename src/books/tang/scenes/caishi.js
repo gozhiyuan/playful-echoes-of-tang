@@ -1,7 +1,7 @@
 // 当涂 · 采石矶（宝应元年冬）。北面是江。草屋在南，雪路向北穿过松林，尽头一块大石伸进水里。
 // 月下长桌（隐藏结局）在 x=300 的镜面上，与江岸互不相见。
 import * as K from '../../../engine/arch.js';
-import { loadFonts, FONT } from '../../../engine/cinema.js';
+import { FONT } from '../../../engine/cinema.js'; import { fontSlices } from '../../../engine/fonts.js';
 import { cliffGeo } from './gorge.js';
 const HX = -3, HZ = 14, HW = 4.1, HD = 2.9, HY = 2.1, BX = 300;               // 屋心、半宽、半深、屋内地面高；长桌中心
 const MD = [-.13, .185, -1], WPOST = 1.95;
@@ -14,7 +14,7 @@ export default {
     dawn: { sun: [-.16, .15, -1], sunCol: '#ffe0b6', shade: '#909ec2', mist: '#f2dcc6', top: '#9ab8d2', low: '#ffd8ae', fog: [34, 330, 5, .4], disc: .034, moon: 0, cloud: .55, ink: '#2b2735' },
   },
   async build(w) {
-    await loadFonts();
+    await fontSlices('core', 'latin'); // 本章的字 loadScene 已经等齐
     const { N } = w, T = w.THREE, { box, cyl, ball, tube, part, mesh, merge, solidMat, fbm, smooth, lerp } = N, r = N.mulberry(31), R = (a, b) => a + r() * (b - a);
     w.navR = 46; w.shadowR = 26; const A = new T.Group(), Q = new T.Group(); A.name = 'river'; Q.name = 'banquet'; w.add(A, Q); Q.visible = false;
     const sub = (g) => ({ __proto__: w, add: (...o) => { g.add(...o); return o[0]; } });

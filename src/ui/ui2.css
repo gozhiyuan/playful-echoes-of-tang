@@ -91,3 +91,5 @@
 html,body,#ui,.eot-ui{overflow:clip}
 
 .pin.ghost .pin-n{background:rgba(243,235,216,.82);color:#6b5a42;box-shadow:0 0 0 1px rgba(90,70,44,.45)}.pp-in .ahead{color:#8a4a34;font-size:.92em}
+.inkwait{position:absolute;inset:auto 0 max(9vh,36px);display:grid;justify-items:center;gap:10px;pointer-events:none;opacity:0;transition:opacity .5s;z-index:40;font:400 17px/1.4 var(--kai,"EOT Kai",serif);letter-spacing:.2em;color:#4a4036;text-shadow:0 0 10px #efe6d2,0 0 4px #efe6d2}.inkwait.in{opacity:1}
+.iw{width:min(46vw,260px);height:12px;background:rgba(58,48,38,.14);mask:var(--tex-stroke,none) center/100% 100% no-repeat;border-radius:8px;overflow:hidden}.iw i{display:block;height:100%;background:#2a2420;transform-origin:0 50%;transform:scaleX(var(--k,.04));transition:transform .5s ease-out}

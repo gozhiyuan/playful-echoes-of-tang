@@ -8,7 +8,7 @@ import { Book } from './book.js';
 import './ui2.css';
 import * as Q from './quest.js';
 import { tip, seenTip, readLine, isRead, flushRead } from './tips.js';
-import { openMap } from './map.js';
+import { A } from '../engine/asset.js'; import { register } from '../engine/fonts.js'; import { waitInk } from './loading.js';
 import { titleScreen, nameEntry, chapterCard, endingPage } from './screens.js';
 
 export const DEFAULT_SETTINGS = { music: .7, sfx: .8, voice: 1, textSpeed: 1, quality: 'auto', camera: 1, shake: true, talkSize: 1, auto: false };
@@ -26,7 +26,7 @@ export class UI {
     this.bleed = new Bleed(this.fadeEl); this.buildHud(); this.buildTalk(); this.buildGaze(); this.boxEl.append(h('i'), h('i'));
     this.input = new Input(this, this.pad); root.classList.toggle('touch', this.input.touch); this.applySettings();
     this.unlockQ = []; bus.on?.('state', () => this.syncHud()); bus.addEventListener?.('state', () => this.syncHud());
-    document.fonts?.load('20px "EOT Kai"', '梦回大唐'); document.fonts?.load('20px "EOT Brush"', '梦回大唐'); document.fonts?.load('20px "EOT Cursive"', '梦回大唐');
+    register();
   }
   get game() { return this.bus.game; }
   get state() { return this.game?.state || this.game || {}; }
@@ -39,10 +39,12 @@ export class UI {
   open(key, onKey) { if (key !== 'talk') tip(this, null); const m = { key, onKey }; this.modals.push(m); this.input.block(key); this.el.classList.add('modal-' + key); return () => { const i = this.modals.indexOf(m); if (i >= 0) this.modals.splice(i, 1); if (!this.modals.some(x => x.key === key)) { this.input.unblock(key); this.el.classList.remove('modal-' + key); } }; }
   modalKey(e) { if (e.key === 'Control') { if (!e.repeat) seenTip('read'); this.fast = true; this.advance?.(); return false; } const m = this.modals[this.modals.length - 1]; return m ? !!m.onKey?.(e) : false; }
   modalKeyUp(e) { if (e.key === 'Control') this.fast = false; }
+  /** 等一样东西：快的话什么也不出现；慢了才浮出一笔墨 */
+  loading(p, o) { return waitInk(this, p, o); }
   requestBook() { if (this.modals.length) return; if (this.input.has('book')) this.input.emit('book'); else this.book(); }
 
   requestMap() { if (this.modals.length || this.game && (!this.game.playing || this.game.runner.busy || this.game.modeOn || this.game.gazing)) return; this.map(); }
-  map(o) { return this._map || (this._map = openMap(this, o).finally(() => this._map = null)); }
+  map(o) { return this._map || (this._map = import('./map.js').then((m) => m.openMap(this, o)).finally(() => this._map = null)); }
   // ---------------------------------------------------------------- 平视信息
   buildHud() {
     const H = this.hudEl; this.goalEl = h('div.goal', null, h('i.tick'), h('div', null, h('span.gt'), h('span.gl', null, h('i.ga', { text: '↑', 'aria-hidden': 'true' }), h('em.gd'))));
@@ -87,7 +89,7 @@ export class UI {
     T.addEventListener('click', e => { if (e.target.closest('button')) return; if (this._held) { this._held = false; return; } this.advance?.(); });
   }
   charInfo(who, isPlayer) { const c = this.book_.cast?.[who] || Object.values(this.book_.cast || {}).find(x => x.name === who); if (isPlayer) return { id: 'player_' + (this.state.player?.body === 'f' ? 'f' : 'm') }; return c ? { ...c, id: c.portrait || c.model || who } : { id: who }; }
-  portraitURL(id, expr) { return `assets/portraits/${id}_${expr || 'normal'}.webp`; }
+  portraitURL(id, expr) { return A(`portraits/${id}_${expr || 'normal'}.webp`); }
   // 依次尝试 表情 → normal；都缺则返回 null。结果缓存
   portrait(id, expr = 'normal') { if (this.book_?.cast?.[id]?.portrait === null && id !== 'cat') return Promise.resolve(null); const k = id + '_' + expr; if (this.pf.has(k)) return this.pf.get(k); const p = new Promise(res => { if (!id) return res(null); const im = new Image(); im.onload = () => res(im.src); im.onerror = () => expr === 'normal' ? res(null) : this.portrait(id, 'normal').then(res); im.src = this.portraitURL(id, expr); }); this.pf.set(k, p); return p; }
   async setPortrait(slot, id, expr, name) { const key = id + '|' + (expr || 'normal') + '|' + name; if (slot._k === key) return; const same = slot._id === id; slot._k = key; slot._id = id; const src = await this.portrait(id, expr); if (slot._k !== key) return; const old = [...slot.children]; const n = src ? h('img', { src, alt: '', draggable: 'false' }) : h('div.glyph', { data: { n: Math.min(4, [...(name || '')].length) } }, [...(name || '？')].slice(0, 4).map(c => h('b', { text: c }))); if (same) n.classList.add('swap'); slot.append(n); if (src) { try { await n.decode(); } catch { } } enter(n); old.forEach(o => { o.classList.add('gone'); setTimeout(() => o.remove(), same ? 260 : 420); }); }
@@ -179,7 +181,8 @@ export class UI {
   nameEntry() { return nameEntry(this); }
   chapterCard(o) { return chapterCard(this, o); }
   ending(o) { return endingPage(this, o); }
-  book(tab, o) { if (this._book) { if (o?.open) { this._book.want = o.open; this._book.page?.remove(); this._book.page = null; } tab && this._book.show(tab); return this._book.closed; } this._book = new Book(this, tab, o); return this._book.closed.finally(() => this._book = null); }
+  book(tab, o) { const B = this.book_; if (B.stories && !B.storiesReady() && !this._bw) { this._bw = 1; return this.loading(Promise.race([B.stories(), sleep(9000)])).catch(() => 0).then(() => this.book(tab, o)).finally(() => { this._bw = 0; }); }
+    if (this._book) { if (o?.open) { this._book.want = o.open; this._book.page?.remove(); this._book.page = null; } tab && this._book.show(tab); return this._book.closed; } this._book = new Book(this, tab, o); return this._book.closed.finally(() => this._book = null); }
   hideAll() { this.endTalk(); this.hud(false); this.gaze(false); this.goal(null); this.letterbox(false); }
   static STAMP = STAMP;
 }

@@ -1,4 +1,5 @@
 // 把页面显示列表画到 canvas。layer: all | base（纸+图）| ink（仅墨字，单色）
+import { A } from '../engine/asset.js';
 import { drawCard } from '../ui/cardart.js';
 import { FONT, INK, SOFT, RED } from './typeset.js';
 export const mk = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
@@ -13,7 +14,7 @@ let _paper; export function paper() { if (_paper) return _paper; const W = 588, 
 // ---- 图片 ----
 const decode = (src) => new Promise((res) => { const i = new Image(); i.onload = () => res(i.naturalWidth ? i : null); i.onerror = () => res(null); i.src = src; });
 export const drawable = (x) => x && (x.naturalWidth ?? x.width) > 0;
-export const srcCover = { list: ['assets/ui/cover.webp', 'assets/ui/cover.jpg'] };
+export const srcCover = { list: [A('ui/cover.webp')] };
 /** 图片源：still/shot/card。images 可覆盖：{[诗影id]: url|dataURL|canvas|ImageBitmap, cover} */
 export class Images {
   constructor(images = {}, cap = 4) { this.over = images || {}; this.cache = new Map(); this.miss = new Set(); this.cap = cap; }
@@ -22,7 +23,7 @@ export class Images {
     if (k.id === 'card') return art(); if (k.id === 'shot') return (k.data && await decode(k.data)) || art();
     const o = this.over[k.id]; if (o) { const v = typeof o === 'string' ? await decode(o) : o; if (drawable(v)) return v; }
     if (k.id === 'cover') { for (const s of srcCover.list) { const v = await decode(s); if (v) return v; } return null; }
-    if (!this.miss.has(k.id)) { const v = await decode(`assets/stills/${k.id}.jpg`); if (v) return v; this.miss.add(k.id); } return art(); }
+    if (!this.miss.has(k.id)) { const v = await decode(A(`stills/${k.id}.jpg`)); if (v) return v; this.miss.add(k.id); } return art(); }
   async sizeShots(ms) { for (const c of ms.chapters) for (const b of c.blocks) if (b.t === 'illus' && !b.aspect) { const i = b.id === 'shot' ? await decode(b.data) : await this.get(b); b.aspect = i ? (i.naturalWidth || i.width) / (i.naturalHeight || i.height) : 1.6; } }
   clear() { for (const [k, v] of this.cache) if (v !== this.over[k]) free(v); this.cache.clear(); }
 }

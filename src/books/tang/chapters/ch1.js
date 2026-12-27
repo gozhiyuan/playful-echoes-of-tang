@@ -1,8 +1,7 @@
-import story from './ch1.story?raw';
 export default {
   id: 'ch1', no: '第一章', title: '银河', sub: '开元十三年 · 秋 · 庐山', scene: 'lushan', variant: null,
   spawn: 'start', time: 'day', weather: 'none', music: 'lushan', battery: 61,
-  story, start: 'ch1_start', paint: 'blank',
+  start: 'ch1_start', paint: 'blank',
   // 演出用的站位与机位
   setup(w) {
     const p = (n, x, z, d = 0, y = null) => w.point(n, x, z, d, y), Q = w.points, off = (a, r, f) => { const q = Q[a], s = Math.sin(q.yaw), c = Math.cos(q.yaw); return [q.x + r * c + f * s, q.z - r * s + f * c]; }, H = (x, z) => w.heightAt(x, z);

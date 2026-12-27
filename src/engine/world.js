@@ -79,5 +79,5 @@ export class World {
     this.lampT = (this.lampT || 0) - dt; if (this.lampT <= 0) { this.lampT = .25; const act = this.lamps.filter((l) => l.on && (!l.nightOnly || this.isNight)).sort((a, b) => a.p.distanceToSquared(c) - b.p.distanceToSquared(c)).slice(0, NLAMP); this._act = act; }
     for (let i = 0; i < NLAMP; i++) { const l = this._act[i], p = G.uLampP.value[i], q = G.uLampC.value[i]; if (l) { p.set(l.p.x, l.p.y, l.p.z, l.r); q.set(l.c.r, l.c.g, l.c.b, l.k * l.on * (.9 + .1 * Math.sin(this.time * 7 + i * 3) * Math.sin(this.time * 3.1 + i))); } else q.w = 0; }
   }
-  dispose() { this.scene.traverse((o) => { if (o.geometry && !o.geometry.userData.srgb && !o.isSkinnedMesh) o.geometry.dispose(); }); this.sun.shadow.map?.dispose(); }
+  dispose() { this.scene.traverse((o) => { if (o.geometry && !o.geometry.userData.srgb && !o.isSkinnedMesh) o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); for (const m of [o.material].flat()) if (m) for (const t of [m.map, ...Object.values(m.uniforms || {}).map((u) => u?.value)]) if (t?.isCanvasTexture) t.dispose(); /* 匾额、墙画这些现画的贴图；共用的下次用到会自动重传 */ }); this.sun.shadow.map?.dispose(); }
 }

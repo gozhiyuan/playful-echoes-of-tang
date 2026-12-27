@@ -1,10 +1,9 @@
-import story from './ch3.story?raw';
 
 export default {
   id: 'ch3', no: '第三章', title: '空山', sub: '天宝三载 · 秋 · 辋川',
   scene: 'wangchuan', variant: null, spawn: 'start', time: 'day', weather: 'leaves', music: 'wangchuan', battery: 24,
   paint: 'blank', ambient: 'stillness',   // 动则褪色，静则成画（剧情开头亦会 @mode stillness）
-  story, start: 'ch3_start',
+  start: 'ch3_start',
 
   // 演出用的站位与机位
   setup(w) {

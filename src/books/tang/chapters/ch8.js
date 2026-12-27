@@ -1,9 +1,8 @@
-import story from './ch8.story?raw';
 // 尾声。flag.final=='stay' 时整章由 ch8_start 以演出形式播完（小周视角，玩家隐藏），不进入自由行动。
 export default {
   id: 'ch8', no: '尾声', title: '晨光', sub: '2026 · 雪后 · 西安', scene: 'studio', variant: null,
   spawn: 'desk', time: 'dawn', weather: 'none', music: 'studio', battery: null, cat: false,
-  story, start: 'ch8_start', paint: 'full',
+  start: 'ch8_start', paint: 'full',
   setup(w) { Object.assign(w.shots, { 'log near': [[.42, 1.42, -.55], [.42, .8, -1.08], 40], 'small near': [[-1.06, 1.3, -1.02], [-1.08, .8, -1.36], 32] }); },
   actors: [{ id: 'xiaozhou', name: '小周', model: 'xiaozhou', at: 'door', pose: 'idle', if: 'flag.c8_zhou_in', wander: 0 }], // 只由剧情 @show 出场
   hotspots: [

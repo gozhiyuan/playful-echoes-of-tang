@@ -1,6 +1,6 @@
 // 剪辑表：把一部诗影变成 原诗版 / 讲解版 / 预告。只算时间，不碰画面；浏览器与离线渲染共用。
 // 段 seg：{a,b 成片时间, s0,s1 片内时间, cut:'cut'|'dip', title}；字幕 cap：{a,b,zh,en,py,kind}；卡片 card：{a,b,type,…}；声轨 track：{url,at,off,dur,gain,loop,fi,fo,bus:'bed'|'voice'}
-const A = 'assets/audio/';
+const A = 'audio/';
 export const MODES = { poem: '原诗版', explain: '讲解版', trailer: '预告' };
 export const slug = (id) => id.replace(/^[a-z]\d?_/, '');
 /** 句子切分（tools/audio/explain.py 里有同样的一份，改要一起改） */

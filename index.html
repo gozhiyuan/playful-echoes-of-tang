@@ -4,9 +4,28 @@
 <meta charset="utf-8">
 <title>梦回大唐 Echoes of Tang</title>
 <meta name="claude:search" content="一款原创历史穿越 RPG 网页游戏：现代古籍修复师跌进一卷空白的唐代手卷，在水墨淡彩的 3D 世界里与李白、杜甫、王维结伴，探索、斗诗、见证诗的诞生。含诗歌动画回放与个性化小说导出。Chinese Tang dynasty painterly ink RPG with poetry card duels and cinematic poems.">
+<meta name="description" content="别信诗里写的。去见他们。原创唐代穿越 RPG：与李白、杜甫、王维同行，探索、闯关、斗诗。">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#efe6d2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<style>html,body{margin:0;height:100%;background:#efe6d2;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}#app{position:fixed;inset:0;overflow:hidden}#gl{position:absolute;inset:0;width:100%;height:100%;display:block}#ui,#duel{position:absolute;inset:0;pointer-events:none}#duel>*{pointer-events:auto}#boot{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;color:#3a342c;font:18px/1.8 "Kaiti SC","STKaiti","KaiTi",serif;background:#efe6d2;z-index:9;text-align:center;padding:24px}#boot i{width:14px;height:14px;border-radius:50%;background:#2a2622;animation:b 1.8s infinite ease-in-out}@keyframes b{50%{transform:scale(3.4);opacity:.18}}</style>
+<!--preload-->
+<style>
+html,body{margin:0;height:100%;background:#efe6d2;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#app{position:fixed;inset:0;overflow:hidden}#gl{position:absolute;inset:0;width:100%;height:100%;display:block}#ui,#duel{position:absolute;inset:0;pointer-events:none}#duel>*{pointer-events:auto}
+/* 开场：先是淡墨底稿，读取到哪里，颜色就染到哪里 */
+#poster{position:absolute;inset:0;--p:0;pointer-events:none;overflow:hidden;background:#efe6d2}#poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#poster>i{position:absolute;inset:-4%;background:center/cover;filter:grayscale(.85) contrast(.7) brightness(1.3) sepia(.25) blur(14px);opacity:.6}
+#poster img{opacity:0;transition:opacity .9s}#poster.on .col{opacity:1}#poster.on .ink{filter:grayscale(1) contrast(.62) brightness(1.42) sepia(.28);opacity:.55}
+#poster .col{-webkit-mask:linear-gradient(98deg,#000 calc(var(--p)*132% - 32%),transparent calc(var(--p)*132%));mask:linear-gradient(98deg,#000 calc(var(--p)*132% - 32%),transparent calc(var(--p)*132%))}
+@font-face{font-family:"EOT Boot";src:url(data:font/woff2;base64,BOOTFONT) format("woff2")}
+#boot{position:fixed;inset:auto 0 max(7vh,30px);display:grid;justify-items:center;gap:10px;color:#3a342c;font:19px/1.6 "EOT Boot","Kaiti SC","STKaiti","KaiTi",serif;letter-spacing:.24em;z-index:9;text-align:center;padding:0 24px;pointer-events:none;text-shadow:0 0 12px #efe6d2,0 0 5px #efe6d2;transition:opacity .8s}
+#boot b{font-weight:400;font-size:min(15vh,17vw);line-height:1.1;letter-spacing:.06em;margin:0 0 3vh .06em;color:#231f1b;animation:ti 1.6s both cubic-bezier(.3,.1,.2,1)}@keyframes ti{from{opacity:0;filter:blur(9px)}}#boot.err b{display:none}
+#boot.up{opacity:0}#boot.err{inset:0;align-content:center;background:#efe6d2;letter-spacing:.06em;pointer-events:auto}
+#boot i{width:9px;height:9px;border-radius:50%;background:#2a2622;animation:b 2.2s infinite ease-in-out}@keyframes b{50%{transform:scale(2.4);opacity:.25}}
+@media (prefers-reduced-motion:reduce){#boot i,#boot b{animation:none}}
+</style>
 </head>
-<body><div id="app"></div><div id="boot"><i></i><span>研墨，铺纸……</span></div><script type="module" src="/src/main.js"></script></body>
+<body><div id="app"><!--poster--></div><div id="boot" role="status"><b>梦回大唐</b><i></i><span>研墨</span></div>
+<script>(function(){var P=document.getElementById('poster'),S=document.querySelector('#boot span'),v=0,g=.26,t0=performance.now(),own=0,CN='零一二三四五六七八九十';window.__boot=function(p,s){own=1;if(p>g)g=p;if(s&&S)S.textContent=s+(p>.42&&p<1?'　'+CN[Math.min(9,Math.round(p*10))]+'成':'')};(function f(){if(!P||!P.isConnected)return;var q=own?g:g*(1-Math.exp(-(performance.now()-t0)/3500));v+=(q-v)*.05;P.style.setProperty('--p',v.toFixed(4));requestAnimationFrame(f)})()})()</script>
+<noscript>需要打开 JavaScript 才能入画。</noscript>
+<script type="module" src="/src/main.js"></script></body>
 </html>

@@ -4,14 +4,14 @@ import { plan, srt } from './plan.js';
 import { makeCard } from './cards.js';
 import SCRIPTS from './scripts.js';
 import PINYIN from './pinyin.js';
-const json = (u) => fetch(u).then((r) => r.ok && r.headers.get('content-type')?.includes('json') ? r.json() : null).catch(() => null);
+import { json } from '../engine/asset.js';
 const io = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
-let man; const manifest = () => man ||= json('assets/audio/manifest.json');
+let man; const manifest = () => man ||= json('audio/manifest.json');
 export const hasScript = (id) => !!SCRIPTS[id];
 /** 只算剪辑表（时长、字幕），不开舞台 */
 export async function makePlan({ book, id, mode = 'poem', lang = 'zh' }) {
-  const poem = Object.values(book.poems).find((p) => p.cine === id) || null, script = SCRIPTS[id]; const tl = await json(`assets/audio/cine/${id}.json`); if (!tl) throw new Error('缺少时间轴 ' + id);
-  const narr = mode === 'explain' ? await json(`assets/audio/studio/${id}_${lang === 'en' ? 'en' : 'zh'}.json`) : null, M = await manifest(); const P = plan({ id, mode, lang, tl, poem, script, narr, py: PINYIN[id], music: M?.music?.[script?.music || 'title'] }); P.enLines = tl.en; P.poem = poem; P.py = PINYIN[id];
+  const poem = Object.values(book.poems).find((p) => p.cine === id) || null, script = SCRIPTS[id]; const tl = await json(`audio/cine/${id}.json`); if (!tl) throw new Error('缺少时间轴 ' + id);
+  const narr = mode === 'explain' ? await json(`audio/studio/${id}_${lang === 'en' ? 'en' : 'zh'}.json`) : null, M = await manifest(); const P = plan({ id, mode, lang, tl, poem, script, narr, py: PINYIN[id], music: M?.music?.[script?.music || 'title'] }); P.enLines = tl.en; P.poem = poem; P.py = PINYIN[id];
   P.srtCaps = P.caps || tl.lines.map((l, i) => ({ a: l.start, b: Math.min(l.end + 2.4, tl.lines[i + 1]?.start - .1 || 1e9), zh: poem?.lines[l.i], en: poem?.en[l.i], py: PINYIN[id]?.[l.i] })); P.srt = (m) => srt(P.srtCaps, m); return P;
 }
 export async function openEdit({ renderer, w, h, samples = 4, shadow = 2048, book, id, mode = 'poem', lang = 'zh', subs = 'both', subSize = 1, body }) {

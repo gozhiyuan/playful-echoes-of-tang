@@ -1,4 +1,3 @@
-import story from './ch4.story?raw';
 
 const DAY2 = 'flag.one_more_day && !flag.c4_extra_done';
 
@@ -6,7 +5,7 @@ export default {
   id: 'ch4', no: '第四章', title: '将进酒', sub: '天宝四载 · 秋 · 嵩山颍阳山居',
   scene: 'songshan', variant: null, spawn: 'start', time: 'day', weather: 'none', music: 'songshan', battery: 15,
   paint: 'blank',
-  story, start: 'ch4_start',
+  start: 'ch4_start',
 
   // 同一 id 从上到下取第一条满足者
   actors: [

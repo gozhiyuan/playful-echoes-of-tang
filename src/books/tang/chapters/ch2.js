@@ -1,8 +1,7 @@
-import story from './ch2.story?raw';
 export default {
   id: 'ch2', no: '第二章', title: '长安', sub: '天宝二年 · 上元夜 · 长安', scene: 'changan', variant: 'sheng',
   spawn: 'start', time: 'night', weather: 'none', music: 'changan', battery: 38,
-  story, start: 'ch2_start', paint: 'blank',
+  start: 'ch2_start', paint: 'blank',
   // 演出用的站位与机位
   setup(w) {
     const p = (n, x, z, d = 0, y = null) => w.point(n, x, z, d, y), sh = (o) => { w.shots = { ...w.shots, ...o }; };

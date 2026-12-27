@@ -1,6 +1,3 @@
-@font-face{font-family:'EOT Kai';src:url('/assets/fonts/eot-kai.woff2') format('woff2');font-display:swap}
-@font-face{font-family:'EOT Brush';src:url('/assets/fonts/eot-brush.woff2') format('woff2');font-display:swap}
-@font-face{font-family:'EOT Cursive';src:url('/assets/fonts/eot-cursive.woff2') format('woff2');font-display:swap}
 :root{--ink:#1b1917;--ink2:#4b443a;--ink3:#766b59;--paper:#ece3cf;--paper2:#e0d4b8;--silk:#6f6448;--cin:#a8321f;--gam:#b57a18;--azu:#2f5f80;--mal:#3c7a5e;
  --kai:'EOT Kai','LXGW WenKai','KaiTi','STKaiti','Kaiti SC',serif;--brush:'EOT Brush','EOT Kai','KaiTi','STKaiti',serif;--cursive:'EOT Cursive','EOT Brush','EOT Kai','KaiTi',serif;
  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);--ease:cubic-bezier(.2,.7,.2,1);--ink-ease:cubic-bezier(.5,.05,.2,1)}
@@ -247,7 +244,7 @@ body{position:fixed;inset:0}
 .t-seal{font-size:27px!important}
 .t-side p{writing-mode:vertical-rl;letter-spacing:.22em;font-size:16px;color:var(--ink2);white-space:nowrap}
 .t-menu{position:absolute;right:calc(13vw + var(--sar));bottom:calc(9vh + var(--sab));display:flex;flex-direction:row;gap:30px}
-.title .t-menu{opacity:0;transition:opacity 1s 2.2s,visibility .3s}.title.in .t-menu{opacity:1}
+.title .t-menu{opacity:0;transition:opacity .7s .9s,visibility .3s}.title.in .t-menu{opacity:1}
 .tm{position:relative;display:block;min-width:64px;min-height:52px;text-align:center!important;isolation:isolate}
 .tm b{display:block;font-family:var(--brush);font-size:31px;line-height:1.2;transition:color .25s}
 .tm small{display:block;font-size:13px;line-height:1.4;color:var(--ink3);letter-spacing:.05em;transition:color .25s}

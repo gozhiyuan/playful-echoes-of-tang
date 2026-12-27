@@ -5,7 +5,10 @@
  "main": "index.js",
  "scripts": {
   "dev": "vite",
-  "build": "vite build"
+  "build": "vite build",
+  "build:artifact": "vite build --mode artifact",
+  "serve": "node tools/serve_cf.mjs dist 8788",
+  "audit": "node tools/audit_build.mjs dist"
  },
  "keywords": [],
  "author": "",

@@ -1,10 +1,9 @@
-import story from './ch5.story?raw';
 
 export default {
   id: 'ch5', no: '第五章', title: '春望', sub: '至德二载 · 春 · 长安',
   scene: 'changan', variant: 'po', spawn: 'start', time: 'dawn', weather: 'ash', music: 'ruin', battery: 8,
   paint: 'full',
-  story, start: 'ch5_start',
+  start: 'ch5_start',
 
   // 同一 id 从上到下取第一条满足者
   actors: [

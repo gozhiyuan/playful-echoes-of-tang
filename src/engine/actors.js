@@ -3,16 +3,19 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as skClone } from 'three/addons/utils/SkeletonUtils.js';
 import { paintMat } from './paint.js';
+import { A, grab, gunzip, json } from './asset.js';
 const loader = new GLTFLoader(), cache = new Map();
 export const ANIMALS = ['cat', 'deer', 'horse', 'monkey', 'crow', 'crane', 'donkey'];
-const BASE = 'assets/models/';
-// 正式版的模型封成 JSON 文本（见 vite.config.js），任何静态托管都按普通数据发送
-const loadBytes = import.meta.env.PROD ? async (id) => { const r = await fetch(BASE + id + '.json'); if (!r.ok) throw new Error('model ' + id); const s = atob(await r.json()), u = new Uint8Array(s.length); for (let i = 0; i < u.length; i++) u[i] = s.charCodeAt(i); return loader.parseAsync(u.buffer, BASE); } : (id) => loader.loadAsync(BASE + id + '.glb');
+// 模型的三种来路：开发读 .glb；正式版读 gzip 过的 .bin；--mode artifact 封成 JSON 文本（有的托管只按普通数据发送）
+const loadBytes = !import.meta.env.PROD ? (id) => loader.loadAsync(A(`models/${id}.glb`)) : __MODEL_JSON__ ? async (id) => { const s = atob(await (await grab(`models/${id}.json`)).json()), u = new Uint8Array(s.length); for (let i = 0; i < u.length; i++) u[i] = s.charCodeAt(i); return loader.parseAsync(u.buffer, ''); } : async (id) => loader.parseAsync(await gunzip(await grab(`models/${id}.glb`, { priority: 'high' })), '');
+export const modelPath = (id) => `models/${base0(real(id))}.${__MODEL_JSON__ ? 'json' : 'glb'}`;
 // 小周：借主角另一副身形的现代装，毛衣改赭红、裤子改灰
 const real = (id) => id === 'xiaozhou' ? 'xiaozhou_' + (globalThis.__game?.state?.player?.body === 'f' ? 'm' : 'f') : id, base0 = (id) => id.replace(/^xiaozhou_/, 'player_');
 const redress = (map) => { const im = map.image, c = document.createElement('canvas'), w = c.width = im.width, h = c.height = im.height, x = c.getContext('2d'); x.drawImage(im, 0, 0); x.globalCompositeOperation = 'multiply'; x.fillStyle = '#c4765a'; x.fillRect(0, w / 2, w, w / 2); x.fillRect(w * .504, w * .252, w * .248, w * .25); x.globalCompositeOperation = 'saturation'; x.fillStyle = '#777'; x.fillRect(w * .752, w * .252, w * .12, w * .25); const t = new THREE.CanvasTexture(c); t.flipY = map.flipY; t.wrapS = map.wrapS; t.wrapT = map.wrapT; t.channel = map.channel; return t; };
-const fetchGLB = (id) => { if (!cache.has(id)) cache.set(id, loadBytes(base0(id)).then((g) => { g.scene.traverse((o) => { if (o.isMesh) { const c = o.geometry.attributes.color; if (c && !o.geometry.userData.srgb) { o.geometry.userData.srgb = 1; const k = new THREE.Color(), a = new Float32Array(c.count * 3); for (let i = 0; i < c.count; i++) { k.setRGB(c.getX(i), c.getY(i), c.getZ(i)).convertLinearToSRGB(); a[i * 3] = k.r; a[i * 3 + 1] = k.g; a[i * 3 + 2] = k.b; } o.geometry.setAttribute('color', new THREE.BufferAttribute(a, 3)); } const s = o.material; let map = s.map || null; if (map && id !== base0(id)) map = redress(map); if (map) { map.colorSpace = THREE.NoColorSpace; map.needsUpdate = true; } o.material = paintMat({ vertexColors: !!c, map, color: map || c ? 0xffffff : s.color.clone().convertLinearToSRGB(), side: THREE.DoubleSide, line: .35, wash: .45, soft: .35 }); o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; } }); return g; }).catch((e) => { console.warn('model missing', id); return null; })); return cache.get(id); };
-export const preload = (ids) => Promise.all([...new Set(ids.map(real))].map(fetchGLB));
+const fetchGLB = (id) => { if (!cache.has(id)) cache.set(id, loadBytes(base0(id)).then((g) => { g.scene.traverse((o) => { if (o.isMesh) { const c = o.geometry.attributes.color; if (c && !o.geometry.userData.srgb) { o.geometry.userData.srgb = 1; const k = new THREE.Color(), a = new Float32Array(c.count * 3); for (let i = 0; i < c.count; i++) { k.setRGB(c.getX(i), c.getY(i), c.getZ(i)).convertLinearToSRGB(); a[i * 3] = k.r; a[i * 3 + 1] = k.g; a[i * 3 + 2] = k.b; } o.geometry.setAttribute('color', new THREE.BufferAttribute(a, 3)); } const s = o.material; let map = s.map || null; if (map && id !== base0(id)) map = redress(map); if (map) { map.colorSpace = THREE.NoColorSpace; map.needsUpdate = true; } o.material = paintMat({ vertexColors: !!c, map, color: map || c ? 0xffffff : s.color.clone().convertLinearToSRGB(), side: THREE.DoubleSide, line: .35, wash: .45, soft: .35 }); o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; } }); return g; }).catch((e) => { console.warn('model missing', id, e.message); cache.delete(id); return null; })); return cache.get(id); };
+/** 换场景时放掉用不着的人物：显存里每人约 8 MB 贴图，手机上攒不得。再要时从浏览器缓存取 */
+export function evict(keep) { const K = new Set(['anims_human', ...keep.map(real)]); for (const [id, p] of [...cache]) if (!K.has(id)) { cache.delete(id); p.then((g) => g?.scene.traverse((o) => { if (!o.isMesh) return; o.geometry.dispose(); const m = o.material; if (m.map) { m.map.dispose(); m.map.source?.data?.close?.(); } m.dispose(); o.skeleton?.dispose(); })); } }
+export const preload = (ids, tick) => { const L = [...new Set(ids.map(real))]; let n = 0; return Promise.all(L.map((id) => fetchGLB(id).then((g) => { tick?.(++n / L.length); return g; }))); };
 export async function loadModel(id0) { const id = real(id0), g = await fetchGLB(id); if (g) { const root = skClone(g.scene); return { root, clips: g.animations, face: Face.of(root) }; } const m = new THREE.Mesh(new THREE.CapsuleGeometry(.25, id === 'cat' ? .1 : 1.1), paintMat({ color: '#b98' })); m.position.y = .8; m.castShadow = true; const r = new THREE.Group(); r.add(m); return { root: r, clips: [], missing: true }; }
 export async function loadProp(id) { const g = await fetchGLB('prop_' + id); return g ? g.scene.clone() : new THREE.Group(); }
 // 一次性动作（其余循环）。模型动作集缺某个动作时按 FALL 找最近的替身
@@ -40,7 +43,7 @@ export class Face {
     this.put(ui !== 3 && (shut || t < this.blink && gap < 160) ? 1 : ui, m);
   }
 }
-let MAN = null; const manifest = () => MAN || (MAN = fetch(BASE + 'manifest.json').then((r) => r.json()).catch(() => ({})));
+let MAN = null; const manifest = () => MAN || (MAN = json('models/manifest.json').then((m) => m || (MAN = null, {})));
 const HELD = { write: 'brush', drink: 'cup', drink_sit: 'cup', toast: 'cup', fish: 'fishrod', swordform: 'sword', draw: 'sword' };
 export class Actor {
   constructor(id, model) { this.id = id; this.model = model; this.g = new THREE.Group(); this.g.name = 'actor:' + id; this.yaw = 0; this.targetYaw = 0; this.pose = 'idle'; this.basePose = 'idle'; this.path = null; this.speed = 1.7; this.look = null; this.lookK = 0; this.vis = 1; }

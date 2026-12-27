@@ -1,8 +1,7 @@
-import story from './ch7.story?raw';
 export default {
   id: 'ch7', no: '第七章', title: '问月', sub: '宝应元年 · 冬 · 当涂',
   scene: 'caishi', variant: null, spawn: 'start', time: 'day', weather: 'none', music: 'caishi', battery: 1,
-  story, start: 'ch7_start', paint: 'full',
+  start: 'ch7_start', paint: 'full',
   actors: [
     // 月下长桌（隐藏真结局）
     { id: 'libai', name: '李白', model: 'libai_mid', at: 'banquet_a', pose: 'sit', if: 'flag.banquet', wander: 0 },

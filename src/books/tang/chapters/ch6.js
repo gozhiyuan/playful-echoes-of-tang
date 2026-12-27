@@ -1,8 +1,7 @@
-import story from './ch6.story?raw';
 export default {
   id: 'ch6', no: '第六章', title: '轻舟', sub: '乾元二年 · 春 · 白帝城',
   scene: 'gorge', variant: null, spawn: 'start', time: 'dawn', weather: 'none', music: 'gorge', battery: 4,
-  story, start: 'ch6_start', paint: 'full',
+  start: 'ch6_start', paint: 'full',
   actors: [
     { id: 'libai', name: '李白', model: 'libai_old', at: 'night_b', pose: 'lie', if: 'flag.c6_night && flag.c6_fire', talk: 'ch6_libai', wander: 0 },
     { id: 'libai', name: '李白', model: 'libai_old', at: 'night_b', pose: 'sit', if: 'flag.c6_night', talk: 'ch6_libai', wander: 0 },

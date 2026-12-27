@@ -1,5 +1,5 @@
 // 现代 · 西安 · 古籍修复室（雪夜 / 晨光）。房间 9×7m：北墙大窗，长案居中偏北，西墙书架，东墙纸墙（大墙板），南墙门。
-import { loadFonts, FONT } from '../../../engine/cinema.js';
+import { FONT } from '../../../engine/cinema.js'; import { fontSlices } from '../../../engine/fonts.js';
 const W2 = 4.5, D2 = 3.5, H = 3.3, TY = .8;                       // 半宽 半深 层高 案面高
 const SW = 2.0, SH = .43, SX = -.1, SZ = -1.42, PX = 2400, PY = 520, PEEL = .5;   // 手卷尺寸(米)/画布/揭裱区宽
 export default {
@@ -10,7 +10,7 @@ export default {
     day: { sun: [.4, .45, -.8], sunCol: '#fff4dc', shade: '#9aa0a8', mist: '#e8e6e0', top: '#a7c2d6', low: '#e9ecec', fog: [90, 500, 2, 0], stars: 0, moon: 0, disc: 0, cloud: .5 },
   },
   async build(w) {
-    await loadFonts();
+    await fontSlices('core', 'latin'); // 本章的字 loadScene 已经等齐
     const { N } = w, T = w.THREE, { box, cyl, ball, tube, part, mesh, merge, solidMat } = N, r = N.mulberry(12), R = (a, b) => a + r() * (b - a);
     w.navR = 6; w.hf = () => 0; w.shadowR = 7; w.cam.dist = 3.7; w.cam.pitch = .3;
     w.bounds((x, z) => Math.abs(x) < W2 - .15 && Math.abs(z) < D2 - .15);
