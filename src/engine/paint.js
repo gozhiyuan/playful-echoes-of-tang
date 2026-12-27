@@ -23,13 +23,13 @@ export function noiseTex() {
 }
 export const NSPOT = 8, NLAMP = 8;
 export const G = { // 全局 uniform（所有材质共享同一对象引用）
-  uTime: { value: 0 }, uNoise: { value: null }, uPaper: { value: V3('#efe6d2') }, uSpots: { value: Array.from({ length: NSPOT }, () => new THREE.Vector4(0, 0, 0, 0)) }, uPaint: { value: 1 },
+  uTime: { value: 0 }, uLive: { value: 0 }, uNoise: { value: null }, uPaper: { value: V3('#efe6d2') }, uSpots: { value: Array.from({ length: NSPOT }, () => new THREE.Vector4(0, 0, 0, 0)) }, uPaint: { value: 1 },
   uSunDir: { value: new THREE.Vector3(.5, .8, .3).normalize() }, uSunCol: { value: V3('#fff6e2') }, uShade: { value: V3('#7f8ea0') }, uMist: { value: V3('#e6dfcb') }, uFog: { value: new THREE.Vector4(40, 220, 6, .5) }, // near far 雾高 低雾强度
   uSkyTop: { value: V3('#a9bfc0') }, uSkyLow: { value: V3('#efe4cb') }, uStars: { value: 0 }, uMoon: { value: new THREE.Vector4(0, .5, -1, 0) }, uSunDisc: { value: 0 }, uCloud: { value: .5 },
   uLampP: { value: Array.from({ length: NLAMP }, () => new THREE.Vector4(0, -999, 0, 1)) }, uLampC: { value: Array.from({ length: NLAMP }, () => new THREE.Vector4(1, .7, .35, 0)) }, uWind: { value: 1 }, uRes: { value: new THREE.Vector2(1280, 720) }, uInk: { value: V3('#2a2622') },
 };
 export const PAINT_FNS = /* glsl */`
-uniform float uTime,uPaint;uniform sampler2D uNoise;uniform vec3 uPaper,uSunDir,uSunCol,uShade,uMist,uInk;uniform vec4 uSpots[${NSPOT}],uFog,uLampP[${NLAMP}],uLampC[${NLAMP}];
+uniform float uTime,uPaint,uLive;uniform sampler2D uNoise;uniform vec3 uPaper,uSunDir,uSunCol,uShade,uMist,uInk;uniform vec4 uSpots[${NSPOT}],uFog,uLampP[${NLAMP}],uLampC[${NLAMP}];
 float paintAt(vec3 p){float n=texture2D(uNoise,p.xz*.045+p.y*.03).r*.7+texture2D(uNoise,p.xz*.21+p.y*.13).r*.3;float m=uPaint*1.3;for(int i=0;i<${NSPOT};i++){float r=uSpots[i].w;if(r>0.){float d=distance(p,uSpots[i].xyz);m=max(m,(r-d)/(2.+r*.16)+.25);}}return clamp(m+(n-.5)*1.0,0.,1.);}
 vec3 mistMix(vec3 c,vec3 p,float vd){float n=texture2D(uNoise,p.xz*.006+vec2(uTime*.002,0.)).r;float f=smoothstep(uFog.x,uFog.y,vd*(.8+.4*n));float low=uFog.w*smoothstep(uFog.z*(.6+n),-2.,p.y)*smoothstep(12.,70.,vd);f=1.-(1.-f)*(1.-low);return mix(c,uMist,f);}
 vec3 unpainted(vec3 c,vec3 p,float shade){float pt=paintAt(p);float g=dot(c,vec3(.3,.55,.15));vec3 blank=uPaper*(.965+.035*shade)-vec3(.05)*smoothstep(.35,.0,g);float edge=smoothstep(.12,.5,pt)*(1.-smoothstep(.5,.95,pt));vec3 o=mix(blank,c,smoothstep(.3,.75,pt));o=mix(o,o*vec3(.62,.66,.70),edge*.55);return o;}
@@ -75,7 +75,7 @@ export function paintMat(o = {}) {
         vec3 col=mix(c*lit,pBase,uEmis);
         float vd=length(vViewPosition);
         col=mistMix(col,vWP,vd*(1.-.6*uEmis));
-        col=unpainted(col,vWP,sh);
+        {vec3 full=col;col=unpainted(col,vWP,sh);if(uSoft>.3)col=mix(col,full,uLive*.92);}
         outgoingLight=col;
         diffuseColor.a=mix(diffuseColor.a,diffuseColor.a,1.);
         #include <opaque_fragment>
@@ -126,7 +126,7 @@ export class Post {
     this.r = renderer; this.u = { tC: { value: null }, tD: { value: null }, uNF: { value: new THREE.Vector2(.2, 900) }, uPx: { value: new THREE.Vector2() }, uLine: { value: 1 }, uGrain: { value: 1 }, uVig: { value: 1 }, uFade: { value: new THREE.Vector4(.94, .9, .82, 0) }, uWarp: { value: 0 }, uSat: { value: 1.06 }, uCon: { value: 1.0 }, uDrunk: { value: 0 }, tB: { value: null }, uBloom: { value: .35 }, uAsp: { value: 1.7 }, ...uni() };
     this.scene = new THREE.Scene(); this.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
     this.mat = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: this.u, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: /* glsl */`
-      varying vec2 u;uniform sampler2D tC,tD,tB,uNoise;uniform float uBloom;uniform vec2 uNF,uPx;uniform float uLine,uGrain,uVig,uSat,uCon,uTime,uDrunk,uAsp;uniform vec4 uFade;uniform vec3 uPaper,uInk,uMist;
+      varying vec2 u;uniform sampler2D tC,tD,tB,uNoise;uniform float uBloom;uniform vec2 uNF,uPx;uniform float uLine,uGrain,uVig,uSat,uCon,uTime,uDrunk,uAsp;uniform vec4 uFade;uniform vec3 uPaper,uInk,uMist;uniform float uPaint;
       float L(vec2 p){float z=texture2D(tD,p).r*2.-1.;return 2.*uNF.x*uNF.y/(uNF.y+uNF.x-z*(uNF.y-uNF.x));}
       void main(){vec2 au=vec2(u.x*uAsp,u.y);vec4 n=texture2D(uNoise,au*1.6);
         vec2 p=u+(n.rg-.5)*uPx*1.6;
@@ -139,7 +139,7 @@ export class Post {
         float na=texture2D(tC,p+vec2(e.x,0.)).a,nb=texture2D(tC,p-vec2(e.x,0.)).a,ns=texture2D(tC,p+vec2(0.,e.y)).a,nt=texture2D(tC,p-vec2(0.,e.y)).a;
         float ne=smoothstep(.13,.4,abs(na-nb)+abs(ns-nt))*(1.-smoothstep(25.,70.,d));
         float ln=max(le,ne*.62)*uLine*(1.-smoothstep(60.,260.,d)*.92)*(.72+.5*n.r);
-        float isMist=1.-smoothstep(.02,.22,distance(c,uMist));ln*=1.-isMist*.75;
+        float isMist=1.-smoothstep(.02,.22,distance(c,uMist));ln*=1.-isMist*.75*uPaint;
         c=mix(c,uInk*.6+c*.22,clamp(ln,0.,1.)*.82);
         if(uBloom>0.){vec3 b=texture2D(tB,p).rgb;c+=b*uBloom*(1.-c*.55);}
         float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,uSat);c=(c-.5)*uCon+.5;

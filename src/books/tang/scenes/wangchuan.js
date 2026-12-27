@@ -42,9 +42,9 @@ export default {
     w.add(N.water({ w: 150, d: 110, x: -85, z: 8, y: 0, seg: 110, flow: [.12, .05], depth: (x, z) => x < -99 ? 2.5 : -height(x, z), deep: '#6f9a97', shallow: '#c2d2bd', lines: .55, rough: .5 }));
     w.add(F.streamWater(st, 3.4, wy, height, { flow: [-.45, .9], deep: '#6d9a90', shallow: '#bcd0b8' }));
     // ---------- 山 ----------
-    const M = (x, z, h, r, seed, o = {}) => w.add(N.mesh(N.peak({ h, r, seed, p: 1.55, fold: .3, seg: 64, rows: 34, foot: '#b9bd93', mid: '#7fa487', top: '#5e8a94', ...o }), N.rockMat(), { pos: [x, -3, z] }));
+    const pk = [], M = (x, z, h, r, seed, o = {}) => pk.push(N.peak({ h, r, seed, p: 1.55, fold: .3, seg: 64, rows: 34, foot: '#b9bd93', mid: '#7fa487', top: '#5e8a94', ...o }).toNonIndexed().translate(x, -3, z));
     M(66, -58, 42, 34, 11); M(16, -112, 50, 40, 12); M(-46, -98, 34, 34, 13); M(84, 12, 40, 34, 14); M(-96, -84, 50, 40, 15); M(48, 92, 30, 32, 16); M(-34, 104, 28, 34, 17, { p: 1.4 });
-    M(-138, -36, 34, 34, 18, { p: 1.35 }); M(-150, 38, 44, 44, 19, { p: 1.4 });
+    M(-138, -36, 34, 34, 18, { p: 1.35 }); M(-150, 38, 44, 44, 19, { p: 1.4 }); w.add(N.mesh(pk, N.rockMat(), { cast: false }));
     w.add(N.farHills({ layers: 5, r0: 165, r1: 430, h: 62, seed: 8, color: '#6b9093', sharp: .8 }));
     w.add(N.puffs({ n: 44, at: [-70, 8.5, 4], spread: [34, 1.6, 34], size: [8, 14], rise: .01, alpha: .3, life: 30, drift: [.4, .1], seed: 3 }));   // 湖上雾
     w.add(N.puffs({ n: 24, at: [10, 17, -86], spread: [70, 5, 14], size: [18, 36], rise: .03, alpha: .34, life: 28, drift: [.5, 0], seed: 6 }));       // 山腰云
@@ -62,22 +62,22 @@ export default {
     const plant = (geos, n, seed, R, f, o, r = .4, cell = 90, so) => geos.forEach((g, i) => { const pl = w.places(n, seed + i * 7, R, f, o); F.scatterC(w, g, N.foliageMat(), pl, so, cell); if (r) pl.forEach((q) => Math.hypot(q[0], q[2]) < 80 && w.circle(q[0], q[2], r * q[4], 5)); return pl; });
     const cc0 = F.camClear(w, 7, 1.7);
     // 竹
-    const bam = [1, 2, 3].map((s) => F.bamboo(s, { color: ['#9dbb80', '#8bb08a', '#b3bf7f'][s - 1] }));
-    plant(bam, 42, 31, 56, (x, z) => grove(x, z) * (cc0(x, z) && clear(x, z, 1.8) ? 1 : 0), { s: [.95, 1.4], gap: 1.25, keep: 2.2 }, .55, 60);
+    const bam = [1, 2].map((s) => F.bamboo(s, { color: ['#9dbb80', '#8bb08a', '#b3bf7f'][s - 1] }));
+    plant(bam, 56, 31, 56, (x, z) => grove(x, z) * (cc0(x, z) && clear(x, z, 1.8) ? 1 : 0), { s: [.95, 1.4], gap: 1.25, keep: 2.2 }, .55, 60);
     plant(bam.slice(0, 1), 26, 38, 74, (x, z) => clear(x, z, 3) && Math.hypot(x - 45, z + 18) < 13 && Math.hypot(x - 45, z + 18) > 2.4 ? .9 : 0, { s: [.9, 1.3], gap: 1.5, keep: 1.9 }, .5);
     // 深林
-    const tall = [1, 2, 3].map((s) => F.tallTree(s, { h: 15 + s * 1.6, color: ['#7f9f6c', '#a3a35d', '#6f9478'][s - 1], bark: ['#6b5a4c', '#5d5348', '#74624f'][s - 1], r0: .42 + s * .05, crown: .48 }));
-    plant(tall, 26, 51, 66, (x, z) => (inForest(x, z) && cc0(x, z) && clear(x, z, 2.2) && glade(x, z) > 5 ? .9 : 0), { s: [.8, 1.25], gap: 3.7, keep: 2.6 }, .62, 34);
+    const tall = [1, 2].map((s) => F.tallTree(s, { h: 15 + s * 1.6, color: ['#7f9f6c', '#a3a35d', '#6f9478'][s - 1], bark: ['#6b5a4c', '#5d5348', '#74624f'][s - 1], r0: .42 + s * .05, crown: .48 }));
+    plant(tall, 36, 51, 66, (x, z) => (inForest(x, z) && cc0(x, z) && clear(x, z, 2.2) && glade(x, z) > 5 ? .9 : 0), { s: [.8, 1.25], gap: 3.7, keep: 2.6 }, .62, 60);
     // 松、枫、杂木
     const pines = [1, 2].map((s) => N.tree('pine', s, { color: '#4f7f6c' })), maples = [1, 2].map((s) => N.tree('maple', s, { color: ['#c4603a', '#d39a45'][s - 1] })), leafs = [1, 2].map((s) => N.tree('leaf', s, { color: ['#9db077', '#c2b064'][s - 1] }));
     const cc = F.camClear(w), open = (x, z) => cc(x, z) && clear(x, z, 3.2) && !grove(x, z) && Math.hypot(x - 31.5, z - 5.6) > 13 && !inForest(x, z) && slope(x, z) < 2.6;
-    plant(pines, 24, 41, 84, (x, z) => open(x, z) ? (z > 34 ? .5 : x > 44 || z < -55 ? .6 : .06) : 0, { s: [.8, 1.5], gap: 5, keep: 5 });
+    plant(pines, 18, 41, 84, (x, z) => open(x, z) ? (z > 34 ? .5 : x > 44 || z < -55 ? .6 : .06) : 0, { s: [.8, 1.5], gap: 5, keep: 5 }, .4, 400);
     plant(maples, 9, 61, 70, (x, z) => open(x, z) && z < 50 ? .3 * smooth(.45, .6, fbm(x * .06, z * .06 + 4, 2)) : 0, { s: [.75, 1.1], gap: 7, keep: 4.5 }, .4, 400);
     plant(leafs, 14, 71, 76, (x, z) => open(x, z) ? .25 : 0, { s: [.8, 1.25], gap: 5.5, keep: 5 }, .4, 400);
     // ---------- 地被 ----------
     const T1 = [F.turf(1, { color: '#cfd9a6', color2: '#bccf9f' }), F.turf(2, { color: '#d9d3a0', color2: '#c4d3a2', h: .5, flower: '#f2ead2' })];
     const drift = (x, z) => smooth(.42, .62, fbm(x * .13 + 3, z * .13, 3));
-    T1.forEach((g, i) => F.meadow(w, g, w.places(1700 - i * 700, 90 + i, 62, (x, z) => land(x, z) && slope(x, z) < 1.8 && pathD(x, z) > 1.1 ? .06 + .94 * drift(x + i * 30, z) * (inForest(x, z) ? .3 : 1) : 0, { s: [.7, 1.35], keep: .8, sink: .1 }), { ink: .22, cell: 110 }));
+    T1.forEach((g, i) => F.meadow(w, g, w.places(1400 - i * 600, 90 + i, 62, (x, z) => land(x, z) && slope(x, z) < 1.8 && pathD(x, z) > 1.1 ? .06 + .94 * drift(x + i * 30, z) * (inForest(x, z) ? .3 : 1) : 0, { s: [.7, 1.35], keep: .8, sink: .1 }), { ink: .22, cell: 110 }));
     const fernG = F.fern(1, '#a9c078', 1); w.scatter(fernG, N.foliageMat(), w.places(330, 95, 60, (x, z) => (inForest(x, z) || grove(x, z) > .3) && land(x, z) && pathD(x, z) > 1.3 ? smooth(.4, .6, fbm(x * .2, z * .2 + 8, 2)) : 0, { s: [.6, 1.3], keep: 1.3, sink: .03 }), { cast: false });
     const rd = F.reeds(1), shore = (x, z) => { const e = elli(x, z); return e > .955 && e < 1.05 && x > -80; };
     w.scatter(rd, N.foliageMat(), w.places(150, 96, 84, (x, z) => shore(x, z) && Math.hypot(x + 19, z + 3) > 6.5 ? .1 + .9 * smooth(.45, .6, fbm(x * .08 + 5, z * .08, 2)) : 0, { s: [.75, 1.25], keep: 2.2, sink: .1 }), { cast: false });
@@ -96,7 +96,7 @@ export default {
     // 竹里馆：一间茅屋，屋里几乎什么也没有；琴在竹下，两只杯子
     { const k = new A.Kit(w), deg = -62, a = deg * Math.PI / 180, hx = 36.4, hz = 3, at = (lx, lz) => [hx + lx * Math.cos(a) + lz * Math.sin(a), hz - lx * Math.sin(a) + lz * Math.cos(a)], fy = height(hx, hz) + .28;
       k.put(A.pc({ s: [N.box(7, .5, 5.6, { color: '#a9a08a', pos: [0, .03, 0], jitter: .2 }), N.box(6.6, .06, 5.2, { color: '#b08c62', pos: [0, .28, 0], jitter: .25 }), N.box(2.2, .16, .6, { color: '#b9b2a0', pos: [0, .08, 3.05] })], deck: [{ x: 0, z: 0, w: 7, d: 5.6, y: .3 }, { x: 0, z: 3.05, w: 2.4, d: .7, y: .16 }] }), hx, hz, deg);
-      k.put(A.hut({ w: 5.8, d: 4.4, h: 2.55, open: true, seed: 3 }), hx, hz, deg, { y: fy }); const put = (q, lx, lz, d = 0, dy = 0, o = {}) => { const [x, z] = at(lx, lz); k.put(q, x, z, deg + d, { y: fy + dy, ...o }); };
+      k.put(A.hut({ w: 5.8, d: 4.4, h: 2.55, open: true, seed: 3 }), hx, hz, deg, { y: fy }); w.ceils = [{ x: hx, z: hz, hw: 3.8, hd: 3.2, deg, y: fy + 2.0 }]; const put = (q, lx, lz, d = 0, dy = 0, o = {}) => { const [x, z] = at(lx, lz); k.put(q, x, z, deg + d, { y: fy + dy, ...o }); };
       put(A.bed({ w: 1.2, l: 2, quilt: '#b7ad92' }), -1.9, -.9); put(A.table({ w: 1.3, d: .55 }), 1.1, -.4); put(A.scrolls(4, 2), 1.4, -.4, 90, .36); put(A.incense({ s: .8 }), .7, -.4, 0, .37); put(A.mat(), 1.1, -1.2); put(A.bookshelf({ w: 1.1, h: 1.5, scrolls: .3 }), 2.2, -1.75);
       k.put(A.qintable(), 30.12, 6.88, 82); k.put(A.mat({ color: '#c2b07a', edge: '#6e7a5a' }), 29.4, 6.9, 82); k.put(A.mat({ color: '#c2b07a', edge: '#6e7a5a' }), 30.6, 9.2, 205); k.put(A.brazier({ s: .7 }), 28.7, 8.9); for (const [x, z] of [[29.7, 8.5], [29.95, 8.62]]) k.put([N.cyl(.05, .035, .08, { color: '#dfe3d6', pos: [0, .04, 0] }, 8)], x, z);
       k.put(A.fence({ l: 5, seed: 2 }), 25.4, 2.4, 70); k.put(A.fence({ l: 4, seed: 5 }), 26.6, 13, 20); k.put(A.stonelantern(), 27, 11.4); k.put(A.jar({ s: .9 }), ...at(-2.9, 2.5)); k.put(A.logs(7, { l: 1 }), ...at(3.9, .6), deg + 90);

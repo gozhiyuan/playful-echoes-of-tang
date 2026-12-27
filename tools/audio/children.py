@@ -36,7 +36,7 @@ def giggles(d):
     for _ in range(4):                        # chairs, a book closing
         L=int(.08*SR);i=int(r.uniform(.2,d-.3)*SR);x[i:i+L]+=(filt(r.standard_normal(L),150,1800)*np.exp(-np.arange(L)/SR/.015)*.35)[:,None]
     return x
-kids=[(v,r.uniform(3.2,5.6) if i%2 else r.uniform(4.2,6.6),r.uniform(-.045,.07),r.uniform(-.7,.7),r.uniform(.5,1)) for i,v in enumerate(V)]
+kids=[(v,r.uniform(3.2,5.6) if i%2 else r.uniform(4.2,6.6),r.uniform(-.03,.045),r.uniform(-.7,.7),r.uniform(.5,1)) for i,v in enumerate(V)]
 sy=[]
 for i,l in enumerate(LN):
     vs=[clean(tts.say(l+'.',v,SP[i])) for v,*_ in kids];D=np.median([len(x) for x in vs]);row=[]
@@ -48,11 +48,11 @@ gap=[.45,.7,.42,.55,.42,.0];t=.55;m=np.zeros((int(20*SR),2));mark=[]
 for (row,D),gp in zip(sy,gap):
     mark.append(t)
     for x,off,pan in row:
-        y=resample_poly(x,147,80);i=int((t+off+r.normal(0,.018))*SR);m[i:i+len(y),0]+=y*(1-pan)*.7;m[i:i+len(y),1]+=y*(1+pan)*.7
+        y=resample_poly(x,147,80);i=int((t+off+r.normal(0,.012))*SR);m[i:i+len(y),0]+=y*(1-pan)*.7;m[i:i+len(y),1]+=y*(1+pan)*.7
     t+=D+gp
-E=t+2.6
-g=giggles(2.5);i=int((t+.05)*SR);m[i:i+len(g)]+=g*.5
-m=m[:int(E*SR)];m=m+oaconvolve(m,ir('room'),axes=0)[:len(m)]*.5+filt(r.standard_normal(m.shape),120,900,axis=0)*.004
+E=t+2.2
+g=giggles(2.5);i=int((t+.05)*SR);m[i:i+len(g)]+=g*.16
+m=m[:int(E*SR)];m=m+oaconvolve(m,ir('room'),axes=0)[:len(m)]*.32+filt(r.standard_normal(m.shape),120,900,axis=0)*.004
 x=m.mean(1);x=filt(filt(x,420),None,4300);x=peak(x,1700,5,1.2);x=np.tanh(x/np.sqrt((x**2).mean())*.35)/1.4      # phone speaker
 x=x+.0025*filt(r.standard_normal(len(x)),400,4000);x=np.round(x*900)/900;x=fade(x,.03,.8);x=x*db(-17-lufs(x));x=limit(x,.85)
 # cut points: inside line 5, after "举头"; b resumes at "望明月"

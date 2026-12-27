@@ -57,13 +57,13 @@ export class FX {
       gl_FragColor=o;}`, { P: { value: P }, Q: { value: Q }, asp: { value: w / h }, uMi: { value: mist }, uCun: { value: cun }, uMoss: { value: moss }, uRo: { value: rough }, uVe: { value: vert } }, w, h);
   }
   /** 水墨图层：颜料与墨分离，可从白描→设色→夜色。u: uInkC uHi uLo uLit uSha uPig(设色) uK(墨量) uFogC uFog uA uRev(晕开 0..1.2) uRc(晕开中心 uv) */
-  layer(tex, { w, h, pos = [0, 0, 0], order = 0, parent, flip = false, ink = '#26221f', hi = '#4d7f92', lo = '#c7ab7c', lit = '#fff6e2', sha = '#97a1a8', paper = '#efe6d2', fogC = '#efe6d2', fog = 0, pig = 1, k = 1, rev = 2, rc = [.5, .8], a = 1 }) {
-    const u = { t: { value: tex }, uInkC: { value: C(ink) }, uHi: { value: C(hi) }, uLo: { value: C(lo) }, uLit: { value: C(lit) }, uSha: { value: C(sha) }, uPa: { value: C(paper) }, uFogC: { value: C(fogC) }, uFg: { value: fog }, uPig: { value: pig }, uK: { value: k }, uRev: { value: rev }, uRc: { value: new THREE.Vector2(...rc) }, uA: { value: a }, uAs: { value: w / h }, uFx: { value: flip ? -1 : 1 }, uRim: { value: 0 }, uRimC: { value: C('#ffffff') } };
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), rawMat({ transparent: true, side: THREE.DoubleSide, uniforms: u, vert: STDVERT, frag: FB + /* glsl */`uniform sampler2D t;uniform vec3 uInkC,uHi,uLo,uLit,uSha,uPa,uFogC,uRimC;uniform float uFg,uPig,uK,uRev,uA,uAs,uFx,uRim;uniform vec2 uRc;
+  layer(tex, { w, h, pos = [0, 0, 0], order = 0, parent, flip = false, ink = '#26221f', hi = '#4d7f92', lo = '#c7ab7c', lit = '#fff6e2', sha = '#97a1a8', paper = '#efe6d2', fogC = '#efe6d2', fog = 0, pig = 1, k = 1, rev = 2, rc = [.5, .8], a = 1, pv = 3 }) {
+    const u = { t: { value: tex }, uInkC: { value: C(ink) }, uHi: { value: C(hi) }, uLo: { value: C(lo) }, uLit: { value: C(lit) }, uSha: { value: C(sha) }, uPa: { value: C(paper) }, uFogC: { value: C(fogC) }, uFg: { value: fog }, uPig: { value: pig }, uK: { value: k }, uRev: { value: rev }, uRc: { value: new THREE.Vector2(...rc) }, uPv: { value: pv }, uA: { value: a }, uAs: { value: w / h }, uFx: { value: flip ? -1 : 1 }, uRim: { value: 0 }, uRimC: { value: C('#ffffff') } };
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), rawMat({ transparent: true, side: THREE.DoubleSide, uniforms: u, vert: STDVERT, frag: FB + /* glsl */`uniform sampler2D t;uniform vec3 uInkC,uHi,uLo,uLit,uSha,uPa,uFogC,uRimC;uniform float uFg,uPig,uK,uRev,uA,uAs,uFx,uRim,uPv;uniform vec2 uRc;
       void main(){vec2 q=vec2(uFx>0.?vUv.x:1.-vUv.x,vUv.y);vec4 m=texture2D(t,q);if(m.a<.004)discard;
         vec2 w=vUv*vec2(uAs,1.);float n=fb(w*.55);float n2=fb(w*2.3+.2);
         float d=distance(w,uRc*vec2(uAs,1.))/uAs;float r=uRev*1.5-d-(n-.5)*.55;float rv=smoothstep(0.,.10,r);float wet=smoothstep(0.,.05,r)*smoothstep(.22,.06,r);
-        vec3 pg=mix(uLo,uHi,smoothstep(.15,.85,m.g+(n2-.5)*.5));pg=mix(pg,pg*.8+uPa*.2,n);vec3 c=mix(uPa*.985,pg,uPig*(.62+.38*m.g));
+        vec3 pg=mix(uLo,uHi,smoothstep(.15,.85,m.g+(n2-.5)*.5));pg=mix(pg,pg*.8+uPa*.2,n);float pr=uPv*1.5-d-(n-.5)*.6;float pk=smoothstep(0.,.16,pr);vec3 c=mix(uPa*.985,pg,uPig*pk*(.62+.38*m.g)+uPig*smoothstep(0.,.05,pr)*smoothstep(.2,.05,pr)*.25);
         c*=mix(uSha,uLit,smoothstep(.2,.8,m.b)*.8+.2*n2);
         c=mix(c,uInkC,clamp(m.r*uK*(.82+.4*n2)+wet*.35,0.,1.));
         c+=uRimC*uRim*smoothstep(.55,1.,m.b)*m.g*(1.-m.r);
@@ -111,6 +111,19 @@ export class FX {
   tint(actor, mat) { actor.g.traverse((o) => { if (o.isMesh) { o.material = mat; o.castShadow = false; o.receiveShadow = false; } }); return actor; }
   /** 每帧把蒙皮网格顶点采样为世界坐标，写入点云属性 aP（影子化墨点用） */
   sampler(actor, n, seed = 4) { const ms = []; actor.g.traverse((o) => { if (o.isMesh) ms.push(o); }); const r = mulberry(seed), tot = ms.reduce((a, m) => a + m.geometry.attributes.position.count, 0), pk = []; for (let i = 0; i < n; i++) { let k = (r() * tot) | 0; for (const m of ms) { const c = m.geometry.attributes.position.count; if (k < c) { pk.push([m, k]); break; } k -= c; } } const v = new THREE.Vector3(); return (attr) => { actor.g.updateMatrixWorld(true); for (let i = 0; i < n; i++) { const [m, k] = pk[i]; m.getVertexPosition(k, v); v.applyMatrix4(m.matrixWorld); attr.setXYZ(i, v.x, v.y, v.z); } attr.needsUpdate = true; }; }
+  /** 沿控制点 [[x,y,z,w]...] 的带状几何（朝向 eye），uv.y=路程 0..1 */
+  ribbon(K, { n = 200, nx = 8, eye = [0, 5, 20], flat = false } = {}) {
+    const m = K.length - 3, sp = (s) => { const f = Math.min(.9999, Math.max(0, s)) * m, i = f | 0, u = f - i, o = []; for (let k = 0; k < 4; k++) { const a = K[i][k], b = K[i + 1][k], c = K[i + 2][k], d = K[i + 3][k]; o.push(.5 * (2 * b + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (3 * b - a - 3 * c + d) * u * u * u)); } return o; };
+    const P = [], S0 = [], W = [], E = new THREE.Vector3(...eye); for (let j = 0; j <= n; j++) { const s = j / n, p = sp(s), a = sp(s - .01), b = sp(s + .01), t = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize(), c = new THREE.Vector3(p[0], p[1], p[2]); const d = flat ? new THREE.Vector3(-t.z, 0, t.x) : t.clone().cross(E.clone().sub(c)); d.normalize(); if (d.x < 0) d.negate(); P.push(c); S0.push(d); W.push(p[3]); }
+    const pos = [], uv = [], idx = []; for (let j = 0; j <= n; j++) { const d = new THREE.Vector3(); for (let q = -8; q <= 8; q++) d.add(S0[Math.max(0, Math.min(n, j + q))]); d.normalize(); for (let i = 0; i <= nx; i++) { const u = i / nx - .5; pos.push(P[j].x + d.x * u * W[j], P[j].y + d.y * u * W[j], P[j].z + d.z * u * W[j]); uv.push(i / nx, j / n); } } for (let j = 0; j < n; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i, b = a + nx + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); return g;
+  }
+  /** 把若干 [模型, 动作, 时刻, 朝向] 拍成一行剪影图集（alpha=形体，rgb=白） */
+  async crowdAtlas(list, px = 128) {
+    const n = list.length, rt = this.keep(new THREE.WebGLRenderTarget(px * n, px * 2, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter })), r = this.S.r, sc = new THREE.Scene(), cam = new THREE.OrthographicCamera(-.6, .6, 2.3, -.1, .1, 20), mat = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide }), o = r.getRenderTarget(), ac = r.autoClear, cc = r.getClearAlpha(); r.setRenderTarget(rt); r.setClearAlpha(0); r.clear(); r.autoClear = false;
+    for (let i = 0; i < n; i++) { const [m, pose, t, yaw] = list[i], a = await this.S.actor(m, pose); this.S.actors.pop(); this.S.scene.remove(a.g); a.g.traverse((q) => { if (q.isMesh) q.material = mat; }); const c = a.clips[pose] || Object.values(a.clips)[0]; if (c) { a.mixer.stopAllAction(); const k = a.mixer.clipAction(c); k.reset(); k.setEffectiveWeight(1); k.play(); a.mixer.setTime(t % c.duration); } a.g.rotation.y = yaw; sc.add(a.g); a.g.updateMatrixWorld(true); cam.position.set(0, 0, 6); cam.updateMatrixWorld(); rt.viewport.set(px * i, 0, px, px * 2); rt.scissor.copy(rt.viewport); r.setRenderTarget(rt); r.render(sc, cam); sc.remove(a.g); }
+    rt.viewport.set(0, 0, px * n, px * 2); r.setRenderTarget(o); r.autoClear = ac; r.setClearAlpha(cc); mat.dispose(); return rt.texture;
+  }
   /** Canvas2D 画的贴图（剪影、道具） */
   canvas(w, h, draw) { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; draw(cv.getContext('2d'), w, h); const t = this.keep(new THREE.CanvasTexture(cv)); t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; t.minFilter = THREE.LinearMipmapLinearFilter; return t; }
 }

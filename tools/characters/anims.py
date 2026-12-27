@@ -1,7 +1,7 @@
 """Shared human clips: authored as IK targets + body curves, cloth/hair solved with damped pendulums, baked to rotations."""
 from body import *
 from scipy.spatial.transform import Rotation as Ro
-FPS=16
+FPS=15
 def E(x=0,y=0,z=0): return Ro.from_euler('YXZ',[np.radians(y),np.radians(x),np.radians(z)]).as_matrix()   # x+ = nod forward, y+ = turn to own left, z
 def V(*a): return np.array(a,float)
 def frame(f,p): f=nrm(f); p=nrm(p-f*(p@f)); return np.stack([f,p,np.cross(f,p)],1)
@@ -86,7 +86,7 @@ def bake(fn,dur,loop=True):
                 for sd in 'LR':
                     k=X[f'shin_{sd}']-X[f'thigh_{sd}']; ft=X[f'foot_{sd}']-X[f'thigh_{sd}']; q=Hp.T@k; q2=Hp.T@ft; o[sd]=(np.degrees(np.arctan2(q[2],-q[1])),np.degrees(np.arctan2(q2[2],-q2[1])),X[f'foot_{sd}'][1]-.075)
                 f1=max(o['L'][0],o['R'][0],0);f2=max(o['L'][1],o['R'][1],0);b1=max(-o['L'][1],-o['R'][1],0)
-                tg={'F':(-f1*.62,-f2*.85),'B':(b1*.55,b1*1.0),'L':(-o['L'][0]*.40,-o['L'][1]*.55),'R':(-o['R'][0]*.40,-o['R'][1]*.55)}
+                tg={'F':(-f1*.86,-f2*.95),'B':(b1*.55,b1*1.0),'L':(-o['L'][0]*.55,-o['L'][1]*.60),'R':(-o['R'][0]*.55,-o['R'][1]*.60)}
                 for d,(a1,a2) in tg.items():
                     a1=spring('k1'+d,V(np.sin(np.radians(a1)),np.cos(np.radians(a1)),0),150,20);a2=spring('k2'+d,V(np.sin(np.radians(a2)),np.cos(np.radians(a2)),0),70,10); x1=np.degrees(np.arctan2(a1[0],a1[1]));x2=np.degrees(np.arctan2(a2[0],a2[1]))
                     br=.9*S(i/n,1,{'F':0,'L':.2,'B':.45,'R':.7}[d]); z={'L':2,'R':-2}.get(d,0); zz=np.clip(-(Hp.T@v)[0]*10,-9,9); base=E() if P.grav else Hp
@@ -109,7 +109,7 @@ def sitpose(p,lean=4):
     """cross-legged; robe settles into a round mound"""
     p.hips=V(0,SIT_HIP,-.05); p.r['hips']=E(-6); p.r['spine']=E(lean+3); p.r['chest']=E(3)
     p.foot={'L':(V(-.13,.055,.17),0,0),'R':(V(.12,.060,.24),0,0)}; p.knee={'L':V(1,.10,.35),'R':V(-1,.10,.35)}; p.legsfk={'L':E(10,-70,-70),'R':E(10,70,70)}
-    p.sk=dict(F=(E(-76),E(-34)),B=(E(58),E(30)),L=(E(-14,0,72),E(-6,0,34)),R=(E(-14,0,-72),E(-6,0,-34))); p.sks=.80
+    p.sk=dict(F=(E(-75),E(-36)),B=(E(50),E(38)),L=(E(-16,0,66),E(-8,0,44)),R=(E(-16,0,-66),E(-8,0,-44))); p.sks=.80
 C={}
 def clip(dur):
     def d(f): C[f.__name__]=(f,dur); return f
@@ -130,19 +130,19 @@ def gait(t,step,lift,bob,lean,hip,pit=1.,run=0):
         else: k=(u-st)/(1-st); e=k*k*(3-2*k); z=step*(-1+2*e); yy=lift*np.sin(PI*k)**.9+.05*(1-k)**2; pi=lerp(42,-14,e)*pit
         p.foot[sd]=(V(m*(.075-.02*run),.075+yy,-.012+z),pi,0); p.knee[sd]=V(m*.10,0,1)
     return p
-@clip(1.125)
+@clip(1.0)
 def walk(t):
-    p=gait(t,.255,.060,.010,3,.842); 
-    for sd,m,o in (('L',1,.0),('R',-1,.5)): a=-np.cos(2*PI*(t+o)); p.h(sd,(m*(.205-.02*max(a,0)),.850+.030*abs(a)+.02*max(a,0),.055+.135*a),(m*.55,-.1,-1),8,14)
+    p=gait(t,.270,.060,.012,3,.838); 
+    for sd,m,o in (('L',1,.0),('R',-1,.5)): a=-np.cos(2*PI*(t+o)); p.h(sd,(m*(.205-.02*max(a,0)),.850+.030*abs(a)+.02*max(a,0),.055+.135*a),(m*.38,-.1,-1),8,14)
     blink(p,t,.4,w=.03) if 0 else None; return p
-@clip(1.125)
+@clip(1.0)
 def walk_robe(t):
-    p=gait(t,.235,.052,.009,2,.844); b=S(t,2)
+    p=gait(t,.255,.052,.010,2,.841); b=S(t,2)
     p.h('L',(.062,1.030+.005*b,.215+.008*S(t)),(.85,-.55,-.15),18,18); p.h('R',(-.225,.86+.02*S(t,1,.25),.06-.13*np.cos(2*PI*(t+.5))),(-.6,-.1,-1),8,14); return p
-@clip(.75)
+@clip(.7334)
 def run(t):
     p=gait(t,.36,.20,.026,15,.825,1.2,1)
-    for sd,m,o in (('L',1,.0),('R',-1,.5)): a=-np.cos(2*PI*(t+o)); p.h(sd,(m*(.20-.05*max(a,0)),.99+.09*a,.09+.17*a),(m*.6,-.25,-1),18,20)
+    for sd,m,o in (('L',1,.0),('R',-1,.5)): a=-np.cos(2*PI*(t+o)); p.h(sd,(m*(.185-.07*max(a,0)),1.035+.10*a,.125+.165*a),(m*.28,-.45,-1),25,18)
     return p
 @clip(4.)
 def sit(t):
@@ -198,14 +198,14 @@ def liebase(p):
 def lie(t):   # on the back, one hand behind the head, one knee up, watching the sky
     p=Pose(); liebase(p); w=S(t); p.r['spine']=E(5);p.r['chest']=E(6-1.2*w); p.r['neck']=E(12);p.r['head']=E(8+.8*w,6*S(t,1,.2)); p.hairpin=1
     X=V(0,0,0); p.foot={'L':(V(.10,.07,.50),0,0),'R':(V(-.10,.06,.77),-80,0)}; p.knee={'L':V(.25,1,0),'R':V(-.1,1,.0)}; p.legsfk={'L':E(-4),'R':E(-72,-14)}
-    p.h('R',(-.075,1.50,-.115),(-1,.5,-.55),80,-25); p.h('L',(.055,1.03,.155+.006*w),(1,-.35,.05),20,18); p.sk=dict(F=(E(-13),E(24+1*w)),B=(E(4),E(2)),L=(E(-12,0,5),E(3,0,5)),R=(E(2,0,-4),E(2,0,-4))); blink(p,t,.25,.55,.86,w=.018); return p
+    p.h('R',(-.075,1.50,-.115),(-1,.5,-.55),80,-25); p.h('L',(.055,1.03,.155+.006*w),(1,-.35,.05),20,18); p.sk=dict(F=(E(-10),E(40+1*w)),B=(E(4),E(2)),L=(E(-6,0,9),E(16,0,14)),R=(E(4,0,-7),E(14,0,-12))); blink(p,t,.25,.55,.86,w=.018); return p
 @clip(5.)
 def sleep(t):  # on the right side, knees drawn, cheek on hand
     p=Pose(); w=S(t); p.hips=V(0,.155,0); p.grav=0.; p.hairpin=1; p.r['hips']=E(0,0,0); 
     Rb=E(-90)@E(0,-78); p.r['hips']=Rb; p.r['spine']=E(12);p.r['chest']=E(10-1.6*w); p.r['neck']=E(10,0,-9); p.r['head']=E(10+.6*w,0,-7); p.lid=1.
     # feet in world: body axis = +(-Z) for head ; forward of body → -x or +x
     fwd=Rb@V(0,0,1); dn=Rb@V(0,-1,0); hp=p.hips; p.foot={'L':(hp+dn*.50+fwd*.10+V(0,.03,0),0,0),'R':(hp+dn*.52+fwd*.04+V(0,-.085,0),0,0)}; p.knee={'L':fwd,'R':fwd}; p.legsfk={'L':Rb@E(20),'R':Rb@E(20)}
-    p.h('R',(-.050,1.375,.165),(-.3,-1,.5),70,0); p.h('L',(-.03,1.09,.20),(1,-.6,.2),20,20); p.sk=dict(F=(E(-46),E(18)),B=(E(-20),E(24)),L=(E(-30,0,2),E(22,0,-2)),R=(E(-30),E(22))); return p
+    p.h('R',(-.050,1.375,.165),(-.3,-1,.5),70,0); p.h('L',(-.03,1.09,.20),(1,-.6,.2),20,20); p.sk=dict(F=(E(-46),E(18)),B=(E(-20),E(24)),L=(E(-30,0,-3),E(22,0,-30)),R=(E(-30),E(22,0,-8))); return p
 @clip(1.5)
 def cheer(t):
     p=Pose(); j=max(0,S(t)); c=max(0,-S(t)); p.hips=V(0,.855-.05*c+.055*j,0); p.r['chest']=E(-7+4*c);p.r['spine']=E(-3+5*c);p.r['head']=E(-9+5*c,0,5*S(t,1,.25))

@@ -79,28 +79,39 @@ export function layout(ms, F) {
 
   // ---- 正文流 ----
   let R = F.rows; let row = 0, chap = null, floats = []; const body = () => { page('text', { chap }); row = 0; };
-  const flushFloats = () => { const f = floats; floats = []; f.forEach((x) => x()); if (f.length && !f[f.length - 1].flow) pg = null; return f.length && f[f.length - 1].flow; };
+  const flushFloats = (end) => { const f = floats; floats = []; if (end && f.length && f[f.length - 1].alone) { const q = f.pop(); f.push(q.alone); } f.forEach((x) => x()); if (f.length && !f[f.length - 1].flow) pg = null; return f.length && f[f.length - 1].flow; };
   const turn = (n) => { if (!flushFloats() || row + n > R) body(); };
   const need = (n) => { if (!pg || pg.kind !== 'text' || pg.chap !== chap) { body(); return; } if (row + n > R) turn(n); };
   const Y = () => top + row * lh + (lh - fs) / 2 + by(fs);
   const flowPara = (b) => { const L = breakLines(b.text, F.em, { ind: 2 }); L.forEach((g, i) => { need(L.length > 1 && i === 0 && row === R - 1 && L.length === 2 ? 2 : 1); T(g, mx, Y(), fs); row++; }); };
   const flowQuote = (b, next) => { const s = fs * 1.28, em = Math.floor((F.ms - fs * 4.2) / s), G = b.lines.map((l) => ({ l, L: breakLines(l.text, em, { f: 'brush' }) })); const n = G.reduce((a, g) => a + g.L.length, 0) * 1.2, H = Math.ceil(n) + 1; if (row && row + H + (next ? 1 : 0) > R) turn(H + 1); else need(H); const Q = row ? H : Math.ceil(n); let y = row ? top + row * lh + lh * .5 + (H - 1 - n) * lh / 2 : top - lh * .1; for (const g of G) { const y0 = y; g.L.forEach((q) => { T(q, mx + fs * 4.2, y + (lh * 1.2 - s) / 2 + by(s), s, 'brush', INK); y += lh * 1.2; }); line1(g.l.who, mx + fs * 3.3, y0 + (lh * 1.2 - s) / 2 + by(s) - fs * .06, fs * .8, { al: 'r', c: RED }); rule(mx + fs * 3.72, y0 + lh * .22, mx + fs * 3.72, y - lh * .2, RED, .5); } row += Q; };
   const plateBreak = (b) => { flushFloats(); plate(b); pg = null; };
-  const flowShot = (b, more) => { const a = b.aspect || 16 / 9, land = a >= 1.15; let w = F.ms, h = w / Math.max(1.42, Math.min(a, 2.1)); if (!land) { h = Math.min(F.bodyH * .62, w / Math.max(.72, a)); w = h * Math.max(.72, a); if (w > F.ms) { w = F.ms; h = w / Math.max(.72, a); } } const cap = b.caption ? 1 : 0, n = Math.ceil((h + lh * .9) / lh) + cap; if (n > R - 1) return plateBreak(b); if (row && row + n > R) { if (!more) return plateBreak(b); floats.push(Object.assign(() => { body(); shot(b, w, h, n, cap); }, { flow: 1 })); return; } need(n); shot(b, w, h, n, cap); };
+  const flowShot = (b, more) => { const a = b.aspect || 16 / 9, land = a >= 1.15; let w = F.ms, h = w / Math.max(1.42, Math.min(a, 2.1)); if (!land) { h = Math.min(F.bodyH * .62, w / Math.max(.72, a)); w = h * Math.max(.72, a); if (w > F.ms) { w = F.ms; h = w / Math.max(.72, a); } } const cap = b.caption ? 1 : 0, n = Math.ceil((h + lh * .9) / lh) + cap; if (n > R - 1) return plateBreak(b); if (row && row + n > R) { if (!more) return plateBreak(b); floats.push(Object.assign(() => { body(); shot(b, w, h, n, cap); }, { flow: 1, alone: () => plate(b) })); return; } need(n); shot(b, w, h, n, cap); };
   const shot = (b, w, h, n, cap) => { const y = top + row * lh + (row ? lh * .5 : 0); img(b, (PW - w) / 2, y, w, h, 'plate'); if (cap) line1(b.caption, PW / 2, y + h + lh * .78, fs * .78, { al: 'c', c: SOFT }); row += n; };
   const plate = (b) => { page('plate', { chap }); const h = Math.min(PH * .66, b.aspect > 1.15 ? PW / 1.3 : 1e9); img(b, 0, 0, PW, h, 'bleed'); const y = h + (PH - h) * .34; if (b.id === 'shot') { if (b.caption) line1(b.caption, PW / 2, y, 11 * k, { al: 'c', c: SOFT, sp: .06 }); return; } line1(b.caption, PW / 2, y, 21 * k, { f: 'brush', al: 'c', sp: .12 }); if (b.sub) line1(b.sub, PW / 2, y + 24 * k, 9.2 * k, { al: 'c', c: SOFT, sp: .08 }); };
   const poem = (b) => {
-    page('poem', { chap }); const L = b.lines.map((l) => l.replace(/，/g, '')), n = L.length; const noteS = Math.max(8.4 * k, F.phone ? 12 : 0), fact = b.fact || '', lie = b.lie || '';
-    const nb = [['史', RED, fact], ['演', BLUE, lie]].filter((x) => x[2]), emN = Math.floor((F.ms - noteS * 2.2) / noteS), hN = nb.reduce((a, x) => a + breakLines(x[2], emN).length * noteS * 1.7 + noteS * .7, 0);
-    const y0 = top - 4 * k, yN = PH - F.bottom - hN + 8 * k, avail = yN - y0 - 50 * k; // 竖排区
-    const pair = n > 8 && !(F.phone && n > 20), cols = []; if (pair) for (let i = 0; i < n; i += 2) cols.push([L[i], L[i + 1] || '']); else L.forEach((l) => cols.push([l]));
-    const chars = Math.max(...cols.map((c) => c.reduce((a, l) => a + [...l].length, 0) + (c.length > 1 && c[1] ? .9 : 0))); const s0 = 52 * k + (b.note ? 8 * k : 0), wB = F.ms - s0 - 8 * k; let s = Math.min(36 * k, avail / (chars * 1.12), wB / (cols.length - .4) / 1.26), step = Math.min(s * 2.05, (wB - s) / Math.max(1, cols.length - 1)); if (cols.length > 10) step = Math.min(s * 1.62, step);
-    const dy = Math.max(0, (avail - chars * s * 1.12) * .42); const right = mx + F.ms - 6 * k, tw = 17 * k; V(b.title, right - tw / 2, y0 + dy, tw * 1.12, { ls: 1.1 }); V(b.author, right - tw / 2 - 1 * k, y0 + dy + [...b.title].length * tw * 1.12 * 1.1 + 12 * k, 9.4 * k, { f: 'kai', c: SOFT, ls: 1.25 }); if (b.note) V(b.note, right - tw * 1.75, y0 + dy + 4 * k, 8.4 * k, { f: 'kai', c: RED, ls: 1.16 });
-    const x1 = mx + F.ms - s0 - s / 2 + 4 * k, blockW = (cols.length - 1) * step, left = mx + s / 2, slack = x1 - blockW - left; let x = x1 - Math.max(0, Math.min(slack / 2, 40 * k)); const ys = y0 + dy + 10 * k;
-    cols.forEach((c) => { let y = ys; c.forEach((l) => { if (l) { V(l, x, y, s, { ls: 1.12, f: 'brush' }); y += ([...l].length + .8) * s * 1.12; } }); x -= step; });
-    let y = yN; rule(mx, y - 14 * k, mx + F.ms, y - 14 * k, FAINT, .5); for (const [t, c, tx] of nb) { const L2 = breakLines(tx, emN); seal(t, mx + noteS * .62, y + noteS * .52, noteS * 1.24, { c }); L2.forEach((g, i) => T(g, mx + noteS * 2.2, y + i * noteS * 1.7 + by(noteS), noteS, 'kai', '#5b5046')); y += L2.length * noteS * 1.7 + noteS * .7; }
-    if (b.year) line1(b.year, mx, yN - 20 * k, noteS * .92, { c: SOFT });
+    const all = b.lines.map((l) => l.replace(/，/g, '')), noteS = Math.max(8.4 * k, F.phone ? 12 : 0), y0 = top - 4 * k;
+    const nb = [['史', RED, b.fact], ['演', BLUE, b.lie]].filter((x) => x[2]), emN = Math.floor((F.ms - noteS * 2.2) / noteS), hN = nb.reduce((a, x) => a + breakLines(x[2], emN).length * noteS * 1.7 + noteS * .7, 0);
+    // 一页诗的版式：字号由“列高”和“列数”共同决定
+    const plan = (L, first, notes) => {
+      const yN = PH - F.bottom - (notes ? hN : -30 * k) + 8 * k, avail = yN - y0 - 50 * k, s0 = first ? 52 * k + (b.note ? 8 * k : 0) : 6 * k, wB = F.ms - s0 - 8 * k;
+      const fit = (pair) => { const cols = []; if (pair) for (let i = 0; i < L.length; i += 2) cols.push([L[i], L[i + 1] || '']); else L.forEach((l) => cols.push([l])); const chars = Math.max(...cols.map((c) => c.reduce((a, l) => a + [...l].length, 0) + (c.length > 1 && c[1] ? .9 : 0))); return { cols, chars, yN, avail, s0, wB, notes, first, s: Math.min(36 * k, avail / (chars * 1.12), wB / (cols.length - .4) / 1.26) }; };
+      if (!F.phone) return fit(L.length > 8); const a = fit(false), c = fit(true); return L.length > 4 && c.s > a.s ? c : a;
+    };
+    let P = [plan(all, true, true)];
+    // 手机上的长诗分作几页，不缩成蝇头小字；放不下的史注另起一页
+    if (F.phone && P[0].s < 15) { const n = all.length; out: for (let m = 1; m <= 8; m++) for (const own of [1, 0]) { const q = Math.ceil(n / m / 2) * 2, T2 = []; for (let i = 0; i < n; i += q) T2.push(plan(all.slice(i, i + q), !i, !!own && i + q >= n)); P = T2; if (T2.every((x) => x.s >= 15)) break out; } if (!P[P.length - 1].notes) P.push({ only: 1 }); }
+    for (const p of P) {
+      page('poem', { chap }); if (p.only) { notes(b, nb, emN, noteS, top + 20 * k); continue; }
+      const { cols, chars, avail, s0, wB, s, yN } = p; let step = Math.min(s * 2.05, (wB - s) / Math.max(1, cols.length - 1)); if (cols.length > 10) step = Math.min(s * 1.62, step);
+      const dy = Math.max(0, (avail - chars * s * 1.12) * .42), right = mx + F.ms - 6 * k, tw = 17 * k;
+      if (p.first) { V(b.title, right - tw / 2, y0 + dy, tw * 1.12, { ls: 1.1 }); V(b.author, right - tw / 2 - 1 * k, y0 + dy + [...b.title].length * tw * 1.12 * 1.1 + 12 * k, 9.4 * k, { f: 'kai', c: SOFT, ls: 1.25 }); if (b.note) V(b.note, right - tw * 1.75, y0 + dy + 4 * k, 8.4 * k, { f: 'kai', c: RED, ls: 1.16 }); }
+      const x1 = mx + F.ms - s0 - s / 2 + 4 * k, slack = x1 - (cols.length - 1) * step - mx - s / 2; let x = x1 - Math.max(0, Math.min(slack / 2, p.first ? 40 * k : 1e9)); const ys = y0 + dy + 10 * k;
+      cols.forEach((c) => { let y = ys; c.forEach((l) => { if (l) { V(l, x, y, s, { ls: 1.12, f: 'brush' }); y += ([...l].length + .8) * s * 1.12; } }); x -= step; });
+      if (p.notes) notes(b, nb, emN, noteS, yN);
+    }
   };
+  const notes = (b, nb, emN, noteS, y) => { if (b.year) line1(b.year, mx, y - 20 * k, noteS * .92, { c: SOFT }); rule(mx, y - 14 * k, mx + F.ms, y - 14 * k, FAINT, .5); for (const [t, c, tx] of nb) { const L2 = breakLines(tx, emN); seal(t, mx + noteS * .62, y + noteS * .52, noteS * 1.24, { c }); L2.forEach((g, i) => T(g, mx + noteS * 2.2, y + i * noteS * 1.7 + by(noteS), noteS, 'kai', '#5b5046')); y += L2.length * noteS * 1.7 + noteS * .7; } };
   const mine = (b) => { page('mypoem', { chap }); const L = b.lines, hand = hasAll('cur', L.join('')) ? 'cur' : 'brush', max = Math.max(...L.map((l) => [...l].length)); const s = Math.min(29 * k, PH * .5 / (max * 1.12)), step = Math.min(s * 1.95, (F.ms - 90 * k) / Math.max(1, L.length - 1)), bw = (L.length - 1) * step; const ti = b.title === '无题' ? '无题' : b.title; let x = PW / 2 + (bw + 46 * k) / 2; const y0 = Math.max(PH * .15, (PH - 60 * k - max * s * 1.12 - 60 * k) * .42); V(ti, x, y0, 15 * k, { ls: 1.14 }); x -= 46 * k; let end = y0; L.forEach((l) => { const h = V(l.replace(/[。]/g, '').replace(/，/g, '　'), x, y0 + 8 * k, s, { f: hand, ls: 1.12 }); end = Math.max(end, y0 + h); x -= step; }); const sx = x + step - 0 * k; seal(nameSeal(b.author), sx, end + 34 * k, 25 * k); const w = b.coop ? `与${b.with || '友人'}同作` : b.with ? `与${b.with}斗诗时作` : '途中作'; line1(`${b.author} · ${w}`, PW / 2, PH - 72 * k, 8.8 * k, { al: 'c', c: SOFT }); };
   const ending = (b) => { flushFloats(); page('ending', { chap }); const y = PH * .15; line1('结局', PW / 2, y, 9 * k, { al: 'c', c: RED, sp: .5 }); line1(b.title, PW / 2, y + 52 * k, 36 * k, { f: 'brush', al: 'c', sp: .16 }); rule(PW / 2 - 14 * k, y + 74 * k, PW / 2 + 14 * k, y + 74 * k, RED, .6); const em = F.em - (F.phone ? 0 : 4), s = fs, x = (PW - em * s) / 2; let yy = y + 108 * k; for (const p of b.text.split('\n')) yy += para(p, x, yy, em, s, { ind: 2, lh }) + lh * .35; };
 
@@ -114,7 +125,7 @@ export function layout(ms, F) {
       else if (b.t === 'illus' && b.id === 'shot') flowShot(b, B.slice(i + 1).some((q) => q.t === 'p' || q.t === 'quote'));
       else if (b.t === 'ending') { ending(b); pg = null; }
       else { const f = b.t === 'illus' ? () => plate(b) : b.t === 'poem' ? () => poem(b) : () => mine(b); if (pg && pg.kind === 'text' && row < R * .6 && B.slice(i).some((q) => q.t === 'p' || q.t === 'quote')) floats.push(f); else { flushFloats(); f(); pg = null; } } });
-    flushFloats(); pg = null;
+    flushFloats(1); pg = null;
   };
   // 逐章试排几种版心行数，避免章末或插图前只剩一两行的残页
   const runts = (a) => pages.slice(a).reduce((q, p) => { if (p.kind !== 'text') return q; const n = p.ops.some((o) => o.o === 'i') ? (p.ops.filter((o) => o.o === 't').length < 4 ? 3 : 99) : (Math.max(0, ...p.ops.map((o) => o.y)) - top) / lh; return q + (n < 2.2 ? 10 : n < 4.2 ? 4 : 0) + .4; }, 0);

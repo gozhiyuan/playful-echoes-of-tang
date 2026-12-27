@@ -1,6 +1,6 @@
 // 极小 PDF 写出器：共享纸张底图 + 300dpi 墨层（纯色图 + 灰度软蒙版）+ 不可见文字层（非嵌入 STSong-Light，可搜索可复制）。
 import { layout, A5 } from './typeset.js';
-import { mk, free, paper, drawBase, drawInk, inkColor, Images } from './draw.js';
+import { mk, free, paper, drawBase, drawInk, inkOn, inkColor, Images } from './draw.js';
 import { loadBookFonts } from './fonts.js';
 const enc = new TextEncoder(); const hex4 = (n) => n.toString(16).padStart(4, '0').toUpperCase();
 const hexs = (s) => { let o = ''; for (let i = 0; i < s.length; i++) o += hex4(s.charCodeAt(i)); return o; };
@@ -39,7 +39,7 @@ export async function exportPDFFrom(ms, { images, onProgress, inkDpi = 300, imgD
   w.obj(res, `<</F1 ${f1} 0 R/F2 ${f2} 0 R>>`); const ids = pages.map(() => w.id());
   for (let i = 0; i < tot; i++) {
     const p = pages[i], xo = []; let ct = `q ${W} 0 0 ${H} 0 0 cm /Bg Do Q\n`; const pic = p.kind === 'cover' || p.ops.some((o) => o.o === 'i') || !Z;
-    if (pic) { const sc = (Z ? imgDpi : 170) / 72, c = mk(W * sc, H * sc), g = c.getContext('2d'); g.scale(sc, sc); await drawBase(g, p, F, sc, imgs); if (!Z && p.kind !== 'cover') drawInk(g, p); const id = w.id(); w.stream(id, `/Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode`, await jpeg(c, Z ? .84 : .82)); xo.push(`/Bg ${id} 0 R`); free(c); } else xo.push(`/Bg ${papers[i % 2]} 0 R`);
+    if (pic) { const sc = (Z ? imgDpi : 170) / 72, c = mk(W * sc, H * sc), g = c.getContext('2d'); g.scale(sc, sc); await drawBase(g, p, F, sc, imgs); if (!Z && p.kind !== 'cover') inkOn(g, p, F); const id = w.id(); w.stream(id, `/Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode`, await jpeg(c, Z ? .84 : .82)); xo.push(`/Bg ${id} 0 R`); free(c); } else xo.push(`/Bg ${papers[i % 2]} 0 R`);
     if (Z && p.kind !== 'cover') { const cols = [...new Set(p.ops.filter((o) => o.o !== 'i').map(inkColor))], sc = inkDpi / 72; let n = 0;
       for (const col of cols) { const b = bbox(p, col, F); if (!b) continue; const cw = Math.ceil((b[2] - b[0]) * sc / 2) * 2, ch = Math.ceil((b[3] - b[1]) * sc), c = mk(cw, ch), g = c.getContext('2d', { willReadFrequently: true }); g.scale(sc, sc); g.translate(-b[0], -b[1]); drawInk(g, p, col, '#000'); const d = g.getImageData(0, 0, cw, ch).data, o = new Uint8Array(cw / 2 * ch); for (let k = 0, q = 3; k < o.length; k++, q += 8) o[k] = ((d[q] * 15 / 255 + .5) << 4) | (d[q + 4] * 15 / 255 + .5); free(c);
         const m = w.id(), x = w.id(), rgb = [1, 3, 5].map((s) => col.slice(s, s + 2)).join(''); w.stream(m, `/Type/XObject/Subtype/Image/Width ${cw}/Height ${ch}/ColorSpace/DeviceGray/BitsPerComponent 4${zs}`, await deflate(o)); w.stream(x, `/Type/XObject/Subtype/Image/Width ${cw}/Height ${ch}/ColorSpace[/Indexed/DeviceRGB 0<${rgb}>]/BitsPerComponent 1/SMask ${m} 0 R${zs}`, await deflate(new Uint8Array(Math.ceil(cw / 8) * ch))); xo.push(`/I${n} ${x} 0 R`); ct += `q ${n2(cw / sc)} 0 0 ${n2(ch / sc)} ${n2(b[0])} ${n2(H - b[1] - ch / sc)} cm /I${n} Do Q\n`; n++; } }

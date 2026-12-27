@@ -78,7 +78,7 @@ export default { id: 'c2_yuexia', async create(S) {
   let PK = 1, RL = 0; if (port) { const c0 = S.cam.bind(S); S.cam = (x, y, z, tx, ty, tz, f) => c0(tx + (x - tx) * PK, ty + (y - ty) * PK, tz + (z - tz) * PK, tx, ty, tz, f, RL); }
   const moonSky = V3(5.4, 15.2, -34); const yaw0 = Math.PI / 2; const PI = Math.PI;
   return { dispose: () => fx.dispose(), update(t) {
-    const onB = t >= c6 && t < c7; A.visible = !onB; B.visible = onB; S.time(onB ? NB : NG); S.shadowR = 9; U.uBloom.value = onB ? .22 : .42; U.uLine.value = .75; U.uVig.value = .85; U.uSat.value = 1.05; U.uFade.value.set(.03, .035, .055, 0); { const lit = (t > s[3] - .2 && t < c6 - .2) || (t > c7 && t < c8 - .1); S.subtitles.color = lit ? '#14171f' : '#f1ecdc'; S.subtitles.halo = lit ? '#d9dcd4' : '#070a12'; } S.lamp(3, 0, 2.6, -3.1, 9, '#b9c8d6', onB ? 0 : .3);
+    const onB = t >= c6 && t < c7; A.visible = !onB; B.visible = onB; S.time(onB ? NB : NG); S.shadowR = 9; U.uBloom.value = onB ? .22 : .42; U.uLine.value = .75; U.uVig.value = .85; U.uSat.value = 1.05; U.uFade.value.set(.03, .035, .055, 0); { const lit = (t > s[3] - .2 && t < c6 - .2) || (t > c7 && t < c8 - .1); S.subtitles.color = lit && !port ? '#14171f' : '#f1ecdc'; S.subtitles.halo = lit && !port ? '#d9dcd4' : '#070a12'; } S.lamp(3, 0, 2.6, -3.1, 9, '#b9c8d6', onB ? 0 : .3);
     pet.visible = t > c1; pet.u.uD.value = t < c4 ? .18 : t < c7 ? .4 + .6 * io(t, c4, c4 + 3) : .3; pet.u.uW.value = 0; pet.u.uO.value.set(0, 0, onB ? 2 : 0);
     // —— 镜头 ——
     PK = t < c1 ? 1.15 : t < c2 ? 1.4 : t < c3 ? .92 : t < c4 ? 1.5 : t < c6 ? 1.25 : t < c9 ? 1.1 : 1; RL = t >= c9 ? Math.PI / 2 : 0;

@@ -101,7 +101,7 @@ class Ctx:
 
 # ================= HEAD =================
 def add_head(c):
-    p=c.p.get('head',{}); U=np.linspace(-1,1,37); az=PI*(.21*U+.79*U**3)
+    p=c.p.get('head',{}); U=np.linspace(-1,1,35); az=PI*(.21*U+.79*U**3)
     ys=np.concatenate([[1.625,1.59,1.555,1.525,1.506,1.496,1.486,1.476,1.467,1.460,1.4545,1.449,1.4435,1.437,1.431,1.4265,1.422,1.417,1.411,1.404,1.396,1.388]]); th=np.arccos(np.clip((ys-HC[1])/.133/p.get('fh',1.),-.999,.999)); th=np.concatenate([[1e-3],th,[PI-.12,PI-1e-3]])
     fn=lambda a,t:head_pt(a,t,p); P,N,A,T=fgrid(fn,az,th)
     if c.p.get('hair_style')!='bald': P=P-N*(.010*ss(.002,.018,P[...,1]-hairline(A,c.p)))[...,None]
@@ -238,7 +238,7 @@ def hairline(az,p):
     return y
 # ================= HAIR =================
 def add_haircap(c,flare=0.,edge=.0030,hat=None,thick=.016,fringe=None,volume=(1,1,1),low=None,groove=.0022,pole=None):
-    p=c.p; q=p.get('head',{}); n=41; az=np.linspace(-PI,PI,n); m=10
+    p=c.p; q=p.get('head',{}); n=35; az=np.linspace(-PI,PI,n); m=9
     yb=hairline(az,p) if low is None else low(az)
     thb=np.arccos(np.clip((yb-HC[1])/.133/q.get('fh',1.),-.985,.985)); t=1-(1-np.linspace(0,1,m))**1.35
     def fn(a,s):
@@ -273,7 +273,7 @@ def add_futou(c,col='#16151b',askew=0,tails=True,lift=1.):
         return smax(d,-ell(P,(0,1.545,-.002),(.108,.085,.114)),.004)
     def col_(V,N):
         a=.75+.6*ss(-.2,1,N[:,1]); V=tx(V); a*=1-.45*np.exp(-((V[:,1]-1.632)/.012)**2)*ss(-.02,.05,V[:,2]); return np.outer(a,lin(hexc(col)))*np.array([1,1,1.05])
-    c.sdf(f,(-.15,1.51,-.17),(.15,1.76,.14),.0058,1500,col_,'head',head=True)
+    c.sdf(f,(-.15,1.51,-.17),(.15,1.76,.14),.0058,800,col_,'head',head=True)
     if tails:
         for s in (1,-1): c.ribbon([(s*.012,1.572,-.136),(s*.034,1.545,-.150),(s*.046,1.47,-.150),(s*.052,1.38,-.146),(s*.058,1.30,-.150)],(1,0,.15*s),[.014,.024,.028,.032],mix(col,'#3a3946',.35),hw,ns=12,head=True)
 def add_brows3d(*a): pass
@@ -329,7 +329,7 @@ class Robe:
         return nrm(np.cross(s.py(ph,y-e)-s.py(ph,y+e),s.py(ph+e*2,y)-s.py(ph-e*2,y)))
     def phx(s,x,y):  # azimuth on the front for a given x
         a=np.clip(np.abs(x)/s.fw(y),0,1)**(1/.90); return np.sign(x)*np.arcsin(a)
-def add_robe(c,R,nu=49,rows=21,ao=None,vc=None,lining='#777',W=wbody,hemthick=.03):
+def add_robe(c,R,nu=41,rows=20,ao=None,vc=None,lining='#777',W=wbody,hemthick=.03):
     ph=np.linspace(-PI,PI,nu)
     if rows<30:
         yl=np.array([R.top,1.336,1.322,1.308,1.290,1.265,1.225,1.17,1.10,1.03,.985,.955,.925,.87]); nl=max(4,rows-13); yl=np.concatenate([yl[yl<=R.top],R.hem+(.87-R.hem)*(1-np.linspace(0,1,nl)[1:])]); v=np.unique(np.clip(R.vy(yl),0,1)); v[-1]=1.
@@ -342,7 +342,7 @@ def add_robe(c,R,nu=49,rows=21,ao=None,vc=None,lining='#777',W=wbody,hemthick=.0
     e=P[-1]; n=N[-1]*np.array([1,0,1]); q=np.stack([e,e-n*.012+np.array([0,.001,0]),e*np.array([.80,1,.80])+np.array([0,hemthick,0])]); u=uv('robe',np.stack([A[-1]/(2*PI)+.5]*3),np.ones((3,nu))*.985)
     c.m.grid(q,u,np.array([.75,.45,.16])[:,None,None]*np.ones((3,nu,3)),c.m.w(3*nu,W(np.concatenate([e]*3))),wrap=True)
 def band(c,R,path,width,thick,col,ns=40,sw='white',W=wbody,taper=None,coord='xy',off=0.,dark=.0):
-    ns=int(ns*.62)
+    ns=int(ns*.54)
     """raised strip following the garment surface. path: list of (phi,y)"""
     Q=catmull(np.asarray(path,float),np.linspace(0,1,ns)); ph,y=Q[:,0],Q[:,1]; P=R.py(ph,y,off); N=R.nor(ph,y); T=nrm(np.gradient(P,axis=0)); B=nrm(np.cross(N,T)); w=np.full(ns,width) if np.ndim(width)==0 else np.interp(np.linspace(0,1,ns),np.linspace(0,1,len(width)),width)
     e=np.array([-.5,-.42,.42,.5]);h=np.array([-.004,thick,thick,-.004])
@@ -384,7 +384,7 @@ def sash_tails(c,R,col,x=.0,y=.94,length=.42,w=.032,n=2,sw='white',z=.0):
         for j,yy in enumerate(ys): xx=x+s*(.008+.022*j/4*1.2); q=R.py(np.array([R.phx(xx,yy)]),np.array([yy]),.010+R.amp*.55)[0]; pp.append(q)
         c.ribbon(pp,(1,0,0),[w*.55,w,w*1.05,w*1.1],lambda P,t:np.outer(.72+.28*ss(0,.12,t),lin(hexc(col))),wbody,ns=12,wave=.003,sw=sw)
 # ================= SLEEVES =================
-def add_sleeves(c,hang=.30,rt=.056,cuff=.0,reach=.035,puff=None,thick=1.,lining='#d8d2c6',ns=16,nr=20,seed=2,rcuff=None,hangpow=2.2,folds=1.,inner=None,cut=1.0,trimrow=True):
+def add_sleeves(c,hang=.30,rt=.056,cuff=.0,reach=.035,puff=None,thick=1.,lining='#d8d2c6',ns=14,nr=17,seed=2,rcuff=None,hangpow=2.2,folds=1.,inner=None,cut=1.0,trimrow=True):
     """classic wide sleeve: tight at the shoulder, falling open below the wrist"""
     S0=np.array([.070,1.236,-.004]); S1=SH+np.array([.010,-.034,0]); path=np.array([S0,S1,(S1+EL)/2+[.004,.0,0],EL+[.0,.0,.0],(EL+WR)/2,WR+f0*reach])
     path[5]=WR+f0*reach; rc=rcuff or rt*.86; rg=np.random.default_rng(seed); ph=rg.uniform(0,6,4)
@@ -432,7 +432,7 @@ def add_hands(c):
         for z,l,r in ((.0215,.052,.0082),(.0075,.060,.0085),(-.0068,.055,.0082),(-.0205,.042,.0072)):
             d=smin(d,chain(q,[(.068,.001,z,r*1.08),(.068+l*.5,-.006,z*1.02,r),(.068+l*.88,-.022,z*.95,r*.78)]),.0042)
         return smin(d,chain(q,[(.012,-.004,.022,.0115),(.042,-.012,.041,.0098),(.070,-.021,.040,.0075)]),.009)*k
-    lo=WR+np.array([-.06,-.14,-.05]);hi=WR+np.array([.15,.06,.065]); V,F,N=sculpt(f,lo,hi,.0034,c.p.get('handtris',320),ne=.002)
+    lo=WR+np.array([-.06,-.14,-.05]);hi=WR+np.array([.15,.06,.065]); V,F,N=sculpt(f,lo,hi,.0034,c.p.get('handtris',250),ne=.002)
     q=(V-WR)@B; tip=ss(.09,.13,q[:,0]); C=skin*(1-.12*ss(0,-1,(N@up)))[:,None]*(1-tip[:,None]*np.array([0,.14,.16]))
     for sd,sn in ((1,'L'),(-1,'R')):
         M=np.array([sd,1,1]); w=ss(-.03,.012,q[:,0]); c.m.add(V*M,N*M,F if sd>0 else F[:,::-1],uv('white',np.full(len(V),.5),np.full(len(V),.5)),C,{f'forearm_{sn}':1-w,f'hand_{sn}':w})
@@ -449,9 +449,9 @@ def add_legs(c,r=(.088,.070,.056,.058),wr=.004,sw='legs',col='#ffffff',bottom=.0
         def fn(a,b,sd=sd):
             y=np.interp(b,[0,1],[.93,bottom]); R_=fr(y)+wr*np.sin(y*60+1.5*np.sin(a+sd)+sd)*np.exp(-((y-.45)/.09)**2)*1.2+wr*np.sin(y*75+2*np.cos(a))*np.exp(-((y-bottom-.03)/.06)**2)*1.3 +puff*np.exp(-((y-.17)/.09)**2)
             return np.stack([fx(y)+R_*np.sin(a),y,fz(y)+R_*1.06*np.cos(a)],-1)
-        P,N,A,B=fgrid(fn,np.linspace(-PI,PI,17),np.linspace(0,1,20)); C=lin(hexc(col))*(1-.35*ss(.55,.93,P[...,1])*ss(.3,-.6,np.sin(A)*sd))[...,None]
+        P,N,A,B=fgrid(fn,np.linspace(-PI,PI,14),np.linspace(0,1,17)); C=lin(hexc(col))*(1-.35*ss(.55,.93,P[...,1])*ss(.3,-.6,np.sin(A)*sd))[...,None]
         c.m.grid(P,uv(sw,A/(2*PI)+.5,B),C,c.m.w(P.size//3,wleg(sn)(P.reshape(-1,3))),wrap=True,N=N)
-def add_shoes(c,col='#1c1a20',toe=.02,sole='#e9e2d2',boot=0,sneaker=False,band_=None,tris=210):
+def add_shoes(c,col='#1c1a20',toe=.02,sole='#e9e2d2',boot=0,sneaker=False,band_=None,tris=170):
     def f(P):
         x=P-np.array([.088,0,0]); d=smin(ell(x,(0,.030,.055),(.040,.030,.082)),ell(x,(0,.040,-.022),(.037,.040,.046)),.03)
         d=smin(d,cone(x,(0,.05,-.014),(0,.085+boot,-.012),.036,.038 if not boot else .050),.02)
@@ -522,7 +522,7 @@ def beads(c,R,col,y0=1.30,yb=1.02,n=16,r=.0095,accent=None,x=.085):
     for i in t: xx=np.sin(i*PI/2)*x; yy=yb+(y0-yb)*(1-np.cos(i*PI/2))**.8; q=R.py(np.array([R.phx(xx,yy)]),np.array([yy]),r*.8)[0]; pts.append(q)
     pts=np.array(pts); seg=np.r_[0,np.cumsum(L(np.diff(pts,axis=0)))]; u=np.arange(0,seg[-1],r*1.95); q=np.stack([np.interp(u,seg,pts[:,i]) for i in range(3)],-1); mid=len(q)//2
     for i,p in enumerate(q): ball(c,p,r*(1.35 if i==mid else 1),accent if (accent and i in(mid,mid-6,mid+6)) else col,wbody)
-def ball(c,p,r,col,W,nu=6,nv=4,sq=(1,1,1),head=False):
+def ball(c,p,r,col,W,nu=5,nv=4,sq=(1,1,1),head=False):
     a=np.linspace(0,2*PI,nu+1);b=np.linspace(0,PI,nv+1); N=np.stack([np.outer(np.sin(b),np.sin(a)),np.outer(np.cos(b),np.ones(nu+1)),np.outer(np.sin(b),np.cos(a))],-1); P=np.asarray(p)+N*r*np.array(sq)
     if head:P=c.htf(P)
     sh=(.78+.22*N[...,1])[...,None]; c.m.grid(P,uv('white',np.full(P.shape[:2],.5),np.full(P.shape[:2],.5)),lin(hexc(col))*sh,c.m.w(P.size//3,W(P.reshape(-1,3)) if callable(W) else W),N=N)
@@ -531,12 +531,12 @@ def strap(c,R,pts,w,th,col,ns=30,off=.004,sw='white'):
     band(c,R,pts,w,th,col,ns=ns,off=off,sw=sw)
 def sword(c,o,ang=-62,yaw=0,L_=.80,hilt='#2b2a30',sheath='#20303c',metal='#c79a4b',W='hips',tassel='#c8432b'):
     """scabbarded 剑 hung at the left hip, hilt forward"""
-    o=np.array(o,float); Rm=rot('y',yaw)@rot('x',ang); d=Rm@np.array([0,-1,0]); T=lambda s:o+d*s
+    o=np.array(o,float); Rm=rot('y',yaw)@rot('x',-ang); d=Rm@np.array([0,-1,0]); T=lambda s:o+d*s
     c.tube([(*T(0),.017,.010),(*T(.1),.017,.010),(*T(L_*.95),.014,.008),(*T(L_),.006,.004)],sheath,W,nr=8,ns=5,flat=(1,0,0) if abs(d[0])<.7 else (0,0,1))
     for s in (.01,.22,.42,L_-.035): c.tube([(*T(s),.0195,.0125),(*T(s+.03),.0195,.0125)],metal,W,nr=8,ns=2,flat=(1,0,0))
     c.tube([(*T(-.022),.030,.012),(*T(-.004),.026,.012)],metal,W,nr=8,ns=2,flat=Rm@np.array([0,0,1])); c.tube([(*T(-.022),.0115),(*T(-.15),.0115)],hilt,W,nr=7,ns=3); c.tube([(*T(-.15),.012),(*T(-.165),.019),(*T(-.18),.013)],metal,W,nr=8,ns=4)
     if tassel: q=T(-.178); c.tube([(*q,.003),(q[0]+.006,q[1]-.05,q[2]+.012,.004),(q[0]+.008,q[1]-.13,q[2]+.014,.012),(q[0]+.008,q[1]-.18,q[2]+.012,.008)],tassel,W,nr=6,ns=8)
-def add_robed(c,R,paint,hang=.2,rt=.056,slv=None,trim=None,trimw=.055,shade='#8a86a8',lining='#cfc6b4',hemcol=None,hemw=0,line=None,base=None,wash=.5,ink=.55,pat=None,stain=None,sseed=3,seed=2,rows=21,nu=49,**k):
+def add_robed(c,R,paint,hang=.2,rt=.056,slv=None,trim=None,trimw=.055,shade='#8a86a8',lining='#cfc6b4',hemcol=None,hemw=0,line=None,base=None,wash=.5,ink=.55,pat=None,stain=None,sseed=3,seed=2,rows=20,nu=41,**k):
     base=base or c.p['robe']; t=Cloth(c,R,base,seed=seed,ink=ink)
     if paint: paint(t)
     t.finish(hemcol,hemw,shade=shade,wash=wash); add_robe(c,R,rows=rows,nu=nu); paint_sleeve(c,slv or base,trim=trim,trimw=trimw,shade=shade,line=line,pat=pat,stain=stain); add_sleeves(c,hang=hang,rt=rt,lining=lining,seed=sseed,**k); return t

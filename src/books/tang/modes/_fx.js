@@ -25,7 +25,8 @@ const CSS = `
 .md-pips.stone i{border-radius:46% 54% 50% 50%/60% 52% 48% 40%;width:14px;height:11px;background:#5a554d;box-shadow:0 0 0 1.5px rgba(243,235,217,.75)}.md-pips.stone i.off{background:transparent;box-shadow:0 0 0 1px rgba(70,64,56,.45)}
 .md-tip{position:absolute;left:50%;top:calc(max(14px,env(safe-area-inset-top)) + 66px);transform:translateX(-50%);font-size:clamp(15px,2.3vmin,19px);letter-spacing:.06em;color:#fdf3dd;background:radial-gradient(closest-side,rgba(28,24,21,.72),rgba(28,24,21,.5) 60%,transparent);padding:.5em 2.4em;opacity:0;transition:opacity .4s;white-space:nowrap}.md-tip.in{opacity:1}
 .md-veil{position:absolute;inset:0;opacity:0;transition:none}
-@media (max-width:560px){.md-tip{white-space:normal;width:82vw;text-align:center}.md-hud{top:calc(max(14px,env(safe-area-inset-top)) + 58px)}.md-tip{top:calc(max(14px,env(safe-area-inset-top)) + 124px)}}
+@media (max-width:1000px){.md-hud{top:calc(max(14px,env(safe-area-inset-top)) + 58px)}.md-tip{top:calc(max(14px,env(safe-area-inset-top)) + 122px)}}
+@media (max-width:560px){.md-tip{white-space:normal;width:82vw;text-align:center}.md-hud{top:calc(max(14px,env(safe-area-inset-top)) + 84px)}.md-tip{top:calc(max(14px,env(safe-area-inset-top)) + 150px)}}
 `;
 const _v = new THREE.Vector3();
 /** 屏幕层：话泡、提示、小控件 */
@@ -45,7 +46,7 @@ export class Layer {
   dispose() { this.el.remove(); clearTimeout(this._tt); }
 }
 // ---------- 贴地 ----------
-const LIFT = .07;
+const LIFT = .13;
 /** 贴地圆盘网格，片元里自由作画。uv=(角/2π, r/R)；vP=相对圆心米数 */
 export class GroundDisc {
   constructor(w, frag, uniforms = {}, { A = 40, B = 7, order = 5 } = {}) { this.w = w; this.A = A; this.B = B; const n = (A + 1) * (B + 1), g = this.geo = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); const uv = new Float32Array(n * 2), ix = []; for (let b = 0; b <= B; b++) for (let a = 0; a <= A; a++) { const i = b * (A + 1) + a; uv[i * 2] = a / A; uv[i * 2 + 1] = b / B; if (a < A && b < B) ix.push(i, i + 1, i + A + 1, i + 1, i + A + 2, i + A + 1); } g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setIndex(ix);
@@ -64,7 +65,7 @@ export class Rings {
 /** 视野扇形：逐帧按墙裁短，贴地起伏 */
 export class Fan {
   constructor(w, { range = 9, half = .56, night }) { this.w = w; this.range = range; this.half = half; const A = this.A = 34, B = this.B = 7, n = (A + 1) * (B + 1), g = this.geo = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n * 2), 2)); g.setAttribute('aL', new THREE.BufferAttribute(new Float32Array(n), 1)); const ix = []; for (let b = 0; b < B; b++) for (let a = 0; a < A; a++) { const i = b * (A + 1) + a; ix.push(i, i + 1, i + A + 1, i + 1, i + A + 2, i + A + 1); } g.setIndex(ix); this.len = new Float32Array(A + 1);
-    this.u = { uS: { value: 0 }, uC: { value: col(night ? '#ffc574' : '#2f2b28') }, uN: { value: night ? 1 : 0 }, uA: { value: 0 }, uAl: { value: 0 } };
+    this.u = { uS: { value: 0 }, uC: { value: col(night ? '#ffc574' : '#f4ead2') }, uN: { value: night ? 1 : .8 }, uA: { value: 0 }, uAl: { value: 0 } };
     this.mesh = new THREE.Mesh(g, rawMat({ transparent: true, side: THREE.DoubleSide, uniforms: this.u, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4, vert: 'attribute float aL;varying float vL;' + STDVERT.replace('void main(){', 'void main(){vL=aL;'), frag: `varying float vL;uniform float uS,uN,uA,uAl;uniform vec3 uC;void main(){float n=texture2D(uNoise,vWP.xz*.17+vec2(uTime*.01,0.)).r,n2=texture2D(uNoise,vWP.xz*.6).g;float a=abs(vUv.x)+(n-.5)*.1,r=vUv.y+(n-.5)*.05;
       float side=smoothstep(1.,.86,a),far=smoothstep(1.,.84,r);float body=side*far*mix(.5,.8,uN)*mix(1.,.42,r);
       float edge=max(smoothstep(.80,.93,a)*side,smoothstep(.80,.93,r)*far)*side*far*1.9;
@@ -106,6 +107,8 @@ export class Snd {
   pebble(v = 1) { this.play('stone', v, 1, () => { this.hiss(2600, 3, .035, .5 * v); this.hiss(1900, 3, .03, .3 * v, .11); this.hiss(2200, 3, .02, .16 * v, .19); }); }
   caw(v = 1) { this.play('crow', v, .95 + Math.random() * .1, () => { for (let i = 0; i < 3; i++) { this.hiss(1150, 5, .16, .5 * v, i * .24, .02); this.tone(430, 330, .16, .1 * v, 'sawtooth', i * .24, .02); } }); }
   flutter(v = 1) { for (let i = 0; i < 9; i++) this.hiss(520, .8, .04, .32 * v * (1 - i / 11), i * .075); }
+  /** 山谷里的人声：pan -1..1，near 0..1（越近越亮越响） */
+  async hail(pan, near, v = 1, rate = 1) { const A = this.a, c = this.ac; if (!c || !A.gS) return; const b = await A.load(A.url('sfx', 'echo')).catch(() => null); if (!b) return; const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), p = c.createStereoPanner?.() || c.createGain(); s.buffer = b; s.playbackRate.value = rate; f.type = 'lowpass'; f.frequency.value = 500 + 5200 * near * near; g.gain.value = v * (.18 + .82 * near); if (p.pan) p.pan.value = clamp(-1, 1, pan); s.connect(f); f.connect(g); g.connect(p); p.connect(A.gS); s.start(); }
   chirp(v = .5) { const f = 2600 + Math.random() * 1400; this.play('bird', v, .9 + Math.random() * .2, () => { for (let i = 0; i < 2 + Math.random() * 3; i++) this.tone(f * (1 + .1 * Math.random()), f * .8, .07, .05 * v, 'sine', i * .12, .01); }); }
 }
 // ---------- 骨骼：在动画之后覆盖几根骨头 ----------

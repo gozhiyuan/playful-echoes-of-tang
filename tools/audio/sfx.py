@@ -133,7 +133,7 @@ def knocks(d):
 def do_amb(ids):
     for i in ids:
         L,t,f=AMB[i];x=f(L+4.);y=xloop(filt(np.asarray(x),40),L);y=y*db(t-lufs(y));y=limit(np.concatenate([y,y,y]),.8)[len(y):2*len(y)]
-        mp3(loopfile(y),f'{PUB}/amb/{i}.mp3','72k' if i not in('waterfall','river') else '80k',False,32000 if i in('wind','river','snow_room') else SR)
+        mp3(loopfile(y),f'{PUB}/amb/{i}.mp3','64k' if i not in('waterfall','river') else '80k',False,32000 if i in('wind','river','snow_room') else SR)
         meta('amb',i,file=f'audio/amb/{i}.mp3',dur=L,loop=True,loopStart=PRE,loopEnd=round(PRE+L,3));print('amb',i,'%.1f LUFS pk %.2f'%(lufs(y),abs(y).max()),flush=True)
 if __name__=='__main__':
     a=sys.argv[1:]

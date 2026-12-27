@@ -64,7 +64,7 @@ def libai_old():
 def satchel(c,R,col='#8a6238',side=1,strapc='#6e4a2a'):
     x=side*.205; o=np.array([x,.80,.01]); f=lambda P:smin(box(P,o,(.030,.062,.082),.022),box(P,o+[side*.012,.025,0],(.026,.040,.086),.02),.01)
     def col_(V,N): fl=(V[:,1]>.79)&(side*(V[:,0]-x)>.004); a=np.where(fl[:,None],lin(hexc(col))*1.25,lin(hexc(col))*.8); return np.where((np.hypot(V[:,1]-.795,V[:,2]-.01)<.010)[:,None]&fl[:,None],lin(hexc('#c79a4b')),a)
-    c.sdf(f,o-[.06,.09,.11],o+[.06,.09,.11],.0065,260,col_,wbody); s=side
+    c.sdf(f,o-[.06,.09,.11],o+[.06,.09,.11],.0065,170,col_,'hips'); s=side
     pa=[(s*1.75,.86),(s*1.35,.98),(s*.75,1.10),(0,1.20),(-s*.62,1.275),(-s*1.35,1.312),(-s*2.2,1.27),(-s*2.9,1.17),(-s*3.6,1.06),(-s*4.1,.95),(-s*4.35,.86)]
     band(c,R,pa,.024,.005,strapc,ns=56,off=.006)
     # rolled poems peeping out
@@ -184,26 +184,18 @@ def huji():
     add_robed(c,R,p,slv='#2f7f73',hang=.035,rt=.046,trim='#e2ae45',trimw=.16,shade='#7a2a34',lining='#f0cf7a',hemcol='#e2ae45',hemw=.026,rows=22)
     band(c,R,[(-PI*.995,1.330),(-1.6,1.318),(R.phx(-.05,1.28),1.28),(0,1.255),(R.phx(.05,1.28),1.28),(1.6,1.318),(PI*.995,1.330)],.022,.005,'#e2ae45',ns=40)
     belt(c,R,1.012,.034,'#e2ae45',th=.007,plaques=('#2f7f73',10)); sash_tails(c,R,'#f0cf7a',x=.02,y=1.0,length=.55,w=.024)
-    add_haircap(c,thick=.018); updo(c,h=.030,w=.040)
+    add_haircap(c,thick=.018)
     # little gold cap + braids
-    def cap(P): return smax(smin(ell(P,(0,1.640,-.012),(.074,.060,.076)),cone(P,(0,1.69,-.012),(0,1.728,-.012),.014,.009),.012),-(P[:,1]-1.642),.004)
-    c.sdf(cap,(-.09,1.62,-.10),(.09,1.75,.08),.0055,420,lambda V,N:np.where(((np.abs(V[:,1]-1.652)<.007)|(np.abs(np.sin(np.arctan2(V[:,0],V[:,2]+.012)*4))<.16))[:,None],lin(hexc('#e2ae45')),lin(hexc('#c8432b'))),'head',head=True)
+    def cap(P): return smax(smin(ell(P,(0,1.606,-.006),(.112,.092,.118)),cone(P,(0,1.69,-.006),(0,1.742,-.006),.018,.010),.016),-(P[:,1]-1.634),.004)
+    c.sdf(cap,(-.125,1.62,-.13),(.125,1.77,.12),.0062,460,lambda V,N:np.where(((np.abs(V[:,1]-1.641)<.009)|(np.abs(np.sin(np.arctan2(V[:,0],V[:,2]+.012)*4))<.16))[:,None],lin(hexc('#e2ae45')),lin(hexc('#c8432b'))),'head',head=True)
     for s in (1,-1):
         pts=[(s*.092,1.51,-.03,.013),(s*.103,1.44,-.018,.0125),(s*.103,1.36,.018,.0115),(s*.092,1.26,.075,.0105),(s*.088,1.16,.092,.008)]; c.tube(pts,'#ffffff',lambda P:dict(head=ss(1.33,1.42,P[:,1]),chest=1-ss(1.33,1.42,P[:,1])),nr=6,ns=15,sw='hair',groove=0); ball(c,(s*.088,1.155,.094),.011,'#e2ae45','chest')
         ball(c,(s*.108,1.436,.0),.0075,'#e2ae45','head',head=True)
     pibo(c,R,'#f0cf7a'); add_shoes(c,'#c8432b',toe=.024); return c
 def pibo(c,R,col,w=.085,y=1.245):
     """披帛: gauze scarf round the shoulders, ends falling in front"""
-    N_=9; a=np.linspace(-1,1,31); 
-    pts=[]
-    for u in a:
-        s=np.sign(u);v=abs(u)
-        if v<.42: ph=PI-v/.42*PI*.50; q=R.py(np.array([s*ph]),np.array([y+.030-.03*(1-v/.42)]),.016)[0]
-        else: k=(v-.42)/.58; yy=y+.03-(y-.42)*k**1.05; ph=PI*.5-(.72*ss(0,.45,k)); q=R.py(np.array([s*ph]),np.array([yy]),.026+.010*np.sin(k*7+s))[0]
-        pts.append(q)
-    pts=np.array(pts); T=nrm(np.gradient(pts,axis=0)); O=nrm(np.stack([pts[:,0],0*pts[:,0],pts[:,2]],-1)); B=nrm(np.cross(T,O)); B[np.abs(np.linspace(-1,1,31))<.45]*=1
-    e=np.array([-.5,-.2,.2,.5]); G=pts[:,None]+B[:,None]*(w*e)[None,:,None]+O[:,None]*(np.array([0,.010,.004,-.002]))[None,:,None]
-    c.m.grid(G,uv('white',np.broadcast_to(e+.5,(31,4)),np.broadcast_to(np.linspace(0,1,31)[:,None],(31,4))),lin(hexc(col))*np.array([.8,1,.9,1.])[None,:,None]*np.ones(G.shape),c.m.w(124,wbody(np.repeat(pts,4,0),.6)))
+    H=[(.42,.52),(.46,.80),(.60,1.08),(1.00,1.255),(1.55,1.292),(2.25,1.255),(PI,1.175)]
+    path=[p for p in H]+[(2*PI-p,y) for p,y in H[::-1][1:]]; band(c,R,path,[.050,.070,.080,.085,.085,.085,.085,.085,.080,.070,.050],.006,col,ns=74,off=.014,W=lambda P:wbody(P,.55))
 @char
 def xiaoman_adult():
     c=human(scale=.97,robe='#39465c',skin='#f4d3b5',hair='#1d191b',brow='#1d191b',broww=8,browtilt=.001,browarch=.0045,tilt=.003,eyeh=.0098,irisr=.0098,fem=1,smile=.0022,blush=.34,lip='#b85448',head=dict(jaw=.33,cheek=.9,fw=.965))
@@ -216,28 +208,28 @@ def xiaoman_adult():
     add_haircap(c,thick=.018,volume=(1.02,1.02,1.05)); add_bun(c,(0,1.560,-.142),.046,sq=.92,n=300); c.tube([(-.075,1.575,-.150,.003),(.075,1.565,-.150,.003)],'#8a5a34','head',nr=5,ns=2,head=True); bow_ribbon(c,(0,1.603,-.128),'#d23a26',k=1.15,tails=.30)
     for s in (1,-1): lock(c,[s*.10,s*.50,s*.86,s*1.08],[1.622,1.590,1.540,1.455],w=.013,off=.014,ns=8)
     return c
-def kidbase(**k): return human(kid=1,scale=k.pop('scale',.66),headk=k.pop('headk',1.52),handk=1.05,**k)
+def kidbase(**k): return human(kid=1,scale=k.pop('scale',.66),headk=k.pop('headk',1.68),handk=1.05,**k)
 @char
 def xiaoman_child():
-    c=kidbase(robe='#cf9a4a',skin='#f7d5b5',hair='#231c1b',brow='#231c1b',broww=9,browtilt=.003,browarch=.004,browin=-.0008,tilt=.003,eyeh=.0128,irisr=.0112,eyew=1.03,fem=1,smile=.0040,mouthw=.0150,blush=.62,lip='#c2564a',head=dict(jaw=.12,cheek=1.7,nose=.72,fw=1.03))
+    c=kidbase(robe='#cf9a4a',skin='#f7d5b5',hair='#231c1b',brow='#231c1b',broww=9,browtilt=.003,browarch=.004,browin=-.0008,tilt=.003,eyeh=.0142,irisr=.0126,eyew=1.10,fem=1,smile=.0040,mouthw=.0150,blush=.62,lip='#c2564a',head=dict(jaw=.12,cheek=1.7,nose=.62,fw=1.05,fh=.95))
     R=Robe(hem=.44,wide=1.0,deep=1.02,folds=9,amp=.016,seed=111,flare=1.18)
     def p(t):
         for (x,y,w,h,col) in ((.09,.62,.050,.055,'#7f9a92'),(-.08,.80,.035,.04,'#b5694a')):
             m=ss(1.,.93,np.maximum(np.abs(t.x-x)/w,np.abs(t.y-y)/h))*t.front; t.comp(m*.95,col); t.comp(np.exp(-((np.maximum(np.abs(t.x-x)/w,np.abs(t.y-y)/h)-.86)/.04)**2)*t.front*(np.sin((t.x+t.y)*380)>0)*.8,'#f4e8cf')
     add_robed(c,R,p,hang=.03,rt=.058,trim='#a5522f',trimw=.12,shade='#8a5c34',lining='#f0dfb8',hemcol='#a5522f',hemw=.026,rows=16); cross_collar(c,R,'#a5522f',w=.034,yx=1.18,spread=.054,inner='#f4ead2',th=.008); belt(c,R,.935,.050,'#5e7f78',th=.010); sash_tails(c,R,'#5e7f78',x=.05,length=.24,w=.030)
-    paint_legs(c,'#7d8f8c',shade='#4c5c62'); add_legs(c,r=(.088,.080,.076,.062),wr=.006,bottom=.11,puff=.012); add_shoes(c,'#4a3630',toe=.012)
+    paint_legs(c,'#7d8f8c',shade='#4c5c62'); add_legs(c,r=(.078,.074,.072,.062),wr=.006,bottom=.11,puff=.012); add_shoes(c,'#4a3630',toe=.012)
     add_haircap(c,thick=.016); 
     for s in (1,-1):
         add_bun(c,(s*.082,1.640,-.020),.043,n=260); bow_ribbon(c,(s*.098,1.606,.022),'#d9301f',k=1.05,tails=.13,W='head',dirz=.3)
-    for i,(a0,a1,y1) in enumerate(((-.06,-.42,1.541),(.0,-.13,1.534),(.04,.18,1.536),(.08,.46,1.543))): lock(c,[a0,(a0+a1)*.55,a1],[1.630,1.592,y1],w=.016,off=.013,ns=6,tip=.35)
+    for i,(a0,a1,y1) in enumerate(((-.06,-.42,1.541),(.0,-.13,1.534),(.04,.18,1.536),(.08,.46,1.543))): lock(c,[a0,(a0+a1)*.55,a1],[1.630,1.592,y1],w=.016,off=.013,ns=6,tip=.12)
     for s in (1,-1): lock(c,[s*.72,s*1.02,s*1.10],[1.60,1.54,1.455],w=.012,off=.012,ns=6)
     return c
 @char
 def child():
-    c=kidbase(scale=.62,robe='#8fb3a0',skin='#f4d0ae',hair='#231c1b',brow='#231c1b',broww=11,browtilt=.001,browarch=.005,tilt=.0005,eyeh=.0122,irisr=.0112,smile=.0060,mouthw=.0165,blush=.66,lip='#c2604e',head=dict(jaw=.08,cheek=1.9,nose=.72,fw=1.05),hairline=.0)
+    c=kidbase(scale=.62,robe='#8fb3a0',skin='#f4d0ae',hair='#231c1b',brow='#231c1b',broww=11,browtilt=.001,browarch=.005,tilt=.0005,eyeh=.0136,irisr=.0125,eyew=1.08,smile=.0060,mouthw=.0165,blush=.66,lip='#c2604e',head=dict(jaw=.08,cheek=1.9,nose=.62,fw=1.07,fh=.94),hairline=.0)
     R=Robe(hem=.52,wide=1.02,deep=1.05,folds=8,amp=.014,seed=121,flare=1.15,belly=.012)
     add_robed(c,R,None,hang=.02,rt=.058,trim='#e9dcc0',trimw=.12,shade='#54786c',lining='#f4ead2',hemcol='#e9dcc0',hemw=.022,rows=15); cross_collar(c,R,'#e9dcc0',w=.032,yx=1.19,spread=.052,th=.008); belt(c,R,.93,.034,'#c8432b',th=.009)
-    paint_legs(c,'#c8a878',shade='#7a6248'); add_legs(c,r=(.088,.080,.076,.066),wr=.006,bottom=.14,puff=.01); add_shoes(c,'#5a4334',toe=.0)
+    paint_legs(c,'#c8a878',shade='#7a6248'); add_legs(c,r=(.078,.074,.072,.066),wr=.006,bottom=.14,puff=.01); add_shoes(c,'#5a4334',toe=.0)
     sk=mix(c.p['skin'],'#4a4440',.35); add_haircap(c,thick=.004,groove=0); add_bun(c,(0,1.668,.030),.036,n=260); c.sdf(lambda P:torus(P,(0,1.640,.030),.026,.008),(-.05,1.62,-.02),(.05,1.66,.08),.005,120,'#d9301f','head',head=True)
     for s in(1,-1): lock(c,[s*.03,s*.16],[1.61,1.556],w=.014,off=.008,ns=5,tip=.5)
     return c
@@ -249,7 +241,7 @@ def granny():
         t.comp(ss(.70,.695,t.y),'#5e6b78'); t.mul(.6*np.exp(-((t.y-.70)/.006)**2),'#3a2430'); ap=ss(.135,.130,np.abs(t.arc))*t.front*ss(.93,.92,t.y)*ss(.24,.245,t.y); t.comp(ap,'#d9c7a2'); g=(np.abs(np.modf(t.arc/.028+50)[0]-.5)>.42)|(np.abs(np.modf(t.y/.028)[0]-.5)>.42); t.comp(ap*g*.45,'#7f93a0')
     add_robed(c,R,p,hang=.05,rt=.056,trim='#5b3a48',trimw=.10,shade='#5a3a4a',lining='#dccfb4'); cross_collar(c,R,'#5b3a48',w=.030,yx=1.20,spread=.046); belt(c,R,.935,.026,'#d9c7a2',th=.007); add_shoes(c,'#3a3034',toe=.006)
     add_haircap(c,thick=.014); add_bun(c,(0,1.600,-.118),.042,sq=.85,n=260); c.tube([(-.07,1.61,-.125,.0028),(.07,1.60,-.125,.0028)],'#a87b45','head',nr=5,ns=2,head=True)
-    band_y=lambda a:0; c.sdf(lambda P:smax(np.abs(ell(P,(0,1.555,-.002),(.112,.110,.118)))-.004,np.abs(P[:,1]-1.592+.25*(P[:,2]*0))-.013,.004),(-.13,1.56,-.13),(.13,1.62,.13),.0055,420,'#5e6b78','head',head=True); return c
+    band_y=lambda a:0; c.sdf(lambda P:smax(np.abs(ell(P,(0,1.555,-.002),(.112,.110,.118)))-.004,np.abs(P[:,1]-1.592+.25*(P[:,2]*0))-.013,.004),(-.13,1.56,-.13),(.13,1.62,.13),.0055,300,'#5e6b78','head',head=True); return c
 @char
 def villager_f():
     c=human(scale=.95,robe='#d9b8a0',skin='#f4d0b0',hair='#241d1c',brow='#241d1c',broww=8,browtilt=.0,browarch=.005,tilt=.002,eyeh=.0095,fem=1,smile=.0040,blush=.48,lip='#bd4f42',huadian='#c8432b',head=dict(jaw=.24,cheek=1.4))
@@ -265,7 +257,7 @@ def villager_m():
     add_robed(c,R,lambda t:layline(t,'#5a4c38'),hang=.03,rt=.056,trim='#94825f',shade='#6e5c46',lining='#e0d4b8',hemcol='#94825f',hemw=.02,rows=16); round_collar(c,R,'#94825f'); belt(c,R,.945,.030,'#4a3a30',th=.007); sash_tails(c,R,'#4a3a30',x=-.05,length=.20,w=.018)
     paint_legs(c,'#8a8674'); add_legs(c,r=(.080,.068,.062,.052),wr=.006,bottom=.12,puff=.01); add_shoes(c,'#3a302a',toe=.008,boot=.05); add_haircap(c,thick=.008,hat=1.60); add_futou(c,col='#2a2a30',lift=.8); add_stache(c,length=.018,droop=.3,w=.0048); return c
 def straw_hat(c,r=.235,h=.115,y=1.605,tilt=8):
-    Rm=rot('x',tilt); O=np.array([0,y,-.005]); nu,nv=29,8; a=np.linspace(0,2*PI,nu); v=np.linspace(0,1,nv); prof=lambda t:h*(1-t**.92)+.004
+    Rm=rot('x',tilt); O=np.array([0,y,-.005]); nu,nv=25,6; a=np.linspace(0,2*PI,nu); v=np.linspace(0,1,nv); prof=lambda t:h*(1-t**.92)+.004
     A,Vv=np.meshgrid(a,v); rr=r*Vv+.004; P=np.stack([rr*np.sin(A),prof(Vv)+.0025*np.cos(A*14)*Vv,rr*np.cos(A)],-1); Q=P-np.array([0,.008,0]); C=lin(hexc('#c9a55e'))*(.70+.30*np.abs(np.cos(Vv*22)))[...,None]*(.85+.15*np.cos(A*14))[...,None]
     P=P@Rm.T+O;Q=Q@Rm.T+O; u=uv('white',Vv,Vv); c.m.grid(c.htf(P),u,C,'head',wrap=True); c.m.grid(c.htf(Q),u,C*.42,'head',wrap=True,flip=True)
     for s in (1,-1): c.tube([(s*.105,1.600,.01,.0035),(s*.104,1.48,.025,.0035),(s*.055,1.392,.062,.0035),(0,1.378,.075,.0035)],'#8a5a34','head',nr=5,ns=7,head=True)
@@ -279,10 +271,10 @@ def boatman():
     R=Robe(hem=.56,wide=1.05,folds=9,amp=.016,seed=161,flare=1.10); tunic_man(c,R,'#7a6a52','#5d4f3c','#6d7478','#4a4038',bottom=.27); bareshin(c); add_shoes(c,'#a98a52',toe=0,sole='#c9ab6e')
     # 蓑衣 straw cape
     R2=Robe(np.array([[1.34,.066,.066,-.008],[1.325,.085,.078,-.008],[1.30,.130,.095,-.008],[1.26,.185,.120,-.008],[1.20,.225,.145,-.010],[1.10,.255,.165,-.014],[1.0,.275,.180,-.018],[.94,.285,.186,-.02]]),hem=.95,folds=22,amp=0,torso=0,belt=2.,sag=0,seed=3)
-    ph=np.linspace(-PI,PI,57)[4:-4]; ph=np.linspace(.55,2*PI-.55,50)
+    ph=np.linspace(-PI,PI,57)[4:-4]; ph=np.linspace(.55,2*PI-.55,40)
     for k,(y0,y1,o) in enumerate(((1.332,1.13,.018),(1.20,.93,.006))):
-        ys=np.linspace(y0,y1,6); P=np.stack([R2.py(ph,np.full(50,yy)-(np.arange(50)%2)*.030*(i/5)**2-.012*np.sin(ph*9)*(i/5),o+.010*(i/5)+.007*(np.arange(50)%2)*(i/5)) for i,yy in enumerate(ys)])
-        C=lin(hexc('#b08f52'))*(np.array([.55,.95,1,1.0,.92,.8])[:,None]*(.72+.28*(np.arange(50)%2)))[...,None]; c.m.grid(P,uv('white',np.full((6,50),.5),np.linspace(0,1,6)[:,None]*np.ones(50)),C,c.m.w(300,wbody(P.reshape(-1,3),.55)))
+        ys=np.linspace(y0,y1,4); P=np.stack([R2.py(ph,np.full(40,yy)-(np.arange(40)%2)*.030*(i/3)**2-.012*np.sin(ph*9)*(i/3),o+.010*(i/3)+.007*(np.arange(40)%2)*(i/3)) for i,yy in enumerate(ys)])
+        C=lin(hexc('#b08f52'))*(np.array([.55,1,1.0,.82])[:,None]*(.72+.28*(np.arange(40)%2)))[...,None]; c.m.grid(P,uv('white',np.full((4,40),.5),np.linspace(0,1,4)[:,None]*np.ones(40)),C,c.m.w(160,wbody(P.reshape(-1,3),.55)))
     add_haircap(c,thick=.009,hat=1.625); straw_hat(c); add_stache(c,length=.03,droop=.5,w=.007,col='#cbc7bf'); add_fullbeard(c,length=.075,col='#cfcbc3',rise=1.470,taper=.5); return c
 @char
 def woodcutter():
@@ -296,7 +288,7 @@ def woodcutter():
     r=np.random.default_rng(2) # faggot of firewood on the back
     for i in range(13):
         a=r.uniform(0,6.28);q=.085*np.sqrt(r.uniform(0,1)); yy=1.10+q*np.sin(a)*1.0; zz=-.225+q*np.cos(a)*.75; ln=r.uniform(.27,.36); th=r.uniform(.014,.022); dy,dz=r.uniform(-.03,.03,2); cl=['#7a5636','#8c6844','#6a4a30'][i%3]
-        c.tube([(-ln,yy-dy,zz-dz,th),(0,yy,zz,th*1.05),(ln,yy+dy,zz+dz,th*.9)],lambda P,v,cl=cl:np.where(((v<.02)|(v>.98))[:,None],lin(hexc('#d9b98a')),lin(hexc(cl))),'chest',nr=6,ns=3,flat=(0,1,0))
+        c.tube([(-ln,yy-dy,zz-dz,th),(0,yy,zz,th*1.05),(ln,yy+dy,zz+dz,th*.9)],lambda P,v,cl=cl:np.where(((v<.02)|(v>.98))[:,None],lin(hexc('#d9b98a')),lin(hexc(cl))),'chest',nr=5,ns=3,flat=(0,1,0))
     for s in (1,-1): c.tube([(s*.15,1.00,-.215,.115,.090),(s*.165,1.10,-.225,.0,.0)][:1]+[(s*.16,1.10,-.225,.108,.085)],'#c9ab6e','chest',nr=12,ns=2,flat=(0,1,0),caps=False) if 0 else band(c,R,[(s*.62,.96),(s*.80,1.12),(s*1.05,1.262),(s*1.7,1.312),(s*2.5,1.25)],.028,.007,'#c9ab6e',ns=22,off=.004)
     add_fullbeard(c,length=.026,rise=1.476,taper=.2); add_stache(c,length=.018,droop=.4,w=.0075); return c
 @char
@@ -314,12 +306,13 @@ def lamellar(t,m,col,edge,w=.030,h=.034):
 def armour(c,R,metal,rim,under,scarf):
     for s in (1,-1): # breast mirrors 明光 + pauldrons
         q=R.py(np.array([R.phx(s*.070,1.185)]),np.array([1.185]),.004)[0]; n=nrm(np.array([s*.35,0,1.])); f=lambda P,q=q,n=n:smax(ell(P,q-n*.012,(.056,.060,.034)),-(ell(P,q+n*.030,(.040,.042,.018))),.006)
-        c.sdf(f,q-.075,q+.075,.006,260,lambda V,N,q=q:np.where((L((V-q)*np.array([1,.93,.4]))>.043)[:,None],lin(hexc(rim)),lin(hexc(metal))*1.25),wbody)
+        c.sdf(f,q-.075,q+.075,.006,120,lambda V,N,q=q:np.where((L((V-q)*np.array([1,.93,.4]))>.043)[:,None],lin(hexc(rim)),lin(hexc(metal))*1.25),wbody)
         pad=lambda P,s=s:smax(np.abs(ell(P,(s*.165,1.225,-.004),(.086,.100,.098)))-.006,-smin(P[:,1]-1.195,(P[:,0]*s-.120)*1.,.01),.006)
-        o=np.array([s*.17,1.24,0]); c.sdf(pad,o-[.12,.09,.12],o+[.12,.11,.12],.0068,420,lambda V,N:np.where(((V[:,1]<1.212)|(np.abs(np.sin((V[:,1]-1.21)*75))<.22))[:,None],lin(hexc(rim)),lin(hexc(metal))*(.8+.5*ss(0,1,N[:,1]))[:,None]),{('upperarm_L' if s>0 else 'upperarm_R'):.62,'chest':.38})
+        o=np.array([s*.17,1.24,0]); c.sdf(pad,o-[.12,.09,.12],o+[.12,.11,.12],.0068,210,lambda V,N:np.where(((V[:,1]<1.212)|(np.abs(np.sin((V[:,1]-1.21)*75))<.22))[:,None],lin(hexc(rim)),lin(hexc(metal))*(.8+.5*ss(0,1,N[:,1]))[:,None]),{('upperarm_L' if s>0 else 'upperarm_R'):.62,'chest':.38})
         c.tube([tuple((EL+f0*.075)*[s,1,1])+(.052,.050),tuple((EL+f0*.13)*[s,1,1])+(.050,.047),tuple((WR+f0*-.005)*[s,1,1])+(.043,.040)],lambda P,v:np.where((np.abs(np.sin(v*9.5))<.25)[:,None],lin(hexc(rim)),lin(hexc(metal))*.85),'forearm_L' if s>0 else 'forearm_R',nr=10,ns=7,flat=(0,0,1),caps=False)
+    if scarf=='#5a4636': return
     f=lambda P:smin(torus(P*np.array([1,1,1.12]),(0,1.318,.004),.074,.021),ell(P,(.0,1.298,.092),(.026,.024,.018)),.012)
-    c.sdf(f,(-.12,1.26,-.12),(.12,1.36,.13),.0065,420,lambda V,N:np.outer(.7+.4*N[:,1].clip(0),lin(hexc(scarf))),wbody)
+    c.sdf(f,(-.12,1.26,-.12),(.12,1.36,.13),.0065,280,lambda V,N:np.outer(.7+.4*N[:,1].clip(0),lin(hexc(scarf))),wbody)
 def helmet(c,metal,rim,plume,spike=True,cheek=True):
     def f(P):
         d=np.abs(ell(P,(0,1.560,-.006),(.121,.118,.128)))-.0055; d=smax(d,-(P[:,1]-1.563-.0*P[:,2]),.004); br=torus(P*np.array([1,1,.945]),(0,1.570,-.005),.1195,.0085); d=np.minimum(d,br)
@@ -328,12 +321,12 @@ def helmet(c,metal,rim,plume,spike=True,cheek=True):
         return d
     def col(V,N):
         a=np.outer(.72+.5*ss(-.2,1,N[:,1]),lin(hexc(metal))); fl=V[:,1]<1.556; sc=(np.abs(np.sin(V[:,1]*95))<.22)&fl; ri=((np.abs(V[:,1]-1.570)<.011)|(V[:,1]>1.70)|((np.abs(V[:,0])<.008)&(V[:,1]>1.575)&(V[:,2]>0)))
-        a=np.where(sc[:,None],a*.35,a); return np.where(ri[:,None],lin(hexc(rim)),a)
-    c.sdf(f,(-.15,1.39,-.16),(.15,1.75,.14),.0066,1250,col,'head',head=True)
-    if plume: c.tube([(0,1.725,-.006,.006),(0,1.765,-.012,.020),(0,1.790,-.055,.026),(0,1.755,-.115,.022),(0,1.690,-.150,.006)],lambda P,v:np.outer(.7+.4*(1-v),lin(hexc(plume))),'head',nr=8,ns=10,head=True,groove=.12)
+        a=a*(.62+.38*ss(1.40,1.56,V[:,1]))[:,None]; return np.where((V[:,1]>1.70)[:,None],lin(hexc(rim)),a)
+    c.sdf(f,(-.15,1.39,-.16),(.15,1.75,.14),.0066,560,col,'head',head=True); c.sdf(lambda P:np.minimum(torus(P*np.array([1,1,.945]),(0,1.572,-.005),.1205,.0088),box(P,(0,1.590,.121),(.017,.020,.008),.006)),(-.15,1.55,-.16),(.15,1.62,.14),.006,200,rim,'head',head=True)
+    if plume: c.tube([(0,1.725,-.006,.006),(0,1.765,-.012,.020),(0,1.790,-.055,.026),(0,1.755,-.115,.022),(0,1.690,-.150,.006)],lambda P,v:np.outer(.7+.4*(1-v),lin(hexc(plume))),'head',nr=6,ns=8,head=True,groove=.12)
 def soldier(c,R,metal,rim,under,scarf,plume,legs,cape=None):
     def p(t): lamellar(t,ss(.955,.96,t.y)*ss(1.30,1.29,t.y),metal,'#2a2630'); fr=ss(.42,.424,t.y)*ss(.93,.925,t.y)*ss(.22,.30,np.abs(np.abs(t.PH)-0)*1.0+.3*(t.y<0)); lamellar(t,fr*ss(.10,.13,np.abs(np.abs(t.PH)-PI/2)*0+.2),metal,'#2a2630'); t.comp(.95*np.exp(-((t.y-.432)/.010)**2),rim)
-    add_robed(c,R,p,hang=.02,rt=.058,trim=rim,shade='#5a2a2a' if under!='#4b5257' else '#2a2c33',lining=under,rows=17,base=under,hemcol=scarf,hemw=.02); armour(c,R,metal,rim,under,scarf); belt(c,R,.945,.044,'#2a2126',th=.012,plaques=(rim,8)); paint_legs(c,legs); add_legs(c,r=(.082,.070,.060,.052),wr=.006,bottom=.16); add_shoes(c,'#231f24',toe=.014,boot=.12,tris=240)
+    add_robed(c,R,p,hang=.02,rt=.058,trim=rim,shade='#5a2a2a' if under!='#4b5257' else '#2a2c33',lining=under,rows=17,base=under,hemcol=scarf,hemw=.02); armour(c,R,metal,rim,under,scarf); belt(c,R,.945,.044,'#2a2126',th=.012,plaques=(rim,8)); paint_legs(c,legs); add_legs(c,r=(.082,.070,.060,.052),wr=.006,bottom=.16); add_shoes(c,'#231f24',toe=.014,boot=.12,tris=180)
     c.p['ears']=False
 @char
 def soldier_tang():
@@ -345,7 +338,7 @@ def soldier_rebel():
     R=Robe(hem=.36,wide=1.12,deep=1.10,folds=10,amp=.013,seed=201,torso=.001); soldier(c,R,'#4d5058','#7d6a4a','#4b5257','#5a4636','#1d1b20','#3a3230'); add_haircap(c,thick=.004,hat=1.57); helmet(c,'#3f424b','#7d6a4a','#1d1b20')
     # wolf-fur collar
     def f(P): a=np.arctan2(P[:,0],P[:,2]); return torus(P*np.array([.80,1,1.0]),(0,1.300,-.008),.094,.036)+.007*np.sin(a*23+P[:,1]*120)+.004*np.sin(a*11)
-    c.sdf(f,(-.19,1.22,-.15),(.19,1.37,.15),.0075,760,lambda V,N:np.outer(.62+.45*N[:,1].clip(0)+.12*np.sin(np.arctan2(V[:,0],V[:,2])*23),lin(hexc('#8d7a66'))),lambda P:wbody(P,.3)); add_fullbeard(c,length=.050,rise=1.472,taper=.3); add_stache(c,length=.035,droop=.6,w=.0075); sword(c,(.215,.95,.07),ang=-50,L_=.68,sheath='#1d1b20',metal='#7d6a4a',tassel=None); return c
+    c.sdf(f,(-.19,1.22,-.15),(.19,1.37,.15),.0075,340,lambda V,N:np.outer(.62+.45*N[:,1].clip(0)+.12*np.sin(np.arctan2(V[:,0],V[:,2])*23),lin(hexc('#8d7a66'))),lambda P:wbody(P,.3)); add_fullbeard(c,length=.050,rise=1.472,taper=.3); add_stache(c,length=.035,droop=.6,w=.0075); sword(c,(.215,.95,.07),ang=-50,L_=.68,sheath='#1d1b20',metal='#7d6a4a',tassel=None); return c
 # ---------- the traveller
 JPROF=np.array([[1.352,.070,.066,-.004],[1.335,.076,.070,-.004],[1.312,.104,.082,-.004],[1.288,.145,.098,-.003],[1.255,.176,.114,0],[1.20,.184,.130,.003],[1.10,.184,.138,.005],[1.00,.182,.138,.004],[.90,.182,.142,.002],[.82,.178,.142,0],[.785,.168,.134,0]])
 def jacket(c,col='#e3ebe8',zipc='#e07a34'):
@@ -353,25 +346,25 @@ def jacket(c,col='#e3ebe8',zipc='#e07a34'):
     R=Robe(JPROF,hem=.785,folds=5,amp=0,torso=0,belt=2.,puff=pf,sag=0,seed=2)
     t=Cloth(c,R,col,seed=3,ink=.4,grain=.02); v=np.abs(np.sin(PI*(t.y-.785)/q)); t.mul(.75*np.exp(-(v/.20)**2),'#8fa3b0'); r=np.random.default_rng(1); w=np.abs(np.sin(t.PH*21+3*np.sin(t.PH*5)))**8; t.mul(.45*w*np.exp(-(v/.45)**2),'#8fa3b0')
     t.comp(ss(.009,.007,np.abs(t.x))*t.front,'#5f6a72'); t.comp(ss(.0032,.002,np.abs(t.x))*t.front,zipc); t.finish(shade='#93a6b4',wash=.25,hemcol='#c9d5d5',hemw=.014)
-    add_robe(c,R,rows=43,nu=33,hemthick=.02); c.sdf(lambda P:box(P,(.0,1.262,R.py(np.array([0.]),np.array([1.262]),.004)[0][2]),(.005,.014,.004),.003),(-.02,1.23,.08),(.02,1.29,.16),.0028,60,zipc,'chest')
+    add_robe(c,R,rows=39,nu=27,hemthick=.02); c.sdf(lambda P:box(P,(.0,1.262,R.py(np.array([0.]),np.array([1.262]),.004)[0][2]),(.005,.014,.004),.003),(-.02,1.23,.08),(.02,1.29,.16),.0028,60,zipc,'chest')
     paint_sleeve(c,col,trim='#c9d5d5',trimw=.05,shade='#93a6b4',ink=.0,pat=lambda u,v,a:a*(1-.42*np.exp(-(np.abs(np.sin(PI*v*7.5))/.24)**2)[...,None]*(1-hexc('#7f95a4')))) 
-    add_sleeves(c,hang=0,rt=.069,rcuff=.055,ns=26,nr=14,folds=.35,puff=lambda s:.0115*(np.abs(np.sin(PI*s*7.5))**.55-.6)*ss(0,.1,s),lining='#5f6a72',reach=.012)
+    add_sleeves(c,hang=0,rt=.069,rcuff=.055,ns=24,nr=11,folds=.35,puff=lambda s:.0115*(np.abs(np.sin(PI*s*7.5))**.55-.6)*ss(0,.1,s),lining='#5f6a72',reach=.012)
     # stand collar + hood lying on the back
     f=lambda P:smax(np.abs(torus(P*np.array([1,.55,1.02]),(0,1.352*.55,-.002),.074,.020))-.004,-(P[:,2]-.070+np.abs(P[:,0])*0-.02*0)*-1-.02,.004)
     f=lambda P:smin(torus(P*np.array([1,.62,1.03])-np.array([0,-(P[:,2]*0).mean(),0]),(0,1.350*.62,-.004),.076,.0165),chain(P,[(-.098,1.328,-.040,.024),(-.075,1.318,-.104,.036),(0,1.292,-.135,.046),(.075,1.318,-.104,.036),(.098,1.328,-.040,.024)],.02),.016)
-    c.sdf(f,(-.15,1.22,-.20),(.15,1.40,.12),.0072,620,lambda V,N:lin(hexc(col))*(.70+.30*ss(-.5,.7,N[:,1]))[:,None],lambda P:wbody(P,.1)); return R
+    c.sdf(f,(-.15,1.22,-.20),(.15,1.40,.12),.0072,440,lambda V,N:lin(hexc(col))*(.70+.30*ss(-.5,.7,N[:,1]))[:,None],lambda P:wbody(P,.1)); return R
 def scarfless(c): pass
-def modern(c,R): paint_legs(c,'#42608a',shade='#2a3c5e',jeans=True); add_legs(c,r=(.082,.072,.060,.060),wr=.0045,bottom=.075); add_shoes(c,'#eceae4',toe=0,sole='#ffffff',sneaker=True,tris=260)
+def modern(c,R): paint_legs(c,'#42608a',shade='#2a3c5e',jeans=True); add_legs(c,r=(.082,.072,.060,.060),wr=.0045,bottom=.075); add_shoes(c,'#eceae4',toe=0,sole='#ffffff',sneaker=True,tris=180)
 def hair_m(c):
     add_haircap(c,thick=.020,volume=(1.02,1.05,1.03),groove=.003,low=lambda a:hairline(a,c.p)+.018*ss(1.7,2.4,np.abs(a))+.0*a)
-    for a0,a1,a2,y1,w in ((.30,.02,-.30,1.550,.019),(.36,.22,-.02,1.546,.018),(.42,.48,.30,1.548,.017),(.48,.70,.68,1.548,.015),(.20,-.28,-.62,1.556,.018),(.10,-.55,-.88,1.560,.015)): lock(c,[a0,(a0+a1)/2,a1,a2],[1.640,1.622,1.592,y1],w=w,off=.020,ns=8,tip=.3)
+    for a0,a1,a2,y1,w in ((.30,.02,-.30,1.550,.019),(.36,.22,-.02,1.546,.018),(.42,.48,.30,1.548,.017),(.48,.70,.68,1.548,.015),(.20,-.28,-.62,1.556,.018),(.10,-.55,-.88,1.560,.015)): lock(c,[a0,(a0+a1)/2,a1,a2],[1.640,1.622,1.592,y1],w=w,off=.020,ns=7,tip=.06)
     for s in (1,-1): lock(c,[s*.85,s*1.08,s*1.13],[1.60,1.55,1.492],w=.013,off=.012,ns=6,tip=.4)
     r=np.random.default_rng(3)
-    for a in np.linspace(1.5,2*PI-1.5,9): lock(c,[a*.98,a,a+.10*np.sin(a*5)],[1.61,1.54,1.445+.012*np.sin(a*7)],w=.019,off=.019,ns=6,tip=.35)
+    for a in np.linspace(1.5,2*PI-1.5,9): lock(c,[a*.98,a,a+.10*np.sin(a*5)],[1.61,1.54,1.445+.012*np.sin(a*7)],w=.019,off=.019,ns=5,tip=.10)
 def hair_f(c):
     lw=lambda a:np.interp(np.abs(a),[0,.42,.62,.80,1.0,3.2],[1.584,1.576,1.50,1.452,1.425,1.418])
     add_haircap(c,thick=.022,flare=.012,edge=.006,volume=(1.02,1.04,1.03),groove=.003,low=lw)
-    for a0,a1,a2,y1,w in ((-.02,-.12,-.16,1.533,.017),(.06,.12,.12,1.532,.017),(-.06,-.34,-.42,1.534,.017),(.10,.36,.40,1.534,.017),(-.10,-.55,-.66,1.530,.016),(.14,.58,.66,1.530,.016)): lock(c,[a0,(a0+a1)/2,a1,a2],[1.642,1.622,1.592,y1],w=w,off=.019,ns=8,tip=.55)
+    for a0,a1,a2,y1,w in ((-.02,-.12,-.16,1.533,.017),(.06,.12,.12,1.532,.017),(-.06,-.34,-.42,1.534,.017),(.10,.36,.40,1.534,.017),(-.10,-.55,-.66,1.530,.016),(.14,.58,.66,1.530,.016)): lock(c,[a0,(a0+a1)/2,a1,a2],[1.642,1.622,1.592,y1],w=w,off=.019,ns=7,tip=.30)
     for s in (1,-1): lock(c,[s*.55,s*.82,s*.90,s*.84],[1.605,1.55,1.48,1.405],w=.019,off=.018,ns=8,tip=.4)
 PM=dict(skin='#f4d2b4',hair='#2a2322',brow='#2a2322',broww=11,browtilt=.0,browarch=.0035,tilt=.0012,eyeh=.0088,irisr=.0100,smile=.0020,blush=.30,lip='#b9665a',head=dict(jaw=.25,cheek=.8))
 PF=dict(skin='#f7d7bb',hair='#2b2224',brow='#33292a',broww=8,browtilt=.0,browarch=.0045,tilt=.0022,eyeh=.0102,irisr=.0102,fem=1,smile=.0028,blush=.42,lip='#c0594e',head=dict(jaw=.30,cheek=1.0,fw=.97),scale=.965)

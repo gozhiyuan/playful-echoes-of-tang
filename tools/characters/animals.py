@@ -91,13 +91,13 @@ def cat():
         b.decal(c0,ux*1.20,uy*1.16,almond(14,.86,.66,.16),'#08080b','head',.0007,1)
         b.decal(c0,ux,uy,almond(14,.82,.60,.16),lambda r,p:mix('#f4c54a','#d98a1e',ss(-.1,.8,p[:,1]*r))*(1-.25*(r>.9))[:,None],'head',.0016,2)
         b.decal(c0,ux*.27,uy*.66,disc(10),'#0b0a0c','head',.0024,1); b.decal(c0+V(-.0042,.0052,0),ux*.17,uy*.17,disc(7),'#fffdf2','head',.0030,1)
-        b.decal(c0,ux*1.16,uy*1.12,almond(12,.84,.64,.16),lambda r,p:mix('#1c1e26','#0a0a0d',ss(.75,1.,r)),'lids',.0036-.0,2)
+        b.decal(c0,ux*1.16,uy*1.12,almond(12,.88,.70,.16)*1.10,'#1d1f28','lids',.0044,2); L_=np.linspace(-1,1,7); b.decal(c0,ux*1.12,uy,np.concatenate([np.stack([L_,-.34+.30*L_**2+.14*L_],-1),np.stack([L_[::-1],-.34+.30*L_[::-1]**2+.14*L_[::-1]+.10+.10*(1-L_[::-1]**2)],-1)]),'#6d7284','lids',.0056,1)
         # inner ear
         b.decal(V(m*.0335,.326,.163),V(m*.0120,-.0035,0),V(m*.0050,.0165,0),np.array([[-1,-.75],[1,-.75],[.35,.2],[.02,.95],[-.35,.2]]),lambda r,p:mix('#7a5a60','#2a2026',r),'ear_L' if m>0 else 'ear_R',.0012,2)
         for k in range(3): p0=V(m*.013,.2645-.003*k,.212); p1=p0+V(m*.050,.010-.010*k,.004); b.tube([(*p0,.0007),(*(p0+(p1-p0)*.5+V(0,.003,0)),.0006),(*p1,.0002)],'#b9bcc6','head',nr=3,ns=4,flat=(0,1,0))
     b.decal(V(0,.2705,.219),V(.0058,0,0),V(0,.0042,0),np.array([[-1,.7],[0,.9],[1,.7],[.45,-.3],[0,-1],[-.45,-.3]]),'#5a3f45','head',.0012,1)
     # lids are parked behind the eye socket and slide out to blink
-    HID=V(0,0,-.009); J=b.J
+    HID=V(0,-.002,-.022); J=b.J
     def base(t,**k): p={'root':J['hips'].copy(),'pos:lids':HID}; p.update(k); return p
     def tail(p,curl,sway,t,sp=1,amp=9): 
         for i in range(5): p[f'tail{i+1}']=E(curl[i],sway[i]+amp*(.5+.28*i)*S(t,sp,-.09*i),0)
@@ -135,7 +135,7 @@ def cat():
         p=base(t); br=S(t,2); p['root']=V(0,.074,-.075); p['hips']=E(-40); p['spine']=E(-15+.6*br); p['chest']=E(12+.6*br); p['neck']=E(16); look(p,t); p['neck']=E(26); p['head']=E(17+2*S(t,2))@E(0,np.interp(t,[0,.18,.26,.46,.56,.80,.88,1],[0,0,22,24,-12,-14,0,0]),3*S(t))
         for s,m in (('L',1),('R',-1)):
             p[f'ik:fu_{s}']=(f'fl_{s}',f'fp_{s}',V(m*.022,.026,.076),V(0,0,-1)); p[f'W:fp_{s}']=np.eye(3)
-            p[f'ik:hu_{s}']=(f'hl_{s}',f'hk_{s}',V(m*.050,.026,-.070),V(m*.35,.8,1)); p[f'W:hk_{s}']=E(78,m*8); p[f'W:hp_{s}']=E(0,m*10)
+            p[f'ik:hu_{s}']=(f'hl_{s}',f'hk_{s}',V(m*.050,.024,-.085),V(m*.35,.8,1)); p[f'W:hk_{s}']=E(-70,m*8); p[f'W:hp_{s}']=E(0,m*10)
         # tail sweeps round to the front paws
         w=S(t); q=E(-66,20); sp=[(-62,38,0),(-3,46,0),(-4,48,0),(-6,40,0),(-14-10*max(0,S(t,2)),26,0)]; W=E(0,0,0); yaw=0
         dirs=[]; ang=[52,104,146,172,196+10*w]
@@ -143,14 +143,14 @@ def cat():
             d=V(np.sin(np.radians(ang[i])),-.52 if i==0 else (.0 if i<4 else .10+.16*max(0,w)),-np.cos(np.radians(ang[i]))); r=nrm(J[f'tail{i+2}']-J[f'tail{i+1}']) if i<4 else nrm(V(*tp[5])-V(*tp[4])); p[f'W:tail{i+1}']=frame(d,V(0,1,0))@frame(r,V(0,1,0) if abs(r[1])<.9 else V(0,0,1)).T
         return p
     def sleep(t):
-        br=S(t); p=base(t); p['pos:lids']=V(0,0,0); p['root']=V(.02,.066+.0018*br,-.055); p['hips']=E(4,-38,8); p['spine']=E(4,44,0)@np.eye(3); p['chest']=E(8+.8*br,46,-4); p['neck']=E(40,30,0); p['head']=E(-8,28,-10); p['ear_R']=E(0,0,10 if .4<t<.44 else 0)
+        br=S(t); p=base(t); p['pos:lids']=V(0,0,0); p['root']=V(.02,.066+.0018*br,-.055); p['hips']=E(4,-38,8); p['spine']=E(4,44,0)@np.eye(3); p['chest']=E(8+.8*br,46,-4); p['neck']=E(38,20,0); p['head']=E(-22,22,-6); p['ear_R']=E(0,0,10 if .4<t<.44 else 0)
         G,X=b.solve(dict(p)); 
         for s,m in (('L',1),('R',-1)):
-            c=X['chest'];f=G['chest']@V(0,0,1);sd=G['chest']@V(m,0,0); tg=c+f*(.050)+sd*.020; tg[1]=.022; p[f'ik:fu_{s}']=(f'fl_{s}',f'fp_{s}',tg,-f); p[f'hint:fu_{s}']=G['chest']@V(1,0,0); p[f'W:fp_{s}']=E(0,60 if m>0 else 40)
-            hf=G['hips']@V(0,0,1);hs=G['hips']@V(m,0,0); hk=X['hips']+hs*.052-hf*.02; hk[1]=.024; p[f'ik:hu_{s}']=(f'hl_{s}',f'hk_{s}',hk,hf+V(0,.6,0)+hs*.4); p[f'hint:hu_{s}']=G['hips']@V(1,0,0); p[f'W:hk_{s}']=E(0,-38)@E(80); p[f'W:hp_{s}']=E(0,-30)
+            c=X['chest'];f=G['chest']@V(0,0,1);sd=G['chest']@V(m,0,0); tg=X['head']*[1,0,1]+(X['head']-X['neck'])*[1,0,1]*.35+sd*.022; tg[1]=.020; p[f'ik:fu_{s}']=(f'fl_{s}',f'fp_{s}',tg,-f); p[f'hint:fu_{s}']=G['chest']@V(1,0,0); p[f'W:fp_{s}']=E(0,60 if m>0 else 40)
+            hf=G['hips']@V(0,0,1);hs=G['hips']@V(m,0,0); hk=X['hips']+hs*.052-hf*.02; hk[1]=.024; p[f'ik:hu_{s}']=(f'hl_{s}',f'hk_{s}',hk,hf+V(0,.6,0)+hs*.4); p[f'hint:hu_{s}']=G['hips']@V(1,0,0); p[f'W:hk_{s}']=E(0,-38)@E(-72); p[f'W:hp_{s}']=E(0,-30)
         ang=[10,62,108,146,178]; 
         for i in range(5):
-            a=np.radians(ang[i]+2*br); d=V(np.sin(a),-.42 if i==0 else -.03,-np.cos(a)); r=nrm(V(*tp[i+1])-V(*tp[i])); p[f'W:tail{i+1}']=frame(d,V(0,1,0))@frame(r,V(0,1,0) if abs(r[1])<.9 else V(0,0,1)).T
+            a=np.radians(ang[i]+2*br); d=V(np.sin(a),(-.95,-.45,-.05,0,.05)[i],-np.cos(a)); r=nrm(V(*tp[i+1])-V(*tp[i])); p[f'W:tail{i+1}']=frame(d,V(0,1,0))@frame(r,V(0,1,0) if abs(r[1])<.9 else V(0,0,1)).T
         return p
     b.clip('idle',6,idle);b.clip('walk',.875,walk);b.clip('run',.5,run);b.clip('sit',6,sit);b.clip('sleep',4.5,sleep); return b
 # ------------------------------------------------ hoofed animals

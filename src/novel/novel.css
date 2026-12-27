@@ -21,7 +21,7 @@
 @keyframes nvrin{from{opacity:0;transform:translate(-50%,8px)}}
 .nvr-pop h3{font:400 25px "EOT Brush","EOT Kai",KaiTi,serif;margin:0 0 2px;letter-spacing:.08em}
 .nvr-pop p{margin:0 0 12px;font-size:14px;line-height:1.7;color:#6d6052}
-.nvr-toc button{display:flex;width:100%;align-items:baseline;gap:12px;text-align:left;padding:7px 8px}
+.nvr-toc button{display:flex;width:100%;gap:12px;text-align:left;align-items:center;padding:4px 8px}
 .nvr-toc i{font-style:normal;font-size:13px;color:#a5321f;width:4.2em;flex:none}.nvr-toc b{font:400 20px "EOT Brush","EOT Kai",serif;flex:1}.nvr-toc span{font-size:14px;color:#7d7061}
 .nvr-opt{display:block!important;width:100%;text-align:left;padding:10px 12px!important;border-top:1px solid rgba(120,96,56,.25)!important;border-radius:0!important}
 .nvr-opt b{display:block;font-weight:400;font-size:17px}.nvr-opt span{display:block;font-size:13.5px;line-height:1.6;color:#7d7061;letter-spacing:0}

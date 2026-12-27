@@ -321,7 +321,7 @@ class Mix:
         s.add(tr,x.astype(F),t,g*3.0,pan);s.lines.append(dict(i=i,start=round(t,3),end=round(t+len(x)/SR,3)));return t+len(x)/SR
     def cue(s,name,t):s.cues.append(dict(t=round(t,3),name=name))
     def set(s,tr,g=1.,rev=0.,space='hall',eq=None,body_=None,wid=None,duck=1.):s.fx[tr]=(g,rev,space,eq,body_,wid,duck)
-    def render(s,duckdb=6.,auto=None):
+    def render(s,duckdb=6.,auto=None,arc=None):
         out=np.zeros((s.n,2));sends={};gt=np.interp(np.arange(s.n)/SR,*zip(*s.gate))[:,None] if s.gate else None
         duck=np.ones(s.n)
         if 'voice' in s.tr:
@@ -338,6 +338,7 @@ class Mix:
             if os.environ.get('DBG'):
                 a=np.sqrt((x**2).mean(1));print('   ',k,'rms %.1f  loud %.1f dB'%(20*np.log10(a.mean()+1e-9),20*np.log10(np.sqrt(np.percentile(np.maximum(uniform_filter1d(a**2,SR//2),0),95))+1e-9)))
             fr=k=='voice' or k in s.free
+            if arc and k!='voice':x=x*db(np.interp(np.arange(s.n)/SR,*zip(*arc)))[:,None]
             if gt is not None and not fr:x=x*gt
             out+=x
             if rev:sends[sp,fr]=sends.get((sp,fr),0)+x*rev

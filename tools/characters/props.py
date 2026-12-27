@@ -50,10 +50,10 @@ def lantern():
     b.tube([(0,-.10,0,.0022),(0,.0,0,.0022)],'#4a2a1c','r',5,2); b.tube([(0,-.323,0,.004),(0,-.36,0,.011),(0,-.44,0,.014),(0,-.47,0,.010)],'#e0a83a','r',8,8)
     b.tube([(0,.0,0,.0055),(0,.012,-.16,.0060),(0,.0,-.42,.0065)],'#7a4a2c','r',6,6); return b    # carrying stick runs back to the hand (origin = hook)
 def umbrella():
-    b=P_('prop_umbrella'); n=24; a=np.linspace(0,2*PI,n*2+1); v=np.linspace(0,1,7); A,Vv=np.meshgrid(a,v); r=.50*Vv+.004; rid=np.abs(np.cos(A*n/2)); y=.62-.165*Vv**1.25-.012*(1-rid)*Vv; P=np.stack([r*np.sin(A),y,r*np.cos(A)],-1); band_=np.exp(-((Vv-.80)/.035)**2)+np.exp(-((Vv-.90)/.02)**2)
+    b=P_('prop_umbrella'); n=24; a=np.linspace(0,2*PI,n*2+1); v=np.linspace(0,1,7); A,Vv=np.meshgrid(a,v); r=.50*Vv+.004; rid=np.abs(np.cos(A*n/2)); y=1.02-.165*Vv**1.25-.012*(1-rid)*Vv; P=np.stack([r*np.sin(A),y,r*np.cos(A)],-1); band_=np.exp(-((Vv-.80)/.035)**2)+np.exp(-((Vv-.90)/.02)**2)
     for s in (1,-1): c=mix('#d9a24a' if s>0 else '#c88e3c','#a5402c',np.clip(band_,0,1)); c=c*(.86+.14*rid)[...,None]*(1 if s>0 else .7); G=gridnormals(P,True); b.m.grid(P-[0,.004*(s<0),0],(0,0),lin(c),'r',flip=G[...,1].mean()*s<0)
-    for i in range(12): t=i/12*2*PI; b.tube([(.30*np.sin(t),.505,.30*np.cos(t),.0028),(.014*np.sin(t),.41,.014*np.cos(t),.0028)],'#8a5a34','r',4,2)
-    b.tube([(0,-.12,0,.0095),(0,.60,0,.0080)],'#8a5a34','r',8,2); b.tube([(0,.39,0,.017),(0,.43,0,.017)],'#5a3622','r',8,2); b.tube([(0,.605,0,.022),(0,.640,0,.016),(0,.665,0,.004)],'#3a241a','r',8,5); b.tube([(0,-.16,0,.012),(0,-.12,0,.012)],'#3a241a','r',8,2); return b
+    for i in range(12): t=i/12*2*PI; b.tube([(.30*np.sin(t),.905,.30*np.cos(t),.0028),(.014*np.sin(t),.81,.014*np.cos(t),.0028)],'#8a5a34','r',4,2)
+    b.tube([(0,-.12,0,.0095),(0,1.0,0,.0080)],'#8a5a34','r',8,2); b.tube([(0,.79,0,.017),(0,.83,0,.017)],'#5a3622','r',8,2); b.tube([(0,1.005,0,.022),(0,1.040,0,.016),(0,1.065,0,.004)],'#3a241a','r',8,5); b.tube([(0,-.16,0,.012),(0,-.12,0,.012)],'#3a241a','r',8,2); return b
 def scroll():
     b=P_('prop_scroll'); b.tube([(-.15,0,0,.022),(.15,0,0,.022)],'#e9dcbc','r',12,2,flat=(0,1,0)); 
     for s in (1,-1): b.tube([(s*.150,0,0,.011),(s*.172,0,0,.011),(s*.176,0,0,.015),(s*.186,0,0,.013)],'#7a3a2a','r',8,6,flat=(0,1,0))

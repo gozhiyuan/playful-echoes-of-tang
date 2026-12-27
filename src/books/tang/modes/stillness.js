@@ -1,0 +1,38 @@
+// 辋川常驻机制：动则褪色，静则成画。颜色从脚下由近及远长出来；声音、落叶、光、走近的小兽一层层来。
+import { THREE, rawMat, G, Snd, clamp, lerp, smooth, damp } from './_fx.js';
+export const persistent = true;
+/** 其他模式可暂时接管：still.hold = { r }（只留脚边 r 米）；置空即归还 */
+export const still = { hold: null, k: 0 };
+let cur = null;
+const FOOT = 4.2;
+export default async function run(ctx) {
+  cur?.stop(); const { game, world: w } = ctx, snd = new Snd(ctx), S = game.state; let r = 0, t = 0, slot = -1, over = false, dead = false, chirpT = 0, said = 0, wasMoving = false, drain = 0, anim = null, animCd = 6, endT = 0; const flag = (k) => S.flags?.[k];
+  const ended = () => S.env.paint >= 1 || flag('c3_poem') || S.cines?.includes('c3_luzhai');
+  // ---------- 落叶：只在静下来时，围着人落 ----------
+  const n = 26, pos = new Float32Array(n * 3), sd = new Float32Array(n); for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, d = 1.2 + Math.sqrt(Math.random()) * 7; pos.set([Math.cos(a) * d, 2.6 + Math.random() * 3.4, Math.sin(a) * d], i * 3); sd[i] = Math.random(); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('aR', new THREE.BufferAttribute(sd, 1)); const lu = { uL: { value: 0 }, uRes: G.uRes };
+  const leaves = new THREE.Points(g, rawMat({ transparent: true, uniforms: lu, vert: 'attribute float aR;varying float vR,vA;uniform vec2 uRes;void main(){vR=aR;float k=fract(uTime*(.09+.05*aR)+aR*7.);vec3 p=position;p.y*=1.-k;p.x+=sin(uTime*.9+aR*30.)*.5;p.z+=cos(uTime*.7+aR*21.)*.5;vA=smoothstep(0.,.12,k)*smoothstep(1.,.9,k);vec4 q=modelMatrix*vec4(p,1.);vWP=q.xyz;vec4 mv=viewMatrix*q;vD=length(mv.xyz);gl_Position=projectionMatrix*mv;gl_PointSize=clamp(.13*uRes.y/vD,2.,34.);}', frag: 'uniform float uL;varying float vR,vA;void main(){vec2 p=gl_PointCoord-.5;float a=vR*6.28+uTime*(1.+vR);p=mat2(cos(a),-sin(a),sin(a),cos(a))*p;p.y*=1.5+1.3*abs(sin(uTime*1.8+vR*30.));float d=length(p)+.12*abs(p.x);vec3 c=mix(vec3(.80,.42,.20),vec3(.86,.68,.30),vR);gl_FragColor=vec4(c*mix(uSunCol,vec3(1.),.4),smoothstep(.44,.34,d)*vA*uL);}' })); leaves.frustumCulled = false; leaves.renderOrder = 12; w.add(leaves);
+  // ---------- 小兽 ----------
+  const shy = async () => { const story = [...w.actors.values()].some((a) => a.model === 'deer' && a.g.visible) || flag('c3_deer_here'), p = game.pl.pos, P = { x: p.x, z: p.z }, kind = story || (P.x < -4 && Math.random() < .55) ? 'crane' : 'deer'; const f = new THREE.Vector3(); w.camera.getWorldDirection(f); const base = Math.atan2(f.x, f.z); let far = null, near = null; const ok = (x, z) => !w.blocked(x, z, .5) && Math.abs(w.heightAt(x, z) - p.y) < 6 && !Object.values(w.points).some((q) => Math.hypot(q.x - x, q.z - z) < 2);
+    for (let i = 0; i < 60 && !near; i++) { const a = base + (Math.random() - .5) * 1.1, d = 9 + Math.random() * 5.5, x = p.x + Math.sin(a) * d, z = p.z + Math.cos(a) * d; if (!ok(x, z)) continue; let clear = true; for (let s = 2; s < d; s += 1) { const X = p.x + Math.sin(a) * s, Z = p.z + Math.cos(a) * s; if (w.hf(X, Z) > p.y + 1.6 || w.circles.some((c) => c.h > 1.6 && (c.x - X) ** 2 + (c.z - Z) ** 2 < c.r * c.r)) { clear = false; break; } } if (clear) near = [x, z, a, d]; } if (!near) return;
+    for (let i = 0; i < 40 && !far; i++) { const a = near[2] + (Math.random() - .5) * 1.2, d = near[3] + 8 + Math.random() * 7, x = p.x + Math.sin(a) * d, z = p.z + Math.cos(a) * d; if (ok(x, z)) far = [x, z]; } far ||= near; const me = anim = { st: 'load' }; const a = await w.spawn('still_' + kind, kind, { x: far[0], z: far[1], yaw: 0 }); if (dead || anim !== me) { w.remove('still_' + kind); return; } Object.assign(me, { a, kind, st: 'come', t: 0, from: P }); a.g.scale.setScalar(.01); a.speed = kind === 'deer' ? .95 : .7; a.walk(w.route(far[0], far[1], near[0], near[1], 40) || [[near[0], near[1]]]); };
+  const flee = () => { const o = anim; if (!o?.a || o.st === 'flee') return; o.st = 'flee'; o.t = 0; const a = o.a, p = game.pl.pos, d = Math.atan2(a.pos.x - p.x, a.pos.z - p.z); a.stop(); if (o.kind === 'crane') { a.fly = true; a.play('fly'); a.targetYaw = d; o.dir = d; ctx.audio.sfx('page', .5, .6); } else { a.speed = 3; const x = a.pos.x + Math.sin(d) * 26, z = a.pos.z + Math.cos(d) * 26; a.walk(w.route(a.pos.x, a.pos.z, x, z, 40) || [[x, z]], true); snd.hiss(700, .8, .12, .12); snd.hiss(600, .8, .1, .1, .22); } };
+  const animals = (dt, busy) => { animCd -= dt; const o = anim; if (!o) { if (t > 6 && animCd <= 0 && !busy && !still.hold && !over) { animCd = 30; shy().catch(() => { anim = null; }); } return; } if (!o.a) return; o.t += dt; const a = o.a, k = o.st === 'flee' ? 1 - smooth(2.6, 4, o.t) : smooth(0, 1.4, o.t); a.g.scale.setScalar(Math.max(.01, k)); if (o.st === 'come' && !a.path) { o.st = 'stay'; o.t = 2; } if (o.st === 'stay') { o.lk = (o.lk || 0) - dt; if (o.lk <= 0) { o.lk = 3 + Math.random() * 4; const p = game.pl.pos; if (Math.random() < .5) a.faceTo(p.x, p.z); else a.targetYaw += (Math.random() - .5) * 1.6; } } if (o.st === 'flee') { if (o.kind === 'crane') { a.pos.x += Math.sin(o.dir) * dt * 5; a.pos.z += Math.cos(o.dir) * dt * 5; a.pos.y += dt * Math.min(3.4, o.t * 2.4); } if (o.t > 4) { w.remove(a.id); anim = null; animCd = 22; } } else if (t < .1 && !busy && Math.hypot(o.from.x - game.pl.pos.x, o.from.z - game.pl.pos.z) > 1.2) flee(); };
+  const release = () => { if (slot >= 0) { G.uSpots.value[slot].set(0, 0, 0, 0); slot = -1; } };
+  const step = (dt) => {
+    if (dead || !game.pl) return; const p = game.pl, busy = game.runner?.busy && !game.modeOn, sh = w.api?.shafts;
+    if (!over && ended()) { over = true; endT = 0; if (sh) sh.on = null; if (game.audio) game.audio.mute = false; } if (over) { endT += dt; if (endT > 6) release(); lu.uL.value *= 1 - dt; flee(); animals(dt, busy); return; }
+    const mv = p.moving, hold = still.hold; if (mv) { if (!wasMoving) drain = .12; t = 0; drain -= dt; if (drain <= 0) r += ((p.running ? 2.6 : FOOT) - r) * damp(r > 14 ? 3.4 : 2.6, dt); }
+    else { t += dt; const cap = hold ? hold.r ?? 2.4 : busy ? (!flag('c3_met_wang') ? 5 : flag('c3_dusk') ? 1e3 : 24) : 1e3; if (r < cap && t > .25) r = Math.min(cap, r + (4 + r * .45) * dt * smooth(.25, 1, t)); else if (hold && r > cap) r += (cap - r) * damp(2.4, dt); r = Math.min(r, 150); }
+    wasMoving = mv; still.k = game.stillness = hold ? 0 : clamp(0, 1, t / 5);
+    // 颜料：占用「下一个会被剧情覆盖」的那个晕点，互不打架
+    const s = (w._spots || 0) % G.uSpots.value.length; if (s !== slot) slot = s; const gy = p.pos.y; G.uSpots.value[slot].set(p.pos.x, gy + .3, p.pos.z, r);
+    if (!w._pa) { const to = !mv && !hold && r > 42 ? smooth(42, 135, r) : 0, u = G.uPaint; u.value += (to - u.value) * damp(to > u.value ? 3 : 2.6, dt); if (u.value < .002) u.value = 0; }
+    // 一层一层
+    const q = mv || hold ? 0 : t; if (game.audio) game.audio.mute = !hold && !busy && q < .5; if (!mv && !hold && !busy) { if (said < 1 && t > .7) { said = 1; ctx.audio.sfx('paint', .28, .8); } if (t > 1.3) { chirpT -= dt; if (chirpT <= 0) { chirpT = 2.6 + Math.random() * 4.5; snd.chirp(.35 + .3 * Math.random()); } } } else { said = 0; chirpT = .2; }
+    leaves.position.set(p.pos.x, gy, p.pos.z); lu.uL.value += (smooth(1.8, 3.6, q) * .95 - lu.uL.value) * damp(q ? 2 : 5, dt); leaves.visible = lu.uL.value > .01; if (sh) sh.on = w.timeName === 'dusk' ? null : smooth(3.6, 6.5, q) * .5;
+    animals(dt, busy || hold);
+  };
+  const off = ctx.tick(step); r = FOOT;
+  const api = { stop() { if (dead) return; dead = true; off(); release(); w.scene.remove(leaves); g.dispose(); if (anim?.a) w.remove(anim.a.id); if (w.api?.shafts) w.api.shafts.on = null; if (game.audio) game.audio.mute = false; if (cur === api) cur = null; }, get r() { return r; }, get t() { return t; } }; cur = api; void lerp; return api;
+}

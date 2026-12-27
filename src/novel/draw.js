@@ -55,7 +55,9 @@ export async function drawBase(g, page, F, sc, imgs) {
   g.drawImage(paper(), 0, 0, F.W, F.H);
   for (const o of page.ops) if (o.o === 'i') { const im = await imgs.get(o.key); if (!drawable(im)) continue; g.save(); g.globalCompositeOperation = 'multiply'; if (o.mode === 'plate') { cover(g, im, o.x, o.y, o.w, o.h); g.globalCompositeOperation = 'source-over'; g.strokeStyle = 'rgba(60,44,24,.35)'; g.lineWidth = .5; g.strokeRect(o.x, o.y, o.w, o.h); } else { const c = dissolve(im, o.w * sc, o.h * sc, o.mode, o.mode === 'mist' ? .8 : .5); g.globalCompositeOperation = 'source-over'; g.drawImage(c, o.x, o.y, o.w, o.h); free(c); } g.restore(); }
 }
-export async function drawPage(g, page, F, sc, imgs) { g.save(); g.scale(sc, sc); await drawBase(g, page, F, sc, imgs); if (page.kind !== 'cover') drawInk(g, page); g.restore(); }
+export async function drawPage(g, page, F, sc, imgs) { g.save(); g.scale(sc, sc); await drawBase(g, page, F, sc, imgs); if (page.kind !== 'cover') inkOn(g, page, F); g.restore(); }
+/** 直接画在成品页上：印章的阴文是镂空的，底下补一层纸色 */
+export function inkOn(g, page, F) { drawInk(g, page); g.save(); g.globalCompositeOperation = 'destination-over'; g.fillStyle = '#f4ecdb'; g.fillRect(0, 0, F.W, F.H); g.restore(); }
 
 // ---- 封面：藏青布面、泥金山水、题签 ----
 async function drawCover(g, F, c, imgs) {

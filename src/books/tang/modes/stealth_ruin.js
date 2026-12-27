@@ -9,7 +9,7 @@ export default async function run(ctx) {
   const throwIt = () => { if (!S || S.phase !== 'play' || cool > 0) return; if (stones <= 0) { S.bark(me, '（没有石子了。）', 1300, 'think'); return; } stones--; cool = 1.1; pipes();
     // 朝镜头前方抛；有守卫/鸦群在前方时略作吸附
     const a = w.cam.yaw + Math.PI, R = 9; let tx = me.pos.x + Math.sin(a) * R, tz = me.pos.z + Math.cos(a) * R; for (const f of flocks) { if (f.up) continue; const d = Math.hypot(f.x - me.pos.x, f.z - me.pos.z), da = Math.atan2(f.x - me.pos.x, f.z - me.pos.z) - a; if (d < 14 && Math.abs(Math.atan2(Math.sin(da), Math.cos(da))) < .3) { tx = f.x; tz = f.z; } }
-    const m = N.mesh(N.rock(3, { top: '#8a857a', mid: '#8a857a', base: '#77726a', detail: 1 }), N.sharedMat(), { scale: .09 }); w.add(m); ston.push({ m, t: 0, T: .75, x0: me.pos.x, y0: me.pos.y + (S.hidden ? .8 : 1.5), z0: me.pos.z, tx, tz, y1: w.heightAt(tx, tz) }); me.targetYaw = Math.atan2(tx - me.pos.x, tz - me.pos.z); ctx.audio.sfx('throw', .4); };
+    const m = N.mesh(N.rock(3, { top: '#8a857a', mid: '#8a857a', base: '#77726a', detail: 1 }), N.sharedMat(), { scale: .09 }); w.add(m); ston.push({ m, t: 0, T: .75, x0: me.pos.x, y0: me.pos.y + (S.hidden ? .8 : 1.5), z0: me.pos.z, tx, tz, y1: w.heightAt(tx, tz) }); me.targetYaw = Math.atan2(tx - me.pos.x, tz - me.pos.z); ctx.audio.sfx('page', .4, .8); };
   const fly = (f, why) => { if (f.up) return; f.up = 1; f.t = 0; S.snd.flutter(1); S.snd.caw(.9); f.b.forEach((b) => { b.v.set((Math.random() - .5) * 3 + (f.x - me.pos.x) * .25, 2.6 + Math.random() * 2, (Math.random() - .5) * 3 + (f.z - me.pos.z) * .25); }); S.noise(f.x, f.z, 17, { src: why === 'stone' ? 'stone' : 'crow' }); if (why !== 'stone' && !told) { told = 1; S.sleep(.8).then(() => S.bark(me, '（鸦。它们比哨子还灵。）', 2000, 'think')); } };
   const dressed = (g) => { void g; };
   return stealth(ctx, {
@@ -29,7 +29,7 @@ export default async function run(ctx) {
     onCaught: async (s, g, n) => { g.a.dy = 2.95; s.bark(g.a, '站住！', 1500, 'guard loud'); await s.sleep(n === 3 ? 1.3 : 1.2); },
     onReset: () => { stones = Math.max(stones, 3); pipes(); },
     afterReset: (s) => s.L.say('n', s.caught === 1 ? '（我滚进沟里，数到一百，才敢抬头。）' : '（第二回了。他们已经在找人，不是找响动。）', { at: me, ms: 3000, kind: 'think' }),
-    onCheckpoint: (s) => { stones = Math.min(5, stones + 2); pipes(); ctx.audio.sfx('stone', .3); s.bark(me, '（捡两颗石子。）', 1400, 'think'); },
+    onCheckpoint: (s) => { stones = Math.min(5, stones + 2); pipes(); S.snd.pebble(.4); s.bark(me, '（捡两颗石子。）', 1400, 'think'); },
     onWin: async (s) => { me.play('idle'); me.moving = false; ui.interact?.(null); await s.sleep(.9); },
     cleanup: () => { off1?.(); ui.interact?.(null); crouch.off(); if (me.root) me.root.position.y = 0; ston.forEach((o) => w.scene.remove(o.m)); for (const f of flocks) for (const b of f.b) w.scene.remove(b.g); dressed(); void clamp; void game; },
   });

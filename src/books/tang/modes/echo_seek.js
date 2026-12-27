@@ -1,0 +1,66 @@
+// 循声找裴迪：站住才听得清。声音是一圈圈推过来的墨纹，弯的一侧朝着他；越近越密、越浓、字越全。
+// 第三次山谷会学舌：回声总晚半拍，只会说后半句，墨也断断续续。
+import { THREE, rawMat, G, Layer, Snd, puppet, clamp, lerp, smooth, damp, wrap } from './_fx.js';
+import { still } from './stillness.js';
+const CALL = [
+  ['摩诘兄——！你见着它没有——', '它往左跑啦——不对——往右——', '我就说两句——头一句——', '鹿兄——！有话好说——', '这山里——怎么都是树啊——'],
+  ['摩诘兄——！我的鞋呢——', '辛伯——葱借我——引鹿——', '我没迷路——是路迷了我——', '我数三下就出来啊——一——二——二半——', '谁在那儿——！哦——是我自己——'],
+  ['我看见尾巴啦——', '嘘——！我说我自己——', '它在看我——它也在看我——', '从现在起我不说话了——不说话了——', '摩诘兄——！你别回答——它会跑——'],
+];
+const FAKE = ['……尾巴啦——', '……我自己——', '……也在看我——', '……不说话了——', '……它会跑——'];
+const NP = 6;
+const FRAG = `uniform vec4 uP[${NP}],uQ[${NP}];uniform vec3 uC;uniform float uL,uR;uniform vec2 uO;
+void main(){float al=0.;float n=texture2D(uNoise,vWP.xz*.045).r-.5,n1=texture2D(uNoise,vWP.xz*.23).r,n2=texture2D(uNoise,vWP.xz*.9).g;
+ for(int i=0;i<${NP};i++){vec4 p=uP[i],q=uQ[i];if(p.w<=0.)continue;vec2 v=vWP.xz-p.xy;float d=length(v)+n*.9+(n1-.5)*.3;float an=atan(v.y,v.x);float e=p.z-d;
+  float s=q.x,k=floor(e/s+.5);if(k<0.||k>q.y)continue;float o=abs(e-k*s);float w=q.z*(1.-.11*k)*(.55+1.1*n1);float ln=smoothstep(w,w*.35,o);float wash=smoothstep(s*.5,0.,abs(e-k*s-s*.12))*.16;
+  float dry=smoothstep(.12,.45,n1+.25-.05*k);float br=mix(1.,smoothstep(.5,.56,texture2D(uNoise,vec2(an*1.7+q.w*3.,k*.13+q.w)).r),step(.5,q.w));
+  al=max(al,(ln*dry+wash)*p.w*pow(.80,k)*br*(1.-.35*step(.5,q.w)));}
+ float r=distance(vWP.xz,uO);al*=smoothstep(uR,uR*.62,r)*(.8+.35*n2);al*=mix(1.,smoothstep(.6,2.2,r),.6);gl_FragColor=vec4(uC,clamp(al*uL,0.,.9));}`;
+export default async function run(ctx) {
+  const { game, world: w, player, ui, input } = ctx, L = new Layer(ctx, true), snd = new Snd(ctx), me = player.actor, post = game.post?.u, cam = w.cam;
+  const srcs = ['peidi1', 'peidi2', 'peidi3'].map((n) => ({ n, ...w.P(n) })), fakesAt = ['exit', 'lake', 'pine'].filter((n) => w.points[n]).map((n) => ({ n, x: w.points[n].x, z: w.points[n].z, off: 0 }));
+  const dist0 = cam.dist; let fade = null, leaf = 0, idx = 0, phase = 'seek', tm = 0, callT = 1.2, callI = 0, listen = 0, stillT = 0, best = 1e9, bestT = 0, helped = 0, timers = [], done, runner = null, fakeN = 0, taught = 0, D = 99, gT = 0; const end = new Promise((r) => { done = r; }); const sleep = (s) => new Promise((r) => timers.push({ t: s, r }));
+  // ---------- 会跟着人走的贴地纹理 ----------
+  const R = 30, SEG = 54, gm = new THREE.PlaneGeometry(R * 2, R * 2, SEG, SEG); gm.rotateX(-Math.PI / 2); const base = gm.attributes.position.array.slice(); const u = { uP: { value: Array.from({ length: NP }, () => new THREE.Vector4()) }, uQ: { value: Array.from({ length: NP }, () => new THREE.Vector4(2, 4, .2, 0)) }, uC: { value: new THREE.Color('#2a2622') }, uL: { value: 1 }, uR: { value: R }, uO: { value: new THREE.Vector2() } };
+  const gr = new THREE.Mesh(gm, rawMat({ transparent: true, side: THREE.DoubleSide, uniforms: u, vert: 'void main(){vUv=uv;vWP=position;vec4 mv=viewMatrix*vec4(position,1.);vD=length(mv.xyz);gl_Position=projectionMatrix*mv;}', frag: FRAG, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -8 })); gr.frustumCulled = false; gr.renderOrder = 6; w.add(gr); let gx = 1e9, gz = 1e9;
+  const regrid = (x, z) => { const s = R * 2 / SEG, X = Math.round(x / s) * s, Z = Math.round(z / s) * s; if (Math.abs(X - gx) + Math.abs(Z - gz) < s * 2.5) return; gx = X; gz = Z; const p = gm.attributes.position; for (let i = 0; i < p.count; i++) { const a = X + base[i * 3], b = Z + base[i * 3 + 2]; p.setXYZ(i, a, Math.max(w.heightAt(a, b), -.05) + .16, b); } p.needsUpdate = true; };
+  const pulses = Array.from({ length: NP }, () => ({ t: 1e9 })); let pi = 0;
+  const pulse = (x, z, d, fake) => { const p = pulses[pi++ % NP], near = 1 - clamp(0, 1, (d - 4) / 60); Object.assign(p, { x, z, t: 0, r0: Math.max(0, d - 26), v: lerp(17, 12, near), end: d + 24, near, fake }); const q = u.uQ.value[pulses.indexOf(p)]; q.set(lerp(3.1, 1.15, near), Math.round(lerp(2, 6, near)), lerp(.2, .3, near), fake ? 1 + Math.random() : 0); };
+  const dirOf = (x, z) => { const a = Math.atan2(x - me.pos.x, z - me.pos.z) - cam.yaw - Math.PI; return wrap(a); };   // 0=正前，正=左
+  const words = (t, near, k) => { const p = clamp(0, 1, near * 1.25 * k + (k > .8 ? .12 : 0)); let o = '', last = ''; for (const c of t) { const keep = '——！……'.includes(c) || Math.random() < p; const x = keep ? c : '·'; if (x === '·' && last === '·') { last = x; o += Math.random() < .5 ? '' : x; continue; } o += x; last = x; } return o; };
+  const shout = (s, text, fake) => { const d = Math.hypot(s.x - me.pos.x, s.z - me.pos.z), near = 1 - clamp(0, 1, (d - 5) / 62), k = listen; pulse(s.x, s.z, d, fake); const a = dirOf(s.x, s.z); snd.hail(-Math.sin(a), near, (.35 + .65 * k) * (fake ? .5 : 1), fake ? .9 : .97 + Math.random() * .1); if (d < 7 && !fake) return;
+    const o = L.say(fake ? 'fake' : 'call', words(text, fake ? .8 : near, k), { ms: 2300, kind: 'far' }); o.screen = (W, H) => { const b = dirOf(s.x, s.z), f = Math.min(.5, .75 * Math.tan(Math.min(1.2, Math.abs(b)))) * Math.sign(b); return Math.abs(b) < 1.25 ? [W * (.5 - f * .82), H * .27] : Math.abs(b) > 2.3 ? [W * (.5 - Math.sign(b) * .2), H * .82] : [b > 0 ? 0 : W, H * .46]; }; o.el.style.fontSize = `clamp(17px,${lerp(2.5, 4.2, near).toFixed(1)}vmin,40px)`; o.el.style.opacity = ''; o.el.style.textShadow = '0 0 6px #f6ecd6,0 0 12px #f6ecd6,0 0 2px #f6ecd6'; o.el.style.color = `rgba(42,38,34,${(.35 + .65 * k) * (fake ? .7 : 1)})`; };
+  // ---------- 画面：听的时候合眼——世界退成白纸 ----------
+  const F0 = G.uFog.value.clone(), M0 = G.uMist.value.clone(), T0 = G.uSkyTop.value.clone(), W0 = G.uSkyLow.value.clone(), line0 = post?.uLine.value ?? 1, vig0 = post?.uVig.value ?? 1, bl0 = post?.uBloom.value ?? 0; const lookK = (k) => { G.uFog.value.set(lerp(F0.x * .8, 5, k), lerp(F0.y * .75, 40, k), F0.z, lerp(F0.w, .2, k)); G.uMist.value.copy(M0).lerp(G.uPaper.value, .55 + .45 * k); if (post) { post.uLine.value = line0 * lerp(1, .72, k); post.uVig.value = vig0 * lerp(1, 1.7, k); } };
+  still.hold = { r: 2.2 }; const paint0 = G.uPaint.value;
+  const LISTEN = { head: [.22, .16, .12], neck: [.08, 0, .04] }, pose = puppet(me, LISTEN, 0);
+  const guide = () => ui.goal?.(['循声找裴迪。站住，听墨纹从哪边推过来', '他往西南去了。站住再听', '山会学舌。听谁先开口，谁说整句'][Math.min(2, idx)], null);
+  const flash = (s) => { w.paintSpot(s.x, w.heightAt(s.x, s.z), s.z, 8, 1600); fade = G.uSpots.value[(w._spots - 1) % G.uSpots.value.length]; ctx.audio.sfx('paint', .5); };
+  const dash = async (from, to) => { const a = await w.spawn('echo_peidi', 'peidi', { x: from.x, z: from.z, yaw: Math.atan2(to.x - from.x, to.z - from.z) }); runner = { a, t: 0 }; a.speed = 2.1; const r = (w.route(from.x, from.z, to.x, to.z) || [[to.x, to.z]]).slice(1, 46); a.walk(r, true); const q = r[Math.min(9, r.length - 1)], y = w.heightAt(from.x, from.z), dx = q[0] - from.x, dz = q[1] - from.z, l = Math.hypot(dx, dz) || 1, y1 = w.heightAt(q[0], q[1]); let c = null; for (const o of [0, .5, -.5, 1, -1, 1.5, -1.5]) for (const b of [3.4, 2, .5]) { if (c) break; const X = from.x - dx / l * b - dz / l * o * 1.6, Z = from.z - dz / l * b + dx / l * o * 1.6; if (!w.circles.some((k) => k.h > 1 && (k.x - X) ** 2 + (k.z - Z) ** 2 < (k.r + 1) ** 2)) c = [X, Z]; } c ||= [from.x, from.z]; w.shot(new THREE.Vector3(c[0], Math.max(y, w.hf(c[0], c[1])) + 1.6, c[1]), new THREE.Vector3(q[0], y1 + .7, q[1]), 46, 4); };
+  /** 找一个不被竹子挡住的机位，看向 s */
+  const look = (s, fov = 44) => { const y = w.heightAt(s.x, s.z), a0 = Math.atan2(me.pos.x - s.x, me.pos.z - s.z); let b = null; for (let i = 0; i < 16; i++) for (const d of [5.2, 6.6]) { const a = a0 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * .39, x = s.x + Math.sin(a) * d, z = s.z + Math.cos(a) * d; let k = Math.abs(a - a0) * .35, dm = Math.hypot(x - me.pos.x, z - me.pos.z); if (dm < 3) k += 3 - dm; for (let t = .15; t <= 1.12; t += .06) { const X = s.x + (x - s.x) * t, Z = s.z + (z - s.z) * t; if (w.hf(X, Z) > y + .5 + t * .85) k += 3; for (const c of w.circles) if (c.h > 1.2 && (c.x - X) ** 2 + (c.z - Z) ** 2 < (c.r + .25 + t * 1.1) ** 2) k += 1; } if (!b || k < b[0]) b = [k, x, z]; } w.shot(new THREE.Vector3(b[1], Math.max(y, w.hf(b[1], b[2])) + 1.5, b[2]), new THREE.Vector3(s.x, y + .8, s.z), fov, 3); };
+  const found = async () => {
+    phase = 'found'; const s = srcs[idx], at = { pos: new THREE.Vector3(s.x, w.heightAt(s.x, s.z), s.z) }; L.hush('call'); L.hush('fake'); snd.play('gaze_lock', .45); w.shake = game.settings?.shake === false ? 0 : .12; look(s); player.lock(true);
+    if (idx === 0) { L.say('pd', '嘘——！别踩！那是它的脚印！', { at, ms: 2300, kind: 'loud', dy: 1.6 }); await sleep(2.3); flash(s); await sleep(.6); L.say('me', '（一只鞋印。旁边还有一只鞋，是热的。）', { at: me, ms: 2600, kind: 'think' }); await sleep(2.5); await dash(s, srcs[1]); L.say('pd', '往西南跑了！跟上！……谁在后头？不管了！', { at: runner.a, ms: 2600 }); await sleep(2.6); }
+    else if (idx === 1) { L.say('pd', '别动！它在喝水！', { at, ms: 2000, kind: 'loud', dy: 1.6 }); await sleep(2.1); flash(s); await sleep(.7); L.say('me', '（是截树根。长得是有点像。）', { at: me, ms: 2300, kind: 'think' }); await sleep(2.2); L.say('pd', '……是树根。是树根我也写它两句！诗先欠着！', { at, ms: 2600, dy: 1.6 }); await sleep(1.5); await dash(s, srcs[2]); await sleep(2.4); }
+    else { snd.play('paint', .5); await sleep(.35); L.say('me', '（找着了。他总算只剩一个。）', { at: me, ms: 1900, kind: 'think' }); await sleep(1.9); done('win'); return; }
+    w.follow(); cam.snap = 0; player.lock(false); idx++; phase = 'seek'; best = 1e9; bestT = tm; helped = 0; callT = 1.4; callI = 0; guide(); if (idx === 2) sleep(6).then(() => { if (phase === 'seek' && !taught) L.tip('山谷开始学他说话了', 3); });
+  };
+  const step = (dt) => {
+    tm += dt; for (const x of [...timers]) if ((x.t -= dt) <= 0) { timers.splice(timers.indexOf(x), 1); x.r(); } const p = me.pos, s = srcs[idx], mv = me.moving; stillT = mv ? 0 : stillT + dt; const to = phase === 'seek' && stillT > .3 ? 1 : 0; listen += (to - listen) * damp(to ? 2.6 : 5, dt); lookK(listen); u.uL.value = lerp(.16, 1, listen); pose.set(to); cam.fov = 46 - 5 * listen; { let lf = 0; const x = p.x + Math.sin(cam.yaw) * 5, z = p.z + Math.cos(cam.yaw) * 5; for (const c of w.circles) if (c.h > 1.6 && (c.x - x) ** 2 + (c.z - z) ** 2 < 12) lf++; leaf += (clamp(0, 1, lf / 2) - leaf) * damp(2, dt); cam.dist = lerp(dist0, 3.9, leaf); if ((to || leaf > .4) && (cam.idle > 1 || cam.idle === undefined)) cam.pitch += (lerp(.42, .1, leaf) - cam.pitch) * damp(1.6, dt); } if (!w._pa && !game.persist) G.uPaint.value += (0 - G.uPaint.value) * damp(3, dt);
+    regrid(p.x, p.z); u.uO.value.set(p.x, p.z);
+    for (const [i, q] of pulses.entries()) { const v = u.uP.value[i]; if (q.t > 90) { v.w = 0; continue; } q.t += dt; const f = q.r0 + q.v * q.t, e = q.end + 12; if (f > e) { q.t = 1e9; v.w = 0; continue; } v.set(q.x, q.z, f, smooth(0, .25, q.t) * smooth(e, q.end - 8, f) * lerp(.62, 1, q.near)); }
+    D = Math.hypot(s.x - p.x, s.z - p.z);
+    if (phase === 'seek' && fade) { fade.w -= fade.w * damp(1.1, dt); if (fade.w < .15) { fade.set(0, 0, 0, 0); fade = null; } }
+    if (phase === 'seek') {
+      callT -= dt; if (callT <= 0) { const near = 1 - clamp(0, 1, (D - 5) / 62), k = callI++ % CALL[idx].length; callT = lerp(3.5, 1.8, near) + (idx === 2 ? .9 : 0); shout(s, CALL[idx][k], false); if (near > .55) sleep(.32).then(() => phase === 'seek' && pulse(s.x, s.z, D, false)); if (idx === 2) { const f = fakesAt.filter((f) => !f.off).map((f) => [Math.hypot(f.x - p.x, f.z - p.z), f]).sort((a, b) => a[0] - b[0])[callI % 2 ? 0 : 1] || null; if (f) sleep(1.05).then(() => phase === 'seek' && !f[1].off && shout(f[1], FAKE[k], true)); } }
+      if (idx === 2) for (const f of fakesAt) if (!f.off && Math.hypot(f.x - p.x, f.z - p.z) < 8 && !mv | Math.hypot(f.x - p.x, f.z - p.z) < 4.5) { f.off = 1; taught = 1; for (const q of pulses) if (q.fake) q.t = 1e9; L.hush('fake'); snd.chirp(.6); L.say('me', fakeN++ ? '（又是山。真的那个，话是从头说起的。）' : '（没有人。是山在学他说话，只学会了后半句。）', { at: me, ms: 3000, kind: 'think' }); }
+      if (D < 4.4) found(); else { if (D < best - 5) { best = D; bestT = tm; helped = 0; } if (tm - bestT > 26 && helped < 1) { helped = 1; L.tip(listen > .5 ? '墨纹弯弯地推过来，他在弧心那一头' : '站住听一听，声音从哪边来', 4); } if (tm - bestT > 45 && helped < 2) { helped = 2; L.tip('墨团竖着耳朵，像是听清楚了。跟着它', 4); } } }
+    game.goalP = helped > 1 && phase === 'seek' ? s : null; if ((gT -= dt) < 0) { gT = 1; guide(); }
+    if (runner) { runner.t += dt; const a = runner.a, k = 1 - smooth(5.2, 6.4, runner.t); a.g.scale.setScalar(Math.max(.01, k)); if (runner.t > 6.5) { w.remove('echo_peidi'); runner = null; } }
+    L.update(dt);
+  };
+  game.__echo = { get idx() { return idx; }, get D() { return D; }, get phase() { return phase; }, srcs, L, fakesAt, get listen() { return listen; } }; const off = ctx.tick(step); guide(); L.tip('走动时听不清。站住', 4); void input;
+  let r; try { r = await end; } finally { off(); player.lock(false); L.dispose(); pose.off(); w.scene.remove(gr); gm.dispose(); if (runner) w.remove('echo_peidi'); G.uFog.value.copy(F0); G.uMist.value.copy(M0); G.uSkyTop.value.copy(T0); G.uSkyLow.value.copy(W0); if (post) { post.uLine.value = line0; post.uVig.value = vig0; post.uBloom.value = bl0; } cam.fov = 46; cam.dist = dist0; still.hold = null; if (!game.persist) G.uPaint.value = paint0; delete game.__echo; }
+  return r;
+}

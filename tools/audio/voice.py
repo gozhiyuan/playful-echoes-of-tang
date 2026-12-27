@@ -11,7 +11,7 @@ LIBAI,DUFU,WANG=71,67,83
 CFG={ # sid, speed, caesura seconds
 'c1_lushan':(LIBAI,.76,.30),'c2_yuexia':(LIBAI,.80,.24),'c3_luzhai':(WANG,.74,.42),'c4_jiangjinjiu':(LIBAI,.88,.20),
 'c5_chunwang':(DUFU,.74,.40),'c6_baidi':(LIBAI,.84,.20),'c7_wenyue':(LIBAI,.80,.26)}
-SPD={('c1_lushan',3):.68,('c4_jiangjinjiu',24):.76,('c4_jiangjinjiu',10):.92,('c4_jiangjinjiu',11):.92,('c7_wenyue',15):.74,('c7_wenyue',13):.75,('c5_chunwang',7):.68}
+SPD={('c4_jiangjinjiu',0):.76,('c4_jiangjinjiu',1):.78,('c4_jiangjinjiu',2):.77,('c4_jiangjinjiu',3):.78,('c4_jiangjinjiu',4):.82,('c4_jiangjinjiu',6):.80,('c1_lushan',0):.72,('c1_lushan',1):.72,('c1_lushan',2):.72,('c1_lushan',3):.68,('c4_jiangjinjiu',24):.76,('c4_jiangjinjiu',10):.92,('c4_jiangjinjiu',11):.92,('c7_wenyue',15):.74,('c7_wenyue',13):.75,('c5_chunwang',7):.68}
 def env(x,w=.012):
     n=int(w*SR);return np.sqrt(np.convolve(x**2,np.hanning(n)/np.hanning(n).sum(),'same'))
 def runs(m):

@@ -12,6 +12,6 @@ for(const s of (q.get('actors')||'').split(',').filter(Boolean)){const [m,rest]=
 w.camera.aspect=W/H;if(q.get('cam')){const a=q.get('cam').split(',').map(Number);w.shot(new THREE.Vector3(...a.slice(0,3)),new THREE.Vector3(...a.slice(3)),+(q.get('fov')||46));w.cut()}else if(q.get('at')){const p=w.P(q.get('at'));w.cam.yaw=p.yaw+Math.PI+(+(q.get('yaw')||0));const pl={pos:new THREE.Vector3(p.x,w.heightAt(p.x,p.z),p.z),yaw:p.yaw};w.cam.snap=1;w.updateCam(1,pl,null);w.updateCam(1,pl,null);w.shot(w.cam.pos,w.cam.look,46);w.cut()}
 w.time=+(q.get('time')||20);for(let i=0;i<8;i++)w.update(.12,null,null);w.camera.fov=+(q.get('fov')||46);w.camera.updateProjectionMatrix();r.info.reset();const t0=performance.now();post.render(w.scene,w.camera);r.getContext().finish();
 let tri=r.info.render.triangles,dc=r.info.render.calls;console.log('draws',dc,'tris',tri,'ms',Math.round(performance.now()-t0));
-if(q.get('nav')){w.buildNav();const {n,w:g,R}=w.nav,s=w.P('start'),D=w.field(s.x,s.z);for(const [k,p] of Object.entries(w.points)){const d=D[Math.floor(p.z+R)*n+Math.floor(p.x+R)];console.log(k,w.blocked(p.x,p.z,.3)?'BLOCKED':'ok',d>1e8?'UNREACHABLE':d.toFixed(0))}}
+if(q.get('nav')){const s=w.P('start');for(const [k,p] of Object.entries(w.points)){let r=null;try{r=w.route(s.x,s.z,p.x,p.z,900)}catch(e){}const e=r&&r.length>1?r[r.length-2]:null;console.log(k,w.blocked(p.x,p.z,.3)?'BLOCKED':'ok',r?w.dist(s.x,s.z,p.x,p.z).toFixed(0):'UNREACHABLE')}}
 window.__ready=1;
 </script>

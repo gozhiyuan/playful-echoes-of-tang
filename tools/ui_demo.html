@@ -20,7 +20,7 @@ const hudOn = () => { ui.hud(true); ui.goal('循着人声，往林子深处走',
 const SC = {
   title: () => ui.title({ hasSave: !Q.has('new') }).then(log), name: () => ui.nameEntry().then(log), hud: hudOn,
   say: async () => { hudOn(); await ui.say({ who: 'libai', name: '李白', portrait: 'libai_young', expr: 'laugh', text: `三千尺？我量过吗？诗人不量，诗人赔。你看那[[香炉峰|${ck[8]}]]，它冒烟，也没问过炉子。` }); await ui.say({ who: 'player', name: '沈砚', isPlayer: true, expr: 'normal', text: '……可你昨天还说是两千尺。' }); ui.endTalk(); },
-  me: () => ui.say({ who: 'player', isPlayer: true, text: '……可你昨天还说是两千尺。' }), narr: () => ui.say({ kind: 'narr', text: '水声忽然远了。他没有回头，只把空了的酒盏倒扣在石头上，像是给这一夜盖了个印。' }), think: () => ui.say({ kind: 'think', text: '我修过三百多卷古画，没有一卷教过我怎么跟画里的人告别。' }),
+  me: async () => { ui.letterbox(true); await Promise.race([ui.say({ who: 'libai', name: '李白', portrait: 'libai_young', text: '三千尺！' }), wait(900)]); ui.advance?.(); ui.advance?.(); ui.say({ who: 'player', isPlayer: true, text: '……可你昨天还说是两千尺。' }); }, narr: () => ui.letterbox(true) ?? ui.say({ kind: 'narr', text: '水声忽然远了。他没有回头，只把空了的酒盏倒扣在石头上，像是给这一夜盖了个印。' }), think: () => ui.say({ kind: 'think', text: '我修过三百多卷古画，没有一卷教过我怎么跟画里的人告别。' }),
   narrpaper: async () => { await ui.fade('paper', 300); ui.say({ kind: 'narr', text: '纸边从四周涌了上来。' }); },
   choose: async () => { ui.say({ who: 'libai', name: '李白', portrait: 'libai_young', expr: 'normal', text: '你说，最后一句，该是什么落下来？' }); await wait(300); ui.advance?.(); await wait(50); ui.advance?.(); await wait(50); log(await ui.choose([{ text: '告诉他：疑是银河落九天。', heart: 'hao' }, { text: '什么都不说，陪他躺着看天。', heart: 'jing' }, { text: '“你冷不冷？”', heart: 'qing' }, { text: '讲一个星星会掉下来的故事', locked: true, lockText: '奇 三' }])); ui.endTalk(); },
   solo: async () => log(await ui.choose([{ text: '烧了它们' }, { text: '再找找别的' }])),

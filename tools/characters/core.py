@@ -60,14 +60,14 @@ def sculpt(f,lo,hi,vox,tris,project=True,ne=.0015):
     ax=[lo[i]+np.arange(n[i])*vox for i in range(3)]
     G=np.stack(np.meshgrid(*ax,indexing='ij'),-1).reshape(-1,3)
     D=np.concatenate([f(g) for g in np.array_split(G,max(1,len(G)//200000))]).reshape(n)
-    key=hashlib.md5(D.astype('f4').tobytes()+str((tris,vox)).encode()).hexdigest(); p=f'{CACHE}/{key}.pkl'
-    if os.path.exists(p): V,F=pickle.load(open(p,'rb'))
+    key=hashlib.md5(D.astype('f4').tobytes()+str((tris,vox,2)).encode()).hexdigest(); p=f'{CACHE}/{key}.pkl'
+    if os.path.exists(p): V,F=pickle.load(open(p,'rb')); V=V+lo
     else:
         V,F,_,_=marching_cubes(D,0,spacing=(vox,)*3); V=V+lo; F=F[:,::-1]
         # orientation: make outward
         a,b,c=V[F[:,0]],V[F[:,1]],V[F[:,2]]
         if (np.einsum('ij,ij->i',np.cross(b-a,c-a),grad(f,(a+b+c)/3)).mean()<0): F=F[:,::-1]
-        V,F=decimate(V,F,tris); pickle.dump((V,F),open(p,'wb'))
+        V,F=decimate(V,F,tris); pickle.dump((V-lo,F),open(p,'wb'))
     if project:
         for _ in range(2): V=V-grad(f,V)*np.clip(f(V),-vox,vox)[:,None]
     return V,F,grad(f,V,ne)

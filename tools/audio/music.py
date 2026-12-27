@@ -223,7 +223,7 @@ TG=dict(studio=-21,wangchuan=-23,caishi=-20.5,ruin=-21)
 def build(i):
     m=ALL[i]();x=m.render(0);y=wrap(x,m.dur);n=len(y)
     y=np.concatenate([y,y,y]);y=glue(y,-16,1.4);y=master(y,TG.get(i,-18),.8)[n:2*n]
-    mp3(loopfile(y),f'{PUB}/music/{i}.mp3','96k')
+    mp3(loopfile(y),f'{PUB}/music/{i}.mp3','80k' if i in TG else '96k')
     j=np.abs(np.diff(np.r_[y[-3:,0],y[:3,0]])).max()/ (np.abs(np.diff(y[:,0])).max())
     print(i,'%.1fs LUFS %.1f peak %.2f seam/maxstep %.2f'%(m.dur,lufs(y),abs(y).max(),j),flush=True)
     meta('music',i,file=f'audio/music/{i}.mp3',dur=round(m.dur,3),loop=True,loopStart=PRE,loopEnd=round(PRE+m.dur,4))

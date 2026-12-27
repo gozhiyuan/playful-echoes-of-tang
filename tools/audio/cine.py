@@ -96,7 +96,7 @@ def c2_yuexia():
         m.voice(K,i,L0+i*2*bar)
     m.cue('dance',round(L0+8*2*bar-.35,2))
     m.pl('guqin',"6,^:1 3^:1 5^:1 | 1'^:3",67.6,b*1.15,k+12,.5,.8,-.1)
-    m.set('voice',1,.10,'hall');m.set('xiao',.72,.6);m.set('guqin',.9,.45);m.set('ruan',.6,.3);m.set('zheng',.45,.5);m.set('perc',.7,.4);m.set('env',.45,.1);m.set('pad',.9,.3)
+    m.set('voice',1,.10,'hall');m.set('xiao',.8,.6);m.set('guqin',.5,.5);m.set('ruan',.6,.3);m.set('zheng',.45,.5);m.set('perc',.7,.4);m.set('env',.45,.1);m.set('pad',.9,.3)
     return m,-18
 def murmur(r):
     """people somewhere behind the trees: words lost, only the human contour left"""
@@ -279,18 +279,18 @@ def c7_wenyue():
     m.set('voice',1,.12,'hall');m.set('guqin',1,.55);m.set('xiao',.7,.6);m.set('erhu',.5,.5,body_='erhu');m.set('dizi',.5,.5);m.set('zheng',.5,.45);m.set('bell',.45,.8,'temple');m.set('perc',.7,.3);m.set('env',.6,.1);m.set('pad',.95,.3)
     return m,-17.5
 ALL=dict(c0_open=c0_open,c1_lushan=c1_lushan,c2_yuexia=c2_yuexia,c3_luzhai=c3_luzhai,c4_jiangjinjiu=c4_jiangjinjiu,c5_chunwang=c5_chunwang,c6_baidi=c6_baidi,c7_wenyue=c7_wenyue)
+ARC=dict(c1_lushan=[(0,0),(28.6,0),(28.7,3),(48,2)],c4_jiangjinjiu=[(0,0),(24,-1),(25,-4.5),(47,-3),(61,-1.5),(76,0),(100,0),(105,3.5),(108.5,4),(109,2),(125,2)],c6_baidi=[(0,0),(24.5,0),(24.6,3),(42,2)],c7_wenyue=[(0,-1),(58,-1),(72,0),(91,1),(91.6,4),(112,3)])   # dB on everything but the voice
 def build(i):
-    m,target=ALL[i]();x=m.render(duckdb=4.5);n=int(m.dur*SR);x=fade(x[:n],.02,1.6);x=master(glue(x),target)
+    m,target=ALL[i]();x=m.render(duckdb=4.5,arc=ARC.get(i));n=int(m.dur*SR);x=fade(x[:n],.02,1.6);x=master(glue(x),target)
     jp=f'{PUB}/cine/{i}.json';J=dict(duration=m.dur,lines=m.lines,cues=sorted(m.cues,key=lambda c:c['t']))
     if os.path.exists(jp) and '--retime' not in sys.argv:
-        old=json.load(open(jp));bad=[(a,b) for a,b in zip(old['lines'],J['lines']) if abs(a['start']-b['start'])>.02 or abs(a['end']-b['end'])>.35]+[(a,b) for a,b in zip(old['cues'],J['cues']) if a!=b]
-        if bad:print('!! timeline drift, keeping frozen json:',bad)
-        J=old
+        old=json.load(open(jp));bad=[(a,b) for a,b in zip(old['lines'],J['lines']) if abs(a['start']-b['start'])>.02 or abs(a['end']-b['end'])>1.2]+[(a,b) for a,b in zip(old['cues'],J['cues']) if a!=b]
+        if bad:raise SystemExit('timeline drift: '+str(bad))
     mp3(x,f'{PUB}/cine/{i}.mp3','128k');json.dump(J,open(jp,'w'),ensure_ascii=False)
     if 'voice' in m.tr:
-        v=m.tr['voice'][:n];sf.write(f'{OUT}/{i}_voice.wav',v.astype(F),SR)
+        v=m.tr['voice'][:n];sf.write(f'{OUT}/{i}_voice.wav',resample_poly(v.mean(1),80,147),24000)
         # intelligibility: voice vs. everything else while speaking
-        g=x if 0 else m.out[:n]-v*1.0;q=np.zeros(n,bool)
+        g=m.out[:n]-v;q=np.zeros(n,bool)
         for l in m.lines:q[int(l['start']*SR):int(l['end']*SR)]=1
         print(i,'voice/bed dB %.1f'%(10*np.log10((v[q]**2).mean()/(g[q]**2).mean())),'per line',[round(float(10*np.log10((v[int(l['start']*SR):int(l['end']*SR)]**2).mean()/(g[int(l['start']*SR):int(l['end']*SR)]**2).mean())),0) for l in m.lines])
     gaps=[(round(b['start']-a['end'],2)) for a,b in zip(m.lines,m.lines[1:])]

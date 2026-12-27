@@ -1,0 +1,392 @@
+{
+ "music": {
+  "caishi": {
+   "file": "audio/music/caishi.mp3",
+   "dur": 96.0,
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 96.25
+  },
+  "changan": {
+   "file": "audio/music/changan.mp3",
+   "dur": 99.31,
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 99.5603
+  },
+  "duel": {
+   "file": "audio/music/duel.mp3",
+   "dur": 92.308,
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 92.5577
+  },
+  "ending": {
+   "file": "audio/music/ending.mp3",
+   "dur": 106.667,
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 106.9167
+  },
+  "gorge": {
+   "file": "audio/music/gorge.mp3",
+   "dur": 90.435,
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 90.6848
+  },
+  "lushan": {
+   "file": "audio/music/lushan.mp3",
+   "dur": 87.273,
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 87.5227
+  },
+  "ruin": {
+   "file": "audio/music/ruin.mp3",
+   "dur": 90.0,
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 90.25
+  },
+  "songshan": {
+   "file": "audio/music/songshan.mp3",
+   "dur": 93.333,
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 93.5833
+  },
+  "studio": {
+   "file": "audio/music/studio.mp3",
+   "dur": 80.0,
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 80.25
+  },
+  "title": {
+   "file": "audio/music/title.mp3",
+   "dur": 96,
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 96.25
+  },
+  "wangchuan": {
+   "file": "audio/music/wangchuan.mp3",
+   "dur": 100,
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 100.25
+  }
+ },
+ "sfx": {
+  "bell": {
+   "file": "audio/sfx/bell.mp3",
+   "dur": 6.1
+  },
+  "bells": {
+   "file": "audio/sfx/bells.mp3",
+   "dur": 4.2
+  },
+  "brush": {
+   "file": "audio/sfx/brush.mp3",
+   "dur": 0.61
+  },
+  "card_chain": {
+   "file": "audio/sfx/card_chain.mp3",
+   "dur": 1.4
+  },
+  "card_play": {
+   "file": "audio/sfx/card_play.mp3",
+   "dur": 0.7
+  },
+  "cat": {
+   "file": "audio/sfx/cat.mp3",
+   "dur": 0.92
+  },
+  "cat_meow": {
+   "file": "audio/sfx/cat_meow.mp3",
+   "dur": 0.92
+  },
+  "cat_purr": {
+   "file": "audio/sfx/cat_purr.mp3",
+   "dur": 2.56
+  },
+  "caught": {
+   "file": "audio/sfx/caught.mp3",
+   "dur": 1.8
+  },
+  "clink": {
+   "file": "audio/sfx/clink.mp3",
+   "dur": 0.78
+  },
+  "crow": {
+   "file": "audio/sfx/crow.mp3",
+   "dur": 2.35
+  },
+  "crowd": {
+   "file": "audio/sfx/crowd.mp3",
+   "dur": 3.1
+  },
+  "drink": {
+   "file": "audio/sfx/drink.mp3",
+   "dur": 1.12
+  },
+  "drum": {
+   "file": "audio/sfx/drum.mp3",
+   "dur": 2.88
+  },
+  "drum_curfew": {
+   "file": "audio/sfx/drum_curfew.mp3",
+   "dur": 6.05
+  },
+  "echo": {
+   "file": "audio/sfx/echo.mp3",
+   "dur": 3.96
+  },
+  "fail": {
+   "file": "audio/sfx/fail.mp3",
+   "dur": 2.4
+  },
+  "firework": {
+   "file": "audio/sfx/firework.mp3",
+   "dur": 3.6
+  },
+  "gaze_in": {
+   "file": "audio/sfx/gaze_in.mp3",
+   "dur": 2.6
+  },
+  "gaze_lock": {
+   "file": "audio/sfx/gaze_lock.mp3",
+   "dur": 2.2
+  },
+  "gibbon": {
+   "file": "audio/sfx/gibbon.mp3",
+   "dur": 6.6
+  },
+  "heart": {
+   "file": "audio/sfx/heart.mp3",
+   "dur": 2.0
+  },
+  "horse": {
+   "file": "audio/sfx/horse.mp3",
+   "dur": 2.85
+  },
+  "oar": {
+   "file": "audio/sfx/oar.mp3",
+   "dur": 1.65
+  },
+  "page": {
+   "file": "audio/sfx/page.mp3",
+   "dur": 0.39
+  },
+  "paint": {
+   "file": "audio/sfx/paint.mp3",
+   "dur": 2.8
+  },
+  "paper": {
+   "file": "audio/sfx/paper.mp3",
+   "dur": 0.9
+  },
+  "paper_time": {
+   "file": "audio/sfx/paper_time.mp3",
+   "dur": 4.6
+  },
+  "phone": {
+   "file": "audio/sfx/phone.mp3",
+   "dur": 0.61
+  },
+  "phone_low": {
+   "file": "audio/sfx/phone_low.mp3",
+   "dur": 0.82
+  },
+  "pour": {
+   "file": "audio/sfx/pour.mp3",
+   "dur": 1.88
+  },
+  "qin": {
+   "file": "audio/sfx/qin.mp3",
+   "dur": 4.8
+  },
+  "river": {
+   "file": "audio/sfx/river.mp3",
+   "dur": 2.86
+  },
+  "splash": {
+   "file": "audio/sfx/splash.mp3",
+   "dur": 1.93
+  },
+  "stamp": {
+   "file": "audio/sfx/stamp.mp3",
+   "dur": 0.4
+  },
+  "step_grass": {
+   "file": "audio/sfx/step_grass.mp3",
+   "dur": 0.16
+  },
+  "step_stone": {
+   "file": "audio/sfx/step_stone.mp3",
+   "dur": 0.17
+  },
+  "step_wood": {
+   "file": "audio/sfx/step_wood.mp3",
+   "dur": 0.25
+  },
+  "success": {
+   "file": "audio/sfx/success.mp3",
+   "dur": 3.2
+  },
+  "ui_close": {
+   "file": "audio/sfx/ui_close.mp3",
+   "dur": 1.0
+  },
+  "ui_open": {
+   "file": "audio/sfx/ui_open.mp3",
+   "dur": 1.1
+  },
+  "ui_tap": {
+   "file": "audio/sfx/ui_tap.mp3",
+   "dur": 0.35
+  },
+  "unlock": {
+   "file": "audio/sfx/unlock.mp3",
+   "dur": 3.6
+  },
+  "water": {
+   "file": "audio/sfx/water.mp3",
+   "dur": 1.41
+  },
+  "wind": {
+   "file": "audio/sfx/wind.mp3",
+   "dur": 2.47
+  }
+ },
+ "amb": {
+  "bamboo": {
+   "file": "audio/amb/bamboo.mp3",
+   "dur": 22,
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 22.25
+  },
+  "birds": {
+   "file": "audio/amb/birds.mp3",
+   "dur": 26,
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 26.25
+  },
+  "fire": {
+   "file": "audio/amb/fire.mp3",
+   "dur": 18,
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 18.25
+  },
+  "market": {
+   "file": "audio/amb/market.mp3",
+   "dur": 24,
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 24.25
+  },
+  "night_insects": {
+   "file": "audio/amb/night_insects.mp3",
+   "dur": 22,
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 22.25
+  },
+  "river": {
+   "file": "audio/amb/river.mp3",
+   "dur": 20,
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 20.25
+  },
+  "snow_room": {
+   "file": "audio/amb/snow_room.mp3",
+   "dur": 20,
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 20.25
+  },
+  "stream": {
+   "file": "audio/amb/stream.mp3",
+   "dur": 20,
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 20.25
+  },
+  "waterfall": {
+   "file": "audio/amb/waterfall.mp3",
+   "dur": 18,
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 18.25
+  },
+  "wind": {
+   "file": "audio/amb/wind.mp3",
+   "dur": 22,
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 22.25
+  }
+ },
+ "cine": {
+  "c0_open": {
+   "file": "audio/cine/c0_open.mp3",
+   "dur": 34,
+   "timeline": "audio/cine/c0_open.json"
+  },
+  "c1_lushan": {
+   "file": "audio/cine/c1_lushan.mp3",
+   "dur": 48,
+   "timeline": "audio/cine/c1_lushan.json"
+  },
+  "c2_yuexia": {
+   "file": "audio/cine/c2_yuexia.mp3",
+   "dur": 75,
+   "timeline": "audio/cine/c2_yuexia.json"
+  },
+  "c3_luzhai": {
+   "file": "audio/cine/c3_luzhai.mp3",
+   "dur": 50,
+   "timeline": "audio/cine/c3_luzhai.json"
+  },
+  "c4_jiangjinjiu": {
+   "file": "audio/cine/c4_jiangjinjiu.mp3",
+   "dur": 125,
+   "timeline": "audio/cine/c4_jiangjinjiu.json"
+  },
+  "c5_chunwang": {
+   "file": "audio/cine/c5_chunwang.mp3",
+   "dur": 62,
+   "timeline": "audio/cine/c5_chunwang.json"
+  },
+  "c6_baidi": {
+   "file": "audio/cine/c6_baidi.mp3",
+   "dur": 42,
+   "timeline": "audio/cine/c6_baidi.json"
+  },
+  "c7_wenyue": {
+   "file": "audio/cine/c7_wenyue.mp3",
+   "dur": 112,
+   "timeline": "audio/cine/c7_wenyue.json"
+  }
+ },
+ "voice": {
+  "children_jingyesi": {
+   "file": "audio/voice/children_jingyesi.mp3",
+   "dur": 14.91
+  },
+  "kids_a": {
+   "file": "audio/voice/kids_a.mp3",
+   "dur": 9.55
+  },
+  "kids_b": {
+   "file": "audio/voice/kids_b.mp3",
+   "dur": 5.73
+  }
+ },
+ "credits": "All music, instruments, ambience and effects synthesised from code for this project. Speech: Kokoro-82M v1.1-zh (hexgrad, Apache-2.0)."
+}
