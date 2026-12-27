@@ -16,15 +16,18 @@ export const hasScript = (id) => !!SCRIPTS[id];
 export function modesOf(book, id, st) { const f = book.films?.byId?.[id] || {}; return ['poem', ...(f.story ? ['story'] : []), ...(hasScript(id) ? ['explain'] : []), ...(f.doc ? ['doc'] : []), ...(st && book.films?.journeyOf?.(id, st) ? ['journey'] : []), ...(hasScript(id) ? ['trailer'] : [])]; }
 const filmOf = async (book, id) => { const f = book.films?.byId?.[id]; return f ? (typeof f.load === 'function' ? await f.load() : f) : null; };
 /** 只算剪辑表（时长、字幕），不开舞台。id 可以是诗影 id，或 'ch3' 这样的一章（我的故事 / 整部电影） */
+/** 旁白时间轴：正式包里合成一个文件（vite.config.js），开发时一条一个 */
+let pack = null;
+const narrOf = async (k) => { if (!__NARR_PACK__) return json(`audio/studio/${k}.json`); const p = await (pack ||= json('audio/narr.json')); if (!p) pack = null; return p?.[k] || null; };
 export async function makePlan({ book, id, mode = 'poem', lang = 'zh', rec, level = 'full', arr = 'film', vol, st, credit, creditSub, cover }) {
   rec ??= lang; if (level === 'none') lang = 'none'; const stems = arr !== 'film' || !!vol && [vol.music, vol.amb, vol.voice].some((v) => (v ?? 1) !== 1);
   const L = lang === 'en' ? 'en' : 'zh', M = await manifest(); let P;
   if (['story', 'doc', 'journey'].includes(mode)) {
     const f = mode === 'journey' ? await book.films.journey(id, st) : (await filmOf(book, id))[mode], cid = f.cine || (mode === 'journey' ? null : id), poem = Object.values(book.poems).find((p) => p.cine === cid) || null, tl = cid ? await json(`audio/cine/${cid}.json`) : null, key = f.narr || `${id}_${mode}`;
-    const narr = await json(`audio/studio/${key}_${L}.json`).catch(() => null); P = planBeats({ id: cid || id, mode, lang, rec, level, tl, poem, beats: f.beats, narr, nurl: `audio/studio/${key}_${L}.mp3`, py: PINYIN[cid], M, bed: f.bed, amb: AMB }); let T = P.bodyEnd; if (credit !== 'none' && !f.noEnd) { P.cards.push({ a: T, b: T + 4, type: 'end', title: f.title?.[0], who: mode === 'journey' ? (st.name ? st.name + ' · ' : '') + '我的故事' : f.title ? f.who || '' : undefined, en: f.title?.[1] }); P.segs.push({ ...P.segs.at(-1), a: T, b: T + 4, cut: 'dip', under: true, ...(P.segs.at(-1).shot ? { s0: .985, s1: 1 } : { s0: P.segs.at(-1).s1 - .05, s1: P.segs.at(-1).s1 }) }); T += 4; } P.fin(T); P.enLines = null; P.hero = f.hero;
+    const narr = await narrOf(`${key}_${L}`); P = planBeats({ id: cid || id, mode, lang, rec, level, tl, poem, beats: f.beats, narr, nurl: `audio/studio/${key}_${L}.mp3`, py: PINYIN[cid], M, bed: f.bed, amb: AMB }); let T = P.bodyEnd; if (credit !== 'none' && !f.noEnd) { P.cards.push({ a: T, b: T + 4, type: 'end', title: f.title?.[0], who: mode === 'journey' ? (st.name ? st.name + ' · ' : '') + '我的故事' : f.title ? f.who || '' : undefined, en: f.title?.[1] }); P.segs.push({ ...P.segs.at(-1), a: T, b: T + 4, cut: 'dip', under: true, ...(P.segs.at(-1).shot ? { s0: .985, s1: 1 } : { s0: P.segs.at(-1).s1 - .05, s1: P.segs.at(-1).s1 }) }); T += 4; } P.fin(T); P.enLines = null; P.hero = f.hero;
   } else {
     const poem = Object.values(book.poems).find((p) => p.cine === id) || null, script = SCRIPTS[id], tl = await json(`audio/cine/${id}.json`); if (!tl) throw new Error('缺少时间轴 ' + id);
-    const narr = mode === 'explain' ? await json(`audio/studio/${id}_${L}.json`) : null; P = plan({ id, mode, lang, rec, level, stems, tl, poem, script, narr, py: PINYIN[id], music: M?.music?.[script?.music || 'title'] }); P.enLines = tl.en; P.poem = poem; P.tl = tl;
+    const narr = mode === 'explain' ? await narrOf(`${id}_${L}`) : null; P = plan({ id, mode, lang, rec, level, stems, tl, poem, script, narr, py: PINYIN[id], music: M?.music?.[script?.music || 'title'] }); P.enLines = tl.en; P.poem = poem; P.tl = tl;
     if (credit === 'none' && mode !== 'poem') { const e = P.cards.findLast((c) => c.type === 'end'); if (e) { P.cards.splice(P.cards.indexOf(e), 1); P.dur = e.a + .8; P.segs = P.segs.filter((s) => s.a < P.dur); P.segs.at(-1).b = P.dur; } }
     if (credit && credit !== 'none' && mode === 'poem' && poem) { const D = P.dur; P.cards.push({ a: D, b: D + 3.6, type: 'end' }); P.segs.push({ a: D, b: D + 3.6, s0: D - .06, s1: D - .02, under: true }); P.dur = D + 3.6; }
   }
