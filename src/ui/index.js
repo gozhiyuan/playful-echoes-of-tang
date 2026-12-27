@@ -5,17 +5,21 @@ import { installTextures, Bleed, GazeFrame } from './ink.js';
 import { Input } from './input.js';
 import { cardURL, MOODS, CATS, CHAPTER_ART } from './cardart.js';
 import { Book } from './book.js';
+import './ui2.css';
+import * as Q from './quest.js';
+import { tip, seenTip, readLine, isRead, flushRead } from './tips.js';
+import { openMap } from './map.js';
 import { titleScreen, nameEntry, chapterCard, endingPage } from './screens.js';
 
-export const DEFAULT_SETTINGS = { music: .7, sfx: .8, voice: 1, textSpeed: 1, quality: 'auto', camera: 1, shake: true };
+export const DEFAULT_SETTINGS = { music: .7, sfx: .8, voice: 1, textSpeed: 1, quality: 'auto', camera: 1, shake: true, talkSize: 1, auto: false };
 export { seal, cardURL };
 const CPS = [22, 38, 70, 1e9];
 const STAMP = { 史: { c: '#a8321f', t: '史有其事' }, 演: { c: '#2f5f80', t: '本作演绎' }, 疑: { c: '#a06a12', t: '史有争议' } };
-const UNLOCK = { image: ['象', '得意象'], codex: ['史', '新史料'], poem: ['诗', '诗入行卷'], bond: ['知', '知己'], heart: ['心', '心性'], item: ['物', '入行囊'], ending: ['终', '结局'], cine: ['影', '诗影入藏'], cat: ['猫', '墨团'] };
+const UNLOCK = { image: ['象', '得意象'], codex: ['史', '典故·史料'], side: ['闲', '闲笔 · 新的一桩'], sidedone: ['成', '闲笔 · 了却'], poem: ['诗', '诗入行卷'], bond: ['知', '知己'], heart: ['心', '心性'], item: ['物', '入行囊'], ending: ['终', '结局'], cine: ['影', '诗影入藏'], cat: ['猫', '墨团'] };
 
 export class UI {
   constructor(root, bus = {}, book = {}) {
-    this.root = root; this.bus = bus; this.book_ = book; this.history = []; this.modals = []; this.pf = new Map();
+    this.root = root; this.bus = bus; this.book_ = book; this.history = []; this._lines = 0; this.modals = []; this.pf = new Map();
     root.classList.add('eot-ui'); this.el = root; installTextures(document.documentElement);
     const L = c => { const e = h('div.' + c); root.append(e); return e; };
     this.pad = L('eot-pad'); this.gazeEl = L('eot-gaze'); this.hudEl = L('eot-hud'); this.boxEl = L('eot-letterbox'); this.fadeEl = L('eot-fade'); this.talkEl = L('eot-talk'); this.chooseEl = L('eot-choose'); this.unlockEl = L('eot-unlock'); this.toastEl = L('eot-toasts'); this.layer = L('eot-layer'); this.cineEl = L('eot-cine'); this.topEl = L('eot-top'); this.live = L('eot-live'); this.live.setAttribute('aria-live', 'polite');
@@ -29,28 +33,31 @@ export class UI {
   get actions() { return this.game?.actions || {}; }
   get settings() { return { ...DEFAULT_SETTINGS, ...(this._settings || {}), ...(this.game?.settings || this.state.settings || {}) }; }
   setSetting(k, v) { this._settings = { ...this.settings, [k]: v }; if (this.actions.setSetting) this.actions.setSetting(k, v); else if (this.state.settings) this.state.settings[k] = v; this.applySettings({ ...this.settings, [k]: v }); }
-  applySettings(s = this.settings) { this.cps = CPS[s.textSpeed] ?? 38; }
+  applySettings(s = this.settings) { this.cps = CPS[s.textSpeed] ?? 38; this.el.style.setProperty('--ts', [1, 1.1, 1.24, 1.42][s.talkSize] ?? 1.1); this.auto = !!s.auto; this.autoBtn?.classList.toggle('on', this.auto); }
 
   // ---------------------------------------------------------------- 模态与按键
   open(key, onKey) { const m = { key, onKey }; this.modals.push(m); this.input.block(key); this.el.classList.add('modal-' + key); return () => { const i = this.modals.indexOf(m); if (i >= 0) this.modals.splice(i, 1); if (!this.modals.some(x => x.key === key)) { this.input.unblock(key); this.el.classList.remove('modal-' + key); } }; }
-  modalKey(e) { if (e.key === 'Control') { this.fast = true; this.advance?.(); return false; } const m = this.modals[this.modals.length - 1]; return m ? !!m.onKey?.(e) : false; }
+  modalKey(e) { if (e.key === 'Control') { if (!e.repeat) seenTip('read'); this.fast = true; this.advance?.(); return false; } const m = this.modals[this.modals.length - 1]; return m ? !!m.onKey?.(e) : false; }
   modalKeyUp(e) { if (e.key === 'Control') this.fast = false; }
   requestBook() { if (this.modals.length) return; if (this.input.has('book')) this.input.emit('book'); else this.book(); }
 
+  requestMap() { if (this.modals.length || this.game && (!this.game.playing || this.game.runner.busy || this.game.modeOn || this.game.gazing)) return; this.map(); }
+  map(o) { return this._map || (this._map = openMap(this, o).finally(() => this._map = null)); }
   // ---------------------------------------------------------------- 平视信息
   buildHud() {
     const H = this.hudEl; this.goalEl = h('div.goal', null, h('i.tick'), h('div', null, h('span.gt'), h('span.gl', null, h('i.ga', { text: '↑', 'aria-hidden': 'true' }), h('em.gd'))));
     this.battEl = h('div.batt', { title: '手机电量' }, h('i', null, h('b')), h('span'));
-    this.bookBtn = btn('hbtn.hb-book', [h('i.ico-scroll'), h('span', { text: '行卷' }), h('kbd', { text: 'B' })], () => this.requestBook(), { 'aria-label': '打开行卷' });
+    this.bookBtn = btn('hbtn.hb-book', [h('i.ico-scroll'), h('span', { text: '行卷' }), h('kbd', { text: 'B' }), this.dotEl = h('i.udot')], () => this.requestBook(), { 'aria-label': '打开行卷' });
+    this.mapBtn = btn('hbtn.hb-map', [h('i.ico-map'), h('span', { text: '舆图' }), h('kbd', { text: 'M' })], () => this.requestMap(), { 'aria-label': '打开舆图' }); this.backBtn = btn('hbtn.hb-back', [h('i.ico-back'), h('span', { text: '归卷' })], () => this.game?.leaveExplore?.(), { 'aria-label': '归卷，回到主线' });
     this.gazeBtn = btn('hbtn.hb-gaze', [h('i.ico-eye'), h('span', { text: '入神' }), h('kbd', { text: 'Q' })], () => this.input.setGaze(!this.input.gazeOn), { 'aria-label': '入神' });
     this.actBtn = btn('act', [h('i.ring'), h('span')], () => this.input.emit('interact'), { 'aria-label': '交互' }); this.actBtn.addEventListener('pointerdown', () => this.input.buttons.add('interact')); for (const n of ['pointerup', 'pointercancel', 'pointerleave']) this.actBtn.addEventListener(n, () => this.input.buttons.delete('interact'));
     this.promptEl = h('div.prompt', null, h('kbd', { text: 'E' }), h('span')); this.stickEl = h('div.stick', null, h('i'), h('b'));
-    H.append(this.goalEl, h('div.hud-r', null, this.battEl, this.bookBtn, this.gazeBtn), this.promptEl, this.actBtn, this.stickEl);
+    H.append(this.goalEl, h('div.hud-r', null, this.battEl, h('span.roam', { text: '漫游' }), this.backBtn, this.bookBtn, this.mapBtn, this.gazeBtn), this.promptEl, this.actBtn, this.stickEl);
   }
-  hud(on) { this.el.classList.toggle('hud-on', !!on); if (on) this.syncHud(); else { this.promptEl.classList.remove('in'); this.actBtn.classList.remove('in'); this._ilab = null; } }
-  syncHud() { const s = this.state, c = this.book_.chapters?.find(x => x.id === s.chapter); const b = c?.battery; this.battEl.style.display = b == null ? 'none' : ''; if (b != null) { this.battEl.lastChild.textContent = b + '%'; this.battEl.querySelector('b').style.width = Math.max(6, b) + '%'; this.battEl.classList.toggle('low', b <= 15); } this.applySettings(); }
+  hud(on) { this.el.classList.toggle('hud-on', !!on); if (on) this.syncHud(); else { this.stopSkip(); this.promptEl.classList.remove('in'); this.actBtn.classList.remove('in'); this._ilab = null; } }
+  syncHud() { this.stopSkip(); this.el.classList.toggle('exploring', !!this.state._x); this.syncDot(); Q.watchSides(this); const s = this.state, c = this.book_.chapters?.find(x => x.id === s.chapter); const b = c?.battery; this.battEl.style.display = b == null ? 'none' : ''; if (b != null) { this.battEl.lastChild.textContent = b + '%'; this.battEl.querySelector('b').style.width = Math.max(6, b) + '%'; this.battEl.classList.toggle('low', b <= 15); } this.applySettings(); }
   // dir：目标相对镜头的方位（弧度，0 为正前，顺时针为正）；look：远远看着就行，不用走过去
-  goal(text, dist, dir = null, look = false) { const A = this.goalEl.querySelector('.ga'); A.style.display = dir == null || (!look && dist != null && dist < 5) ? 'none' : ''; if (dir != null) A.style.transform = `rotate(${dir.toFixed(2)}rad)`; const G = this.goalEl; if (!text) { G.classList.remove('in'); this._goal = null; return; } if (text !== this._goal) { this._goal = text; const set = () => { G.querySelector('.gt').textContent = text; G.classList.remove('in'); G.offsetWidth; G.classList.add('in'); }; if (G.classList.contains('in')) { G.classList.remove('in'); setTimeout(() => this._goal === text && set(), 350); } else set(); } const d = look ? '不用走过去，在这儿就能看' : dist == null || !isFinite(dist) ? '' : dist < 5 ? '就在近旁' : `约 ${CN(dist < 30 ? Math.round(dist / 1.5) : Math.round(dist / 15) * 10)} 步`; const e = G.querySelector('.gd'); if (e.textContent !== d) e.textContent = d; }
+  goal(text, dist, dir = null, look = false) { const A = this.goalEl.querySelector('.ga'); A.style.display = dir == null || (!look && dist != null && dist < 5) ? 'none' : ''; if (dir != null) A.style.transform = `rotate(${dir.toFixed(2)}rad)`; const G = this.goalEl; if (!text) { G.classList.remove('in'); this._goal = null; return; } if (text !== this._goal) { const old = this._goal, k = (this.state._x ? 'x' : '') + this.state.chapter; const finish = old && Q.goalDone(this, old, text, k); this._goal = text; if (finish) { G.classList.remove('in'); setTimeout(() => { if (this._goal !== text) return; G.querySelector('.gt').textContent = text; G.classList.add('fresh'); G.offsetWidth; G.classList.add('in'); setTimeout(() => G.classList.remove('fresh'), 2600); }, 1750); return; } const set = () => { G.querySelector('.gt').textContent = text; G.classList.remove('in'); G.offsetWidth; G.classList.add('in'); }; if (G.classList.contains('in')) { G.classList.remove('in'); setTimeout(() => this._goal === text && set(), 350); } else set(); } const d = look ? '不用走过去，在这儿就能看' : dist == null || !isFinite(dist) ? '' : dist < 5 ? '就在近旁' : `约 ${CN(dist < 30 ? Math.round(dist / 1.5) : Math.round(dist / 15) * 10)} 步`; const e = G.querySelector('.gd'); if (e.textContent !== d) e.textContent = d; }
   // 附近有可入神之物：点亮“入神”
   gazeCue(on) { this.gazeBtn.classList.toggle('call', !!on); }
   gazeHint(on) { this.gazeCue(on); }
@@ -72,10 +79,10 @@ export class UI {
   // ---------------------------------------------------------------- 对话
   buildTalk() {
     const T = this.talkEl; /* NPC 画作朝左放右侧，玩家朝右放左侧，对视 */ this.ptN = h('div.pt.pr'); this.ptP = h('div.pt.pl'); this.bandEl = h('div.band', null, h('i')); this.nameEl = h('div.name', null, h('span')); this.txtEl = h('div.txt'); this.nextEl = h('i.next'); this.mistEl = h('div.mist');
-    this.toolsEl = h('div.tools', null, btn('', '回看', e => { e.stopPropagation(); this.showHistory(); }, { 'aria-label': '回看对话记录' }), this.fastBtn = btn('', '疾读', null, { 'aria-label': '按住快进' }));
+    this.toolsEl = h('div.tools', null, btn('', '回看', e => { e.stopPropagation(); this.showHistory(); }, { 'aria-label': '回看对话记录' }), this.autoBtn = btn('', '自动', e => { e.stopPropagation(); this.setAuto(!this.auto); }, { 'aria-label': '自动播放', title: 'A' }), this.fastBtn = btn('', '疾读', null, { 'aria-label': '按住快进', title: '按住 Ctrl' }), this.skipBtn = btn('sk', '跳过', e => { e.stopPropagation(); this.startSkip(); }, { 'aria-label': '跳过读过的这一段', title: 'S' }));
     T.append(this.mistEl, this.ptN, this.ptP, this.bandEl, this.nameEl, this.txtEl, this.nextEl, this.toolsEl);
-    const hold = on => e => { e.stopPropagation(); this.fast = on; this.fastBtn.classList.toggle('on', on); on && this.advance?.(); }; this.fastBtn.addEventListener('pointerdown', hold(true)); for (const n of ['pointerup', 'pointerleave', 'pointercancel']) this.fastBtn.addEventListener(n, e => { if (this.fast) hold(false)(e); });
-    let lp; T.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; clearTimeout(lp); this._held = false; lp = setTimeout(() => { this._held = true; this.fast = true; this.advance?.(); }, 550); });
+    const hold = on => e => { e.stopPropagation(); this.fast = on; if (on) seenTip('read'); this.fastBtn.classList.toggle('on', on); on && this.advance?.(); }; this.fastBtn.addEventListener('pointerdown', hold(true)); for (const n of ['pointerup', 'pointerleave', 'pointercancel']) this.fastBtn.addEventListener(n, e => { if (this.fast) hold(false)(e); });
+    let lp; T.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; clearTimeout(lp); this._held = false; lp = setTimeout(() => { this._held = true; this.fast = true; seenTip('read'); this.advance?.(); }, 550); });
     const end = () => { clearTimeout(lp); if (this._held) this.fast = false; }; addEventListener('pointerup', end); addEventListener('pointercancel', end);
     T.addEventListener('click', e => { if (e.target.closest('button')) return; if (this._held) { this._held = false; return; } this.advance?.(); });
   }
@@ -87,24 +94,29 @@ export class UI {
   parse(text) { const out = []; String(text ?? '').split(/(\[\[.+?\]\])/).forEach(s => { const m = /^\[\[(.+?)(?:\|(.+?))?\]\]$/.exec(s); if (m) out.push({ t: m[1], codex: m[2] || Object.keys(this.book_.codex || {}).find(k => k === m[1] || this.book_.codex[k].title === m[1]) || null }); else if (s) out.push({ t: s }); }); return out; }
   async say({ who, name, portrait, text, expr, isPlayer, kind = 'say' }) {
     if (!this._talk) { this._talk = this.open('talk', e => this.talkKey(e)); }
-    const T = this.talkEl, seg = this.parse(text), plain = seg.map(s => s.t).join(''), info = { ...this.charInfo(who, isPlayer) }; if (portrait) info.id = portrait; name = name ?? (isPlayer ? null : info.name) ?? (isPlayer ? this.state.player?.name || '我' : who) ?? ''; const inkPage = this.onPaper(); this.history.push({ kind, name: kind === 'say' ? name : '', text: plain, me: !!isPlayer }); if (this.history.length > 300) this.history.shift(); this.live.textContent = (kind === 'say' ? name + '：' : '') + plain;
+    const T = this.talkEl, seg = this.parse(text), plain = seg.map(s => s.t).join(''), old = isRead(plain), met = seg.filter(s => s.codex && this.game?.meetCodex?.(s.codex, name || '', plain)); if (met.length) this.syncDot(); if (this.skip) { if (old) { this.history.push({ kind, name: kind === 'say' ? name || '' : '', text: plain, me: !!isPlayer }); await sleep(4); return; } this.stopSkip(); } readLine(plain); T.classList.toggle('old', old); const info = { ...this.charInfo(who, isPlayer) }; if (portrait) info.id = portrait; name = name ?? (isPlayer ? null : info.name) ?? (isPlayer ? this.state.player?.name || '我' : who) ?? ''; const inkPage = this.onPaper(); this.history.push({ kind, name: kind === 'say' ? name : '', text: plain, me: !!isPlayer }); if (this.history.length > 300) this.history.shift(); this.live.textContent = (kind === 'say' ? name + '：' : '') + plain;
     T.dataset.kind = kind; T.classList.toggle('onpaper', inkPage); T.classList.add('open'); T.classList.toggle('me', !!isPlayer); T.classList.toggle('rt', !isPlayer); T.classList.remove('done');
     if (kind === 'say') { const nm = this.nameEl.firstChild; if (nm.textContent !== name) { nm.textContent = name; this.nameEl.classList.remove('in'); enter(this.nameEl); } this.nameEl.dataset.n = [...name].length; const slot = isPlayer ? this.ptP : this.ptN; this.setPortrait(slot, info.id, expr, name); (isPlayer ? this.ptP : this.ptN).classList.add('on'); this.ptN.classList.toggle('dim', !!isPlayer); this.ptP.classList.toggle('on', !!isPlayer); this.ptN.classList.toggle('on', !isPlayer || !!this.ptN._id); }
     // 逐字
     const X = this.txtEl; X.textContent = ''; const box = h('p'); X.append(box); const cs = []; let nb = null; for (const s of seg) { const tgt = s.codex ? h('button.word', { type: 'button', onclick: e => { e.stopPropagation(); this.codexNote(s.codex, e.currentTarget); } }) : box; if (s.codex) box.append(nb = h('span.nb-w', null, tgt)); for (const c of s.t) { const sp = h('span', { text: c }); (!s.codex && nb && /[，。！？、；：”’》）…—]/.test(c) ? nb : (s.codex || (nb = null), tgt)).append(sp); cs.push(sp); } }
-    X.classList.remove('in'); enter(X); let i = 0, full = false, resolve, tm; const finish = () => { full = true; clearTimeout(tm); cs.forEach(c => c.classList.add('on')); T.classList.add('done'); if (this.fast) tm = setTimeout(go, 90); }; const go = () => { if (!this.advance) return; clearTimeout(tm); this.advance = null; resolve(); };
+    X.classList.remove('in'); enter(X); let i = 0, full = false, resolve, tm; const finish = () => { full = true; clearTimeout(tm); cs.forEach(c => c.classList.add('on')); T.classList.add('done'); if (this.fast) tm = setTimeout(go, 90); else arm(); if (!this.fast && seg.some(s => s.codex)) tip(this, 'word', X.querySelector('.word')); }; const arm = this.armAuto = () => { clearTimeout(tm); if (full && this.auto) tm = setTimeout(() => this.modals.at(-1)?.key === 'talk' && !this.noteEl ? go() : arm(), 900 + plain.length * [150, 105, 72, 60][this.settings.textSpeed ?? 1]); }; const go = () => { if (this.skip) { clearTimeout(tm); this.advance = null; resolve(); return; } if (!this.advance) return; clearTimeout(tm); this.advance = null; resolve(); };
     const p = new Promise(r => resolve = r); this.advance = () => { if (this.noteEl) { this.closeNote(); return; } full ? go() : finish(); };
     const tick = () => { if (full) return; if (this.fast || this.cps > 1e4) return finish(); if (i >= cs.length) return finish(); const c = cs[i++]; c.classList.add('on'); const ch = c.textContent; tm = setTimeout(tick, 1000 / this.cps * (/[。！？…—]/.test(ch) ? 7 : /[，、；：]/.test(ch) ? 3.6 : 1)); };
-    tm = setTimeout(tick, kind === 'say' ? 90 : 160); await p; T.classList.remove('done');
+    this.jump = () => { clearTimeout(tm); full = true; this.advance = null; resolve(); }; tm = setTimeout(tick, kind === 'say' ? 90 : 160); if (++this._lines > 1) tip(this, 'read'); await p; this.armAuto = this.jump = null; T.classList.remove('done');
   }
-  talkKey(e) { if (this.noteEl && e.key === 'Escape') { this.closeNote(); return true; } if (['Space', 'Enter', 'KeyE'].includes(e.code)) { if (document.activeElement?.classList?.contains('word') && e.code !== 'KeyE') return false; if (!e.repeat) this.advance?.(); return true; } if (e.code === 'KeyH') { this.showHistory(); return true; } return e.key === 'Escape'; }
-  endTalk() { this.closeNote(); this.talkEl.classList.remove('open', 'done', 'me'); this.advance = null; for (const s of [this.ptN, this.ptP]) { s.classList.remove('on', 'dim'); const k = s._k; s._k = null; s._id = null; const ch = [...s.children]; setTimeout(() => ch.forEach(c => c.remove()), 420); } this.nameEl.firstChild.textContent = ''; this.nameEl.classList.remove('in'); this._talk?.(); this._talk = null; }
-  codexNote(id, anchor) { const c = this.book_.codex?.[id]; if (!c) return; this.closeNote(); const s = STAMP[c.type] || STAMP.史; const n = this.noteEl = h('div.note', { role: 'dialog', onclick: e => { e.stopPropagation(); this.closeNote(); } }, h('div.note-h', null, seal(c.type || '史', { color: s.c }), h('strong', { text: c.title }), h('em', { text: s.t })), h('p.eot-scroll', { text: c.text }), c.src && h('small', { text: c.src })); this.topEl.append(n); const r = anchor.getBoundingClientRect(), w = n.offsetWidth, H = n.offsetHeight; n.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + 'px'; n.style.top = Math.max(12, r.top - H - 16) + 'px'; enter(n); this._noteOff = e => { if (!n.contains(e.target) && !this.talkEl.contains(e.target)) this.closeNote(); }; setTimeout(() => addEventListener('pointerdown', this._noteOff)); }
+  talkKey(e) { if (this.noteEl && e.key === 'Escape') { this.closeNote(); return true; } if (['Space', 'Enter', 'KeyE'].includes(e.code)) { if (document.activeElement?.classList?.contains('word') && e.code !== 'KeyE') return false; if (!e.repeat) this.advance?.(); return true; } if (e.code === 'KeyH') { this.showHistory(); return true; } if (!e.repeat) switch (e.code) { case 'KeyA': this.setAuto(!this.auto); return true; case 'KeyS': this.startSkip(); return true; case 'KeyC': { const w = this.noteEl ? null : this.txtEl.querySelector('.word'); this.noteEl ? this.closeNote() : w?.click(); return true; } } return e.key === 'Escape'; }
+  setAuto(on) { this.setSetting('auto', on); this.auto = on; this.autoBtn.classList.toggle('on', on); seenTip('read'); this.armAuto?.(); this.toast(on ? '自动播放：开' : '自动播放：关'); }
+  // 跳过读过的台词：遇到没读过的句子、选择、诗影、关卡就停
+  startSkip() { if (this.skip || !this.talkEl.classList.contains('old')) return; this.skip = true; this._pf = this.game?.fast; if (this.game) this.game.fast = true; this.jump?.(); }
+  stopSkip() { if (!this.skip) return; this.skip = false; if (this.game) this.game.fast = this._pf; }
+  endTalk() { flushRead(); tip(this, null); this.closeNote(); this.talkEl.classList.remove('open', 'done', 'me'); this.advance = null; for (const s of [this.ptN, this.ptP]) { s.classList.remove('on', 'dim'); const k = s._k; s._k = null; s._id = null; const ch = [...s.children]; setTimeout(() => ch.forEach(c => c.remove()), 420); } this.nameEl.firstChild.textContent = ''; this.nameEl.classList.remove('in'); this._talk?.(); this._talk = null; }
+  codexNote(id, anchor) { const c = this.book_.codex?.[id]; if (!c) return; this.closeNote(); seenTip('word'); this.markRead(id); const s = STAMP[c.type] || STAMP.史; const n = this.noteEl = h('div.note', { role: 'dialog', onclick: e => { e.stopPropagation(); this.closeNote(); } }, h('div.note-h', null, seal(c.type || '史', { color: s.c }), h('strong', { text: c.title }), h('em', { text: s.t })), h('p.eot-scroll', { text: c.text }), c.src && h('small', { text: c.src }), btn('n-go', '已收入行卷·典故 ›', e => { e.stopPropagation(); this.closeNote(); this.book('codex', { open: id }); })); this.topEl.append(n); const r = anchor.getBoundingClientRect(), w = n.offsetWidth, H = n.offsetHeight; n.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + 'px'; n.style.top = Math.max(12, r.top - H - 16) + 'px'; enter(n); this._noteOff = e => { if (!n.contains(e.target) && !this.talkEl.contains(e.target)) this.closeNote(); }; setTimeout(() => addEventListener('pointerdown', this._noteOff)); }
   closeNote() { if (!this.noteEl) return; leave(this.noteEl, 220); this.noteEl = null; removeEventListener('pointerdown', this._noteOff); }
   showHistory() { if (this._hist) return; const list = h('div.eot-scroll.hist-l', { tabindex: '0' }, this.history.slice(-160).map(l => h('div.hl.' + l.kind + (l.me ? '.me' : ''), null, l.kind === 'say' && h('b', { text: l.name }), h('p', { text: l.text })))); const el = this._hist = h('div.hist', { role: 'dialog', 'aria-label': '回看' }, h('div.hist-p', null, h('h2', { text: '回看' }), list, btn('x', '合上', () => close()))); const pop = this.open('hist', e => { if (e.key === 'Escape' || e.code === 'KeyH') { close(); return true; } return false; }); const close = () => { pop(); this._hist = null; leave(el, 320); }; el.addEventListener('click', e => e.target === el && close()); this.topEl.append(el); trapFocus(el); enter(el); list.scrollTop = 1e6; list.focus({ preventScroll: true }); }
 
   // ---------------------------------------------------------------- 选择
   async choose(opts) {
+    this.stopSkip(); tip(this, null);
     return new Promise(res => {
       const C = this.chooseEl; C.textContent = ''; const t0 = performance.now(); let cur = -1, done = false; const wrap = h('div.opts', { role: 'listbox', 'aria-label': '选择' }); this.talkEl.classList.add('choosing');
       const rows = opts.map((o, i) => { const hk = typeof o.heart === 'object' && o.heart ? Object.keys(o.heart)[0] : o.heart, m = MOODS[hk]; const b = h('button.opt' + (o.locked ? '.locked' : ''), { type: 'button', role: 'option', style: { '--i': i }, 'aria-disabled': o.locked ? 'true' : null, onclick: e => { e.stopPropagation(); pick(i); }, onpointerenter: e => e.pointerType === 'mouse' && hi(i), onfocus: () => hi(i, false) }, h('i.slip'), h('span.no', { text: CN(i + 1) }), h('span.ot', { text: this.parse(o.text).map(s => s.t).join('') }), o.locked ? h('span.lk', { text: o.lockText || '未得其心' }) : m ? seal(m.name, { color: m.color, cls: 'tiny' }) : null); return b; });
@@ -124,8 +136,8 @@ export class UI {
     while (this.unlockQ.length) {
       const u = this.unlockQ.shift(), B = this.book_; let el, dur; const [g, lab] = UNLOCK[u.kind] || ['得', '新得'];
       if (u.kind === 'image') { const c = B.cards?.[u.id] || {}, m = MOODS[c.mood]; el = h('div.uimg', { role: 'status' }, h('i.halo'), h('div.uc', null, h('img', { src: cardURL(u.id, 360, c.cat), alt: '' })), h('div.uname', null, h('em', { text: lab }), h('strong', { text: u.title || c.name || u.id }), m && seal(m.name, { color: m.color, cls: 'tiny' })), (c.desc || u.sub) && h('p.ud', { text: c.desc || u.sub })); dur = 4000; }
-      else { const c = B.codex?.[u.id], st = u.kind === 'codex' ? STAMP[c?.type] : null, p = u.kind === 'poem' && B.poems?.[u.id]; el = h('div.uline', { role: 'status' }, h('i.bg'), seal(st ? c.type : g, { color: st?.c }), h('div', null, h('em', { text: lab }), h('strong', { text: u.title || c?.title || p?.title || B.items?.[u.id]?.name || B.cinema?.[u.id]?.title || B.endings?.[u.id]?.title || u.id }), u.sub && u.kind !== 'codex' && u.kind !== 'poem' && h('span', { text: u.sub }))); dur = 2500; }
-      this.unlockEl.append(el); enter(el); await sleep(this.unlockQ.length > 2 ? dur * .6 : dur); leave(el, 600); await sleep(320);
+      else { const c = B.codex?.[u.id], st = u.kind === 'codex' ? STAMP[c?.type] : null, p = u.kind === 'poem' && B.poems?.[u.id]; el = h('div.uline', { role: 'status' }, h('i.bg'), seal(st ? c.type : g, { color: st?.c }), h('div', null, h('em', { text: lab }), h('strong', { text: u.title || c?.title || p?.title || B.items?.[u.id]?.name || B.cinema?.[u.id]?.title || B.endings?.[u.id]?.title || u.id }), u.kind === 'codex' ? h('span', { text: '点开细看 ›' }) : u.sub && u.kind !== 'poem' && h('span', { text: u.sub }))); dur = 2500; }
+      if (u.kind === 'codex' || u.kind === 'side' || u.kind === 'sidedone' || u.kind === 'poem') { el.classList.add('tap', 'k-' + u.kind); el.setAttribute('role', 'button'); el.addEventListener('click', () => { if (this.game?.modeOn) return; this.book(u.kind === 'codex' ? 'codex' : u.kind === 'poem' ? 'poems' : 'quests', u.kind === 'codex' ? { open: u.id } : {}); leave(el, 200); }); if (u.kind === 'codex') setTimeout(() => tip(this, 'codex', this.bookBtn), 900); } this.unlockEl.append(el); enter(el); await sleep(this.unlockQ.length > 2 ? dur * .6 : dur); leave(el, 600); await sleep(320);
     }
   }
 
@@ -149,7 +161,7 @@ export class UI {
 
   // ---------------------------------------------------------------- 动画控件
   cineOverlay({ onSkip, onExport, replay, recording } = {}) {
-    this.cineOverlayEnd(); this.el.classList.add('cine'); const C = this.cineEl; let tm; const show = () => { C.classList.add('show'); clearTimeout(tm); if (!recording) tm = setTimeout(() => C.classList.remove('show'), 3200); };
+    this.stopSkip(); this.cineOverlayEnd(); this.el.classList.add('cine'); const C = this.cineEl; let tm; const show = () => { C.classList.add('show'); clearTimeout(tm); if (!recording) tm = setTimeout(() => C.classList.remove('show'), 3200); };
     C.append(h('div.cb' + (recording ? '.rec' : ''), null, recording && h('span', null, h('i'), '正在录制，请保持此页在前台'), onExport && btn('', '导出影片', () => onExport(), { title: '导出为不含界面的视频文件' }), onSkip && btn('', recording ? '作罢' : replay ? '合上' : '略过', () => onSkip()), h('small', { text: replay ? 'Esc 合上' : 'Esc 略过' })));
     const pop = this.open('cine', e => { if (e.key === 'Escape') { if (C.classList.contains('show')) onSkip?.(); else show(); return true; } if (e.key === 'Tab') { show(); return false; } if (/Shift|Control/.test(e.key)) return false; show(); return !['Enter', 'Space'].includes(e.code) || document.activeElement?.tagName !== 'BUTTON'; });
     addEventListener('pointermove', show); addEventListener('pointerdown', show); this._cine = () => { pop(); clearTimeout(tm); removeEventListener('pointermove', show); removeEventListener('pointerdown', show); C.textContent = ''; C.classList.remove('show'); this.el.classList.remove('cine'); }; show();
@@ -158,10 +170,16 @@ export class UI {
 
   // ---------------------------------------------------------------- 大屏
   title(o = {}) { return titleScreen(this, o); }
+  trialResult(r) { return Q.trialResult(this, r); }
+  chapterEnd(ch, s) { return Q.chapterEnd(this, ch, s); }
+  // 典故未读
+  unread(s = this.state) { return (s.codex || []).filter(id => s.cx?.[id] && !s.cx[id].r && this.book_.codex?.[id]); }
+  markRead(id) { const s = this.state; if (!s.codex?.includes(id)) return; const c = (s.cx ||= {})[id] ||= {}; if (!c.r) { c.r = 1; this.syncDot(); } }
+  syncDot() { const n = this.state?.codex ? this.unread().length : 0; this.dotEl.textContent = n > 9 ? '9+' : n || ''; this.dotEl.classList.toggle('on', n > 0); }
   nameEntry() { return nameEntry(this); }
   chapterCard(o) { return chapterCard(this, o); }
   ending(o) { return endingPage(this, o); }
-  book(tab, o) { if (this._book) { tab && this._book.show(tab); return this._book.closed; } this._book = new Book(this, tab, o); return this._book.closed.finally(() => this._book = null); }
+  book(tab, o) { if (this._book) { if (o?.open) { this._book.want = o.open; this._book.page?.remove(); this._book.page = null; } tab && this._book.show(tab); return this._book.closed; } this._book = new Book(this, tab, o); return this._book.closed.finally(() => this._book = null); }
   hideAll() { this.endTalk(); this.hud(false); this.gaze(false); this.goal(null); this.letterbox(false); }
   static STAMP = STAMP;
 }

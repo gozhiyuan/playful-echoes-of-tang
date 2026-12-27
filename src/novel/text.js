@@ -16,7 +16,8 @@ export function markdown(ms) {
   o.push('---', '', `${ms.title}　${ms.subtitle}　${ms.author} 著　${ms.date}成书`, '', ...ms.colophon.flatMap((x) => [x, ''])); return o.join('\n').replace(/\n{3,}/g, '\n\n');
 }
 
-export function outline(S, ms, D) {
+export function outline(S, full, D) {
+  const ms = { ...full, chapters: full.chapters.filter((c) => !c.side && !c.seq) }, sides = full.chapters.filter((c) => c.side), seqs = full.chapters.filter((c) => c.seq), gist = (c, n) => c.blocks.filter((b) => b.t === 'p').map((b) => b.text).join('').slice(0, n);
   const F = S?.flags || {}, name = ms.author, has = new Set(ms.chapters.map((c) => c.id)), d = (id) => has.has(id), done = ms.done, rev = ms.revealed, last = ms.chapters[ms.chapters.length - 1], passed = (id) => done || (d(id) && id !== last.id), ids = Object.keys(D.chapters);
   const o = [], h = (t) => o.push('', `## ${t}`, ''), li = (t) => o.push(`- ${t}`);
   const end = ms.chapters.flatMap((c) => c.blocks).find((b) => b.t === 'ending');
@@ -27,6 +28,8 @@ export function outline(S, ms, D) {
   const tier = (v) => v >= 65 ? '生死之交：可以不说话，可以托付后事' : v >= 40 ? '至交：肯给看没写好的东西，肯说真话' : v >= 15 ? '朋友：见面高兴，心事只说一半' : v > 0 ? '相识：有好感，仍客气' : '尚未相识'; for (const [id, b] of [['libai', '李白'], ['dufu', '杜甫'], ['wangwei', '王维'], ['xiaoman', '小满']]) if (S?.bond?.[id] || d(D.people.find((p) => p.id === id)?.ch)) o.push(`| ${b} | ${S?.bond?.[id] || 0} | ${tier(S?.bond?.[id] || 0)} |`);
   const H = S?.heart || {}, hs = [['hao', '豪', '敢开口，爱打赌，危急时往前站'], ['qing', '情', '先看人冷不冷，难以割舍'], ['jing', '静', '能坐得住，不追问，会听'], ['qi', '奇', '好奇，肯信怪事，乐意试一试']].map(([k, n, t]) => [H[k] || 0, n, t]).sort((a, b) => b[0] - a[0]); o.push('', `“我”的性子：${hs.map((x) => `${x[1]}${x[0]}`).join('，')}。最重的是“${hs[0][1]}”：${hs[0][2]}；其次是“${hs[1][1]}”：${hs[1][2]}。遇到两难，照这个倾向写。`);
   h('四、已发生事件时间线'); for (const c of ms.chapters) { o.push(`### ${c.no}　${c.title}（${c.sub}）`, ''); for (const b of c.blocks) { if (b.t === 'p') { const s = b.text.split(/(?<=[。？！])(?!”)/); let t = ''; for (const q of s) { if (t && (t + q).length > 72) break; t += q; } if ((t.match(/“/g) || []).length > (t.match(/”/g) || []).length) t += '……”'; li(t); } else if (b.t === 'poem') li(`〔诗成〕${b.author}《${b.title}》。${b.lie ? '在场者所见：' + b.lie : ''}`); else if (b.t === 'mypoem') li(`〔玩家作诗〕《${b.title}》`); else if (b.t === 'ending') li(`〔结局〕${b.title}`); } o.push(''); }
+  if (sides.length) { o.push('### 外传（主线之外的亲历）', ''); sides.forEach((c) => li(`《${c.title}》${c.sub ? `（${c.sub}）` : ''}：${gist(c, 160)}……`)); o.push(''); }
+  if (seqs.length) { o.push('### 已经收入本书的续写', ''); seqs.forEach((c) => li(`${c.no}《${c.title}》：${gist(c, 260)}……`)); o.push(''); }
   h('五、关键选择与后果'); let n = 0; for (const k of D.keyChoices) { let v = F[k.k], t; const s = v === true || v === 'true' ? 'true' : v === false || v === 'false' || v === undefined || v === null ? undefined : String(v); if (s) t = k.v[s]; else if (k.need && F[k.need]) t = k.v.false; else if (!k.need && v === undefined && k.none && passed(k.ch)) t = k.none; if (t) { n++; o.push(`${n}. **${k.q}**（${D.chapters[k.ch].no}）　${t}`); } } if (!n) o.push('（还没有走到第一个岔路口。）');
   const small = (S?.log || []).filter((e) => e.t === 'choice' && /^[“「]/.test(e.text || '')).map((e) => e.text.replace(/\[\[([^\]|]+)[^\]]*\]\]/g, '$1').replace(/\{name\}/g, name).replace(/[「“」”]/g, '').trim()); if (small.length) o.push('', `“我”沿途说过的话（用来把握口气）：${[...new Set(small)].slice(0, 24).map((x) => `“${x}”`).join('　')}`);
   h('六、伏笔与未解之线'); const th = D.threads.filter((x) => x.if(S || {}, d)); th.forEach((x) => li(x.t)); if (!th.length) o.push('（暂无。）');

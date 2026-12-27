@@ -356,5 +356,7 @@ const cache = new Map(), urls = new Map();
 export function cardCanvas(id, w = 360, cat) { const K = id + '@' + w; let c = cache.get(K); if (!c) { c = mk(w, Math.round(w * H / W)); drawCard(c.getContext('2d'), id, c.width, c.height, { cat }); cache.set(K, c); if (cache.size > 24) { cache.delete(cache.keys().next().value); } } return c; }
 export function cardURL(id, w = 360, cat) { const K = id + '@' + w; let u = urls.get(K); if (!u) { const c = mk(w, Math.round(w * H / W)); drawCard(c.getContext('2d'), id, c.width, c.height, { cat }); u = c.toDataURL('image/jpeg', .9); c.width = c.height = 0; urls.set(K, u); } return u; }
 export const CARD_ART_IDS = Object.keys(ART);
+// 外传自带的画：addArt({ 卡id: (b) => { b.hill(…); b.figure(…); } })，b=上面的 Brush
+export const addArt = (o) => Object.assign(ART, o);
 // 章节题卡的衬图
 export const CHAPTER_ART = { ch0: 'gudeng', ch1: 'ziyan', ch2: 'denghuo', ch3: 'kongshan', ch4: 'huanghe', ch5: 'chuncao', ch6: 'wanshan', ch7: 'jiangyue', ch8: 'mingyue' };

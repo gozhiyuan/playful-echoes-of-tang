@@ -1,0 +1,24 @@
+// 只说一次的提示，与“读过的台词”记录（供跳过用）。各存一份 localStorage，不进存档。
+import { h, enter, leave } from './dom.js';
+const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { } };
+const seen = get('eot_tips', {}); let cur = null, tm;
+export const seenTip = id => { if (cur?.id === id) hide(); if (seen[id]) return; seen[id] = 1; put('eot_tips', seen); };
+function hide() { if (!cur) return; clearTimeout(tm); leave(cur.el, 300); cur = null; }
+const TEXT = t => ({
+  read: t ? '点一下往下读　长按可以疾读\n左下有自动播放；读过的可以跳过' : '空格往下读　按住 Ctrl 疾读　A 自动播放\n读过的段落按 S 跳过　字嫌小，去设置里调大',
+  word: t ? '带朱线的词藏着典故，点开看看' : '带朱线的词藏着典故，点它，或按 C',
+  codex: t ? '已收入行卷·典故，点这里翻看' : '已收入行卷·典故，按 B 可看',
+  map: t ? '去过的地方，随时可以从舆图回去' : '去过的地方，按 M 打开舆图就能回去',
+});
+export function tip(ui, id, anchor) {
+  if (!id) { hide(); return; } if (seen[id] || cur) return; seenTip(id); if (id === 'read' && ui.game?.fast) return;
+  const el = h('div.tip.tip-' + id, { role: 'status' }, TEXT(ui.input.touch)[id].split('\n').map(t => h('p', { text: t }))); ui.topEl.append(el); cur = { id, el };
+  if (anchor?.isConnected) { const r = anchor.getBoundingClientRect(), w = el.offsetWidth, H = el.offsetHeight, up = r.top > innerHeight / 2; const x = Math.max(10, Math.min(innerWidth - w - 10, r.left + r.width / 2 - w / 2)); el.style.left = x + 'px'; el.style.top = (up ? r.top - H - 14 : r.bottom + 12) + 'px'; el.style.setProperty('--ax', r.left + r.width / 2 - x + 'px'); el.classList.add(up ? 'up' : 'dn'); } else el.classList.add('mid');
+  enter(el); tm = setTimeout(hide, 9000);
+}
+// ---- 读过的句子 ----
+const R = new Set(String(get('eot_read', '')).split(' ').filter(Boolean)); let dirty = false;
+const hash = s => { let a = 0x9dc5811c, b = 0x41c6ce57; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 0x01000193); b = Math.imul(b ^ c, 0x5bd1e995); } return ((a ^ b >>> 7) >>> 0).toString(36); };
+export const isRead = t => R.has(hash(t));
+export const readLine = t => { const k = hash(t); if (!R.has(k)) { R.add(k); dirty = true; } };
+export const flushRead = () => { if (dirty) { dirty = false; put('eot_read', [...R].join(' ')); } };
