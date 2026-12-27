@@ -82,18 +82,22 @@
 李阳冰: 老夫李阳冰，此地县令。按辈分，是他族叔。
 李阳冰: 他大我二十来岁，见面叫我叔父，叫一声，笑半天。
 我: 他怎么样？
-@act liyangbing give 1.2 at=yangbing+-.9,0,-1.9 &
+@goto liyangbing yangbing+-.25,0,-1.3 face=yangbing+-.6,0,-2.2 &
+@wait 200
+@cam yangbing+-.45,1.05,-1.65 mid
+@wait 1000
+@act liyangbing give 1.2 at=yangbing+-.6,0,-2.2 &
 @wait 450
-@prop brm to yangbing+-.55,.75,-1.6 400 arc=.05
+@prop brm to yangbing+-.6,.78,-1.98 400 arc=.05
 @sfx tap
-@prop brm to yangbing+-.35,.1,-1.3 350 arc=0
+@prop brm to yangbing+-.6,.1,-1.75 350 arc=0
 @act liyangbing pickup 1.4 &
 @wait 600
 @prop brm to liyangbing/R 200 arc=.02
 @wait 500
-@act liyangbing give 1.2 at=yangbing+-.9,0,-1.9 &
+@act liyangbing give 1.2 at=yangbing+-.6,0,-2.2 &
 @wait 450
-@prop brm to yangbing+-.6,.78,-1.65 400 arc=.05
+@prop brm to yangbing+-.6,.78,-1.98 400 arc=.05
 : 他没有马上说话。
 @face liyangbing player
 @cam liyangbing near
@@ -1569,9 +1573,10 @@
 小满: 还没写好。写好了，我想办法给你。
 @bond xiaoman 5
 小满: 我不送了。送人的诗我抄得太多，没一首管用。
-@goto xiaoman river_c+-1.2,0,-4.5
-@cam me~xiaoman back
-@wait 400
+@goto xiaoman river_c+-1.2,0,-4.5 &
+@wait 300
+@cam river_c+-1.2,1.1,-4.5 over
+@wait 2900
 @face xiaoman me
 : 她走出去几步，又回过头来，很大声地说：
 @cam xiaoman mid
@@ -1627,7 +1632,8 @@
 @hold xiaoman none
 : 桌子那一头，两个人并排坐着。中间隔了一只杯子的距离。
 : 谁也没有看谁。
-@cam banquet_a near
+@goto me banquet_f+-1.9,0,.1 now face=banquet_a
+@cam banquet_a near cut
 @wait 1800
 王维: 那晚的笛子，第三段快了半拍。
 @wait 1600

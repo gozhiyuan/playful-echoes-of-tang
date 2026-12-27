@@ -198,14 +198,14 @@
 : 手机黑着。我插上充电器，等了一会儿，它亮了。
 @prop ph at me/R model=phone_on
 @act me think 40 &
-@cam me near
+@cam me side
 : 小周，凌晨一点零八分：饺子我吃了。
 : 录音停在十几秒的地方。
 @cam me close
 ? 接着放。
   @sfx kids_b
   @rest me
-  @act me drink hold &
+  @act me think 60 &
   孩子们: ……望——明——月——
   孩子们: 低——头——思——故——乡——
   : 那个慢半拍的孩子，最后一个念完。
@@ -295,7 +295,7 @@
 @prop vol at shelf+.1,1.75,.5 model=book scale=1.1
 @prop vol to me/R 500 arc=.05
 @wait 300
-@face me shelf+0,0,-3
+@face me shelf+3,0,.4
 @cam me near
 : 《李太白全集》。我修过它的明刻本，手头这套是普通的排印本，随时可翻。
 ? 翻到《静夜思》。
@@ -630,7 +630,7 @@
 @wait 700
 @prop vol at shelf+.1,1.75,.5 model=book scale=1.1
 @prop vol to xiaozhou/R 500 arc=.05
-@face xiaozhou shelf+0,0,-3
+@face xiaozhou shelf+3,0,.4
 @wait 500
 @act xiaozhou think 60 &
 @cam xiaozhou near

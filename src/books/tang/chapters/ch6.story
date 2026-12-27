@@ -273,7 +273,7 @@
   @cam boatman mid
   @act boatman laugh 1.6 &
   老艄公|laugh: 行啊！瞧着白白净净，手底下倒不糊弄。
-  @cam libai near
+  @cam libai near cut
   李白|laugh: 我的人！我二十五岁就认得！
 @else
   @set c6_rapids wet
@@ -350,8 +350,8 @@
 @wait 300
 @goto me libai+.95,0,.1 now face=fire
 @pose player sit
+@cam libai~me near cut
 @fade clear 1200
-@cam libai~me mid
 : 天黑以后，船靠在一片石滩上。老艄公生了火，去船尾补漏。
 老艄公: 江陵？早着呢！顺风也得两天！
 > 按那首诗的说法，这会儿我们该在江陵城里了。

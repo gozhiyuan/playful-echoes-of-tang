@@ -1075,7 +1075,7 @@
 @cam me close
 > 他是叛军。这条街上的草，是因为他们才长起来的。
 > 他勒腰的草绳打的是蝴蝶结。
-@cam me~soldier hands
+@cam soldier~me hands
 @act me write 3 &
 ? 写“平安，勿念”
   @set c5_soldier safe
@@ -1099,7 +1099,7 @@
   @wait 900
   守街的兵: 别划太黑。
 @hold me none
-@cam me~soldier hands
+@cam soldier~me hands
 @prop pp to me/R 200 arc=.02
 @act me give 1.4 at=soldier &
 @wait 500
@@ -1196,7 +1196,7 @@
 @cam me~peidi near
 裴迪: 百，官，何，日，再，朝，天。
 @wait 1300
-@cam ps near
+@cam me~peidi hands
 裴迪: 秋，槐，叶，落，空，宫，里。
 @wait 1600
 @cam peidi close

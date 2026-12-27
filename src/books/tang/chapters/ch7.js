@@ -25,7 +25,7 @@ export default {
   // 常驻道具：按条件摆/收（读档重进也在）
   props: [
     { id: 'brm', model: 'broom', at: 'liyangbing/R', if: '!flag.c7_yb && !flag.banquet' },
-    { id: 'brm', model: 'broom', at: 'yangbing+-.6,.78,-1.65', if: 'flag.c7_yb && !flag.banquet' },
+    { id: 'brm', model: 'broom', at: 'yangbing+-.6,.78,-1.98', if: 'flag.c7_yb && !flag.banquet' },
     { id: 'bx', model: 'bookbox', at: 'xiaoman/B', if: 'flag.c7_wine && !flag.c7_xm' },
     { id: 'bx', model: 'bookbox', at: 'me/B', if: 'flag.c7_xm && !flag.c7_copy' },
     { id: 'bx', model: 'bookbox', at: 'desk+1.75,.4,-.25', if: 'flag.c7_copy && !flag.banquet' },
