@@ -4,7 +4,8 @@ export default {
   id: 'ch8', no: '尾声', title: '晨光', sub: '2026 · 雪后 · 西安', scene: 'studio', variant: null,
   spawn: 'desk', time: 'dawn', weather: 'none', music: 'studio', battery: null, cat: false,
   story, start: 'ch8_start', paint: 'full',
-  actors: [],
+  setup(w) { Object.assign(w.shots, { 'log near': [[.42, 1.42, -.55], [.42, .8, -1.08], 40] }); },
+  actors: [{ id: 'xiaozhou', name: '小周', model: 'xiaozhou', at: 'door', pose: 'idle', if: 'flag.c8_zhou_in', wander: 0 }], // 只由剧情 @show 出场
   hotspots: [
     { id: 'desk', at: 'desk', r: 2, label: '手卷', node: 'ch8_desk', if: '!flag.c8_peel', auto: false, once: false },
     { id: 'corner', at: 'desk', r: 2, label: '那滴墨', node: 'ch8_corner', if: 'flag.c8_peel', auto: false, once: false },

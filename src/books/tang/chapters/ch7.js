@@ -14,10 +14,21 @@ export default {
     { id: 'libai', name: '李白', model: 'libai_old', at: 'river', pose: 'sit', if: 'flag.c7_atriver && !flag.c7_gone', wander: 0 },
     { id: 'libai', name: '李白', model: 'libai_old', at: 'bed', pose: 'sit', if: '!flag.c7_gone', talk: 'ch7_libai', wander: 0 },
     { id: 'liyangbing', name: '李阳冰', model: 'liyangbing', at: 'desk', pose: 'write', if: 'flag.c7_dawn && !flag.banquet', talk: 'ch7_yb', wander: 0 },
+    { id: 'liyangbing', name: '李阳冰', model: 'liyangbing', at: 'desk', pose: 'write', if: 'flag.c7_xm && !flag.c7_duel && !flag.banquet', talk: 'ch7_yb', wander: 0 },
+    { id: 'liyangbing', name: '李阳冰', model: 'liyangbing', at: 'yangbing', pose: 'row', if: '!flag.c7_yb && !flag.banquet', talk: 'ch7_yb', wander: 0 },
     { id: 'liyangbing', name: '李阳冰', model: 'liyangbing', at: 'yangbing', pose: 'idle', if: '!flag.banquet', talk: 'ch7_yb', wander: 0 },
     { id: 'xiaoman', name: '小满', model: 'xiaoman_adult', at: 'river_b', pose: 'idle', if: 'flag.c7_dawn', talk: 'ch7_xm', wander: 0 },
+    { id: 'xiaoman', name: '小满', model: 'xiaoman_adult', at: 'porch', pose: 'idle', if: 'flag.c7_duel', talk: 'ch7_xm', wander: 0 },
     { id: 'xiaoman', name: '小满', model: 'xiaoman_adult', at: 'xiaoman', pose: 'write', if: 'flag.c7_xm', talk: 'ch7_xm', wander: 0 },
     { id: 'xiaoman', name: '小满', model: 'xiaoman_adult', at: 'path', pose: 'idle', if: 'flag.c7_wine', talk: 'ch7_xm', wander: 0 },
+  ],
+  // 常驻道具：按条件摆/收（读档重进也在）
+  props: [
+    { id: 'brm', model: 'broom', at: 'liyangbing/R', if: '!flag.c7_yb && !flag.banquet' },
+    { id: 'brm', model: 'broom', at: 'yangbing+-.6,.78,-1.65', if: 'flag.c7_yb && !flag.banquet' },
+    { id: 'bx', model: 'crate', scale: .9, at: 'xiaoman/B', if: 'flag.c7_wine && !flag.c7_xm' },
+    { id: 'bx', model: 'crate', scale: .9, at: 'me/B', if: 'flag.c7_xm && !flag.c7_copy' },
+    { id: 'bx', model: 'crate', scale: .9, at: 'desk+1.75,0,-.25', if: 'flag.c7_copy && !flag.banquet' },
   ],
   hotspots: [
     { id: 'banquet', at: 'banquet_f', r: 5, label: '长桌', node: 'ch7_banquet', if: 'flag.banquet && !flag.gongyue', auto: true, once: false },

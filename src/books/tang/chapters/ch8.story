@@ -11,17 +11,26 @@
 @end
 @music none
 @time dawn
+@goto me desk now face=desk+0,0,1
+@act me bow_deep hold=.5 &
 @cam desk wide
 @wait 1400
 : 台灯还亮着。
 : 窗外也亮了。两种光搅在一起，灯就显得有点多余。
 @wait 800
-: 我趴在桌上，脸底下压着修复日志。
+@cam me side
+: 我脸底下压着修复日志。
+@rest me
+@cam lamp near
 > 灯果然没关。
+@cam me near
+@act me think 3 &
+@fx drip me/R .3
 : 右边袖口是湿的。也许是江水，也许是昨晚润命纸的水。
 > 我闻了闻。闻不出来。
 : 猫不在。
 @wait 700
+@cam desk mid
 : 手卷还摊在桌上。
 @music studio
 @cam free
@@ -43,6 +52,7 @@
 
 ## ch8_scroll
 @set c8_scroll
+@goto me desk face=desk+0,0,1
 @cam desk near
 @if flag.c8_dream
   : 手卷不全是空白了。
@@ -80,8 +90,16 @@
   > 那张不晃的。
 @end
 @wait 1000
+@cam me near
 > 我看了两遍才看出来。
+@cam desk near
+@prop myhand at desk+-.3,.2,.5 model=hand_bone rot=180
+@prop myhand to desk+-.1,.09,.98 1600 arc=.02
+@wait 700
+@prop myhand to desk+-.3,.25,.4 900 arc=.02
+@prop myhand off
 : 每一处，都有一小块地方没有画。瀑布边上，灯底下，船尾。
+@cam me close
 : 不大，正好是一个人。肩膀有点塌，像伏了许多年案。
 @wait 1400
 > 画画的人没有忘。是留着的。
@@ -100,48 +118,67 @@
 ## ch8_peel
 @set c8_peel
 @cam desk near
-@pose player write
+@goto me desk face=desk+0,0,1
+@prop myhand at desk+.1,.12,.8 model=hand_tweezers rot=180
+@prop myhand to desk+.55,.02,1.0 800 arc=.03
+@prop myhand to desk+1.05,.08,1.0 5200 arc=.05 &
 : 我重新蘸了水。一寸，两寸。
 : “别信诗里写的。去见他们。”
 : 还是那行简体字。
 @sfx paper
 @wait 1400
+@prop myhand off
+@cam desk over
 : 命纸揭到了头。那行字的左下角，还有几个小字。
 @wait 1600
 : “师父，写好了。”
 @music none
 @wait 2600
-@pose player idle
 @if flag.c8_dream
+  @cam me near
   : 每个字的最后一笔，都按得很重。
   > 师父。
   > 我没有收过徒弟。
   : 不知道为什么，我把镊子放下，坐了好一会儿。
   @novel 那行字后头还有几个小字：“师父，写好了。”我没有徒弟。可我看着那几个字，心里忽然一阵着急，好像有人在很远的地方把作业举起来给我看，举了很久，我却想不起该叫什么名字。
 @else
+  @cam me close
   > 每个字的最后一笔，都按得很重。
   > 不按住，它跑了怎么办。
   @wait 1200
-  : 我把修复日志拉过来，放在旁边。昨天夜里我说，这是我的字。
+  @cam desk mid
+  @act me reach 1.4 &
+  @wait 700
+  @sfx paper
+  : 我把修复日志拉过来。昨天夜里我说，这是我的字。
   : 是我的字。我教的。
   @bond xiaoman 5
   @novel 我昨晚跟自己打赌，这行字是我写的。起笔、走势、那个懒得写满的“见”，样样都对，只有收笔不对。现在我知道是谁了。她一辈子只有一个老师，那老师只会写简体字，还总共没教过她几天。她说过，写好了，想办法给我。隔着一千二百多年，她把作业交上来了。
 @end
+@cam log near
 : 日志还摊着。最后一栏，修复人，{name}。
 ? 在底下补一行。
   @set c8_log
-  @pose player write
+  @prop myhand at desk+-.2,.06,.4 model=hand_pen rot=180
+  @prop myhand to desk+-.4,.03,.6 500 arc=.02
   @sfx brush
+  @prop myhand to desk+-.28,.03,.6 1400 arc=.01
   @if flag.c8_dream
     : 书者：待考。
   @else
     : 书者：小满。
+    @prop myhand to desk+-.28,.022,.62 500 arc=0
     : 写到最后一笔，我按了按。
     @heart qing 1
   @end
-  @pose player idle
 ? 就这样吧。
+  @act me pickup 1.6 &
+  @wait 600
+  @sfx paper
+  @wait 900
+  @sfx paper
   : 我把日志合上，又打开，让它晾着。
+@prop myhand off
 @music studio
 @if flag.c8_dream
   > 有一首诗，梦里有人说我背错了一个字。这个我倒还记得。
@@ -152,11 +189,23 @@
 
 ## ch8_phone
 @set c8_phone
+@goto me phone face=phone+0,0,1
+@prop myhand at desk+-1.6,.2,.4 model=hand_bone rot=180
+@cam me side
+@act me reach 1.6 &
+@wait 900
+@prop myhand off
 : 手机黑着。我插上充电器，等了一会儿，它亮了。
+@prop ph at me/R model=phone_on
+@act me think 40 &
+@cam me near
 : 小周，凌晨一点零八分：饺子我吃了。
 : 录音停在十几秒的地方。
+@cam me close
 ? 接着放。
   @sfx kids_b
+  @rest me
+  @act me drink hold &
   孩子们: ……望——明——月——
   孩子们: 低——头——思——故——乡——
   : 那个慢半拍的孩子，最后一个念完。
@@ -170,10 +219,16 @@
     @heart qing 1
   @end
 ? 先不听。
+@rest me
+@act me nod 1 &
   > 留着。这回电是满的。
 
 ## ch8_window
 @set c8_window
+@goto me window face=window+0,0,2
+@cam me back
+@fx breath window+0,1.5,.3 .6
+@wait 500
 @cam window near
 : 雪停了。天亮得很浅，月亮还没有下去，薄薄的一片，挂在对面楼顶上。
 : 三辆共享单车还埋在雪里。
@@ -183,25 +238,45 @@
 @cam free
 
 ## ch8_grandma
+@cam book near
+@prop myhand at desk+1.62,.05,.62 model=hand_bone rot=180
+@prop myhand to desk+1.66,.02,.8 700 arc=0
 : 外婆那本《唐诗三百首》。镇纸压了一夜，书角平了。
 : “诗是有人在场的证据。”
 > 我问过她，谁在场啊。她说，写诗的人呗。
 > 想了想又说，也不一定只有他一个。
+@prop myhand off
+@cam free
 
 ## ch8_lamp
+@cam lamp near
 : 灯还亮着。
+@goto me lamp face=lamp+0,0,1
 ? 关上。
-  : 我把手放在开关上，又拿开了。再亮一会儿吧。
+  @cam me side
+  @act me reach hold=.45 at=lamp+0,0,1 &
+  @wait 1300
+  @rest me
+  : 我又把手拿开了。再亮一会儿吧。
 ? 让它亮着。
+  @cam me side
+  @act me reach 1.2 at=lamp+0,0,1 &
+  @wait 500
+  @act me shake 1 &
   : 灯罩有点烫手。它亮了一整夜，也没个人告诉它可以歇了。
 
 ## ch8_door
+@goto me door face=door+0,0,2
+@cam me back
 : 走廊里还没有人。
 > 不急着走。
+@cam free
 
 ## ch8_corner
+@cam desk over
 : 画心右下角，那滴墨回来了。指甲盖大，没干透的样子。
 : 比昨晚胖了一点。
+@cam free
 
 ## ch8_shelf
 @if !flag.c8_peel
@@ -214,30 +289,53 @@
 ## ch8_book
 @set c8_book
 @cam shelf near
+@goto me shelf face=shelf+0,0,1
+@act me pointup 1.4 at=shelf+0,0,1 &
+@wait 700
+@prop vol at shelf+.1,1.75,.5 model=book scale=1.1
+@prop vol to me/L 500 arc=.05
+@cam me near
 : 《李太白全集》。我修过它的明刻本，手头这套是普通的排印本，随时可翻。
 ? 翻到《静夜思》。
   @sfx paper
+  @rest me
+  @act me think 60 &
   : 目录里找了一会儿。在第六卷。
+@cam me~vol close
+@act me think 12 &
+@cam vol close
 : “床前看月光，疑是地上霜。举头望山月，低头思故乡。”
 @wait 1200
 @if flag.c8_dream
   > 真的是“看”。梦里那个人没有骗我。
 @else
+  @cam me close
   > 看月光。
   > 白纸黑字，一直在这儿。我修了十年书，没有翻开过这一页。
 @end
 @wait 800
 ? 合上书。
+  @rest me
+  @cam vol close
+  @act me shake 1 &
+  @sfx paper
   : 书脊压得太久，合不拢。我一松手，它自己又翻开了，翻到后头的一页。
 ? 再往后翻一翻。
+  @rest me
+  @cam vol close
+  @act me wipe 1 &
+  @sfx paper
   : 纸很薄，一翻就是一叠，停在后头的一页。
 @sfx paper
 @wait 900
+@cam me near
 : 第二十卷。《把酒问月》。
 @wait 1400
+@cam vol close
 : 题目底下，有一行小字。是他自己注的。
 @music none
 @wait 2200
+@cam me close
 : “故人贾淳令予问之。”
 @wait 3600
 ? 再看一遍。
@@ -245,13 +343,16 @@
 ? 去看后人的注。
   : 注家只写了一句。
 @wait 1200
+@cam vol close
 : “贾淳，生平不详。”
 @wait 2400
 @if flag.c8_dream
+  @cam me close
   > 贾淳。
   : 我念出了声。这两个字在嘴里很熟，像小时候住过的一条街。
   > 是谁呢。
 @else
+  @cam me close
   > 黄河边上，月亮刚出来。我说，你替我问问月亮吧。
   > 他说，行。
   > 我喝多了，随口说的。说完就忘了。
@@ -259,9 +360,12 @@
   > “你托我的事，我办了。”
   > “忘啦？……忘了就算了。”
   @wait 1800
+  @cam me back
   我: 假……假的吧。
 @end
 @wait 1600
+@rest me
+@prop vol off
 @cine c7_wenyue
 @poem c7_wenyue
 @codex z_jiachun
@@ -278,17 +382,38 @@
 ## ch8_end_guren
 @music ending
 @time day
-@cam desk wide
+@goto me desk now face=desk+0,0,1
+@show xiaozhou door
+@goto xiaozhou door+-.3,0,-.3 now face=desk
+@cam door wide cut
+@act xiaozhou dust 1.6 &
+@sfx step_snow
 : 走廊里的声控灯亮了。有人在跺脚上的雪。
+@act me nod .1 &
+@goto xiaozhou door~desk:0.45 face=me &
+@wait 900
+@face me xiaozhou
+@cam xiaozhou near
 小周: 你又一晚上没走？
+@cam me near
 我: 走了。
+@goto xiaozhou me d=1.4
+@cam me~xiaozhou near
 小周: 走哪儿去了？
 @wait 700
+@cam me close
 我: 见了几个人。
+@cam xiaozhou near
+@act xiaozhou think 1.6 &
 小周: ……谁啊？
 ? 几个老朋友。
+@cam me near
 ? 说了你也不信。
+@act xiaozhou laugh 1.4 &
+@cam me~xiaozhou near
 ? 我徒弟。
+@act me pat 1.4 at=desk+0,0,1 &
+@cam me near
 @if flag.told_line
   @novel 他的诗，我十岁以前就会背几十首。背的时候从来没有想过，那是写给谁看的，写的时候边上有没有人。《把酒问月》我也读过，题目下面那行小字，眼睛扫过去就算了，跟所有人一样。注家说此人生平不详。这话不算错。他的生平统共只有那么几天，散在三十七年里，每回来都空着手，走的时候也不打招呼。
 @else
@@ -296,43 +421,108 @@
 @end
 @novel 那卷东西后来送走了。鉴定意见重写了一份，专家们为画里那一块一块的空白开了两天会，有人说是避讳，有人说是虫蛀，有人说是未完成。会上问修复师的意见。我说，留白。他们都点头，记了下来。其实我说的不是那个意思。
 @novel 上个月有小学又请我去讲座。我教孩子们写字，教到最后一笔，听见自己说：“按住，不然字会跑。”有个小姑娘按得特别用力，把纸都戳破了。我说，写得好。
+@face me desk+0,0,1
+@goto xiaozhou me+.75,0,.05 face=desk+0,0,1
+@cam desk wide
+@wait 900
 @fade paper 2600
 @ending end_guren
 
 ## ch8_end_gongyue
 @music ending
 @time day
+@prop mg at me/R model=mug
 @cam window wide
-: 我把书放回架子上，没有合。
+@goto me shelf now face=shelf+0,0,1
+@prop vol at me/L model=book scale=1.1
+@cam me side cut
+@act me pointup 1.6 &
+@wait 600
+@prop vol to shelf+.1,1.75,.5 400 arc=.03
+@wait 600
+@goto me window now face=window+0,0,2
+@cam me back cut
+@act me toast hold=.45 &
+@wait 600
 : 窗外那片月亮快要看不见了。我朝它举了举手里的杯子。是昨晚的凉白开。
 @wait 1400
+@cam me near
 我: 问过了啊。
 @wait 1200
-: 走廊里有人跺脚上的雪。
+@rest me
+@show xiaozhou door
+@goto xiaozhou door+-.3,0,-.3 now face=me
+@act xiaozhou dust 1.6 &
+@sfx step_snow
+@goto xiaozhou me d=1.1
+@face me xiaozhou
+@cam me~xiaozhou near
 小周: 你跟谁喝呢？
 ? 都在。
 ? 你也来一杯。
-  : 小周莫名其妙地拿起另一个杯子，碰了一下。
-: 杯子放下的时候，磕在桌上，“当”的一声。很像一只小金龟。
+  @prop mg2 at desk+-1.4,.03,.75 model=mug
+  @goto xiaozhou phone face=phone+0,0,1
+  @act xiaozhou reach 1.2 &
+  @wait 500
+  @prop mg2 to xiaozhou/R 260 arc=.05
+  @wait 500
+  @goto xiaozhou me d=.9
+  @cam me~xiaozhou hands
+  @act me toast 1.6 at=xiaozhou &
+  @act xiaozhou toast 1.6 at=me &
+  @wait 700
+  @sfx clink
+  @wait 700
+  : 小周莫名其妙地跟我碰了一下。
+@goto me phone face=phone+0,0,1
+@cam me hands
+@act me give 1.3 at=phone+0,0,1 &
+@wait 550
+@prop mg to desk+-1.35,.04,.7 260 arc=.03
+@sfx clink
+: “当”的一声。很像一只小金龟。
 @novel “今人不见古时月，今月曾经照古人。”他写的时候不知道有没有想过，有一天这两句会倒过来：有一个今人见过了古时的月亮，还有几个古人，见过了今天的我。这笔账杜甫大概算得清楚。
 @novel 后来有人写文章，考证李白和王维为什么从不提到对方，列了七条理由，条条有出处。我读得很认真，在边上用铅笔写了一句，写完又擦了。没有证据的话不能乱讲，这是规矩。我只是知道，那天晚上的酒倒得很稳，一滴也没有洒。
 @novel 每年上元，我都把灯开着，不关。桌上多摆几只杯子。小周问过一回，后来不问了，来的时候自己带饺子。晴天的晚上，月亮从那扇朝南的窗子进来，在每只杯子里都放一个，谁也不偏。
+@prop mc1 at desk+-.9,.04,.72 model=cup
+@prop mc2 at desk+-.6,.04,.8 model=cup
+@prop mc3 at desk+-.75,.04,.62 model=cup
+@cam window wide
+@wait 900
 @fade paper 2800
 @ending end_gongyue
 
 ## ch8_end_mengxing
 @music ending
 @time day
+@goto me desk now face=desk+0,0,1
 @cam desk wide
-: 脸上有点凉。我抹了一把，是水。
+@cam me near
+@act me wipe 1.8 &
+@wait 800
+: 是水。
 > 奇怪。
+@show xiaozhou door
+@goto xiaozhou door+-.3,0,-.3 now face=me
+@cam door wide
+@goto xiaozhou me d=1.3 &
+@wait 1200
+@face me xiaozhou
 小周: 你又一晚上没走？……怎么了这是？
+@cam me~xiaozhou near
 我: 没事。一首诗。
 小周: 写什么的？
 @wait 900
+@cam me close
 我: 问月亮的。
-: 小周凑过来看了看那卷纸。
+@face me desk+0,0,1
+@goto xiaozhou me+.75,0,.05 face=desk+0,0,1
+@cam desk wide
+@act xiaozhou bow_deep hold=.35 &
+@wait 900
 小周: 还是空的多。
+@rest xiaozhou
+@cam me near
 我: 嗯。来得太急，没顾上看。
 > 我说完，自己也不知道是什么意思。
 @novel 那卷手卷后来又合上了。瀑布还在，招手的人还在，其余都是白的。我在病害情况那一栏写：画面大部缺失，原因不明。写完觉得不对，缺失的好像不是画。
@@ -351,39 +541,77 @@
 @cam door wide
 @wait 1200
 : 早上八点一刻。修复室的门没有锁。
+@show xiaozhou door
+@goto xiaozhou door+.4,0,.4 now face=desk
+@goto xiaozhou door+-.4,0,-.4 speed=1
+@act xiaozhou dust 1.4 &
 小周: 三楼的灯又亮了一宿，大爷让我来问问，电费算谁的——
 @cam desk wide
 @wait 1600
+@cam xiaozhou back
+@act xiaozhou startle .8 &
 : 椅子是空的。
+@cam desk mid
+@goto xiaozhou desk &
 : 台灯亮着。水碗里的水还没干，镊子搁在碗沿上。
+@goto xiaozhou desk face=desk+0,0,1
+@look xiaozhou door
+@cam xiaozhou near
 小周: ……人呢？
+@look xiaozhou none
+@cam log near
 : 桌上摊着修复日志。日期，品名，病害情况。修复人：{name}。
 : 旁边是那卷手卷。
 @cam desk near
 @wait 1000
+@cam xiaozhou near
 小周: 不是说空白的吗？
+@cam desk near
 : 从右到左，画满了。瀑布，灯楼，竹子，黄河，一条小船，一条江。
 : 每一处都有同一个人。站在瀑布边上的，灯底下的，船尾的。肩膀有点塌。
 : 到了江边，画里的季节变了。两个人抬着一口书箱，在开春的泥路上走。
 : 前头那个女子回着头。后头那个抬起脸，正往画外面看。
 @wait 1600
-: 小周把台灯拉近了一点。
+@act xiaozhou reach 1.6 at=desk+-.6,0,1 &
+@cam xiaozhou side
+@sfx creak
+@wait 1000
 @wait 1400
+@cam xiaozhou close
 小周: ……你怎么穿成这样。
 ? 看看翻开的命纸底下
+@act xiaozhou bow_deep hold=.35 &
+@cam desk over
 : 命纸底下有一行字。
 : “别信诗里写的。去见他们。”
+@rest xiaozhou
+@cam xiaozhou near
 小周: 简体字？
-: 小周看看手卷，又看看日志上的签名，又看看手卷。
+@look xiaozhou desk+-.5,0,.6
+@wait 700
+@look xiaozhou desk+.3,0,1
+@wait 700
+@look xiaozhou desk+-.5,0,.6
+@wait 500
+@look xiaozhou none
 @wait 900
 小周: 假……假的吧。
 @wait 1600
-: 命纸还剩一截没有揭。小周坐下来，在那张还空着的椅子上，蘸了水。
+@cam desk near
+@prop myhand at desk+.1,.12,.8 model=hand_tweezers rot=180
+@prop myhand to desk+.55,.02,1.0 800 arc=.03
+@set c8_peel
+@prop myhand to desk+1.05,.08,1.0 5200 arc=.05 &
+: 命纸还剩一截没有揭。小周坐下来，蘸了水。
 @sfx paper
 @wait 1600
+@prop myhand off
+@cam desk over
 : 底下还有一行小字，同一个人写的。
 : “小周：灯忘了关。饺子你吃吧。”
 @wait 3000
+@cam xiaozhou near
+@act xiaozhou sad 6 &
 : 小周坐了很久。
 @illus shot
 @novel 写到这里，纸不多了。小满问，我们自己的这些事，要不要也抄一份。我说抄吧。她又问，抄了给谁看？我想起那间屋子，那盏灯，还有一个每天来敲门、问我走不走的人。我说，给一个朋友。
@@ -394,16 +622,29 @@
 : 这两个字，是{name}的笔迹。
 ? 去书架上查一查
 @cam shelf near
-: 小周抱下来一套《李太白全集》，也不知道该从哪儿找起，就一页一页地翻。
+@goto xiaozhou shelf now face=shelf+0,0,1
+@cam xiaozhou side cut
+@act xiaozhou pointup 1.6 &
+@wait 700
+@prop vol at shelf+.1,1.75,.5 model=book scale=1.1
+@prop vol to xiaozhou/L 500 arc=.05
+@wait 500
+@act xiaozhou think 60 &
+@cam xiaozhou near
+: 小周也不知道该从哪儿找起，就一页一页地翻。
 : 窗外有人扫雪。翻到第二十卷，扫雪的声音停了。
 @wait 1200
+@cam vol close
 : 《把酒问月》。
 : 题目底下，有一行小字。
 @wait 2400
+@cam xiaozhou close
 : “故人贾淳令予问之。”
 @wait 3600
 : 后人的注只有一句：贾淳，生平不详。
 @wait 2400
+@rest xiaozhou
+@prop vol off
 @cine c7_wenyue
 @poem c7_wenyue
 @codex z_jiachun
@@ -413,9 +654,24 @@
 @time day
 @cam desk wide
 : 太阳照到桌子上了。台灯还亮着，已经看不出来。
-: 小周伸手把它关了。
+@goto xiaozhou lamp now face=lamp+0,0,1
+@cam xiaozhou side cut
+@act xiaozhou reach 1.6 &
+@wait 750
+@api lamp off
+@sfx tap
+@wait 700
 @wait 1200
-: 想了想，又撕了张便笺，写了四个字，贴在椅背上。
+@goto xiaozhou chair+.55,0,.5 face=chair
+@cam xiaozhou mid
+@act xiaozhou write 1.8
+@prop nt at xiaozhou/R model=note
+@act xiaozhou give 1.5 at=chair &
+@wait 600
+@prop nt to chair+0,.85,.2 350 arc=.02
+@wait 600
+@cam nt close
+: 四个字，贴在椅背上。
 : “加班去了。”
 @wait 1600
 @novel 我们走了很多地方，收回来的诗，后来装满了十一口箱子。有的有名字，有的没有。小满老了，字还是一笔一笔按得很重。我也老了，这件事她盼了许多年。有天晚上她眯着眼睛看我的白头发，很满意地说：“师父，你总算有点样子了。”
