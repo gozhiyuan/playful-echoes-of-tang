@@ -22,7 +22,7 @@ export default {
     { id: 'sword', model: 'sword_flat', at: 'pool_shoes+.5,.06,0', rot: 70, if: '!flag.c1_dawn' },
     { id: 'shoe_l', model: 'shoe', at: 'pool_shoes+-.05,.02,0', rot: 15, if: '!flag.c1_shoes && !flag.c1_dawn' },
     { id: 'shoe', at: 'pool_shoes+.12,.02,.06', rot: -20, if: '!flag.c1_met || flag.met_libai && !flag.c1_shoes && !flag.c1_dawn' },
-    { id: 'shoe', at: 'pool_w+0,.02,.1', float: 1, if: 'flag.c1_met && !flag.c1_shoe' },
+    { id: 'shoe', at: 'pool_w+0,.05,.1,y', float: 1, scale: 1.25, if: 'flag.c1_met && !flag.c1_shoe' },
     { id: 'shoe', at: 'me/R', if: 'flag.c1_shoe && !flag.met_libai' },
   ],
   actors: [

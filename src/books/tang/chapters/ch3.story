@@ -71,17 +71,19 @@
 
 ## ch3_wang_meet
 @face wangwei wangwei+0,0,2
-@prop cup1 at wangwei+-.32,.06,.62 model=cup
-@prop cup2 at wangwei+.1,.06,.68 model=cup
+@prop cup1 at ww_c1 model=cup
+@prop cup2 at ww_c2 model=cup
 @prop pot at wangwei/R model=teapot
 @goto me ww_me now face=wangwei
 @cam wangwei back
 @act wangwei give 1.4 at=cup2 &
 @sfx pour
 : 竹子中间坐着一个人，背对着我，正往两只杯子里倒水。
-@prop pot to wangwei+.62,.02,.3 450 arc=.03 &
+@prop pot to wangwei+.72,.02,.12 450 arc=.03 &
 王维: 贾君。
+@cam cup2 near
 : 他没有回头。
+@cam wangwei back
 我: 你怎么知道是我？
 王维: 山里的人，走路都比你慢。
 @look wangwei player
@@ -134,7 +136,7 @@
 @act wangwei drink 1.8 &
 @fx breath cup1 .4
 : 他低头吹了吹水。水是凉的。
-@prop cup1 to wangwei+-.32,.06,.62 400 arc=.05 &
+@prop cup1 to ww_c1 400 arc=.05 &
 @set c3_met_wang
 @novel 王维坐在竹子里，给我留了一杯水，就好像我是约好了要来的。他说我走得太快，山来不及长出来。我站着没动，果然，竹子绿了。我问他是不是也看得见，他反问我看得见什么。我到今天也不知道他是真没看见，还是不愿意让我难堪。
 @quote 王维: 你走得太快了。山来不及长出来。
@@ -201,6 +203,8 @@
 我: 贾淳。王维让我来——
 @pose peidi idle
 @pose me idle
+@wait 350
+@cam me~peidi near
 @act peidi startle at=me &
 裴迪|surprise: 贾淳？上元夜那个贾淳？
 @if flag.silence=='mediated'
@@ -266,12 +270,12 @@
   @act peidi cheer 1.4 &
   裴迪|laugh: 听见没有！两票！
   樵夫: 那是我挂在树上的午饭。
-  @prop lunch at pd_left+0,1.2,.5 model=bundle
+  @prop lunch at pd_left+0,0,.6 model=lunch_tree
   @cam pd_left wide
   @goto peidi pd_left run face=lunch &
   @goto me pd_left+-.9,0,-.7 run face=lunch &
   @goto woodcutter pd_left+1,0,-1.2 face=lunch
-  @cam lunch near
+  @cam lunch+0,1.1,0 near
   : 我们三个跑到左边。是他的午饭。
 ? “往右。听老人的。”
   @heart qing 1
@@ -286,7 +290,7 @@
   @fx dust peidi 2
   @fx leaf peidi 2
   : 我们三个跑到右边。右边是个陡坡，裴迪第一个下去的，坐着下去的。
-  @cam peidi near
+  @cam me~peidi mid
   裴迪: 我没事！就是裤子有事！
   @act peidi standup
   @act peidi dust 1.2 &
@@ -319,11 +323,13 @@
 > 远一点的人听着，大概只听得出有人，听不出在吵羊。
 @prop lunch off
 @prop wood off
-@face peidi me
-@cam peidi mid
+@goto peidi peidi3 now face=pd_me
+@goto me pd_me now face=peidi3
+@goto woodcutter pd_wc now face=peidi
+@cam pd_mid near
 @act peidi wave at=me &
 裴迪: 算了，歇口气。你先回去跟他说我没丢。我再找一刻钟，就一刻钟！
-@goto peidi peidi3 run &
+@goto peidi pd_left run &
 @goto woodcutter woodcutter &
 @if flag.c3_side=='left'
   @novel 裴迪是我在唐朝见过话最多的人。他趴在草里找一头鹿，一个砍柴的老人坚持说那是羊，为此他们从早上吵到下午。我说往左，因为左边有动静。我们三个扑过去，扑到了老人挂在树上的午饭，两块胡饼，一根葱。
@@ -400,9 +406,11 @@
   > 羊，或者鹿。这话我最好别在那两位面前说。
 @else
   @set c3_tracks
+  @goto me tr_pd face=tr_mud
   @act me crouch hold &
-  @cam me side
+  @cam tr_mud near
   : 湿泥上一串两瓣的印子，从栅栏那边过来，在这儿停了很久，又进了林子。
+  @cam tr_mud mid
   : 印子旁边还有一排脚印。人的，靴子，来回走了七八趟。
   @rest me
   > 裴迪在它眼皮底下走了七八趟。
@@ -418,9 +426,10 @@
 @goto peidi tr_pd now face=tr_mud
 @goto me tr_me now face=tr_mud
 @pose peidi kneel
-@cam peidi side
+@cam tr_mud mid
 @fade clear 600
 : 他跪在泥边上，看了很久。这是我头一次见他这么久不说话。
+@cam tr_mud near
 @wait 1200
 裴迪: ……它就站在这儿。看着我走来走去。
 @cam peidi close
@@ -568,7 +577,7 @@
   @set wang_confide silent
   @bond wangwei 12
   @heart jing 1
-  @prop cup1 at wangwei+-.62,.06,.45 model=cup
+  @prop cup1 at ww_c1 model=cup
   @prop pot at me/R model=teapot
   @cam cup1 near
   @act me give 1.8 at=cup1 &
@@ -750,13 +759,14 @@
 : 后来就没有我了。有水。水后面有虫子。虫子后面有风，风在很远的一排松树上，还没过来。
 @fx leaf ms_mid+0,2.4,0 1.5
 @wait 4500
+@cam ms_mid over
 @sfx echo
 裴迪: ……没有……这边也没有……
 @wait 2500
 樵夫: ……羊……
 @wait 3500
+@cam ms_mid near
 @act wangwei point 2 at=ms_deer &
-@cam wangwei~me near
 : 王维的手指动了一下，指着林子那边。
 @set c3_deer_here
 @show deer
@@ -831,11 +841,11 @@
 ## ch3_after_poem
 @show peidi
 @show woodcutter
-@warp peidi stream
-@move peidi moss
+@goto wangwei moss now face=ms_view
+@pose wangwei sit
 @pose player idle
+@goto peidi ms_view now face=wangwei
 @cam peidi mid
-@goto peidi ms_view now
 @prop page at wangwei/R model=poem_luzhai
 @goto peidi ms_pd face=wangwei run
 @fx leaf peidi 1.5
@@ -900,6 +910,7 @@
 @goto peidi fw_pd now face=fw_me
 @cam wangwei~me wide
 : 他送到谷口。纸边已经从山脚下浮上来了，他看了一眼，没有问。
+@cam wangwei~me mid
 @if flag.wang_confide=='silent'
   王维: 贾君下回来，杯子还在那里。
 @elif flag.wang_confide=='ask'
@@ -936,10 +947,12 @@
 王维: 山里潮，放着也是裂。
 我: 我不会作诗。
 王维: 会写字就行。
+@cam me~wangwei near
 @wait 1000
 ? “山里明明这么多人，你写它空。”
   王维: 山里人多的时候，我就[[写它是空的|d_kongshan]]。
   我: 那没人的时候呢？
+  @cam wangwei close
   @wait 1500
   王维: ……没人的时候，就不用写了。
 ? “那首诗，把我也写没了。”
@@ -954,10 +967,11 @@
 @act peidi wave 3 at=me &
 @cam peidi~wangwei mid
 裴迪: 下回来啊！鹿的事还没完！
-@goto me fw_far &
-@cam me back
-@unpaint 3500
+@cam fw_stop wide
+@goto me fw_stop speed=1.1 face=wangwei &
+@unpaint 5500
 : 我这回走得很慢。走一步，看一眼。山跟着我，跟了好长一段。
+@face me wangwei
 @wait 1500
 > 他也这样送过别人。那一回，他多倒了一杯酒。
 @cine x_weicheng

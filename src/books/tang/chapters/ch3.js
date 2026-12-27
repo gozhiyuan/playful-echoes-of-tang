@@ -9,12 +9,16 @@ export default {
   // 演出用的站位与机位
   setup(w) {
     const Q = w.points, p = (n, x, z, d = 0, y = null) => w.point(n, x, z, d, y), rel = (n, a, r, f, d = 0, up = null) => { const q = Q[a], s = Math.sin(q.yaw), c = Math.cos(q.yaw), x = q.x + r * c + f * s, z = q.z - r * s + f * c; p(n, x, z, q.yaw * 57.2958 + d, up == null ? null : w.heightAt(x, z) + up); };
-    rel('ww_me', 'wangwei', -.7, -1.9, 20); rel('ww_seat', 'wangwei', .75, 1.35, 205); rel('ww_cup', 'wangwei', .5, .95, 0, .06); rel('ww_far', 'wangwei', -5, 7); rel('ww_go', 'wangwei', 4, -5);
+    rel('ww_me', 'wangwei', -.7, -1.9, 20); rel('ww_seat', 'wangwei', .75, 1.35, 205); rel('ww_cup', 'wangwei', 1.02, 1.0, 0, .06); rel('ww_c1', 'wangwei', .56, .5, 0, .06); rel('ww_c2', 'wangwei', .74, .66, 0, .06); rel('ww_cam', 'wangwei', 2.25, 1.35); rel('ww_far', 'wangwei', -5, 7); rel('ww_go', 'wangwei', 4, -5);
+    { const c = Q.ww_cam, t = Q.ww_c2, y = w.heightAt(t.x, t.z), S = [[c.x, y + .95, c.z], [t.x, y + .32, t.z], 36]; w.shots = { ...w.shots, 'cup2 near': S, 'cup1 near': S, 'cup1 close': [[(c.x + t.x) / 2, y + .55, (c.z + t.z) / 2], [t.x, y + .1, t.z], 34] }; }
     rel('pd_me', 'peidi3', -1.1, .5, 60); rel('pd_look', 'peidi3', 0, 5); rel('pd_wc', 'peidi3', .7, 2.1, 190); rel('pd_mid', 'peidi3', 0, .9, 0); rel('pd_left', 'peidi3', -5.5, 2.5, -80); rel('pd_right', 'peidi3', 5.5, 2.5, 80);
     rel('tr_mud', 'deer', 0, 0); rel('tr_pd', 'deer', -.3, -.9); rel('tr_me', 'deer', .9, -.8);
-    rel('ms_me', 'moss', 1.6, .1); rel('ms_mid', 'moss', .8, 0); rel('ms_view', 'moss', .8, 7); rel('ms_deer', 'moss', -.6, 5); rel('ms_deer0', 'moss', -4, 12); rel('ms_back', 'moss', .8, -5); rel('ms_pd', 'moss', -.7, .9, 140); rel('ms_wc', 'moss', 2.4, 2, 200);
-    rel('fw_me', 'exit', 0, 1.9, 180); rel('fw_pd', 'exit', 1.2, -.3, -10); rel('fw_far', 'exit', 0, 9);
+    { const pt = (a, r, f, h) => { const q = Q[a], S = Math.sin(q.yaw), C = Math.cos(q.yaw), x = q.x + r * C + f * S, z = q.z - r * S + f * C; return [x, w.heightAt(q.x, q.z) + h, z]; };
+      Object.assign(w.shots, { 'pd_mid near': [pt('peidi3', -2.5, 1.7, 1.65), pt('peidi3', .35, .95, 1.15), 46], 'pd_mid wide': [pt('peidi3', -3.3, 1.9, 2.2), pt('peidi3', .2, 1, .95), 58], 'ms_mid wide': [pt('moss', 2.3, 4.3, 1.55), pt('moss', .75, 0, .62), 46], 'ms_mid near': [pt('moss', 1.7, 2.9, 1.15), pt('moss', .75, 0, .68), 44], 'fw_stop wide': [pt('exit', 1.6, 8.4, 1.9), pt('exit', -.1, 1.4, .95), 44], 'tr_mud mid': [pt('deer', -1.5, 2.0, 1.25), pt('deer', .1, -.45, .62), 46], 'tr_mud near': [pt('deer', .25, 1.0, 1.35), pt('deer', 0, -.12, 0), 40] }); }
+    rel('ms_me', 'moss', 1.6, .1); rel('ms_mid', 'moss', .8, 0); rel('ms_view', 'moss', .8, 7); rel('ms_deer', 'moss', -.6, 5); rel('ms_deer0', 'moss', -4, 12); rel('ms_back', 'moss', .8, -5); rel('ms_pd', 'moss', .15, 1.3, 180); rel('ms_wc', 'moss', 2.4, 2, 200);
+    rel('fw_me', 'exit', 0, 1.9, 180); rel('fw_pd', 'exit', 1.2, -.3, -10); rel('fw_far', 'exit', 0, 9); rel('fw_stop', 'exit', -.3, 4.6);
   },
+  props: [{ id: 'tracks', model: 'hoofprints', at: 'tr_mud+0,.03,0' }],
   actors: [
     { id: 'wangwei', name: '王维', model: 'wangwei', at: 'exit', pose: 'idle', if: 'flag.c3_poem', talk: 'ch3_wangwei', wander: 0 },
     { id: 'wangwei', name: '王维', model: 'wangwei', at: 'moss', pose: 'sit', if: 'flag.c3_dusk', talk: 'ch3_wangwei', wander: 0 },

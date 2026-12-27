@@ -1790,7 +1790,7 @@
 @act libai cheer 1.4 &
 @fx dust libai/R .4
 李白: 找着了！藏在米缸里。他们以为我不做饭，就不会开米缸。
-@prop jug at gd_table+.3,0,0 model=gourd
+@prop jug at gd_table+.3,0,0,y model=gourd
 李白: 你先转转。花也看看，月亮也看看。喝酒这个事，不能一上来就喝。
 ? “不转了，喝。”
   我: 不转了，喝。
@@ -1813,7 +1813,7 @@
 @pose libai sit
 @cam libai~me mid
 @if item.jiuzhan
-@prop cup at gd_table+0,.02,.1
+@prop cup at gd_table+0,.02,.1,y
 @look libai cup
 @look me cup
 @prop jug at libai/L model=gourd
@@ -1828,7 +1828,7 @@
 我: 没几天。
 @wait 500
 @else
-@prop cup at gd_table+0,.02,.1
+@prop cup at gd_table+0,.02,.1,y
 @prop jug at libai/L model=gourd
 @end
 @prop cup to libai/R 350 arc=.05
@@ -1975,7 +1975,7 @@
 我: 嗯。
 李白: 下回别隔十八年。
 @wait 900
-@prop note to gd_table+0,.01,-.15 400 arc=.05
+@prop note to gd_table+0,.01,-.15,y 400 arc=.05
 @pose libai sleep
 @cam libai full
 : 他趴在石桌边上，枕着刚写完的诗，睡着了。墨还没干，印了半句在他脸上。
@@ -1990,7 +1990,7 @@
 @cam garden wide
 @wait 1200
 @sfx cat
-@goto cat gd_table+.55,.02,0 now face=me
+@goto cat gd_table+.55,.02,0,y now face=me
 @cam gd_table near
 : 墨团坐在石桌上，回头看我。
 @cam garden wide
@@ -2018,7 +2018,7 @@
 ## ch2_canal
 @if !flag.c2_canal
 @set c2_canal true
-@prop boatlamp at canal_w+0,.1,.75 model=lamp_ scale=.8 float
+@prop boatlamp at canal_w+0,.1,.75,y model=lamp_ scale=.8 float
 @goto me canal_edge face=boatlamp
 @cam me side
 : 一盏河灯搁浅了，灯上写着“求功名”。
@@ -2026,13 +2026,13 @@
   @act me reach at=boatlamp &
   @wait 1250
   @fx drip boatlamp
-  @prop boatlamp to canal_w+.2,.1,-1.1 1500 arc=0
-  @prop boatlamp to canal_w+.3,.1,.6 1500 arc=0 &
+  @prop boatlamp to canal_w+.2,.1,-1.1,y 1500 arc=0
+  @prop boatlamp to canal_w+.3,.1,.6,y 1500 arc=0 &
   : 我推了它一把。它转了个圈，又回来了。
   > 明年再考吧。
 ? 由它去
-  @prop boatlamp2 at canal_w+1.2,.1,0 model=lamp_ scale=.8
-  @prop boatlamp2 to canal_w+-2.2,.1,-.2 4500 arc=0 &
+  @prop boatlamp2 at canal_w+1.2,.1,0,y model=lamp_ scale=.8
+  @prop boatlamp2 to canal_w+-2.2,.1,-.2,y 4500 arc=0 &
   : 旁边另一盏漂得很稳，上头写着“求他别考了”。
   @prop boatlamp2 off
 @else

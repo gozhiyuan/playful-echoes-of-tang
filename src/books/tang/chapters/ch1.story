@@ -649,10 +649,10 @@
 @cam pool_shoes near
 @act libai stumble at=pool_w &
 @wait 350
-@prop shoe to pool_w+0,.02,.1 1100 arc=1.1 float &
+@prop shoe to pool_w+0,.05,.1,y 1100 arc=1.1 float &
 @wait 1000
 @sfx splash
-@fx splash pool_w+0,.02,.1 1.3
+@fx splash pool_w+0,.05,.1,y 1.3
 @emote libai ！
 李白|surprise: 哎！我的鞋！
 @cam pool_w near
@@ -917,18 +917,18 @@
 @elif !flag.c1_shoe
 @call ch1_trial_shoe
 @set c1_shoe true
-@prop shoe at pool_w+0,.02,.1 float
+@prop shoe at pool_w+0,.05,.1,y float
 @goto me pool_edge face=shoe
 @cam pool_w side
 @act me reach at=shoe &
 @wait 1000
-@prop shoe to pool_w+.1,.02,-.55 700 arc=0 float &
+@prop shoe to pool_w+.1,.02,-.55,y 700 arc=0 float &
 @wait 300
 @sfx splash
-@fx splash pool_w+0,.05,.1 .6
+@fx splash pool_w+0,.05,.1,y .6
 @emote me ！
 : 差一根指头。水把它往外推了半尺。
-@prop shoe to pool_w+-.1,.02,.3 700 arc=0
+@prop shoe to pool_w+-.1,.02,.3,y 700 arc=0
 @act me reach at=shoe &
 @wait 1300
 @fx splash shoe
@@ -1310,13 +1310,13 @@
 ## ch1_trial_shoe
 @if !flag.c1_trial_shoe
 @set c1_trial_shoe
-@prop shoe at pool_w+0,.02,.1 float
+@prop shoe at pool_w+0,.05,.1,y float
 @goto me pool_edge face=shoe
 @cam pool_w side
 @act me reach at=shoe &
 @wait 900
 @fx splash shoe .6
-@prop shoe to pool_w+1.6,.02,-1.4 1300 arc=0 &
+@prop shoe to pool_w+1.6,.02,-1.4,y 1300 arc=0 &
 : 我刚弯下腰，鞋打了个转，从水口溜了出去。
 @emote me ！
 @cam libai near
