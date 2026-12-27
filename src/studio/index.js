@@ -56,7 +56,7 @@ export async function openStudio(game, { id, mode: want } = {}) {
       const ms = cur && !cur.movie ? modesOf(book, cur.id, st) : []; const out = [grp('选一部。点方框可以多选，一起导出', list)];
       if (cur && !cur.movie) out.push(grp('怎么讲', h('div.stu-m', null, ms.map((k) => btn('m', [h('b', { text: MODES[k] }), h('small', { text: ABOUT[k] })], () => { scene = -1; O.mode = k; save(); paint(); load(false); }, { 'aria-pressed': String(mode(cur) === k) })))));
       if (cur?.movie) out.push(h('p.stu-n', { text: st.endings.length ? '从修复室那一夜到结局，按你的选择剪成一部。' : '走到哪一章，就剪到哪一章。走完全程，会有结尾。' }));
-      if (G?.f === cur && G.marks.length > 1 && picked.size < 2) out.push(grp(cur.movie ? '分幕（点一幕，只导出这一幕）' : '分场（点一场，只导出这一场）', h('div.stu-c', null, btn('c', [h('span', { text: '整部' }), h('time', { text: mmss(G.dur) })], () => { scene = -1; paint(); }, { 'aria-pressed': String(scene < 0) }), G.marks.map((m, i) => btn('c', [h('span', { text: m.zh }), h('time', { text: mmss(m.t) })], () => { scene = i; paint(); seek(m.t + .05); }, { 'aria-pressed': String(scene === i) })))));
+      if (G?.f === cur && G.marks.length > 1 && picked.size < 2) out.push(grp(cur.movie ? '分幕（点一幕，只导出这一幕）' : '分场（点一场，只导出这一场）', h('div.stu-c', null, btn('c', [h('span', { text: '整部' }), h('time', { text: mmss(G.dur) })], () => { scene = -1; paint(); }, { 'aria-pressed': String(scene < 0) }), G.marks.map((m, i) => btn('c', [h('span', { text: m.zh }), h('time', { text: mmss(m.t) })], () => { scene = i; paint(); seek(Math.min(m.t + 1.5, G.dur - .1)); }, { 'aria-pressed': String(scene === i) })))));
       return out;
     },
     pic() { const mine = store('eot_studio_p') || [], nm = h('input.stu-i', { type: 'text', placeholder: '给这套设置起个名', maxlength: 10, 'aria-label': '预设名' }); return [

@@ -6,3 +6,4 @@
 4. 拍诗影：`cinema/*.js`（CINEMA.md）；音轨 `public/assets/audio/cine/<id>.{mp3,json}`；`node tools/render.cjs <id> out.mp4` 导出 1080p 成片。
 5. `src/main.js` 改为导入新书（或按 URL/菜单选择）。
 存档按 `book` 分开时，把 `game.js` 里的 `eot_` 前缀换成 book.id 即可。
+- 影阁：给出 `films` 就有故事版、深度讲解、我的故事和整部电影（`docs/FILMS.md`）。不给也能导出诗境版。
