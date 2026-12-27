@@ -46,13 +46,13 @@ export default {
       [[1, 'exit', [': 路碑的拓片，拓的人手抖，“嵩”字的山头拓成了两座。', 'd_wuyue', '']], [2, 'terrace', [': 塌掉那一角的石缝里夹着一页，墨让河风吹淡了。', 'd_huangheguan', '> 我探头看了看。河是往东流的，这一点没有争议。']], [3, 'hall', [': 席子底下一张纸，抄得工工整整，左上角记着：酒，三坛。', 'd_xiongdi', '> 是杜甫的字。他连夸人都记了账。']]],
       [['table', '桌子', [': 桌上十一只杯子洗得干干净净，倒扣着。第十二只没有洗。', '> 底下压着张条：“岑勋的，还没喝完。”']], ['horse', '空马棚', [': 食槽里添了新草。', '> 马早换成酒了。不知道是谁添的。']]], ': 堂上空了，酒味还没有散。\n> 热闹走了以后，山显得特别高。')] },
   lushan: { name: '庐山', old: '匡庐，寻阳郡', now: '江西九江', ll: [115.98, 29.55], dy: 26, r: 92, art: 'temple', ch: ['ch1'], unlock: 'reach.ch1', card: 'feiliu', blurb: '一座让人写了一千多年还没写完的山。有个二十五岁的人在这儿跟瀑布吵过三天。', pages: ['d_daxiong', 'd_taohua', 'd_taoyuan'],
-    scenes: [f('lushan', 'zhou', { label: '白日', when: '开元十三年 · 秋', scene: 'lushan', variant: null, spawn: 'start', time: 'day', weather: 'none', music: 'lushan', unlock: 'reach.ch2', flags: { gully: 'gusong' } }, [
+    scenes: [f('lushan', 'zhou', { label: '白日', when: '开元十三年 · 秋', scene: 'lushan', variant: null, spawn: 'start', time: 'day', weather: 'none', music: 'lushan', unlock: 'reach.ch2', flags: { gully: 'gusong' }, fills: { gully: 'gusong' } }, [
       { id: 'po', name: '阿婆', model: 'granny', at: 'granny', say: ['阿婆: 那个后生下山啦。走的时候，剑还在，鞋换了一只。', '我: 酒钱呢？', '阿婆: 他说记着。我说我不识字，记不了。他说那更好。'], again: ['阿婆: 坐。今天的茶忘了放盐，我觉得不好喝，你们城里人兴许爱喝。'] },
       { id: 'wood', name: '樵夫', model: 'woodcutter', at: 'woodcutter', say: ['樵夫: 他走了以后，瀑布小了。', '我: 是入秋了，水少。', '樵夫: 我说的是响声。没人跟它吵，它也懒得使劲。'], again: ['樵夫: 昨天我替他骂了两句。还行，它回嘴了。'] },
       { id: 'painter', name: '画壁的', model: 'villager_m', at: 'shrine', say: ['画壁的: 墙上那头鹿，是你放跑的？', '我: 它自己走的。', '画壁的: 走了好。我画了三年，就差它那条后腿，怎么画都像凳子。'], again: ['画壁的: 我改画石头了。石头不挑腿。'] }],
       [[1, 'cloud', [': 崖边石头上压着一页，墨色很新，像是还没有写出来的诗。', 'd_daxiong', '> 我在山里走了这么久，也没说清它长什么样。']], [2, 'stream', [': 溪水里漂下来一页，粘着几片花瓣。山下的花早谢了。', 'd_taohua', '']], [3, 'tea', [': 茶寮的篱笆底下种着几棵菊花，花底下一张纸。', 'd_taoyuan', '> 我一抬头，山就在那儿。不是我去看的。']]].map((p) => p[1] === 'stream' ? [p[0], 'pool_b', p[2]] : p),
       [['pine', '老松', [': 老松还歪着。歪得比上回更有把握了。']], ['ledge_b', '石台', [': 石台上两个人躺过的地方，苔还没有长回来。']]], ': 雾已经散了。鸡叫了一声，叫完自己也觉得早。\n> 不赶路的时候，山是会往人跟前凑的。'),
-    f('lushan', 'ye', { label: '夜', when: '同一年 · 有银河', scene: 'lushan', variant: null, spawn: 'tea', time: 'night', weather: 'none', music: 'lushan', unlock: 'reach.ch2', flags: { gully: 'gusong' } }, [
+    f('lushan', 'ye', { label: '夜', when: '同一年 · 有银河', scene: 'lushan', variant: null, spawn: 'tea', time: 'night', weather: 'none', music: 'lushan', unlock: 'reach.ch2', flags: { gully: 'gusong' }, fills: { gully: 'gusong' } }, [
       { id: 'monk2', name: '僧人', model: 'monk', at: 'shrine', say: ['僧人: 施主也睡不着？', '我: 出来看看天。', '僧人: 贫僧是出来看灯油的。佛前那盏，今晚用不着点，省一钱。'], again: ['僧人: 贫僧替佛祖看过了，外头比里头亮。'] },
       { id: 'po2', name: '阿婆', model: 'granny', at: 'granny', pose: 'sit', say: ['阿婆: 老了，觉少。坐着听水。', '阿婆: 从前我儿子怕黑，我跟他说，那条亮的是天上的溪，也有人在边上卖茶。', '我: 他信吗？', '阿婆: 信。他问我，天上的茶放不放盐。'], again: ['阿婆: 你说长安看不看得见这条溪？', '我: 看得见。灯少的时候。'] }],
       [], [['ledge_b', '石台', [': 石头还是温的。银河在头顶上，一声不响地往下掉。', '> 我躺了一会儿。一个人躺，地方宽了一半。']], ['pool', '潭', [': 潭里也有一条银河，让瀑布打得碎碎的。']]], ': 夜里的山没有颜色，只有声音和星星。')] },
