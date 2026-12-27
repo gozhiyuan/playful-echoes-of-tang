@@ -71,3 +71,38 @@ ch7 jiangyue江月(shui,qi) guyan孤雁(tian,qing) kongbei空杯(ren,jing) dapen
 （*=隐藏）
 ## 诗影 id（cinema）：c0_open(片头·入画) c1_lushan c2_yuexia c3_luzhai c4_jiangjinjiu c5_chunwang c6_baidi c7_wenyue
 ## 音乐 id：title studio lushan changan wangchuan songshan ruin gorge caishi duel ending ／ 每个 cinema 自带配乐+朗诵：audio/cine/<id>.mp3 + <id>.json
+
+
+# 第二轮新增（round 2）
+
+## 演出命令（engine/stage.js）
+凡是台词/旁白里写到的动作，都要真的演出来：先动作，后台词；动作段不超过 6 秒，宁可一次一拍。
+- `@act 人 动作 [秒] [hold] [at=位置] [&]` 演一个动作。一次性动作等做完，循环动作演 N 秒，然后回到基本姿势；`hold` 停在末帧（之后用 `@rest 人` 放开）；`&` 不等待（可以边说话边做）。`me` = 玩家。
+- `@goto 人 位置 [run] [face=位置] [d=米] [&]` 走到某处/某人跟前（目标是人时默认停在 1.15m 外并面向他）。
+- `@prop 名 at 位置 [model=模型] [scale=] [rot=度] [float]` 放道具；`@prop 名 to 位置 [毫秒] [arc=抛高] [&]` 移动/抛/递（目标是手就落进手里）；`@prop 名 off` 收走。道具模型：public/assets/models/prop_<id>.glb 或 books/tang/props.js 的程序化模型。
+- `@hold 人 道具|none` 长期拿着。`@look 人 位置|none` 只转头看。`@emote 人 ！|？|…|♪|怒|汗|笑|泪` 头顶一笔墨。
+- `@fx splash|drip|dust|spark|petal|ink|breath|snow|leaf|gold 位置 [倍数]`
+- 镜头新增：`@cam 人 close|hands|side|back|full`（原有 near mid wide low over）。
+- **位置写法**：点名 `pool` ｜ 人物 `libai` ｜ 道具名 ｜ 两者之间 `a~b:0.3` ｜ 加偏移 `点+右,上,前`（米，以该点/人物朝向为准）｜ 手 `libai/R` `me/L`，背 `libai/B`。
+- 说话时引擎已自动配手势：表情 laugh/sad/surprise/drunk/serious、句首“不/好”、感叹号会触发相应动作，听的人偶尔点头。
+- `node tools/act.cjs out.png <ch> <node> <玩家位置点> 1,2,3… "s.flags.x=true"` 播放一个节点并按秒截图。
+
+动作集（动画由角色组制作；缺的会自动用相近动作顶上，剧情可以直接写）：
+一次性：bow bow_deep reach(跪在边上俯身伸手捞，约2.4s，1.3s处够到) pickup(弯腰拾起1.6) give(双手递出1.4，.5处递到) take(接1.3) throw(抛1.3，.6出手) hug(拥抱2.6) pat(拍肩/摸头1.8) nod shake wave toast(举杯敬1.8) stumble startle cough wipe(抹泪2.4) scold(指着数落1.8) beckon(招手) draw(拔剑1.8) knock(叩门2) push(推门2) dust(拍灰) standup sitdown fall
+循环：idle walk run sit talk talk2 talk3 drink write play recite cheer sad laugh kneel pointup(指天) wade(涉水) row(划船) clap think dance(胡旋) swordform(舞剑) crouch(蹲伏) climb(攀) carry(抱物站) carry_walk angry shiver(发抖) warm(烤火) fish(垂钓)；坐姿自动选 _sit 变体（talk_sit laugh_sit nod_sit toast_sit cough_sit …）
+
+## 关卡 trials（books/tang/trials.js）
+`id:{title, place, scene, variant, at, time, weather, desc, stars:['一星条件','二星','三星'], unit:'秒', low:true, ch:'ch1'}`；id 与 modes/<id>.js 同名。模式函数 `export default async (ctx, id, restore)` 返回 `{result:'win'|'lose', stars:0..3, score:Number, detail:[['用时','42秒'],…]}`。引擎负责记录最好成绩（meta.trials[id]={stars,best,n}）并调用 `ui.trialResult(rec)`：rec={id,title,stars,score,detail,isBest,first,prev,result,replay}，Promise 返回 true=再来一次（只在 replay 时有效）。主线中失败也必须能继续剧情。单开一关：`game.explore(def,{trial:id})`。
+
+## 漫游与外传
+`game.explore(def,{trial})`：def 是“章节形状”的对象 `{id,title,sub,no,scene,variant,spawn,time,weather,music,story,start,actors,hotspots,gazes,goals,sides,flags}`。在主线之外另开临时状态（state._x=true，不写主线存档）；`game.leaveExplore()` 回到主线，所得意象/史料/诗、`x_` 开头的 flag 并回去，@novel 段落以 `{t:'side',id,title,sub,log}` 进主线 log。story 结尾用 `@set x_<id>_done true` 标记完成。没有 story 就不写 start。
+- `books/tang/places.js`：舆图地点。`id:{name, old:'古称', now:'今地', map:[x,y], blurb, unlock:'expr', scenes:[{id,label,scene,variant,time,weather,music,spawn,unlock,…其余章节字段}]}`
+- `books/tang/encounters/<id>/index.js`（自动登记）：`{id, title, poet, year, place:'places id', unlock, blurb, def:{…explore 的 def}, cast:{}, codex:{}, poems:{}, cards:{}, items:{}, props:{}, trials:{}, modes:{}}`
+
+## 并行纪律（第二轮）
+- 只改自己名下的文件；别人的文件只允许用 Edit 做小范围、可说明的插入，改前重读。绝不整文件覆盖别人的文件，不要 git stash/checkout/reset。
+- 任何要开浏览器/渲染/Blender 的命令前面加 `tools/slot.sh`（全机最多 3 个同时跑）。单条命令 ≤ 60–90 秒；浏览器用完必须 close；只结束自己启动的进程。
+- 提交：`git add <自己的文件>` 后 `git commit`（不 push）。提交说明不写模型名，结尾照抄：
+  Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01QjGpT9u1WP5MqFpEetiC6M
+- 旧存档（localStorage eot_save/eot_meta，v:1）必须继续可用。

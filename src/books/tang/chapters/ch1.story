@@ -444,17 +444,33 @@
 李白|surprise: 那天我喝了多少？
 @set c1_met true
 @bond libai 1
-@wait 500
+@prop shoe at pool~pool_b:.35+0,.1,0
+@act libai stumble &
+@wait 300
+@prop shoe to pool_b+0,-.1,1.7 1300 arc=.9 float &
+@wait 1150
 @sfx splash
-李白: 哎！我的鞋！
+@fx splash pool_b+0,-.1,1.7
+@emote libai ！
+李白|surprise: 哎！我的鞋！
 @cam pool_b mid
 : 一只鞋顺着水漂了出去，在潭边打转。
+@act libai pointup 1.4 &
 李白: 贵客，劳驾！我手里有酒，腾不出来。
 @cam free
 
 ## ch1_name
+@prop shoe at me/R
+@cam libai side
+@act me give &
+@wait 550
+@prop shoe to libai/R 450 arc=.1 &
+@act libai take
+@act libai laugh 1.8 &
+@wait 700
 @cam libai near
 李白|laugh: 救命之恩！这鞋跟了我三千里。
+@prop shoe off
 李白: 喝过酒，又救过鞋，就是朋友了。朋友得有个名字。
 : 他一边说，一边揪着我的袖子看。水珠落在上面，滚下来，一点不湿。
 李白: 这是什么皮子？雨打不透的？
@@ -624,8 +640,25 @@
 : 一把剑，横在石头上，压着双湿鞋。剑鞘的穗子断了一半。
 @elif !flag.c1_shoe
 @set c1_shoe true
-: 我趴在石头上，伸长胳膊，把那只鞋捞了上来。底子快磨穿了。
+@prop shoe at pool_b+0,-.1,1.1 float
+@goto me pool_b face=shoe
+@cam me side
+@act me reach 1.1 at=shoe &
+@wait 900
+@sfx splash
+@fx splash shoe .6
+: 差一点。水把它往外推了半尺。
+@prop shoe to pool_b+.3,-.1,.95 600 arc=.05
+@act me reach at=shoe &
+@wait 1250
+@fx splash shoe
+@sfx splash
+@prop shoe to me/R 420 arc=.3
+@wait 900
+@fx drip me/R
+: 捞上来了。底子快磨穿了。
 > 从四川走到这儿，用的就是这双。
+@cam free
 @elif !flag.c1_dusk
 李白: 那是我的剑。好看吧？还没用过。
 我: 一次都没有？
