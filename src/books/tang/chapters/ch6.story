@@ -218,7 +218,7 @@
 李白|laugh: 今天我要坐在船头，看它从我眼前“嗖”地过去！
 老艄公: 坐中间！
 李白|sad: ……坐中间，看它过去。
-@prop gg at boatman/R model=ginger
+@prop gg at boatman/R model=ginger scale=1.6
 @cam boatman~me mid
 @act boatman throw 1.3 at=me &
 @wait 550
@@ -310,7 +310,7 @@
 李白: 刚才那块黄牛石头，你看见没有？
 我: 没有。太快了。
 李白|smile: 我也没有。
-@prop gg at libai/R model=ginger
+@prop gg at libai/R model=ginger scale=1.6
 @act libai drink 1.2 &
 @cam libai near
 @wait 600
@@ -384,7 +384,7 @@
 @heart jing 1
 
 ## ch6_fire
-@goto me libai+.85,0,.12 face=libai
+@goto me libai+.66,0,.16 face=libai
 @pose player sit
 @cam libai near
 我: 一日还？
@@ -401,7 +401,7 @@
 @fx spark fire .8
 @prop stk off
 : 他等着我开口。像是知道我袖子里有东西。
-@prop cp at libai+.25,.02,.4 model=cup
+@prop cp at libai+.25,.02,.4 model=cup scale=1.35
 @act libai pickup 1.6 &
 @wait 750
 @prop cp to libai/R 260 arc=.04
@@ -426,7 +426,7 @@
 我: 他说，石门那天你没有回头，他知道的。
 @wait 900
 我: 他说，你背挺得那么直，一看就是忍着。
-@cam libai~me mid
+@cam libai~me near
 @act libai sad 6 &
 : 江水响了好一会儿。李白的背慢慢弯下去一点。
 李白: ……他那个人。
@@ -484,7 +484,7 @@
 @sfx fire
 : 火里有根柴塌了下去。
 李白: 明年吧。我那会儿是这么说的，明年又不是见不着。
-@cam libai~me mid
+@cam libai~me near
 @face player fire
 @act me warm 5 &
 > 我知道他们没有再见。我把手伸到火上去烤，好让它有点事做。
@@ -503,7 +503,7 @@
   @prop stk to fire 420 arc=.12
   @fx spark fire .8
   @prop stk off
-  @cam libai~me mid
+  @cam libai~me near
   : 两个人看着同一团火。过了很久，他把脚往火边挪了挪。
 @if flag.burned
   @prop cp off
@@ -608,7 +608,7 @@
   @wait 550
   @prop coat6 to libai/B 350 arc=.1
   @act me pat 1.4 at=libai
-  @goto me libai+.85,0,.12 face=libai
+  @goto me libai+.66,0,.16 face=libai
   @pose player sit
   @cam libai~me near
   @act libai pat 1.3 at=libai+0,0,.4 &

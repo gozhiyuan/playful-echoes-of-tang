@@ -1882,7 +1882,6 @@
 @wait 2500
 @cam dufu near
 @sfx crow
-@fx leaf dufu+.8,.3,1 .5
 @act dufu startle 1.2 &
 : 是鸟。
 @wait 2000
@@ -2195,18 +2194,18 @@
 @pose dufu idle
 @prop nb off
 @prop bz off
-@goto me gate_s+-.6,0,-1.6 now face=gate_s+0,0,9
-@goto dufu gate+0,0,6 face=gate+0,0,20 &
-@cam dufu over
-@wait 1600
-@fade paper 1800
+@goto me gate+1.1,0,-.4 now face=gate+0,0,9
+@goto dufu gate+0,0,1.8 now face=gate+0,0,20
+@goto dufu gate+0,0,6 speed=1.1 &
+@cam dufu over cut
 : 雾里只听得见草鞋的声音，一下轻，一下重。
-@wait 1800
-@face dufu me
-@wait 500
-: 停了一次。他回头了，我看不清脸。
-@goto dufu gate+0,0,16 &
 @wait 1500
+@face dufu me
+@wait 700
+: 停了一次。他回头了，我看不清脸。
+@goto dufu gate+0,0,15 speed=1.1 &
+@wait 900
+@fade paper 2200
 : 我站得笔直，看着他，一直看到看不见。
 @hide dufu
 @fade clear 1500

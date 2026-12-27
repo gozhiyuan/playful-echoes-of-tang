@@ -12,7 +12,7 @@
 @music none
 @time dawn
 @goto me desk now face=desk+0,0,1
-@act me bow_deep hold=.5 &
+@act me bow hold=.5 &
 @cam desk wide
 @wait 1400
 : 台灯还亮着。
@@ -128,7 +128,7 @@
 @sfx paper
 @wait 1400
 @prop myhand off
-@cam desk over
+@cam small near
 : 命纸揭到了头。那行字的左下角，还有几个小字。
 @wait 1600
 : “师父，写好了。”
@@ -147,7 +147,7 @@
   > 不按住，它跑了怎么办。
   @wait 1200
   @cam desk mid
-  @act me reach 1.4 &
+  @act me give 1.4 &
   @wait 700
   @sfx paper
   : 我把修复日志拉过来。昨天夜里我说，这是我的字。
@@ -192,7 +192,7 @@
 @goto me phone face=phone+0,0,1
 @prop myhand at desk+-1.6,.2,.4 model=hand_bone rot=180
 @cam me side
-@act me reach 1.6 &
+@act me give 1.6 &
 @wait 900
 @prop myhand off
 : 手机黑着。我插上充电器，等了一会儿，它亮了。
@@ -254,13 +254,13 @@
 @goto me lamp face=lamp+0,0,1
 ? 关上。
   @cam me side
-  @act me reach hold=.45 at=lamp+0,0,1 &
+  @act me give hold=.45 at=lamp+0,0,1 &
   @wait 1300
   @rest me
   : 我又把手拿开了。再亮一会儿吧。
 ? 让它亮着。
   @cam me side
-  @act me reach 1.2 at=lamp+0,0,1 &
+  @act me give 1.2 at=lamp+0,0,1 &
   @wait 500
   @act me shake 1 &
   : 灯罩有点烫手。它亮了一整夜，也没个人告诉它可以歇了。
@@ -293,7 +293,9 @@
 @act me pointup 1.4 at=shelf+0,0,1 &
 @wait 700
 @prop vol at shelf+.1,1.75,.5 model=book scale=1.1
-@prop vol to me/L 500 arc=.05
+@prop vol to me/R 500 arc=.05
+@wait 300
+@face me shelf+0,0,-3
 @cam me near
 : 《李太白全集》。我修过它的明刻本，手头这套是普通的排印本，随时可翻。
 ? 翻到《静夜思》。
@@ -301,9 +303,9 @@
   @rest me
   @act me think 60 &
   : 目录里找了一会儿。在第六卷。
-@cam me~vol close
+@cam me near
 @act me think 12 &
-@cam vol close
+@cam me hands
 : “床前看月光，疑是地上霜。举头望山月，低头思故乡。”
 @wait 1200
 @if flag.c8_dream
@@ -316,13 +318,13 @@
 @wait 800
 ? 合上书。
   @rest me
-  @cam vol close
+  @cam me hands
   @act me shake 1 &
   @sfx paper
   : 书脊压得太久，合不拢。我一松手，它自己又翻开了，翻到后头的一页。
 ? 再往后翻一翻。
   @rest me
-  @cam vol close
+  @cam me hands
   @act me wipe 1 &
   @sfx paper
   : 纸很薄，一翻就是一叠，停在后头的一页。
@@ -331,7 +333,7 @@
 @cam me near
 : 第二十卷。《把酒问月》。
 @wait 1400
-@cam vol close
+@cam me hands
 : 题目底下，有一行小字。是他自己注的。
 @music none
 @wait 2200
@@ -343,7 +345,7 @@
 ? 去看后人的注。
   : 注家只写了一句。
 @wait 1200
-@cam vol close
+@cam me hands
 : “贾淳，生平不详。”
 @wait 2400
 @if flag.c8_dream
@@ -421,10 +423,10 @@
 @end
 @novel 那卷东西后来送走了。鉴定意见重写了一份，专家们为画里那一块一块的空白开了两天会，有人说是避讳，有人说是虫蛀，有人说是未完成。会上问修复师的意见。我说，留白。他们都点头，记了下来。其实我说的不是那个意思。
 @novel 上个月有小学又请我去讲座。我教孩子们写字，教到最后一笔，听见自己说：“按住，不然字会跑。”有个小姑娘按得特别用力，把纸都戳破了。我说，写得好。
-@face me desk+0,0,1
-@goto xiaozhou me+.75,0,.05 face=desk+0,0,1
+@goto me desk+-.05,0,0 face=desk+0,0,1 &
+@goto xiaozhou desk+-.85,0,.05 face=desk+0,0,1 &
 @cam desk wide
-@wait 900
+@wait 1400
 @fade paper 2600
 @ending end_guren
 
@@ -462,7 +464,7 @@
 ? 你也来一杯。
   @prop mg2 at desk+-1.4,.03,.75 model=mug
   @goto xiaozhou phone face=phone+0,0,1
-  @act xiaozhou reach 1.2 &
+  @act xiaozhou give 1.2 &
   @wait 500
   @prop mg2 to xiaozhou/R 260 arc=.05
   @wait 500
@@ -474,11 +476,11 @@
   @sfx clink
   @wait 700
   : 小周莫名其妙地跟我碰了一下。
-@goto me phone face=phone+0,0,1
+@goto me phone+-.6,0,0 face=phone+-.6,0,1
 @cam me hands
-@act me give 1.3 at=phone+0,0,1 &
+@act me give 1.3 at=phone+-.6,0,1 &
 @wait 550
-@prop mg to desk+-1.35,.04,.7 260 arc=.03
+@prop mg to desk+-2.0,.04,.72 260 arc=.03
 @sfx clink
 : “当”的一声。很像一只小金龟。
 @novel “今人不见古时月，今月曾经照古人。”他写的时候不知道有没有想过，有一天这两句会倒过来：有一个今人见过了古时的月亮，还有几个古人，见过了今天的我。这笔账杜甫大概算得清楚。
@@ -516,7 +518,7 @@
 @cam me close
 我: 问月亮的。
 @face me desk+0,0,1
-@goto xiaozhou me+.75,0,.05 face=desk+0,0,1
+@goto xiaozhou desk+-.8,0,.05 face=desk+0,0,1
 @cam desk wide
 @act xiaozhou bow_deep hold=.35 &
 @wait 900
@@ -542,8 +544,8 @@
 @wait 1200
 : 早上八点一刻。修复室的门没有锁。
 @show xiaozhou door
-@goto xiaozhou door+.4,0,.4 now face=desk
-@goto xiaozhou door+-.4,0,-.4 speed=1
+@goto xiaozhou door+-.1,0,-.2 now face=desk
+@goto xiaozhou door+-.1,0,-.7 speed=1
 @act xiaozhou dust 1.4 &
 小周: 三楼的灯又亮了一宿，大爷让我来问问，电费算谁的——
 @cam desk wide
@@ -572,7 +574,7 @@
 : 到了江边，画里的季节变了。两个人抬着一口书箱，在开春的泥路上走。
 : 前头那个女子回着头。后头那个抬起脸，正往画外面看。
 @wait 1600
-@act xiaozhou reach 1.6 at=desk+-.6,0,1 &
+@act xiaozhou give 1.6 at=desk+-.6,0,1 &
 @cam xiaozhou side
 @sfx creak
 @wait 1000
@@ -598,7 +600,7 @@
 小周: 假……假的吧。
 @wait 1600
 @cam desk near
-@prop myhand at desk+.1,.12,.8 model=hand_tweezers rot=180
+@prop myhand at desk+.1,.12,.8 model=hand_tweezers_z rot=180
 @prop myhand to desk+.55,.02,1.0 800 arc=.03
 @set c8_peel
 @prop myhand to desk+1.05,.08,1.0 5200 arc=.05 &
@@ -606,7 +608,7 @@
 @sfx paper
 @wait 1600
 @prop myhand off
-@cam desk over
+@cam small near
 : 底下还有一行小字，同一个人写的。
 : “小周：灯忘了关。饺子你吃吧。”
 @wait 3000
@@ -627,14 +629,15 @@
 @act xiaozhou pointup 1.6 &
 @wait 700
 @prop vol at shelf+.1,1.75,.5 model=book scale=1.1
-@prop vol to xiaozhou/L 500 arc=.05
+@prop vol to xiaozhou/R 500 arc=.05
+@face xiaozhou shelf+0,0,-3
 @wait 500
 @act xiaozhou think 60 &
 @cam xiaozhou near
 : 小周也不知道该从哪儿找起，就一页一页地翻。
 : 窗外有人扫雪。翻到第二十卷，扫雪的声音停了。
 @wait 1200
-@cam vol close
+@cam xiaozhou hands
 : 《把酒问月》。
 : 题目底下，有一行小字。
 @wait 2400
@@ -656,21 +659,22 @@
 : 太阳照到桌子上了。台灯还亮着，已经看不出来。
 @goto xiaozhou lamp now face=lamp+0,0,1
 @cam xiaozhou side cut
-@act xiaozhou reach 1.6 &
+@act xiaozhou give 1.6 &
 @wait 750
 @api lamp off
 @sfx tap
 @wait 700
 @wait 1200
-@goto xiaozhou chair+.55,0,.5 face=chair
+@goto xiaozhou chair+.62,0,-.35 face=chair
 @cam xiaozhou mid
-@act xiaozhou write 1.8
-@prop nt at xiaozhou/R model=note
+@act xiaozhou think 1.2
+@prop nt at xiaozhou/R model=note_up
 @act xiaozhou give 1.5 at=chair &
 @wait 600
-@prop nt to chair+0,.85,.2 350 arc=.02
+@prop nt to chair+0,.88,-.23 350 arc=.02
+@prop nt at chair+.045,.86,-.225 model=note_up rot=168
 @wait 600
-@cam nt close
+@cam nt near
 : 四个字，贴在椅背上。
 : “加班去了。”
 @wait 1600

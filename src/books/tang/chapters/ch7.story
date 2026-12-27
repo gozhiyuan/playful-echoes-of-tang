@@ -46,6 +46,7 @@
 @goto liyangbing yangbing+.3,0,-.7 face=yangbing speed=.8
 @pose liyangbing idle
 @cam yangbing+0,1,0 near
+@prop brm to liyangbing+.42,.87,.12 350 arc=.02 &
 @act liyangbing think 1.8 &
 : 他扫出来的是一个字。篆书，“冰”。
 @goto me liyangbing d=1.7
@@ -54,7 +55,7 @@
 李阳冰: 别踩那一竖。
 李阳冰: 你找谁？
 @act me bow 1.4 &
-@cam liyangbing~me near
+@cam me~liyangbing near
 我: 李太白。我姓……贾。
 @cam liyangbing near
 @act liyangbing startle 1 &
@@ -69,7 +70,7 @@
   李阳冰: 哦。那我是[[李斯|z_liyangbing]]。
   李阳冰: 贤侄，令尊教你这么说的？
 @set c7_yb
-@cam liyangbing~me near
+@cam me~liyangbing near
 李阳冰: 老夫李阳冰，此地县令。按辈分，是他族叔。
 李阳冰: 他大我二十来岁，见面叫我叔父，叫一声，笑半天。
 我: 他怎么样？
@@ -156,8 +157,8 @@
   李白: 疼。
   李白: 你看，一个字就够了。早知道写诗这么省事。
 ? （在榻边坐下）
-  @goto me libai+.2,0,.95
-  @cam libai~me near
+  @goto me bed+.5,0,.8
+  @cam libai near
   @act libai push 1.4 &
   @wait 500
   @prop pps to bed+.35,.04,-.25 500 arc=.03
@@ -169,9 +170,10 @@
 李白: [[伯禽|z_sunnv]]让我支去江对岸抓药了。阳冰在外头扫字。
 @act libai beckon 1.6 &
 @wait 500
-@pose player idle
-@goto me libai d=.9
-@cam libai~me near
+@goto me bed+-.74,0,.02 now face=libai
+@pose player sit
+@face libai me
+@cam libai~me near cut
 @wait 300
 @act libai pointup 1.2 &
 @cam libai close
@@ -192,6 +194,8 @@
 李白: 三十七年了。还是那一个缺口，你一个也没给我添。
 > 对我来说，那是前几天的事。
 @prop cp off
+@pose player idle
+@goto me bedside now
 @set c7_libai
 @set c7_winehint
 @codex z_caotangji
@@ -237,7 +241,9 @@
 
 ## ch7_wine
 @cam bed near
-@goto me libai d=.9
+@goto me bed+-.74,0,.02 now face=libai
+@pose player sit
+@face libai me
 @prop wj at me/R model=wjug
 @cam libai~me hands
 @act me give 1.6 at=libai &
@@ -334,6 +340,8 @@
   @novel 我们喝的是兑了三回水的酒。阳冰以为他不知道，他也就当作不知道，这件事他嘱咐我不许说破。他说起庐山那天夜里，说他早看出我憋着一句话，憋得脸都歪了，偏不说。“你要是说了，那句诗就是捡来的。”他说，“你没说，它才是我的。”他谢了我。隔了三十七年，端着一盏水。
 @end
 @prop wj off
+@pose player idle
+@goto me bedside now
 @cam free
 
 ## ch7_xm
@@ -352,7 +360,7 @@
 @end
 
 ## ch7_xm_meet
-@prop bx at xiaoman/B model=crate scale=.9
+@prop bx at xiaoman/B model=bookbox
 @goto xiaoman path+.4,0,-7 now face=path
 @goto me path+0,0,2.6 now face=path
 @goto xiaoman path+.2,0,-3.4 speed=1 &
@@ -379,7 +387,7 @@
 @act me take 1.8 at=xiaoman &
 @act xiaoman dust 1.6 &
 @wait 600
-@prop bx to me~xiaoman+0,.75,0 500 arc=.08
+@prop bx to me~xiaoman+0,1.05,.1 500 arc=.08
 @cam xiaoman~me hands
 @act xiaoman pat 1.4 at=me &
   @heart jing 1
@@ -463,12 +471,12 @@
 
 ## ch7_copy
 @set c7_copy
-@prop bx at desk+1.75,0,-.25 model=crate scale=.9
+@prop bx at desk+1.75,.4,-.25 model=bookbox
 @goto liyangbing desk now
 @pose liyangbing sit
-@goto xiaoman xiaoman now
+@goto xiaoman xm_desk now
 @pose xiaoman write
-@goto me desk+.55,0,1.9 now face=desk
+@goto me desk+-1.2,0,1.75 now face=desk
 @prop pa at desk+-.55,.46,.6 model=draft
 @prop pb at desk+.3,.46,.75 model=draft rot=40
 @prop pg at liyangbing/R model=sheet
@@ -568,7 +576,7 @@
 @cam xiaoman~me near
 我: 总有一天要坏的。坏了就要修。修的人，会揭开。
 @act xiaoman nod 1.2
-@goto xiaoman xiaoman now
+@goto xiaoman xm_desk now
 @pose xiaoman write
 @cam xiaoman near
 : 她低下头接着抄。没再问。
@@ -582,7 +590,7 @@
 @end
 
 ## ch7_news
-@goto me desk+.55,0,1.9 now face=desk
+@goto me desk+-1.2,0,1.75 now face=desk
 @pose xiaoman sit
 @cam xiaoman near
 小满: 还有一件事，不知道怎么跟先生说。王右丞去年秋天[[走了|z_wangwei]]。
@@ -595,7 +603,7 @@
 -> ch7_news_b
 
 ## ch7_news_deep
-@goto me desk+.55,0,1.9 now face=desk
+@goto me desk+-1.2,0,1.75 now face=desk
 @pose xiaoman sit
 @cam xiaoman near
 小满: 还有一件事，不知道怎么跟先生说。王右丞去年秋天[[走了|z_wangwei]]。
@@ -662,7 +670,7 @@
 @act me give 1.3 at=libai &
 @act libai shake 1.3 &
 @wait 900
-@goto me libai d=.95
+@goto me bed+.55,0,.8 face=libai
 @act me think 14 &
 : 李白没接，叫我念。
 我: “不见李生久，佯狂真可哀。世人皆欲杀，吾意独怜才。……”
@@ -684,6 +692,7 @@
 @cam libai hands
 @act libai wipe 1.6 &
 @wait 1000
+@cam libai mid
 @act libai pat 1.6 at=bed+.8,0,-.1 &
 @wait 500
 @prop bj to bed+.8,.05,-.2 400 arc=.04
@@ -698,9 +707,9 @@
 @quote 李白: 我头上，他只见过一根白的。
 @novel 那天下午，三个人围着一张案，理他剩下的诗。阳冰校字，见一个简体骂一声；小满只管抄，被骂了就说“我师父就这么写”。隔壁榻上那位竖着耳朵听，时不时隔墙认领一首，有的认得很勉强。我托裱烂纸，手上忙着，心里异常安静。我在西安那间屋子里修了十年，每一张纸到我手里都已经过了一千年，没有一回能扭头问一句：这个字，你当时想写什么？
 @novel 小满带来了杜甫的诗，也带来了王维的死讯。诗念完了，他把纸折好压在枕头底下。王维的事，他只说了一句“他跟我一年生的”，然后请我把窗子推开一点。窗外什么也没有，一片白，几根枝子。他看了好一会儿。那景致倒很像那个人的手笔。
-@goto xiaoman xiaoman now
+@goto xiaoman xm_desk now
 @pose xiaoman write
-@goto me desk+.55,0,1.9 now face=desk
+@goto me desk+-1.2,0,1.75 now face=desk
 @cam desk wide
 : 天色暗下来了。
 @time dusk
@@ -739,7 +748,7 @@
 
 ## ch7_dapeng
 @cam bed near
-@goto me libai d=.9
+@goto me bed+.55,0,.8 face=libai
 @prop dg at me/R model=sheet
 @cam libai~me hands
 @act me give 1.4 at=libai &
@@ -795,8 +804,10 @@
 ## ch7_duel
 @time dusk
 @cam bed mid
-@goto xiaoman xiaoman now
-@goto me libai d=1.05
+@goto liyangbing yangbing now
+@pose liyangbing idle
+@goto xiaoman xm_desk now
+@goto me bed+.55,0,.8 face=libai
 @prop rb at libai/B model=cape
 @cam bed mid
 : 他坐起来了，背后垫着三个枕头，还披了件袍子。小满在案边铺纸。
@@ -841,7 +852,7 @@
   @bond wangwei 4
 @end
 @prop ik off
-@goto xiaoman xiaoman now
+@goto xiaoman xm_desk now
 @pose xiaoman write
 @face libai me
 @cam libai~me near
@@ -881,7 +892,7 @@
 @novel 天黑以前我们又写了一首。不是斗，是接。他起头，我往下续，续不上来他就等，手指在被面上轻轻打拍子，一点不催。我把这一路捡到的东西都放了进去。写完他说有两处不通，叫我别改。小满问署谁的名字，商量来商量去，谁的也没署。她在封面写了“无名集”三个字，搁下笔吹墨，吹得很小心，腮帮子鼓着，还是那年吹灯的样子。
 @pose xiaoman idle
 
-@hold xiaoman lamp
+@hold xiaoman lantern
 @cam xiaoman mid
 @goto xiaoman porch &
 @wait 2200
@@ -896,7 +907,9 @@
 @time night
 @music none
 @cam bed near
-@goto me libai d=.9
+@goto me bed+-.74,0,.02 now face=libai
+@pose player sit
+@face libai me
 @prop rb at libai/B model=cape
 @act libai shiver 1.8 &
 : 屋里只剩一盏灯。他把袍子拉紧了些。
@@ -1003,6 +1016,8 @@
 李白: 我这儿看不见，窗子朝得不对。你替我去江边看一眼。
 李白: 看仔细些，回来告诉我。
 @prop rb off
+@pose player idle
+@goto me bedside now
 @cam free
 
 ## ch7_moon
@@ -1031,7 +1046,9 @@
 
 ## ch7_lastnight
 @cam bed near
-@goto me libai d=.95
+@goto me bed+-.74,0,.02 now face=libai
+@pose player sit
+@face libai me
 @prop wj at desk+-.75,.55,.7 model=wjug
 @cam libai~me near
 李白: 怎么样？
@@ -1078,10 +1095,12 @@
 李白: 还剩半壶呢。
 ? 我扶你去江边，去看看它。
   @prop wj off
+  @pose player idle
   @set last_night moon
   -> ch7_night_moon
 ? 不出去了。我守着你。
   @prop wj off
+  @pose player idle
   @set last_night bed
   -> ch7_night_bed
 
@@ -1118,22 +1137,21 @@
 @warp player river_b
 @pose libai sit
 @wait 300
-@goto me libai+.8,0,.05 now face=moon
+@goto me libai+-.8,0,.05 now face=moon
+@goto cat river+2.6,0,1.2 now
 @pose player sit
 @face libai moon
-@api cup none
 @fade clear 1200
 @cam libai~me back
 @cam moon low
-@prop cp at libai+-.5,.05,.25 model=cup
-@act me give 2 at=cp &
-@cam cp near
+@act me give 2 at=river+.7,0,.1 &
+@cam river+.7,.1,.1 near
 @wait 600
 @sfx pour
 @prop wj to libai+-.1,.2,.4 300 arc=.1
-@fx drip cp+0,.1,0 .4
+@fx drip river+.7,.2,.1 .4
 @wait 900
-@prop wj to me+.35,.1,.2 400 arc=.1
+@prop wj to me+-.35,.1,.2 400 arc=.1
 @cam moon low
 : 他靠在我肩上走完了那段雪路，轻得像没有。
 : 矶石上没有风。月亮就在盏子里。
@@ -1166,24 +1184,23 @@
 @pose player idle
 @goto me river_b speed=1.6
 @face me libai
-@cam me~libai back
+@cam libai back
 @look libai libai+-3,0,3
 @wait 600
 : 他背对着我坐着，偏着头，跟江上说着什么。听不清。说一句，停一停。
 @act libai nod 1.2 &
 : 停的那一会儿，像是真有谁在答他。
 @fade black 1800
-@prop cp off
 @look libai none
 @set c7_gone
 @hide libai
 @wait 1600
 @fade clear 1600
 @cam river near
-@goto me river+2.4,0,-2.6 now face=river
+@goto me river+-1.6,0,-3 now face=river
 @prop wj at me/L model=wjug
 @cam river mid
-@goto me river+.85,0,-.1 speed=.9
+@goto me river+-.8,0,-.1 speed=.9
 @wait 500
 @wait 900
 @cam river near
@@ -1191,7 +1208,7 @@
 @wait 900
 : 盏子空了。月光照在里头。
 @wait 1400
-@goto cat river+-1.3,0,.2 now
+@goto cat river+1.7,0,.3 now
 @pose cat sit
 @cam cat mid
 : 墨团蹲在旁边，看着水。
@@ -1201,12 +1218,12 @@
 @pose player sit
 @face me moon
 @cam me near
-@act me give 1.6 at=river+-.7,0,.1 &
+@act me give 1.6 at=river+.7,0,.1 &
 @sfx pour
 @wait 1700
 @act me drink 2
 @wait 600
-@act me give 1.6 at=river+-.7,0,.1 &
+@act me give 1.6 at=river+.7,0,.1 &
 @sfx pour
 @wait 1500
 : 倒了两回。
@@ -1257,7 +1274,11 @@
 @cam libai~me near
 李白: 盏子给我。我拿着，不喝。
 @pose libai sit
-@goto libai bed+.1,0,-.05 now face=me
+@goto libai bed+.1,0,-.05 now
+@goto me bed+-.72,0,0 now face=libai
+@pose player sit
+@face libai me
+@cam libai~me near cut
 @prop cp at me/R model=cup
 @cam libai~me hands
 @tremble libai .05
@@ -1303,10 +1324,12 @@
 : 窗台上搁着那只盏子。缺了口的那一边，转在外头。
 @wait 900
 : 盏子空了。月光照在里头。
+@goto cat sill now
+@pose cat sit
 : 墨团蹲在窗台上，一动不动，看着外头。
 @pose player idle
-@goto me bedside
-@cam me back
+@goto me bed+.1,0,1 face=bed
+@cam bedside near
 @act me push 2 &
 @sfx creak
 @wait 900
@@ -1314,6 +1337,7 @@
 @image kongbei
 @illus shot
 @pose player idle
+@pose cat idle
 @novel 说好一块儿守的，我先睡着了。醒来的时候灯已经灭了，屋里很亮，床前的地上白了一片。我以为是雪飘进来，伸手去摸，地是干的，冷的，什么也没摸着。我才抬起头。
 @novel 窗台上放着那只盏子，空的，缺口转在外头。喝酒的时候这么拿着，就看不出它有缺，这是他二十五岁那年教我的。我没有喊人。我把窗子推大了些，好让它照得全一点。他写的是“看”。看的人不看了，月光还在那里。
 -> ch7_dawn
@@ -1325,7 +1349,9 @@
 @set c7_dawn
 @warp player hut
 @warp xiaoman river_b
+@pose xiaoman kneel
 @warp liyangbing desk
+@pose liyangbing write
 @wait 500
 @fade clear 1600
 @cam river mid
@@ -1338,7 +1364,7 @@
 @if !flag.c7_preface
   @set c7_preface
   @cam desk near
-  @goto me desk+.55,0,1.9 face=desk
+  @goto me desk+-1.2,0,1.75 face=desk
   @pose liyangbing write
   @wait 700
   @pose liyangbing sit
@@ -1350,7 +1376,7 @@
   @cam desk near
   @act liyangbing push 1.4 &
   @wait 500
-  @prop xu to desk+.45,.47,1.0 450 arc=0
+  @prop xu to desk+-.65,.47,1.0 450 arc=0
   @act me nod 1.2 &
   : 他叫我看有没有错。
   : “当时著述，[[十丧其九|c_shisangqijiu]]，今所存者，皆得之他人焉。”
@@ -1584,7 +1610,7 @@
 @cam dufu mid
 @act dufu pat 1.4 at=banquet &
 杜甫: 贾兄，坐这边。这张凳子不晃，我试过了。
-@hold xiaoman lamp
+@hold xiaoman lantern
 @cam xiaoman mid
 小满: 灯钱算我的。今晚一共点了……算了，数不清，都是师父一路捡来的。
 @act xiaoman think 1.6 &
