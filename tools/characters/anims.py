@@ -33,6 +33,7 @@ def solve(P):
     for sd,m in (('L',1),('R',-1)):
         M=V(m,1,1); Gc,Xc=G['chest'],X['chest']; sh=Xc+Gc@(JP[f'upperarm_{sd}']-JP['chest'])
         pos,pole,tw,bend,dev,space=P.hand.get(sd) or (V(m*.21,.80,.05),V(m*.6,-.2,-.8),0,0,0,'chest')
+        pos=pos+V(0,.027*float(ss(1.20,1.40,pos[1])),0)   # gestures near the face were authored for a lower head
         if space=='chest': tg=Xc+Gc@(pos-JP['chest']); pl=Gc@pole
         elif space=='hips': tg=X['hips']+G['hips']@(pos-JP['hips']); pl=G['hips']@pole
         else: tg=pos;pl=pole

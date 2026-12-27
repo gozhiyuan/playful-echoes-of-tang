@@ -5,11 +5,14 @@ from body import *; import humans
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../public/assets/models')
 ROBED=set('libai_young libai_mid libai_old dufu dufu_old wangwei hezhizhang chaoheng yuandanqiu cenxun liyangbing xiaoman_adult monk jiadao hanyu liuzongyuan lishangyin'.split())
 def one(i):
-    t=time.time(); c=humans.CH[i](); P=c.m.merged()[0]; sc=c.p.get('scale',1.); c.atlas=bleed(c.atlas,RECT.values())
-    n=export(f'{OUT}/{i}.glb',c.m,SKEL,c.atlas,name=i,scale=sc,rough=c.p.get('rough',.88),jpegq=80); F=sum(len(f) for f in c.m.F)
+    t=time.time(); c=humans.CH[i](); P=c.m.merged()[0]; sc=c.p.get('scale',1.); c.atlas=bleed(c.atlas,[tuple(v*AS for v in r) for r in RECT.values()])
+    n=export(f'{OUT}/{i}.glb',c.m,c.skel,c.atlas,name=i,scale=sc,rough=c.p.get('rough',.88),jpegq=74)
+    for q in (66,58,50):
+        if n>445*1024: n=export(f'{OUT}/{i}.glb',c.m,c.skel,c.atlas,name=i,scale=sc,rough=c.p.get('rough',.88),jpegq=q)
+    F=sum(len(f) for f in c.m.F)
     os.makedirs(CACHE+'/atlas',exist_ok=True); Image.fromarray((np.clip(c.atlas,0,1)*255).astype('u1')).save(f'{CACHE}/atlas/{i}.png')
     print(f'{i}: {F} tris {len(P)} v {n//1024}KB h={P[:,1].max()*sc:.2f} {time.time()-t:.1f}s',flush=True)
-    hy=1.395+(1.4865-1.395)*c.hk
+    hd=next(q for n,_,q in c.skel if n=='head'); hy=hd[1]+c.htf(np.array([0,1.4865,.09]))[1]-1.425
     d=dict(height=round(float(P[:,1].max()*sc),3),scale=sc,eye=round(hy*sc,3),anims='anims_human')
     if i in ROBED: d['clips']=dict(idle='idle_robe',walk='walk_robe')
     return {i:d}

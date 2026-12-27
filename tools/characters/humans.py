@@ -4,8 +4,25 @@ from body import _mir
 VER='#c8432b';AZU='#2f5f8f';MAL='#4f8f74';GAM='#e0a83a';OCH='#a5673a';MOON='#e9edf0';INK='#1c1b22';CIN='#8e2f2a';LILAC='#d9d2e4';CREAM='#f1e9d8';GOLD='#c79a4b'
 SK='#edc6a4'
 CH={}
-def char(f): CH[f.__name__]=f; return f
-def human(**p): c=Ctx(p); add_head(c); paint_face(c); add_hands(c); return c
+# what makes each face its own person. long: face stretch, gaunt: hollow cheeks, sq: square jaw, bag: eye bags; bent: stoop in degrees; wisp: loose hairs
+WHO=dict(libai_young=dict(long=.82,gaunt=.10,sq=.35,wisp=.8),libai_mid=dict(long=.95,gaunt=.32,sq=.35,wisp=1.2),libai_old=dict(long=1.05,gaunt=1.05,sq=.30,bag=.8,bent=17,wisp=1.6),
+ dufu=dict(long=1.02,gaunt=.75,wisp=0),dufu_old=dict(long=1.08,gaunt=1.45,bag=1.2,bent=21,wisp=1.5),wangwei=dict(long=1.10,gaunt=.25),hezhizhang=dict(long=.72,gaunt=0,bag=1.,bent=9),peidi=dict(long=.72,gaunt=.05,wisp=.8),
+ chaoheng=dict(long=.96,gaunt=.30),yuandanqiu=dict(long=.92,gaunt=.35,sq=.2),cenxun=dict(long=.74,gaunt=0,sq=1.0),liyangbing=dict(long=1.12,gaunt=.95,bag=.6,bent=5),huji=dict(long=.62,rel=.8),xiaoman_adult=dict(long=.50,wisp=.9),
+ villager_f=dict(long=.30),villager_m=dict(long=.80,gaunt=.25,sq=.7),granny=dict(long=.78,gaunt=.75,bag=1.,bent=16,wisp=.8),boatman=dict(long=.92,gaunt=.95,sq=.6,bag=.9,bent=13,wisp=1.),woodcutter=dict(long=.78,gaunt=.30,sq=1.25),
+ monk=dict(long=.78,gaunt=.0,sq=.5,bag=.4),jiadao=dict(long=1.02,gaunt=1.25,wisp=1.2),hanyu=dict(long=.84,gaunt=0,sq=.9,bag=.5),liuzongyuan=dict(long=1.10,gaunt=.85,wisp=1.),liuzongyuan_suoli=dict(long=1.10,gaunt=.95),lishangyin=dict(long=1.02,gaunt=.50,wisp=1.),
+ soldier_tang=dict(long=.86,gaunt=.25,sq=.9),soldier_rebel=dict(long=.80,gaunt=.55,sq=1.5),player_m=dict(long=.62,gaunt=.05,sq=.2),player_m_tang=dict(long=.62,gaunt=.05,sq=.2),player_f=dict(long=.40),player_f_tang=dict(long=.40))
+CUR={}
+def char(f):
+    def g():
+        CUR.clear(); CUR.update(WHO.get(f.__name__,{})); c=f()
+        if CUR.get('wisp'): wisps(c,CUR['wisp'],front=c.p.get('ears',True))
+        if CUR.get('bent'): stoop(c,CUR['bent'])
+        return c
+    CH[f.__name__]=g; return g
+def human(**p):
+    q=p['head']=dict(p.get('head',{})); q.update({k:v for k,v in CUR.items() if k in('gaunt','sq','bag','rel')})
+    if 'long' in CUR: p['long']=CUR['long']
+    c=Ctx(p); add_head(c); paint_face(c); add_hands(c); return c
 
 @char
 def libai_mid():
@@ -23,7 +40,7 @@ def libai_mid():
     belt(c,R,.945,.050,'#55608f',th=.007); sash_tails(c,R,'#55608f',x=-.05,y=.94,length=.50,w=.034)
     add_shoes(c,'#2a2730',toe=.022)
     add_haircap(c,thick=.019,volume=(1.02,1.03,1.05)); add_longhair(c,length=.34,width=.088); add_topknot(c,r=.041,tie='#55608f',pin=GOLD)
-    for s in (1,-1): c.ribbon([(s*.085,1.545,.052),(s*.099,1.49,.040),(s*.103,1.42,.036),(s*.096,1.33,.050)],(0,0,1),[.012,.020,.016,.003],'#ffffff',lambda P:dict(head=1.),ns=7,sw='hair',wave=.002)
+    for s in (1,-1): c.ribbon([(s*.085,1.545,.052),(s*.099,1.49,.040),(s*.103,1.42,.036),(s*.096,1.33,.050)],(0,0,1),[.006,.010,.008,.0015],'#ffffff',lambda P:dict(head=1.),ns=7,sw='hair',wave=.002)
     add_stache(c,length=.040,droop=.42); add_beard(c,length=.10,width=.017,depth=.013)
     gourd(c,(.168,.80,.075),1.); return c
 def gourd(c,o,k=1.,W='hips',cord=VER):
@@ -59,7 +76,7 @@ def libai_old():
     add_robed(c,R,p,hang=.34,rt=.054,trim='#6f8597',shade='#7d8596',hemcol='#5d7183',hemw=.014,lining='#b7c2c9')
     cross_collar(c,R,'#6f8597',w=.034,yx=1.165,spread=.074); belt(c,R,.945,.038,'#54606c',th=.006); sash_tails(c,R,'#54606c',x=-.05,length=.44,w=.026); add_shoes(c,'#4a4640',toe=.014)
     add_haircap(c,thick=.014); add_longhair(c,length=.36,width=.074,thick=.018); add_topknot(c,r=.033,tie='#54606c',pin='#8a6a4a')
-    for s in (1,-1): c.ribbon([(s*.086,1.545,.050),(s*.100,1.48,.042),(s*.101,1.40,.040),(s*.090,1.28,.055)],(0,0,1),[.012,.020,.016,.003],'#ffffff',lambda P:dict(head=1.),ns=8,sw='hair',wave=.002)
+    for s in (1,-1): c.ribbon([(s*.086,1.545,.050),(s*.100,1.48,.042),(s*.101,1.40,.040),(s*.090,1.28,.055)],(0,0,1),[.006,.010,.008,.0015],'#ffffff',lambda P:dict(head=1.),ns=8,sw='hair',wave=.002)
     add_stache(c,length=.070,droop=.75); add_beard(c,length=.185,width=.024,depth=.015); gourd(c,(.158,.80,.072),.92,cord='#8e2f2a'); return c
 def satchel(c,R,col='#8a6238',side=1,strapc='#6e4a2a'):
     x=side*.205; o=np.array([x,.80,.01]); f=lambda P:smin(box(P,o,(.030,.062,.082),.022),box(P,o+[side*.012,.025,0],(.026,.040,.086),.02),.01)
@@ -105,6 +122,7 @@ def wangwei():
     def f(P): return smax(smin(box(P,(0,1.690,-.022),(.034,.036,.044),.016),torus(P,(0,1.655,-.022),.036,.006),.008),-box(P,(0,1.735,-.022),(.022,.03,.030),.01),.005)
     c.sdf(f,(-.07,1.63,-.10),(.07,1.75,.06),.005,300,'#2a2c35','head',head=True); c.tube([(-.082,1.682,-.022,.003),(.07,1.682,-.022,.003),(.082,1.682,-.022,.007),(.09,1.682,-.022,.003)],'#dfe5e2','head',nr=6,ns=6,head=True)
     for s in (1,-1): c.ribbon([(s*.045,1.665,-.05),(s*.055,1.55,-.12),(s*.052,1.40,-.140),(s*.058,1.26,-.142)],(1,0,0),[.008,.013,.015,.016],'#3b414c',hw,ns=9,head=True)
+    add_stache(c,length=.022,droop=.5,w=.0040); add_beard(c,length=.050,width=.012,depth=.010,n=5)
     return c
 @char
 def hezhizhang():
@@ -120,7 +138,7 @@ def hezhizhang():
     add_stache(c,length=.075,droop=.55,w=.0085,col='#f4f1ea'); add_fullbeard(c,length=.215,col='#f3f0ea',rise=1.482,taper=.72,thick=.020); return c
 @char
 def peidi():
-    c=human(robe='#6ba58a',skin='#f4d2b2',hair='#231d1c',brow='#231d1c',broww=13,browtilt=.002,browarch=.006,tilt=.001,eyeh=.0098,irisr=.0102,smile=.0060,mouthw=.0190,blush=.48,lip='#c0604c',head=dict(jaw=.22,cheek=1.1))
+    c=human(stache=1,robe='#6ba58a',skin='#f4d2b2',hair='#231d1c',brow='#231d1c',broww=13,browtilt=.002,browarch=.006,tilt=.001,eyeh=.0098,irisr=.0102,smile=.0060,mouthw=.0190,blush=.48,lip='#c0604c',head=dict(jaw=.22,cheek=1.1))
     R=Robe(wide=.95,hem=.36,folds=11,amp=.018,seed=41,flare=1.18)
     def p(t): t.comp(.3*ss(.75,.35,t.y),'#3f7a66')
     add_robed(c,R,p,hang=.06,rt=.053,trim='#e0b455',trimw=.09,shade='#3f6a62',lining='#efe2bc',hemcol='#e0b455',hemw=.022,rows=17)
@@ -186,8 +204,11 @@ def huji():
     belt(c,R,1.012,.034,'#e2ae45',th=.007,plaques=('#2f7f73',10)); sash_tails(c,R,'#f0cf7a',x=.02,y=1.0,length=.55,w=.024)
     add_haircap(c,thick=.018)
     # little gold cap + braids
-    def cap(P): return smax(smin(ell(P,(0,1.606,-.006),(.112,.092,.118)),cone(P,(0,1.69,-.006),(0,1.742,-.006),.018,.010),.016),-(P[:,1]-1.634),.004)
-    c.sdf(cap,(-.125,1.62,-.13),(.125,1.77,.12),.0062,460,lambda V,N:np.where(((np.abs(V[:,1]-1.641)<.009)|(np.abs(np.sin(np.arctan2(V[:,0],V[:,2]+.012)*4))<.16))[:,None],lin(hexc('#e2ae45')),lin(hexc('#c8432b'))),'head',head=True)
+    def crown(P):  # gold diadem with points, set with stones
+        a=np.arctan2(P[:,0],P[:,2]); top=1.606+.030*np.exp(-(a/.16)**2)+.018*(np.exp(-((np.abs(a)-.52)/.14)**2)+.7*np.exp(-((np.abs(a)-1.0)/.13)**2)); return smax(np.abs(ell(P,(0,1.52,-.004),(.127,.170,.131)))-.0034,np.maximum(1.586+.012*np.cos(a)*0-P[:,1],P[:,1]-top),.003)
+    st=[(0,1.612,'#c8332a'),(.52,1.604,'#2f7f73'),(-.52,1.604,'#2f7f73'),(1.0,1.600,'#c8332a'),(-1.0,1.600,'#c8332a')]
+    c.sdf(crown,(-.145,1.575,-.15),(.145,1.65,.15),.0052,620,lambda V,N:lin(hexc('#e2ae45'))*(.75+.35*ss(-.2,.9,N[:,1]))[:,None],'head',head=True); add_topknot(c,r=.040,y=1.655,z=-.045,tie='#e2ae45')
+    for a,y,cl in st: ball(c,(.121*np.sin(a),y,.125*np.cos(a)-.004),.0078,cl,'head',6,4,head=True)
     for s in (1,-1):
         pts=[(s*.092,1.51,-.03,.013),(s*.103,1.44,-.018,.0125),(s*.103,1.36,.018,.0115),(s*.092,1.26,.075,.0105),(s*.088,1.16,.092,.008)]; c.tube(pts,'#ffffff',lambda P:dict(head=ss(1.33,1.42,P[:,1]),chest=1-ss(1.33,1.42,P[:,1])),nr=6,ns=15,sw='hair',groove=0); ball(c,(s*.088,1.155,.094),.011,'#e2ae45','chest')
         ball(c,(s*.108,1.436,.0),.0075,'#e2ae45','head',head=True)
@@ -235,13 +256,13 @@ def child():
     return c
 @char
 def granny():
-    c=human(scale=.88,robe='#8a5a6a',skin='#eec9aa',hair='#c9c5c0',brow='#b5b0ab',broww=8,browtilt=-.005,browarch=.005,tilt=-.001,eyeh=.0060,fem=0,smile=.0060,age=1.15,blush=.50,lip='#ab5c50',headk=1.22,head=dict(jaw=.18,cheek=1.5,fw=1.0,nose=1.1))
+    c=human(scale=.88,robe='#8a5a6a',skin='#eec9aa',hair='#c9c5c0',brow='#b5b0ab',broww=8,browtilt=-.005,browarch=.005,tilt=-.001,eyeh=.0060,fem=0,smile=.0060,age=1.15,blush=.50,lip='#ab5c50',headk=1.22,head=dict(jaw=.18,cheek=1.5,fw=1.0,nose=.92))
     R=Robe(FEM,hem=.10,wide=1.16,deep=1.14,flare=.86,folds=12,amp=.017,seed=131,belt=.95,belly=.02)
     def p(t):
         t.comp(ss(.70,.695,t.y),'#5e6b78'); t.mul(.6*np.exp(-((t.y-.70)/.006)**2),'#3a2430'); ap=ss(.135,.130,np.abs(t.arc))*t.front*ss(.93,.92,t.y)*ss(.24,.245,t.y); t.comp(ap,'#d9c7a2'); g=(np.abs(np.modf(t.arc/.028+50)[0]-.5)>.42)|(np.abs(np.modf(t.y/.028)[0]-.5)>.42); t.comp(ap*g*.45,'#7f93a0')
     add_robed(c,R,p,hang=.05,rt=.056,trim='#5b3a48',trimw=.10,shade='#5a3a4a',lining='#dccfb4'); cross_collar(c,R,'#5b3a48',w=.030,yx=1.20,spread=.046); belt(c,R,.935,.026,'#d9c7a2',th=.007); add_shoes(c,'#3a3034',toe=.006)
     add_haircap(c,thick=.014); add_bun(c,(0,1.600,-.118),.042,sq=.85,n=260); c.tube([(-.07,1.61,-.125,.0028),(.07,1.60,-.125,.0028)],'#a87b45','head',nr=5,ns=2,head=True)
-    band_y=lambda a:0; c.sdf(lambda P:smax(np.abs(ell(P,(0,1.555,-.002),(.112,.110,.118)))-.004,np.abs(P[:,1]-1.592+.25*(P[:,2]*0))-.013,.004),(-.13,1.56,-.13),(.13,1.62,.13),.0055,300,'#5e6b78','head',head=True); return c
+    band_y=lambda a:0; c.sdf(lambda P:smax(np.abs(ell(P,(0,1.555,-.004),(.1065,.108,.1115)))-.0055,np.abs(P[:,1]-1.592+.25*(P[:,2]*0))-.013,.004),(-.13,1.56,-.13),(.13,1.62,.13),.0055,300,'#5e6b78','head',head=True); return c
 @char
 def villager_f():
     c=human(scale=.95,robe='#d9b8a0',skin='#f4d0b0',hair='#241d1c',brow='#241d1c',broww=8,browtilt=.0,browarch=.005,tilt=.002,eyeh=.0095,fem=1,smile=.0040,blush=.48,lip='#bd4f42',huadian='#c8432b',head=dict(jaw=.24,cheek=1.4))
@@ -347,7 +368,7 @@ def lishangyin():  # 李商隐: moon-grey, long eyes, sleeves like mist
             x0=r.uniform(-PI,PI); y0=.08+.36*r.uniform(0,1)**1.6; d=np.hypot(np.angle(np.exp(1j*(t.PH-x0)))*.24/.013,(t.y-y0)/.008); t.comp(.75*ss(1.1,.7,d),'#c98f9c')
     add_robed(c,R,p,hang=.36,rt=.054,trim='#6d7894',trimw=.05,shade='#6f7a96',hemcol='#5e6884',hemw=.014,lining='#b4bccd',line='#c98f9c'); cross_collar(c,R,'#6d7894',w=.034,yx=1.185,spread=.060); belt(c,R,.95,.042,'#4c5570',th=.006); sash_tails(c,R,'#4c5570',x=-.03,length=.52,w=.026); add_shoes(c,'#2c2f3a',toe=.020)
     add_haircap(c,thick=.016); add_longhair(c,length=.30,width=.070,thick=.020); add_topknot(c,r=.034,tie='#4c5570',pin='#dfe5e2')
-    for s in (1,-1): c.ribbon([(s*.086,1.545,.050),(s*.100,1.49,.040),(s*.102,1.43,.038),(s*.096,1.35,.050)],(0,0,1),[.010,.016,.012,.003],'#ffffff',lambda P:dict(head=1.),ns=7,sw='hair',wave=.002)
+    for s in (1,-1): c.ribbon([(s*.086,1.545,.050),(s*.100,1.49,.040),(s*.102,1.43,.038),(s*.096,1.35,.050)],(0,0,1),[.005,.009,.007,.0015],'#ffffff',lambda P:dict(head=1.),ns=7,sw='hair',wave=.002)
     add_stache(c,length=.024,droop=.4,w=.0038); return c
 # ---------- armour
 def lamellar(t,m,col,edge,w=.030,h=.034):
@@ -407,7 +428,7 @@ def modern(c,R): paint_legs(c,'#42608a',shade='#2a3c5e',jeans=True); add_legs(c,
 def hair_m(c):
     add_haircap(c,thick=.020,volume=(1.02,1.05,1.03),groove=.003,low=lambda a:hairline(a,c.p)+.018*ss(1.7,2.4,np.abs(a))+.0*a)
     for a0,a1,a2,y1,w in ((.30,.02,-.30,1.550,.019),(.36,.22,-.02,1.546,.018),(.42,.48,.30,1.548,.017),(.48,.70,.68,1.548,.015),(.20,-.28,-.62,1.556,.018),(.10,-.55,-.88,1.560,.015)): lock(c,[a0,(a0+a1)/2,a1,a2],[1.640,1.622,1.592,y1],w=w,off=.020,ns=7,tip=.06)
-    for s in (1,-1): lock(c,[s*.85,s*1.08,s*1.13],[1.60,1.55,1.492],w=.013,off=.012,ns=6,tip=.4)
+    for s in (1,-1): lock(c,[s*.85,s*1.08,s*1.13],[1.60,1.55,1.510],w=.012,off=.010,ns=6,tip=.3)
     r=np.random.default_rng(3)
     for a in np.linspace(1.5,2*PI-1.5,9): lock(c,[a*.98,a,a+.10*np.sin(a*5)],[1.61,1.54,1.445+.012*np.sin(a*7)],w=.019,off=.019,ns=5,tip=.10)
 def hair_f(c):

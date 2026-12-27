@@ -1,5 +1,6 @@
 <!doctype html><meta charset=utf8><title>character preview</title><style>body{margin:0;background:#e9e2d3}canvas{display:block}</style>
 <script type=module>
+// &face=laugh,sad → one row of cells per expression (suffix ! = eyes shut, talk1/talk2 = mouth only)
 // ?ids=a,b,c &views=front,34,side,back,face,face34 &anim=idle &t=0,0.5 &h=1.75 &outline=1   → grid: rows = ids (or times), cols = views
 import * as THREE from '/node_modules/three/build/three.module.js';
 import {GLTFLoader} from '/node_modules/three/examples/jsm/loaders/GLTFLoader.js';
@@ -15,14 +16,15 @@ const H=+g('h',1.9),cells=[];let hum=null;
 try{if(anims.length&&!g('own',''))hum=(await load(B+'anims_human.glb')).animations}catch(e){console.log('no anims')}
 const objs=[];
 for(const id of ids){const G=await load(B+id+'.glb'),o=G.scene;o.traverse(m=>{if(m.isMesh){m.castShadow=m.receiveShadow=!g('noshadow','');m.frustumCulled=false;if(g('mat','')==='normal')m.material=new THREE.MeshNormalMaterial({side:2});if(g('mat','')==='wire')m.material.wireframe=true;if(g('mat','')==='front')m.material.side=0;if(g('mat','')==='nomap')m.material.map=null;if(m.geometry.index)console.log(id,'tris',m.geometry.index.count/3,'verts',m.geometry.attributes.position.count)}});
+ if(g('face','')){const {Face}=await import('/src/engine/actors.js');o.updateMatrixWorld(true);o.userData.f=Face.of(o)}
  o.visible=false;S.add(o);const clips=(hum&&!g('own',''))?hum:G.animations;objs.push({id,o,mix:new THREE.AnimationMixer(o),clips})}
 const props=g('prop','').split(',').filter(Boolean),PR=[];for(const p of props){const [id,b]=p.split('@');PR.push([(await load(B+id+'.glb')).scene,b])}
 let man={};try{man=await(await fetch(B+'manifest.json')).json()}catch(e){}
-const cells2=[];const A=anims.length?anims:[''];
-for(const ob of objs)for(const a of A)for(const t of ts)cells2.push([ob,a,t]);
+const FX=g('face','').split(',');const cells2=[];const A=anims.length?anims:[''];
+for(const ob of objs)for(const a of A)for(const t of ts)for(const fx of FX)cells2.push([ob,a,t,fx]);
 const flat=g('flat',''),n=cells2.length*views.length,cols=+g('cols',flat?Math.ceil(Math.sqrt(n*innerWidth/innerHeight*1.6)):views.length),rows=Math.ceil(n/cols),W=innerWidth/cols,Hh=innerHeight/rows;
 R.setScissorTest(true);let i=0;R.autoClear=true;
-for(const [ob,a,t] of cells2){for(const x of objs)x.o.visible=x===ob;
+for(const [ob,a,t,fx] of cells2){if(fx&&ob.o.userData.f){const U=['normal','closed','smile','laugh','sad','surprise','serious','drunk'],M=['normal','smile','laugh','sad','surprise','serious','talk1','talk2'],f=ob.o.userData.f;f.tick=()=>{};f.put(Math.max(0,U.indexOf(fx)),Math.max(0,M.indexOf(fx==='drunk'?'smile':fx)))}for(const x of objs)x.o.visible=x===ob;
  ob.mix.stopAllAction();if(a){const c=ob.clips.find(c=>c.name===a);if(c){ob.mix.clipAction(c).reset().play();ob.mix.setTime(t*c.duration)}else console.log('missing clip',a,ob.id)}
  for(const [p,b] of PR){const bn=ob.o.getObjectByName(b);if(bn){bn.add(p);const m=man.props?.[g('prop').split('@')[0].replace('prop_','')]?.attach?.[a]||man.props?.[g('prop').split('@')[0].replace('prop_','')]?.attach?.default;if(m){p.position.fromArray(m.pos);p.quaternion.fromArray(m.quat)}}}
  S.updateMatrixWorld(true);const hd=ob.o.getObjectByName('head'),hp=new THREE.Vector3(0,.4,0);if(hd){hd.getWorldPosition(hp)}
