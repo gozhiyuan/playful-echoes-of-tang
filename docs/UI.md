@@ -16,6 +16,13 @@
 - `await ui.ending({id,title,text,stats})` 结局页 → 'novel'|'gallery'|'title'
 - 触控：`ui.input` 对象 {move:{x,y}, look:{dx,dy}(引擎每帧读后清零), pinch, buttons:Set}；桌面键鼠也由 UI 的 input.js 统一：WASD/方向键移动，Shift跑，拖拽转镜头，滚轮缩放，E/空格交互，Q或按住右键=入神，Tab/B=行卷，Esc。左半屏虚拟摇杆，右半屏拖拽。`ui.input.on('interact'|'gaze'|'book'|'esc', cb)`。
 bus 事件（引擎发）：'state' 状态变化。UI 通过 `bus.game` 读取 state（见下）与 `bus.game.actions`（playCine(id)、exportCine(id)、exportNovel('pdf'|'md'|'txt')、setSetting(k,v)、exportSave()、importSave(text)、toTitle(), paused）。
+- `await ui.map({title?,save?})` 舆图（M）。地点见 books/tang/places.js（`ll` 经纬度或 `map` 0..1；`only` 外传用到才出现；`pages` 残页的典故 id，标记 `flag.x_pg_<地点>_<n>`）。选定后直接 `game.explore`；标题画面里返回 `{explore,opts}`
+- `await ui.trialResult(rec)` → true 再来一次；`await ui.chapterEnd(chapter,state)` 章末小结（quest.js，`game.fast` 时不出现）
+- 目标达成的印由 `ui.goal` 自己判断（同一章里旧目标的 `if` 不再成立）；闲笔的出现/了却记在 `state.sq`
+- 典故：台词里出现 `[[词|id]]` 即收入（`game.meetCodex`），出处存 `state.cx[id]={ch,w,l,r}`；`ui.book('codex',{open:id})` 直接翻到那一条
+- 阅读：Ctrl/长按 疾读，A 自动，S 跳过读过的（遇到没读过的句子、选择、诗影、关卡就停），C 看典故，H 回看。读过的句子存 localStorage `eot_read`，一次性提示存 `eot_tips`
+- 续写：novel/sequel.js。收入的章节在 `state.sequel=[{title,text,ts,src}]`；claude.ai 作品需声明 `sample` 能力，没有就走复制提示词/贴回
+
 ## state（存档 JSON）
 ```js
 {v:1, player:{name,body}, heart:{hao,qing,jing,shi废弃,qi}, bond:{libai,dufu,wangwei,xiaoman}, flags:{}, images:[id], poems:[id], codex:[id], items:{id:n}, cines:[id], endings:[id], myPoems:[{ch,title,lines:[4],with,score}], log:[{t:'novel'|'quote'|'illus'|'poem'|'chapter'|'choice',...}], chapter, scene, at:[x,z,yaw], node:null, playtime, met:[charId], settings:{...}, cats:n}

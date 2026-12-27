@@ -7,7 +7,7 @@ const evOf = (ui, s) => x => { if (x === undefined || x === '') return true; con
 
 /** 目标换了：如果旧目标确实完成，就在原处盖一枚“成”，返回 true（新目标稍后再出） */
 export function goalDone(ui, old, text, key) {
-  const g = ui.game; if (g?.modeOn || ui._goalMode) { ui._goalMode = !!g?.modeOn; return false; } const same = ui._goalKey === key; ui._goalKey = key; if (!same || g?.fast) return false; const L = g?.chapter?.goals || [], q = L.find(x => x.text === old); if (!q?.if || g.has(q.if)) return false;
+  const g = ui.game; if (g?.modeOn || ui._goalMode) { ui._goalMode = !!g?.modeOn; return false; } const same = ui._goalKey === key; ui._goalKey = key; if (!old || !same || g?.fast) return false; const L = g?.chapter?.goals || [], q = L.find(x => x.text === old); if (!q?.if || g.has(q.if)) return false;
   const e = h('div.gdone', null, h('i.tick'), h('div', null, h('span.gt', { text: old })), seal('成', { cls: 'gs' })); ui.hudEl.append(e); enter(e); setTimeout(() => sfx(ui, 'stamp', .55), reduced() ? 0 : 520); setTimeout(() => leave(e, 420), 1650); return true;
 }
 
@@ -38,7 +38,7 @@ export function trialResult(ui, rec) {
 
 /** 一章里得了什么。行迹页与章末小结共用 */
 export function tally(ui, ch, s) {
-  const B = ui.book_, C = Object.entries(B.cards || {}).filter(([, c]) => c.ch === ch.id), got = C.filter(([id]) => (s.images || []).includes(id)), cx = Object.keys(B.codex || {}).filter(id => chOfCodex(ui, id, s) === ch.id && !B.codex[id].reveal), cg = cx.filter(id => (s.codex || []).includes(id)); const ev = x => { try { return !!evalExpr(x, s); } catch { return false; } };
+  const B = ui.book_, C = Object.entries(B.cards || {}).filter(([, c]) => (c.ch === ch.id || 'ch' + c.ch === ch.id) && !c.hidden), got = C.filter(([id]) => (s.images || []).includes(id)), cx = Object.keys(B.codex || {}).filter(id => chOfCodex(ui, id, s) === ch.id && !B.codex[id].reveal), cg = cx.filter(id => (s.codex || []).includes(id)); const ev = x => { try { return !!evalExpr(x, s); } catch { return false; } };
   const tr = Object.entries(B.trials || {}).filter(([, t]) => t.ch === ch.id).map(([id, t]) => ({ id, t, r: ui.game?.meta?.trials?.[id] })); return { cards: C, got, cx, cg, sides: sideState(ui, ch, s, ev), trials: tr };
 }
 // 典故归在哪一章：存档里记着的优先，否则看哪一章的稿子先提到它

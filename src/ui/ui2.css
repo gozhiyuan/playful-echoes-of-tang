@@ -18,7 +18,7 @@
 .eot-unlock{pointer-events:none}
 
 /* ---- 提示 ---- */
-.tip{position:absolute;z-index:80;max-width:min(400px,calc(100vw - 24px));padding:12px 40px 12px 26px;color:#f6ecd6;font-size:17px;line-height:1.65;isolation:isolate;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s var(--ease);pointer-events:none}.tip::before{content:'';position:absolute;inset:-4px -8px;z-index:-1;background:rgba(150,44,28,.95);mask:var(--tex-strip) center/100% 100% no-repeat}.tip.in{opacity:1;transform:none}.tip.mid{left:50%;top:calc(18vh + var(--sat));transform:translateX(-50%);text-align:center;width:max-content}
+.tip{position:absolute;z-index:80;max-width:min(480px,calc(100vw - 24px));padding:12px 40px 12px 26px;color:#f6ecd6;font-size:17px;line-height:1.65;isolation:isolate;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s var(--ease);pointer-events:none}.tip::before{content:'';position:absolute;inset:-4px -8px;z-index:-1;background:rgba(150,44,28,.95);mask:var(--tex-strip) center/100% 100% no-repeat}.tip.in{opacity:1;transform:none}.tip.mid{left:50%;top:calc(18vh + var(--sat));transform:translateX(-50%);text-align:center;width:max-content}
 .tip.up::after,.tip.dn::after{content:'';position:absolute;left:var(--ax,50%);width:12px;height:12px;margin-left:-6px;background:#962c1c;transform:rotate(45deg)}.tip.up::after{bottom:-6px}.tip.dn::after{top:-6px}
 
 /* ---- 对话工具与典故词 ---- */
@@ -49,7 +49,8 @@
 /* ---- 典故 ---- */
 .cx-tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-left:auto}.cx-sel,.cx-q{font:17px/1.3 var(--kai);color:var(--ink);background:transparent;border:0;border-bottom:1px solid rgba(80,64,40,.5);height:40px;padding:0 6px;border-radius:0}.cx-q{width:120px}.cx-q:focus,.cx-sel:focus{outline:none;border-color:var(--cin)}.cx-q::placeholder{color:var(--ink3);opacity:.8}.cx-tools .legend{margin:0!important}
 .cx-g{font:400 15px/1.4 var(--kai);color:var(--ink3);letter-spacing:.2em;padding:12px 0 4px 6px;margin:0!important;position:sticky;top:0}.cx.new::before{content:'';position:absolute;right:8px;top:50%;margin-top:-5px;width:10px;height:10px;background:var(--cin);mask:var(--tex-blot) center/130% 130%}.cx-no{padding:20px;color:var(--ink3);font-size:18px}
-.cx-at{margin:18px 0 0;padding:12px 0 0 18px;border-left:3px solid rgba(168,50,31,.6)}.cx-at em{margin:0!important;font-size:15px!important;font-style:normal}.cx-at p{font-family:var(--cursive);font-size:22px!important;line-height:1.6!important;margin:4px 0 0!important;color:var(--ink2)}
+.eot-ui [hidden]{display:none!important}
+.cx-at{margin:18px 0 0;padding:12px 0 0 18px;border-left:3px solid rgba(168,50,31,.6)}.cx-at em{margin:0!important;font-size:15px!important;font-style:normal}.cx-at p{font-size:19px!important;line-height:1.6!important;margin:4px 0 0!important;color:var(--ink2)}
 
 /* ---- 舆图 ---- */
 .map{position:absolute;inset:0;z-index:74;pointer-events:auto;overflow:hidden;background:#2a2019;color:var(--ink);opacity:0;transition:opacity .4s}.map.in{opacity:1}.map.out{opacity:0}
@@ -85,3 +86,5 @@
  .tr-p{padding:14px 34px 12px;width:min(720px,92vw)}.tr-p h2{font-size:30px}.tr-p header p{font-size:15px}.tr-s{margin:10px 0 8px}.ts{gap:6px}.ts .slot{width:50px;height:50px}.ts .eot-seal{font-size:39px}.ts span:not(.eot-seal){font-size:14px}.tr-d{font-size:16px;margin-bottom:8px}.tr-w{font-size:15px;margin-bottom:8px!important}
  .gdone{left:calc(18px + var(--sal));top:calc(12px + var(--sat))}.gdone .gt{font-size:16px}.cx-tools{gap:10px}.cx-sel,.cx-q{height:36px;font-size:16px}.q-two h3{font-size:22px}.gq{font-size:16px;padding:3px 0}.tip.mid{top:calc(8vh + var(--sat))}.cx-at p{font-size:18px!important}
 }
+.eot-talk.old .tools>:nth-child(3){display:none}
+@media (max-height:500px){.cx-tools .lg span:last-child{display:none}.pg-codex header{flex-wrap:nowrap}.cx-tools{flex-wrap:nowrap}}
