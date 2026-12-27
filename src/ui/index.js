@@ -39,7 +39,7 @@ export class UI {
 
   // ---------------------------------------------------------------- 平视信息
   buildHud() {
-    const H = this.hudEl; this.goalEl = h('div.goal', null, h('i.tick'), h('div', null, h('span.gt'), h('em.gd')));
+    const H = this.hudEl; this.goalEl = h('div.goal', null, h('i.tick'), h('div', null, h('span.gt'), h('span.gl', null, h('i.ga', { text: '↑', 'aria-hidden': 'true' }), h('em.gd'))));
     this.battEl = h('div.batt', { title: '手机电量' }, h('i', null, h('b')), h('span'));
     this.bookBtn = btn('hbtn.hb-book', [h('i.ico-scroll'), h('span', { text: '行卷' }), h('kbd', { text: 'B' })], () => this.requestBook(), { 'aria-label': '打开行卷' });
     this.gazeBtn = btn('hbtn.hb-gaze', [h('i.ico-eye'), h('span', { text: '入神' }), h('kbd', { text: 'Q' })], () => this.input.setGaze(!this.input.gazeOn), { 'aria-label': '入神' });
@@ -49,7 +49,8 @@ export class UI {
   }
   hud(on) { this.el.classList.toggle('hud-on', !!on); if (on) this.syncHud(); else { this.promptEl.classList.remove('in'); this.actBtn.classList.remove('in'); this._ilab = null; } }
   syncHud() { const s = this.state, c = this.book_.chapters?.find(x => x.id === s.chapter); const b = c?.battery; this.battEl.style.display = b == null ? 'none' : ''; if (b != null) { this.battEl.lastChild.textContent = b + '%'; this.battEl.querySelector('b').style.width = Math.max(6, b) + '%'; this.battEl.classList.toggle('low', b <= 15); } this.applySettings(); }
-  goal(text, dist) { const G = this.goalEl; if (!text) { G.classList.remove('in'); this._goal = null; return; } if (text !== this._goal) { this._goal = text; const set = () => { G.querySelector('.gt').textContent = text; G.classList.remove('in'); G.offsetWidth; G.classList.add('in'); }; if (G.classList.contains('in')) { G.classList.remove('in'); setTimeout(() => this._goal === text && set(), 350); } else set(); } const d = dist == null || !isFinite(dist) ? '' : dist < 5 ? '就在近旁' : `约 ${CN(dist < 30 ? Math.round(dist / 1.5) : Math.round(dist / 15) * 10)} 步`; const e = G.querySelector('.gd'); if (e.textContent !== d) e.textContent = d; }
+  // dir：目标相对镜头的方位（弧度，0 为正前，顺时针为正）；look：远远看着就行，不用走过去
+  goal(text, dist, dir = null, look = false) { const A = this.goalEl.querySelector('.ga'); A.style.display = dir == null || (!look && dist != null && dist < 5) ? 'none' : ''; if (dir != null) A.style.transform = `rotate(${dir.toFixed(2)}rad)`; const G = this.goalEl; if (!text) { G.classList.remove('in'); this._goal = null; return; } if (text !== this._goal) { this._goal = text; const set = () => { G.querySelector('.gt').textContent = text; G.classList.remove('in'); G.offsetWidth; G.classList.add('in'); }; if (G.classList.contains('in')) { G.classList.remove('in'); setTimeout(() => this._goal === text && set(), 350); } else set(); } const d = look ? '不用走过去，在这儿就能看' : dist == null || !isFinite(dist) ? '' : dist < 5 ? '就在近旁' : `约 ${CN(dist < 30 ? Math.round(dist / 1.5) : Math.round(dist / 15) * 10)} 步`; const e = G.querySelector('.gd'); if (e.textContent !== d) e.textContent = d; }
   // 附近有可入神之物：点亮“入神”
   gazeCue(on) { this.gazeBtn.classList.toggle('call', !!on); }
   gazeHint(on) { this.gazeCue(on); }
@@ -129,8 +130,9 @@ export class UI {
   }
 
   // ---------------------------------------------------------------- 入神
-  buildGaze() { this.gf = new GazeFrame(this.gazeEl); this.gazeLab = h('div.gz-lab', null, h('span')); this.gazeHint = h('div.gz-hint', { text: '凝神，把它留在眼里' }); this.gazeEl.append(this.gazeLab, this.gazeHint); addEventListener('resize', () => this.gazeEl.classList.contains('on') && this.gf.resize()); }
+  buildGaze() { this.gf = new GazeFrame(this.gazeEl); this.gazeLab = h('div.gz-lab', null, h('span')); this.gazeHint = h('div.gz-hint', { text: '凝神，把它留在眼里' }); this.gazeDirEl = h('div.gz-dir', { 'aria-hidden': 'true' }, h('i', { text: '↑' })); this.gazeEl.append(this.gazeLab, this.gazeHint, this.gazeDirEl); addEventListener('resize', () => this.gazeEl.classList.contains('on') && this.gf.resize()); }
   gaze(on) { if (on) { this.gf.resize(); this.gazeProgress(0, ''); } this.gazeEl.classList.toggle('on', !!on); this.el.classList.toggle('gazing', !!on); if (!on && this.input.gazeOn) this.input.setGaze(false); }
+  gazeDir(a) { const D = this.gazeDirEl; D.classList.toggle('on', a != null); if (a != null) D.style.transform = `rotate(${a.toFixed(2)}rad)`; }
   gazeProgress(p, label) { this.gf.progress(p); this.gazeEl.classList.toggle('tgt', p > 0 || !!label); if (label !== undefined && label !== this._gl) { this._gl = label; this.gazeLab.firstChild.textContent = label || ''; } if (p >= 1 && !this._gd) { this._gd = 1; this.gazeEl.classList.remove('hit'); this.gazeEl.offsetWidth; this.gazeEl.classList.add('hit'); setTimeout(() => { this.gazeEl.classList.remove('hit'); }, 900); } if (p < 1) this._gd = 0; }
 
   // ---------------------------------------------------------------- 补白

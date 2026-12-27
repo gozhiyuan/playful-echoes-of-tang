@@ -47,6 +47,8 @@ body{position:fixed;inset:0}
 .goal .gt{display:block;font-size:18px;line-height:1.5;letter-spacing:.05em}
 .goal .gd{display:block;font-size:14px;line-height:1.4;opacity:.8}
 .goal .gd:empty{display:none}
+.goal .gl{display:flex;align-items:center;gap:8px}.goal .ga{font-style:normal;font-size:19px;line-height:1;width:1em;text-align:center;color:#ffb38a}
+.gz-dir{position:absolute;left:50%;top:50%;width:0;height:0;opacity:0;transition:opacity .3s;pointer-events:none}.gz-dir.on{opacity:1}.gz-dir i{position:absolute;left:-.5em;top:calc(-19vh - 1em);width:1em;text-align:center;font-style:normal;font-size:40px;line-height:1;color:var(--cin);text-shadow:0 0 6px #fff,0 0 12px #fff}
 .hud-r{position:absolute;right:calc(22px + var(--sar));top:calc(16px + var(--sat));display:flex;align-items:center;gap:8px}
 .batt{display:flex;align-items:center;gap:7px;font-size:13px;letter-spacing:.03em;opacity:.85;margin-right:8px}
 .batt i{position:relative;width:24px;height:11px;border:1px solid currentColor;border-radius:2px;padding:1px;display:block}
