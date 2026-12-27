@@ -7,7 +7,7 @@ for (let i = 0; i < a.length; i++) if (a[i].startsWith('--')) { const k = a[i].s
 (async () => {
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); let bad = 0; const seen = new Set(), E = (s) => { if (!seen.has(s)) { seen.add(s); bad++; console.log(s); } };
   try {
-    const W = +(o.w || 480), H = +(o.h || 270), p = await b.newPage({ viewport: { width: W, height: H } }); p.on('pageerror', (e) => E('[pageerror] ' + e.stack.slice(0, 500))); p.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !/GL Driver|GPU stall|404/.test(m.text())) E('[' + m.type() + '] ' + m.text().slice(0, 300)); }); p.on('response', (r) => r.status() >= 400 && E(r.status() + ' ' + r.url().replace(/.*5173/, '')));
+    const W = +(o.w || 480), H = +(o.h || 270), p = await b.newPage({ viewport: { width: W, height: H } }); p.on('pageerror', (e) => E('[pageerror] ' + e.stack.slice(0, 500))); p.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !/GL Driver|was preloaded|GPU stall|was preloaded|404/.test(m.text())) E('[' + m.type() + '] ' + m.text().slice(0, 300)); }); p.on('response', (r) => r.status() >= 400 && E(r.status() + ' ' + r.url().replace(/.*5173/, '')));
     await p.goto(process.env.BASE || 'http://localhost:5173/#dbg'); await p.waitForFunction('window.__ready', null, { timeout: 40000 });
     const err = await p.evaluate(async ({ id, o }) => {
       const g = window.__game, u = g.ui, L = window.__L = [], log = (...x) => L.push(x.join(' ')), pack = g.book.encounters.find((e) => e.id === id); if (!pack) return '没有这个外传：' + id + '；现有 ' + g.book.encounters.map((e) => e.id).join(' ');

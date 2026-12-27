@@ -14,7 +14,7 @@
 ## 命令
 ```bash
 npm install && npm run dev                      # http://localhost:5173（热更新关着，改完刷新）
-npm run build                                   # 产物 dist/，任意静态服务器
+npm run build && npm run audit                  # 产物 dist/（Cloudflare，见 docs/DEPLOY.md）
 node tools/lint_story.mjs                       # 主线 + 全部外传的静态检查
 node tools/check_pack.mjs [id]                  # 只查外传，几秒
 node tools/play_pack.cjs <id> --fast            # 无渲染跑一遍流程（需 npm run dev 开着、装有 playwright）
@@ -33,6 +33,7 @@ src/engine/            与题材无关。改这里会影响整本书
   actors.js            人物模型与动作；缺动作会用相近的顶
   nature.js arch.js    山水树石水 / 亭台屋舍的生成器
   paint.js cinefx.js   水墨着色与后期；cinema.js 诗影舞台；audio.js 声音
+  asset.js fonts.js    资源网址/重试/预取；字体按章切片
 src/ui/ src/duel/ src/novel/   界面、斗诗、成书
 src/books/tang/        这一本书的内容
   index.js             汇总；自动收 encounters/*/index.js
@@ -53,7 +54,7 @@ docs/                  CONTRACT 接口总表 · EXTEND 加诗人 · SCENES 场�
 - **母题**：每首诗都有一个小谎（通常是没写玩家在场），写在诗的 `lie` 字段里。
 - 外传的卡、史料、诗、玩法 id 和要留下来的 flag 都以 `x_` 开头；其余 flag 随便起，离开就没了。
 - 旧存档必须能用：localStorage `eot_save` / `eot_meta`（v:1），字段只加不改。
-- 不用：eval / new Function、外链资源、alert/confirm/prompt、表情符号。资源走相对路径 `assets/…`。localStorage 包 try/catch。
+- 不用：eval / new Function、外链资源、alert/confirm/prompt、表情符号。资源一律 `A('…')`（`src/engine/asset.js`），不要手写 `assets/…`，正式版文件名带哈希。localStorage 包 try/catch。
 - 手机也要能玩：每个玩法都要支持摇杆和一个按钮；注册的 tick、监听、DOM 在 finally 里清干净。
 - 用了生僻字，跑一次 `python tools/fonts.py`（字体是按内容裁过的），否则会显示成别的字体。
 

@@ -4,6 +4,7 @@
 正文体 EOT Kai  = GB2312 一级 + src/ 内容用字（霞鹜文楷 OFL）
 书法体 EOT Brush = 内容用字（Ma Shan Zheng OFL） / EOT Cursive = 诗词、标题用字（Zhi Mang Xing OFL）
 """
+from concurrent.futures import ProcessPoolExecutor
 import os, sys, glob, urllib.request, unicodedata
 from fontTools import subset
 from fontTools.ttLib import TTFont
@@ -65,7 +66,7 @@ def groups():
     return g
 
 NAMES = {'kai': 'EOT Kai', 'brush': 'EOT Brush', 'cursive': 'EOT Cursive'}
-def split(src, chars, key, G, faces, info):
+def split(src, chars, key, G, faces, info, pool):
     """按 groups() 切片；每个字只在一片里"""
     have = set(TTFont(src).getBestCmap()); left = {c for c in chars if ord(c) in have}; miss = cjk(chars) - {chr(c) for c in have}; tot = 0; out = []
     for f in glob.glob(os.path.join(OUT, f'eot-{key}*.woff2')): os.remove(f)
@@ -73,13 +74,14 @@ def split(src, chars, key, G, faces, info):
         want = left & G.get(sl, set()) if sl in G else (left & G['_all'] if sl == 'more' else set(left))
         if sl not in ('core', 'rare', 'more') and len(want) < 12: continue # 太少就并进后面的片
         if not want: continue
-        left -= want; n = write(src, want, f'eot-{key}-{sl}.woff2'); tot += n; out.append(f'{sl} {len(want)}字 {n//1024}K')
+        left -= want; out.append((sl, len(want), pool.submit(write, src, want, f'eot-{key}-{sl}.woff2')))
         cp = sorted(ord(c) for c in want); r = []; 
         for c in cp:
             if r and c == r[-1][1] + 1: r[-1][1] = c
             else: r.append([c, c])
         faces.append((NAMES[key], f'eot-{key}-{sl}', ','.join(f'U+{a:X}' if a == b else f'U+{a:X}-{b:X}' for a, b in r)))
         c1 = sorted(want & cjk(want)) or sorted(want); info.setdefault(sl, {})[NAMES[key]] = c1[len(c1) // 2]
+    out = [(a, b, f.result()) for a, b, f in out]; tot = sum(x[2] for x in out); out = [f'{a} {b}字 {n//1024}K' for a, b, n in out]
     print(f'{key}: {tot//1024}K = ' + ' | '.join(out) + f'; 源字体缺 {len(miss)}: {"".join(sorted(miss))[:60]}')
 
 def display_text():
@@ -109,16 +111,16 @@ def main():
     text = scan('src')
     if os.path.exists(os.path.join(ROOT, 'index.html')): text |= set(open(os.path.join(ROOT, 'index.html'), encoding='utf8').read())
     text = {c for c in text if unicodedata.category(c)[0] != 'C'}
-    G = groups(); base = ascii_ | punct; G['core'] |= base; G['_all'] = text; faces, info = [], {}
-    split(wk, text | gb1() | base, 'kai', G, faces, info)
+    G = groups(); base = ascii_ | punct; G['core'] |= base; G['_all'] = text; faces, info = [], {}; pool = ProcessPoolExecutor(3)
+    split(wk, text | gb1() | base, 'kai', G, faces, info, pool)
     brush = os.path.join(FS, 'ma-shan-zheng/files/ma-shan-zheng-chinese-simplified-400-normal.woff2')
     cursive = os.path.join(FS, 'zhi-mang-xing/files/zhi-mang-xing-chinese-simplified-400-normal.woff2')
     # 书法体：玩家自取的名字也会用到，附带常见姓名用字
     names = set('赵钱孙李周吴郑王冯陈褚卫蒋沈韩杨朱秦尤许何吕施张孔曹严华金魏陶姜戚谢邹喻柏水窦章云苏潘葛奚范彭郎鲁韦昌马苗凤花方俞任袁柳酆鲍史唐费廉岑薛雷贺倪汤滕殷罗毕郝邬安常乐于时傅皮卞齐康伍余元卜顾孟平黄和穆萧尹姚邵湛汪祁毛禹狄米贝明臧计伏成戴谈宋茅庞熊纪舒屈项祝董梁杜阮蓝闵席季麻强贾路娄危江童颜郭梅盛林刁钟徐邱骆高夏蔡田樊胡凌霍虞万支柯卢莫经房裘解应宗丁宣邓郁单洪包诸左石崔吉龚程邢裴陆荣翁荀羊甄曲封储靳井段富巫乌焦巴弓山谷车侯全班仰秋仲伊宫宁仇甘武符刘景束龙叶司白怀蒲从鄂索籍赖卓池乔胥双闻党翟谭申桑桂牛寿通边扈燕浦尚农温别庄晏柴阎连习艾鱼容向古易廖居衡步都耿满匡国文寇广东欧利师巩聂关小晓月雨雪明子一二三四五六七八九十之初思远清风静安宁若言心诗诺然天宇浩博欣怡佳美丽慧敏志强建国伟芳娜秀英玉兰')
     shown = display_text()
-    split(brush, cjk(shown) | base | names, 'brush', G, faces, info)
+    split(brush, cjk(shown) | base | names, 'brush', G, faces, info, pool)
     # 草书只用在大标题、诗句：开场只带标题与序章的字
-    C = dict(G); C['core'] = base | set('梦回大唐') | S('books/tang/chapters/ch0.js', 'books/tang/cinema/c0_open.js'); split(cursive, cjk(shown) | base | names, 'cursive', C, faces, info)
+    C = dict(G); C['core'] = base | set('梦回大唐') | S('books/tang/chapters/ch0.js', 'books/tang/cinema/c0_open.js', 'books/tang/scenes/studio.js'); split(cursive, cjk(shown) | base | names, 'cursive', C, faces, info, pool)
     write(brush, set('梦回大唐研墨铺纸落笔设色成了一二三四五六七八九　'), 'boot.woff2') # 直接内嵌进首页的十几个字
     for n, f in (('EOT Garamond', 'garamond'), ('EOT GaramondI', 'garamond-i'), ('EOT GaramondSB', 'garamond-sb')): faces.append((n, f, None))
     with open(os.path.join(ROOT, 'src/ui/fontdata.js'), 'w', encoding='utf8') as h:

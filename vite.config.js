@@ -8,7 +8,7 @@ const walk = (d, r = '') => fs.readdirSync(path.join(d, r), { withFileTypes: tru
 const hash = (b) => crypto.createHash('sha256').update(b).digest('base64url').replace(/[-_]/g, 'x').slice(0, 8);
 function assets(artifact) {
   let build = false, out, files = [], map = null; // files: [路径, 输出名, 内容]
-  const load = () => { files = walk(PUB).filter((f) => !SKIP.test(f)).sort().map((f) => { let b = fs.readFileSync(path.join(PUB, f)), n = f; if (f.endsWith('.glb')) { if (artifact) { b = Buffer.from(JSON.stringify(b.toString('base64'))); n = f.replace(/glb$/, 'json'); } else { b = zlib.gzipSync(b, { level: 9 }); b[9] = 255; n = f.replace(/glb$/, 'bin'); } } if (!artifact && !/LICENSE/.test(f)) n = n.replace(/(\.\w+)$/, `.${hash(b)}$1`); return [f, n, b]; }); map = artifact ? null : Object.fromEntries(files.map(([f, n]) => [f, n])); };
+  const load = () => { for (const [, f] of fs.readFileSync('src/ui/fontdata.js', 'utf8').matchAll(/\['EOT \w+', '([\w-]+)'/g)) if (!fs.existsSync(`${PUB}/fonts/${f}.woff2`)) throw new Error('缺字体切片 ' + f + '：重跑 python tools/fonts.py'); files = walk(PUB).filter((f) => !SKIP.test(f)).sort().map((f) => { let b = fs.readFileSync(path.join(PUB, f)), n = f; if (f.endsWith('.glb')) { if (artifact) { b = Buffer.from(JSON.stringify(b.toString('base64'))); n = f.replace(/glb$/, 'json'); } else { b = zlib.gzipSync(b, { level: 9 }); b[9] = 255; n = f.replace(/glb$/, 'bin'); } } if (!artifact && !/LICENSE/.test(f)) n = n.replace(/(\.\w+)$/, `.${hash(b)}$1`); return [f, n, b]; }); map = artifact ? null : Object.fromEntries(files.map(([f, n]) => [f, n])); };
   const url = (f) => './assets/' + (map?.[f] || f);
   return { name: 'eot-assets', config: (_, { command }) => command === 'build' ? { publicDir: false } : {}, configResolved(c) { build = c.command === 'build'; out = path.resolve(c.root, c.build.outDir); }, buildStart() { if (build) load(); },
     resolveId: (id) => id === 'virtual:assets' ? '\0assets' : null, load: (id) => id === '\0assets' ? 'export default ' + JSON.stringify(build ? map : null) : null,
@@ -20,7 +20,8 @@ function assets(artifact) {
       if (scene) L.push(...new Set([scene.fileName, ...scene.imports])); const js = L.filter((x) => typeof x === 'string' && !x.startsWith('<')), tag = L.filter((x) => x.startsWith?.('<'));
       const have = (f) => html.includes(f); for (const f of js) if (!have(f)) tag.push(`<link rel="modulepreload" crossorigin href="./${f}">`);
       for (const m of ['anims_human', 'libai_young']) tag.push(`<link rel="preload" as="fetch" fetchpriority="low" crossorigin="anonymous" href="${artifact ? `./assets/models/${m}.${ext}` : url(`models/${m}.glb`)}">`);
-      return html.replace('<!--preload-->', tag.join('\n')); } },
+      // 样式表放到画的后面：它不来，墨痕和书名也能先画出来
+      const css = html.match(/<link rel="stylesheet"[^>]*>/g) || []; for (const c of css) html = html.replace(c, ''); html = html.replace('<noscript>', css.join('') + '<noscript>'); return html.replace('<!--preload-->', tag.join('\n')); } },
     closeBundle() { if (!build || !fs.existsSync(out)) return; for (const [, n, b] of files) { const p = path.join(out, 'assets', n); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, b); } if (!artifact) fs.copyFileSync('deploy/_headers', path.join(out, '_headers')); } };
 }
 export default defineConfig(({ mode }) => { const artifact = mode === 'artifact', h = artifact ? '' : '-[hash]'; return {

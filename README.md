@@ -12,7 +12,7 @@
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm run build      # 产物在 dist/，任何静态服务器都能放，也能放在子路径下
+npm run build      # 产物在 dist/，任何静态服务器都能放，也能放在子路径下；上线见 docs/DEPLOY.md
 ```
 
 需要支持 WebGL2 的浏览器。直接双击 `dist/index.html` 不行（浏览器禁止 file:// 加载模块），用 `npx vite preview` 或任意静态服务器。

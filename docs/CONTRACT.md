@@ -36,8 +36,8 @@
 
 ## 章节定义 chapters/chN.js（与 chN.story 同名配套）
 ```js
-import story from './ch1.story?raw';
-export default { id:'ch1', no:'第一章', title:'银河', sub:'开元十三年 · 秋 · 庐山', scene:'lushan', variant:null, spawn:'start', time:'day', weather:'none', music:'lushan', battery:61, story, start:'ch1_start',
+// 剧本 chN.story 按同名自动懒加载，不用 import
+export default { id:'ch1', no:'第一章', title:'银河', sub:'开元十三年 · 秋 · 庐山', scene:'lushan', variant:null, spawn:'start', time:'day', weather:'none', music:'lushan', battery:61, start:'ch1_start',
  paint:'blank'|'full',            // 开场世界是否未着色
  actors:[{id:'libai',name:'李白',model:'libai_young',at:'pool',pose:'sit',if:'!flag.x',talk:'ch1_libai',wander:0}],  // if 不满足时不在场；同一 id 可多条，取第一条满足者
  hotspots:[{id:'bridge',at:'gully',r:3,label:'断桥',node:'ch1_bridge',if:'!flag.gully',auto:false,once:false}],

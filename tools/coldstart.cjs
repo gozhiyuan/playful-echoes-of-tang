@@ -1,9 +1,10 @@
-// 冷启动测量：node tools/coldstart.cjs <url> [none|4g|slow4g|3g] [--mobile] [--shots 前缀] [--repeat]
+// 冷启动测量：node tools/coldstart.cjs <url> [none|4g|slow4g|3g] [--mobile] [--shots 前缀] [--repeat] [--saver 省流量：不预取]
 // 记录：首屏、标题可点、修复室可走动（剧情开场自动快进），以及到每一步为止真正走网络的字节数
 const { chromium } = require('playwright'); const A = process.argv.slice(2), [url, prof = 'none'] = A, mobile = A.includes('--mobile'), shots = A.includes('--shots') ? A[A.indexOf('--shots') + 1] : null;
 const NET = { none: null, '4g': [9e6 * .9, 165], slow4g: [1.6e6 * .9, 562.5 * .4], '3g': [.7e6, 400] };
 (async () => { const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); try {
   const c = await b.newContext(mobile ? { viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true } : { viewport: { width: 960, height: 540 } });
+  if (A.includes('--saver')) await c.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true, effectiveType: '4g', downlink: 9 } }));
   const run = async (tag) => { const p = await c.newPage(), s = await c.newCDPSession(p); await s.send('Network.enable'); if (NET[prof]) await s.send('Network.emulateNetworkConditions', { offline: false, downloadThroughput: NET[prof][0] / 8, uploadThroughput: 1e5, latency: NET[prof][1] });
     const R = new Map(); let sum = 0, n = 0, last = 0; const t0 = Date.now(), T = () => (Date.now() - t0) / 1000, L = []; s.on('Network.requestWillBeSent', (e) => R.set(e.requestId, { u: e.request.url, t: T() })); s.on('Network.loadingFinished', (e) => { const x = R.get(e.requestId); if (!x || !/^http/.test(x.u) || !e.encodedDataLength) return; sum += e.encodedDataLength; n++; last = T(); L.push([e.encodedDataLength, x.u.replace(/^https?:\/\/[^/]+\//, ''), x.t, last]); });
     p.on('pageerror', (e) => console.log('ERR', e.message)); p.on('console', (m) => m.type() === 'error' && console.log('console', m.text().slice(0, 200)));
