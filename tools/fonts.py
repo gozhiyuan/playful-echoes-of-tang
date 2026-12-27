@@ -87,7 +87,7 @@ def split(src, chars, key, G, faces, info, pool):
 def display_text():
     # 书法体只收“会以书法显示”的字：UI 全文、books/*.js 里的短字符串（标题、名字、意象、诗句）、剧本说话人
     import re
-    t = scan('src/ui') | lits(os.path.join(ROOT, 'src/duel/lines_more.js'))
+    t = scan('src/ui') | lits(os.path.join(ROOT, 'src/duel/lines_more.js')) | lits(os.path.join(ROOT, 'src/duel/theme.js'))
     for r, _, fs in os.walk(os.path.join(ROOT, 'src')):
         for f in fs:
             p = os.path.join(r, f)

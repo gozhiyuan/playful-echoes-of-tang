@@ -4,7 +4,7 @@
 html,body{margin:0;height:100%;overflow:hidden;background:#56636a}#r{position:absolute;inset:0;background:linear-gradient(#8da0a4,#c9b48f 55%,#4a4034)}
 #menu{position:absolute;inset:0;display:flex;flex-wrap:wrap;gap:12px;align-content:center;justify-content:center;font-family:'EOT Kai'}#menu button{font:22px 'EOT Kai';padding:12px 22px}</style>
 <div id="r"></div><div id="menu"></div><script type="module">
-import {startDuel,OPPONENTS} from '/src/duel/index.js'; import {CARDS} from '/src/duel/rules.js';
+import {startDuel,OPPONENTS} from '/src/duel/index.js'; import {CARDS} from '/src/duel/rules.js'; import {register,fontSlices} from '/src/engine/fonts.js'; import '/src/ui/ui.css'; register(); await fontSlices('core','c1','c2','c3','c4','more');
 const q=new URLSearchParams(location.search), CH={tutorial:0,woodcutter:1,hezhizhang:2,huji:2,wangwei:3,peidi:3,libai:4,dufu:5,finale:7};
 const go=async id=>{menu.style.display='none';const ch=+(q.get('ch')??CH[id]);const images=ch?Object.keys(CARDS).filter(k=>CARDS[k].ch<=ch&&(q.has('hidden')||!CARDS[k].hidden)):['gudeng','hujiu','ziyan'];
  const game={state:{player:{name:q.get('name')||'贾淳'},heart:{hao:1+ch,qing:1+ch,jing:1+ch,qi:1+ch},images,chapter:'ch'+ch,myPoems:[]}};window.__game=game;window.__ready=1;

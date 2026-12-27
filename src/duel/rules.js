@@ -124,6 +124,8 @@ export function evalLine(side, id, rule = {}) {
   const lines = [...L, {id,cat,mood}], ids = lines.map(l=>l.id), done = side.combos || new Set, combos = [];
   for (const k in COMBOS) { const cb = COMBOS[k]; if (done.has(k) || combos.some(x=>COMBOS[x].over===k)) continue; if (cb.t({lines,ids,last:id})) combos.push(k); }
   for (const k of combos) { add('combo:'+k, COMBOS[k].name, COMBOS[k].ink, COMBOS[k].mom); linked = true; }
+  // 立意：这一句的情落在题上；末句收得住，便是题眼
+  if (side.theme) { const on = lines.filter(l => side.theme.moods.includes(l.mood)).length; if (side.theme.moods.includes(mood)) add('theme', pos===3&&on>=3?'题眼':'切题', pos===3&&on>=3?4:2, pos===3&&on>=3?.5:0); }
   // 牌的脾气
   if (c.ab==='shouye' && pos===3) add('ab','守夜',0,.5);
   if (c.ab==='fuyao' && pos>=2) add('ab','扶摇',8,0);
