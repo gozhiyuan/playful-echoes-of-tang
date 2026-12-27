@@ -631,6 +631,7 @@
 @wait 450
 @prop jug to libai/R 260 arc=.03 &
 @item wine -1
+@cam libai~me mid
 李白|laugh: 好人！
 我: 她还说，再不给钱，就上来拿你的剑。
 @cam libai~me mid
