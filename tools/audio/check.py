@@ -12,6 +12,6 @@ tot=0;N=0
 for i in M['cine']:
     x=dec(M['cine'][i]['file'],24000);J=json.load(open(f'{PUB}/cine/{i}.json'));assert abs(len(x)/24000-J['duration'])<.1
     for l in J['lines']:
-        h=asr.hear(x[int((l['start']-.1)*24000):int((l['end']+.15)*24000)].astype(float));e=asr.perr(T[i][l['i']],P[i][l['i']],h);tot+=e;N+=len(T[i][l['i']])
-        if e>1:print(i,l['i'],T[i][l['i']],'heard',h)
+        h=asr.hear(x[int((l['start']-.1)*24000):int((l['end']+.15)*24000)].astype(float));e=asr.perr(T[i.replace('x_','')][l['i']],P[i.replace('x_','')][l['i']],h);tot+=e;N+=len(T[i.replace('x_','')][l['i']])
+        if e>1:print(i,l['i'],T[i.replace('x_','')][l['i']],'heard',h)
 print('syllable errors in final mixes %d/%d'%(tot,N))

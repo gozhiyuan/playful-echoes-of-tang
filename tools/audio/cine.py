@@ -321,7 +321,7 @@ def x_weicheng():
 ALL=dict(c0_open=c0_open,c1_lushan=c1_lushan,c2_yuexia=c2_yuexia,c3_luzhai=c3_luzhai,c4_jiangjinjiu=c4_jiangjinjiu,c5_chunwang=c5_chunwang,c6_baidi=c6_baidi,c7_wenyue=c7_wenyue,x_huixiang=x_huixiang,x_weicheng=x_weicheng)
 ARC=dict(c1_lushan=[(0,0),(28.6,0),(28.7,3),(48,2)],c4_jiangjinjiu=[(0,0),(24,-1),(25,-4.5),(47,-3),(61,-1.5),(76,0),(100,0),(105,3.5),(108.5,4),(109,2),(125,2)],c6_baidi=[(0,0),(24.5,0),(24.6,3),(42,2)],c7_wenyue=[(0,-1),(58,-1),(72,0),(91,1),(91.6,4),(112,3)])   # dB on everything but the voice
 def build(i):
-    m,_=ALL[i]();target=-16.;n=int(m.dur*SR);x=m.render(duckdb=6.5,arc=ARC.get(i));x=master(glue(fade(x[:n],.02,1.6)),target)
+    m,_=ALL[i]();target=-16.;n=int(m.dur*SR);x=m.render(duckdb=6.5,arc=ARC.get(i));x=master(glue(fade(x[:n],.02,1.6)),target,.70 if i=='c0_open' else .80)
     if '--check' not in sys.argv:
         mp3(master(glue(fade(m.bed[:n],.02,1.6)),target),f'{PUB}/cine/{i}_b.mp3','96k')           # 无人声的底
         if m.lines:mp3(master(m.vox[:n]*3,-19.),f'{PUB}/cine/{i}_v.mp3','56k',True,24000)          # 只有人声（带房间）

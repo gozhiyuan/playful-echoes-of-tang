@@ -13,3 +13,10 @@ S.titleCard()（默认在片头画面角落竖排题目+作者，自动）、S.s
 预览：`node tools/shot.cjs "http://localhost:5173/tools/cine.html?id=c1_lushan&t=31" out.png --wait 100`；接触表：`node tools/sheet.cjs c1_lushan 12 out.png`（均匀取12帧拼图）。
 音轨与时间轴：public/assets/audio/cine/<id>.json/.mp3（音频组产出；没有时 Stage 用 poems.js 自动生成临时时间轴）。
 性能：手机实时能跑：≤120 draw call、≤400k 三角、单层全屏特效；体积感用面片与噪声，不做 raymarch 重循环。
+
+## 影片工作室与离线导出
+- 游戏内：诗卷 / 诗影 → 影片工作室（`src/studio/`）。剪辑 `plan.js`、混音 `mix.js`、字卡 `cards.js`、文案 `scripts.js`。离线脚本用的是同一套。
+- 离线：`node tools/render.cjs <id> out.mp4 --mode poem|explain|trailer --aspect 16:9|9:16 --subs both|zh|en|py|none --lang zh|en|none --size 1 --res 720|1080|2160 [--from 秒 --to 秒] [--srt]`
+- 看片：`MODE=trailer ASPECT=9:16 TS=1,4,9 node tools/sheet.cjs <id> 3 out.png`
+- 新加一部：`cinema/<id>.js` + `poems.js`（`cine:'<id>'`）+ `tools/audio/cine.py` 的 `ALL`；讲解与预告要在 `scripts.js` 写一段，再跑 `explain.py <id>` 与 `explain.py --verse`，最后 `pinyin.py`、`manifest.py`。
+- 声音：整片 −16 LUFS 左右，真峰值 ≤ −1 dB。

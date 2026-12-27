@@ -372,6 +372,16 @@
    "file": "audio/cine/c7_wenyue.mp3",
    "dur": 112,
    "timeline": "audio/cine/c7_wenyue.json"
+  },
+  "x_huixiang": {
+   "file": "audio/cine/x_huixiang.mp3",
+   "dur": 45,
+   "timeline": "audio/cine/x_huixiang.json"
+  },
+  "x_weicheng": {
+   "file": "audio/cine/x_weicheng.mp3",
+   "dur": 48,
+   "timeline": "audio/cine/x_weicheng.json"
   }
  },
  "voice": {
