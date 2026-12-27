@@ -16,7 +16,9 @@ void main(){float al=0.;float n=texture2D(uNoise,vWP.xz*.045).r-.5,n1=texture2D(
   float dry=smoothstep(.12,.45,n1+.25-.05*k);float br=mix(1.,smoothstep(.5,.56,texture2D(uNoise,vec2(an*1.7+q.w*3.,k*.13+q.w)).r),step(.5,q.w));
   al=max(al,(ln*dry+wash)*p.w*pow(.80,k)*br*(1.-.35*step(.5,q.w)));}
  float r=distance(vWP.xz,uO);al*=smoothstep(uR,uR*.62,r)*(.8+.35*n2);al*=mix(1.,smoothstep(.6,2.2,r),.6);gl_FragColor=vec4(uC,clamp(al*uL,0.,.9));}`;
+import { briefing, key, phone } from './_trial.js';
 export default async function run(ctx) {
+  await briefing(ctx, 'echo_seek', { rule: '裴迪躲在山里喊你。<b style="color:#a83a2a;font-weight:400">站住不动</b>，看墨纹从哪边推过来，再往那边走。找到他三回。', keys: `<span>${key('松手', 'hold')}<br>站住：听</span><span>${key('W')}${key('A', 'b')}${key('S', 'c')}${key('D')}<br>朝墨纹来的方向走</span>`, touch: `${phone([25, 62, 'drag'], [76, 36, 'drag d2'])}<span style="text-align:left">松手：站住听<br>左边：走　右边：转头</span>` });
   const { game, world: w, player, ui, input } = ctx, L = new Layer(ctx, true), snd = new Snd(ctx), me = player.actor, post = game.post?.u, cam = w.cam;
   const srcs = ['peidi1', 'peidi2', 'peidi3'].map((n) => ({ n, ...w.P(n) })), fakesAt = ['exit', 'lake', 'pine'].filter((n) => w.points[n]).map((n) => ({ n, x: w.points[n].x, z: w.points[n].z, off: 0 }));
   const dist0 = cam.dist; let fade = null, leaf = 0, idx = 0, phase = 'seek', tm = 0, callT = 1.2, callI = 0, listen = 0, stillT = 0, best = 1e9, bestT = 0, helped = 0, timers = [], done, runner = null, fakeN = 0, taught = 0, D = 99, gT = 0; const end = new Promise((r) => { done = r; }); const sleep = (s) => new Promise((r) => timers.push({ t: s, r }));
@@ -62,5 +64,5 @@ export default async function run(ctx) {
   };
   game.__echo = { get idx() { return idx; }, get D() { return D; }, get phase() { return phase; }, srcs, L, fakesAt, get listen() { return listen; } }; const off = ctx.tick(step); guide(); L.tip('走动时听不清。站住', 4); void input;
   let r; try { r = await end; } finally { off(); player.lock(false); L.dispose(); pose.off(); w.scene.remove(gr); gm.dispose(); if (runner) w.remove('echo_peidi'); G.uFog.value.copy(F0); G.uMist.value.copy(M0); G.uSkyTop.value.copy(T0); G.uSkyLow.value.copy(W0); if (post) { post.uLine.value = line0; post.uVig.value = vig0; post.uBloom.value = bl0; } cam.fov = 46; cam.dist = dist0; still.hold = null; if (!game.persist) G.uPaint.value = paint0; delete game.__echo; }
-  return r;
+  return { result: typeof r === 'string' ? r : 'win', stars: tm <= 120 && !fakeN ? 3 : tm <= 180 ? 2 : 1, score: Math.round(tm), detail: [['用时', Math.round(tm) + '秒'], ['被回声骗了', fakeN + '回']] };
 }

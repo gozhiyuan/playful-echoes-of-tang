@@ -2,7 +2,9 @@
 import { stealth, puppet, clamp, smooth, THREE, N } from './_stealth.js';
 const ink = () => N.solidMat({ side: THREE.DoubleSide, line: .2 });
 const crowGeo = () => { const c = '#262320', b = N.merge([N.ball(.1, { color: c, scale: [.8, .85, 1.7] }, 1), N.ball(.06, { color: c, pos: [0, .07, .17] }, 1), N.cyl(.0, .022, .09, { color: '#4a453e', pos: [0, .065, .26], rot: [1.57, 0, 0] }, 5), N.box(.09, .012, .16, { color: c, pos: [0, .0, -.2], rot: [.2, 0, 0] })]); const w = new THREE.BufferGeometry(); w.setAttribute('position', new THREE.BufferAttribute(new Float32Array([0, 0, .09, 0, 0, -.1, .22, .02, .07, 0, 0, -.1, .22, 0, -.13, .22, .02, .07, .22, .02, .07, .22, 0, -.13, .46, 0, -.1]), 3)); w.computeVertexNormals(); return [b, N.merge([N.part(w, { color: c })])]; };
+import { briefing, key, phone } from './_trial.js';
 export default async function run(ctx) {
+  await briefing(ctx, 'stealth_ruin', { rule: '绕过巡街的叛军，走到坊墙根，取杜甫的家书。<br><small style="letter-spacing:0;color:#4b4139;font-size:.82em">蹲在荒草里，他们看不见你。扔石子，他们会去看。别惊了乌鸦。</small>', keys: `<span>${key('W')}${key('A', 'b')}${key('S', 'c')}${key('D')}<br>走，脚步没声</span><span>${key('Shift', 'hold')}<br>跑，有声</span><span>${key('空格', 'c')}<br>扔石子`, touch: `${phone([25, 62, 'drag'], [76, 36, 'drag d2'])}<span style="text-align:left">左边：走，推到底是跑<br>右边：转头看</span>` });
   const { game, world: w, player, ui, input } = ctx, me = player.actor; let S, off1, stones = 5, cool = 0, ston = [], flocks = [], pipE, crouch, geo, mat, told = 0, chT = 14;
   const LOW = { hips: [.5, 0, 0], spine: [.35, 0, 0], chest: [.2, 0, 0], neck: [-.4, 0, 0], head: [-.4, 0, 0], thigh_L: [-1.75, 0, .1], thigh_R: [-1.35, 0, -.1], shin_L: [1.7, 0, 0], shin_R: [1.9, 0, 0], foot_L: [.0, 0, 0], foot_R: [.5, 0, 0], upperarm_L: [-.6, 0, -.5], upperarm_R: [-.6, 0, .5], skirt_F: [-1.1, 0, 0], skirt2_F: [1.2, 0, 0], skirt_B: [-.1, 0, 0] };
   const pipes = () => [...pipE.children].forEach((e, i) => e.classList.toggle('off', i >= stones));
@@ -12,7 +14,7 @@ export default async function run(ctx) {
     const m = N.mesh(N.rock(3, { top: '#8a857a', mid: '#8a857a', base: '#77726a', detail: 1 }), N.sharedMat(), { scale: .09 }); w.add(m); ston.push({ m, t: 0, T: .75, x0: me.pos.x, y0: me.pos.y + (S.hidden ? .8 : 1.5), z0: me.pos.z, tx, tz, y1: w.heightAt(tx, tz) }); me.targetYaw = Math.atan2(tx - me.pos.x, tz - me.pos.z); ctx.audio.sfx('page', .4, .8); };
   const fly = (f, why) => { if (f.up) return; f.up = 1; f.t = 0; S.snd.flutter(1); S.snd.caw(.9); f.b.forEach((b) => { b.v.set((Math.random() - .5) * 3 + (f.x - me.pos.x) * .25, 2.6 + Math.random() * 2, (Math.random() - .5) * 3 + (f.z - me.pos.z) * .25); }); S.noise(f.x, f.z, 17, { src: why === 'stone' ? 'stone' : 'crow' }); if (why !== 'stone' && !told) { told = 1; S.sleep(.8).then(() => S.bark(me, '（鸦。它们比哨子还灵。）', 2000, 'think')); } };
   const dressed = (g) => { void g; };
-  return stealth(ctx, {
+  const r = await stealth(ctx, {
     key: 'ruin', night: false, model: 'soldier_rebel', start: null, goal: 'letter', text: '贴着荒草走，去坊墙根取信', range: 10, half: .54, keen: 1.05, walk: 1.95, run: 4.4, runNoise: 8, step: 'step_grass', goalR: 2.4, pitch: .56,
     before: async (L, a) => { let t = 0; const f = ctx.tick((dt) => { t += dt; L.update(dt); }); L.say('me', '（正面三个。绕回去，从北边贴着草过来。）', { at: a, ms: 2600, kind: 'think' }); while (t < 2.4) await ctx.wait(100); f(); },
     setup: async (s) => { S = s; crouch = puppet(me, LOW, 0); crouch.after = () => { if (crouch.k > .02) me.root.position.y = -.42 * crouch.k; else me.root.position.y = 0; }; off1 = input.on('interact', throwIt); const h = s.L.add('md-hud'); pipE = document.createElement('div'); pipE.className = 'md-pips stone'; pipE.append(...Array.from({ length: 5 }, () => document.createElement('i'))); h.append(pipE); h.offsetWidth; h.classList.add('in');
@@ -33,4 +35,5 @@ export default async function run(ctx) {
     onWin: async (s) => { me.play('idle'); me.moving = false; ui.interact?.(null); await s.sleep(.9); },
     cleanup: () => { off1?.(); ui.interact?.(null); crouch.off(); if (me.root) me.root.position.y = 0; ston.forEach((o) => w.scene.remove(o.m)); for (const f of flocks) for (const b of f.b) w.scene.remove(b.g); dressed(); void clamp; void game; },
   });
+  return { result: r, stars: S.caught >= 3 ? 1 : S.caught ? S.caught > 1 ? 1 : 2 : 3, score: Math.round(S.t), detail: [['被撞见', S.caught + '回'], ['用时', Math.round(S.t) + '秒']] };
 }

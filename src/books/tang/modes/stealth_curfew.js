@@ -21,7 +21,9 @@ const G_ = {
   ],
   caught: ['站住！', '又是你们？！', '站——住——！'],
 };
+import { briefing, key, phone } from './_trial.js';
 export default async function run(ctx) {
+  await briefing(ctx, 'stealth_curfew', { dark: true, rule: '三更鼓一响就是<b style="color:#a83a2a;font-weight:400">宵禁</b>：街上不许有人。背着李白，躲开武侯的灯，回坊里去。<br><small style="letter-spacing:0;color:#4b4139;font-size:.82em">鼓声一阵一阵：鼓响时脚步听不见，趁那会儿跑。墨影里能藏人。</small>', keys: `<span>${key('W')}${key('A', 'b')}${key('S', 'c')}${key('D')}<br>走，脚步没声</span><span>${key('Shift', 'hold')}<br>跑，有声</span>`, touch: `${phone([25, 62, 'drag'], [76, 36, 'drag d2'])}<span style="text-align:left">左边：走，推到底是跑<br>右边：转头看</span>` });
   const { game, world: w, player, ui, input } = ctx, cs = getComputedStyle; void cs;
   let li = w.actors.get('libai'); const mine = !li; if (!li) li = await w.spawn('libai', 'libai_mid', { x: player.pos.x + 1, z: player.pos.z, yaw: 0 }); li.stop(); li.g.visible = true; li.scripted = true; li.play('idle'); li.basePose = 'idle';
   const D = Object.fromEntries(['tele', 'mm', 'after', 'stop', 'moon', 'moon2', 'leanL', 'leanR', 'hide', 'roll', 'run'].map((k) => [k, deck(LI[k])])), DG = Object.fromEntries(['notice', 'hear', 'run', 'nothing', 'chat'].map((k) => [k, deck(G_[k])]));
@@ -70,5 +72,5 @@ export default async function run(ctx) {
     cleanup: () => { off1?.(); label(null); pL.off(); pM.off(); li.g.rotation.set(0, li.yaw, 0); li.pos.y = w.heightAt(li.pos.x, li.pos.z); li.setPose('idle'); if (mine) w.remove('libai'); },
   });
   function hit() { wid.classList.remove('hit'); wid.offsetWidth; wid.classList.add('hit'); }
-  return r;
+  return { result: r, stars: S.caught >= 3 ? 1 : S.caught ? S.caught > 1 ? 1 : 2 : 3, score: Math.round(S.t), detail: [['被撞见', S.caught + '回'], ['用时', Math.round(S.t) + '秒']] };
 }

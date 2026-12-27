@@ -92,6 +92,10 @@ const _v = new THREE.Vector3();
 export async function trial(ctx, o, body) {
   const T = new Trial(ctx, o), g = ctx.game; let clean; try { clean = await body(T); const r = await T.over; const { result = r.stars > 0 ? 'win' : 'lose', stars = 0, score, detail = [] } = r; return r.quit ? { result: 'lose' } : { result, stars, score, detail }; } catch (e) { console.error('trial', o.id, e); return { result: 'win' }; } finally { try { await T.exit?.(); } catch (e) { console.error(e); } T.dispose(); try { clean?.(); } catch (e) { console.error(e); } if (g.post?.u.uFade.value.w > 0) g.fade('clear', 700); }
 }
+/** 只出一张开场卡（老关卡用）：讲清楚目标与按法，按键／点按钮后继续 */
+export async function briefing(ctx, id, o) {
+  if (ctx.game.fast) return; const T = new Trial(ctx, { id, goal: '', ...o }); T.top.style.display = T.q.style.display = 'none'; try { if (ctx.game.post?.u.uFade.value.w > 0) await ctx.game.fade('clear', 300); await T.intro({ count: false }); } finally { T.dispose(); }
+}
 /** 五声音阶拨弦，用于连击音高 */
 export const pluck = (snd, n, v = .28, at = 0) => { const S = [0, 2, 4, 7, 9], f = 293.7 * 2 ** ((S[((n % 5) + 5) % 5] + 12 * Math.floor(n / 5)) / 12); snd.tone(f, f * .998, .7, v, 'triangle', at, .004); snd.tone(f * 2, f * 2, .28, v * .35, 'sine', at, .003); snd.hiss(f * 3, 2, .025, v * .4, at); };
 export const disposeTree = (root) => { root.traverse((o) => { if (o.isMesh || o.isPoints) { o.geometry?.dispose(); } }); root.removeFromParent(); };

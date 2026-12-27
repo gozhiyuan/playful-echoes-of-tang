@@ -5,6 +5,7 @@ import { CARDS, MOODS, CATS, POS, COMBOS, ABILITIES, DRUNK_NAME, DuelCore, fillD
 import { OPPONENTS } from './opponents.js';
 import { lineFor, SLEEP, BLANK, FINALE } from './lines.js';
 import { FX, Cup, Pluck } from './fx.js';
+import { ALLUSION, NOTE, STAKE, BARK } from './allusions.js';
 
 const el = (cls, html = '', tag = 'div') => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
@@ -44,7 +45,7 @@ class Duel {
       <div class="dl-prev"></div><div class="dl-hand" role="group" aria-label="手牌"></div>
       <div class="dl-ctl"><button class="dl-blank" hidden>留白</button><button class="dl-wine" aria-label="饮酒"><canvas></canvas><span></span></button><button class="dl-go" disabled>落笔</button></div>
       <div class="dl-bubble" aria-live="polite"></div></div>
-      <div class="dl-no no"></div><div class="dl-corner"><button data-a="help" aria-label="规矩">？</button><button data-a="quit" aria-label="搁笔认输">罢</button></div><canvas class="dl-fx"></canvas>`;
+      <div class="dl-no no"></div><div class="dl-corner"><button data-a="help" aria-label="规矩">？</button><button data-a="quit" aria-label="搁笔认输">罢</button></div><div class="dl-streak"><b></b><span>连珠</span></div><canvas class="dl-fx"></canvas>`;
     const q = s => e.querySelector(s);
     Object.assign(this, { stage: q('.dl-stage'), face: q('.dl-face'), oppEl: q('.dl-opp'), hand: q('.dl-hand'), prev: q('.dl-prev'), bub: q('.dl-bubble'), wine: q('.dl-wine'), go: q('.dl-go'), blank: q('.dl-blank') });
     q('.me').textContent = this.st.player?.name || '你';
@@ -134,8 +135,11 @@ class Duel {
     const ab = CARDS[this.sel]?.ab, un = e.combos.some(k => !this.knows(k));
     const ct = o.contest === 'win' ? '<span class="dl-tag hot">夺景！他这句作废</span>' : o.contest === 'lose' ? '<span class="dl-tag bad">同景相争，不敌：减半</span>' : '';
     const tags = e.tags.map(t => this.tagHtml(t)).join('');
-    this.prev.innerHTML = `<div class="dl-eq"><span>墨</span><b class="ink">${e.ink}</b><span>× 势</span><b class="mom">${e.mom}</b><span>=</span><b class="sum">${o.you}${un ? '+' : ''}</b><span class="vs">　他 ${o.him}</span></div><div class="dl-tags">${ct}${tags}${ab && !tags.includes(ABILITIES[ab][0]) ? `<span class="dl-tag" style="background:none;opacity:.85">${ABILITIES[ab][0]}：${ABILITIES[ab][1]}</span>` : ''}${tags || ab || ct ? '' : '<span class="dl-tag">平平一句</span>'}</div>${this.stillBar()}`;
+    this.prev.innerHTML = `<div class="dl-eq"><span>墨</span><b class="ink">${e.ink}</b><span>× 势</span><b class="mom">${e.mom}</b><span>=</span><b class="sum">${o.you}${un ? '+' : ''}</b><span class="vs">　他 ${o.him}</span></div><div class="dl-tags">${ct}${tags}${ab && !tags.includes(ABILITIES[ab][0]) ? `<span class="dl-tag" style="background:none;opacity:.85">${ABILITIES[ab][0]}：${ABILITIES[ab][1]}</span>` : ''}${tags || ab || ct ? '' : '<span class="dl-tag">平平一句</span>'}</div>${this.src(this.sel)}${this.stillBar()}`;
   }
+  src(id) { const a = ALLUSION[id]; return a ? `<div class="dl-src">${CARDS[id].name}：典出${a[0]}“${a[1]}”</div>` : ''; }
+  bark(k, ms = 2600) { const L = (BARK[this.id] || {})[k]; if (!L) return; (this.bk ||= {})[k] = ((this.bk[k] ?? -1) + 1) % L.length; this.speak(L[this.bk[k]], ms); }
+  streak(n) { const e = this.el.querySelector('.dl-streak'); e.classList.toggle('on', n >= 2); if (n < 2) return; e.firstChild.textContent = '×' + n; e.classList.remove('hit'); void e.offsetWidth; e.classList.add('hit'); }
   stillBar() { return this.opp.quirk === 'silence' && !this.core.you.still ? '<div class="dl-still"><i></i></div>' : ''; }
   markHand() {
     [...this.hand.children].forEach((e, i) => { const c = this.cards[i]; if (!c) return; const p = this.core.preview(c.id), h = [];
@@ -182,11 +186,11 @@ class Duel {
     this.core = new DuelCore({ opp: o, deck: fillDeck(this.ids), heart: this.st.heart, owned: own }); if (this.opts.debug) window.__duel = this;
     let r;
     do { await this.poem(); r = await this.closePoem(); } while (!r.over);
-    await this.finish(r); return { result: r.result, poems: this.poemsOut, combos: [...this.found] };
+    await this.finish(r); return { result: r.result, poems: this.poemsOut, combos: [...this.found], stars: this.stars };
   }
   intro(own) {
     return new Promise(res => {
-      const o = this.opp, e = el('dl-intro', `<div class="pf"></div><div class="tx"><div class="ep">${o.tag}</div><h1>${o.name}</h1><div class="ru">${o.rule}</div><div class="row"><button class="dl-btn main">开席</button>${own.length > 12 ? '<button class="dl-btn ghost dk">理诗囊</button>' : ''}</div></div>`);
+      const o = this.opp, e = el('dl-intro', `<div class="pf"></div><div class="tx"><div class="ep">${o.tag}</div><h1>${o.name}</h1><div class="ru">${o.rule}</div><div class="stk">${STAKE[this.id] || ''}</div><div class="how"><span><u>★</u>写完</span><span><u>★★</u>赢他</span><span><u>★★★</u>赢他，还写出两处诗眼</span></div><div class="row"><button class="dl-btn main">开席</button>${own.length > 12 ? '<button class="dl-btn ghost dk">理诗囊</button>' : ''}</div></div>`);
       const f = this.face.cloneNode(true); e.querySelector('.pf').append(f); const src = this.face; setTimeout(() => { if (e.isConnected && src.querySelector('img') && !f.querySelector('img')) f.innerHTML = src.innerHTML; }, 500);
       this.el.append(e); this.sfx('duel_start'); this.pl.chord(0); e.querySelector('.main').onclick = () => { e.remove(); res(); }; const dk = e.querySelector('.dk'); if (dk) dk.onclick = () => this.deckUI(own);
     });
@@ -214,10 +218,10 @@ class Duel {
     if (this.opp.quirk === 'joke' && (p === 2 || (p === 0 && c.no > 1))) await this.joke();
     if (tut && p === 1) this.ensure(k => k.mood === c.you.lines[0].mood); if (tut && p === 3) this.ensure(k => k.cat === c.you.lines[0].cat);
     // 他先落笔
-    const t = c.oppTurn(), col = this.himCols[p]; col.classList.add('now'); this.renderHand(c.you.hand, this.fresh || []); this.fresh = null; this.hand.classList.add('lock');
+    const t = c.oppTurn(), col = this.himCols[p]; if (p === 3 && c.no === c.poems) { const b = Math.round(c.bar); this.toast(b < 0 ? '末一句　还差他 ' + -b : b > 0 ? '末一句　你领先 ' + b : '末一句　平'); this.bark('last'); this.pl.chord(3); await this.wait(700); } col.classList.add('now'); this.renderHand(c.you.hand, this.fresh || []); this.fresh = null; this.hand.classList.add('lock');
     if (t.drank) { this.sfx('drink'); const [x, y] = this.center(this.oppEl); this.fx.wine(x, y * .9, 14); if (Math.random() < .5) this.say('drank', 1800); if (this.id !== 'libai') this.setFace('drunk', 1500); await this.wait(260); }
-    if (t.slept) { this.setFace('drunk', 3000); this.say('slept', 2600); await this.write(col, SLEEP[p], 90); }
-    else if (t.blank) { col.querySelector('.dl-verse').innerHTML = '<i class="dl-blankdot"></i>'; this.speak('……', 1500); await this.wait(700); }
+    if (t.slept) { (this.himL ||= [])[p] = SLEEP[p]; this.setFace('drunk', 3000); this.say('slept', 2600); await this.write(col, SLEEP[p], 90); }
+    else if (t.blank) { (this.himL ||= [])[p] = '（空着）'; col.querySelector('.dl-verse').innerHTML = '<i class="dl-blankdot"></i>'; this.speak('……', 1500); await this.wait(700); }
     else { if (t.line.tags.some(x => x.id === 'surge')) this.shake(5); await this.write(col, this.himText(t.line, p), 62); }
     this.foot(col, t.line, t.line.score); col.classList.remove('now');
     if (t.line.combos.length) { const k = t.line.combos[0]; const b = el('dl-hisc', COMBOS[k].name); this.el.querySelector('.dl-scroll.him').append(b); setTimeout(() => b.remove(), 1800 * this.speed); const [x, y] = this.center(col); this.fx.gold(x, y, 14, .7, ['#cfe3ea', '#8fb3c2', '#e8c06a']); this.sfx('combo_him'); this.pl.play(2, .6); await this.wait(350); }
@@ -234,7 +238,7 @@ class Duel {
       await this.resolve(a.play, p); break;
     }
   }
-  himText(e, p) { let t = lineFor(e.id, p, this.opp.voice); if (this.usedT?.has(t) && !this.opts.sim) { const u = lineFor(e.id, p); if (!this.core.you.hand.some(c => c.id === e.id)) t = u; } (this.usedT ||= new Set).add(t); return t; }
+  himText(e, p) { let t = lineFor(e.id, p, this.opp.voice); const keep = (x) => { (this.himL ||= [])[p] = x; return x; }; if (this.usedT?.has(t) && !this.opts.sim) { const u = lineFor(e.id, p); if (!this.core.you.hand.some(c => c.id === e.id)) t = u; } (this.usedT ||= new Set).add(t); return keep(t); }
   float(i, t) { const e = el('dl-shout', t); const [x, , r] = this.center(this.hand.children[i] || this.hand); e.style.left = Math.max(10, x - 70) + 'px'; e.style.top = (r.top - this.el.getBoundingClientRect().top - 46) + 'px'; this.el.append(e); setTimeout(() => e.remove(), 2400); }
   // 落笔结算：飞牌 → 写字 → 逐条加成 → 拍板 → 人心移动
   async resolve(id, p) {
@@ -263,6 +267,7 @@ class Duel {
     if (ev.delta >= 20) { this.react('hit'); this.setFace('surprise', 1900); if (!ev.contest && Math.random() < .65) this.say('youBig'); if (this.id === 'libai') this.crowd(); } else if (ev.delta <= -16) { this.react('cheer'); this.setFace('laugh', 1900); if (!ev.contest && Math.random() < .6) this.say('hisBig'); }
     if (id === 'liubai' && Math.random() < .8) this.say('blank');
     if (ev.penalty) { await this.wait(350); this.toast(ev.penalty === 'you' ? '罚酒一杯' : '他自罚一碗'); this.say(ev.penalty === 'you' ? 'penalty' : 'himPen'); const [wx, wy] = this.center(ev.penalty === 'you' ? this.wine : this.oppEl); this.fx.wine(wx, wy, 24); this.sfx('drink'); if (ev.penalty === 'you') this.cup.set(c.you.drunk / 6, 3); await this.wait(550); }
+    { const n = c.you.streak || 0; this.streak(n); this.best = Math.max(this.best || 0, n); if (!ev.contest && !ev.penalty && id !== 'sleep' && this.id !== 'tutorial') { if (n >= 3 && n % 2) { this.bark('streak'); this.setFace('surprise', 1800); } else if (p === 1 && Math.abs(ev.bar) > c.max * .3) this.bark(ev.bar > 0 ? 'ahead' : 'lead'); } }
     await this.wait(480); this.wineUI(); this.hints();
   }
   once(k, t) { this.st.duelTips ||= {}; if (this.st.duelTips[k]) return false; this.st.duelTips[k] = 1; this.speak(t, 4200); return true; }
@@ -286,7 +291,7 @@ class Duel {
     this.cmUsed ||= new Set; const f = ok.filter(x => !this.cmUsed.has(x.t)).sort((a, b) => w(b.k) + Math.random() * 3 - w(a.k) - Math.random() * 3)[0] || ok[0]; this.cmUsed.add(f.t); return f.t;
   }
   makePoem(L, score, texts) {
-    const cards = L.map(l => l.id), lines = texts || L.map((l, i) => l.id === 'sleep' ? SLEEP[i] : l.id === 'liubai' ? BLANK : lineFor(l.id, i)); const p = { title: this.title(cards), lines, cards, score }; this.poemsOut.push(p);
+    const cards = L.map(l => l.id), lines = texts || L.map((l, i) => l.id === 'sleep' ? SLEEP[i] : l.id === 'liubai' ? BLANK : lineFor(l.id, i)); const p = { title: this.title(cards), lines, cards, score }; this.poemsOut.push(p); (this.rec ||= []).push({ p, him: (this.himL || []).slice(0, 4), hc: this.core?.him?.lines?.map((l) => l.id) || [] }); this.himL = [];
     return p;
   }
   poemSheet(p, side, btn = '续下去') {
@@ -294,18 +299,26 @@ class Duel {
     const e = el('dl-over', `<div class="sheet dl-done"><div class="top"><div class="tt">${esc(p.title)}</div><div class="vv">${p.lines.map((l, i) => `<div style="animation-delay:${(.35 + i * .42) * this.speed}s;animation-duration:${.55 * this.speed}s">${l === BLANK ? '<span style="opacity:.3">　○</span>' : l}</div>`).join('')}</div><div class="dl-seal ${s.length === 1 ? 'one' : ''}" style="animation-delay:${2.3 * this.speed}s">${s.map(c => `<span>${esc(c)}</span>`).join('')}</div></div><div class="dl-side">${side}<button class="dl-btn main">${btn}</button></div></div>`);
     this.el.append(e); this.sfx('scroll'); setTimeout(() => !this.dead && this.sfx('seal'), 2350 * this.speed); return new Promise(r => e.querySelector('.main').onclick = () => { e.remove(); r(); });
   }
+  /** 每一句是谁、凭哪张牌写下的 */
+  who(L) { return `<div class="dl-who">${L.map(([w, id], i) => `<span class="${w === '你' ? 'me' : ''}"><i>${POS[i]}</i>${w}${CARDS[id] ? ' · ' + CARDS[id].name : id === 'sleep' ? ' · 睡着写的' : id === 'liubai' ? ' · 留白' : ''}</span>`).join('')}</div>`; }
   async closePoem() {
     const c = this.core, r = c.endPoem(), L = c.you.lines, cnt = {}; L.forEach(l => l.mood && (cnt[l.mood] = (cnt[l.mood] || 0) + 1)); const mood = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0], combos = L.flatMap(l => l.combos);
     const avg = r.you / 4, cm = this.comment({ low: avg < 17, high: avg > 36, sleep: L.some(l => l.id === 'sleep'), blank: L.some(l => l.id === 'liubai'), mood, combos }); this.bub.classList.remove('on'); this.canHurry = false; await this.wait(350);
     const p = this.makePoem(L, r.you); if (r.over) { this.sfx(r.result === 'win' ? 'win' : 'lose'); if (r.result === 'win') this.fx.petals(this.el.clientWidth); }
-    await this.poemSheet(p, `<div><div class="sc">${r.you}<small>　他 ${r.him}</small></div><div class="cbs">${combos.map(k => `<span class="dl-tag eye">${COMBOS[k].name}</span>`).join('')}</div></div><div class="cm"><em>${this.opp.name}</em>${cm}</div>`); return r;
+    await this.poemSheet(p, `<div><div class="sc">${r.you}<small>　他 ${r.him}</small></div><div class="cbs">${combos.map(k => `<span class="dl-tag eye">${COMBOS[k].name}</span>`).join('')}</div></div><div class="cm"><em>${this.opp.name}</em>${cm}</div>${this.who(L.map((l) => ['你', l.id]))}`); return r;
   }
   async finish(r) {
-    const o = this.opp, w = r.result === 'win'; this.setFace(w ? 'surprise' : 'laugh'); const e = el('dl-over', `<div class="sheet dl-card-ui" style="width:min(600px,94vw);text-align:center"><h3 style="font-size:46px;color:${w ? '#a83320' : '#40505c'}">${r.ko && w ? '满座倾倒' : w ? '你胜一筹' : '他胜一筹'}</h3><p style="font-size:1.2em"><span style="color:#8a5a2a">${o.name}：</span>${w ? o.win : o.lose}</p>${this.newCombos.length ? `<p>初得诗眼　${this.newCombos.map(k => `<b style="color:#8f2a19;font-weight:400">${COMBOS[k].name}</b>`).join('　')}</p>` : ''}<p style="font-size:.9em;color:#6b5539">${this.poemsOut.length} 首诗已收入行卷</p><div class="row" style="justify-content:center"><button class="dl-btn main">收卷</button></div></div>`);
-    this.el.append(e); this.pl.chord(w ? 5 : 0); await new Promise(q => e.querySelector('.main').onclick = q); e.remove(); this.el.classList.add('out'); await this.wait(450);
+    const o = this.opp, w = r.result === 'win', eyes = this.found.size, stars = !w ? 1 : eyes >= 2 ? 3 : 2; this.stars = stars; const ds = this.st.duelStars ||= {}; ds[this.id] = Math.max(ds[this.id] || 0, stars); this.streak(0); this.setFace(w ? 'surprise' : 'laugh');
+    const nm = esc(this.st.player?.name || '你'), row = (l, id) => `<div><span>${l === BLANK ? '　○　' : l}</span>${CARDS[id] ? `<em>${CARDS[id].name}</em>` : ''}</div>`, seen = [...new Set((this.rec || []).flatMap((x) => x.p.cards))].filter((x) => ALLUSION[x]);
+    const e = el('dl-over', `<div class="sheet dl-card-ui dl-fin"><h3 class="${w ? 'w' : ''}">${r.ko && w ? '满座倾倒' : w ? '你胜一筹' : '他胜一筹'}</h3><div class="dl-stars">${[0, 1, 2].map((i) => `<i class="${i < stars ? 'on' : ''}" style="animation-delay:${(.35 + i * .28) * this.speed}s"></i>`).join('')}</div>
+      <p class="sy"><span>${o.name}：</span>${w ? o.win : o.lose}</p><p class="st">诗眼 <b>${eyes}</b>　最长连珠 <b>${this.best || 0}</b>${this.newCombos.length ? `　初得 ${this.newCombos.map(k => `<b>${COMBOS[k].name}</b>`).join('、')}` : ''}</p>
+      <div class="dl-book">${(this.rec || []).map((x, i) => `<section><h4>${NUM[i + 1] || ''}　${esc(x.p.title)}</h4><div class="two"><div class="me"><small>${nm} 写</small>${x.p.lines.map((l, k) => row(l, x.p.cards[k])).join('')}</div><div><small>${o.name} 写</small>${x.him.map((l, k) => row(l, x.hc[k])).join('')}</div></div></section>`).join('')}</div>
+      <details><summary>这几张牌，原是谁的句子？</summary>${seen.map((x) => `<p><b>${CARDS[x].name}</b>　${ALLUSION[x][0]}“${ALLUSION[x][1]}”。${ALLUSION[x][2]}</p>`).join('')}</details>
+      <p class="nt">${NOTE}</p><div class="row" style="justify-content:center"><button class="dl-btn main">收进行卷</button></div></div>`);
+    this.el.append(e); this.pl.chord(w ? 5 : 0); for (let i = 0; i < stars; i++) setTimeout(() => !this.dead && this.pl.play(i * 2 + 2, .7), (380 + i * 280) * this.speed); await new Promise(q => e.querySelector('.main').onclick = q); e.remove(); this.el.classList.add('out'); await this.wait(450);
   }
   help() {
-    if (this.el.querySelector('.dl-over')) return; const e = el('dl-over', `<div class="sheet dl-card-ui"><h3>席上规矩</h3><p>他写一句，你接一句。每句 <b>墨 × 势</b>，谁高，人心就往谁那边走。</p><dl><dt>承 · 气脉</dt><dd>与起句同情（同色），势 +1</dd><dt>转 · 奇峰</dt><dd>换一种情，势 +1</dd><dt>合 · 回响</dt><dd>与起句同景，势 +1.5</dd><dt>对仗</dt><dd>相邻两句同景异情，墨 +5</dd><dt>夺景</dt><dd>与他同写一景，高者夺，低者减半</dd><dt>连珠</dt><dd>句句有名目，墨越滚越多</dd><dt>酒</dt><dd>换整手牌，此句势 +½。越醉越敢写，也越容易倒</dd></dl><p>诗眼（${this.st.combos.length} / ${Object.keys(COMBOS).length}）</p><div class="dl-cblist">${Object.keys(COMBOS).map(k => this.knows(k) ? `<span title="${COMBOS[k].hint}">${COMBOS[k].name}</span>` : '<span class="un">？？？？</span>').join('')}</div><div class="row"><button class="dl-btn main" data-close>知道了</button></div></div>`); this.el.append(e); e.querySelector('.main').onclick = () => e.remove();
+    if (this.el.querySelector('.dl-over')) return; const e = el('dl-over', `<div class="sheet dl-card-ui"><h3>席上规矩</h3><p>他写一句，你接一句。每句 <b>墨 × 势</b>，谁高，人心就往谁那边走。</p><dl><dt>承 · 气脉</dt><dd>与起句同情（同色），势 +1</dd><dt>转 · 奇峰</dt><dd>换一种情，势 +1</dd><dt>合 · 回响</dt><dd>与起句同景，势 +1.5</dd><dt>对仗</dt><dd>相邻两句同景异情，墨 +5</dd><dt>夺景</dt><dd>与他同写一景，高者夺，低者减半</dd><dt>连珠</dt><dd>句句有名目，墨越滚越多</dd><dt>酒</dt><dd>换整手牌，此句势 +½。越醉越敢写，也越容易倒</dd></dl><p>诗眼（${this.st.combos.length} / ${Object.keys(COMBOS).length}）</p><p class="nt">${NOTE}</p><div class="dl-cblist">${Object.keys(COMBOS).map(k => this.knows(k) ? `<span title="${COMBOS[k].hint}">${COMBOS[k].name}</span>` : '<span class="un">？？？？</span>').join('')}</div><div class="row"><button class="dl-btn main" data-close>知道了</button></div></div>`); this.el.append(e); e.querySelector('.main').onclick = () => e.remove();
   }
   quit() {
     if (this.el.querySelector('.dl-over,.dl-intro') || !this.act) return; const e = el('dl-over', `<div class="sheet dl-card-ui" style="width:min(440px,92vw)"><h3>搁笔？</h3><p>这一局算他赢。故事照样往下走。</p><div class="row"><button class="dl-btn main" data-close>再写写</button><button class="dl-btn ghost">搁笔</button></div></div>`); this.el.append(e); e.querySelector('.main').onclick = () => e.remove(); e.querySelector('.ghost').onclick = () => { e.remove(); this.giveUp?.(); };
@@ -332,7 +345,7 @@ class Duel {
       else { await his(L, 0, FINALE.qi, 'qing'); t.push(FINALE.qi); const a = await mine(L, 1); t.push(lineFor(a.id, 1)); this.say('yours', 3000); await his(L, 2, FINALE.zhuan[a.mood], a.mood); t.push(L[2].text); this.setFace('smile'); this.say('last', 0); const b = await mine(L, 3); t.push(lineFor(b.id, 3)); }
       await this.wait(1200); this.bub.classList.remove('on'); const m = L[n ? 3 : 2].mood; const real = L.filter(l => l.id !== 'libai'); const cm = this.comment({ mood: m, combos: real.flatMap(l => l.combos) }); this.used.add('无题');
       const p = { title: n ? '第三首' : '联句', lines: t, cards: L.map(l => l.id), score: 0 }; this.poemsOut.push(p);
-      await this.poemSheet(p, `<div></div><div class="cm"><em>李白</em>${cm}</div>${n ? `<div class="cm">${this.opp.win}</div>` : ''}`, n ? '收好' : '再来一首');
+      await this.poemSheet(p, `<div></div><div class="cm"><em>李白</em>${cm}</div>${n ? `<div class="cm">${this.opp.win}</div>` : ''}${this.who(L.map((l) => [l.id === 'libai' ? '李白' : '你', l.id]))}`, n ? '收好' : '再来一首');
     }
     this.el.classList.add('out'); await this.wait(500); return { result: 'win', poems: this.poemsOut, combos: [...this.found] };
   }
