@@ -1,4 +1,5 @@
 // 嵩山·颍阳山居：断崖上的草堂，西临大河。x<-20 是深渊；河自西天而来。北有石门，两条路各自没入雾里。
+import { villagers } from './_folk.js';
 import * as F from './_flora.js';
 import * as A from '../../../engine/arch.js';
 import * as T from 'three';
@@ -107,7 +108,7 @@ export default {
       k.put(P, 0, 0, 0, { y: 0 }); const bal = (x, z, l, d) => k.put(A.balustrade({ l, h: .85, color: '#7e5a43', c: { ...A.COL, beam2: '#8a6b52' } }), x, z, d, { y: y0 }); bal(-24.8, Z0 + .1, 5.6, 0); bal(X0 + .12, -4.3, 3.2, 90); bal(X0 + .12, 3.2, 2, 90); bal(-22.6, Z1 - .1, 4.4, 0);
       const S = [N.box(.12, 1, .12, { color: '#7e5a43', pos: [-27.55, y0 + .42, 4.3] }), N.box(.11, .8, .11, { color: '#6d4c39', pos: [-25.6, y0 + .3, 6.4], rot: [.2, 0, .5] }), F.limb([[-27.55, y0 + .85, 4.3], [-26.4, y0 + .52, 5.4], [-24.9, y0 + .82, 6.5]], [.03, .03], { color: '#c9ad6c' }, 5, 8), A.rail([[-27.2, y0 - .4, 5.2], [-26.9, y0 - 2.4, 6.3]], .1, .1, '#7e5a43')]; k.put(S, 0, 0, 0, { y: 0 }); w.box(-26.7, 5.3, 2.6, .3, -45, .8); k.put(A.jars(4, 12), -17.2, -4.6, 10, { y: y0 }); k.put(A.jar({ s: .7 }), -25.9, -2.4, 0, { y: y0 }); k.put(A.table({ w: .9, d: .6, h: .3, col: false }), -25.3, .1, 90, { y: y0 }); k.put(A.stonelantern(), -15.4, 7.6);
       const sg = A.signMesh('此处可醉', { w: .26, h: .8, color: '#3a2a22' }); const bd = N.mesh([N.box(.34, .95, .04, { color: '#cbb48a', pos: [0, 0, -.03] })]); bd.add(sg); sg.scale.setScalar(.96); bd.position.set(-26.25, y0 + .28, 5.45); bd.rotation.y = -2.36 + Math.PI; w.add(bd); w.onUpdate((t) => { bd.rotation.z = Math.sin(t * 1.7) * .07; });
-      k.flush({ emissive: .8 }); w.add(N.puffs({ n: 12, at: [22, height(22, -9.6) + 3.4, -9.6], spread: [.3, .4, .3], size: [.7, 1.7], rise: .5, alpha: .4, life: 4, drift: [.35, .1], seed: 11 })); }
+      k.flush({ emissive: .8 }); villagers(w, 'songshan'); w.add(N.puffs({ n: 12, at: [22, height(22, -9.6) + 3.4, -9.6], spread: [.3, .4, .3], size: [.7, 1.7], rise: .5, alpha: .4, life: 4, drift: [.35, .1], seed: 11 })); }
     w.amb = [{ id: 'river', at: [-40, -10, 0], r: 90 }, { id: 'wind', at: [-4, 2, -30], r: 40 }, { id: 'wind', at: [34, 2, -48], r: 30 }, { id: 'fire', at: [20.5, 1, -8], r: 10 }];
   },
 };

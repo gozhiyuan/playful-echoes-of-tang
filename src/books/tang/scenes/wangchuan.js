@@ -1,5 +1,6 @@
 // 辋川：西面一片大湖，溪水从北林来，过三块木板的小桥入湖；溪东竹里馆，溪北鹿柴深林与青苔石，东北坡上一棵老松。
 // w.api.shafts.on：null=自动（白天淡淡几缕；黄昏在青苔石旁坐久了，返景入林），也可直接写 0..1 接管。
+import { villagers } from './_folk.js';
 import * as F from './_flora.js';
 import * as A from '../../../engine/arch.js';
 const LAKE = { x: -64, z: 8, rx: 46, rz: 37 };
@@ -100,7 +101,7 @@ export default {
       put(A.bed({ w: 1.2, l: 2, quilt: '#b7ad92' }), -1.9, -.9); put(A.table({ w: 1.3, d: .55 }), 1.1, -.4); put(A.scrolls(4, 2), 1.4, -.4, 90, .36); put(A.incense({ s: .8 }), .7, -.4, 0, .37); put(A.mat(), 1.1, -1.2); put(A.bookshelf({ w: 1.1, h: 1.5, scrolls: .3 }), 2.2, -1.75);
       k.put(A.qintable(), 30.12, 6.88, 82); k.put(A.mat({ color: '#c2b07a', edge: '#6e7a5a' }), 29.4, 6.9, 82); k.put(A.mat({ color: '#c2b07a', edge: '#6e7a5a' }), 30.6, 9.2, 205); k.put(A.brazier({ s: .7 }), 28.7, 8.9); for (const [x, z] of [[29.7, 8.5], [29.95, 8.62]]) k.put([N.cyl(.05, .035, .08, { color: '#dfe3d6', pos: [0, .04, 0] }, 8)], x, z);
       k.put(A.fence({ l: 5, seed: 2 }), 25.4, 2.4, 70); k.put(A.fence({ l: 4, seed: 5 }), 26.6, 13, 20); k.put(A.stonelantern(), 27, 11.4); k.put(A.jar({ s: .9 }), ...at(-2.9, 2.5)); k.put(A.logs(7, { l: 1 }), ...at(3.9, .6), deg + 90);
-      k.put(A.logs(10), -28.3, -42.2, 40); k.flush(); }
+      k.put(A.logs(10), -28.3, -42.2, 40); k.flush(); villagers(w, 'wangchuan'); }
     // 小船：一根绳子，绳子多长它就转多大
     { const m = N.mesh(A.geo(A.boat({ l: 4.4, canopy: false, lit: false }))), px = -17.4, pz = -5.6, X = -22.6, Z = -4; w.add(m); w.onUpdate((t) => { const q = t * .06; m.position.set(X + Math.cos(q) * .7, .04 + Math.sin(t * .9) * .025, Z + Math.sin(q) * .9); m.rotation.set(Math.sin(t * .8) * .02, 1.9 + Math.sin(q) * .6, Math.sin(t * .7 + 1) * .03); }); w.add(N.mesh([N.cyl(.07, .09, 1.7, { color: '#75604c', pos: [px, height(px, pz) + .5, pz], rot: [.08, 0, .1] }, 6), F.limb([[px, height(px, pz) + 1.05, pz], [(px + X) / 2, .12, (pz + Z) / 2], [X + 1.2, .3, Z + .5]], [.018, .018], { color: '#c2ab7a' }, 4, 8)])); w.circle(px, pz, .2, 1); }
     // 不砍的那棵松：树心是空的，树根磨得发亮

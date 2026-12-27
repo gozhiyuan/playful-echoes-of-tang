@@ -1,4 +1,5 @@
 // 庐山：溪谷—断涧—瀑布潭。z 向南为正，玩家自南向北而上。断涧东口豁开，是古松崖与云海。
+import { villagers } from './_folk.js';
 import * as F from './_flora.js';
 import * as A from '../../../engine/arch.js';
 const S = (z) => 9 + 5 * Math.sin(z * .055) + 2 * Math.sin(z * .13);        // 溪流中线 x
@@ -85,7 +86,7 @@ export default {
       const cv = document.createElement('canvas'); cv.width = 512; cv.height = 288; const c = cv.getContext('2d'); c.fillStyle = '#e2d4b4'; c.fillRect(0, 0, 512, 288); const hill = (b, H, col, sd) => { c.fillStyle = col; c.beginPath(); c.moveTo(0, 288); for (let i = 0; i <= 512; i += 6) c.lineTo(i, b - H * N.ridge(i * .008 + sd, sd, 4)); c.lineTo(512, 288); c.fill(); }; hill(170, 130, '#9db5a6', 2); hill(215, 120, '#6f9583', 5); hill(262, 80, '#b08d5e', 9); c.strokeStyle = '#5a4336'; c.lineWidth = 7; c.beginPath(); c.moveTo(96, 260); c.quadraticCurveTo(80, 180, 120, 120); c.stroke(); for (let i = 0; i < 40; i++) { c.fillStyle = ['#3f6b5c', '#54806a', '#2f5548'][i % 3]; c.beginPath(); c.ellipse(120 + Math.cos(i * 2.4) * (i * 1.5), 112 + Math.sin(i * 2.4) * i * .8, 17, 6, 0, 0, 7); c.fill(); } c.fillStyle = '#f6f1e2'; c.strokeStyle = '#6b5a4a'; c.lineWidth = 2.4; c.beginPath(); c.moveTo(300, 200); c.bezierCurveTo(310, 180, 370, 184, 384, 176); c.bezierCurveTo(392, 160, 398, 138, 408, 134); c.lineTo(430, 146); c.lineTo(414, 154); c.bezierCurveTo(408, 176, 404, 196, 392, 208); c.lineTo(388, 252); c.moveTo(376, 214); c.lineTo(372, 252); c.moveTo(322, 214); c.lineTo(314, 252); c.moveTo(308, 208); c.lineTo(302, 250); c.moveTo(300, 200); c.quadraticCurveTo(306, 214, 392, 208); c.fill(); c.stroke(); c.beginPath(); c.moveTo(406, 134); c.quadraticCurveTo(396, 112, 402, 92); c.moveTo(400, 116); c.lineTo(386, 102); c.moveTo(412, 134); c.quadraticCurveTo(420, 112, 432, 100); c.stroke(); c.fillStyle = 'rgba(203,188,154,.93)'; for (let i = 0; i < 26; i++) { c.beginPath(); c.arc(500 - (i * 37 % 120) * (i % 3 ? .4 : 1.1), i * 53 % 288, 12 + i * 7 % 22, 0, 7); c.fill(); }
       const tx = new T.CanvasTexture(cv), [mx, mz] = at(-2.6, -2.84), mural = new T.Mesh(new T.PlaneGeometry(2.7, 1.75), w.paintMat({ map: tx, line: 0 })); mural.position.set(mx, Y + 1.55, mz); mural.rotation.y = 86 * Math.PI / 180; w.add(mural); h([0, 1, 2, 3, 4].map((i) => N.cyl(.09, .07, .03, { color: ['#3f6f8f', '#5f8f78', '#b8432f', '#d9a441', '#efe6d2'][i], pos: [i * .2, .1, 0] }, 9)), -3.2, -2.3);
       h(A.beam_pile(5, 3, { color: '#7d6352', l: 2.4 }), 2.7, .6); k.put(A.stele({ h: 1.6 }), -15.4, 5.4, 70); k.put(A.stonelantern({ lit: false }), -14.6, -3.6); k.put(A.incense({ s: 1.5 }), -14.4, 1.6); }
-    k.flush();
+    k.flush(); villagers(w, 'lushan');
     // 剑与湿鞋（潭边）：见 chapters/ch1.js props
     // 断涧补白：不同意象，不同的桥
     w.blank('gully', { title: '断涧', hint: '山路断在这里，对岸画得好好的，中间是一道白。', apply: (card, W, instant) => bridge(W, card, -1, RZ(-1), base(15)) });

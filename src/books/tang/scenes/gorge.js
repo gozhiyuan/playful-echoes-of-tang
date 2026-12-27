@@ -2,6 +2,7 @@
 //   A 白帝城头→石阶→码头（x∈[-45,45]）  B 三峡水道（懒建，供 modes/rapids.js；z<-400）  C 夜泊石滩（x<-52）
 // 按镜头所在分组显隐，任何时刻只画其中一处。
 const D2R = Math.PI / 180;
+import { villagers } from './_folk.js';
 import * as K from '../../../engine/arch.js';
 export default {
   id: 'gorge',
@@ -92,7 +93,7 @@ export default {
     const board = (g) => { crewOn = [[g.pl, 'player', 0], [g.actor('libai'), 'libai', 0], [g.actor('boatman'), 'boatman', .35]].filter((c) => c[0]); for (const [x] of crewOn) x.scripted = true; seatAll(); };
     const shove = (g, m = 14, ms = 5200) => { if (!crewOn) board(g); if (g.fast) return; const z0 = boat.position.z, x0 = boat.position.x, sn = Math.sin(boat.rotation.y), cs = Math.cos(boat.rotation.y); return g.stage.tween(+ms, (k) => { const e = k * k * (1.6 - .6 * k); boat.position.x = x0 + sn * m * e; boat.position.z = z0 + cs * m * e; if (boat.userData.oar) boat.userData.oar.rotation.y = Math.sin(k * 14) * .3; seatAll(); }); };
     const ashore = () => { if (!crewOn) return; for (const [x] of crewOn) x.fly = false; crewOn = null; boat.position.x = moor.x; boat.position.z = moor.z; };
-    w.api = { boat, moor, A, C, board, shove, ashore,  };
+    w.api = { boat, moor, A, C, board, shove, ashore,  }; villagers(w, 'gorge');
     w.amb = [{ id: 'river', at: [24, 0, -20], r: 60 }, { id: 'wind', at: [-14, 20, 32], r: 34 }, { id: 'fire', at: [FX, fy, FZ], r: 12 }, { id: 'river', at: [CX, 0, -16], r: 40 }];
   },
 };
