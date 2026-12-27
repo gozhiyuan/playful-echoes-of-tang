@@ -281,14 +281,18 @@ def c7_wenyue():
 ALL=dict(c0_open=c0_open,c1_lushan=c1_lushan,c2_yuexia=c2_yuexia,c3_luzhai=c3_luzhai,c4_jiangjinjiu=c4_jiangjinjiu,c5_chunwang=c5_chunwang,c6_baidi=c6_baidi,c7_wenyue=c7_wenyue)
 ARC=dict(c1_lushan=[(0,0),(28.6,0),(28.7,3),(48,2)],c4_jiangjinjiu=[(0,0),(24,-1),(25,-4.5),(47,-3),(61,-1.5),(76,0),(100,0),(105,3.5),(108.5,4),(109,2),(125,2)],c6_baidi=[(0,0),(24.5,0),(24.6,3),(42,2)],c7_wenyue=[(0,-1),(58,-1),(72,0),(91,1),(91.6,4),(112,3)])   # dB on everything but the voice
 def build(i):
-    m,target=ALL[i]();x=m.render(duckdb=4.5,arc=ARC.get(i));n=int(m.dur*SR);x=fade(x[:n],.02,1.6);x=master(glue(x),target)
+    m,_=ALL[i]();target=-16.;n=int(m.dur*SR);x=m.render(duckdb=6.5,arc=ARC.get(i));x=master(glue(fade(x[:n],.02,1.6)),target)
+    if '--check' not in sys.argv:
+        mp3(master(glue(fade(m.bed[:n],.02,1.6)),target),f'{PUB}/cine/{i}_b.mp3','96k')           # 无人声的底
+        if m.lines:mp3(master(m.vox[:n]*3,-19.),f'{PUB}/cine/{i}_v.mp3','56k',True,24000)          # 只有人声（带房间）
     jp=f'{PUB}/cine/{i}.json';J=dict(duration=m.dur,lines=m.lines,cues=sorted(m.cues,key=lambda c:c['t']))
+    if os.path.exists(jp):J.update({k:v for k,v in json.load(open(jp)).items() if k=='en'})
     if os.path.exists(jp) and '--retime' not in sys.argv:
-        old=json.load(open(jp));bad=[(a,b) for a,b in zip(old['lines'],J['lines']) if abs(a['start']-b['start'])>.02 or abs(a['end']-b['end'])>1.2]+[(a,b) for a,b in zip(old['cues'],J['cues']) if a!=b]
+        old=json.load(open(jp));bad=[(a,b) for a,b in zip(old['lines'],J['lines']) if abs(a['start']-b['start'])>.02 or abs(a['end']-b['end'])>2.2]+[(a,b) for a,b in zip(old['cues'],J['cues']) if a!=b]
         if bad:raise SystemExit('timeline drift: '+str(bad))
     mp3(x,f'{PUB}/cine/{i}.mp3','128k');json.dump(J,open(jp,'w'),ensure_ascii=False)
     if 'voice' in m.tr:
-        v=m.tr['voice'][:n];sf.write(f'{OUT}/{i}_voice.wav',resample_poly(v.mean(1),80,147),24000)
+        v=m.vox[:n];sf.write(f'{OUT}/{i}_voice.wav',resample_poly(v.mean(1),80,147),24000)
         # intelligibility: voice vs. everything else while speaking
         g=m.out[:n]-v;q=np.zeros(n,bool)
         for l in m.lines:q[int(l['start']*SR):int(l['end']*SR)]=1

@@ -7,4 +7,6 @@ P={
 'c5_chunwang':["guo2 po4,shan1 he2/zai4","cheng2 chun1,cao3 mu4/shen1","gan3 shi2,hua1/jian4 lei4","hen4 bie2,niao3/jing1 xin1","feng1 huo3,lian2/san1 yue4","jia1 shu1,di3/wan4 jin1","bai2 tou2,sao1/geng4 duan3","hun2 yu4,bu4 sheng1/zan1"],
 'c6_baidi':["zhao1 ci2/bai2 di4,cai3 yun2/jian1","qian1 li3/jiang1 ling2,yi2 ri4/huan2","liang3 an4/yuan2 sheng1,ti2/bu2 zhu4","qing1 zhou1/yi3 guo4,wan4 chong2/shan1"],
 'c7_wenyue':["qing1 tian1/you3 yue4,lai2/ji3 shi2","wo3 jin1/ting2 bei1,yi2 wen4/zhi1","ren2 pan1/ming2 yue4,bu4 ke3/de2","yue4 xing2/que4 yu3,ren2/xiang1 sui2","jiao3 ru2/fei1 jing4,lin2/dan1 que4","lv4 yan1/mie4 jin4,qing1 hui1/fa1","dan4 jian4/xiao1 cong2,hai3 shang4/lai2","ning4 zhi1/xiao3 xiang4,yun2 jian1/mo4","bai2 tu4/dao3 yao4,qiu1/fu4 chun1","chang2 e2/gu1 qi1,yu3/shui2 lin2","jin1 ren2/bu2 jian4,gu3 shi2/yue4","jin1 yue4/ceng2 jing1,zhao4/gu3 ren2","gu3 ren2/jin1 ren2,ruo4/liu2 shui3","gong4 kan4/ming2 yue4,jie1/ru2 ci3","wei2 yuan4/dang1 ge1,dui4/jiu3 shi2","yue4 guang1/chang2 zhao4,jin1 zun1/li3"],
+'huixiang':["shao4 xiao3/li2 jia1,lao3 da4/hui2","xiang1 yin1/wu2 gai3,bin4 mao2/cui1","er2 tong2/xiang1 jian4,bu4 xiang1/shi2","xiao4 wen4/ke4 cong2,he2 chu4/lai2"],
+'weicheng':["wei4 cheng2/zhao1 yu3,yi4/qing1 chen2","ke4 she4/qing1 qing1,liu3 se4/xin1","quan4 jun1/geng4 jin4,yi4 bei1/jiu3","xi1 chu1/yang2 guan1,wu2/gu4 ren2"],
 }

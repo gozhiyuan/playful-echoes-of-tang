@@ -316,37 +316,41 @@ class Mix:
             r=2**(semis/12);x=np.interp(np.arange(0,len(x)-1,r),np.arange(len(x)),x)
         x=filt(x,75);x=peak(x,220,-2.,1.);x=peak(x,3000,3.5,.8);x=peak(x,6500,3.,.8)
         ex=filt(np.tanh(6*filt(x,2500)),5000,12000);x=x+.10*ex            # air above the 12k model bandwidth
-        e=np.sqrt(np.maximum(uniform_filter1d(x**2,int(.06*SR)),0))+1e-4;x=x*(np.maximum(e,.02)/.1)**(-.35)   # levelling
+        e=np.sqrt(np.maximum(uniform_filter1d(x**2,int(.06*SR)),0))+1e-4;x=x*(np.maximum(e,.02)/.1)**(-.25)   # levelling
         if drive:x=np.tanh(x*(1+drive*4))/(1+drive*2.2)
         s.add(tr,x.astype(F),t,g*3.0,pan);s.lines.append(dict(i=i,start=round(t,3),end=round(t+len(x)/SR,3)));return t+len(x)/SR
     def cue(s,name,t):s.cues.append(dict(t=round(t,3),name=name))
     def set(s,tr,g=1.,rev=0.,space='hall',eq=None,body_=None,wid=None,duck=1.):s.fx[tr]=(g,rev,space,eq,body_,wid,duck)
     def render(s,duckdb=6.,auto=None,arc=None):
-        out=np.zeros((s.n,2));sends={};gt=np.interp(np.arange(s.n)/SR,*zip(*s.gate))[:,None] if s.gate else None
+        out=np.zeros((s.n,2));sends={};plain=np.zeros((s.n,2));psend={};vox=np.zeros((s.n,2));gt=np.interp(np.arange(s.n)/SR,*zip(*s.gate))[:,None] if s.gate else None
         duck=np.ones(s.n)
         if 'voice' in s.tr:
             e=np.zeros(s.n)
-            for l in s.lines:e[int((l['start']-.12)*SR):int((l['end']+.05)*SR)]=1
-            e=uniform_filter1d(maximum_filter1d(e,int(.35*SR)),int(.45*SR));duck=e
+            for l in s.lines:e[int((l['start']-.18)*SR):int((l['end']+.02)*SR)]=1
+            # 先让后还：开口前 .3s 退下，收声后约 1s 慢慢回来
+            e=uniform_filter1d(maximum_filter1d(e,int(.30*SR)),int(.35*SR));r=np.exp(-1/(.55*SR/64));q=e[::64].copy()
+            for i in range(1,len(q)):q[i]=max(q[i],q[i-1]*r)
+            duck=uniform_filter1d(np.interp(np.arange(s.n),np.arange(len(q))*64,q),int(.05*SR))
         for k,x in s.tr.items():
             g,rev,sp,eq,bd,wid,dk=s.fx.get(k,(1.,.25,'hall',None,None,None,1.))
             if bd or (bd is None and k in ST):h=body(bd or k);x=oaconvolve(x,h[:,None],axes=0)[:s.n]
             if eq:x=eq(x)
             x=x*g
-            if k!='voice' and dk:x=x*(10**(-duckdb*dk*duck/20))[:,None]
             if auto and k in auto:x=x*np.interp(np.arange(s.n)/SR,*zip(*auto[k]))[:,None]
-            if os.environ.get('DBG'):
-                a=np.sqrt((x**2).mean(1));print('   ',k,'rms %.1f  loud %.1f dB'%(20*np.log10(a.mean()+1e-9),20*np.log10(np.sqrt(np.percentile(np.maximum(uniform_filter1d(a**2,SR//2),0),95))+1e-9)))
-            fr=k=='voice' or k in s.free
-            if arc and k!='voice':x=x*db(np.interp(np.arange(s.n)/SR,*zip(*arc)))[:,None]
+            if k=='voice':
+                vox+=x+oaconvolve(filt(x,180,None,1),ir('room'),axes=0)[:s.n]*.13+oaconvolve(filt(x,130,None,1),ir(sp),axes=0)[:s.n]*.55*rev;continue
+            fr=k in s.free
+            if arc:x=x*db(np.interp(np.arange(s.n)/SR,*zip(*arc)))[:,None]
             if gt is not None and not fr:x=x*gt
-            out+=x
-            if rev:sends[sp,fr]=sends.get((sp,fr),0)+x*rev
-        for (sp,fr),x in sends.items():
-            y=oaconvolve(filt(x,130,None,1),ir(sp),axes=0)[:s.n]*.55
-            if gt is not None and not fr:y=y*gt
-            out+=y
-        s.out=out;return out
+            y=x*(10**(-duckdb*dk*duck/20))[:,None] if dk else x
+            out+=y;plain+=x
+            if rev:sends[sp,fr]=sends.get((sp,fr),0)+y*rev;psend[sp,fr]=psend.get((sp,fr),0)+x*rev
+        for S_,O in((sends,out),(psend,plain)):
+            for (sp,fr),x in S_.items():
+                y=oaconvolve(filt(x,130,None,1),ir(sp),axes=0)[:s.n]*.55
+                if gt is not None and not fr:y=y*gt
+                O+=y
+        out=out+vox;s.out=out;s.bed=plain;s.vox=vox;return out
 # ---------------------------------------------------------------- mastering / export
 def lufs(x):
     y=lfilter([1.53512485958697,-2.69169618940638,1.19839281085285],[1,-1.69065929318241,.73248077421585],x,axis=0)
@@ -364,7 +368,7 @@ def limit(x,c=.84):
     return np.clip(y,-c-.02,c+.02)
 def glue(x,thr=-13,ratio=1.4):
     e=np.sqrt(np.maximum(uniform_filter1d((x**2).mean(1),int(.25*SR)),0)+1e-12);l=20*np.log10(e);g=-np.maximum(0,l-thr)*(1-1/ratio);return x*(10**(g/20))[:,None]
-def master(x,target,lim=.84):
+def master(x,target,lim=.80):
     x=filt(x,28)
     for _ in range(3):
         x=x*db(target-lufs(x));x=limit(x,lim)

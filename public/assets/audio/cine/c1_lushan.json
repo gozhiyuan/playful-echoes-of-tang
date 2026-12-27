@@ -1,1 +1,1 @@
-{"duration": 48, "lines": [{"i": 0, "start": 8.2, "end": 11.352}, {"i": 1, "start": 12.7, "end": 16.032}, {"i": 2, "start": 17.2, "end": 20.157}, {"i": 3, "start": 24.7, "end": 28.011}], "cues": [{"t": 23.2, "name": "silence"}, {"t": 28.7, "name": "burst"}]}
+{"duration": 48, "lines": [{"i": 0, "start": 8.2, "end": 11.673}, {"i": 1, "start": 12.7, "end": 16.479}, {"i": 2, "start": 17.2, "end": 20.425}, {"i": 3, "start": 24.7, "end": 29.093}], "cues": [{"t": 23.2, "name": "silence"}, {"t": 28.7, "name": "burst"}]}

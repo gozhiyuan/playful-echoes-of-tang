@@ -17,8 +17,10 @@
   "@fontsource/zhi-mang-xing": "^6.0.0",
   "esbuild": "^0.28.2",
   "lxgw-wenkai-webfont": "^1.7.0",
+  "mp4-muxer": "^5.2.2",
   "three": "^0.180.0",
-  "vite": "^8.4.6"
+  "vite": "^8.4.6",
+  "webm-muxer": "^5.1.4"
  },
  "type": "module"
 }

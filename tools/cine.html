@@ -1,8 +1,14 @@
 <!doctype html><meta charset=utf8><base href="/"><style>body{margin:0;background:#000}canvas{display:block}</style><canvas id=c></canvas><script type=module>
-import * as THREE from 'three';import {openStage} from '/src/engine/cinema.js';import poems from '/src/books/tang/poems.js';
+import * as THREE from 'three';import {openEdit} from '/src/studio/edit.js';import {mix} from '/src/studio/mix.js';import poems from '/src/books/tang/poems.js';
 const mods=import.meta.glob('/src/books/tang/cinema/*.js');const q=new URLSearchParams(location.search),id=q.get('id'),W=+(q.get('w')||innerWidth),H=+(q.get('h')||innerHeight);
 const c=document.getElementById('c'),r=new THREE.WebGLRenderer({canvas:c,antialias:false,preserveDrawingBuffer:true});r.outputColorSpace=THREE.LinearSRGBColorSpace;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.info.autoReset=false;r.setSize(W,H,false);
-const S=await openStage({renderer:r,w:W,h:H,samples:4,shadow:+(q.get('shadow')||2048),body:q.get('body')||'m',id,book:{poems,cinemaModules:Object.fromEntries(Object.entries(mods).map(([k,v])=>[k.split('/').pop().replace('.js',''),v]))}});window.S=S;
-window.__dur=S.dur;window.__frame=(t,quality)=>{r.info.reset();S.frame(t);if(quality)return c.toDataURL('image/jpeg',quality)};
-const n=performance.now();S.frame(+(q.get('t')||0));r.getContext().finish();console.log('dur',S.dur,'draws',r.info.render.calls,'tris',r.info.render.triangles,'ms',Math.round(performance.now()-n));window.__ready=1;
+const book={poems,cinemaModules:Object.fromEntries(Object.entries(mods).map(([k,v])=>[k.split('/').pop().replace('.js',''),v]))};
+const Ed=await openEdit({renderer:r,w:W,h:H,samples:+(q.get('samples')||4),shadow:+(q.get('shadow')||2048),body:q.get('body')||'m',subs:q.get('subs')||'both',subSize:+(q.get('ss')||1),lang:q.get('lang')||'zh',mode:q.get('mode')||'poem',id,book}),S=Ed.S;window.E=Ed;
+window.__srt=(m)=>Ed.srt(m);window.__plan=()=>JSON.stringify(Ed.P);
+/* 声音：在页面里混好，按 16-bit PCM 分块交给 render.cjs */
+window.__mix=async()=>{const b=await mix(Ed.P),L=b.getChannelData(0),R=b.getChannelData(1),o=new Int16Array(L.length*2);for(let i=0;i<L.length;i++){o[i*2]=Math.round(L[i]*32767);o[i*2+1]=Math.round(R[i]*32767)}window.__pcm=new Uint8Array(o.buffer);return{bytes:o.byteLength,lufs:b.lufs,missing:b.missing}};
+window.__chunk=(a,n)=>{const u=window.__pcm.subarray(a,a+n);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+window.S=S;
+window.__dur=Ed.dur;window.__frame=(t,quality)=>{r.info.reset();Ed.frame(t);if(quality)return c.toDataURL('image/jpeg',quality)};
+const n=performance.now();Ed.frame(+(q.get('t')||0));r.getContext().finish();console.log('dur',Ed.dur,'draws',r.info.render.calls,'tris',r.info.render.triangles,'ms',Math.round(performance.now()-n));window.__ready=1;
 </script>
