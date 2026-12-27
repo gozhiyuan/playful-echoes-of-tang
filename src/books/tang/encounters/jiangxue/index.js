@@ -1,7 +1,7 @@
 // 外传 · 江雪（柳宗元）。雪、狗、母亲的船都有出处；阿婆、姜汤、同船的人，是本作的演绎。
 import story from './story.story?raw';
 import { addArt } from '../../../../ui/cardart.js';
-import { addPoints, onFlags, birds } from '../_kit.js';
+import { addPoints, onFlags, birds, sounds } from '../_kit.js';
 import { boat, trail, on, BOAT, SIT } from './set.js';
 const M = { liu: 'liuzongyuan_suoli', granny: 'granny' };
 function setup(w, game) {
@@ -12,7 +12,7 @@ function setup(w, game) {
     x_jx_wat: [BOAT.x - .4, BOAT.z - 2.2, 180, .02], x_jx_north: [BOAT.x + 9, BOAT.z - 22, 180, 1], x_crowpine: [...pine, 160, w.heightAt(...pine) + 2.5],
   });
   const c = birds(w, [[pine[0], w.heightAt(...pine) + 3.9, pine[1]]], { size: 2.2, color: '#26242b' });
-  (w.api ||= {}).jxRock = () => { S.rock = 1; };
+  const au = sounds(game); (w.api ||= {}).jxDogs = () => au.dogs(); w.api.jxRock = () => { S.rock = 1; };
   onFlags(w, game, (f) => { if (f.jx_here && !f.jx_bury) T.all(); else if (f.jx_prints && !f.jx_bury) T.show(); if (f.jx_bury) T.bury(); if (f.jx_crowfly) c.fly(); });
 }
 addArt({

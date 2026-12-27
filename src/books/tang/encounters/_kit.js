@@ -1,5 +1,5 @@
 // 外传共用的小工具。各外传只需要用到其中几样；不想用也行。
-import { THREE, rawMat } from '../modes/_fx.js';
+import { THREE, rawMat, Snd } from '../modes/_fx.js';
 export * from '../modes/_fx.js';
 
 /** 在场景里加点：P(w, { 名: [x, z, 朝向度, y?] }) */
@@ -32,4 +32,5 @@ export function swingBar(L, { zone = [.42, .62], left = '轻', right = '重' } =
 }
 /** 沿折线取点：返回 (s)=>{x,z,yaw}，并带 .len */
 export function polyline(P) { const S = [0]; for (let i = 1; i < P.length; i++) S.push(S[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); const at = (s) => { s = Math.max(0, Math.min(S[S.length - 1] - .001, s)); let i = 1; while (S[i] < s) i++; const k = (s - S[i - 1]) / (S[i] - S[i - 1]), a = P[i - 1], b = P[i]; return { x: a[0] + (b[0] - a[0]) * k, z: a[1] + (b[1] - a[1]) * k, yaw: Math.atan2(b[0] - a[0], b[1] - a[1]) }; }; at.len = S[S.length - 1]; return at; }
-
+/** 现合成的小声音（音频库里没有的）：dogs 远处狗叫一阵；drip(k) 水滴进碗里，k 0..4 音高 */
+export const sounds = (game) => { const s = new Snd({ game, audio: game.audio }); return { dogs(n = 7) { for (let i = 0; i < n; i++) { const f = [250, 330, 210][i % 3], t = i * .27 + Math.random() * .12, v = .05 + .03 * (i % 2); s.tone(f * 1.25, f * .7, .11, v, 'sawtooth', t); s.hiss(f * 3, 1.4, .08, v * .7, t); } }, drip(k = 2, v = .12) { const f = [392, 440, 523, 587, 659][k] * 2; s.tone(f, f * .98, .4, v); s.tone(f * 2, f * 1.95, .12, v * .35); } }; };

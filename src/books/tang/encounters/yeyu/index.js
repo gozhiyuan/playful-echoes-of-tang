@@ -1,8 +1,8 @@
 // 外传 · 夜雨寄北（李商隐）。写给谁、哪一年，学者至今没有定论；本作不替他说。
 import story from './story.story?raw';
 import { addArt } from '../../../../ui/cardart.js';
-import { addPoints, onFlags } from '../_kit.js';
-import { room, P0, POOL, LIFT } from './set.js';
+import { addPoints, onFlags, sounds } from '../_kit.js';
+import { room, blank, P0, POOL, LIFT } from './set.js';
 const M = { li: 'lishangyin', she: 'villager_f', friend: 'villager_m' };
 function setup(w, game) {
   const [x, z] = P0, y = 17 + LIFT, R = room(w), q = 3.5, sx = POOL[0] + Math.sin(q) * 3.1, sz = POOL[1] + Math.cos(q) * 3.1;
@@ -10,8 +10,12 @@ function setup(w, game) {
     x_yy_in: [-15.2, 26.2, 75], x_yy_edge: [x - .6, z + 1.9, 180], x_yy_edge2: [x - 1.5, z + 1.2, 140], x_yy_me: [x - 1.28, z, 90], x_yy_li: [x + 1.28, z, 270], x_yy_ta: [x - 1.28, z, 90], x_yy_desk: [x, z - .1, 0, y], x_yy_candle: [x + .5, z - .28, 0, y + .34],
     x_yy_out: [x - 3.6, z + 4.6, 140], x_yy_pool: [sx, sz, q * 57.3 - 180], x_yy_poolc: [...POOL, q * 57.3, 17.2], x_yy_vat: [-16.1, 37.6, 220], x_yy_vatc: [-17, 36.6, 40, 17.4], x_yy_draft: [x - 1.5, z - 1.1, 215], x_yy_draftc: [x - 1.9, z - 1.8, 30, y], x_yy_leave: [-14.6, 28.6, 10],
   });
+  Object.assign(w.shots ||= {}, { 'x_yy_desk wide': [[-13.6, 19.1, 38.7], [-13.4, 18.15, 33.4], 46], 'x_yy_desk mid': [[-11.7, 18.55, 37], [-13.5, 18, 33.7], 46], 'x_yy_poolc over': [[-7, 19.7, 35], [-9.2, 17.25, 29.7], 42], 'x_yy_in wide': [[-19.8, 19.1, 24.6], [-13.6, 18.1, 31.6], 48] });
   w.lamp(x + .5, y + .95, z - .28, 6.5, '#ffb866', 1.25);
-  onFlags(w, game, (f) => { const win = !!(f.yy_future || f.yy_window); R.F.visible = win; R.to = f.yy_w1 ? .19 : 0; });
+  // 漏雨声：将来那一头没有雨，就停
+  const au = sounds(game); let dt0 = 1, quiet = false; (w.api ||= {}).yyDrip = () => au.drip(4, .2); w.onUpdate((t, dt) => { if ((dt0 -= dt) < 0) { dt0 = .5 + Math.random() * .9; if (!quiet && !game.modeOn && !game.paused) au.drip(Math.random() * 5 | 0, .05); } });
+  onFlags(w, game, (f) => { quiet = !!f.yy_future; const win = !!(f.yy_future || f.yy_window); R.F.visible = win; R.to = f.yy_w1 ? .19 : 0; });
+  w.api.yyBlank = () => { for (const k of ['she', 'friend']) blank(w.actors.get('ta_' + k), game.state.flags.yy_warm); };
 }
 addArt({
   x_xichuang(b) { const { g } = b; b.wash([[0, 0], [300, 0], [300, 420], [0, 420]], '#26323f', .78, 3); b.soft(b.blob(168, 262, 120, 120, .2), '#e6a552', .55, 34); g.save(); g.fillStyle = 'rgba(246,226,176,.88)'; g.fillRect(74, 92, 152, 178); g.strokeStyle = 'rgba(58,38,30,.9)'; g.lineWidth = 7; g.strokeRect(74, 92, 152, 178); g.lineWidth = 2.6; g.beginPath(); for (let i = 1; i < 6; i++) { g.moveTo(74 + i * 25.4, 92); g.lineTo(74 + i * 25.4, 270); } for (let i = 1; i < 6; i++) { g.moveTo(74, 92 + i * 29.6); g.lineTo(226, 92 + i * 29.6); } g.stroke(); g.fillStyle = '#efe2c6'; g.fillRect(143, 296, 13, 62); g.fillStyle = '#ffd46a'; g.beginPath(); g.ellipse(149, 284, 6, 14, 0, 0, 7); g.fill(); g.strokeStyle = 'rgba(205,220,228,.35)'; g.lineWidth = 1.2; g.beginPath(); for (let i = 0; i < 46; i++) { const X = (i * 67) % 300, Y = (i * 113) % 400; g.moveTo(X, Y); g.lineTo(X - 5, Y + 24); } g.stroke(); g.restore(); },
@@ -23,7 +27,7 @@ export default {
     id: 'yeyu', no: '外传', title: '夜雨寄北', sub: '大中年间 · 秋 · 巴山', scene: 'gorge', variant: null, spawn: 'x_yy_in', time: 'night', weather: 'rain', music: 'none', story, start: 'yy_start', setup, models: Object.values(M),
     actors: [
       { id: 'li', name: '李商隐', model: M.li, at: 'x_yy_li', pose: 'sit', if: '', talk: 'yy_li' },
-      ...['she', 'friend'].map((k) => ({ id: 'ta', name: '那个人', model: M[k], at: 'x_yy_ta', pose: 'sit', if: `(flag.yy_future || flag.yy_ta2) && flag.x_yy_guess=='${k}'` })),
+      ...['she', 'friend'].map((k) => ({ id: 'ta_' + k, name: '那个人', model: M[k], at: 'x_yy_ta', pose: 'sit', if: `flag.yy_future && flag.x_yy_guess=='${k}'` })),
     ],
     props: [
       { id: 'yy_cd', at: 'x_yy_candle', if: '', model: 'x_candle' }, { id: 'yy_letter', at: 'x_yy_desk+0,.41,0', if: '!flag.yy_met', model: 'letter', scale: 1.3 },

@@ -51,7 +51,7 @@
 @act li think 1.6
 李商隐: 问了三封信了。
 @fx drip x_yy_desk+0,.5,0 1
-@sfx drip
+@api yyDrip &
 @act li startle
 @emote li ！
 李商隐: 纸！纸！
@@ -124,13 +124,14 @@
 @unpaint 1500
 @weather none
 @set yy_future true
+@call yy_ta_in
 @music studio
 @wait 500
 @paint x_yy_li 1.7 1400
 @cam x_yy_desk wide
 @wait 900
 : 雨停了。不对，是雨还没有开始讲。
-@emote me ？
+@wait 400
 > 窗子先来了，墙没有来。他只想到了窗子。
 @cam x_yy_ta mid
 @if flag.x_yy_guess=='none'
@@ -152,6 +153,7 @@
 我: 看什么？
 李商隐: （今晚的雨。快去。这边等着呢。）
 @set yy_future false
+@call yy_ta_out
 @set yy_look true
 @weather rain
 @paintall 900
@@ -168,13 +170,30 @@
 @pose me idle
 @cam free
 
+## yy_ta_in
+@hide me
+@if flag.x_yy_guess=='she'
+@show ta_she x_yy_ta
+@elif flag.x_yy_guess=='friend'
+@show ta_friend x_yy_ta
+@end
+@api yyBlank
+
+## yy_ta_out
+@if flag.x_yy_guess=='she'
+@hide ta_she
+@elif flag.x_yy_guess=='friend'
+@hide ta_friend
+@end
+@show me
+
 ## yy_pool
 @set yy_pool true
 @set yy_w1 true
 @goto me x_yy_pool face=x_yy_poolc
 @cam x_yy_poolc over
 @act me crouch 1.6 &
-@sfx drip
+@api yyDrip &
 : 池边四级石阶。水正往上走，走得很慢，可是不停。
 @wait 1500
 > 下头两级没了，上头两级还在。我数了两遍。
@@ -231,6 +250,7 @@
 @unpaint 1300
 @weather none
 @set yy_future true
+@call yy_ta_in
 @music studio
 @wait 500
 @paint x_yy_li 1.6 1200
@@ -271,7 +291,7 @@
 @cam x_yy_ta mid
 @wait 700
 那个人: 那你到底写了哪天回来？
-@cam me near
+@cam x_yy_desk mid
 > 这个我也看见了。
 ? “写的是‘快了’，又划掉了。”
   @set yy_r3 true
@@ -296,6 +316,8 @@
 @cam x_yy_desk wide
 @wait 700
 @if flag.yy_r1 && flag.yy_r2
+@set yy_warm true
+@api yyBlank
 : 窗纸上有了颜色，杯子上有了热气。那只袖子，也一点一点地有了颜色。
 @fx breath x_yy_desk+-.4,.5,0 1
 @else
@@ -307,6 +329,7 @@
 李商隐: 好。从下雨说起。
 @wait 900
 @set yy_future false
+@call yy_ta_out
 @weather rain
 @paintall 1200
 @music wangchuan
@@ -320,11 +343,11 @@
 ## yy_poem
 @act li write 3 &
 @pose li write
-@cam li hands
+@cam x_yy_desk mid
 : 他把信纸转过来，不划了，一口气往下写。
 @cam li side
 李商隐: 君问归期未有期，
-@cam x_yy_poolc wide
+@cam x_yy_poolc over
 李商隐: 巴山夜雨涨秋池。
 @set yy_window true
 @cam x_yy_desk wide
@@ -391,6 +414,7 @@
 李商隐: 写“北”。他们认得。
 @image x_xichuang
 @cam x_yy_in wide
+@pose me idle
 @goto me x_yy_leave face=li
 @prop yy_letter off
 @act me wave 1.4 &
@@ -401,12 +425,12 @@
 @wait 700
 @cam x_yy_desk wide
 @set yy_window true
-@set yy_ta2 true
+@call yy_ta_in
 @wait 1700
 : 窗子亮了一下。
 @wait 900
 @set yy_window false
-@set yy_ta2 false
+@call yy_ta_out
 @wait 1100
 > 也许是我看错了。雨很大。
 @codex x_yy_yan

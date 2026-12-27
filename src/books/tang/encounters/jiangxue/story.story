@@ -8,7 +8,7 @@
 > 手机说这里是永州，元和二年冬天。湖南往南，快到广西了。
 > 这地方不该有雪。
 @act me shiver 1.6 &
-@sfx dog_far
+@api jxDogs &
 : 四面八方都是狗叫。不是看家那种叫法，是没见过世面那种。
 @cam free
 @goto me x_jx_look face=hut
@@ -23,7 +23,7 @@
 ## jx_dogs
 @set jx_dogs true
 @cam x_jx_path wide
-@sfx dog_far
+@api jxDogs &
 : 又叫了一阵。能听出来，嗓子都哑了。
 > 后来我查到，那位先生在信里写过这事：[[南方的狗，对着雪叫|x_jx_dogs]]，叫到雪化了才停。
 > 是狗没见过雪，还是雪没见过狗，他没说。
@@ -100,6 +100,8 @@
 柳宗元: 三十五。
 @emote me ？
 我: 什么三十五？
+@pose liu sit
+@hold liu fishrod
 @look liu me
 柳宗元: 我三十五。
 @act me stumble &
@@ -144,6 +146,7 @@
 柳宗元: 你替我拿一会儿竿。我腾不出手。
 @prop soup off
 @cam liu~me near
+@hold liu none
 @act liu give
 @act me take
 @hold me fishrod
