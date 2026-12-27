@@ -64,7 +64,7 @@ export default {
     { if: '!flag.gully && !image.gusong', text: '去崖边，对着歪脖子老松入神：按 Q（手机点眼睛），看住它别动', at: 'pine' },
     { if: '!flag.gully', text: '路断了。给断涧补上一座桥', at: 'gully' },
     { if: '!flag.c1_met', text: '有人在骂瀑布。顺着水声往上走', at: 'pool' },
-    { if: '!flag.c1_shoe', text: '那位仁兄的鞋漂走了，去潭边捞一把', at: 'pool_edge' },
+    { if: '!flag.c1_shoe', text: '闯关：那位仁兄的鞋漂走了，去潭边捞', at: 'pool_edge' },
     { if: '!flag.met_libai', text: '把鞋还给他', at: 'pool' },
     { if: '!flag.c1_duel && !image.ziyan', text: '站在原地按 Q（手机点眼睛），顺着箭头抬头，看香炉峰顶的烟', at: 'censer', look: true },
     { if: '!flag.c1_duel && !image.feiliu', text: '按 Q 抬头，看这瀑布是怎么下来的', at: 'falls', look: true },

@@ -944,6 +944,7 @@
 @end
 
 ## ch4_feast
+@call ch4_trial_touhu
 @set c4_feast
 @fade black 700
 @player seat5
@@ -2133,4 +2134,22 @@
   > 看刀口，至少刻了五回。
 @else
   : 风从石门中间过，声音有点像人吸气。
+@end
+
+// ---------- 闯关：投壶（modes/touhu.js） ----------
+## ch4_trial_touhu
+@if !flag.c4_trial_touhu
+@set c4_trial_touhu
+: 酒还没倒，岑勋先抱出来一只细脖子的壶。
+岑勋: 开席之前，按古礼，先投壶。
+李白: 什么古礼。就是不中的喝酒。
+杜甫: 《礼记》上写着，每人四支。
+李白: 你看，书上也让我们喝。
+@mode touhu
+@if result=='win'
+  杜甫: 贾兄手稳。
+  李白|laugh: 他是没喝。喝了你再看。
+@else
+  李白|laugh: 不中好！不中的有酒喝！
+@end
 @end

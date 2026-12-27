@@ -62,10 +62,10 @@ export default {
     { if: '!flag.c2_sign', text: '回小满的灯摊，她说还有活儿', at: 'xiaoman' },
     { if: '!flag.c2_duel', text: '去胡姬酒肆，找李白', at: 'tavern_a' },
     { if: '!flag.c2_reunion', text: '把桌子底下那位叫醒', at: 'tavern_b' },
-    { if: '!flag.c2_tower', text: '去灯楼下等李白（点灯前，还可以在城里走走）', at: 'lantern' },
-    { if: '!flag.c2_dance', text: '胡旋台转起来了，去找米七娘', at: 'stage' },
+    { if: '!flag.c2_tower', text: '闯关：灯楼下在猜灯谜，李白也在（点灯前，还可以在城里走走）', at: 'lantern' },
+    { if: '!flag.c2_dance', text: '闯关：胡旋台转起来了，去找米七娘', at: 'stage' },
     { if: '!flag.c2_promise', text: '街空了。去跟小满道个别', at: 'xiaoman' },
-    { if: '!flag.c2_home', text: '宵禁了。去墙根背上李白，送他回家', at: 'alley1' },
+    { if: '!flag.c2_home', text: '闯关：宵禁了。去墙根背上李白，躲开武侯送他回家', at: 'alley1' },
     { if: '', text: '月亮正好。陪李白喝一杯', at: 'garden_b' },
   ],
   sides: [

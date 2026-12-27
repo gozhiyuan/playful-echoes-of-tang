@@ -911,6 +911,7 @@
 @if !flag.c1_met
 : 一把剑，横在石头上，压着双湿鞋。剑鞘的穗子断了一半。
 @elif !flag.c1_shoe
+@call ch1_trial_shoe
 @set c1_shoe true
 @prop shoe at pool_w+0,.02,.1 float
 @goto me pool_edge face=shoe
@@ -1299,3 +1300,23 @@
 @novel 天亮后我们在山口分了手。他穿走了我的羽绒服，给了我一只缺口的旧酒盏，说长安见。他走路没个正形，衣服沙沙响，拐过弯还能听见拉链声。我站着听，直到听不见。那年他二十五岁，还没有人知道他。我知道。我差一点就喊出来了。
 @quote 李白: 长安见，贾兄。
 @chapter ch2
+
+// ---------- 闯关：追鞋（modes/shoe_chase.js） ----------
+## ch1_trial_shoe
+@if !flag.c1_trial_shoe
+@set c1_trial_shoe
+@cam pool_w side
+: 我刚弯下腰，鞋打了个转，从水口溜了出去。
+@prop shoe off
+@emote me ！
+李白: 它下山了！追！
+我: 你自己怎么不追？
+李白: 我只有一只鞋。
+@mode shoe_chase
+@if result=='win'
+  > 绕山一圈，回到原地。这双鞋比我会走。
+@else
+  : 我没追上。过了一会儿，它自己从上游漂了回来。
+  李白: 你看，它就是出去转转。
+@end
+@end

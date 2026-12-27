@@ -42,7 +42,7 @@ export default {
     { if: '!flag.c7_copy', text: '帮小满理诗稿', at: 'xiaoman' },
     { if: '!flag.c7_duel', text: '李白在叫你', at: 'bedside' },
     { if: '!flag.c7_phone', text: '再陪他坐一会儿', at: 'bedside' },
-    { if: '!flag.c7_moon', text: '去江边，替他看一眼月亮', at: 'river' },
+    { if: '!flag.c7_moon', text: '去江边，替他看一眼月亮（矶下有条小船）', at: 'river' },
     { if: '!flag.last_night', text: '回去告诉他', at: 'bedside' },
     { if: '!flag.final', text: '小满在江边洗砚', at: 'river_b' },
   ],

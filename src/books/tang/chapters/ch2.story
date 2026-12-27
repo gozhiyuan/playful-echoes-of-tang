@@ -1217,6 +1217,7 @@
 > 等人齐了再来看。
 @else
 : 工匠都下来了。底下的人越聚越多，李白拎着半坛酒，在人堆里等我。
+@call ch2_trial_riddle
 @if flag.c2_sil_start && flag.silence!='mediated'
 > 灯一点，今晚就快到头了。晁衡托我的事，还没个了结。
 @elif !flag.c2_sil_start || !flag.c2_shi1
@@ -1439,6 +1440,7 @@
 @else
 @novel 胡旋台上的女子伸手邀人，我把小满抱了上去。她起初僵着，后来闭上了眼睛。她转起来的时候，整个人都松开了，像一盏灯被风吹得打转。她喊，天在转，不是我。她平时说话像三十岁，那一刻刚好十岁。
 @end
+@call ch2_trial_huxuan
 -> ch2_drumfall
 
 ## ch2_drumfall
@@ -2048,3 +2050,33 @@
 
 ## ch2_stage_spot
 : 一张小圆毯，磨得中间快透了。就磨那一个地方。
+
+// ---------- 闯关：灯谜街、胡旋（modes/lantern_riddles.js、huxuan.js） ----------
+## ch2_trial_riddle
+@if !flag.c2_trial_riddle
+@set c2_trial_riddle
+: 灯楼还没点。底下先挂出来一排灯谜，围了三层人。
+崔九郎: 让一让，让一让。今年的谜，又是我包圆。
+李白: 这人年年包圆？
+灯客: 年年。去年他猜中一盏，猜错的都说是灯写错了。
+李白|laugh: 贾兄，去，灭灭他的威风。
+@mode lantern_riddles
+@if result=='win'
+  崔九郎: ……今年的灯，写得不好。
+  李白: 你那盏给我，我照着喝酒。
+@else
+  李白: 不要紧。猜谜这种事，知道谜底的人都很闷。
+@end
+@end
+
+## ch2_trial_huxuan
+@if !flag.c2_trial_huxuan
+@set c2_trial_huxuan
+胡姬: 刚才那个不算！我给你们打鼓，听着鼓，重来！
+@mode huxuan
+@if result=='win'
+  胡姬|laugh: 哎！这回脚是脚，鼓是鼓！
+@else
+  胡姬|laugh: 不会转也不要紧，会笑就行！
+@end
+@end

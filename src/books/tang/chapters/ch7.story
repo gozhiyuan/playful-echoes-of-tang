@@ -564,6 +564,7 @@
   : 月亮在江心。不太圆，还差一点。
   : 江水一动，它就散成一片碎银子，江水一停，又慢慢拢回来。
   > 一千三百年以后我也看过它。隔着双层玻璃，看过一眼，就去关窗了。
+  @call ch7_trial_moon
   @image jiangyue
   @set c7_moon
   : 矶石上的雪没有人踩过。我站了一会儿，把它从头到尾看仔细。
@@ -964,3 +965,20 @@
 @set gongyue
 @fade paper 2600
 @chapter ch8
+
+// ---------- 闯关：捞月（modes/moon_boat.js） ----------
+## ch7_trial_moon
+@if !flag.c7_trial_moon
+@set c7_trial_moon
+: 矶石底下拴着一条小船，桨横在船里，没有人。
+? 解开绳子，划到江心去
+  @mode moon_boat
+  @cam moon wide
+  @if result=='win'
+    : 我把船拴回去。手是干的，袖子湿了一截。
+  @else
+    : 我划出去几丈，又回来了。月亮还在原处。
+  @end
+? 就站在这儿看
+  : 船在水上轻轻碰着石头，一下，一下。
+@end

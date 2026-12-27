@@ -1336,6 +1336,7 @@
 @pose dufu sit
 @pose xiaoman sit
 @wait 1000
+@call ch5_trial_cold
 @prop ash at cellar_a+.3,.4,1.6
 @prop babe at cellar_a+0,.3,.3 model=babe_cold
 @goto me cellar_b now face=cellar_a+.3,0,1.6
@@ -2415,4 +2416,23 @@
 @else
   : 金光门。上头站着人，下头站着人，中间那条缝里是城外的天。
   > 杜甫是从这儿出去的。书上写了。还不是今天。
+@end
+
+// ---------- 闯关：寒夜（modes/cold_night.js） ----------
+## ch5_trial_cold
+@if !flag.c5_trial_cold
+@set c5_trial_cold
+@fade clear 1500
+@cam cellar_a wide
+小满: 炭还有六块。
+石头: 先生，我不冷。
+: 他说这话的时候，牙齿在打架。
+: 头顶上有脚步声。过去一队，隔一阵，又是一队。
+@mode cold_night
+@if result=='win'
+  > 我数了一遍人数，又数了一遍。
+@else
+  > 六块炭，怎么分都是六块。
+@end
+@fade black 900
 @end

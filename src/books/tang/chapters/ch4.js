@@ -77,7 +77,7 @@ export default {
     { if: '!flag.c4_lamb && !flag.c4_wine', text: '没有酒，没有肉。去看看丹炉，再去马棚找沽酒的孩子', at: 'furnace' },
     { if: '!flag.c4_lamb', text: '丹丘的丹炉，闻着不像在炼丹', at: 'furnace' },
     { if: '!flag.c4_wine', text: '去马棚边，跟沽酒的孩子换酒', at: 'horse' },
-    { if: '!flag.c4_feast', text: '酒肉齐了，回堂上开席', at: 'seat1' },
+    { if: '!flag.c4_feast', text: '闯关：酒肉齐了，回堂上投壶、开席', at: 'seat1' },
     { if: '!flag.c4_song', text: '李白一个人去了露台', at: 'terrace' },
     { if: '!flag.c4_morning', text: '别人都睡了，杜甫还在抄', at: 'table' },
     { if: DAY2, text: '今天没有什么事要做。羊腿在桌上，不急', at: 'table' },
