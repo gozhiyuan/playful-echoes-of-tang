@@ -16,6 +16,27 @@ export const SHENG = {
   girl: ['我的兔子灯烧了一只耳朵，现在它是一只猫。', '姐姐说许愿不能说出来。我许的是吃饼。……完了。', '你的鞋好奇怪。它自己会走路吗？', '我不怕黑。今天没有黑。'],
   any: ['借过。', '看灯，看灯，看我干什么。'],
 };
+/** 街坊记得你做过的事：[条件(flags), 谁来说（空=谁都行）, 一句]。每句只说一回，做过了才会听见 */
+export const KNOWN = {
+  sheng: [
+    [(f) => f.c2_fed, ['gent', 'maid', 'worker'], '你就是给那卖灯的丫头买饼的？她啃着饼吹了一条街。'],
+    [(f) => f.c2_stroke, ['scholar', 'elder', 'lady'], '那个灯摊上的字改对了？昨天我还指着它笑，今天没得笑了。'],
+    [(f) => f.my_verse, ['scholar', 'gent', 'elder'], '酒肆墙上新题了一句，“{verse}”。谁写的？落款就叫“小友”，口气不小。'],
+    [(f) => f.my_verse, ['boy', 'girl', 'hunv'], '“{verse}”！……我会背了。什么意思？'],
+    [(f) => f.c2_duel && f.c2_hz_win, ['elder', 'worker', 'granny'], '赢了贺监的就是你？别得意，他明天就说是他让的。'],
+    [(f) => f.c2_duel && !f.c2_hz_win, ['elder', 'worker', 'granny'], '输给贺监了？排队，后头还有半个长安。'],
+    [(f) => f.c2_dancer === 'me', null, '你是台上转三圈那个！……摔的那下，最好看。'],
+    [(f) => f.c2_dancer === 'libai', null, '李学士在台上转了多少圈？我数到二十，自己先晕了。'],
+    [(f) => f.c2_wall_done, ['lady', 'monk', 'veil'], '昨夜寺墙那边有琴有笛，谁也没露面。我站着听完，脚都麻了。'],
+  ],
+  po: [
+    [(f) => f.my_verse, ['gent', 'elder', 'boy', 'girl'], '“{verse}”。……从前酒肆墙上有这么一句。墙倒了，我还记得。'],
+    [(f) => f.c2_dancer === 'me', ['maid', 'granny', 'elder'], '那台子上，有一年上元，有个人转了三圈，摔了。满街都笑。……多少年没听见满街笑了。'],
+    [(f) => f.c2_fed, ['granny', 'worker'], '从前有个人，给卖灯的丫头买过一块胡饼。如今换她给我们分饼了。'],
+  ],
+};
+/** 给 crowd 用：有该说的旧事就说一句，说过不再说 */
+export const remember = (w, key) => (p) => { const s = w.app?.state; if (!s) return null; const i = KNOWN[key].findIndex(([c, who], k) => c(s.flags) && !s.flags[`_kn_${key}${k}`] && (!who || who.includes(p.type))); if (i < 0) return null; s.flags[`_kn_${key}${i}`] = true; return KNOWN[key][i][2].replace('{verse}', s.flags.my_verse || ''); };
 export const PO = {
   any: ['……别大声。', '有吃的吗？没有就别看我了。', '你打南边来？南边……还有人吗。'],
   maid: ['我在等人。等的是谁，不敢说名字。', '草都长到腰了。蹲下去，谁也看不见。', '那边是灯楼。有一年上元，我在那儿丢过一只鞋。'],
