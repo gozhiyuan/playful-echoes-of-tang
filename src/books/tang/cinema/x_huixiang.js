@@ -4,7 +4,7 @@ import * as THREE from 'three'; import * as N from '../../../engine/nature.js'; 
 export default { id: 'x_huixiang', async create(S) {
   const fx = new FX(S), E = S.ease, L = S.lines, U = S.post.u, port = S.aspect < 1, D = S.dur, cl = (x) => Math.max(0, Math.min(1, x)), sg = (t, a, b) => cl((t - a) / (b - a)), io = (t, a, b) => E.inOut(sg(t, a, b)), mix = (a, b, k) => a + (b - a) * k;
   const s = L.map((l) => l.start), e = L.map((l) => l.end), meet = S.cues.meet, laugh = S.cues.laugh, still = S.cues.still; S.subtitles.color = '#f6efdd'; S.subtitles.halo = '#1c2624'; S.titleColor = '#26302c'; S.titleEnd = s[0] - .2;
-  const c1 = e[0] + .9, c2 = s[1] - .5, c3 = meet - .3, c4 = s[3] - .7, c5 = still - .1;
+  const c1 = e[0] + .9, c2 = s[1] - .5, c3 = meet - .3, c4 = s[3] - .7, c5 = still - .1, cF = s[3] + 2.5;
   // ---------- 岸上的一切（之后整份翻到水下） ----------
   const env = new THREE.Group(), fm = N.foliageMat(); const put = (p, x, z, deg = 0, y = 0, k = 1) => { const q = A.pc(); A.put(q, p, x, y, z, deg, k); if (q.s.length + q.g.length) env.add(N.mesh(A.geo(q))); if (q.f.length) env.add(N.mesh(N.merge(q.f), fm)); };
   const JN = { column: '#6b4a3c', beam: '#6b4a3c', beam2: '#7d6a58', plaster: '#f1ece0', door: '#6d4636', lattice: '#5d4438', tile: '#4d575c', ridge: '#353d42', gold: '#8d7a55', soffit: '#cdbf9f' };
@@ -29,7 +29,7 @@ export default { id: 'x_huixiang', async create(S) {
   const flip = [heR, boy, manR, k0R]; const rg = new THREE.Group(); rg.scale.y = -1; S.scene.add(rg); flip.forEach((a) => { rg.add(a.g); a.g.traverse((o) => { o.castShadow = false; }); });
   // 三个孩子：衣色分开
   kids.forEach((k, i) => k.g.traverse((o) => { if (o.isMesh && i) { const m = o.material, c = o.material = m.clone(); c.onBeforeCompile = m.onBeforeCompile; c.customProgramCacheKey = m.customProgramCacheKey; c.userData = m.userData; c.color?.set(['#fff', '#ffd9b0', '#d9c8ff'][i]); } }));
-  const heT = [[0, 'idle'], [s[0] + 1.6, 'nod'], [e[0] + .2, 'idle'], [c2, 'talk2'], [s[1] + 1.9, 'think'], [c3, 'idle'], [s[2] + 1.8, 'bow'], [c4, 'idle'], [s[3] + .8, 'startle'], [e[3] - .2, 'think'], [laugh + .3, 'laugh'], [c5, 'idle'], [c5 + 4.5, 'nod'], [c5 + 7, 'idle']]; S.poseAt(he, heT); S.poseAt(heR, heT); S.poseAt(boy, [[0, 'idle'], [3.2, 'wave'], [5.6, 'idle'], [c5, 'idle'], [c5 + 4.5, 'wave'], [c5 + 7, 'idle']]);
+  const heT = [[0, 'idle'], [s[0] + 1.6, 'nod'], [e[0] + .2, 'idle'], [c2, 'talk2'], [s[1] + 1.9, 'think'], [c3, 'idle'], [s[2] + 1.8, 'bow'], [c4, 'idle'], [s[3] + 1.5, 'nod'], [cF, 'idle'], [c5, 'idle'], [c5 + 4.5, 'nod'], [c5 + 7, 'idle']]; S.poseAt(he, heT); S.poseAt(heR, heT); S.poseAt(boy, [[0, 'idle'], [3.2, 'wave'], [5.6, 'idle'], [c5, 'idle'], [c5 + 4.5, 'wave'], [c5 + 7, 'idle']]);
   const kt = [[c3, 'run'], [meet + 1.5, 'startle'], [s[2] + .4, 'idle'], [s[2] + 2, 'point'], [c4, 'idle'], [s[3] + .2, 'bow'], [s[3] + 1.9, 'pointup'], [laugh - .2, 'laugh'], [c5, 'idle']]; kids.forEach((k, i) => S.poseAt(k, i ? [[c3, 'run', i * .3], [meet + 1.7 + i * .35, ['', 'think', 'idle'][i]], [s[2] + 1 + i * .5, ['', 'idle', 'talk3'][i]], [c4, 'idle'], [s[3] + 1.2, ['', 'talk2', 'shake'][i]], [laugh - .1 + i * .2, ['', 'clap', 'laugh'][i]]] : kt)); S.poseAt(k0R, [[0, 'idle']]);
   const DAY = { sun: [-.5, .72, .5], sunCol: '#fff6de', shade: '#8ea6a4', mist: '#eae8d8', top: '#9fc0c0', low: '#efe9d4', fog: [40, 190, 0, 0], stars: 0, moon: 0, disc: 0, cloud: .4, ink: '#26302e', paper: '#efe8d4' };
   // ---------- 镜头 ----------
@@ -39,12 +39,14 @@ export default { id: 'x_huixiang', async create(S) {
   const B3 = S.path([[c2, 7.6, 1.75, 2.5, 5.5, 1.62, -1.1, 28], [c3 + .1, 7.0, 1.72, 1.9, 5.5, 1.66, -1.1, 27]]);
   const B4 = S.path([[c3, 11.2, 1.02, 1.1, 5.4, 1.2, -1.5, 38], [s[2] + .5, 10.9, 1.05, .9, 5.4, 1.2, -1.45, 36], [c4 + .1, 10.4, 1.1, .7, 5.4, 1.25, -1.35, 34]]);
   const B5 = S.path([[c4, 3.7, 1.75, .1, 8.0, .95, -1.05, 34], [e[3], 3.9, 1.65, .0, 8.0, 1.0, -1.05, 31], [laugh, 3.6, 1.6, .7, 7.4, 1.0, -1.0, 34], [c5 + .1, 3.2, 1.65, 1.2, 7.1, 1.0, -.95, 36]]);
+  // 孩子问完，镜头给老人的脸：先是一愣，张了张嘴，没有声音；孩子笑起来，他也只好笑一下
+  const BF = S.path([[cF, 7.35, 1.86, -.6, 5.5, port ? 1.72 : 1.7, -1.1, 29], [c5 + .1, 7.0, 1.88, -.7, 5.5, port ? 1.76 : 1.76, -1.1, 27]]); const FACE = [[0, 'normal'], [c2, 'smile'], [s[1] + 1.8, 'normal'], [c3, 'smile'], [c4, 'smile'], [cF, 'surprise'], [cF + .75, 'talk1'], [cF + 1.05, 'neutral'], [cF + 1.35, 'talk2'], [cF + 1.55, 'sad'], [cF + 2.55, 'smile'], [c5, 'normal']];
   const B6 = S.path([[c5, 5.4, 1.5, 8.4, 5.4, 1.35, 0, 30], [c5 + 2.2, 5.4, 1.4, 8.4, 5.4, .9, 0, 30], [c5 + 4.4, 5.4, 1.9, 8.0, 5.4, -.6, 1.2, 29], [D - 1, 5.4, 1.9, 7.6, 5.4, -1.0, 1.2, 21]]);
   const hx = 5.5, hz = -1.1;
   return { dispose: () => fx.dispose(), update(t) {
     S.time(DAY); S.shadowR = 16; S.shadowAt.set(t < c1 ? 0 : 5, 0, -3); U.uLine.value = .62; U.uBloom.value = .16; U.uVig.value = .7; U.uSat.value = 1.05; U.uFade.value.set(.945, .93, .87, 0);
     PK = port ? t < c1 ? 1.05 : t < c2 ? 1.25 : t < c3 ? 1.35 : t < c4 ? 1.15 : t < c5 ? 1.2 : 1.12 : 1;
-    if (t < c1) S.camAt(B1, t); else if (t < c2) S.camAt(B2, t); else if (t < c3) S.camAt(B3, t); else if (t < c4) S.camAt(B4, t); else if (t < c5) S.camAt(B5, t); else S.camAt(B6, t);
+    if (t < c1) S.camAt(B1, t); else if (t < c2) S.camAt(B2, t); else if (t < c3) S.camAt(B3, t); else if (t < c4) S.camAt(B4, t); else if (t < cF) S.camAt(B5, t); else if (t < c5) S.camAt(BF, t); else S.camAt(B6, t);
     { const d = S.camera.getWorldDirection(new THREE.Vector3()); skyM.u.uH.value = -d.y / Math.tan(S.camera.fov * Math.PI / 360); }
     // 船：第一场镜头跟着船（船不动，水和岸动）；第二场靠岸
     const A1 = t < c1, bob = Math.sin(t * 1.5) * .03; let X = 0, Z = 0; if (A1) { X = 0; Z = -.55; env.position.x = mir.position.x = 6 - t * .32; env.position.z = mir.position.z = -4; } else { env.position.set(0, 0, 0); mir.position.set(0, 0, 0); X = mix(-6.5, 1.2, E.out(sg(t, c1 - 1.5, c2 + .8))); Z = 1.1; }
@@ -57,6 +59,7 @@ export default { id: 'x_huixiang', async create(S) {
     uR[0].set(X + 2.0, Z + 1.1, sw - 1.0 + 10, 1); uR[1].set(X - 1.7, Z + .9, (Math.floor((t - .4) / 2.4) * 2.4 + .4) + 10, onB ? .7 : 0); uR[2].set(5.3, 3.3, sw2 - .9 + 10, 1); uR[3].set(1.5, 3.4, c5 + 1.2 + 10, .5);
     // 孩子们从桥那头跑来
     const G0 = [[8.0, -1.5], [8.5, .35], [7.7, -2.4]]; kids.forEach((k, i) => { k.g.visible = t >= c3 - .05 && (t < c5 || i === 0); const u = E.out(sg(t, c3 - .2, meet + 1.5 + i * .3)), p = G0[i]; k.g.position.set(mix(p[0] + 4.4, p[0], u), .62, mix(p[1] - 4.2, p[1], u)); k.g.scale.setScalar([1, .9, 1.08][i]); k.g.rotation.set(0, mix([-.7, -1.0, -.7][i], [-1.41, -2.02, -1.07][i], E.inOut(sg(u, .75, 1))), 0); }); if (t >= c5) { kids[0].g.position.set(5.85, .62, 1.35); kids[0].g.rotation.y = -.05; } k0R.g.visible = t >= c5; k0R.g.position.copy(kids[0].g.position); k0R.g.rotation.copy(kids[0].g.rotation);
+    { let f = 'normal'; for (const [a, b] of FACE) if (t >= a) f = b; he.face(f); if (t >= cF && t < c5) { const k = io(t, cF + 1.5, cF + 2.5); he.g.rotation.y = 1.42 + .1 * k; } }
     const cut = (a, w = .3) => Math.max(0, 1 - Math.abs(t - a) / w); let F = Math.max(cut(c1), cut(c2, .2), cut(c5, .5)); if (t < 1.1) F = 1 - sg(t, 0, 1.1); if (t > D - 1.7) F = sg(t, D - 1.7, D - .1); U.uFade.value.w = F;
   } };
 } };
