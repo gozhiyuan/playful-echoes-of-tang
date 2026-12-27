@@ -81,6 +81,8 @@ ch7 jiangyue江月(shui,qi) guyan孤雁(tian,qing) kongbei空杯(ren,jing) dapen
 - `@goto 人 位置 [run] [face=位置] [d=米] [&]` 走到某处/某人跟前（目标是人时默认停在 1.15m 外并面向他）。
 - `@prop 名 at 位置 [model=模型] [scale=] [rot=度] [float]` 放道具；`@prop 名 to 位置 [毫秒] [arc=抛高] [&]` 移动/抛/递（目标是手就落进手里）；`@prop 名 off` 收走。道具模型：public/assets/models/prop_<id>.glb 或 books/tang/props.js 的程序化模型。
 - `@hold 人 道具|none` 长期拿着。`@look 人 位置|none` 只转头看。`@emote 人 ！|？|…|♪|怒|汗|笑|泪` 头顶一笔墨。
+- `@tremble 人 [幅度=.05]|none` 手发抖（叠在动作上）。`@cam 甲~乙 hands|near|mid` 侧面拍两人之间，甲总在画左（递东西、递杯子都用它）。
+- 章节定义可写常驻道具 `props:[{id,at,if,model,scale,rot}]`：按条件自动摆/收，读档重进也在（剧情里可照常用 `@prop 名 …` 动它，条件变了会收走）。
 - `@fx splash|drip|dust|spark|petal|ink|breath|snow|leaf|gold 位置 [倍数]`
 - 镜头新增：`@cam 人 close|hands|side|back|full`（原有 near mid wide low over）。
 - **位置写法**：点名 `pool` ｜ 人物 `libai` ｜ 道具名 ｜ 两者之间 `a~b:0.3` ｜ 加偏移 `点+右,上,前`（米，以该点/人物朝向为准）｜ 手 `libai/R` `me/L`，背 `libai/B`。
