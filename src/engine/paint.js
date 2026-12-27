@@ -157,8 +157,7 @@ export class Post {
     const k = Math.max(1, h / 800); this.u.uPx.value.set(k / w, k / h); this.u.uAsp.value = w / h; G.uRes.value.set(w, h);
   }
   render(scene, cam, target = null) {
-    this.u.uNF.value.set(cam.near, cam.far); const r = this.r; r.setRenderTarget(this.rt); r.clear(); r.render(scene, cam);
-    r.shadowMap.autoUpdate = false;
+    this.u.uNF.value.set(cam.near, cam.far); const r = this.r; r.setRenderTarget(this.rt); r.clear(); /* 手机上影子隔帧更新：贴图与矩阵一起留用，看不出差别 */ if (scene !== this._sc || (this._sn = (this._sn || 0) + 1) % (this.shEvery || 1) === 0) { r.shadowMap.needsUpdate = true; this._sc = scene; } r.shadowMap.autoUpdate = false; r.render(scene, cam); r.shadowMap.needsUpdate = false;
     if (this.u.uBloom.value > 0) { const b = this.bu, k = 1.6 / this.b1.width, kv = 1.6 / this.b1.height; this.q.material = this.bm; const pass = (t, to, x, y, th) => { b.t.value = t; b.d.value.set(x, y); b.th.value = th; r.setRenderTarget(to); r.render(this.scene, this.cam); }; pass(this.rt.texture, this.b2, k, 0, .62); pass(this.b2.texture, this.b1, 0, kv, 0); pass(this.b1.texture, this.b2, k * 2.6, 0, 0); pass(this.b2.texture, this.b1, 0, kv * 2.6, 0); this.q.material = this.mat; }
     r.setRenderTarget(target); r.render(this.scene, this.cam); r.shadowMap.autoUpdate = true;
   }
