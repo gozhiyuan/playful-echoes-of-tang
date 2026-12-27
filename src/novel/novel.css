@@ -1,4 +1,5 @@
 @keyframes nvrin{from{opacity:0;transform:translate(-50%,8px)}}
+@keyframes nvrdrop{50%{transform:scale(.35);opacity:.4}}
 body{ /* 套一层，理由同 studio.css */
 .nvr{position:relative;width:100%;height:100%;min-height:340px;display:flex;flex-direction:column;font-family:"EOT Kai",KaiTi,STKaiti,"Songti SC",serif;color:inherit;user-select:none;-webkit-user-select:none;overflow:hidden}
 .nvr *{box-sizing:border-box}
@@ -40,7 +41,7 @@ body{ /* 套一层，理由同 studio.css */
 .nvr-ch{display:flex;align-items:baseline;gap:8px}.nvr-ch b{font-weight:400;font-size:18px}.nvr-ch span{font-size:14px;color:#7d7061}.nvr-ch.cur{border-color:#a5321f!important;box-shadow:inset 0 0 0 1px #a5321f;color:#a5321f}
 .nvr .pri{background:#a5321f;color:#f7efdc;border-color:#a5321f!important;padding:0 22px;font-size:17px}.nvr .pri:hover{background:#8d2817}.nvr .pri:disabled{background:#a5321f;opacity:.4}
 .nvr-sheet{flex:1 1 0!important;min-height:120px;overflow-y:auto;background:#fbf6ea;padding:20px 26px;box-shadow:inset 0 0 0 1px rgba(120,96,56,.25);user-select:text;-webkit-user-select:text;outline:none}.nvr-sheet h4{font:400 30px/1.3 "EOT Brush","EOT Kai",serif;margin:0 0 12px;text-align:center}.nvr-sheet p{font-size:18px;line-height:1.95;color:#2a2420;text-indent:2em;margin:0 0 .5em}
-.nvr-seq .wait::after{content:"";display:inline-block;width:9px;height:9px;margin-left:10px;border-radius:50%;background:#2a2420;animation:nvrdrop 1.1s ease-in-out infinite}@keyframes nvrdrop{50%{transform:scale(.35);opacity:.4}}
+.nvr-seq .wait::after{content:"";display:inline-block;width:9px;height:9px;margin-left:10px;border-radius:50%;background:#2a2420;animation:nvrdrop 1.1s ease-in-out infinite}
 .nvr-had>div{display:flex;justify-content:space-between}.nvr-had .del{color:#7d7061;font-size:15px}.nvr-had .sure{color:#a5321f}
 @media(max-width:560px){.nvr-seq{padding:16px 16px 18px;gap:10px}.nvr-ch{flex:1;flex-direction:column;gap:0;padding:6px 8px!important;align-items:center}.nvr-ch span{font-size:13.5px}.nvr-row.lens{flex-wrap:nowrap}.nvr-sheet{padding:14px 16px}.nvr-bar .seq{padding:0 8px}}
 @media(max-height:420px){.nvr-seq{padding:12px 20px;gap:8px}.nvr-seq h3{font-size:24px}.nvr-sheet{min-height:90px;padding:10px 20px}}
