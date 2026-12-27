@@ -26,7 +26,7 @@
 命令：
 `@set flag [值=true]` `@bond libai 5` `@heart hao 1` `@item 名id [n]`（负数移除）`@image cardId`（获得意象）`@codex id` `@poem id`（诗入诗卷）
 `@cine id` 播动画｜`@duel id` 结果 result='win'|'lose'｜`@mode id` 玩法模式 result 由模式决定｜`@fill blankId` 打开补白选卡，结果写 flag.<blankId>=cardId 并在场景里画出来
-`@move actor point [run]`（等待走到；后缀 `&` 不等待）`@warp actor point` `@face actor actor2|point` `@pose actor 动作` `@show actor` `@hide actor` `@player point`
+`@move actor point [run]`（等待走到；后缀 `&` 不等待）`@warp actor point` `@face actor actor2|point[+右,上,前]` `@pose actor 动作` `@show actor` `@hide actor` `@player point`
 `@cam actor|point [near|mid|wide|low|over]` `@cam free` `@fade black|paper|clear [ms]` `@wait ms` `@time day|dusk|night|dawn` `@weather none|snow|rain|petal|ash|leaves` `@music id|none` `@sfx id` `@shake`
 `@paint point 半径 [ms]` 在某处晕开颜色｜`@paintall [ms]`｜`@unpaint [ms]`
 `@chapter ch2` 时间一跳，进入下一章｜`@nameentry`｜`@ending end_guren`
@@ -79,6 +79,7 @@ ch7 jiangyue江月(shui,qi) guyan孤雁(tian,qing) kongbei空杯(ren,jing) dapen
 凡是台词/旁白里写到的动作，都要真的演出来：先动作，后台词；动作段不超过 6 秒，宁可一次一拍。
 - `@act 人 动作 [秒] [hold] [at=位置] [&]` 演一个动作。一次性动作等做完，循环动作演 N 秒，然后回到基本姿势；`hold` 停在末帧（之后用 `@rest 人` 放开）；`&` 不等待（可以边说话边做）。`me` = 玩家。
 - `@goto 人 位置 [run] [face=位置] [d=米] [now] [&]` 走到某处/某人跟前（目标是人时默认停在 1.15m 外并面向他）；`now` = 直接放到那儿（可带高度，如站上凳子）。
+  （`@goto 人 某处+偏移 now` 摆得很近的两个人，镜头不会再把他们拨开；到节点结束为止）
 - `@prop 名 at 位置 [model=模型] [scale=] [rot=度] [float]` 放道具；`@prop 名 to 位置 [毫秒] [arc=抛高] [&]` 移动/抛/递（目标是手就落进手里）；`@prop 名 off` 收走。道具模型：public/assets/models/prop_<id>.glb 或 books/tang/props.js 的程序化模型。
 - `@hold 人 道具|none` 长期拿着。`@look 人 位置|none` 只转头看。`@emote 人 ！|？|…|♪|怒|汗|笑|泪` 头顶一笔墨。
 - `@act … hold=.4` 停在动作 40% 处不动，直到 `@rest 人`。`@tremble 人 [幅度=.05]|none` 手发抖（叠在动作上）。`@cam 甲~乙 hands|near|mid` 侧面拍两人之间，甲总在画左（递东西、递杯子都用它）。末尾加 `cut` 直接切过去。`@api 名 [参数] [&]` 调场景的 `w.api.名(game, …参数)`（如 ch6 的 `board`/`shove 米 毫秒`/`ashore`）。
@@ -104,7 +105,7 @@ ch7 jiangyue江月(shui,qi) guyan孤雁(tian,qing) kongbei空杯(ren,jing) dapen
 ### 外传包的补充约定（encounters）
 - 包还可以带：`models:{…}`（文档用）、`card`（舆图上的小图）、`cinema:{x_id:{title,poem}}` + `films:{x_id:()=>import('./film.js')}`（自己的诗影，剧情里 `@cine x_id`）。
 - `def.setup(w, game)`：场景建好、人物进场之前调用一次，可 `w.point(名,x,z,朝向,y?)` 加点、`w.add(mesh)` 加布景、`w.onUpdate((t,dt)=>{})`、`w.lamp(…)`、`w.circle/box(…)`。`def.models:['liuzongyuan',…]` 预加载。
-- `encounters/_kit.js`：`addPoints` `onFlags`（每次 @set 之后同步布景）`doorLeaves`（能推开的门）`birds`（惊鸟）`swingBar`（力道盘）`polyline`，并转出 modes/_fx.js 的全部小工具。
+- `encounters/_kit.js`：`addPoints` `onFlags`（每次 @set 之后同步布景）`doorLeaves`（能推开的门）`birds`（惊鸟）`swingBar`（力道盘）`polyline` `sounds`（现合成的狗叫、滴水），并转出 modes/_fx.js 的全部小工具。
 - `@leave` 结束外传回到主线（主线里写了无效）。`@ride 人 坐骑|none [鞍高]` 骑上去/下来；坐骑可以照常 `@goto`，人跟着走。
 - `ui/cardart.js` 的 `addArt({卡id(b){…}})`：给自己的意象卡画图；不画就用默认画法。
 - `game.auto=true` 是自动试玩标记（tools/play_pack.cjs 会设）：玩法模式里见到它就自己打完，方便测试。

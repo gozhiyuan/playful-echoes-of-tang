@@ -301,11 +301,11 @@
 ? 翻到《静夜思》。
   @sfx paper
   @rest me
-  @act me think 60 &
+  @act me think hold=.45 &
   : 目录里找了一会儿。在第六卷。
 @cam me near
-@act me think 12 &
-@cam me hands
+@act me think hold=.45 &
+@cam me near
 : “床前看月光，疑是地上霜。举头望山月，低头思故乡。”
 @wait 1200
 @if flag.c8_dream
@@ -318,22 +318,23 @@
 @wait 800
 ? 合上书。
   @rest me
-  @cam me hands
+  @cam me near
   @act me shake 1 &
   @sfx paper
   : 书脊压得太久，合不拢。我一松手，它自己又翻开了，翻到后头的一页。
 ? 再往后翻一翻。
   @rest me
-  @cam me hands
+  @cam me near
   @act me wipe 1 &
   @sfx paper
   : 纸很薄，一翻就是一叠，停在后头的一页。
 @sfx paper
 @wait 900
 @cam me near
+@act me think hold=.45 &
 : 第二十卷。《把酒问月》。
 @wait 1400
-@cam me hands
+@cam me near
 : 题目底下，有一行小字。是他自己注的。
 @music none
 @wait 2200
@@ -345,7 +346,7 @@
 ? 去看后人的注。
   : 注家只写了一句。
 @wait 1200
-@cam me hands
+@cam me near
 : “贾淳，生平不详。”
 @wait 2400
 @if flag.c8_dream
@@ -632,12 +633,12 @@
 @prop vol to xiaozhou/R 500 arc=.05
 @face xiaozhou shelf+3,0,.4
 @wait 500
-@act xiaozhou think 60 &
+@act xiaozhou think hold=.45 &
 @cam xiaozhou near
 : 小周也不知道该从哪儿找起，就一页一页地翻。
 : 窗外有人扫雪。翻到第二十卷，扫雪的声音停了。
 @wait 1200
-@cam xiaozhou hands
+@cam xiaozhou mid
 : 《把酒问月》。
 : 题目底下，有一行小字。
 @wait 2400

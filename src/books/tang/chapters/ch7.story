@@ -853,7 +853,8 @@
   @act libai think 3.4
   @goto xiaoman libai+-.75,0,1 now face=libai
   @pose xiaoman idle
-  @cam xiaoman~libai near
+  @goto me bed+1.9,0,.9 now face=libai
+  @cam xiaoman~libai near cut
   @act libai give 1.4 at=xiaoman &
   @wait 500
   @act xiaoman take 1.3 &
@@ -861,6 +862,7 @@
   @wait 500
   李白: 好墨。磨吧。
   > 他的诗，他的墨。两个人到底在一张纸上见了面。
+  @goto me bed+.55,0,.8 face=libai &
   @bond wangwei 4
 @end
 @prop ik off

@@ -2019,7 +2019,7 @@
 杜甫: 石头。双儿。阿九。大头。小豆……
 @look dufu none
 @prop nb at dufu/L model=ledger
-@cam dufu near
+@cam xiaoman~dufu near
 @act dufu write 1.2 &
 : 十三个名字，他一个没漏。念完，在本子上点了一点。
 @prop nb off

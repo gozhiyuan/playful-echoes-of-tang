@@ -1597,7 +1597,11 @@
 : 醒来的时候，人都到门口去了。羽毛扫成了一小堆，放在我枕头边上。
 @player seat5
 @pose player sit
-@cam pile near
+@prop pile at seat5+0.45,0.05,0.35 model=feather scale=1.4 rot=0
+@prop pile1 at seat5+0.52,0.06,0.3 model=feather scale=1.4 rot=70
+@prop pile2 at seat5+0.4,0.07,0.28 model=feather scale=1.4 rot=140
+@prop pile3 at seat5+0.47,0.1,0.33 model=feather scale=1.4 rot=210
+@cam pile+0,.4,0 near
 > 我是修古籍的。古籍上写得很清楚：天宝四载秋，两人在[[石门|c_shimen]]分手。
 @pose player idle
 > 此后，一直到死，没有再见过。
