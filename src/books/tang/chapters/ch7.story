@@ -685,7 +685,9 @@
 李白: 也好。外头冷。
 李白: 那你把榻挪一挪，挪到窗子跟前。我不去了，让它自己来。
 : 我把榻推过去，把窗子支开一道缝。外头还没有光过来。
+@warp libai bed_lie
 @pose libai lie
+@cam bed mid
 李白: 你坐下。跟我说说，你们那儿的夜里，什么样子？
 ? 很亮。亮得看不见银河。
   @heart jing 1
@@ -782,6 +784,8 @@
 > 有些东西，放在原处就是最好的修法。
 
 ## ch7_final
+@warp player river_c
+@face player xiaoman
 @cam river mid
 : 小满蹲在水边洗砚台。墨化进江里，一缕一缕，走得很慢。
 小满: 师父。
