@@ -13,7 +13,7 @@ const f = (pl, id, o, who, pages, spots = [], open = '') => {
 };
 
 export default {
-  studio: { name: '修复室', old: '', now: '西安', ll: [108.94, 34.27], dx: -205, dy: -78, r: 60, art: 'house', ch: ['ch0', 'ch8'], unlock: 'reach.ch0', card: 'gudeng', blurb: '三楼靠东那间。灯总是忘了关，暖气总是停得早。故事从这张桌子开始。', pages: ['d_sanbaishou'],
+  studio: { peek: false, name: '修复室', old: '', now: '西安', ll: [108.94, 34.27], dx: -205, dy: -78, r: 60, art: 'house', ch: ['ch0', 'ch8'], unlock: 'reach.ch0', card: 'gudeng', blurb: '三楼靠东那间。灯总是忘了关，暖气总是停得早。故事从这张桌子开始。', pages: ['d_sanbaishou'],
     scenes: [f('studio', 'night', { label: '深夜', when: '雪还在下', scene: 'studio', variant: null, spawn: 'start', time: 'night', weather: 'snow', music: 'studio', unlock: 'reach.ch1' }, [],
       [[1, 'shelf', [': 书架最底下压着一张旧书页，从外婆那本上掉下来的。', 'd_sanbaishou', '> 页脚有铅笔画的一只鸭子。我五岁画的，她没有擦。']]],
       [['window', '窗', [': 雪停一阵，下一阵。楼下的猫脚印让新雪盖住了，又踩出来一行。']], ['phone', '手机', ['小周: 你到底走没走？', '小周: 算了，别回我了。灯记得关。', '> 我把灯关了，又开开。太黑，找不着鞋。']], ['chair', '椅子', [': 椅子腿下垫着一折报纸。不垫的话，往左歪。', '> 垫了四年了。报上的天气预报是晴。']]], '> 桌上的纸还是老样子。急不来。\n: 屋里只有灯在响。') ] },
@@ -62,7 +62,7 @@ export default {
       { id: 'wash', name: '妇人', model: 'villager_f', at: 'pier', say: ['妇人: 猿又叫了一夜。', '我: 听着难过吗？', '妇人: 你们外来的听着难过。我们听着，是明天要下雨。'], again: ['妇人: 你看，云上来了。它们比县里的告示准。'] }],
       [[1, 'boat', [': 船板缝里塞着一页纸，堵漏用的。渔歌抄在上头，叫水泡开了。', 'd_yuanming', '> 没漏。看来好诗也能压舱。']], [2, 'view', [': 城垛上一页，压纸的石头是湿的。', 'd_shennv', '> 对面山头的云，早上来，傍晚也来。']], [3, 'start', [': 路边一块石头，底下压着半张军图似的东西。看了半天，画的是石头。', 'd_bazhen', '']]].map((p) => p[1] === 'start' ? [p[0], 'libai', p[2]] : p),
       [], ': 云还是从江面一直堆到城门口。\n> 这回没有船等我。可以慢慢看它散。')] },
-  caishi: { name: '当涂', old: '宣州当涂，采石矶', now: '安徽马鞍山', ll: [118.45, 31.62], dx: 6, dy: 34, r: 76, art: 'boat', ch: ['ch7'], unlock: 'reach.ch7', card: 'jiangyue', blurb: '李阳冰做县令的地方。江边有块石头，伸出去老远，月亮好的晚上，总有人坐在上头。', pages: ['d_xietiao', 'd_tianmen', 'd_caishimu'],
+  caishi: { peek: false, name: '当涂', old: '宣州当涂，采石矶', now: '安徽马鞍山', ll: [118.45, 31.62], dx: 6, dy: 34, r: 76, art: 'boat', ch: ['ch7'], unlock: 'reach.ch7', card: 'jiangyue', blurb: '李阳冰做县令的地方。江边有块石头，伸出去老远，月亮好的晚上，总有人坐在上头。', pages: ['d_xietiao', 'd_tianmen', 'd_caishimu'],
     scenes: [f('caishi', 'xue', { label: '雪后', when: '又一年 · 冬', scene: 'caishi', variant: null, spawn: 'start', time: 'dusk', weather: 'snow', music: 'caishi', unlock: 'reach.ch8' }, [
       { id: 'yang', name: '李阳冰', model: 'liyangbing', at: 'yangbing', say: ['李阳冰: 扫雪。别踩，那是个“月”字。', '我: 怎么缺了一笔？', '李阳冰: 猫踩的。老夫看了看，比老夫写的好，就留着了。'], again: ['李阳冰: 集子编完了。序写了四遍，越写越短。', '李阳冰: 写到末了，发现他自己都说过了。'] },
       { id: 'fish2', name: '渔人', model: 'boatman', at: 'river_b', pose: 'sit', say: ['渔人: 来看月亮的吧？坐那块石头，那块看得全。', '渔人: 这阵子总有人来，坐一会儿，倒一杯酒在江里，走了。', '我: 您不嫌吵？', '渔人: 不嫌。鱼都比别处的好钓，就是有点晃。'], again: ['渔人: 你问捞月那个事？我天天在这儿，没看见。', '渔人: 可人家问我，我都说看见了。'] }],

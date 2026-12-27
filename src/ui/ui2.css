@@ -89,3 +89,5 @@
 .eot-talk.old .tools>:nth-child(3){display:none}
 @media (max-height:500px){.cx-tools .lg span:last-child{display:none}.pg-codex header{flex-wrap:nowrap}.cx-tools{flex-wrap:nowrap}}
 html,body,#ui,.eot-ui{overflow:clip}
+
+.pin.ghost .pin-n{background:rgba(243,235,216,.82);color:#6b5a42;box-shadow:0 0 0 1px rgba(90,70,44,.45)}.pp-in .ahead{color:#8a4a34;font-size:.92em}
