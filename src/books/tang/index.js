@@ -5,14 +5,14 @@ import ch0 from './chapters/ch0.js'; import ch1 from './chapters/ch1.js'; import
 import { PAGES as pages, codex as cp } from './pages.js'; import { tick } from './modes/_pages.js';
 import props from './props.js'; import trials from './trials.js'; import places from './places.js';
 // 外传/扩展人物：encounters/<id>/index.js 放进去就会自动登记（见 docs/EXTEND.md）
-import ask from './ask.js';
+import ask from './ask.js'; import films from './films/index.js';
 const packs = Object.values(import.meta.glob('./encounters/*/index.js', { eager: true })).map((m) => m.default); const all = (k, base) => Object.assign({ ...base }, ...packs.map((p) => p[k] || {}));
 // 剧本按章懒加载：进哪一章取哪一章；打开典故页时才一次取齐
 const CH = [ch0, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8], TEXT = import.meta.glob('./chapters/*.story', { query: '?raw', import: 'default' });
 const story = async (ch) => { const f = !ch.story && TEXT[`./chapters/${ch.id}.story`]; if (f) ch.story = await f().catch(() => f()); return ch; };
 const strip = (g) => Object.fromEntries(Object.entries(g).map(([k, v]) => [k.split('/').pop().replace('.js', ''), v]));
 export default {
-  id: 'tang', title: '梦回大唐', en: 'Echoes of Tang', cast: all('cast', cast), cards: all('cards', cards), poems: all('poems', poems), ask: all('ask', ask), endings, codex: all('codex', { ...ca, ...cb, ...cc, ...cd, ...cp }), items: all('items', { ...ia, ...ib, ...ic }), props: all('props', props), trials: all('trials', trials), places, pages, tick, encounters: packs, chapters: CH, story, stories: () => Promise.all(CH.map(story)), storiesReady: () => CH.every((c) => c.story),
+  id: 'tang', title: '梦回大唐', en: 'Echoes of Tang', cast: all('cast', cast), cards: all('cards', cards), poems: all('poems', poems), ask: all('ask', ask), endings, codex: all('codex', { ...ca, ...cb, ...cc, ...cd, ...cp }), items: all('items', { ...ia, ...ib, ...ic }), props: all('props', props), trials: all('trials', trials), places, films, pages, tick, encounters: packs, chapters: CH, story, stories: () => Promise.all(CH.map(story)), storiesReady: () => CH.every((c) => c.story),
   cinema: { c0_open: { title: '入画' }, ...Object.fromEntries(Object.entries(poems).map(([k, p]) => [k, { title: p.title, poem: k }])), ...all('cinema', {}) },
   cinemaModules: { ...strip(import.meta.glob('./cinema/*.js')), ...all('films', {}) }, scenes: strip(import.meta.glob('./scenes/*.js')), modes: { ...strip(import.meta.glob(['./modes/*.js', '!./modes/*_barks.js', '!./modes/_*.js'])), ...all('modes', {}) },
   facts: () => import('./facts.js'),

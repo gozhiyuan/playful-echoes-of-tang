@@ -257,6 +257,7 @@ def parse(s,key):
         m=re.match(r"([b#]?)([1-7])([',]*)(.*)$",w);k=key+SC[m[2]]+{'b':-1,'#':1,'':0}[m[1]]+12*(m[3].count("'")-m[3].count(','))
         o.append((b,d,k,m[4]+br));b+=d
     return o,b
+AMBT={'env','birds','crow','drop','ape','fire','foley','foley2','oar','far'}  # 环境声与动作声，其余算音乐
 class Mix:
     def __init__(s,dur,seed=1,tail=6.):
         s.dur=dur;s.n=int((dur+tail)*SR);s.tr={};s.rng=np.random.default_rng(seed);s.fx={};s.lines=[];s.cues=[];s.gate=None;s.free=set()
@@ -322,7 +323,7 @@ class Mix:
     def cue(s,name,t):s.cues.append(dict(t=round(t,3),name=name))
     def set(s,tr,g=1.,rev=0.,space='hall',eq=None,body_=None,wid=None,duck=1.):s.fx[tr]=(g,rev,space,eq,body_,wid,duck)
     def render(s,duckdb=6.,auto=None,arc=None):
-        out=np.zeros((s.n,2));sends={};plain=np.zeros((s.n,2));psend={};vox=np.zeros((s.n,2));gt=np.interp(np.arange(s.n)/SR,*zip(*s.gate))[:,None] if s.gate else None
+        amb=np.zeros((s.n,2));asend={};out=np.zeros((s.n,2));sends={};plain=np.zeros((s.n,2));psend={};vox=np.zeros((s.n,2));gt=np.interp(np.arange(s.n)/SR,*zip(*s.gate))[:,None] if s.gate else None
         duck=np.ones(s.n)
         if 'voice' in s.tr:
             e=np.zeros(s.n)
@@ -343,14 +344,16 @@ class Mix:
             if arc:x=x*db(np.interp(np.arange(s.n)/SR,*zip(*arc)))[:,None]
             if gt is not None and not fr:x=x*gt
             y=x*(10**(-duckdb*dk*duck/20))[:,None] if dk else x
-            out+=y;plain+=x
+            out+=y;plain+=x;am=k in AMBT
+            if am:amb+=x
             if rev:sends[sp,fr]=sends.get((sp,fr),0)+y*rev;psend[sp,fr]=psend.get((sp,fr),0)+x*rev
-        for S_,O in((sends,out),(psend,plain)):
+            if rev and am:asend[sp,fr]=asend.get((sp,fr),0)+x*rev
+        for S_,O in((sends,out),(psend,plain),(asend,amb)):
             for (sp,fr),x in S_.items():
                 y=oaconvolve(filt(x,130,None,1),ir(sp),axes=0)[:s.n]*.55
                 if gt is not None and not fr:y=y*gt
                 O+=y
-        out=out+vox;s.out=out;s.bed=plain;s.vox=vox;return out
+        out=out+vox;s.out=out;s.bed=plain;s.amb=amb;s.vox=vox;return out
 # ---------------------------------------------------------------- mastering / export
 def lufs(x):
     y=lfilter([1.53512485958697,-2.69169618940638,1.19839281085285],[1,-1.69065929318241,.73248077421585],x,axis=0)

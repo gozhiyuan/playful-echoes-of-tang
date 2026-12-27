@@ -1,5 +1,6 @@
 """讲解旁白（中/英）与英文诗句朗诵。
 usage: explain.py [cine ids…]           -> public/assets/audio/studio/<id>_<zh|en>.mp3 + .json
+       explain.py --beats <文件> [段…]    -> 节拍式影片（故事/深度讲解/我的故事）：读 default 导出里每段的 say；文件名_段_<zh|en>
        explain.py --verse [ids…]        -> public/assets/audio/cine/<id>_ve.mp3，并把 en:[[起,长]…] 写进时间轴 json"""
 import sys,json,os,re,subprocess
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -28,11 +29,11 @@ def synth(t,en,last,first):
         if best is None or e<best[0]:best=(e,x)
         if best[0]<=(.12 if en else .08):break
     e,x=best;x=x/np.sqrt((x[abs(x)>.01]**2).mean())*.1;return x*(.88 if last else 1.04 if first else .97),e
-def story(id,sc):
+def story(id,sc,beats=None):
     os.makedirs(PUB+'/studio',exist_ok=True)
     for en in((1,) if '--en' in sys.argv else (0,1)):
         P=[];t=.05;C={};bad=[]
-        for k,txt in [('hook',sc['hook'])]+[(f'g{i}',g['say']) for i,g in enumerate(sc['groups'])]+[('fact',sc['fact']),('lie',sc['lie'])]:
+        for k,txt in beats or [('hook',sc['hook'])]+[(f'g{i}',g['say']) for i,g in enumerate(sc['groups'])]+[('fact',sc['fact']),('lie',sc['lie'])]:
             at=t;S=sents(txt[en],en);tm=[]
             for i,s in enumerate(S):
                 x,e=synth(s,en,i==len(S)-1,i==0)
@@ -60,6 +61,10 @@ if __name__=='__main__':
     if '--verse' in sys.argv:
         for k,p in js('books/tang/poems.js','p').items():
             if (not A or p['cine'] in A) and os.path.exists(f"{PUB}/cine/{p['cine']}.json"):verse(p['cine'],p)
+    elif '--beats' in sys.argv:
+        id=os.path.basename(A[0])[:-3].lstrip('_');d=js(os.path.relpath(A[0],ROOT+'/src'),"Object.fromEntries(Object.entries(p).map(([k,v])=>[k,{narr:v.narr,b:(v.beats||[]).filter((b)=>b.say).map((b)=>[b.id,b.say])}]))")
+        for k,v in d.items():
+            if v['b'] and (len(A)<2 or k in A[1:]):story(v.get('narr') or f'{id}_{k}',None,[(a,b) for a,b in v['b']])
     else:
         for k,s in js('studio/scripts.js','p').items():
             if not A or k in A:story(k,s)

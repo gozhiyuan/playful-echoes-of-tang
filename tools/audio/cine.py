@@ -327,7 +327,9 @@ ARC=dict(c1_lushan=[(0,0),(28.6,0),(28.7,3),(48,2)],c4_jiangjinjiu=[(0,0),(24,-1
 def build(i):
     m,_=ALL[i]();target=-16.;n=int(m.dur*SR);x=m.render(duckdb=6.5,arc=ARC.get(i));x=master(glue(fade(x[:n],.02,1.6)),target,.70 if i=='c0_open' else .80)
     if '--check' not in sys.argv:
-        mp3(master(glue(fade(m.bed[:n],.02,1.6)),target),f'{PUB}/cine/{i}_b.mp3','96k')           # 无人声的底
+        # 无人声的底，拆成音乐 _m 与环境 _a：母带后的底 = 两者之和
+        b=m.bed[:n];B=master(glue(fade(b,.02,1.6)),target);w=int(.08*SR);en=lambda q:np.sqrt(np.maximum(uniform_filter1d((q**2).sum(1),w),0))+1e-6
+        a=m.amb[:n]*(en(B)/en(b))[:,None];mp3(B-a,f'{PUB}/cine/{i}_m.mp3','80k');mp3(a,f'{PUB}/cine/{i}_a.mp3','56k')
         if m.lines:mp3(master(m.vox[:n]*3,-19.),f'{PUB}/cine/{i}_v.mp3','56k',True,24000)          # 只有人声（带房间）
     jp=f'{PUB}/cine/{i}.json';J=dict(duration=m.dur,lines=m.lines,cues=sorted(m.cues,key=lambda c:c['t']))
     if os.path.exists(jp):J.update({k:v for k,v in json.load(open(jp)).items() if k=='en'})
