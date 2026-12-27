@@ -1214,6 +1214,8 @@
 
 // ---------- 分别 ----------
 ## ch4_part
+@pose libai idle
+@pose dufu idle
 @cam shimen wide
 @if flag.one_more_day
   : 还是那块石头，还是那两条路。包袱里换成了十个饼。
@@ -1225,6 +1227,7 @@
 @wait 1500
 李白: “且尽手中杯。”
 @wait 1500
+@pose libai idle
 : 都喝了。杜甫把三只杯子擦干净，叠好，包起来，放进李白的包袱里。
 @if flag.dufu_draft
   : 他经过我身边的时候，看了一眼我放诗稿的那个口袋。我按了按。他点点头。

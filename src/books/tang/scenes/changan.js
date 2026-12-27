@@ -10,9 +10,9 @@ export default {
   build(w, variant) {
     const po = variant === 'po', { N } = w, A = w.arch, { fbm, smooth, lerp, PIG } = N, T = w.THREE, rnd = N.mulberry(po ? 57 : 43), R = (a, b) => a + rnd() * (b - a);
     w.times = po ? {
-      day: { sun: [-.45, .62, .5], sunCol: '#eceadb', shade: '#7d8a8e', mist: '#cbd1c6', top: '#97a6a8', low: '#d3d5c6', fog: [30, 165, 9, .6], cloud: .95, ink: '#23262a', paper: '#e6e2d3' },
-      dusk: { sun: [-.8, .26, .3], sunCol: '#f0b98a', shade: '#6d6f82', mist: '#c9a58c', top: '#76808c', low: '#dba27c', fog: [30, 165, 9, .6], cloud: .9 },
-      dawn: { sun: [.8, .3, .35], sunCol: '#f0d5c0', shade: '#7c8496', mist: '#d2c6bc', top: '#8e9cab', low: '#dfc4b0', fog: [26, 150, 10, .75], cloud: .85 },
+      day: { sun: [-.45, .62, .5], sunCol: '#eceadb', shade: '#9aa6a7', mist: '#cbd1c6', top: '#97a6a8', low: '#d3d5c6', fog: [30, 165, 9, .6], cloud: .95, ink: '#23262a', paper: '#e6e2d3' },
+      dusk: { sun: [-.8, .26, .3], sunCol: '#f0b98a', shade: '#888aa0', mist: '#c9a58c', top: '#76808c', low: '#dba27c', fog: [30, 165, 9, .6], cloud: .9 },
+      dawn: { sun: [.8, .3, .35], sunCol: '#f0d5c0', shade: '#959db2', mist: '#d2c6bc', top: '#8e9cab', low: '#dfc4b0', fog: [26, 150, 10, .75], cloud: .85 },
       night: { sun: [-.4, .7, .45], sunCol: '#7f96ad', shade: '#313d50', mist: '#38475a', top: '#101828', low: '#31415a', fog: [26, 150, 8, .55], moonDir: [.1, .4, -.92], moon: .04, cloud: .5 },
     } : {
       day: { sun: [-.4, .7, .55], fog: [50, 230, 7, .5] }, dawn: { sun: [.75, .32, .45] }, dusk: { sun: [-.8, .28, .42], fog: [38, 210, 8, .55] },

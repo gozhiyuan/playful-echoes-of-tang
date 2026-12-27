@@ -59,6 +59,7 @@ export default {
     const p = (n, x, z, d, y) => w.point(n, x, z, d, y);
     p('start', edge(50.5) + 4.2, 50.5, 238); p('gate', 15.5, 32.5, 305); p('exit', 3, 62, 0); p('hall', 4, 9.4, 180); p('table', 4, 1.05, 180); p('seat1', 4, -2.7, 0); p('seat2', 6.7, -1.9, 300); p('seat3', 6.8, .5, 250); p('seat4', 1.2, .5, 110); p('seat5', 1.3, -1.9, 60);
     p('terrace', -27, -1, 262); p('terrace_b', -26.9, 1.1, 258); p('river', -84, -13, 90, -4); p('furnace', 20.4, -6.6, 150); p('horse', 32, 6.4, 250); p('grass1', -5, -29, 300); p('grass2', 5.5, -35, 250); p('grass3', -13.6, -19, 215); p('cliffpine', -13.5, 19.5, 250);
+    w.shots = { 'shimen wide': [[33.5, 3, -34], [35, -.2, -52], 48], 'hall wide': [[-6, 7, 20], [4, 3.5, 0], 46], 'hall mid': [[10, 4.2, 15], [3.5, 3.2, 0], 44] };
     p('shimen', 33.5, -44.5, 178); p('shimen_b', 35.8, -43.6, 205); p('shimen_c', 61, -70, 120); p('shimen_d', 8, -72, 240);
     // ---------- 石门：两块对站的石头 ----------
     const placed = (x, z, sx, sy, sz, s, o = {}, y = null) => { const g = N.rock(s, { detail: 4, top: '#a9bd90', mid: '#b3a68c', base: '#a08a68', ...o }); g.scale(sx, sy, sz); g.rotateY(s * 1.3); g.translate(x, (y ?? height(x, z)) + sy * .3, z); return g; };

@@ -37,7 +37,7 @@ export default {
       const n = fbm(x * .1 + 9, z * .1, 3), n2 = fbm(x * .35, z * .35, 2), pd = pathD(x, z), forest = smooth(-12, -34, z) * smooth(24, 6, x) * smooth(-62, -40, x);
       let c = N.mixc('#a8bd8c', '#c3c68f', n * 1.3); c.lerp(N.mixc('#8fb09a', '#9fb98a', n2), .4); c.lerp(N.mixc('#a08f66', '#84925f', n * 1.4 + (n2 - .5) * .6), forest * .72); c.lerp(N.mixc('#c9b27c', '#a8aa72', n2), smooth(18, 8, Math.hypot(x - 33, z - 5)) * .5);
       c.lerp(N.mixc('#d9caa4', '#c9b78f', n2), smooth(1.7, .7, pd + (n2 - .5) * 1.2) * .8); c.lerp(N.mixc('#b6ab88', '#8f9b7c', n), smooth(.2, .5, sl)); c.lerp(N.mixc('#a99c78', '#8f8a6c', n2), smooth(1.12, .95, elli(x, z)) * .8); return '#' + c.getHexString(); } });
-    w.bounds((x, z) => Math.hypot(x * .92, z - 2) < 76 && elli(x, z) > 1.035 && st.dist(x, z) > 1.75 && height(x, z) < base(x, z) + 9);
+    w.bounds((x, z) => Math.hypot(x * .92, z - 2) < 76 && elli(x, z) > 1.035 && st.dist(x, z) > 1.75 && !(st.dist(x, z) < 6 && height(x, z) < wy(x, z) - .4) && height(x, z) < base(x, z) + 9);
     // ---------- 水 ----------
     w.add(N.water({ w: 150, d: 110, x: -85, z: 8, y: 0, seg: 110, flow: [.12, .05], depth: (x, z) => x < -99 ? 2.5 : -height(x, z), deep: '#6f9a97', shallow: '#c2d2bd', lines: .55, rough: .5 }));
     w.add(F.streamWater(st, 3.4, wy, height, { flow: [-.45, .9], deep: '#6d9a90', shallow: '#bcd0b8' }));

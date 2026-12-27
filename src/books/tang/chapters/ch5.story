@@ -84,6 +84,7 @@
 @warp xiaoman cellar
 @face player xiaoman
 @face xiaoman player
+@cam xiaoman mid
 @wait 2500
 : 是个二十来岁的女子，袖子挽到胳膊肘，手指头是灰的。
 : 刀没有放下来。她看我的脸，看了左边，又看右边。
@@ -292,7 +293,7 @@
 @set c5_letters
 @item letters 17
 @image jiashu
-@cam letter near
+@cam letter mid
 : 砖后头是个布袋，拿油纸裹了三层。
 : 我没敢当场数。抱在怀里，沉甸甸的，走了一路，怀里慢慢地热了。
 @novel 信袋藏在坊墙的第三块松砖后头，油纸裹了三层。巡街的火把从草尖上过去的时候，我趴在土里，闻见草根的味道。我想这个姓胡的老卒是个很讲究的人，包得比我们库房还好。
