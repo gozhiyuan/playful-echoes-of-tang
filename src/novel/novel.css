@@ -1,3 +1,5 @@
+@keyframes nvrin{from{opacity:0;transform:translate(-50%,8px)}}
+body{ /* 套一层，理由同 studio.css */
 .nvr{position:relative;width:100%;height:100%;min-height:340px;display:flex;flex-direction:column;font-family:"EOT Kai",KaiTi,STKaiti,"Songti SC",serif;color:inherit;user-select:none;-webkit-user-select:none;overflow:hidden}
 .nvr *{box-sizing:border-box}
 .nvr-stage{flex:1;min-height:0;position:relative;perspective:2200px;touch-action:pan-y pinch-zoom;cursor:pointer;outline:none}
@@ -18,7 +20,6 @@
 .nvr-no{min-width:92px;text-align:center;font-size:14px;opacity:.75;font-variant-numeric:tabular-nums}
 .nvr-bar .ex{color:#f7efdc;background:#a5321f;margin-left:10px;min-height:36px;padding:0 16px}.nvr-bar .ex:hover{background:#8d2817}
 .nvr-pop{position:absolute;z-index:20;left:50%;bottom:58px;transform:translateX(-50%);width:min(400px,calc(100% - 20px));max-height:calc(100% - 76px);overflow:auto;background:#f6efe0;color:#2a2420;box-shadow:0 0 0 1px rgba(80,58,28,.32),0 14px 44px rgba(20,12,4,.42);padding:18px 18px 14px;animation:nvrin .2s ease-out;-webkit-overflow-scrolling:touch}
-@keyframes nvrin{from{opacity:0;transform:translate(-50%,8px)}}
 .nvr-pop h3{font:400 25px "EOT Brush","EOT Kai",KaiTi,serif;margin:0 0 2px;letter-spacing:.08em}
 .nvr-pop p{margin:0 0 12px;font-size:14px;line-height:1.7;color:#6d6052}
 .nvr-toc button{display:flex;width:100%;gap:12px;text-align:left;align-items:center;padding:4px 8px}
@@ -44,3 +45,4 @@
 @media(max-width:560px){.nvr-seq{padding:16px 16px 18px;gap:10px}.nvr-ch{flex:1;flex-direction:column;gap:0;padding:6px 8px!important;align-items:center}.nvr-ch span{font-size:13.5px}.nvr-row.lens{flex-wrap:nowrap}.nvr-sheet{padding:14px 16px}.nvr-bar .seq{padding:0 8px}}
 @media(max-height:420px){.nvr-seq{padding:12px 20px;gap:8px}.nvr-seq h3{font-size:24px}.nvr-sheet{min-height:90px;padding:10px 20px}}
 .nvr-seq .stick{position:sticky;bottom:-24px;background:#f6efe0;padding:10px 0 14px;margin-bottom:-14px!important;box-shadow:0 -10px 14px #f6efe0;order:9}.nvr-had{padding-bottom:6px}
+}
