@@ -617,9 +617,11 @@
 我: 应该是。
 @cam me~libai near
 @goto libai me d=1.1 &
+@cam libai~me mid
 李白: 那正好，来评评理。我在这儿坐了三天，四句诗，它就是不肯给全。
 @fx drip libai/R
-: 他二十来岁，眼睛亮得不讲道理。头发上全是水，剑扔在一边，压着一双湿鞋。
+@cam libai near
+: 他二十来岁，眼睛亮得不讲道理。头发上全是水。腰上挂一把剑，地上还扔着一把，压着双湿鞋。
 > 课本上那张画像，画的是个喝多了的中年人。没人告诉我他年轻过。
 @prop jug at me/R model=gourd
 @cam libai~me hands

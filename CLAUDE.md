@@ -15,6 +15,8 @@
 ```bash
 npm install && npm run dev                      # http://localhost:5173（热更新关着，改完刷新）
 npm run build && npm run audit                  # 产物 dist/（Cloudflare，见 docs/DEPLOY.md）
+node tools/clip.cjs out.mp4 剧本.json             # 录一段真游戏（带界面和声音），用法见文件头
+node tools/duel_lines.mjs 6                     # 改了斗诗句子后校验韵脚、重句
 node tools/lint_story.mjs                       # 主线 + 全部外传的静态检查
 node tools/check_pack.mjs [id]                  # 只查外传，几秒
 node tools/play_pack.cjs <id> --fast            # 无渲染跑一遍流程（需 npm run dev 开着、装有 playwright）

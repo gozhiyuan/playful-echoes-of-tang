@@ -1,3 +1,4 @@
+import { MORE } from './lines_more.js';
 // 每张意象卡四句原创五言：[起, 承, 转, 合]
 // 格律约定：承、合同押下平七阳；承句与合句的韵脚字集合互不相交（任意两卡拼合都不会重韵）；
 // 起、转收仄声，且两者收尾字也互不相交。改动后请跑 tools/duel_lines.mjs 校验。
@@ -121,7 +122,11 @@ export const FINALE = {
   zhuan: { hao:'大鹏今敛翼', qing:'后人谁识我', jing:'雪深舟不发', qi:'捉得波心月' },
 };
 
-export function lineFor(card, pos, who) {
-  const s = who && SPECIAL[who] && SPECIAL[who][card];
-  return (s && s[pos]) || (LINES[card] || LINES.gudeng)[pos];
+/** 韵部：承、合两句按这一首的韵取；起、转收仄声，不分韵 */
+export const RHYMES = { yang: '阳', you: '尤', xian: '先' };
+/** 某张牌落在某句时可写的全部句子。who=对手 id，他自己的句子排在最前 */
+export function linesFor(card, pos, rhyme = 'yang', who) {
+  const own = card === 'sleep' ? SLEEP : LINES[card] || LINES.gudeng, more = MORE[LINES[card] || card === 'sleep' ? card : 'gudeng'][pos], sp = SPECIAL[who]?.[card]?.[pos];
+  if (pos % 2) return rhyme === 'yang' ? [sp, own[pos]].filter(Boolean) : [more[rhyme === 'you' ? 0 : 1]];
+  return [sp, own[pos], ...more].filter(Boolean);
 }
