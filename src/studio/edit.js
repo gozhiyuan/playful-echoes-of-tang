@@ -1,4 +1,5 @@
 // 一次剪辑：剪辑表 + 若干舞台（诗影、片场）+ 字幕 + 卡片。await prepare(T) 之后，frame(T) 完全由 T 决定。
+import { fontSlices, slicesOf } from '../engine/fonts.js';
 import * as THREE from 'three';
 import { openStage, Stage, snapG, restG } from '../engine/cinema.js';
 import { Post, G } from '../engine/paint.js';
@@ -34,7 +35,7 @@ export async function makePlan({ book, id, mode = 'poem', lang = 'zh', rec, leve
 const PU = ['uLine', 'uGrain', 'uVig', 'uFade', 'uWarp', 'uSat', 'uCon', 'uDrunk', 'uBloom'];
 /** quality：1 = 与游戏相同；8/16… = 影片画质，每帧叠这么多次（快门拖影、柔影、边缘细分） */
 export async function openEdit({ rec, level, arr, vol, renderer, w, h, samples = 4, shadow = 2048, book, id, mode = 'poem', lang = 'zh', subs = 'both', subSize = 1, body = 'm', st, credit, creditSub, hero = true, quality = 1, fps = 24, mobile, onNote }) {
-  const P = await makePlan({ book, id, mode, lang, rec, level, arr, vol, st, credit, creditSub }), post = new Post(renderer); post.resize(w, h, samples); const U = post.u, keep0 = snapG(), v = w < h; const cards = new Map(), stages = new Map(); let act = null, stu = null;
+  const P = await makePlan({ book, id, mode, lang, rec, level, arr, vol, st, credit, creditSub }); await fontSlices(...slicesOf(JSON.stringify([P.segs.map((s) => s.shot), P.caps, P.cards], (k, v) => k[0] === '_' ? undefined : v)), 'latin'); const post = new Post(renderer); post.resize(w, h, samples); const U = post.u, keep0 = snapG(), v = w < h; const cards = new Map(), stages = new Map(); let act = null, stu = null;
   const snapU = () => Object.fromEntries(PU.map((k) => { const x = U[k].value; return [k, x?.clone ? x.clone() : x]; })), setU = (o) => { for (const k in o) U[k].value?.copy && o[k]?.isVector4 ? U[k].value.copy(o[k]) : U[k].value = o[k]; }; const U0 = snapU();
   const zone = v ? [0, -.30] : [.30, 0]; // 讲解卡在一侧时，画面主体让到另一侧
   const hook = (S) => { if (P.caps) { S.capL = P.caps.filter((c) => !c.hide); if (S.captions) S.captions.all = true; }
