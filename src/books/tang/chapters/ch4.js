@@ -39,6 +39,7 @@ export default {
     { id: 'pg2', model: 'sheet', at: 'grass2+.2,.05,.4', rot: -40, if: '!flag.c4_grass2 && !(' + DAY2 + ')' },
     { id: 'pg3', model: 'sheet', at: 'grass3+0,.3,.9', rot: 60, if: '!flag.c4_grass3' },
     { id: 'robe', model: 'cape', at: 'libai/B', if: 'flag.c4_song && flag.c4_dufu_night && !flag.c4_morning' },
+    ...[0, 1, 2, 3].map((i) => ({ id: i ? 'pile' + i : 'pile', model: 'feather', scale: 1.4, at: 'seat5+' + [.45, .52, .4, .47][i] + ',' + [.05, .06, .07, .1][i] + ',' + [.35, .3, .28, .33][i], rot: i * 70, if: 'flag.c4_morning && !flag.c4_parted' })),
     { id: 'packL', model: 'bundle', at: 'libai/B', if: 'flag.c4_morning && !flag.c4_parted && !(' + DAY2 + ')' },
     { id: 'packD', model: 'bundle', at: 'dufu/B', if: 'flag.c4_morning && !flag.c4_parted && !(' + DAY2 + ')' },
     { id: 'leg', model: 'lambleg', scale: 1.5, at: 'table+0,.43,1.75', rot: 90, if: DAY2 },
