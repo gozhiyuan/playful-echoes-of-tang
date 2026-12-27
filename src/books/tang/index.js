@@ -1,0 +1,12 @@
+// 《梦回大唐》= Playful Books 第一部。新的一本书 = 复制这个目录结构，提供同名导出即可（见 docs/NEW_BOOK.md）。
+import cast from './cast.js'; import cards from './cards.js'; import poems from './poems.js'; import endings from './endings.js';
+import ca from './codex_a.js'; import cb from './codex_b.js'; import cc from './codex_c.js'; import ia from './items_a.js'; import ib from './items_b.js'; import ic from './items_c.js';
+import ch0 from './chapters/ch0.js'; import ch1 from './chapters/ch1.js'; import ch2 from './chapters/ch2.js'; import ch3 from './chapters/ch3.js'; import ch4 from './chapters/ch4.js'; import ch5 from './chapters/ch5.js'; import ch6 from './chapters/ch6.js'; import ch7 from './chapters/ch7.js'; import ch8 from './chapters/ch8.js';
+const strip = (g) => Object.fromEntries(Object.entries(g).map(([k, v]) => [k.split('/').pop().replace('.js', ''), v]));
+export default {
+  id: 'tang', title: '梦回大唐', en: 'Echoes of Tang', cast, cards, poems, endings, codex: { ...ca, ...cb, ...cc }, items: { ...ia, ...ib, ...ic }, chapters: [ch0, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8],
+  cinema: { c0_open: { title: '入画' }, ...Object.fromEntries(Object.entries(poems).map(([k, p]) => [k, { title: p.title, poem: k }])) },
+  cinemaModules: strip(import.meta.glob('./cinema/*.js')), scenes: strip(import.meta.glob('./scenes/*.js')), modes: strip(import.meta.glob(['./modes/*.js', '!./modes/*_barks.js'])),
+  facts: () => import('./facts.js'),
+  title3d: { scene: 'lushan', time: 'dusk', cam: [-3, 9.5, 9, 1, 15, -50], fov: 44, actors: [['libai', 'libai_young', 'ledge', 'sit']] },
+};

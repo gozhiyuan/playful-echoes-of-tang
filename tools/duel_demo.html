@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>斗诗 · 试演</title>
+<base href="/"><style>
+@font-face{font-family:'EOT Kai';src:url(assets/fonts/eot-kai.woff2)}@font-face{font-family:'EOT Brush';src:url(assets/fonts/eot-brush.woff2)}@font-face{font-family:'EOT Cursive';src:url(assets/fonts/eot-cursive.woff2)}
+html,body{margin:0;height:100%;overflow:hidden;background:#56636a}#r{position:absolute;inset:0;background:linear-gradient(#8da0a4,#c9b48f 55%,#4a4034)}
+#menu{position:absolute;inset:0;display:flex;flex-wrap:wrap;gap:12px;align-content:center;justify-content:center;font-family:'EOT Kai'}#menu button{font:22px 'EOT Kai';padding:12px 22px}</style>
+<div id="r"></div><div id="menu"></div><script type="module">
+import {startDuel,OPPONENTS} from '/src/duel/index.js'; import {CARDS} from '/src/duel/rules.js';
+const q=new URLSearchParams(location.search), CH={tutorial:0,woodcutter:1,hezhizhang:2,huji:2,wangwei:3,peidi:3,libai:4,dufu:5,finale:7};
+const go=async id=>{menu.style.display='none';const ch=+(q.get('ch')??CH[id]);const images=ch?Object.keys(CARDS).filter(k=>CARDS[k].ch<=ch&&(q.has('hidden')||!CARDS[k].hidden)):['gudeng','hujiu','ziyan'];
+ const game={state:{player:{name:q.get('name')||'贾淳'},heart:{hao:1+ch,qing:1+ch,jing:1+ch,qi:1+ch},images,chapter:'ch'+ch,myPoems:[]}};window.__game=game;window.__ready=1;
+ window.__result=await startDuel({root:r,id,game,book:null,audio:{sfx(){},music(){}},opts:{debug:1,speed:+(q.get('speed')||1),skipIntro:q.has('nointro')}});game.state.myPoems.push(...window.__result.poems);console.log('result',JSON.stringify(window.__result));menu.style.display='flex'};
+for(const k in OPPONENTS){const b=document.createElement('button');b.textContent=OPPONENTS[k].name+' '+k;b.onclick=()=>go(k);menu.append(b)}
+await Promise.all(['EOT Kai','EOT Brush','EOT Cursive'].map(f=>document.fonts.load(`20px '${f}'`,'诗')));
+q.get('id')?go(q.get('id')):window.__ready=1;
+</script></html>

@@ -1,0 +1,53 @@
+import story from './ch3.story?raw';
+
+export default {
+  id: 'ch3', no: '第三章', title: '空山', sub: '天宝三载 · 秋 · 辋川',
+  scene: 'wangchuan', variant: null, spawn: 'start', time: 'day', weather: 'leaves', music: 'wangchuan', battery: 24,
+  paint: 'blank', ambient: 'stillness',   // 动则褪色，静则成画（剧情开头亦会 @mode stillness）
+  story, start: 'ch3_start',
+
+  actors: [
+    { id: 'wangwei', name: '王维', model: 'wangwei', at: 'exit', pose: 'idle', if: 'flag.c3_poem', talk: 'ch3_wangwei', wander: 0 },
+    { id: 'wangwei', name: '王维', model: 'wangwei', at: 'moss', pose: 'sit', if: 'flag.c3_dusk', talk: 'ch3_wangwei', wander: 0 },
+    { id: 'wangwei', name: '王维', model: 'wangwei', at: 'wangwei', pose: 'sit', if: '', talk: 'ch3_wangwei', wander: 0 },
+    { id: 'peidi', name: '裴迪', model: 'peidi', at: 'bridge', pose: 'idle', if: 'flag.c3_poem', talk: 'ch3_peidi', wander: 2 },
+    { id: 'peidi', name: '裴迪', model: 'peidi', at: 'peidi3', pose: 'idle', if: 'flag.c3_peidi', talk: 'ch3_peidi', wander: 4 },
+    { id: 'woodcutter', name: '樵夫', model: 'woodcutter', at: 'woodcutter', pose: 'idle', if: 'flag.c3_peidi', talk: 'ch3_woodcutter', wander: 1 },
+    { id: 'deer', name: '鹿', model: 'deer', at: 'deer', pose: 'idle', if: 'flag.c3_deer_here && !flag.c3_deer', wander: 0 },
+  ],
+
+  hotspots: [
+    { id: 'c3_stream', at: 'stream', r: 5, label: '溪', node: 'ch3_stream', if: '!flag.c3_stream', auto: true, once: true },
+    { id: 'c3_bridge', at: 'bridge', r: 3, label: '木桥', node: 'ch3_h_bridge' },
+    { id: 'c3_lake', at: 'lake', r: 4, label: '小船', node: 'ch3_h_lake' },
+    { id: 'c3_deep', at: 'deep', r: 3, label: '鹿柴', node: 'ch3_h_fence', if: '!flag.c3_h_fence || flag.c3_poem' },
+    { id: 'c3_deep2', at: 'deep', r: 3, label: '深林', node: 'ch3_h_deep', if: 'flag.c3_h_fence && !flag.c3_poem' },
+    { id: 'c3_pine', at: 'pine', r: 3, label: '老松', node: 'ch3_h_pine' },
+    { id: 'c3_bamboo', at: 'bamboo', r: 3, label: '竹里馆', node: 'ch3_h_bamboo' },
+    { id: 'c3_tracks', at: 'deer', r: 3, label: '泥地', node: 'ch3_tracks' },
+    { id: 'c3_moss', at: 'moss', r: 3, label: '青苔石', node: 'ch3_h_moss' },
+    { id: 'c3_exit', at: 'exit', r: 4, label: '谷口', node: 'ch3_exit' },
+  ],
+
+  gazes: [
+    { image: 'qingquan', at: 'stream', y: 0.5, if: '', range: 30, node: 'ch3_got_qingquan' },
+    { image: 'qingtai', at: 'moss', y: 1, if: '', range: 20, node: 'ch3_got_qingtai' },
+    { image: 'kongshan', at: 'lake', y: 30, if: '', range: 300, node: 'ch3_got_kongshan' },
+    { image: 'qinsheng', at: 'bamboo', y: 1.2, if: 'flag.wang_confide', range: 25, node: 'ch3_got_qinsheng' },
+  ],
+
+  goals: [
+    { if: '!flag.c3_stream', text: '山里有人在吵架。往水边走走', at: 'stream' },
+    { if: '!flag.c3_met_wang', text: '竹林里坐着个人', at: 'wangwei' },
+    { if: '!flag.c3_peidi', text: '循着声音，替王维找到裴迪', at: 'wangwei' },
+    { if: '!flag.wang_confide', text: '回竹里馆，跟王维说一声', at: 'wangwei' },
+    { if: '!flag.c3_dusk', text: '日头还早，四处站站。想好了，跟王维去林子里坐坐', at: 'wangwei' },
+    { if: '!flag.c3_poem', text: '青苔石上，坐一会儿', at: 'moss' },
+    { if: '', text: '谷口道别', at: 'exit' },
+  ],
+
+  sides: [
+    { id: 'c3_pine', title: '不砍的那棵松', if: 'flag.c3_pine', done: "flag.c3_pine=='done'", text: '王维每月付一百文，请樵夫不砍一棵松树。问问他图什么，再回来告诉樵夫。', at: 'pine' },
+    { id: 'c3_tracks', title: '只差一头鹿', if: 'flag.c3_side_tracks', done: 'flag.c3_tracks_told', text: '裴迪没看见鹿，就写不出《鹿柴》。去林边湿泥地里找找。', at: 'deer' },
+  ],
+};

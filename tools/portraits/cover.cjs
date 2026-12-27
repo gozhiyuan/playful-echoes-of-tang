@@ -1,0 +1,3 @@
+// node cover.cjs out.png
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
+(async () => { const b = await chromium.launch(); try { const p = await b.newPage(); p.on('pageerror', e => console.log('ERR', e.stack.slice(0, 600))); await p.setContent('<body></body>'); for (const f of ['engine.js', 'face.js', 'kit.js', 'cover.js']) await p.addScriptTag({ path: path.join(__dirname, f) }); const u = await p.evaluate(() => renderCover().toDataURL('image/png')); fs.writeFileSync(process.argv[2], Buffer.from(u.split(',')[1], 'base64')); } finally { await b.close(); } })().catch(e => { console.error(e.message); process.exit(1); });

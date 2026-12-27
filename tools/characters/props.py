@@ -1,0 +1,81 @@
+"""Props (vertex colours, no skeleton) + the hand_R attachment transforms written into the manifest."""
+from animals import *
+import anims
+from body import f0,JP
+def P_(name): return Beast(name,[('r',None,(0,0,0))],k=.01)
+def lathe(b,pts,col,nr=18,ns=None): b.tube([(0,y,0,r) for r,y in pts],col,'r',nr,ns or len(pts)*2)
+def shape(b,f,lo,hi,vox,n,col,ne=.002):
+    Vv,F,N=sculpt(f,lo,hi,vox,n,ne=ne); C=col(Vv,N) if callable(col) else np.broadcast_to(hexc(col),Vv.shape)*(.82+.18*N[:,1:2]); b.m.add(Vv,N,F,(0,0),lin(np.clip(C,0,1)),'r')
+def gourd():
+    b=P_('prop_gourd'); f=lambda P:smin(smin(ell(P,(0,.062,0),(.062,.062,.062)),ell(P,(0,.150,0),(.040,.042,.040)),.02),cone(P,(0,.18,0),(.004,.212,0),.013,.010),.016)
+    def col(V,N): y=V[:,1]; c=mix('#8a4f22','#d59a48',ss(.0,.11,y)); c=np.where((np.abs(y-.113)<.008)[:,None],hexc('#c8432b'),c); return np.where((y>.198)[:,None],hexc('#4a2e1c'),c)*(.85+.15*N[:,1:2])
+    shape(b,f,V(-.08,-.01,-.08),V(.08,.24,.08),.0065,520,col); b.tube([(.038,.112,0,.004),(.060,.075,.012,.004),(.066,.02,.014,.010),(.066,-.01,.014,.006)],'#c8432b','r',6,8); return b
+def cup():
+    b=P_('prop_cup'); O=[(.0,.0),(.017,.0),(.016,.006),(.012,.010),(.030,.026),(.041,.050),(.0425,.054)]; I=[(.0425,.054),(.0395,.050),(.028,.030),(.0,.022)]
+    a=np.linspace(0,2*PI,21)
+    for prof,cc,s in ((O,'#8fb8a8',1),(I,'#d8e6da',1)):
+        r=np.array(prof); P=np.stack([np.stack([np.sin(a)*q[0],np.full(21,q[1]),np.cos(a)*q[0]],-1) for q in r]); N=gridnormals(P,True); c=lin(mix(hexc(cc)*.75,cc,np.linspace(0,1,len(r))))[:,None]*np.ones(P.shape); 
+        if prof is O: c[-2:]=lin(hexc('#c79a4b'))
+        out=(N[3]*P[3]*[1,0,1]).sum()>0 if prof is O else (N[1,:,1].mean()<0); b.m.grid(P,(0,0),c,'r',flip=not out,N=N)
+    P=np.stack([np.zeros((21,3))+[0,.043,0],np.stack([np.sin(a)*.036,np.full(21,.043),np.cos(a)*.036],-1)]); b.m.grid(P,(0,0),lin(hexc('#e9d9a0')),'r',N=np.zeros(P.shape)+[0,1,0]); return b
+def jar():
+    b=P_('prop_jar'); lathe(b,[(.0,.0),(.085,.0),(.125,.07),(.145,.16),(.130,.25),(.075,.300),(.070,.325),(.082,.335),(.080,.345),(.0,.347)],lambda x:mix('#4a2d20','#9a6238',ss(.15,.75,x)),22,26); lathe(b,[(.0,.350),(.090,.345),(.094,.325),(.086,.300),(.084,.298)],'#b5392a',18,10); lathe(b,[(.079,.305),(.089,.309),(.080,.314)],'#d8c08a',16,5)
+    P=np.array([[V((x-y)*.045,.168+(x+y)*.045,0) for x in np.linspace(-1,1,5)] for y in np.linspace(1,-1,5)]); P[...,2]=np.sqrt(np.maximum(.1465**2-P[...,0]**2,0)); P[...,2]=np.interp(P[...,1],[0,.07,.16,.25,.30],[.085,.125,.145,.130,.075]); P[...,2]=np.sqrt(np.maximum(P[...,2]**2-P[...,0]**2,0))+.0035; b.m.grid(P,(0,0),lin(hexc('#b5392a')),'r',N=np.zeros(P.shape)+[0,0,1]); return b
+def brush():
+    b=P_('prop_brush'); b.tube([(0,.0,0,.0008),(0,.012,0,.0045),(0,.030,0,.0060),(0,.036,0,.0055)],lambda x:mix('#141318','#3a3432',x),'r',9,9); b.tube([(0,.034,0,.0062),(0,.046,0,.0058)],'#8c6a3a','r',9,2); b.tube([(0,.045,0,.0048),(0,.225,0,.0044)],lambda x:mix('#a8763f','#c79a5a',x),'r',8,3); b.tube([(0,.225,0,.0056),(0,.236,0,.0050)],'#3a2a22','r',8,2); b.tube([(0,.236,0,.001),(.004,.250,0,.001),(0,.258,0,.001)],'#c8432b','r',4,5); return b
+def sword():
+    b=P_('prop_sword')
+    sec=np.array([(.017,0),(0,.0038),(-.017,0),(0,-.0038),(.017,0)]); rows=[(.040,1,'#c9d2d6'),(.60,.86,'#dfe6e8'),(.715,.72,'#e9eeee'),(.765,.02,'#ffffff')]
+    for i in range(4):
+        P=np.array([[V(sec[i+j][0]*w,y,sec[i+j][1]*w) for j in (0,1)] for y,w,_ in rows]); G=gridnormals(P,False); o=P.mean((0,1))*[1,0,1]; b.m.grid(P,(0,0),np.array([[lin(hexc(c)*(1 if i%2 else .85))]*2 for *_,c in rows]),'r',flip=(G.mean((0,1))@o)<0)
+    b.tube([(0,.018,0,.040,.012),(0,.030,0,.034,.012),(0,.042,0,.020,.009)],'#c79a4b','r',8,5); b.tube([(0,-.105,0,.0115,.010),(0,-.04,0,.0135,.0115),(0,.02,0,.0115,.010)],lambda x:mix('#1d1c22','#3b3a44',abs(np.sin(x*24))),'r',8,12); b.tube([(0,-.135,0,.010),(0,-.122,0,.020),(0,-.105,0,.012)],'#c79a4b','r',9,6)
+    b.tube([(0,-.133,0,.003),(.012,-.18,.006,.004),(.014,-.24,.008,.012),(.012,-.31,.008,.007)],'#c8432b','r',6,9); return b
+def qin():
+    b=P_('prop_qin'); u=np.linspace(-1,1,33); w=.100-.020*(u*.5+.5)-.016*np.exp(-((u+.42)/.055)**2)-.012*np.exp(-((u-.62)/.05)**2); w[0]*=.80;w[-1]*=.86; v=np.linspace(-1,1,9)
+    top=lambda U,Vv,W:np.stack([U*.60,.052+.016*(1-Vv**2)+.0*U,Vv*W],-1); U_,V_=np.meshgrid(u,v,indexing='ij'); W=w[:,None]*np.ones(9); P=top(U_,V_,W); n=noise2(33,9,(1.2,4),3,2,False); c=mix('#2a1714','#5a2a1e',ss(-1,1.6,n+.6*(1-np.abs(V_)))); G=gridnormals(P,False); b.m.grid(P,(0,0),lin(c),'r',flip=G[...,1].mean()<0)
+    for s in (1,-1): P=np.stack([P[:, -1 if s>0 else 0]*1.0,P[:, -1 if s>0 else 0]*[1,0,.96]+[0,.018,0]]) if False else np.stack([top(u,np.full(33,s*1.),w),np.stack([u*.60,np.full(33,.018),s*w*.95],-1)]); G=gridnormals(P,False); b.m.grid(P,(0,0),lin(hexc('#3a1d17')),'r',flip=G[...,2].mean()*s<0)
+    P=np.stack([np.stack([u*.60,np.full(33,.018),s*w*.95],-1) for s in (-1,1)]); b.m.grid(P,(0,0),lin(hexc('#1c100e')),'r',N=np.zeros(P.shape)-[0,1,0])
+    for s in (-1,1): P=np.array([[V(s*.60,.052,z*w[0 if s<0 else -1]) for z in (-1,1)],[V(s*.60,.018,z*w[0 if s<0 else -1]*.95) for z in (-1,1)]]); b.m.grid(P,(0,0),lin(hexc('#3a1d17')),'r',N=np.zeros(P.shape)+[s,0,0])
+    def bar(x,h,l,wd,c): b.tube([(x,h,-l,wd),(x,h,l,wd)],c,'r',6,2)
+    bar(.515,.0705,.070,.006,'#7a4a30'); bar(-.590,.060,.058,.006,'#7a4a30')
+    for i in range(7): z=-.054+.018*i; b.tube([(.60,.052,z*.95,.0007),(.515,.0775,z,.0008),(-.592,.0665,z*.80,.0008),(-.602,.050,z*.6,.0007)],'#efe6cf','r',3,6)
+    for i,x in enumerate((-.35,-.30,-.245,-.17,-.10,-.02,.075,.15,.215,.28,.335,.38,.42)): b.tube([(x,.0615,.072,.0045),(x,.0632,.072,.0030)],'#f0e8d6','r',6,2)
+    for x in (.30,-.30):
+        for z in (.05,-.05): b.tube([(x,.0,z,.010),(x,.022,z,.013)],'#2a1714','r',7,2)
+    for i in range(7): z=-.05+.0167*i; b.tube([(.50,.02,z,.002),(.505,-.0,z,.004),(.51,.004,z+.01,.0015)],'#c8432b','r',4,4) if i%2==0 else None
+    return b
+def lantern():
+    b=P_('prop_lantern'); a=np.linspace(0,2*PI,33); v=np.linspace(0,1,11); A,Vv=np.meshgrid(a,v); r=.030+.105*np.sin(PI*(.10+.80*Vv))**.75; r=r*(1-.035*np.abs(np.cos(A*8))**6); P=np.stack([r*np.sin(A),-.31+.20*Vv,r*np.cos(A)],-1); glow=np.exp(-((Vv-.45)/.33)**2); c=mix('#c43320','#ffc469',glow)*(1-.28*np.exp(-(np.abs(np.sin(A*8))/.10)**2))[...,None]; G=gridnormals(P,True); b.m.grid(P,(0,0),lin(np.clip(c,0,1)),'r',flip=(G[5]*P[5]*[1,0,1]).sum()<0,N=None)
+    for y,r0 in ((-.105,.058),(-.315,.058)): lathe(b,[(.0,y-.008),(r0,y-.008),(r0*1.05,y),(r0,y+.010),(.0,y+.010)],'#4a2a1c',14,9)
+    b.tube([(0,-.10,0,.0022),(0,.0,0,.0022)],'#4a2a1c','r',5,2); b.tube([(0,-.323,0,.004),(0,-.36,0,.011),(0,-.44,0,.014),(0,-.47,0,.010)],'#e0a83a','r',8,8)
+    b.tube([(0,.0,0,.0055),(0,.012,-.16,.0060),(0,.0,-.42,.0065)],'#7a4a2c','r',6,6); return b    # carrying stick runs back to the hand (origin = hook)
+def umbrella():
+    b=P_('prop_umbrella'); n=24; a=np.linspace(0,2*PI,n*2+1); v=np.linspace(0,1,7); A,Vv=np.meshgrid(a,v); r=.50*Vv+.004; rid=np.abs(np.cos(A*n/2)); y=.62-.165*Vv**1.25-.012*(1-rid)*Vv; P=np.stack([r*np.sin(A),y,r*np.cos(A)],-1); band_=np.exp(-((Vv-.80)/.035)**2)+np.exp(-((Vv-.90)/.02)**2)
+    for s in (1,-1): c=mix('#d9a24a' if s>0 else '#c88e3c','#a5402c',np.clip(band_,0,1)); c=c*(.86+.14*rid)[...,None]*(1 if s>0 else .7); G=gridnormals(P,True); b.m.grid(P-[0,.004*(s<0),0],(0,0),lin(c),'r',flip=G[...,1].mean()*s<0)
+    for i in range(12): t=i/12*2*PI; b.tube([(.30*np.sin(t),.505,.30*np.cos(t),.0028),(.014*np.sin(t),.41,.014*np.cos(t),.0028)],'#8a5a34','r',4,2)
+    b.tube([(0,-.12,0,.0095),(0,.60,0,.0080)],'#8a5a34','r',8,2); b.tube([(0,.39,0,.017),(0,.43,0,.017)],'#5a3622','r',8,2); b.tube([(0,.605,0,.022),(0,.640,0,.016),(0,.665,0,.004)],'#3a241a','r',8,5); b.tube([(0,-.16,0,.012),(0,-.12,0,.012)],'#3a241a','r',8,2); return b
+def scroll():
+    b=P_('prop_scroll'); b.tube([(-.15,0,0,.022),(.15,0,0,.022)],'#e9dcbc','r',12,2,flat=(0,1,0)); 
+    for s in (1,-1): b.tube([(s*.150,0,0,.011),(s*.172,0,0,.011),(s*.176,0,0,.015),(s*.186,0,0,.013)],'#7a3a2a','r',8,6,flat=(0,1,0))
+    b.tube([(-.012,0,0,.0235),(.012,0,0,.0235)],'#2f5f8f','r',12,2,flat=(0,1,0)); return b
+def jacket():
+    b=P_('prop_jacket'); f=lambda P:np.minimum(smin(box(P,(0,.045,0),(.17,.050,.13),.045)-.010*np.abs(np.sin(P[:,2]*32))**.6,box(P,(.03,.108,.01),(.12,.035,.10),.032)-.008*np.abs(np.sin(P[:,0]*36))**.6,.008),torus(P*V(1,.7,1),(0,.112*.7,-.095),.055,.020)); shape(b,f,V(-.22,-.02,-.20),V(.22,.18,.18),.0085,900,lambda V,N:mix('#9fb2bd','#e8efec',ss(-.6,.6,N[:,1])),ne=.003); b.tube([(.05,.150,.06,.004),(.055,.153,.03,.004)],'#e07a34','r',6,2); return b
+def phone():
+    b=P_('prop_phone'); shape(b,lambda P:box(P,(0,0,0),(.037,.0045,.076),.004),V(-.05,-.015,-.09),V(.05,.015,.09),.0045,200,'#23262c'); P=np.array([[V(x*.0335,.0049,z*.0715) for x in (-1,1)] for z in (-1,1)]); b.m.grid(P,(0,0),lin(hexc('#9fc4d6')),'r',N=np.zeros(P.shape)+[0,1,0]); return b
+ALLP=dict(gourd=gourd,cup=cup,jar=jar,brush=brush,sword=sword,qin=qin,lantern=lantern,umbrella=umbrella,scroll=scroll,jacket=jacket,phone=phone)
+def attach():
+    """prop pose in hand_R local space so that the prop has the wanted world orientation at a reference moment of a clip"""
+    M=V(-1,1,1); palm=V(-f0[1]*0,0,0)
+    fR=f0*M; pn=nrm(V(0,-1,0)-fR*(-fR[1])); A={}
+    def at(prop,clip,t,world,grip,along=.066,pal=.030):
+        p=anims.C[clip][0](t); G,X=anims.solve(p); R=G['hand_R']; q=R.T@np.asarray(world,float); pos=fR*along+pn*pal-q@V(*grip); A.setdefault(prop,{})[clip]=dict(bone='hand_R',pos=[round(float(x),4) for x in pos],quat=[round(float(x),5) for x in Ro.from_matrix(q).as_quat()])
+    for c,t in (('drink',.30),('drink_sit',.30)): at('cup',c,t,E(),(0,.030,0)); at('gourd',c,t,E(-55),(0,.12,0))
+    at('cup','idle',0,E(),(0,.030,0)); at('brush','write',.2,E(-14,0,-10),(0,.085,0),.082,.026); at('sword','idle',0,E(100),(0,-.045,0),.068,.022); at('sword','point',0,E(82,-15),(0,-.045,0),.068,.022); at('gourd','idle',0,E(0,0,0),(0,.113,0)); at('umbrella','idle',0,E(4),(0,-.06,0),.068,.022); at('umbrella','talk',0,E(4),(0,-.06,0),.068,.022); at('umbrella','walk',.25,E(4),(0,-.06,0),.068,.022); at('umbrella','idle_robe',0,E(4),(0,-.06,0),.068,.022)
+    for c in ('idle','walk','idle_robe','walk_robe'): at('lantern',c,.25,E(-28),(0,.0,-.38),.068,.022); at('scroll',c,.25,E(0,20),(0,0,0),.068,.030)
+    for k in A: A[k]['default']=A[k][next(iter(A[k]))]
+    return A
+def build():
+    r={}; at=attach()
+    for i,f in ALLP.items(): b=f(); h=b.m.merged()[0]; n=export(f'{OUT}/prop_{i}.glb',b.m,name='prop_'+i,rough=.7); print('prop_'+i,sum(len(x) for x in b.m.F),'tris',n//1024,'KB'); r['prop_'+i]=dict(size=[round(float(x),3) for x in (h.max(0)-h.min(0))],attach=at.get(i,{}))
+    return r
+if __name__=='__main__': build()

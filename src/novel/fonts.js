@@ -1,0 +1,2 @@
+import { resetMetrics } from './typeset.js';
+let p; export const loadBookFonts = () => p ||= Promise.all([['EOT Kai', 'eot-kai'], ['EOT Brush', 'eot-brush'], ['EOT Cursive', 'eot-cursive'], ['EOT Garamond', 'garamond'], ['EOT GaramondI', 'garamond-i']].map(async ([n, f]) => { if ([...document.fonts].some((x) => x.family.replace(/"/g, '') === n)) { await document.fonts.load(`20px "${n}"`, '梦A').catch(() => 0); return; } try { document.fonts.add(await new FontFace(n, `url(assets/fonts/${f}.woff2)`).load()); } catch (e) { /* 退回系统楷体 */ } })).then(resetMetrics);

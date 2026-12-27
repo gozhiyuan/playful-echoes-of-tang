@@ -1,0 +1,24 @@
+# UI 契约（src/ui/*，DOM overlay，挂在 #ui；样式 src/ui/ui.css）
+`import {UI} from '../ui/index.js'; const ui = new UI(root, bus, book)`。引擎调用：
+- `await ui.title({hasSave, onSettings})` → 'new'|'continue'|'gallery'|'settings'（标题画面覆盖在实时3D背景上；gallery/settings 由 UI 自行打开并返回）
+- `await ui.nameEntry()` → {name, body:'m'|'f'}（像在"修复日志"上签名）
+- `await ui.say({who,name,text,expr,isPlayer,kind:'say'|'narr'|'think'})`  打字机；点击/空格/E 先补全后前进；text 可含 [[词|codexId]]（点开小注，不推进）；长按/按钮可快进；有回看记录
+- `await ui.choose([{text,locked,lockText,heart}])` → index（数字键/点击/方向键+回车）
+- `ui.endTalk()` 收起对话框
+- `ui.toast(text, icon?)`；`ui.unlock({kind:'image'|'codex'|'poem'|'bond'|'heart'|'item'|'ending'|'cine', id, title, sub, delta})` 右侧/顶部优雅的解锁提示；image 用卡面小动画；队列化
+- `ui.goal(text, distance?)` 当前目标；`ui.interact(label|null, key?)` 交互提示（手机上变成大按钮）
+- `await ui.chapterCard({no,title,sub,battery})` 章节题卡
+- `await ui.fade('black'|'paper'|'clear', ms)`；`ui.hud(bool)`；`ui.letterbox(bool)`
+- `await ui.pickImage({title,hint,cards:[id]})` → cardId|null 补白选卡
+- `ui.gaze(on)`；`ui.gazeProgress(0..1, label)`；入神取景框（毛笔画框）
+- `ui.book(tab?)` 打开"行卷"（暂停）：意象图鉴 / 诗卷·诗影 / 人物·知己 / 史料（史/演/疑 印章）/ 我的诗 / 小说（调用 novel 模块）/ 支线与目标 / 设置（音量×3、文字速度、画质、镜头灵敏度、存档导入导出、回标题）
+- `ui.cineOverlay({onSkip,onExport,replay})` / `ui.cineOverlayEnd()` 动画播放时极简控件（几秒后自动隐藏；canvas 之外，不进入录像）
+- `await ui.ending({id,title,text,stats})` 结局页 → 'novel'|'gallery'|'title'
+- 触控：`ui.input` 对象 {move:{x,y}, look:{dx,dy}(引擎每帧读后清零), pinch, buttons:Set}；桌面键鼠也由 UI 的 input.js 统一：WASD/方向键移动，Shift跑，拖拽转镜头，滚轮缩放，E/空格交互，Q或按住右键=入神，Tab/B=行卷，Esc。左半屏虚拟摇杆，右半屏拖拽。`ui.input.on('interact'|'gaze'|'book'|'esc', cb)`。
+bus 事件（引擎发）：'state' 状态变化。UI 通过 `bus.game` 读取 state（见下）与 `bus.game.actions`（playCine(id)、exportCine(id)、exportNovel('pdf'|'md'|'txt')、setSetting(k,v)、exportSave()、importSave(text)、toTitle(), paused）。
+## state（存档 JSON）
+```js
+{v:1, player:{name,body}, heart:{hao,qing,jing,shi废弃,qi}, bond:{libai,dufu,wangwei,xiaoman}, flags:{}, images:[id], poems:[id], codex:[id], items:{id:n}, cines:[id], endings:[id], myPoems:[{ch,title,lines:[4],with,score}], log:[{t:'novel'|'quote'|'illus'|'poem'|'chapter'|'choice',...}], chapter, scene, at:[x,z,yaw], node:null, playtime, met:[charId], settings:{...}, cats:n}
+```
+endings/cines/images 图鉴另存一份跨周目的 meta（localStorage key `eot_meta`），存档 key `eot_save`。
+book 对象（src/books/tang/index.js 导出）：{title, cast:{id:{name,model,portrait,bond?:true,bio}}, cards:{id:{name,cat,mood,ch,hidden,desc}}, poems, codex:{id:{title,type:'史'|'演'|'疑',text,src}}, items:{id:{name,desc}}, chapters:[...], endings:{id:{title,text,hint}}, cinema:{id:{title}}}

@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf8><base href="/"><style>body{margin:0;background:#000}canvas{display:block}</style><canvas id=c></canvas><script type=module>
+import * as THREE from 'three';import {openStage} from '/src/engine/cinema.js';import poems from '/src/books/tang/poems.js';
+const mods=import.meta.glob('/src/books/tang/cinema/*.js');const q=new URLSearchParams(location.search),id=q.get('id'),W=+(q.get('w')||innerWidth),H=+(q.get('h')||innerHeight);
+const c=document.getElementById('c'),r=new THREE.WebGLRenderer({canvas:c,antialias:false,preserveDrawingBuffer:true});r.outputColorSpace=THREE.LinearSRGBColorSpace;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.info.autoReset=false;r.setSize(W,H,false);
+const S=await openStage({renderer:r,w:W,h:H,samples:4,shadow:+(q.get('shadow')||2048),id,book:{poems,cinemaModules:Object.fromEntries(Object.entries(mods).map(([k,v])=>[k.split('/').pop().replace('.js',''),v]))}});window.S=S;
+window.__dur=S.dur;window.__frame=(t,quality)=>{r.info.reset();S.frame(t);if(quality)return c.toDataURL('image/jpeg',quality)};
+const n=performance.now();S.frame(+(q.get('t')||0));r.getContext().finish();console.log('dur',S.dur,'draws',r.info.render.calls,'tris',r.info.render.triangles,'ms',Math.round(performance.now()-n));window.__ready=1;
+</script>

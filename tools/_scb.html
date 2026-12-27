@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf8><base href="/"><style>body{margin:0;background:#333}canvas{display:block;width:100vw;height:100vh}</style><canvas id=c></canvas>
+<script type=module>
+// ?s=lushan&v=variant&t=day&paint=1&cam=x,y,z,tx,ty,tz&fov=46&actors=libai_mid@pool:drink,cat@start&at=point(玩家处的跟随镜头)&spots=x,z,r&fill=gully:gusong&nav=1&wx=snow
+import * as THREE from 'three';import {World} from '/src/engine/world.js';import {Post,G} from '/src/engine/paint.js';import * as N from '/src/engine/nature.js';
+const q=new URLSearchParams(location.search),c=document.getElementById('c'),r=new THREE.WebGLRenderer({canvas:c,antialias:false});r.outputColorSpace=THREE.LinearSRGBColorSpace;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.info.autoReset=false;
+const W=innerWidth,H=innerHeight;r.setSize(W,H,false);const post=new Post(r);post.resize(W,H,4);
+const w=new World({q:{shadow:2048}});window.w=w;window.N=N;window.G=G;let arch;try{arch=await import('/src/engine/arch.js');w.arch=arch}catch(e){console.warn('no arch',e.message)}
+const def=(await import('/src/books/tang/scenes/'+(q.get('s')||'lushan')+'.js')).default;w.def=def;const v=q.get('v')||null;await def.build(w,v);const t=q.get('t')||'day';w.setTime(def.timesFor?.[v]?.[t]??t);w.timeName=t;w.isNight=t=='night';
+G.uPaint.value=+(q.get('paint')??1);if(q.get('spots')){const a=q.get('spots').split(',').map(Number);G.uSpots.value[0].set(a[0],w.heightAt(a[0],a[1]),a[1],a[2])}
+if(q.get('fill')){const [b,k]=q.get('fill').split(':');w.blanks[b].apply(k,w,true)}if(q.get('wx'))w.add(N.weather(q.get('wx')));
+for(const s of (q.get('actors')||'').split(',').filter(Boolean)){const [m,rest]=s.split('@'),[p,pose]=rest.split(':');await w.spawn(s,m,p,pose||'idle')}
+w.camera.aspect=W/H;if(q.get('cam')){const a=q.get('cam').split(',').map(Number);w.shot(new THREE.Vector3(...a.slice(0,3)),new THREE.Vector3(...a.slice(3)),+(q.get('fov')||46));w.cut()}else if(q.get('at')){const p=w.P(q.get('at'));w.cam.yaw=p.yaw+Math.PI+(+(q.get('yaw')||0));const pl={pos:new THREE.Vector3(p.x,w.heightAt(p.x,p.z),p.z),yaw:p.yaw};w.cam.snap=1;w.updateCam(1,pl,null);w.updateCam(1,pl,null);w.shot(w.cam.pos,w.cam.look,46);w.cut()}
+w.time=+(q.get('time')||20);for(let i=0;i<8;i++)w.update(.12,null,null);w.camera.fov=+(q.get('fov')||46);w.camera.updateProjectionMatrix();r.info.reset();const t0=performance.now();post.render(w.scene,w.camera);r.getContext().finish();
+let tri=r.info.render.triangles,dc=r.info.render.calls;console.log('draws',dc,'tris',tri,'ms',Math.round(performance.now()-t0));
+if(q.get('nav')){w.buildNav();const {n,w:g,R}=w.nav,s=w.P('start'),D=w.field(s.x,s.z);for(const [k,p] of Object.entries(w.points)){const d=D[Math.floor(p.z+R)*n+Math.floor(p.x+R)];console.log(k,w.blocked(p.x,p.z,.3)?'BLOCKED':'ok',d>1e8?'UNREACHABLE':d.toFixed(0))}}
+window.__r=(n=1,dt=.1)=>{for(let i=0;i<n;i++)w.update(dt,null,null);w.camera.fov=+(q.get("fov")||46);w.camera.updateProjectionMatrix();r.info.reset();post.render(w.scene,w.camera);r.getContext().finish();return [r.info.render.calls,r.info.render.triangles]};window.__shot=(a,f)=>{w.shot(new THREE.Vector3(...a.slice(0,3)),new THREE.Vector3(...a.slice(3)),f||46);w.cut();w.update(.05);w.camera.fov=f||46;w.camera.updateProjectionMatrix();r.info.reset();post.render(w.scene,w.camera);r.getContext().finish();return r.info.render.calls+" "+r.info.render.triangles};window.__ready=1;
+</script>

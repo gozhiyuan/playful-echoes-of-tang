@@ -1,0 +1,24 @@
+{
+ "name": "echoes-of-tang",
+ "version": "1.0.0",
+ "description": "",
+ "main": "index.js",
+ "scripts": {
+  "dev": "vite",
+  "build": "vite build"
+ },
+ "keywords": [],
+ "author": "",
+ "license": "ISC",
+ "dependencies": {
+  "@fontsource/eb-garamond": "^6.0.0",
+  "@fontsource/ma-shan-zheng": "^6.0.0",
+  "@fontsource/noto-serif-sc": "^6.0.0",
+  "@fontsource/zhi-mang-xing": "^6.0.0",
+  "esbuild": "^0.28.2",
+  "lxgw-wenkai-webfont": "^1.7.0",
+  "three": "^0.180.0",
+  "vite": "^8.4.6"
+ },
+ "type": "module"
+}

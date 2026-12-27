@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="zh"><meta charset="utf-8"><base href="/"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>novel test</title>
+<style>html,body{margin:0;height:100%;background:#2b2622}#nv{position:absolute;inset:4vh 4vw;overflow:auto}@media(max-width:600px){#nv{inset:0}}</style><div id="nv"></div>
+<script type="module">
+import * as N from '/src/novel/index.js'; import { simulate } from '/tools/novel_sim.js';
+const q = new URLSearchParams(location.search), PRE = { gongyue: ['羊还剩', '我来安排', '添上水', '跟墨团走', '去找', '炭倒进', '我扶你', '替她写', '停住笔', '什么也不说，等他', '蹲下来，扒开'], stay: ['砚台，留下来', '守着你', '打开箱子', '告诉他', '一字不加', '替她写'] };
+const b64 = async (b) => { const u = new Uint8Array(await b.arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); };
+const S = window.S = await simulate({ name: q.get('name') || '林知夏', prefer: PRE[q.get('run') || 'gongyue'], stop: q.get('stop'), avoid: ['再站一会', '再等等', '再逛', '再待', '先忙别的', '再自己找找', '站站'], seed: +(q.get('seed') || 3), portrait: q.has('portrait') });
+window.N = N; window.ms = N.compile(S, {}); window.b64 = b64; window.pdf = async () => { const t = performance.now(), b = await N.exportPDF(S, {}, { onProgress: () => {} }); return { size: b.size, ms: performance.now() - t, b: await b64(b) }; };
+if (q.has('mount')) window.reader = await N.mount(document.getElementById('nv'), { state: S, book: {} });
+window.__ready = 1;
+</script></html>

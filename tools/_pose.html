@@ -1,0 +1,6 @@
+<!doctype html><base href="/"><style>body{margin:0}</style><canvas id=c></canvas><script type=module>
+import * as THREE from 'three';import {Stage,loadFonts} from '/src/engine/cinema.js';const q=new URLSearchParams(location.search);
+const c=document.getElementById('c'),r=new THREE.WebGLRenderer({canvas:c,preserveDrawingBuffer:true});r.outputColorSpace=THREE.LinearSRGBColorSpace;r.shadowMap.enabled=true;r.setSize(1600,800,false);
+const S=new Stage({renderer:r,w:1600,h:800,samples:4,shadow:1024});await loadFonts();S.dur=10;S.lines=[];S.cues={};const L=[];const ps=q.get('p').split(','),m=q.get('m');let i=0;for(const p of ps){const a=await S.actor(m,p);a.g.position.x=(i%8)*1.6-5.6;a.g.position.y=-(i/8|0)*2.4;a.g.rotation.y=+(q.get('r')||.4);i++}
+S.film={update(){S.cam(0,-.2,12,0,-.2,0,25)}};S.frame(+(q.get('t')||.8));const a=S.actors[0];const n=[];a.g.traverse(o=>{if(o.isBone)n.push(o.name)});console.log(n.join(' '));let tr=0;a.g.traverse(o=>{if(o.isMesh)tr+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3});console.log('tris',tr);window.__ready=1;
+</script>
