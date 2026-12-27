@@ -662,7 +662,9 @@
 @cam pool_w near
 : 他一脚把自己的鞋踢进了潭里。鞋在水边打转。
 @prop jug at libai/R model=gourd
-@cam libai mid
+@face libai me
+@face me libai
+@cam me~libai near
 @act libai toast at=me &
 李白: 贵客，劳驾！我手里有酒，腾不出来。
 @cam free

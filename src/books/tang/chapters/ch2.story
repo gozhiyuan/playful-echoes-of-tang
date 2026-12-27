@@ -449,6 +449,8 @@
 @prop bing off
 
 ## ch2_shi_first
+@face shisheng me
+@face me shisheng
 @cam shisheng mid
 石生: [[胡饼|a_hubing]]！刚出炉的胡饼！
 : 摊主四十来岁，左边眉毛断了一截。
@@ -485,7 +487,7 @@
   我: 是挺怪的。
   @prop bing at shisheng/R model=bread
   @cam shisheng~me hands
-  @act shisheng give &
+  @act shisheng give at=me &
   @wait 500
   @prop bing to me/R 260 arc=.04 &
   @act me take &
