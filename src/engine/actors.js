@@ -13,7 +13,7 @@ let CAST = {}, SUF = ['']; const MODELS = new Set(__MODELS__);
 export const setCast = (c) => { CAST = c || {}; };
 /** 画质档给出的后缀，先到先用，如 ['@hi', ''] */
 export const modelTier = (l) => { SUF = l; };
-const file = (id) => { const f = CAST[id]?.file || id; for (const s of SUF) if (MODELS.has(f + s) || (s && host.assets?.(`models/${f}${s}.glb`))) return f + s; return f; };
+const file = (id) => { const f = CAST[id]?.file || id; for (const s of SUF) if (MODELS.has(f + s) || (s && host.assets?.(`models/${f}${s}.glb`))) return f + s; return CAST[id]?.stand && !MODELS.has(f) ? file(CAST[id].stand) : f; };
 /** 外来骨架：缩到指定身高，按我们的动作集烘一套动作，手上补两个挂点 */
 async function adapt(g, rig) {
   const map = typeof rig.map === 'string' ? MAPS[rig.map] : rig.map, own = await fetchGLB('anims_human'), box = new THREE.Box3().setFromObject(g.scene), k = (rig.height || 1.7) / Math.max(.01, box.max.y - box.min.y), wrap = new THREE.Group(); g.scene.scale.multiplyScalar(k); g.scene.position.y -= box.min.y * k; wrap.add(g.scene); g.scene = wrap;

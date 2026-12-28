@@ -1,0 +1,5 @@
+{ "说明": "test:look 看的地方：[章, 站在哪个点, 年代（不写=第一层）, 旗子]。加新地方就在这里加一行。",
+ "views": [
+  ["ch0", "desk_me"], ["ch1", "start"], ["ch1", "libai"], ["ch1", "porch", 756], ["ch2", "start"], ["ch2", "dufu"], ["ch2", "cl_d", 757], ["ch3", "ww"], ["ch3", "gate3"], ["ch4", "start"], ["ch4", "seat_me"], ["ch4b", "start"], ["ch4b", "stove", 746],
+  ["ch5", "start"], ["ch5", "lantern", 743], ["ch6", "tea"], ["ch6", "tea", 725], ["ch6", "gate"], ["ch6b", "start"], ["ch6b", "bed", 739], ["ch7", "yangbing"], ["ch7", "tomb", 2026], ["ch8", "m_desk_me"] ],
+ "sizes": [[390, 844], [844, 390], [1280, 720], [2560, 1080]] }

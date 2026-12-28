@@ -13,6 +13,9 @@
   "audit": "node tools/audit_build.mjs dist",
   "test": "node tools/test/run.mjs",
   "test:compose": "node tools/compose_check.mjs 2",
+  "test:play": "node tools/test/play.mjs",
+  "test:look": "node tools/test/look.mjs",
+  "test:build": "node tools/test/build.mjs",
   "coverage": "node tools/test/coverage.mjs"
  },
  "keywords": [],

@@ -13,9 +13,11 @@ function mark(nodes, src) {
 }
 /** 玩法可能给出的结果：从玩法源码里找字面量，再加上剧本问到的 */
 const RES = new Map(); function results(book, id, story) {
-  if (RES.has(id)) return RES.get(id); const f = [`src/books/tang/modes/${id}_3.js`, `src/books/tang/modes/${id}_s.js`, `src/books/tang/modes/${id}.js`].find(has), out = new Set(); if (f) { const t = read(f); for (const m of t.matchAll(/result\s*:\s*([^,}\n]+)/g)) for (const q of m[1].matchAll(/'(\w+)'/g)) out.add(q[1]); for (const m of t.matchAll(/return\s+([^;\n]*)/g)) if (/^[^({[]*'\w+'/.test(m[1])) for (const q of m[1].matchAll(/'(\w+)'/g)) out.add(q[1]); }
+  if (RES.has(id)) return RES.get(id); const f = [`src/books/tang/modes/${id}_3.js`, `src/books/tang/modes/${id}_s.js`, `src/books/tang/modes/${id}.js`].find(has), out = new Set(); if (f) { const t = read(f); for (const m of t.matchAll(/result\s*:\s*([^,}\n]+)/g)) for (const q of m[1].matchAll(/'(\w+)'/g)) out.add(q[1]); for (const m of t.matchAll(/return\s+([^;\n]*)/g)) if (/^[^({[]*'\w+'/.test(m[1]) || /\?\s*'\w+'\s*:\s*'\w+'\s*$/.test(m[1])) for (const q of m[1].matchAll(/'(\w+)'/g)) out.add(q[1]); }
   const i = story.indexOf('@mode ' + id), near = i < 0 ? '' : story.slice(i, i + 4000); for (const m of near.matchAll(/result\s*==\s*'(\w+)'/g)) out.add(m[1]); if (!out.size) out.add('win'); const L = [...out]; RES.set(id, L); return L;
 }
+/** 玩法自己写进存档的旗子 */
+const SIDE = { yinhe: (s, g) => { s.flags.c1_yi = ['water', 'star', 'both'][Math.floor(g.R() * 3)]; } };
 /** 目标标的是地面上的点，人就在旁边：模拟器没有坐标，在这里说一声 */
 const NEAR = { cl_go: 'xiaoman', go_dufu: 'dufu' };
 export async function makeSim(book) {
@@ -38,7 +40,7 @@ export async function makeSim(book) {
       switch (c) {
         case 'chapter': this.next = this.book.detour(s.chapter, a[0]); return 'halt'; case 'ending': this.end = a[0]; return 'halt'; case 'leave': this.next = '_left'; return 'halt';
         case 'era': w.era = +a[0]; return; case 'hide': w.hidden.add(a[0]); return; case 'show': w.hidden.delete(a[0]); return;
-        case 'mode': { const L = results(book, a[0], this.chapter.story); this.result = L[Math.floor(this.R() * L.length)]; return; }
+        case 'mode': { const L = results(book, a[0], this.chapter.story); this.result = L[Math.floor(this.R() * L.length)]; SIDE[a[0]]?.(s, this); return; }
         case 'duel': this.result = this.R() < .6 ? 'win' : 'lose'; return; case 'cine': if (!s.cines.includes(a[0])) s.cines.push(a[0]); return;
         case 'compose': if (this.R() < .85) { s.flags['verse_' + a[0]] = ['一', '二', '三', '四']; s.flags['verse_' + a[0] + '_t'] = '题'; s.myPoems.push({ ch: s.chapter, v2: 1 }); this.result = 'win'; } else this.result = 'skip'; return;
         case 'ask': return this.ask(a[0]); case 'fill': s.flags[a[0]] = s.images[Math.floor(this.R() * s.images.length)] || 'gudeng'; s.env.fills[a[0]] = s.flags[a[0]]; return; case 'nameentry': return;
