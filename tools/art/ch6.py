@@ -25,7 +25,7 @@ add('cast2','cat',"A small black cat with bright amber eyes and one white toe dr
 faces('face','lo_f1',O,['calm, a faint crooked smile','bright, warm crooked smile with crinkled eyes','laughing aloud with open mouth, eyes shut'],2,[REF+'libai_old.png'])
 faces('face','lo_f2',O,['sorrowful, eyes lowered and wet','astonished, eyebrows raised, lips parted','serious and intent, looking straight at the viewer'],3,[REF+'libai_old.png'])
 faces('face','lo_h',WHO['libai_old']+'; wearing a coarse grey prisoner robe, worn out',['his hair is still mostly black with only a few grey strands','his hair is half grey','his hair is completely white'],2,[REF+'libai_old.png'])
-for k in 'mf':faces('face',f'p{k}_f',"the same quiet young art conservator, deep teal-green round-collar robe, black headcloth",['calm, attentive','a small warm smile','startled, eyes wide'],2,[f'out/p{k}_a.png'])
+for k,d in (('m','a quiet young MAN aged twenty-eight with a masculine jaw and short neat black hair tied in one tiny topknot under a black headcloth'),('f','a quiet young WOMAN aged twenty-eight, black hair in a simple high bun under a black headcloth')):faces('face',f'p{k}_f',d+", slim gentle attentive face, deep teal-green round-collar robe",['calm, attentive','a small warm smile','startled, eyes wide'],2,[f'out/p{k}_a.png'])
 faces('face','bm_f',B,['calm, squinting','laughing with the missing tooth showing','scolding angrily, eyebrows knitted'],2,['out/bm.png'])
 faces('face','by_f',BY,['cocky, calm','grinning widely','embarrassed and worried, looking away'],2,['out/by.png'])
 faces('face','tl_f',"the tea-stall keeper",['calm, direct gaze','the smallest hint of a smile','looking down, sad, lost in thought'],2,['out/tl.png'])

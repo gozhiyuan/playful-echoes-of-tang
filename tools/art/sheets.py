@@ -26,8 +26,18 @@ def add(g,id,prompt,w,h,seed=1,ref=None,refw=640):
 def sheet(g,id,who,poses,seed=1,ref=None,w=1344,h=768):
     n=len(poses);feet='' if re.search('bare feet|bare foot|foot is bare|sandals|animal',who) else ', toes covered by closed soft cloth shoes';L=['left','second','third','right'] if n==4 else ['left','middle','right'] if n==3 else ['left','right']
     add(g,id,f"Character pose sheet: the same person drawn {n} times standing side by side in one row on one single continuous plain background, wide empty space between the figures, no dividing lines, no panels, never touching or overlapping, elbows and hands kept close to the body, all the same size, every figure complete from the top of the head to the feet{feet}, every figure turned three-quarters towards the left edge of the picture. The person: {who}. "+' '.join(f"{a.capitalize()} figure: {p}." for a,p in zip(L,poses))+f" {PLAIN} {STYLE}",w,h,seed,ref)
+def bust(w):
+    """半身像只留得住胸口以上的东西：鞋、裤、腰带、葫芦、剑写进去，模型就把它们硬塞进画面"""
+    B=r'\b(shoes?|boots?|sandals?|barefoot|bare feet|calves|trousers|skirt|gourd|sword|scabbard|belt|sash|waist|apron strings|standing|leaning)\b'
+    out=[]
+    for part in re.split(r'(?<=[,;])\s*',w):
+        if re.search(B,part) and not re.search(r'hair|face|collar|aged|robe with',part):continue
+        out.append(re.sub(r',?\s*(slit at the sides|a black leather belt.*)$','',part))
+    return ' '.join(out).rstrip(' ,;')
 def faces(g,id,who,ex,seed=1,ref=None):
-    add(g,id,f"Expression sheet: the same person drawn three times side by side in one row on one single continuous plain background, wide empty space between them, no dividing lines, no panels, each a waist-up half-length portrait turned three-quarters towards the left, same size. The person: {who}. Left: {ex[0]}. Middle: {ex[1]}. Right: {ex[2]}. {PLAIN} {STYLE}",1344,640,seed,ref)
+    q=PLAIN+' '+STYLE
+    if ref and len(who)<70:who+=', exactly the person in the reference picture: same face, same age, same hair, same collar and colours'
+    add(g,id,f"Three head-and-shoulders portraits of the same person side by side in one row on one single continuous plain background, wide empty space between them, no dividing lines, no panels. Each is a large close bust portrait turned three-quarters towards the left, the chest running straight down out of the bottom edge of the picture, no hands, no legs, no feet, nothing below the chest, same size. The person: {bust(who)}. Left: {ex[0]}. Middle: {ex[1]}. Right: {ex[2]}. "+q,1344,640,seed,ref,640)
 def things(id,L,seed=1,w=1280,h=448,g='prop'):
     add(g,id,f"Object sheet: {len(L)} separate objects drawn side by side in {len(L)} equal columns on one continuous plain background with wide empty gaps, no dividing lines, each complete and centred in its column, seen from the side at eye level, no shadows on the ground, no people. "+' '.join(f"Column {i+1}: {t}." for i,t in enumerate(L))+f" {PLAIN} "+STYLE.replace('figure painting','painting of objects'),w,h,seed)
 PATH="Eye-level side view like a stage. An old footpath of pale trodden earth, worn irregular river stones and tufts of grass, with soft uneven natural edges, runs straight and level across the bottom of the picture from the left edge to the right edge, wide and empty of people. "
