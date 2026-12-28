@@ -1,0 +1,30 @@
+# 源图 方式 去处 名字… 选项（说明见 ch6.txt）
+c7_lb sheet char/libai_ill sit,sit_talk,drink,sleep --m 1.0
+c7_yb sheet char/liyangbing idle,talk,hold,write --m 1.68
+c7_xm sheet char/xiaoman_adult idle,talk,write,crouch --m 1.6
+c7_four sheet char/boqin_adult hold,-,-,- --m 1.78
+c7_four sheet char/laogu -,idle,-,- --m 1.7
+c7_four sheet char/driver -,-,crouch,- --m 1.1
+c7_four sheet char/pupil -,-,-,idle --m 1.2
+c7_yb_f face face liyangbing_normal,liyangbing_serious,liyangbing_sad --cols 3
+c7_xm_f face face xiaoman_adult_normal,xiaoman_adult_smile,xiaoman_adult_sad --cols 3
+c7_four_f face face boqin_adult_normal,laogu_normal,driver_normal,pupil_normal --cols 4
+c7_road_762 scene dangtu/road_762
+c7_road_2026 scene dangtu/road_2026
+c7_yard_762 scene dangtu/yard_762
+c7_yard_2026 scene dangtu/yard_2026
+c7_room_762 scene dangtu/room_762
+c7_room_2026 scene dangtu/room_2026
+c7_river_762 scene dangtu/river_762
+c7_river_2026 scene dangtu/river_2026
+c7_dream scene dangtu/dream
+c7_bing cg cg/c7_bing
+c7_xun cg cg/c7_xun
+c7_offer cg cg/c7_offer
+c7_light cg cg/c7_light
+c7_river cg cg/c7_river
+c7_cup cg cg/c7_cup
+c7_table cg cg/c7_table
+c7_p1 things item broom,wjug,oil_lamp,lantern_small,cup,bookbox,letter,inkstone --rows 2 --h 480
+c7_p2 things dangtu p_bing,p_stump26,p_offer,p_crate,p_gu,p_rice,p_bottle,p_sign --rows 2 --h 480
+c7_pine26 cut dangtu/p_pine26 --h 1400
