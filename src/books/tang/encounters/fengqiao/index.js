@@ -47,7 +47,7 @@ export default {
     props: [{ id: 'fq_bowl1', at: 'beans', if: '', model: 'bowl', scale: 1.7 }, { id: 'fq_bowl2', at: 'beans+.32,.06,.1,y', if: '', model: 'bowl', scale: 1.7 }],
     gazes: [],
     goals: [
-      { if: '!flag.fq_met', text: '黑' }, { if: '!flag.fq_ladle || !flag.fq_clap || !flag.fq_crow', text: '站住不动，听。是哪几样东西在响？' }, { if: '!flag.fq_ring', text: '回船上告诉他', at: 'zhang_me', actor: 'zhang' },
+      { if: '!flag.fq_met', text: '黑' }, { if: '!flag.fq_ladle || !flag.fq_clap || !flag.fq_crow', text: '站住，听。哪几样在响？' }, { if: '!flag.fq_ring', text: '回船上告诉他', at: 'zhang_me', actor: 'zhang' },
       { if: '!flag.fq_bridge_ok', text: '桥在东头。去对岸看看谁在敲钟', at: 'bridge' }, { if: '!flag.fq_boat', text: '桥底下有条小划子', at: 'skiff' }, { if: '!flag.fq_rang', text: '进寺里看看', at: 'boy', actor: 'boy' }, { if: '!flag.fq_home', text: '回船上去，跟张继对账', at: 'land' },
       { if: '!flag.fq_songtime', text: '他还醒着么', at: 'zhang_me', actor: 'zhang' }, { if: '', text: '岸上立了块碑', at: 'stele' },
     ],
