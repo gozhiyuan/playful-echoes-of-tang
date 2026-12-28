@@ -1,13 +1,15 @@
 // 走法：在 lib/sim.mjs 的模拟器上，把一章走成一张明写的清单，再照着清单一步不差地重走。
 // 清单的一步：'去 热点' '揭 年代' ['节点','选项原文'] ['=玩法','结果']。同一张清单，play.cjs 拿去真按键。
 // 找走法时用随机数，验的时候不用：清单和剧本对不上（选项改了字、热点没了）就算没过，不会拿别的凑。
-import fs from 'node:fs'; import { makeSim } from '../lib/sim.mjs'; import { load, rng } from '../lib/load.mjs';
+import fs from 'node:fs'; import { makeSim } from '../lib/sim.mjs'; import { load, rng } from '../lib/load.mjs'; import { touches, sides, isSide } from './extra.mjs';
 /** 自己往旗标里写结果、剧本又会去问的玩法 */
 export const PUTS = { yinhe: ['c1_yi', ['water', 'star', 'both']] };
 /** 场景的连通表（geo.cjs 在浏览器里量的）：模拟器没有地形，靠它挡住“隔着断涧说话” */
 const GEO = (() => { try { return JSON.parse(fs.readFileSync(new URL('./geo.json', import.meta.url), 'utf8')); } catch { return {}; } })();
-export async function makeWalker(B) {
-  const S = await makeSim(B), { Sim } = S, { expr } = await load('/src/engine/story.js');
+/** 上手演完自己写的旗标（只写剧本条件里会问到的；没写在这里的，就会报“没有覆盖”） */
+const TFX = { c6_watch: (f) => { if (!f.fog_line) f.t_c6_watch_sail = true; }, c6_cairn9: (f, n) => { if (n >= 3) f.t_c6_cairn9_down = true; } };
+export async function makeWalker(B0) {
+  const B = { ...B0, chapters: [...B0.chapters, ...sides(B0)] }, TO = touches(), S = await makeSim(B), { Sim } = S, { expr } = await load('/src/engine/story.js');
   class Walk extends Sim {
     init() { super.init(); this.script = null; this.ev = []; this.seen = new Set(); this.drift = []; if (this.o.meta) this.meta = structuredClone(this.o.meta); return this; }
     see(k) { this.seen.add(k); }
@@ -16,7 +18,7 @@ export async function makeWalker(B) {
     land(at) { if (typeof at === 'string') { const n = at.match(/^\w+/)?.[0]; this.pos = this.moved?.[n] || n; } }
     entryAt(id) { return (this.chapter.actors || []).find((e) => e.id === id && this.has(e.if))?.at; }
     canReach(x) { const G = this.geo(), c = G?.comp[this.pos]; if (c === undefined) return true; const m = x.actor && this.stand?.[x.actor] === x.at && this.moved?.[x.actor]; if (m) return G.comp[m] === undefined || G.comp[m] === c; const N = G.near[x.id + '@' + x.at]; return !N?.length || N.includes(c); }
-    spots() { return super.spots().filter((x) => this.canReach(x)); }
+    spots() { const f = this.state.flags, L = super.spots(); for (const t of TO) if (t.ch === this.state.chapter && (t.era == null || t.era === this.world.era) && this.has(t.if) && !(t.max && (+f['t_' + t.id] || 0) >= t.max) && (this.script || this.R() < .3)) L.push({ id: '手:' + t.id, at: 'touch', touch: t, node: t.node }); return L.filter((x) => this.canReach(x)); }
     hit(k) { super.hit(k); const c = S.COV.get(this.state.chapter + '|' + k); if (c) this.see(c.kind === 'node' ? `${c.ch}|node|${c.node}` : `${c.ch}|${c.kind}|${c.node}|${c.cond === 'true' ? 'else' : c.cond}${c.kind === 'choice' ? '|' + c.text : ''}`); }
     // —— 照清单：每一步都要对得上 ——
     want(kind) { const L = this.script; return L && this.i < L.length && (kind === 'pick' ? Array.isArray(L[this.i]) && L[this.i][0][0] !== '=' : kind === 'res' ? Array.isArray(L[this.i]) && L[this.i][0][0] === '=' : typeof L[this.i] === 'string') ? L[this.i] : null; }
@@ -29,9 +31,9 @@ export async function makeWalker(B) {
     async cmd(c, a, rest) {
       { const A = a.map((x) => String(x).replace('&', '')); if (c === 'player') this.land(A[0]); else if ((c === 'warp' || c === 'goto' || c === 'move' || c === 'walk') && A[1]) { if (A[0] === 'me' || A[0] === 'player') this.land(A[1]); else { (this.moved ||= {})[A[0]] = A[1].match(/^\w+/)?.[0]; (this.stand ||= {})[A[0]] = this.entryAt(A[0]); } } else if (c === 'jump' || c === 'panel') { const D = this.scrDef(this.state.chapter); this.land(D?.panels?.[A[0]] || A[0]); } }
       const s = this.state; if (c === 'chapter' || c === 'ending') { if (c === 'ending') { this.see('结局:' + a[0]); s.log.push({ t: 'ending', id: a[0] }); if (!s.endings.includes(a[0])) s.endings.push(a[0]); s.flags.done = true; } return super.cmd(c, a, rest); }
-      if (c === 'mode') { const id = a[0]; const F = PUTS[id]; const r = this.res(id, F ? F[1] : this.modes(id)); if (F) { s.flags[F[0]] = r; this.result = 'win'; } else this.result = r; return; }
+      if (c === 'mode') { const id = a[0]; if (id === 'x_song') { if (this.res(id, ['back', 'stay']) === 'stay') s.flags.bx_stay = true; s.flags.bx_alone = 9; this.result = 'win'; return; } const F = PUTS[id]; const r = this.res(id, F ? F[1] : this.modes(id)); if (F) { s.flags[F[0]] = r; this.result = 'win'; } else this.result = r; return; }
       if (c === 'duel') { this.result = this.res(a[0], ['win', 'lose'], () => this.R() < .6 ? 'win' : 'lose'); return; }
-      if (c === 'compose') { const r = this.res(a[0], ['win', 'skip'], () => this.R() < .85 ? 'win' : 'skip'); this.result = r; if (r === 'win') { s.flags['verse_' + a[0]] = ['一', '二', '三', '四']; s.flags['verse_' + a[0] + '_t'] = '题'; const p = { ch: s.chapter, with: 'self', title: '题', lines: ['一', '二', '三', '四'], v2: 1 }; s.myPoems.push(p); s.log.push({ t: 'verse', ...p }); } return; }
+      if (c === 'compose') { const dui = /^dui_/.test(a[0]), r = this.res(a[0], dui ? ['win', 'gong', 'skip'] : ['win', 'off', 'skip'], () => { const q = this.R(); return q < .45 ? 'win' : q < .87 ? dui ? 'gong' : 'off' : 'skip'; }), k = 'verse_' + a[0]; this.result = r === 'skip' ? r : 'win'; if (r !== 'skip') { s.flags[k] = ['一', '二', '三', '四']; if (dui) Object.assign(s.flags, { [k + '_how']: r === 'gong' ? 'gong' : 'kuan', [k + '_u']: '一', [k + '_l']: '二' }); else Object.assign(s.flags, { [k + '_t']: '题', [k + '_best']: '一', [k + '_mis']: r === 'off' ? '乙' : '一', [k + '_off']: r === 'off', [k + '_fate']: r === 'off' ? 'borrow' : 'keep' }); const p = { ch: s.chapter, with: 'self', title: '题', lines: ['一', '二', '三', '四'], v2: 1 }; s.myPoems.push(p); s.log.push({ t: 'verse', ...p }); } return; }
       if (c === 'fill') { const r = this.res(a[0], s.images, () => s.images[Math.floor(this.R() * s.images.length)] || 'gudeng'); s.flags[a[0]] = r; s.env.fills[a[0]] = r; return; }
       if (c === 'cine') { s.log.push({ t: 'illus', id: a[0] }); return super.cmd(c, a, rest); } if (c === 'illus' || c === 'cg') { s.log.push({ t: 'illus', id: c === 'cg' ? 'cg:' + a[0] : a[0] }); return; }
       if (c === 'road' || c === 'poem' || c === 'memo') this.see(({ road: '路:', poem: '诗:', memo: '记:' })[c] + a.filter((x) => x !== '&').at(c === 'memo' ? -1 : 0)); return super.cmd(c, a, rest);
@@ -45,10 +47,12 @@ export async function makeWalker(B) {
       while (left.length) { const stop = n ? '不问了。' : '没什么要问的。', l = [...left.map((q) => ({ text: q.q, noLog: 1 })), { text: stop, noLog: 1 }], k = !this.script && this.o.askAll && this.R() < .8 ? (this.R2 = Math.floor(this.R() * left.length), this.force(l, this.R2)) : this.pick(l); if (k >= left.length) break; const q = left.splice(k, 1)[0]; n++; if (q.if) this.see(`${s.chapter}|ask|${this.node}|${q.if}`); await go(q.node); s.flags[`ask_${id}_${q.id}`] = true; } (s.asked ||= {})[id] = n;
     }
     force(l, k) { this.ev.push([this.node, l[k].text]); this.see(`${this.state.chapter}|opt|${this.node}|${l[k].text}`); return k; }
-    async do(x) { if (!x.gaze) this.pos = x.actor && this.moved?.[x.actor] || x.at; this.ev.push('去 ' + x.id); this.see(`${this.state.chapter}|spot|${x.id}`); if (x.gaze) this.see(`${this.state.chapter}|gaze|${x.gaze}`); this.standing(); await super.do(x); }
+    async do(x) { if (x.touch) { const f = this.state.flags, t = x.touch; this.ev.push('去 ' + x.id); this.see(`${this.state.chapter}|touch|${t.id}`); const n = f['t_' + t.id] = (+f['t_' + t.id] || 0) + 1; TFX[t.id]?.(f, n); this.trail.push(x.id); this.standing(); if (t.node) await this.runner.run(t.node); return; } if (!x.touch && this.state.flags.t_c6_recairn) this.state.flags.t_c6_recairn_grown = true; if (!x.gaze) this.pos = x.actor && this.moved?.[x.actor] || x.at; this.ev.push('去 ' + x.id); this.see(`${this.state.chapter}|spot|${x.id}`); if (x.gaze) this.see(`${this.state.chapter}|gaze|${x.gaze}`); this.standing(); await super.do(x); }
     async peel() { const w = this.world, E = w.eras; w.era = E[(E.indexOf(w.era) + 1) % E.length]; this.ev.push('揭 ' + w.era); const n = this.chapter.onEra?.find?.((x) => (x.era == null || x.era === w.era) && this.has(x.if)); if (n) await this.runner.run(n.node); }
     /** 站在画里时看得见的：人物、道具、热点的条件成立过没有 */
     standing() { for (const [k, c] of this.o.watch?.get(this.state.chapter) || []) if (!this.seen.has(k) && (c.era == null || c.era === this.world.era) && this.has(c.cond)) this.see(k); }
+    /** 外传：引擎的 explore() 另开一份状态，只带着意象、史料和 x_ 开头的旗标进去 */
+    enterSide(id, base, newState) { const u = [...new Set([...base.images, ...this.meta.images || []])]; this.state = { ...newState(), _x: true, player: { ...base.player }, images: u, codex: [...base.codex || []], poems: [...base.poems || []], memos: [...base.memos || []].filter((k) => !k.startsWith(id + '_')), roads: [...base.roads || []].filter((k) => !k.startsWith(id + '_')), _again: !!base.flags[id + '_done'], flags: Object.fromEntries(Object.entries(base.flags).filter(([k]) => k.startsWith('x_'))) }; this.at = id; }
     async begin(id) { this.moved = {}; this.pos = B.chapters.find((c) => c.id === id)?.spawn || 'start'; this.state.log.push({ t: 'chapter', id }); this.meta.chs = [...new Set([...(this.meta.chs || []), id])]; }
     /** 随机走一章，记下清单 */
     async free(id) { await this.begin(id); this.ev = []; const n0 = this.state.env; const ch = B.chapters.find((c) => c.id === id); this.state.env = { ...n0, fills: { ...ch.fills } }; let r; try { r = await this.chapterRun(id, this.o.max || 260); } catch (e) { return { stuck: 3, err: e.message }; } this.standing(); return { ...r, script: this.ev }; }

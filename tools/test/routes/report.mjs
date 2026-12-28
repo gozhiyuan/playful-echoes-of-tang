@@ -42,4 +42,9 @@ ${T('前后照应', by('cross'))}
 ${T('进诗卷的诗', by('poem'))}
 ${T('写进卷末的路', by('road', (e) => !hiddenOf(e)))}`;
   fs.writeFileSync(path.join(ROOT, 'docs/V2/ROUTES.md'), txt.replace(/\n{3,}/g, '\n\n'));
+  // HIDDEN.md 第一张表的末两列：按节点名认条目
+  const f = path.join(ROOT, 'docs/V2/HIDDEN.md'); let on = 0; const H2 = fs.readFileSync(f, 'utf8').split('\n').map((l) => {
+    if (/^\| 诗 \| 在哪 \|/.test(l)) { on = 1; return l.replace(/ 对账 \| 真走 \|$/, '') .replace(/\|\s*$/, '| 对账 | 真走 |'); } if (!on) return l; if (!l.startsWith('|')) { on = 0; return l; } const cut = l.split('|').slice(0, 6).join('|') + '|'; if (/^\|---/.test(l)) return cut + '---|---|';
+    const N = [...l.matchAll(/`(\w+)`/g)].map((m) => m[1]), a = A.find((a) => a.e.kind === 'poem' && a.e.where.some((w) => N.some((n) => w.node === n || w.node.startsWith(n)))) || A.find((a) => a.e.where?.some((w) => N.some((n) => w.node.startsWith(n)))); if (!a) return cut + ' 没认出条目 | 没认出条目 |'; const [p, at] = played(a); return `${cut} ${seen(a)}（${a.seg || '—'}） | ${p}${at ? `（${at}）` : ''} |`; }).join('\n');
+  fs.writeFileSync(f, H2);
 }

@@ -1,0 +1,15 @@
+{"segs":{
+"guren.ch0":{"ok":true,"commit":"1d77658","walk":"5407f1dfbd","content":"f946803888","secs":42},
+"guren.ch1":{"ok":false,"commit":"1d77658","walk":"0f6ecac151","content":"fa226b34b1","secs":600,"err":"超时"},
+"guren.ch2":{"ok":false,"commit":"1d77658","walk":"3b3b8d3e5a","content":"d87ee8500f","secs":0,"err":"没有上一段的存档：guren.ch1（先走它）"},
+"guren.ch3":{"ok":false,"commit":"1d77658","walk":"af6eaf520f","content":"05bede3ef3","secs":0,"err":"没有上一段的存档：guren.ch2（先走它）"},
+"guren.ch4":{"ok":false,"commit":"1d77658","walk":"07dea06c05","content":"e3f12ce75f","secs":0,"err":"没有上一段的存档：guren.ch3（先走它）"},
+"guren.ch4b":{"ok":false,"commit":"1d77658","walk":"75d94c5a71","content":"8cdc19e144","secs":0,"err":"没有上一段的存档：guren.ch4（先走它）"},
+"guren.ch5":{"ok":false,"commit":"1d77658","walk":"d45fba6af7","content":"3de101a448","secs":0,"err":"没有上一段的存档：guren.ch4b（先走它）"},
+"guren.ch6":{"ok":false,"commit":"1d77658","walk":"bad3bf176e","content":"d3079d5af4","secs":0,"err":"没有上一段的存档：guren.ch5（先走它）"},
+"guren.ch6b":{"ok":false,"commit":"1d77658","walk":"500a321c24","content":"87e6bc0a45","secs":0,"err":"没有上一段的存档：guren.ch6（先走它）"},
+"guren.ch7":{"ok":false,"commit":"1d77658","walk":"2a59811f6d","content":"b27270019e","secs":0,"err":"没有上一段的存档：guren.ch6b（先走它）"},
+"guren.ch8":{"ok":false,"commit":"1d77658","walk":"4a127c4afb","content":"1df720ab13","secs":0,"err":"没有上一段的存档：guren.ch7（先走它）"}
+},"entries":{
+"路:c0_sign":{"seg":"guren.ch0","commit":"1d77658","n":[0]}
+}}

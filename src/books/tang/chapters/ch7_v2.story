@@ -1248,7 +1248,7 @@
   @codex c7_zhao
   @memo libai c7_yao
 @end
-// 只再算一笔，挑最重的。白帝城那一笔留给第六章撒过谎的人：这里还能补一句“是我”
+// 只再算一笔，挑最重的。白帝城那一笔留给第六章撒过谎的人（这里还能补一句“是我”），和认了账、又刻过字的人
 @if flag.parting=='told' || flag.c4_told_du
   -> ch7_zhang_shimen
 @elif flag.ww_friend=='friend' || flag.silence=='mediated'
