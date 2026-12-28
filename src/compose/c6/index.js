@@ -17,6 +17,10 @@ export const images = {
   dashu:     { name: '大树', mark: '树', seen: '种的时候，还没有我肩膀高。', fx: { tone: 'green' } },
   bailang:   { name: '白浪', mark: '浪', seen: '扑上船头，每个人脸上都有份。', fx: { wave: .7 } },
   kongbei:   { name: '空杯', mark: '杯盏', seen: '喝完了，他还拿在手里。', fx: { lamp: .5 } },
+  shouyin:   { name: '手印', mark: '印', also: /桐油|掌/, seen: '桐油没干，我扶了一把。', fx: { boat: 'still', lamp: .3 } },
+  qianhen:   { name: '纤痕', mark: '纤', also: /绳|勒痕|石上深痕/, seen: '石头上一圈一圈的槽，手指放得进去。', fx: { speed: .3, tone: 'ink' } },
+  yuancheng: { name: '远城', mark: '', seen: '回头看，城小得能拿手盖住。', fx: { mist: .4, tone: 'dusk' } },
+  qiantiao:  { name: '欠条', mark: '债', also: /欠|账|酒家/, seen: '灶烟熏了三十四年，字还是很得意。', fx: { lamp: .6, tone: 'gold' } },
 };
 /** 心意：ask 问的是玩家经历过的一件事；short 写进落款旁边 */
 export const hearts = [
@@ -33,7 +37,7 @@ const marks = Object.fromEntries(Object.entries(images).flatMap(([id, o]) => [..
 export default {
   id: 'c6', where: '夜泊三峡外', when: '乾元二年春', poet: 'libai', images, hearts, kernels, marks, rel: REL, pick: [3, 4],
   /** 诗题候选：两个跟着心意走，一个跟着意象走 */
-  titles: (heart, used) => [...titles[heart], ...(used[0] ? [{ caiyun: '彩云下城', qingzhou: '轻舟', yuansheng: '听猿', wanshan: '山退', jiangyue: '江月', shezhi: '一纸', jiulu: '旧橹', kongtan: '空坛', huangniu: '黄牛', zitai: '苔字', dashu: '树下', bailang: '白浪', kongbei: '空杯' }[used[0]]] : [])],
+  titles: (heart, used) => [...titles[heart], ...(used[0] ? [{ caiyun: '彩云下城', qingzhou: '轻舟', yuansheng: '听猿', wanshan: '山退', jiangyue: '江月', shezhi: '一纸', jiulu: '旧橹', kongtan: '空坛', huangniu: '黄牛', zitai: '苔字', dashu: '树下', bailang: '白浪', kongbei: '空杯', shouyin: '桩上手印', qianhen: '石上绳痕', yuancheng: '回头看城', qiantiao: '旧酒债' }[used[0]]] : [])],
   wordNote: { 等: '就是你刻的那个“等”。船工认了它三十四年。', 归: '就是你刻的那个“归”。刻的时候，还没有人要归。', 轻: '就是你刻的那个“轻”。摸的人多了，边上亮了一圈。' },
   /** 从游戏状态里取“经历”：fog=雾里答过话；left=留过东西；word=刻过的字 */
   env: (g, o = {}) => { const f = g?.state?.flags; return { fog: !f || !!f.fog_line && f.fog_line !== 'silent', left: !f || !!(f.leave_tree || f.leave_word || f.leave_wine), word: o.word || f?.leave_word || null }; },

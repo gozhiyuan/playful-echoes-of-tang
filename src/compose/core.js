@@ -70,20 +70,22 @@ export class Poem {
     const p = this.lines.length; if (p > 3) return [];
     const ks = p ? this.kernels.filter((k) => k.id === this.lines[0].k) : this.kernels, done = this.used();
     const all = ks.flatMap((k) => k.pos[p].filter((L) => this.usable(L) && fits(this.lines, L) && this.ways(k, [...this.lines, L]) > 0));
-    const w = new Map(all.map((L) => [L, L.img.filter((i) => !done.includes(i)).length * 2 + (L.v + L.n) * .25 + rand()])); all.sort((a, b) => w.get(b) - w.get(a));
+    const room = (L) => p === 3 ? 0 : Math.min(3, ks.reduce((n, k) => n + (k.id === L.k ? k.pos[p + 1].filter((X) => this.usable(X) && fits([...this.lines, L], X) && this.ways(k, [...this.lines, L, X]) > 0).length : 0), 0)); // 写了这句，下一句还剩几条路
+    const w = new Map(all.map((L) => [L, room(L) * .9 + L.img.filter((i) => !done.includes(i)).length * 2 + (L.v + L.n) * .25 + rand()])); all.sort((a, b) => w.get(b) - w.get(a));
     const out = [], left = [...all], seenI = {}, seenK = {};
     while (left.length) { let bi = 0, bs = -1e9; left.forEach((L, i) => { const s = w.get(L) - (seenI[L.img.join()] || 0) * 1.6 - (p ? 0 : (seenK[L.k] || 0) * .9); if (s > bs) { bs = s; bi = i; } }); const [L] = left.splice(bi, 1); out.push(L); seenI[L.img.join()] = (seenI[L.img.join()] || 0) + 1; seenK[L.k] = (seenK[L.k] || 0) + 1; }
     // 圈过的在前；不够三句，才拿“又想起”的来补
-    const own = out.filter((L) => !this.extra(L).length); return own.length >= 3 ? own : [...own, ...out.filter((L) => this.extra(L).length).slice(0, 4 - own.length)];
+    let own = out.filter((L) => !this.extra(L).length); const wide = own.filter((L) => room(L) > 1); if (p < 3 && wide.length >= 3) own = wide; // 不把人领进只剩一句可选的巷子
+    return own.length >= 3 ? own : [...own, ...out.filter((L) => this.extra(L).length).sort((a, b) => (room(b) > 1) - (room(a) > 1)).slice(0, 4 - own.length)];
   }
   write(L) { this.lines.push(L); return this; }
   undo() { this.swaps[this.lines.length - 1] = null; this.words[this.lines.length - 1] = 0; return this.lines.pop(); }
   get kernel() { return this.occ.kernels.find((k) => k.id === this.lines[0]?.k); }
   /** 现在这一句的样子（算上推敲过的字） */
   text(i) { const L = this.lines[i], s = this.swaps[i], w = this.wordAt(i); return [...L.text].map((c, j) => j === L.at && s ? s : j === w && this.words[i] ? this.env.word : c).join(''); }
-  /** 刻过字的人，写到石头上那个字，可以把它写明 */
-  wordAt(i) { const L = this.lines[i], w = this.env.word; if (!w || !L.img.includes('zitai')) return -1; const k = L.text.search(/[一旧]字/); return k < 0 || k === L.at || this.lines.some((x, n) => n !== i && x.text.includes(w)) || L.text.includes(w) ? -1 : k; }
-  wordOptions(i) { const j = this.wordAt(i), L = this.lines[i], o = [...L.text][j], w = this.env.word; return j < 0 ? [] : [{ c: o, note: '只说有个字。哪个字，你知道，看的人不知道。', fx: { tone: 'green', speed: .4 }, off: '', on: !this.words[i] }, { c: w, note: this.occ.wordNote[w] || '写明是哪个字。', fx: { tone: 'green', speed: .2, lamp: .3 }, off: '', on: !!this.words[i] }]; }
+  /** 刻过字的人，写到石头上那个字，可以把它写明。只在句首换：“等字生苔”是那个字，“青苔等字”就成了“之类” */
+  wordAt(i) { const L = this.lines[i], w = this.env.word; if (!w || !L.img.includes('zitai')) return -1; const k = /^[一旧]字/.test(L.text) ? 0 : -1; return k < 0 || k === L.at || this.lines.some((x, n) => n !== i && x.text.includes(w)) || L.text.includes(w) ? -1 : k; }
+  wordOptions(i) { const j = this.wordAt(i), L = this.lines[i], o = [...L.text][j], w = this.env.word; return j < 0 ? [] : [{ c: o, note: '只说有个字。哪个字，你知道，看的人不知道。', fx: { tone: 'green', speed: .4 }, off: '', on: !this.words[i] }, { c: w, note: this.occ.wordNote?.[w] || '写明是哪个字。', fx: { tone: 'green', speed: .2, lamp: .3 }, off: '', on: !!this.words[i] }]; }
   texts() { return this.lines.map((_, i) => this.text(i)); }
   char(i) { const L = this.lines[i]; return this.swaps[i] || [...L.text][L.at]; }
   option(i, c = this.char(i)) { return this.lines[i].opts.find((o) => o.c === c); }
