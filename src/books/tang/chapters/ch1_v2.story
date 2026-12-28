@@ -671,6 +671,8 @@
 
 ## ch1_free
 @pose libai sit
+@goto me libai d=1.3
+@cam libai~me mid cut
 李白: 太阳还高，离天黑有三个时辰。末句不来，我就在这儿等它。
 李白: 你爱去哪儿去哪儿。别走丢，丢了我没处赔。
 @set c1_hours
