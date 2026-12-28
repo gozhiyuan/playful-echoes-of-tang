@@ -45,7 +45,7 @@ const TX = {}; let texOff = false;
 export const noPaintTex = () => { texOff = true; };
 function ptex(id) { if (!TX[id]) { const g = new THREE.DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1); g.needsUpdate = true; const u = TX[id] = { value: g }; if (!texOff) pic(`art/tex/${id}.webp`).then((s) => s && new THREE.TextureLoader().load(s, (t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; t.colorSpace = THREE.NoColorSpace; u.value = t; }, undefined, () => 0)); } return TX[id]; }
 /** 质地的搭配：[平处, 平处有草, 陡处, 一块几米, 几成] */
-const TEXSET = { cliff: ['earth', 'grass', 'cliff', 9, .85], ground: ['earth', 'grass', 'cliff', 3.4, .8], rock: ['rock', 'rock', 'rock', 2.4, .9], made: ['wood', 'rock', 'thatch', 1.7, .75, 1] };   // made：人做的东西，褐的当木、灰的当石、黄的当草，跟着物件自己的坐标走（船动画不动）
+const TEXSET = { cliff: ['earth', 'grass', 'cliff', 9, .85], ground: ['earth', 'grass', 'cliff', 3.4, .8], rock: ['rock', 'rock', 'rock', 2.4, .9], made: ['wood', 'rock', 'thatch', 1.7, .75, 1, 'brick'] };   // made：人做的东西，褐的当木、灰的当石、黄的当草，跟着物件自己的坐标走（船动画不动）
 const TEXFRAG = `
         #ifdef USE_PT
         {vec2 su=an.x>an.z?vWP.zy:vWP.xy;float ty=smoothstep(.5,.78,an.y+(nA.g-.5)*.3),gr=smoothstep(.0,.07,pBase.g-pBase.r+.02+(nB.r-.5)*.05);vec2 r2=mat2(.8,.6,-.6,.8)*vWP.xz;
@@ -53,22 +53,22 @@ const TEXFRAG = `
         vec3 tx=mix(st,fl,ty);tx=mix(tx,vec3(dot(tx,vec3(.3,.59,.11))),.85*smoothstep(.0,.035,pBase.b-pBase.r));c*=mix(vec3(1.),tx*2.,uPK);}   // 雪和冷灰的石头只留深浅，不带花色
         #endif
         #ifdef USE_PT2
-        {vec3 ln=abs(normalize(vLN));vec2 q=(ln.y>.6?vLP.xz:ln.x>ln.z?vLP.zy:vLP.xy)/uPS;vec3 pb=pow(max(pBase,0.),vec3(.4545));float mx=max(pb.r,max(pb.g,pb.b)),sa=(mx-min(pb.r,min(pb.g,pb.b)))/max(mx,.01),gy=smoothstep(.3,.24,sa),st=smoothstep(.52,.62,mx)*smoothstep(.3,.4,sa)*smoothstep(.78,.84,pb.g/max(pb.r,.01));
-        vec3 t=mix(mix(texture2D(uPA,q).rgb,texture2D(uPC,q).rgb,st),texture2D(uPB,q*.8).rgb,gy);float l=dot(t,vec3(.3,.59,.11));c*=mix(vec3(1.),mix(vec3(l),t,.45)*2.,uPK*(1.-.55*gy*smoothstep(.62,.8,mx)));}   // 粉墙、灰泥上的石花淡一些
+        {vec3 ln=abs(normalize(vLN));vec2 q=(ln.y>.6?vLP.xz:ln.x>ln.z?vLP.zy:vLP.xy)/uPS;vec3 pb=pow(max(pBase,0.),vec3(.4545));float mx=max(pb.r,max(pb.g,pb.b)),sa=(mx-min(pb.r,min(pb.g,pb.b)))/max(mx,.01),gy=smoothstep(.3,.24,sa),st=smoothstep(.52,.62,mx)*smoothstep(.3,.4,sa)*smoothstep(.78,.84,pb.g/max(pb.r,.01));if(vKd>1.5){st=1.;gy=0.;}
+        vec3 t=mix(mix(texture2D(uPA,q).rgb,texture2D(uPC,q).rgb,st),texture2D(uPB,q*.8).rgb,gy);if(vKd>2.5){gy=.3;vec2 tn=normalize(vec2(-vLN.z,vLN.x)+1e-5);t=texture2D(uPD,(ln.y>.6?vLP.xz:vec2(dot(vLP.xz,tn),vLP.y))/2.1).rgb;}float l=dot(t,vec3(.3,.59,.11));c*=mix(vec3(1.),mix(vec3(l),t,.45)*2.,uPK*(1.-.55*gy*smoothstep(.62,.8,mx)));}   // 粉墙、灰泥上的石花淡一些
         #endif`;
 /** 笔触材质：Lambert 光照 → 三段晕染 + 纸雾 + 留白。opts: color,map,vertexColors,side,alphaTest,transparent,wind(摆动幅度),line(0..1 折痕墨线),wash(颜料斑驳),strata(竖皴),emissive(自发光 0..1),skin(少阴影) */
 export function paintMat(o = {}) {
   const { foliage = false, wind = 0, line = 1, wash = 1, strata = 0, emissive = 0, soft = 0, tex = strata >= .45 ? 'cliff' : strata > .2 ? 'ground' : o.vertexColors && !o.map && !o.foliage && !o.transparent && !o.emissive && line > 0 ? 'made' : null, ...rest } = o;
   const m = new THREE.MeshLambertMaterial(rest), ts = TEXSET[tex]; if (ts) m.defines = { ...m.defines, [ts[5] ? 'USE_PT2' : 'USE_PT']: 1 };
   if (rest.transparent) { m.blending = THREE.CustomBlending; m.blendSrc = THREE.SrcAlphaFactor; m.blendDst = THREE.OneMinusSrcAlphaFactor; m.blendSrcAlpha = THREE.ZeroFactor; m.blendDstAlpha = THREE.OneFactor; }
-  m.userData.u = { uWash: { value: wash }, uStrata: { value: strata }, uEmis: { value: emissive }, uLineK: { value: line }, uWindA: { value: wind }, uSoft: { value: soft }, ...(ts && { uPA: ptex(ts[0]), uPB: ptex(ts[1]), uPC: ptex(ts[2]), uPS: { value: ts[3] }, uPK: { value: ts[4] } }) };
+  m.userData.u = { uWash: { value: wash }, uStrata: { value: strata }, uEmis: { value: emissive }, uLineK: { value: line }, uWindA: { value: wind }, uSoft: { value: soft }, ...(ts && { uPA: ptex(ts[0]), uPB: ptex(ts[1]), uPC: ptex(ts[2]), ...(ts[6] && { uPD: ptex(ts[6]) }), uPS: { value: ts[3] }, uPK: { value: ts[4] } }) };
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, uni(), m.userData.u);
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;varying vec3 vWN;uniform float uTime,uWindA,uWind;\n#ifdef USE_PT2\nvarying vec3 vLP,vLN;\n#endif')
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;varying vec3 vWN;uniform float uTime,uWindA,uWind;\n#ifdef USE_PT2\nvarying vec3 vLP,vLN;varying float vKd;\n#endif')
       .replace('#include <begin_vertex>', `#include <begin_vertex>
         vec3 ip=vec3(0.);
         #ifdef USE_PT2
-          vLP=position;vLN=normal;
+          vLP=position;vLN=normal;vKd=uv.x;
         #endif
         #ifdef USE_INSTANCING
           ip=instanceMatrix[3].xyz;
@@ -80,7 +80,7 @@ export function paintMat(o = {}) {
           wpp=instanceMatrix*wpp;
         #endif
         vWP=(modelMatrix*wpp).xyz;vWN=inverseTransformDirection(transformedNormal,viewMatrix);`);
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;varying vec3 vWN;uniform float uWash,uStrata,uEmis,uLineK,uSoft;\n#ifdef USE_PT2\nvarying vec3 vLP,vLN;\n#endif\n#if defined(USE_PT)||defined(USE_PT2)\nuniform sampler2D uPA,uPB,uPC;uniform float uPS,uPK;\n#endif\n' + PAINT_FNS)
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;varying vec3 vWN;uniform float uWash,uStrata,uEmis,uLineK,uSoft;\n#ifdef USE_PT2\nvarying vec3 vLP,vLN;varying float vKd;\n#endif\n#if defined(USE_PT)||defined(USE_PT2)\nuniform sampler2D uPA,uPB,uPC,uPD;uniform float uPS,uPK;\n#endif\n' + PAINT_FNS)
       .replace('#include <alphatest_fragment>', '#include <alphatest_fragment>\n vec3 pBase=diffuseColor.rgb;diffuseColor.rgb=vec3(1.);')
       .replace('#include <opaque_fragment>', `
         vec3 wn=normalize(vWN)*faceDirection;
@@ -164,7 +164,7 @@ export class Post {
         float na=texture2D(tC,p+vec2(e.x,0.)).a,nb=texture2D(tC,p-vec2(e.x,0.)).a,ns=texture2D(tC,p+vec2(0.,e.y)).a,nt=texture2D(tC,p-vec2(0.,e.y)).a;
         float ne=smoothstep(.13,.4,abs(na-nb)+abs(ns-nt))*(1.-smoothstep(25.,70.,d));
         float ln=max(le,ne*.62)*uLine*(1.-smoothstep(60.,260.,d)*.92)*(.72+.5*n.r);
-        {float m=d,k=c0.a;if(a<m){m=a;k=na;}if(b<m){m=b;k=nb;}if(s<m){m=s;k=ns;}if(t<m)k=nt;ln*=1.-.72*step(abs(k-.5),.006)*(1.-smoothstep(12.,40.,d));}   // 近处的草叶不勾线：最靠前那一点是叶子（alpha 恰为 .5）就淡下去
+        {float m=d,k=c0.a;if(a<m){m=a;k=na;}if(b<m){m=b;k=nb;}if(s<m){m=s;k=ns;}if(t<m)k=nt;ln*=1.-.9*step(abs(k-.5),.035)*(1.-smoothstep(12.,40.,d));}   // 近处的草叶不勾线：最靠前那一点是叶子（alpha 恰为 .5）就淡下去
         float isMist=1.-smoothstep(.02,.22,distance(c,uMist));ln*=1.-isMist*.75*uPaint;
         c=mix(c,uInk*.6+c*.22,clamp(ln,0.,1.)*.82);
         if(uBloom>0.){vec3 b=texture2D(tB,p).rgb;c+=b*uBloom*(1.-c*.55);}

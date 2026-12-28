@@ -8,4 +8,5 @@ t('earth',"Bare trodden ground of a riverside village path: pale ochre packed ea
 t('grass',"Short hillside meadow grass seen from above: countless fine short brush strokes in muted malachite green and yellow-ochre, patches of bare pale earth showing through, a few tiny white flowers.",4)
 t('wood',"Old weathered timber boards laid side by side running vertically, brown-grey wood grain drawn in fine brush lines, small knots, worn edges, narrow dark gaps between the boards.",5)
 t('thatch',"Thick old rice-straw thatch of a roof: dense layered bundles of straw running vertically, ochre and grey-brown, fine straw lines drawn with a brush, darker lower edges of each layer.",6)
+t('brick',"An old Chinese city wall face of long flat grey-ochre bricks laid in straight level horizontal courses, seven courses in the whole picture, each brick three times as long as it is high, staggered joints, thin pale lime mortar lines, worn rounded corners, a few chipped bricks, small stains of moss and rain, every brick a slightly different warm grey.",7)
 if __name__=='__main__':dump()
