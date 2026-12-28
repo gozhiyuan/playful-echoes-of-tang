@@ -13,7 +13,7 @@ export default async function moon(ctx) {
   let tt = 0; const say = (t) => { tl.textContent = t; tl.style.opacity = 1; clearTimeout(tt); tt = setTimeout(() => tl.style.opacity = 0, 3600); }, hint = (t) => hl.textContent = t;
   // 月亮：差一点圆。画在小画布上，再一行一行错开，就是水里的样子
   const M = document.createElement('canvas'); M.width = M.height = 200; { const m = M.getContext('2d'), G = m.createRadialGradient(100, 100, 20, 100, 100, 100); G.addColorStop(0, '#fffbe9'); G.addColorStop(.62, '#fbf1cf'); G.addColorStop(.7, 'rgba(250,236,196,.34)'); G.addColorStop(1, 'rgba(250,236,196,0)'); m.fillStyle = G; m.fillRect(0, 0, 200, 200); m.globalCompositeOperation = 'source-atop'; m.fillStyle = 'rgba(96,104,130,.42)'; m.beginPath(); m.arc(100, 100, 72, -1.2, 1.2); m.ellipse(100, 100, 52, 72, 0, 1.2, -1.2, true); m.fill(); m.fillStyle = 'rgba(190,180,150,.35)'; for (const [x, y, r] of [[82, 84, 14], [104, 116, 18], [74, 118, 8]]) { m.beginPath(); m.arc(x, y, r, 0, TAU); m.fill(); } }
-  const S = { ph: 'look', t: 0, z: 0, rip: .35, p: 0, lv: 1, sw: 0, sv: 0, v: 0, era: 0, step: 0, lost: false, end: 0, drops: [], tries: 0 }; let down = false, done; const over = new Promise((r) => done = r);
+  const S = { ph: 'look', t: 0, z: 0, rip: .35, p: 0, lv: 1, sw: 0, sv: 0, v: 0, era: 0, step: 0, lost: false, end: 0, drops: [], tries: 0 }, snd = g.audio.v2 ? g.audio.v2.mode = { id: 'moon', ph: 'look', p: 0, era: 0, rip: .35 } : {}; let down = false, done; const over = new Promise((r) => done = r);
   const KEYS = ['Space', 'KeyE', 'Enter', 'KeyW', 'ArrowUp', 'KeyD', 'ArrowRight']; const kd = (e) => { if (KEYS.includes(e.code)) { e.preventDefault(); if (!e.repeat) down = true; } }, ku = (e) => { if (!e.code || KEYS.includes(e.code)) down = false; }, pd = (e) => { e.preventDefault(); down = true; }, pu = () => down = false;
   addEventListener('keydown', kd); addEventListener('keyup', ku); addEventListener('blur', pu); el.addEventListener('pointerdown', pd); addEventListener('pointerup', pu); addEventListener('pointercancel', pu);
   hint(`${K}：把盏子放进水里`); g.fade('clear', 700);
@@ -27,7 +27,7 @@ export default async function moon(ctx) {
     const k = mix(.62, .9, lv), wy = R * mix(.3, .02, lv); c.save(); c.beginPath(); c.ellipse(0, R * .01, R * .93, R * f * .91, 0, 0, TAU); c.clip(); c.translate(0, wy); c.rotate(-sw * .2); G = c.createRadialGradient(0, 0, R * .1, 0, 0, R); G.addColorStop(0, '#27375e'); G.addColorStop(1, '#121b34'); c.fillStyle = G; c.beginPath(); c.ellipse(0, 0, R * k, R * f * k, 0, 0, TAU); c.fill(); c.beginPath(); c.ellipse(0, 0, R * k, R * f * k, 0, 0, TAU); c.clip(); if (mr > 0) { c.globalAlpha = mr; drawMoon(-sw * R * .3, 0, R * .34, rip, 1, f * 1.35); c.globalAlpha = 1; } c.strokeStyle = 'rgba(200,212,240,.35)'; c.lineWidth = 1.4; for (let i = 1; i < 4; i++) { c.globalAlpha = clamp(0, 1, rip * 1.4) * (1 - i * .22); c.beginPath(); const q = (i / 4 + S.t * .5) % 1; c.ellipse(0, 0, R * k * q, R * f * k * q, 0, 0, TAU); c.stroke(); } c.restore(); c.restore();
   };
   const tick = (dt) => {
-    dt = Math.min(dt, .05); S.t += dt; c.globalAlpha = 1; c.fillStyle = '#0d1424'; c.fillRect(0, 0, W, H); const cx = W / 2, R = Math.min(W * .3, H * .22);
+    dt = Math.min(dt, .05); S.t += dt; snd.ph = S.ph; snd.p = S.p; snd.era = S.era; snd.rip = S.rip; c.globalAlpha = 1; c.fillStyle = '#0d1424'; c.fillRect(0, 0, W, H); const cx = W / 2, R = Math.min(W * .3, H * .22);
     if (S.ph === 'look' || S.ph === 'in') {
       cover(bgR, .5, .5, .62); const G = c.createLinearGradient(0, H * .3, 0, H); G.addColorStop(0, 'rgba(18,28,56,.2)'); G.addColorStop(.3, 'rgba(18,28,56,.95)'); G.addColorStop(1, '#0b1122'); c.fillStyle = G; c.fillRect(0, 0, W, H); const zy = H * .6, z0 = S.z; S.z = clamp(0, 1, S.z + (S.ph === 'look' ? (down ? dt / 1.1 : -dt / 8) : 0)); if (S.ph === 'look') S.rip = clamp(.05, 1, S.rip + (S.z > .72 && down ? dt * 1.6 : -dt * .3)); else S.rip = Math.max(.02, S.rip - dt * (down ? .02 : .3));
       if (S.ph === 'look') { drawMoon(cx, zy, R * .5, S.rip * .5, 1, .7); if (S.z >= 1) { S.ph = 'in'; S.rip = 1; S.armed = false; S.wait = 0; ctx.audio.sfx('splash', .35); say(T.dip); hint('松开，等它静下来'); } }
@@ -42,6 +42,6 @@ export default async function moon(ctx) {
       if (S.p >= 1 && S.ph === 'carry') { S.ph = 'end'; hint(''); setTimeout(done, 1500); }
     }
   };
-  const off = ctx.tick(tick); try { await over; } finally { off(); clearTimeout(tt); removeEventListener('resize', size); removeEventListener('keydown', kd); removeEventListener('keyup', ku); removeEventListener('blur', pu); removeEventListener('pointerup', pu); removeEventListener('pointercancel', pu); }
+  const off = ctx.tick(tick); try { await over; } finally { off(); if (g.audio.v2) g.audio.v2.mode = null; clearTimeout(tt); removeEventListener('resize', size); removeEventListener('keydown', kd); removeEventListener('keyup', ku); removeEventListener('blur', pu); removeEventListener('pointerup', pu); removeEventListener('pointercancel', pu); }
   await g.fade('black', 900); el.remove(); g.ui.hud(true); g.state.flags.moon_left = Math.round(S.lv * 100); g.fade('clear', 900); return S.lv > .6 ? 'win' : 'spill';
 }

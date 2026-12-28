@@ -25,4 +25,12 @@ export default {
     { id: 'pot', art: 'weiba/p_pot', x: 100.8, z: -.35, h: .45, era: 759 }, { id: 'shoes', art: 'weiba/p_shoes', x: 135.4, z: .25, h: .26, era: 759, if: 'flag.w8_dream' }],
   items: { chives: { art: 'item/chives', h: .4 }, letter: { art: 'item/letter', h: .3 }, millet: { art: 'weiba/p_millet', h: .18 } },
   cg: { w8_lamp: { focus: [.5, .45], how: 'push' }, w8_table: { focus: [.5, .55], how: 'pull' }, w8_door: { focus: [.4, .5], how: 'pull' }, w8_dream: { focus: [.55, .4], how: 'push' } },
+  // 声音：一夜檐雨。739 是二十年前的春夜，席上有人。配乐借《春望》那套：杜甫的调子（grief）、家书的小句（letter）、二十年前亮起来的那盏灯（lamp）
+  sound({ w, k, panel: p, quiet, st }) {
+    const now = Math.min(1, Math.max(0, w.era === 759 ? 1 - k : k)), then = 1 - now, rain = st.env?.weather === 'rain' ? 1 : 0, In = p === 'hall', night = w.isNight;
+    if (p === 'dream') return { amb: { fog: .8, wind_gorge: .7, river_mid: .6, dream_roar: .22 }, mus: quiet ? null : ['chunwang', { base: 1, grief: .9 }] };
+    if (p === 'inn') return { amb: { wind_gorge: .35, kettle: .5, cricket: night ? .5 : 0 }, mus: quiet ? null : ['chunwang', { base: .8, grief: .5, letter: .5 }] };
+    const A = { rain_eave: rain * now * (In ? .5 : 1), fire: In ? .4 : 0, banquet: In ? .7 * then : .2 * then, bamboo: In ? 0 : .3 * then, birds: night ? 0 : .7 * now * (1 - rain), wind_gorge: In ? 0 : .15 * now };
+    return { amb: A, mus: quiet ? null : ['chunwang', { base: .75, grief: now * (In ? .35 : .6), letter: now * (In ? .7 : .25), lamp: then }] };
+  },
 };

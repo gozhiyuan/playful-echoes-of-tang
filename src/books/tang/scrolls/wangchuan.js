@@ -35,11 +35,13 @@ export default {
     { id: 'w1', art: 'baidi/f_branch', x: 3, z: 2.4, y: 5.4, h: 2.8, sway: .5, blur: 1.2 }, { id: 'w2', art: 'baidi/f_reeds', x: 10.4, z: 2.6, dy: -1.3, h: 2, sway: 1, blur: 1.2 }, { id: 'w3', art: 'baidi/f_branch', x: 57, z: 2.4, y: 5, h: 2.8, sway: .5, blur: 1.2, flip: 1 }],
   words: [], items: {},
   cg: { c3_cup: { focus: [.5, .55] }, c3_deer: { focus: [.5, .5], how: 'pan' }, c3_moss: { focus: [.5, .6] }, c3_zhuli: { focus: [.55, .5], how: 'pull' }, c3_seat: { focus: [.5, .6] } },
-  // 声音：走着就轻，站住才有。静坐时跟着光一层一层来
+  // 声音：走着就轻，站住才有。静坐：越坐越静，鸟、松、溪一层层退，静到听见花落在苔上；光走到脚边时才有一点琴（light）。应了声，山就乱一阵，这些全没了。
   sound({ g, x, k, w, panel: p, fog, mode: M, quiet }) {
-    if (M?.id === 'sit') return { amb: { pines: .2 + .5 * M.p, birds: .7 * (1 - M.noise), river_near: .14 * (1 - M.noise) }, mus: null };
-    const then = w.era === 744 ? 1 - k : k, hush = g.pl?.moving ? .35 : 1, A = p === 'valley' ? { river_near: .75, birds: .5, pines: .4 } : p === 'zhuli' ? { pines: .6, birds: .6 } : p === 'luzhai' ? { birds: .8, pines: .5 } : { pines: .8, birds: .35 };
-    if (w.isNight) { delete A.birds; A.night = .7; } for (const i in A) A[i] *= hush * (1 - fog * .8); const q = Math.min(1, Math.max(0, then));
-    return { amb: A, mus: quiet ? null : ['qing', { base: .7, then: q * .8, now: (1 - q) * .8 }] };
+    const c01 = (x) => Math.min(1, Math.max(0, x));
+    if (M?.id === 'sit') { const s = 1 - M.noise, q = c01(M.p / .62); return { amb: { pines: .5 * (1 - q) ** 1.2 + .25 * M.noise, birds: .7 * (1 - c01(M.p / .45)) * s, stream: .16 * (1 - q) * s, petal: c01((M.p - .38) / .3) * s ** 3 }, mus: M.p > .8 ? ['kongshan', { light: c01((M.p - .84) / .16) * s }] : null }; }
+    const then = w.era === 744 ? 1 - k : k, hush = g.pl?.moving ? .35 : 1, W = c01(1 - Math.abs(x - 7) / 15);
+    const A = p === 'valley' ? { stream: .35 + .5 * W, birds: .5, pines: .4 } : p === 'zhuli' ? { bamboo: .7, pines: .2, birds: .5 } : p === 'luzhai' ? { birds: .8, pines: .5 } : { pines: .75, birds: .35, petal: .5 };
+    if (w.isNight) { delete A.birds; A.cricket = .8; } for (const i in A) A[i] *= hush * (1 - fog * .8); if (fog > .02) A.fog = fog * .6; const q = c01(then);
+    return { amb: A, mus: quiet ? null : ['kongshan', { base: .8, day: Math.sin(q * Math.PI / 2) * .9, gone: Math.cos(q * Math.PI / 2) * .9 }] };
   },
 };

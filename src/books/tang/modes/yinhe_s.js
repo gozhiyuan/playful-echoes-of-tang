@@ -17,7 +17,7 @@ export default async function yinhe(ctx) {
   const noise = (y, s) => Math.sin(y * 3.1 + s) * .5 + Math.sin(y * 7.7 + s * 2.3) * .28 + Math.sin(y * 17.3 + s * 5.1) * .12 + Math.sin(y * 41 + s) * .05;
   // 山上的皴：短短的斜笔，跟着山走，不然看不出山在动
   const cun = Array.from({ length: 150 }, () => ({ sd: R() < .5 ? -1 : 1, d: R() * R(), y: R(), l: .02 + R() * .05, a: .06 + R() * .16, w: .8 + R() * 2.4 }));
-  const S = { t: 0, ph: 'play', round: 0, c: 0, m: 0, k: 0, x: 0, aim: 0, tgt: null, arm: true, idle: 0, mt: 1, tilt: 0, fall: 0, q: 0 }; let down = false, auto = false, lr = 0, done, ans = null; const over = new Promise((r) => done = r);
+  const S = { t: 0, ph: 'play', round: 0, c: 0, m: 0, k: 0, x: 0, aim: 0, tgt: null, arm: true, idle: 0, mt: 1, tilt: 0, fall: 0, q: 0 }, snd = g.audio.v2 ? g.audio.v2.mode = { id: 'yi', c: 0, round: 0, ph: 'play' } : {}; let down = false, auto = false, lr = 0, done, ans = null; const over = new Promise((r) => done = r);
   const HK = ['Space', 'KeyE', 'Enter'], LK = { ArrowLeft: -1, KeyA: -1, ArrowRight: 1, KeyD: 1 }, held = new Set();
   const kd = (e) => { if (S.ph === 'ask') return askKey(e); if (HK.includes(e.code)) { e.preventDefault(); if (!e.repeat) down = true; } if (LK[e.code]) { held.add(e.code); e.preventDefault(); } }, ku = (e) => { if (HK.includes(e.code)) down = false; held.delete(e.code); }, clear = () => { down = false; held.clear(); };
   const pm = (e) => { if (S.ph !== 'play') return; S.aim = clamp(-1, 1, (e.clientX - W / 2) / band()); }, pd = (e) => { if (S.ph !== 'play') return; e.preventDefault(); pm(e); down = true; }, pu = () => { down = false; };
@@ -40,7 +40,7 @@ export default async function yinhe(ctx) {
       if (S.ph === 'play' && S.k < HOLD[S.round]) hint(on ? '' : `${touch ? '手指挪一挪，' : '左右挪一挪，'}${K}：盯住一滴`);
       if (!S.arm) hint('松开，再找一滴');
     } else if (S.ph === 'fall') { S.q += dt; S.fall = Math.min(1, S.fall + dt * .8); if (S.q > 3.6) ask(); } else S.fall = Math.max(.12, S.fall - dt * .35);
-    S.x += ((S.tgt ? S.tgt.x : S.aim) - S.x) * Math.min(1, dt * 5); S.m += S.c * V * dt * calm;
+    S.x += ((S.tgt ? S.tgt.x : S.aim) - S.x) * Math.min(1, dt * 5); S.m += S.c * V * dt * calm; snd.c = S.c; snd.round = S.round; snd.ph = S.ph;
   };
   const release = () => { S.ph = 'fall'; S.tgt = null; down = auto = false; hint(''); say(T.fall, 3600); ctx.audio.sfx('gaze_lock', .5); };
   const draw = (dt) => {
@@ -64,6 +64,6 @@ export default async function yinhe(ctx) {
     if (S.ph === 'play') { const y = S.tgt ? S.tgt.y * H : H * .5, r = mix(30, 15, f); c.strokeStyle = `rgba(240,232,205,${mix(.6, .16, f)})`; c.lineWidth = 1.4; c.beginPath(); c.arc(cx + S.x * B, clamp(H * .1, H * .9, y), r, S.t * .5, S.t * .5 + TAU * .86); c.stroke(); }
   };
   g.fade('clear', 900); const off = ctx.tick((dt) => { dt = Math.min(dt, .05); step(dt); draw(dt); });
-  try { await over; } finally { off(); clearTimeout(tt); removeEventListener('resize', size); removeEventListener('keydown', kd); removeEventListener('keyup', ku); removeEventListener('blur', clear); removeEventListener('pointerup', pu); removeEventListener('pointercancel', pu); }
+  try { await over; } finally { off(); if (g.audio.v2) g.audio.v2.mode = null; clearTimeout(tt); removeEventListener('resize', size); removeEventListener('keydown', kd); removeEventListener('keyup', ku); removeEventListener('blur', clear); removeEventListener('pointerup', pu); removeEventListener('pointercancel', pu); }
   await g.fade('black', 700); el.remove(); g.ui.hud(true); g.fade('clear', 1100); return 'win';
 }

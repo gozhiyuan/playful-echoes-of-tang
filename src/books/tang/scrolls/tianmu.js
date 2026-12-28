@@ -23,8 +23,10 @@ export default {
     { id: 'lamps', art: 'tianmu/p_lamps', x: 66.6, z: -.4, h: 2.2, era: 746, if: 'flag.m_gate && !flag.tm_woke', fade: 1 }, { id: 'qin', art: 'tianmu/p_qin', x: 61, z: .4, h: .3, era: 746, if: 'flag.m_gate && !flag.tm_woke' }],
   cg: { tm_layers: { focus: [.5, .5] }, tm_fly: { focus: [.5, .4] }, tm_sun: { focus: [.5, .5] }, tm_gate: { focus: [.5, .45] }, tm_xian: { focus: [.5, .4] }, tm_wake: { focus: [.5, .5] } },
   items: {},
+  // 声音：梦里有调子的水（dream_lake）、清猿、熊咆龙吟；醒着只有虫、灶火和一张琴。雷、天鸡是剧本里的单声
   sound({ w, k, panel: p, quiet }) {
-    const dream = w.era === 1 ? 1 - k : k, A = { night: .5 }; if (p === 'lake') A.river_mid = .5 * dream; if (p === 'wood') { A.fire = .5 * (1 - dream); A.pines = .6 * dream; } if (p === 'gate' || p === 'stair') A.wind_gorge = .7 * dream;
-    return { amb: A, mus: quiet ? null : ['qing', { base: 1, then: Math.sin(dream * Math.PI / 2), now: Math.cos(dream * Math.PI / 2) * .8 }] };
+    const dream = w.era === 1 ? 1 - k : k, wake = 1 - dream, night = w.isNight, d = Math.sin(Math.min(1, Math.max(0, dream)) * Math.PI / 2), A = { night: night ? .5 * wake : 0, birds: night ? 0 : .8 * wake };
+    if (p === 'lake') Object.assign(A, { dream_lake: dream, river_mid: .4 * dream, gibbon: .3 * dream }); if (p === 'wood') Object.assign(A, { fire: .5 * wake, pines: .6 * dream, stream: .5 * dream, dream_roar: .5 * dream }); if (p === 'gate' || p === 'stair') A.wind_gorge = .7 * dream; if (p === 'stair') A.dream_lake = .35 * dream; if (p === 'gate') A.dream_roar = .9 * dream;
+    return { amb: A, mus: quiet ? null : ['tianmu', { base: .5 + .5 * d, fly: d * ({ lake: .8, stair: 1, wood: .45, gate: .3 }[p] ?? .8), gate: d * ({ gate: 1, wood: .3 }[p] || 0), wake: Math.min(1, Math.max(0, wake)) }] };
   },
 };

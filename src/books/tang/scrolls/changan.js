@@ -53,4 +53,15 @@ export default {
     c2_lamps: { focus: [.5, .5], how: 'pull' }, c2_word: { focus: [.5, .5] }, c2_ruin: { focus: [.5, .5] }, c2_turtle: { focus: [.5, .4] }, c2_wall: { focus: [.4, .5] }, c2_three: { focus: [.6, .5] }, c2_dufu: { focus: [.5, .4] }, c2_bye: { focus: [.5, .5], how: 'pull' },
     c5_street: { focus: [.4, .5] }, c5_knife: { focus: [.5, .4] }, c5_wait: { focus: [.4, .5] }, c5_read: { focus: [.4, .5] }, c5_burn: { focus: [.5, .5] }, c5_spring: { focus: [.4, .5] }, c5_pin: { focus: [.5, .5] }, c5_gate: { focus: [.6, .5], how: 'pull' },
   },
+  // 声音：743 是人，757 是风。上元夜照样敲暮鼓，只是敲完不关坊门；夜深了改听更点（鼓报更、钟报点）。757 的城里没有鼓。冬春两季都没有虫
+  sound({ g, w, x, k, panel: p, mode: M, quiet, st }) {
+    if (M?.id === 'shadow') return { amb: { crowd_lantern: .10 * (1 - M.p), watch: .5 }, mus: ['dengshi', { base: .75, alone: 1, shadow: M.ink ** 1.5 }] };
+    if (M?.id === 'birds') return { amb: { grass_birds: .35 + .65 * M.left, ruin: .35, crows: .25, patrol: .95 * M.torch }, mus: null };
+    const f = st.flags, five = g.chapter?.id === 'ch5', lit = Math.min(1, Math.max(0, w.era === 743 ? 1 - k : k)), gone = 1 - lit, night = w.isNight, h = five ? 0 : st.hour ?? 4, dusk = h >= 4 ? 1 : h >= 3 ? .4 : 0, cellar = p === 'cellar', snow = st.env?.weather === 'snow';
+    const busy = ({ gate: .4, market: 1, tavern: .7, inn: .4, temple: .16, garden: .07, cellar: .05 }[p] || .3) * (five ? .35 : 1), late = five ? .8 : 1 - dusk;
+    const A = { crowd_lantern: busy * lit, dusk_drum: five ? 0 : dusk * lit * (cellar ? .08 : .12 + .75 * Math.max(0, 1 - Math.abs(x - 15.4) / 22)), watch: late * lit * (p === 'market' || p === 'tavern' ? .45 : .9), kettle: p === 'tavern' ? .4 * lit * Math.max(0, 1 - Math.abs(x - 38.8) / 5) : 0,
+      ruin: gone * (cellar ? .10 : { gate: .8, market: 1, garden: .6 }[p] ?? .7) * (snow ? .5 : 1), crows: cellar || night ? 0 : .7 * gone, snow: snow && !cellar ? .9 * gone : 0, cellar: cellar && five ? gone * (f.c5_met_xiaoman ? 1 : .5) : 0, fire: cellar && night && (f.c5_fire || f.burned) ? .6 * gone : 0 };
+    if (quiet) return { amb: A, mus: null }; if (five) return { amb: A, mus: ['chunwang', { base: .9, grief: gone * (cellar ? .15 : 1), letter: gone * (cellar ? .9 : f.c5_letters ? .35 : 0), lamp: lit }] };
+    return { amb: A, mus: ['dengshi', { base: .8, street: lit * Math.min(1, busy * 1.1) * (p === 'garden' ? .4 : 1), alone: lit * (p === 'garden' ? .9 : p === 'temple' ? .3 : 0) }] };
+  },
 };

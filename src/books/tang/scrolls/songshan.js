@@ -35,11 +35,12 @@ export default {
     { id: 'w1', art: 'baidi/f_branch', x: 17.6, z: 2.4, y: 5.6, h: 2.6, sway: .5, blur: 1.2 }, { id: 'w2', art: 'baidi/f_reeds', x: 40.6, z: 2.6, dy: -1.3, h: 1.9, sway: 1.1, blur: 1.2, era: 745 }],
   words: [], items: {},
   cg: { c4_river: { focus: [.5, .45] }, c4_cup: { focus: [.45, .55] }, c4_hair: { focus: [.5, .5] }, c4_night: { focus: [.5, .55] }, c4_part: { focus: [.5, .55], how: 'pull' }, c4_crack: { focus: [.5, .55] } },
-  // 声音：河只在 745 有。揭开就没了
+  // 声音：河只在 745 有，揭开就没了：2026 年听见的是人、小喇叭，和山下的公路。玩法 beimoting：杯子越空，河越响。
   sound({ x, k, w, mode: M, quiet }) {
-    const then = Math.min(1, Math.max(0, w.era === 745 ? 1 - k : k)), near = Math.max(0, Math.min(1, (x - 14) / 34));
-    if (M?.id === 'cup') return { amb: { fire: .5, river_mid: .1 + .7 * M.empty }, mus: null };
-    const A = { river_mid: (.3 + .6 * near) * then, rapids_far: .4 * near * then, wind_gorge: .3, birds: w.isNight ? 0 : .35 + (1 - then) * .25 }; if (w.isNight) A.night = .6; if (x > 18 && x < 36) A.fire = .3 * then;
-    return { amb: A, mus: quiet ? null : ['qing', { base: .7, then: then * .8, now: (1 - then) * .8 }] };
+    const c01 = (x) => Math.min(1, Math.max(0, x));
+    if (M?.id === 'cup') return { amb: { fire: .5, river_mid: .1 + .7 * M.empty, river_near: .3 * M.empty ** 2 }, mus: null };
+    const then = c01(w.era === 745 ? 1 - k : k), now = 1 - then, near = c01((x - 14) / 34), hall = x > 18 && x < 36, night = w.isNight;
+    const A = { river_mid: (.3 + .6 * near) * then, rapids_far: .4 * near * then, wind_gorge: .3, pines: x > 36 ? .4 : .2, birds: night ? 0 : .35 + .1 * now, cricket: night ? .7 * then : 0, fire: hall ? .4 * then : 0, visitors: night ? 0 : (hall ? 1 : .7) * now, cars_far: .45 * now };
+    return { amb: A, mus: quiet ? null : ['qing', { base: .7, then: Math.sin(then * Math.PI / 2) * .8, now: Math.cos(then * Math.PI / 2) * .8 }] };
   },
 };

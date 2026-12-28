@@ -38,4 +38,13 @@ export default {
     { id: 'f1', art: 'baidi/f_reeds', x: 55.5, z: 2.6, dy: -1.2, h: 2.1, sway: 1, blur: 1.2 }, { id: 'f2', art: 'baidi/f_branch', x: 3.2, z: 2.4, y: 5.0, h: 2.8, sway: .4, blur: 1.2 }],
   items: { phone: { art: 'item/phone', h: .2 }, wjug: { art: 'item/wjug', h: .34 }, cup: { art: 'item/cup', h: .16 }, broom: { art: 'item/broom', h: 1.4 }, ricebowl: { art: 'dangtu/p_rice', h: .2 }, letter: { art: 'item/letter', h: .3 }, draft: { art: 'item/draft', h: .34 }, bottle26: { art: 'dangtu/p_bottle', h: .3 }, inkstone: { art: 'item/inkstone', h: .16 } },
   cg: { c7_bing: { focus: [.5, .55] }, c7_xun: { focus: [.55, .5], how: 'push' }, c7_offer: { focus: [.4, .6] }, c7_light: { focus: [.5, .6], how: 'push' }, c7_river: { focus: [.55, .55], how: 'pull' }, c7_cup: { focus: [.5, .55] }, c7_table: { focus: [.5, .5], how: 'pull' } },
+  // 声音：762 是雪、炉子和江；2026 是一公里外的公路。配乐 recall 一层按旧账给：你留过、说过的事越多，越听得见别人。玩法 moon：脚底下换年代，盏里那支调子不换
+  sound({ w, x, k, panel: p, mode: M, quiet, st }) {
+    const f = st.flags;
+    if (M?.id === 'moon') { const car = M.ph === 'carry' || M.ph === 'end', up = Math.min(1, Math.max(0, (M.p - .66) / .3)); return { amb: { river_mid: car ? .5 * Math.max(0, 1 - M.p * 2.6) : .7, river_near: car ? 0 : .25 + .45 * M.rip, snow: car ? .9 * (1 - M.era) : .5, cars_far: car ? .9 * M.era : 0 }, mus: ['wenyue', { base: .8, ask: car ? 1 : .35, full: up }] }; }
+    if (p === 'dream') return { amb: { banquet: 1, dream_lake: .55 }, mus: ['wenyue', { base: .8, recall: 1, full: .3 }] };
+    const then = Math.min(1, Math.max(0, w.era === 762 ? 1 - k : k)), now = 1 - then, night = w.isNight, dawn = w.timeName === 'dawn', In = p === 'room', R = Math.max(0, 1 - Math.abs(x - 65) / 24), owe = Math.min(1, ['told_yong', 'parting', 'leave_ch1', 'leave_tree', 'leave_wine', 'leave_word', 'c6_confess', 'ww_friend', 'buried_lamp', 'c4_remember', 'dufu_early', 'tm_done'].filter((i) => f[i]).length / 6);
+    const A = { snow: (In ? .2 : p === 'river' ? .6 : 1) * then, pines: p === 'road' ? .35 : 0, fire: In ? .5 * then : 0, kettle: In ? .55 * then * Math.max(.2, 1 - Math.abs(x - 39.4) / 7) : 0, river_mid: .95 * R, river_near: p === 'river' ? .55 : 0, cars_far: (p === 'river' ? .6 : 1) * now, birds: night ? 0 : .3 * now, visitors: night ? 0 : (p === 'road' ? .3 : p === 'yard' ? .2 : 0) * now };
+    return { amb: A, mus: quiet ? null : ['wenyue', { base: .85, ask: dawn ? .35 : .35 + .5 * then, recall: (.15 + .75 * owe) * (dawn ? .6 : 1), full: dawn ? .85 * then : 0 }] };
+  },
 };

@@ -12,7 +12,7 @@ export default async function duiying(ctx) {
 .dy-h,.dy-t{position:absolute;left:50%;transform:translateX(-50%);width:min(88vw,30em);text-align:center;color:#f7ecd0;line-height:1.7;text-shadow:0 1px 8px rgba(16,18,28,.95),0 0 3px rgba(16,18,28,.8);pointer-events:none;transition:opacity 1.2s}
 .dy-h{top:max(9vh,env(safe-area-inset-top));font-size:clamp(14px,2vmin,18px)}.dy-t{bottom:max(9vh,env(safe-area-inset-bottom));font-size:clamp(16px,2.4vmin,22px);opacity:0}.dy-t.in{opacity:1}</style><div class="dy-m"></div><div class="dy-h" role="status"></div><div class="dy-t"></div>`;
   g.ui.el.append(el); const Q = (s) => el.querySelector(s), moon = Q('.dy-m'), hint = Q('.dy-h'), txt = Q('.dy-t'); hint.textContent = touch ? '你是他的影子。手指按住，拖着走，待在影子里。' : '你是他的影子。左右键走，待在影子里。';
-  const off = [], subs = [], keys = new Set(), on = (t, n, f) => { t.addEventListener(n, f); off.push(() => t.removeEventListener(n, f)); }, S = { t: 0, x: me.pos.x, v: 0, ink: 0, inT: 0, all: 0, seg: 0, aim: null, auto: 0, dance: 0, cue: 0, said: 0 };
+  const off = [], subs = [], keys = new Set(), on = (t, n, f) => { t.addEventListener(n, f); off.push(() => t.removeEventListener(n, f)); }, S = { t: 0, x: me.pos.x, v: 0, ink: 0, inT: 0, all: 0, seg: 0, aim: null, auto: 0, dance: 0, cue: 0, said: 0 }, snd = g.audio.v2 ? g.audio.v2.mode = { id: 'shadow', ink: 0, p: 0 } : {};
   const say = (t, ms = 3200) => { txt.textContent = t; txt.classList.add('in'); clearTimeout(S.tt); S.tt = setTimeout(() => txt.classList.remove('in'), ms); };
   const wx = (e) => { const r = el.getBoundingClientRect(), a = w.screen(S.x, 1)[0], b = w.screen(S.x + 1, 1)[0]; return S.x + ((e.clientX - r.left) / r.width - a) / (b - a); };
   let down = null; on(el, 'pointerdown', (e) => { down = { x: e.clientX, t: performance.now() }; S.aim = wx(e); S.auto = 0; }); on(el, 'pointermove', (e) => { if (down) S.aim = wx(e); }); on(window, 'pointerup', (e) => { if (!down) return; if (performance.now() - down.t > 260) S.aim = null; down = null; }); on(window, 'pointercancel', () => { down = null; S.aim = null; });
@@ -31,7 +31,7 @@ export default async function duiying(ctx) {
     // 我
     let d = (keys.has('ArrowRight') || keys.has('KeyD') ? 1 : 0) - (keys.has('ArrowLeft') || keys.has('KeyA') ? 1 : 0); if (!d && S.aim != null) { const q = S.aim - S.x; d = Math.abs(q) < .08 ? 0 : clamp(-1, 1, q * 3); if (!d && !down) S.aim = null; } if (!d) d = S.auto * .8;
     S.v += (d * 3.1 - S.v) * Math.min(1, dt * 9); S.x = clamp(L0, L1, S.x + S.v * dt); me.pos.x = S.x; me.pos.z = .45; me.moving = Math.abs(S.v) > .25; me.moveSp = Math.abs(S.v); if (me.moving) me.targetYaw = S.v > 0 ? Math.PI / 2 : -Math.PI / 2; if (me.moving !== S.mv) { S.mv = me.moving; me.play(me.moving ? 'walk' : 'idle'); }
-    const near = 1 - clamp(0, 1, (Math.abs(S.x - S.shx) - .45) / .75); S.ink += (near - S.ink) * Math.min(1, dt * 3.2); me.u.uInk.value = S.ink * .94; me.u.uLean.value = lb.u.uLean.value * S.ink; if (t > 3) { S.all += dt; S.inT += dt * (near > .3 ? 1 : 0); }
+    const near = 1 - clamp(0, 1, (Math.abs(S.x - S.shx) - .45) / .75); S.ink += (near - S.ink) * Math.min(1, dt * 3.2); snd.ink = S.ink; snd.p = p; me.u.uInk.value = S.ink * .94; me.u.uLean.value = lb.u.uLean.value * S.ink; if (t > 3) { S.all += dt; S.inT += dt * (near > .3 ? 1 : 0); }
     sh.u.uA.value = .5 + .2 * S.ink; put(sh, k, t); ms.u.uA.value = .38 * (1 - S.ink); put(ms, k, t + 2);
     w.frame(mix(98.9, (lb.pos.x + S.x) / 2, w.port ? .8 : .35), w.port ? 3 : 2.6, w.port ? 7 : 5.6, 2); moon.style.transform = `translate(${mix(.14, .86, ease(p)) * g.w}px,${(.27 - Math.sin(p * Math.PI) * .13) * g.h}px)`;
     if (t > 8) hint.style.opacity = 0; if (seg !== S.seg) { S.seg = seg; S.q = LN.filter((l) => +l.when === seg); S.cue = t + 2.4; if (seg === 2) { say('月亮挪了。影子也挪了。'); ctx.audio.sfx('echo', .3); } }
@@ -39,6 +39,6 @@ export default async function duiying(ctx) {
     if (!S.said && S.inT > 5) { S.said = 1; say('待住了。我低头看自己的手，是黑的。'); } if (S.said === 1 && p > .8) { S.said = 2; say(S.inT / S.all > .55 ? '他抬左手，我也抬左手。没有人教我。' : '他抬左手，我抬了右手。'); }
     if (p >= 1 && !S.end) { S.end = 1; subs.push(setTimeout(done, 1200)); }
   });
-  try { await over; } finally { stop(); off.forEach((f) => f()); subs.forEach(clearTimeout); clearTimeout(S.tt); for (const o of [sh, ms]) { w.scene.remove(o.m); o.m.material.dispose(); } geo.dispose(); el.remove(); me.u.uInk.value = 0; me.u.uLean.value = 0; me.moving = false; me.play('idle'); lb.play('idle'); lb.u.uLean.value = 0; ctx.player.lock(false); g.ui.hud(true); }
+  try { await over; } finally { stop(); if (g.audio.v2) g.audio.v2.mode = null; off.forEach((f) => f()); subs.forEach(clearTimeout); clearTimeout(S.tt); for (const o of [sh, ms]) { w.scene.remove(o.m); o.m.material.dispose(); } geo.dispose(); el.remove(); me.u.uInk.value = 0; me.u.uLean.value = 0; me.moving = false; me.play('idle'); lb.play('idle'); lb.u.uLean.value = 0; ctx.player.lock(false); g.ui.hud(true); }
   return S.inT / Math.max(1, S.all) > .55 ? 'win' : 'slow';
 }

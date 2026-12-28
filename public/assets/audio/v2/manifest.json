@@ -212,6 +212,15 @@
     ],
     "vol": 0.65
    },
+   "flock": {
+    "file": "audio/v2/sfx_flock_1.mp3",
+    "files": [
+     "audio/v2/sfx_flock_1.mp3",
+     "audio/v2/sfx_flock_2.mp3",
+     "audio/v2/sfx_flock_3.mp3"
+    ],
+    "vol": 0.75
+   },
    "gibbon": {
     "file": "audio/v2/sfx_gibbon_1.mp3",
     "files": [
@@ -417,6 +426,12 @@
     "loopEnd": 47.25,
     "vol": 0.5
    },
+   "amb_banquet": {
+    "file": "audio/v2/amb_banquet.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 47.25,
+    "vol": 0.55
+   },
    "amb_birds": {
     "file": "audio/v2/amb_birds.mp3",
     "loopStart": 0.25,
@@ -428,6 +443,18 @@
     "loopStart": 0.25,
     "loopEnd": 43.25,
     "vol": 0.6
+   },
+   "amb_cars_far": {
+    "file": "audio/v2/amb_cars_far.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 67.25,
+    "vol": 0.6
+   },
+   "amb_cellar": {
+    "file": "audio/v2/amb_cellar.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 43.25,
+    "vol": 0.7
    },
    "amb_cicada": {
     "file": "audio/v2/amb_cicada.mp3",
@@ -447,6 +474,48 @@
     "loopEnd": 53.25,
     "vol": 0.5
    },
+   "amb_crows": {
+    "file": "audio/v2/amb_crows.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 61.25,
+    "vol": 0.5
+   },
+   "amb_dream_lake": {
+    "file": "audio/v2/amb_dream_lake.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 59.25,
+    "vol": 0.55
+   },
+   "amb_dream_roar": {
+    "file": "audio/v2/amb_dream_roar.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 53.25,
+    "vol": 0.6
+   },
+   "amb_dusk_drum": {
+    "file": "audio/v2/amb_dusk_drum.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 48.25,
+    "vol": 0.6
+   },
+   "amb_fall_far": {
+    "file": "audio/v2/amb_fall_far.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 47.25,
+    "vol": 0.55
+   },
+   "amb_fall_ice": {
+    "file": "audio/v2/amb_fall_ice.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 53.25,
+    "vol": 0.7
+   },
+   "amb_fall_near": {
+    "file": "audio/v2/amb_fall_near.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 41.25,
+    "vol": 0.75
+   },
    "amb_fire": {
     "file": "audio/v2/amb_fire.mp3",
     "loopStart": 0.25,
@@ -464,6 +533,12 @@
     "loopStart": 0.25,
     "loopEnd": 58.25,
     "vol": 0.6
+   },
+   "amb_grass_birds": {
+    "file": "audio/v2/amb_grass_birds.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 37.25,
+    "vol": 0.7
    },
    "amb_haul": {
     "file": "audio/v2/amb_haul.mp3",
@@ -489,11 +564,23 @@
     "loopEnd": 32.65,
     "vol": 0.7
    },
+   "amb_patrol": {
+    "file": "audio/v2/amb_patrol.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 23.25,
+    "vol": 0.6
+   },
    "amb_peel_hold": {
     "file": "audio/v2/amb_peel_hold.mp3",
     "loopStart": 0.25,
     "loopEnd": 9.25,
     "vol": 0.4
+   },
+   "amb_petal": {
+    "file": "audio/v2/amb_petal.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 71.25,
+    "vol": 1.0
    },
    "amb_pines": {
     "file": "audio/v2/amb_pines.mp3",
@@ -531,6 +618,36 @@
     "loopEnd": 41.25,
     "vol": 0.55
    },
+   "amb_ruin": {
+    "file": "audio/v2/amb_ruin.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 53.25,
+    "vol": 0.55
+   },
+   "amb_snow": {
+    "file": "audio/v2/amb_snow.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 59.25,
+    "vol": 0.7
+   },
+   "amb_stream": {
+    "file": "audio/v2/amb_stream.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 43.25,
+    "vol": 0.5
+   },
+   "amb_visitors": {
+    "file": "audio/v2/amb_visitors.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 53.25,
+    "vol": 0.5
+   },
+   "amb_watch": {
+    "file": "audio/v2/amb_watch.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 71.25,
+    "vol": 0.7
+   },
    "amb_wind_cloth": {
     "file": "audio/v2/amb_wind_cloth.mp3",
     "loopStart": 0.25,
@@ -550,6 +667,45 @@
    "ir_near": "audio/v2/ir_near.mp3"
   },
   "stems": {
+   "mus_chunwang": {
+    "loop": true,
+    "dur": 64,
+    "stems": {
+     "base": "audio/v2/mus_chunwang_base.mp3",
+     "grief": "audio/v2/mus_chunwang_grief.mp3",
+     "letter": "audio/v2/mus_chunwang_letter.mp3",
+     "lamp": "audio/v2/mus_chunwang_lamp.mp3"
+    },
+    "vol": 0.8,
+    "loopStart": 0.25,
+    "loopEnd": 64.25
+   },
+   "mus_dengshi": {
+    "loop": true,
+    "dur": 64,
+    "stems": {
+     "base": "audio/v2/mus_dengshi_base.mp3",
+     "street": "audio/v2/mus_dengshi_street.mp3",
+     "alone": "audio/v2/mus_dengshi_alone.mp3",
+     "shadow": "audio/v2/mus_dengshi_shadow.mp3"
+    },
+    "vol": 0.8,
+    "loopStart": 0.25,
+    "loopEnd": 64.25
+   },
+   "mus_kongshan": {
+    "loop": true,
+    "dur": 72,
+    "stems": {
+     "base": "audio/v2/mus_kongshan_base.mp3",
+     "day": "audio/v2/mus_kongshan_day.mp3",
+     "gone": "audio/v2/mus_kongshan_gone.mp3",
+     "light": "audio/v2/mus_kongshan_light.mp3"
+    },
+    "vol": 0.8,
+    "loopStart": 0.25,
+    "loopEnd": 72.25
+   },
    "mus_nishui": {
     "loop": true,
     "dur": 64,
@@ -652,6 +808,32 @@
      "四",
      "四又"
     ]
+   },
+   "mus_tianmu": {
+    "loop": true,
+    "dur": 64,
+    "stems": {
+     "base": "audio/v2/mus_tianmu_base.mp3",
+     "fly": "audio/v2/mus_tianmu_fly.mp3",
+     "gate": "audio/v2/mus_tianmu_gate.mp3",
+     "wake": "audio/v2/mus_tianmu_wake.mp3"
+    },
+    "vol": 0.8,
+    "loopStart": 0.25,
+    "loopEnd": 64.25
+   },
+   "mus_wenyue": {
+    "loop": true,
+    "dur": 96,
+    "stems": {
+     "base": "audio/v2/mus_wenyue_base.mp3",
+     "ask": "audio/v2/mus_wenyue_ask.mp3",
+     "recall": "audio/v2/mus_wenyue_recall.mp3",
+     "full": "audio/v2/mus_wenyue_full.mp3"
+    },
+    "vol": 0.8,
+    "loopStart": 0.25,
+    "loopEnd": 96.25
    }
   }
  },
@@ -666,6 +848,17 @@
    "dur": 47.0,
    "vol": 0.5,
    "lufs": -30.0
+  },
+  {
+   "id": "amb_banquet",
+   "file": "audio/v2/amb_banquet.mp3",
+   "use": "梦里的席：许多人在一间没有墙的屋子里喝酒，笑声隔着水，杯子碰了，余音比声音长",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 47.25,
+   "dur": 47.0,
+   "vol": 0.55,
+   "lufs": -34.0
   },
   {
    "id": "amb_birds",
@@ -688,6 +881,28 @@
    "dur": 43.0,
    "vol": 0.6,
    "lufs": -27.9
+  },
+  {
+   "id": "amb_cars_far",
+   "file": "audio/v2/amb_cars_far.mp3",
+   "use": "墓园外的公路，2026：一公里外，一辆一辆过去，轮胎声多，喇叭很远。风过来就近一点（建模）",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 67.25,
+   "dur": 67.0,
+   "vol": 0.6,
+   "lufs": -37.1
+  },
+  {
+   "id": "amb_cellar",
+   "file": "audio/v2/amb_cellar.mp3",
+   "use": "地窖：土壁把外头闷住了，只剩低的；十来个孩子睡着，呼吸长短不齐；墙角隔一会儿滴一滴",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 43.25,
+   "dur": 43.0,
+   "vol": 0.7,
+   "lufs": -37.0
   },
   {
    "id": "amb_cicada",
@@ -723,6 +938,83 @@
    "lufs": -28.0
   },
   {
+   "id": "amb_crows",
+   "file": "audio/v2/amb_crows.mp3",
+   "use": "远处的乌鸦：城太空了，三五只，隔着几条街，一声压一声",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 61.25,
+   "dur": 61.0,
+   "vol": 0.5,
+   "lufs": -36.0
+  },
+  {
+   "id": "amb_dream_lake",
+   "file": "audio/v2/amb_dream_lake.mp3",
+   "use": "梦里的镜湖：脚底下是水，也是天。水声倒着走，亮的东西慢慢浮上来又沉下去（音都落在 D 宫五声里，不和配乐打架）",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 59.25,
+   "dur": 59.0,
+   "vol": 0.55,
+   "lufs": -36.0
+  },
+  {
+   "id": "amb_dream_roar",
+   "file": "audio/v2/amb_dream_roar.mp3",
+   "use": "熊咆龙吟殷岩泉：听不出是兽是水是雷，从石头底下上来，胸口先知道。洞天将开时用（建模）",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 53.25,
+   "dur": 53.0,
+   "vol": 0.6,
+   "lufs": -28.0
+  },
+  {
+   "id": "amb_dusk_drum",
+   "file": "audio/v2/amb_dusk_drum.mp3",
+   "use": "暮鼓：城门上的大鼓一下一下敲，隔一条街另一面接上，再隔一条街又一面。2 秒一下",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 48.25,
+   "dur": 48.0,
+   "vol": 0.6,
+   "lufs": -27.2
+  },
+  {
+   "id": "amb_fall_far",
+   "file": "audio/v2/amb_fall_far.mp3",
+   "use": "瀑布，隔着一座山：低，匀，被风推近一点又推远。茶寮、断涧时用",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 47.25,
+   "dur": 47.0,
+   "vol": 0.55,
+   "lufs": -30.0
+  },
+  {
+   "id": "amb_fall_ice",
+   "file": "audio/v2/amb_fall_ice.mp3",
+   "use": "冻住的瀑布：几乎没有声音。冰壳后面隔很久滴一滴，冰自己绷一下。756 年冬",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 53.25,
+   "dur": 53.0,
+   "vol": 0.7,
+   "lufs": -41.0
+  },
+  {
+   "id": "amb_fall_near",
+   "file": "audio/v2/amb_fall_near.mp3",
+   "use": "瀑布底下：水帘是白的，砸进潭里是黑的，两样一起。站在潭边、石台上时用；盯住一滴水时收掉",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 41.25,
+   "dur": 41.0,
+   "vol": 0.75,
+   "lufs": -21.0
+  },
+  {
    "id": "amb_fire",
    "file": "audio/v2/amb_fire.mp3",
    "use": "火堆：江滩夜里的篝火，或茶棚的灶",
@@ -754,6 +1046,17 @@
    "dur": 58.0,
    "vol": 0.6,
    "lufs": -30.0
+  },
+  {
+   "id": "amb_grass_birds",
+   "file": "audio/v2/amb_grass_birds.mp3",
+   "use": "草里的鸟：低头啄食，干草叶轻轻一响，翅膀抖一下，喉咙里咕一声。惊鸟时近处用",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 37.25,
+   "dur": 37.0,
+   "vol": 0.7,
+   "lufs": -37.0
   },
   {
    "id": "amb_haul",
@@ -800,6 +1103,17 @@
    "lufs": -25.1
   },
   {
+   "id": "amb_patrol",
+   "file": "audio/v2/amb_patrol.mp3",
+   "use": "巡街的一队：靴子踩土，甲叶子碰着，火把呼呼地响。火把转过来时淡入",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 23.25,
+   "dur": 23.0,
+   "vol": 0.6,
+   "lufs": -26.0
+  },
+  {
    "id": "amb_peel_hold",
    "file": "audio/v2/amb_peel_hold.mp3",
    "use": "揭着不放：半空那张纸在颤。按住“揭”时循环",
@@ -809,6 +1123,17 @@
    "dur": 9.0,
    "vol": 0.4,
    "lufs": -34.1
+  },
+  {
+   "id": "amb_petal",
+   "file": "audio/v2/amb_petal.mp3",
+   "use": "静到听见落花：一圈九瓣，落在苔上、石上、枯叶上，各是一声。别的什么都没有",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 71.25,
+   "dur": 71.0,
+   "vol": 1.0,
+   "lufs": -42.7
   },
   {
    "id": "amb_pines",
@@ -877,6 +1202,61 @@
    "lufs": -26.9
   },
   {
+   "id": "amb_ruin",
+   "file": "audio/v2/amb_ruin.mp3",
+   "use": "荒街：风从没有门的门洞里穿过去，草长到腰，一块没拆干净的板子自己敲着。757 年的长安",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 53.25,
+   "dur": 53.0,
+   "vol": 0.55,
+   "lufs": -30.9
+  },
+  {
+   "id": "amb_snow",
+   "file": "audio/v2/amb_snow.mp3",
+   "use": "雪夜：雪落在雪上。声音都被吸掉，只剩极轻的沙沙，远处枝上滑下一团",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 59.25,
+   "dur": 59.0,
+   "vol": 0.7,
+   "lufs": -42.0
+  },
+  {
+   "id": "amb_stream",
+   "file": "audio/v2/amb_stream.mp3",
+   "use": "山涧：细水在石头缝里走，叮叮咚咚，有高有低。溪桥、断涧",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 43.25,
+   "dur": 43.0,
+   "vol": 0.5,
+   "lufs": -29.0
+  },
+  {
+   "id": "amb_visitors",
+   "file": "audio/v2/amb_visitors.mp3",
+   "use": "景区里的人，2026：说话声稀稀拉拉，鞋底蹭石阶，远处导游的小喇叭；听得见腔调，没有成句的话",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 53.25,
+   "dur": 53.0,
+   "vol": 0.5,
+   "lufs": -33.1
+  },
+  {
+   "id": "amb_watch",
+   "file": "audio/v2/amb_watch.mp3",
+   "use": "更点：远处报三更二点。更用鼓，点用钟（唐制），所以没有梆子也没有锣。一圈只报一次",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 71.25,
+   "dur": 71.0,
+   "vol": 0.7,
+   "lufs": -38.8
+  },
+  {
    "id": "amb_wind_cloth",
    "file": "audio/v2/amb_wind_cloth.mp3",
    "use": "风过衣：城头、船头站着时，衣摆和旧旗扑动",
@@ -924,6 +1304,54 @@
    "ir": true,
    "dur": 3.6,
    "vol": 1
+  },
+  {
+   "id": "mus_chunwang",
+   "loop": true,
+   "dur": 64,
+   "stems": {
+    "base": "audio/v2/mus_chunwang_base.mp3",
+    "grief": "audio/v2/mus_chunwang_grief.mp3",
+    "letter": "audio/v2/mus_chunwang_letter.mp3",
+    "lamp": "audio/v2/mus_chunwang_lamp.mp3"
+   },
+   "vol": 0.8,
+   "lufs": -23.2,
+   "loopStart": 0.25,
+   "loopEnd": 64.25,
+   "use": "春望（第五章）。base 常开；grief=757 街上与杜甫；letter=地窖、念信、家书；lamp=743 那盏灯（灯市小曲放慢一倍），揭回去或守着小满时亮"
+  },
+  {
+   "id": "mus_dengshi",
+   "loop": true,
+   "dur": 64,
+   "stems": {
+    "base": "audio/v2/mus_dengshi_base.mp3",
+    "street": "audio/v2/mus_dengshi_street.mp3",
+    "alone": "audio/v2/mus_dengshi_alone.mp3",
+    "shadow": "audio/v2/mus_dengshi_shadow.mp3"
+   },
+   "vol": 0.8,
+   "lufs": -21.5,
+   "loopStart": 0.25,
+   "loopEnd": 64.25,
+   "use": "灯市与独酌（第二章）。base 常开；street 随人群淡；alone 只在李白的院子；shadow 是独酌的影子，跟着“对影”里踩没踩进影子走（mode duiying 的 ink）"
+  },
+  {
+   "id": "mus_kongshan",
+   "loop": true,
+   "dur": 72,
+   "stems": {
+    "base": "audio/v2/mus_kongshan_base.mp3",
+    "day": "audio/v2/mus_kongshan_day.mp3",
+    "gone": "audio/v2/mus_kongshan_gone.mp3",
+    "light": "audio/v2/mus_kongshan_light.mp3"
+   },
+   "vol": 0.8,
+   "lufs": -26.9,
+   "loopStart": 0.25,
+   "loopEnd": 72.25,
+   "use": "空山（第三章）。base 常开；day=744 王维的琴；gone=758，同几句话只剩前半句；light=返景，静坐时随光走近淡进来，应了声就退"
   },
   {
    "id": "mus_nishui",
@@ -1037,6 +1465,38 @@
     "四",
     "四又"
    ]
+  },
+  {
+   "id": "mus_tianmu",
+   "loop": true,
+   "dur": 64,
+   "stems": {
+    "base": "audio/v2/mus_tianmu_base.mp3",
+    "fly": "audio/v2/mus_tianmu_fly.mp3",
+    "gate": "audio/v2/mus_tianmu_gate.mp3",
+    "wake": "audio/v2/mus_tianmu_wake.mp3"
+   },
+   "vol": 0.8,
+   "lufs": -18.8,
+   "loopStart": 0.25,
+   "loopEnd": 64.25,
+   "use": "天姥之梦（第四章乙）。base 常开；fly=镜湖、上天梯；gate=洞天将开，鼓与锣；wake=746 醒着的那间屋，只有一张琴"
+  },
+  {
+   "id": "mus_wenyue",
+   "loop": true,
+   "dur": 96,
+   "stems": {
+    "base": "audio/v2/mus_wenyue_base.mp3",
+    "ask": "audio/v2/mus_wenyue_ask.mp3",
+    "recall": "audio/v2/mus_wenyue_recall.mp3",
+    "full": "audio/v2/mus_wenyue_full.mp3"
+   },
+   "vol": 0.8,
+   "lufs": -21.3,
+   "loopStart": 0.25,
+   "loopEnd": 96.25,
+   "use": "问月与终章（第七章、尾声）。base 常开；ask=李白问（明月动机）；recall=一路上的人（逆水的绳、王维、杜甫、灯市小曲）按旧账给多少；full=四句唱全，盛着月亮走到门口、天亮、片尾才给满"
   },
   {
    "id": "sfx_breath",
@@ -1271,6 +1731,22 @@
    "use": "挖一下土：锹头咬进去，土翻起来落下",
    "loop": false,
    "vol": 0.65
+  },
+  {
+   "id": "sfx_flock",
+   "files": [
+    "audio/v2/sfx_flock_1.mp3",
+    "audio/v2/sfx_flock_2.mp3",
+    "audio/v2/sfx_flock_3.mp3"
+   ],
+   "dur": [
+    3.88,
+    4.12,
+    3.98
+   ],
+   "use": "草里一群鸟惊起：先近处一只扑棱，跟着全起来，从头顶过去，散掉。约 3.5 秒（翅膀是建模的，叫声是录音）",
+   "loop": false,
+   "vol": 0.75
   },
   {
    "id": "sfx_gibbon",
