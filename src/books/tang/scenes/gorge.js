@@ -11,9 +11,10 @@ export default {
     dawn: { sun: [.6, .62, .4], sunCol: '#fff6de', shade: '#8fa8ae', mist: '#dfe9e0', top: '#7fb0c0', low: '#e9eedb', fog: [90, 620, 4, .32] },
     morning: { sun: [.6, .62, .4], sunCol: '#fff6de', shade: '#8fa8ae', mist: '#dfe9e0', top: '#7fb0c0', low: '#e9eedb', fog: [90, 620, 4, .32] },
     dusk: { sun: [.4, .3, .3], sunCol: '#f0e2cc', shade: '#8f9ba4', mist: '#dcdcd4', top: '#9fb0b4', low: '#dfd8c8', fog: [14, 90, 7, .85] } } },
+  grade: [1.17, 1.09],
   times: {
-    dawn: { sun: [.78, .44, .3], sunCol: '#ffdfc0', shade: '#9a92b0', mist: '#eccfc2', top: '#7f9fc0', low: '#f4bfa2', fog: [90, 620, 4, .35], disc: 0, cloud: .85, ink: '#33242c', paper: '#efe2cc' },
-    morning: { sun: [.7, .55, .4], sunCol: '#fff0d6', shade: '#9698ae', mist: '#ecdccb', top: '#86a9c2', low: '#f3dcc0', fog: [90, 620, 4, .32], disc: 0, cloud: .7, ink: '#2e2628', paper: '#efe2cc' },
+    dawn: { sun: [.78, .44, .3], sunCol: '#ffedd4', shade: '#a2a6b8', mist: '#efd9c8', top: '#94b2cc', low: '#f6ccac', fog: [90, 620, 4, .35], disc: 0, cloud: .85, ink: '#33242c', paper: '#efe2cc' },
+    morning: { sun: [.7, .55, .4], sunCol: '#fff0d6', shade: '#a0a8b6', mist: '#ecdccb', top: '#86a9c2', low: '#f3dcc0', fog: [90, 620, 4, .32], disc: 0, cloud: .7, ink: '#2e2628', paper: '#efe2cc' },
     dusk: { sun: [.4, .3, .3], sunCol: '#f2dcc4', shade: '#92929e', mist: '#ddd2c4', top: '#a3a6ac', low: '#e0d0bc', fog: [14, 90, 7, .85], disc: 0, cloud: .5, ink: '#33282a', paper: '#efe2cc' },
     day: { sun: [.5, .7, .4], fog: [60, 330, 10, .6] },
     night: { sun: [.25, .85, -.4], sunCol: '#8198b8', shade: '#35425c', mist: '#34435c', top: '#0f1729', low: '#2b3a55', fog: [30, 210, 5, .55], stars: 1, moon: 0, cloud: .2 },
