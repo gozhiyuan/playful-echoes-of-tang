@@ -8,14 +8,15 @@ import { parse, expr, Runner } from './story.js';
 import { AudioSys } from './audio.js';
 import { playCine } from './cinema.js';
 import { coreFonts, fontSlices, chapterFonts, loadFonts } from './fonts.js';
-import { preload, evict, modelPath } from './actors.js';
+import { preload, evict, modelPath, modelTier, setCast } from './actors.js';
+import { store, saveFile, unpackAll, achievements, host, TIERS, tierOf } from '../platform/index.js';
 import { under, prefetch, clearPrefetch, prefetchGate, netTier } from './asset.js';
 import { Stage } from './stage.js';
 import * as SC from './scroll/play.js';
 import { EraWorld, TearView } from './eras.js';
 import { UI } from '../ui/index.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const LS = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } }, del: (k) => { try { localStorage.removeItem(k); } catch { } } };
+const LS = store; // 存档走平台层
 const SFX = { water: 'splash', cat: 'cat_meow', pour: 'drink', drum: 'drum_curfew', bells: 'bell', phone: 'phone_low', qin: 'card_chain' }, SFXAMB = ['crowd', 'river', 'wind', 'fire', 'market', 'stream', 'birds'];
 export const DEFAULTS = { music: .7, sfx: .8, voice: 1, textSpeed: 1, quality: 'auto', camera: 1, shake: true, hud: 'full', duel: 'normal', way: 'poet' };
 /** 第几章（ch4b 算 4）：字体按这个分片 */
@@ -26,7 +27,7 @@ export class Game {
   constructor(root, book) {
     this.root = root; this.book = book; this.settings = { ...DEFAULTS, ...JSON.parse(LS.get('eot_settings') || '{}') }; this.meta = { images: [], cines: [], endings: [], codex: [], runs: 0, ...JSON.parse(LS.get('eot_meta') || '{}') }; this.state = newState();
     const c = this.canvas = document.createElement('canvas'); c.id = 'gl'; root.append(c); this.mobile = matchMedia('(pointer:coarse)').matches; const r = this.renderer = new THREE.WebGLRenderer({ canvas: c, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: location.hash === '#dbg' }); r.outputColorSpace = THREE.LinearSRGBColorSpace; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.info.autoReset = false;
-    this.scale = this.mobile ? .8 : 1; this.setQuality(); this.post = new Post(r); this.post.shEvery = this.q.sh; this.audio = new AudioSys(this.settings); this.bus = new EventTarget(); this.bus.game = this; const ur = document.createElement('div'); ur.id = 'ui'; root.append(ur); this.duelRoot = document.createElement('div'); this.duelRoot.id = 'duel'; root.append(this.duelRoot); this.ui = new UI(ur, this.bus, book); this.actions = { playCine: (id) => this.replayCine(id), exportCine: (id) => this.replayCine(id, true), exportNovel: (k) => this.exportNovel(k), setSetting: (k, v) => this.setSetting(k, v), exportSave: () => JSON.stringify(this.state), importSave: (t) => this.importSave(t), toTitle: () => this.toTitle(), saveFile: (n, b) => this.saveFile(n, b) };
+    this.scale = this.mobile ? .8 : 1; setCast(book.models); this.setQuality(); this.post = new Post(r); this.post.shEvery = this.q.sh; this.audio = new AudioSys(this.settings); this.bus = new EventTarget(); this.bus.game = this; const ur = document.createElement('div'); ur.id = 'ui'; root.append(ur); this.duelRoot = document.createElement('div'); this.duelRoot.id = 'duel'; root.append(this.duelRoot); this.ui = new UI(ur, this.bus, book); this.actions = { playCine: (id) => this.replayCine(id), exportCine: (id) => this.replayCine(id, true), exportNovel: (k) => this.exportNovel(k), setSetting: (k, v) => this.setSetting(k, v), exportSave: () => JSON.stringify(this.state), importSave: (t) => this.importSave(t), toTitle: () => this.toTitle(), saveFile: (n, b) => this.saveFile(n, b) };
     this.runner = new Runner({ say: (s) => this.say(s), choose: (c) => this.choose(c), cmd: (c, a, r) => this.cmd(c, a, r), get: (k) => this.get(k), enter: (n) => { this.node = n; } });
     this.ticks = new Set(); this.stage = new Stage(this); this.locks = 0; this.playing = false; this.resize(); addEventListener('resize', () => this.resize()); addEventListener('orientationchange', () => setTimeout(() => this.resize(), 300));
     for (const e of ['pointerdown', 'keydown', 'touchend']) addEventListener(e, () => this.audio.unlock(), { capture: true, passive: true }); document.addEventListener('visibilitychange', () => { if (document.hidden) { this.audio.ctx?.suspend(); this.save(); } else this.audio.ctx?.resume(); });
@@ -35,7 +36,7 @@ export class Game {
   }
   get game() { return this; }
   // ---------- 画质 ----------
-  setQuality() { const q = this.settings.quality; const k = q === 'auto' ? (this.mobile ? 'mid' : 'high') : q; this.q = { high: { shadow: 2048, samples: 4, max: 2, bloom: .35 }, mid: { shadow: 1024, samples: this.mobile ? 2 : 4, max: 1.5, bloom: .3 }, low: { shadow: 1024, samples: 0, max: 1, bloom: 0 } }[k]; this.q.sh = k === 'high' ? 1 : 2; if (this.post) this.post.shEvery = this.q.sh; }
+  setQuality() { this.tier = tierOf(this.settings.quality, { mobile: this.mobile, host: host.tier }); this.q = { ...TIERS[this.tier] }; if (this.mobile) this.q.samples = Math.min(2, this.q.samples); modelTier(this.q.models); if (this.post) this.post.shEvery = this.q.sh; }
   resize() { const w = this.root.clientWidth || innerWidth, h = this.root.clientHeight || innerHeight; const dpr = Math.min(devicePixelRatio || 1, this.q.max) * this.scale; this.w = Math.max(320, Math.round(w * dpr)); this.h = Math.max(200, Math.round(h * dpr)); if (this.recording) return; this.renderer.setSize(this.w, this.h, false); this.post.resize(this.w, this.h, this.q.samples); this.post.u.uBloom.value = this.q.bloom; if (this.world) { this.world.camera.aspect = w / h; this.world.camera.updateProjectionMatrix(); } }
   perf(ms) { if (this.settings.quality !== 'auto' || document.hidden || this.override || !this.playing || ms > 400) return; this._ms = (this._ms ?? 20) * .96 + ms * .04; this._pt = (this._pt || 0) + 1; if (this._pt < 90) return; if (this._ms > 30 && this.scale > .5) { this.scale = Math.max(.5, this.scale - .12); this._pt = 0; this.resize(); if (this.scale <= .55 && this.q.samples) { this.q.samples = 0; this.q.bloom = 0; this.resize(); } } else if (this._ms < 17.5 && this.scale < 1 && !this.mobile) { this.scale = Math.min(1, this.scale + .08); this._pt = -400; this.resize(); } }
   // ---------- 主循环 ----------
@@ -54,7 +55,7 @@ export class Game {
   }
   // ---------- 邻近与交互 ----------
   has(c) { return expr(c, (k) => this.get(k)); }
-  get(k) { const v2 = SC.get(this, k); if (v2 !== undefined) return v2; const s = this.state, i = k.indexOf('.'); if (i < 0) { if (k === 'result') return this.result; return s.flags[k]; } const a = k.slice(0, i), b = k.slice(i + 1); switch (a) { case 'flag': return s.flags[b]; case 'bond': return s.bond[b] || 0; case 'heart': return s.heart[b] || 0; case 'item': return s.items[b] || 0; case 'image': return s.images.includes(b); case 'poem': return s.poems.includes(b); case 'cine': return s.cines.includes(b); case 'codex': return s.codex.includes(b); case 'count': return b === 'images' ? s.images.length : b === 'poems' ? s.myPoems.length : b === 'cats' ? s.cats : 0; } return undefined; }
+  get(k) { const v2 = SC.get(this, k); if (v2 !== undefined) return v2; const s = this.state, i = k.indexOf('.'); if (i < 0) { if (k === 'result') return this.result; return s.flags[k]; } const a = k.slice(0, i), b = k.slice(i + 1); switch (a) { case 'flag': return s.flags[b]; case 'bond': return s.bond[b] || 0; case 'heart': return s.heart[b] || 0; case 'item': return s.items[b] || 0; case 'image': return s.images.includes(b); case 'poem': return s.poems.includes(b); case 'cine': return s.cines.includes(b); case 'codex': return s.codex.includes(b); case 'count': return b === 'images' ? s.images.length : b === 'poems' ? s.myPoems.length : b === 'cats' ? s.cats : b === 'endings' ? s.endings.length : 0; } return undefined; }
   proximity(dt) {
     const p = this.pl.pos, ch = this.chapter, w = this.world; this._px = (this._px || 0) - dt; if (this._px > 0) return; this._px = .12; let best = null, bd = 9;
     const cand = (d, r, o) => { if (d < r && d / r + (o.pri || 0) < bd) { bd = d / r + (o.pri || 0); best = o; } };
@@ -248,11 +249,11 @@ export class Game {
   async untilUnpaused() { await wait(400); while (this.paused || this.ui.bookOpen) await wait(200); }
   // ---------- 存档 ----------
   save(force) { const s = this.state; if (s._x && !this.runner.busy && this.playing) this.harvest(); if (s._x || !s.chapter || (!force && (this.runner.busy || !this.playing))) return; if (this.pl && this.playing) s.at = [+this.pl.pos.x.toFixed(2), +this.pl.pos.z.toFixed(2), +this.pl.yaw.toFixed(2)]; this.writeSave(s); }
-  writeSave(s) { const t = JSON.stringify(s); if (!LS.set('eot_save', t)) { const c = JSON.parse(t); c.log = c.log.map((l) => l.data ? { ...l, data: null } : l); LS.set('eot_save', JSON.stringify(c)); } }
+  writeSave(s) { achievements.check(this.book.achievements, (c) => this.has(c)); const t = JSON.stringify(s); if (!LS.set('eot_save', t)) { const c = JSON.parse(t); c.log = c.log.map((l) => l.data ? { ...l, data: null } : l); LS.set('eot_save', JSON.stringify(c)); } }
   loadSave() { try { const s = JSON.parse(LS.get('eot_save')); if (s?.v === 1 && s.chapter) return { ...newState(), ...s, env: { ...newState().env, ...s.env } }; } catch { } return null; }
-  importSave(t) { const s = JSON.parse(t); if (s?.v !== 1 || !s.chapter) throw new Error('这不是《梦回大唐》的存档'); LS.set('eot_save', JSON.stringify(s)); this.state = { ...newState(), ...s }; this.paused = false; this.runner.halt(); this.enter(true); }
+  importSave(t) { const s = JSON.parse(t); if (unpackAll(s)) { location.reload(); return; } if (s?.v !== 1 || !s.chapter) throw new Error('这不是《梦回大唐》的存档'); LS.set('eot_save', JSON.stringify(s)); this.state = { ...newState(), ...s }; this.paused = false; this.runner.halt(); this.enter(true); }
   setSetting(k, v) { this.settings[k] = v; LS.set('eot_settings', JSON.stringify(this.settings)); this.audio.volumes(); if (k === 'quality') { this.setQuality(); this.scale = this.mobile ? .8 : 1; this.resize(); if (this.world) { const sh = this.world.sun.shadow; sh.mapSize.set(this.q.shadow, this.q.shadow); sh.map?.dispose(); sh.map = null; } } }
-  async saveFile(name, blob) { const cl = window.claude?.use ? await Promise.race([window.claude.use('downloads'), wait(4000)]).catch(() => null) : null; if (cl) { try { await cl.save({ filename: name, data: blob }); return true; } catch (e) { this.ui.toast('没有保存：' + (e?.message || '已取消')); return false; } } const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 60000); return true; }
+  saveFile(name, blob) { return saveFile(name, blob, (t) => this.ui.toast(t)); }
   async exportNovel(k) { const n = await import('../novel/index.js'), nm = `梦回大唐-${this.state.player.name || '无名'}`; if (k === 'pdf') { const b = await n.exportPDF(this.state, this.book, { onProgress: (p) => this.ui.toast(`装订中… ${Math.round(p * 100)}%`) }); return this.saveFile(nm + '.pdf', b); } const t = k === 'outline' ? n.exportOutline(this.state, this.book) : n.exportMarkdown(this.state, this.book); return this.saveFile(nm + (k === 'outline' ? '-续写概要' : '') + '.md', new Blob([t], { type: 'text/markdown' })); }
   // ---------- 标题 ----------
   async toTitle() { this.save(); this.playing = false; this.paused = false; this.runner.halt(); this.modeOn = null; this.ticks.clear(); this.ui.hud(false); this.ui.endTalk(); this.ui.interact(null); location.reload(); }

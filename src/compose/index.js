@@ -1,5 +1,6 @@
 // 作诗。接口和流程见 README.md
 import { Poem, paint, POS } from './core.js'; import { critique } from './critique.js'; import { OCCASIONS } from './occasions.js'; import './compose.css';
+import { getJSON, setJSON } from '../platform/index.js';
 export { critique } from './critique.js'; export { Poem } from './core.js'; export { OCCASIONS } from './occasions.js';
 
 const el = (sel, props, ...kids) => { const [tag, ...cls] = sel.split('.'), e = document.createElement(tag || 'div'); if (cls.length) e.className = cls.join(' '); for (const [k, v] of Object.entries(props || {})) { if (v == null || v === false) continue; if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'text') e.textContent = v; else if (k in e && k !== 'list') e[k] = v; else e.setAttribute(k, v); } e.append(...kids.flat().filter((x) => x != null && x !== false)); return e; };
@@ -8,7 +9,7 @@ const NAMES = { libai: '李白', dufu: '杜甫', wangwei: '王维' };
 const WORDS = { images: ['这一路，你看见了这些。', '圈三四样，写进这一首。'], heart: ['今天的事，哪一件还在心里？', '就从那儿写。'], skip: '今天不写', look: '换一个，看看画里哪儿动了。', lead: ['第一句，写眼前。', '第二句，顺着它再看一眼。', '第三句，忽然想到别处去。', '最后一句，落下来。'] }; // 场合可以在 words 里换掉任何一样
 
 // 说过的话记着，同一个场合、同一种心意的收尾一轮说完才会重来。单独存，不进存档
-const TURN = 'eot_verse_turns', mem = {}, turn = (k, n) => { let o = mem; try { o = JSON.parse(localStorage.getItem(TURN)) || {}; } catch {} const i = o[k] | 0; o[k] = i + 1; mem[k] = i + 1; try { localStorage.setItem(TURN, JSON.stringify(o)); } catch {} return i % n; };
+const TURN = 'eot_verse_turns', mem = {}, turn = (k, n) => { let o = mem; o = getJSON(TURN, mem); const i = o[k] | 0; o[k] = i + 1; mem[k] = i + 1; setJSON(TURN, o); return i % n; };
 
 /** @returns {Promise<{lines,title,heart,images,swaps,critique,...}|null>} null=玩家说不写 */
 export function compose(root, { occasion = 'c6', images = [], heart, poet, game = null, onFx, restore = null, onDraft, audio = game?.audio, word } = {}) {

@@ -1,6 +1,6 @@
-// 只说一次的提示，与“读过的台词”记录（供跳过用）。各存一份 localStorage，不进存档。
+// 只说一次的提示，与“读过的台词”记录（供跳过用）。各存一份在平台层，不进存档。
 import { h, enter, leave } from './dom.js';
-const get = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { } };
+import { getJSON as get, setJSON as put } from '../platform/index.js';
 const seen = get('eot_tips', {}); let cur = null, tm;
 export const seenTip = id => { if (cur?.id === id) hide(); if (seen[id]) return; seen[id] = 1; put('eot_tips', seen); };
 function hide() { if (!cur) return; clearTimeout(tm); leave(cur.el, 300); cur = null; }

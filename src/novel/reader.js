@@ -5,6 +5,7 @@ import { layout, format, A5 } from './typeset.js';
 import { drawPage, Images, mk, free } from './draw.js';
 import { loadBookFonts } from './fonts.js';
 import { openSequel } from './sequel.js';
+import { saveFile } from '../platform/index.js';
 const h = (t, c, x, on) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; if (on) e.onclick = on; if (t === 'button') e.type = 'button'; return e; };
 let memo = { key: '', ref: 0 };
 export class Reader {
@@ -57,8 +58,8 @@ export class Reader {
     p.append(h('h3', '', '带走这本书'), h('p', '', this.ms.done ? '全书已成。' : '故事还没有走完，可以先带走写好的部分。'), O('PDF · 收藏版', '封面、插图、诗页、附录俱全，文字可搜索', () => this.pdf()), O('Markdown · 书稿', '纯文字，方便修改与转发', async () => { const { markdown } = await import('./text.js'); this.save(new Blob([markdown(this.ms)], { type: 'text/markdown;charset=utf-8' }), 'md'); }), O('续写下一回', '就在书里接着写，写完收在末尾', () => openSequel(this)), O('续写概要', '交给任何一个 AI，都能接着往下写', async () => { const { outline } = await import('./text.js'); const t = outline(this.state, this.ms, dataOf(this.book)); this.save(new Blob([t], { type: 'text/markdown;charset=utf-8' }), 'md', '续写概要', t); })); p.querySelector('button')?.focus(); }
   async pdf() { const p = this.popup('nvr-ex'); const t = h('p', '', '正在铺纸'), g = h('div', 'nvr-prog'), b = h('i'); g.append(b); p.append(h('h3', '', '装订中'), g, t); this.busy = true; try { const { exportPDFFrom } = await import('./pdf.js'); const blob = await exportPDFFrom(this.ms, { images: this.opts.images || this.game.novelImages, onProgress: (v, i, n) => { b.style.width = v * 100 + '%'; t.textContent = `第 ${i} 页，共 ${n} 页`; } }); this.busy = false; this.save(blob, 'pdf'); } catch (e) { console.warn('[novel pdf]', e); this.busy = false; p.replaceChildren(h('h3', '', '没有装订成'), h('p', '', '可能是内存不够。关掉别的页面再试一次，或者先导出 Markdown。')); } }
   save(blob, ext, tag = '', text) {
-    const name = `${this.ms.title}·${this.ms.subtitle}${tag ? '·' + tag : ''}.${ext}`, url = URL.createObjectURL(blob), dl = () => { const a = h('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove(); }; dl(); const p = this.popup('nvr-ex'), r = h('div', 'nvr-row'); p.append(h('h3', '', '好了'), h('p', '', `${name}　${blob.size > 1e6 ? (blob.size / 1e6).toFixed(1) + ' MB' : Math.ceil(blob.size / 1024) + ' KB'}`)); r.append(h('button', '', '再存一次', dl));
+    const name = `${this.ms.title}·${this.ms.subtitle}${tag ? '·' + tag : ''}.${ext}`, dl = () => saveFile(name, blob); dl(); const p = this.popup('nvr-ex'), r = h('div', 'nvr-row'); p.append(h('h3', '', '好了'), h('p', '', `${name}　${blob.size > 1e6 ? (blob.size / 1e6).toFixed(1) + ' MB' : Math.ceil(blob.size / 1024) + ' KB'}`)); r.append(h('button', '', '再存一次', dl));
     if (text && navigator.clipboard) { const c = h('button', '', '复制全文', async () => { try { await navigator.clipboard.writeText(text); c.textContent = '已复制'; } catch (e) { c.textContent = '复制不了，请用文件'; } }); r.append(c); }
-    try { const f = new File([blob], name, { type: blob.type.split(';')[0] }); if (navigator.canShare?.({ files: [f] })) r.append(h('button', '', '分享', () => navigator.share({ files: [f], title: name }).catch(() => 0))); } catch (e) { /* 不支持分享文件 */ } r.append(h('button', '', '回到书里', () => this.close())); p.append(r); setTimeout(() => URL.revokeObjectURL(url), 6e5);
+    try { const f = new File([blob], name, { type: blob.type.split(';')[0] }); if (navigator.canShare?.({ files: [f] })) r.append(h('button', '', '分享', () => navigator.share({ files: [f], title: name }).catch(() => 0))); } catch (e) { /* 不支持分享文件 */ } r.append(h('button', '', '回到书里', () => this.close())); p.append(r);
   }
 }

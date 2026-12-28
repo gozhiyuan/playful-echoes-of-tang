@@ -6,13 +6,14 @@ import { MODES, srt as toSrt } from './plan.js';
 import { mix, freeAudio } from './mix.js';
 import { pickCodec, openFilm, audioOnly, record, clearTemp } from './encode.js';
 import { snapG, restG } from '../engine/cinema.js';
+import { getJSON, setJSON } from '../platform/index.js';
 const mmss = (s) => `${s / 60 | 0}:${String(Math.floor(s % 60)).padStart(2, '0')}`, even = (x) => Math.round(x / 2) * 2;
 const DEF = { mode: 'poem', aspect: '16:9', res: 1080, fps: 24, q: 1, hero: true, lang: 'zh', level: 'full', rec: 'auto', arr: 'film', music: 1, amb: 1, voice: 1, subs: 'both', size: 1, credit: 'brand', sign: '', fmt: 'mp4', srt: false, cover: false, merge: false, full: false };
 /** 默认只问一件事：想怎么看。其余收在“更多选项”里 */
 const EASY = [['poem', '欣赏诗境', '画面、音乐，和这首诗'], ['story', '听诗人的故事', '写下它之前，发生了什么'], ['explain', '读懂这首诗', '一句一句，说清楚'], ['journey', '我的回忆', '按你走过的路剪成']];
 const ABOUT = { poem: '原诗和画面，不加解说', story: '诗人写下它之前，发生了什么', explain: '一句一句，说清楚字面', doc: '历史、地理、典故、争议', journey: '按你的存档：你见过谁，选过什么', trailer: '二十来秒，发出去用' };
 const PRE = [['横屏', 'YouTube', { aspect: '16:9', res: 1080, fps: 30, size: 1, fmt: 'mp4' }], ['竖屏', 'Shorts、短视频', { aspect: '9:16', res: 1080, fps: 30, size: 1.25, fmt: 'mp4' }], ['方形', '朋友圈、信息流', { aspect: '1:1', res: 1080, fps: 30, size: 1.25, fmt: 'mp4' }], ['典藏', '4K 影片级', { aspect: '16:9', res: 2160, fps: 24, q: 8, size: 1, fmt: 'mp4' }]];
-const TABS = [['film', '影片'], ['pic', '画面'], ['snd', '声音'], ['sub', '字幕'], ['out', '导出']], store = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch { return null; } };
+const TABS = [['film', '影片'], ['pic', '画面'], ['snd', '声音'], ['sub', '字幕'], ['out', '导出']], store = (k, v) => v === undefined ? getJSON(k) : setJSON(k, v);
 export async function openStudio(game, { id, mode: want } = {}) {
   if (game._studio) return; game._studio = true; const book = game.book, ui = game.ui, save0 = game.state?.chapter ? game.state : game.loadSave?.() || game.state, st = book.films?.stateOf?.(save0) || null; const un = new Set([...(game.meta?.cines || []), ...(save0?.cines || [])]);
   const films = Object.entries(book.cinema).filter(([k]) => un.has(book.poems[k]?.cine || k)).map(([k, c]) => ({ id: book.poems[k]?.cine || k, title: c.title, who: book.poems[k]?.author || '' })); const reel = st && book.films.movie(st) || []; if (reel.filter((x) => x !== 'c0').length > 1) films.push({ id: 'movie', title: book.films.movieTitle[0], movie: reel });

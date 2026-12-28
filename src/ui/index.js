@@ -1,4 +1,5 @@
 // 《梦回大唐》UI 总入口。契约见 docs/UI.md。
+import { startPad } from '../platform/index.js';
 import { install as installV2 } from './v2.js';
 import './ui.css';
 import { h, btn, seal, sleep, enter, leave, CN, reduced, trapFocus } from './dom.js';
@@ -25,7 +26,7 @@ export class UI {
     const L = c => { const e = h('div.' + c); root.append(e); return e; };
     this.pad = L('eot-pad'); this.gazeEl = L('eot-gaze'); this.hudEl = L('eot-hud'); this.boxEl = L('eot-letterbox'); this.fadeEl = L('eot-fade'); this.talkEl = L('eot-talk'); this.chooseEl = L('eot-choose'); this.unlockEl = L('eot-unlock'); this.toastEl = L('eot-toasts'); this.layer = L('eot-layer'); this.cineEl = L('eot-cine'); this.topEl = L('eot-top'); this.live = L('eot-live'); this.live.setAttribute('aria-live', 'polite');
     this.bleed = new Bleed(this.fadeEl); this.buildHud(); this.buildTalk(); this.buildGaze(); this.boxEl.append(h('i'), h('i'));
-    this.input = new Input(this, this.pad); root.classList.toggle('touch', this.input.touch); this.applySettings();
+    this.input = new Input(this, this.pad); startPad(this.input); root.classList.toggle('touch', this.input.touch); this.applySettings();
     this.unlockQ = []; bus.on?.('state', () => this.syncHud()); bus.addEventListener?.('state', () => this.syncHud());
     register();
   }

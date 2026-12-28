@@ -4,6 +4,7 @@ import { h, btn, seal, sleep, enter, leave, CN, trapFocus } from './dom.js';
 import { cardURL, MOODS, CATS } from './cardart.js';
 import { evalExpr } from './expr.js';
 import { stars, fmtScore, pagesAt, sideState, tally, chOfCodex, lineOfCodex } from './quest.js';
+import { getJSON } from '../platform/index.js';
 
 const NOVEL = import.meta.glob('../novel/index.js');
 const TABS = [['images', '意象'], ['poems', '诗卷'], ['people', '知己'], ['codex', '典故'], ['mine', '吾诗'], ['novel', '小说'], ['quests', '行迹'], ['roads', '岔路'], ['settings', '设置']];
@@ -21,7 +22,7 @@ export class Book {
   }
   pause(on) { const g = this.ui.game; if (!g) return; if (on) this._was = !!g.paused; g.paused = on || this._was; if (g.actions) g.actions.paused = g.paused; }
   get S() { const g = this.ui.game; return this.ui.state?._x && g?.bookState ? this._S ||= g.bookState() : this.ui.state; }
-  get meta() { if (this._m) return this._m; let m = this.ui.game?.meta; if (!m) try { m = JSON.parse(localStorage.getItem('eot_meta')); } catch { } m = m || {}; const u = (a, b) => new Set([...(a || []), ...(b || [])]); const s = this.S; return this._m = { images: u(m.images, s.images), cines: u(m.cines, s.cines), endings: u(m.endings, s.endings) }; }
+  get meta() { if (this._m) return this._m; let m = this.ui.game?.meta; m ||= getJSON('eot_meta'); m = m || {}; const u = (a, b) => new Set([...(a || []), ...(b || [])]); const s = this.S; return this._m = { images: u(m.images, s.images), cines: u(m.cines, s.cines), endings: u(m.endings, s.endings) }; }
   key(e) { if (document.activeElement?.matches?.('input[type=search],textarea,input[type=text]') && !['Escape', 'Tab'].includes(e.key)) return false; if (e.key === 'Escape') { if (this.sub) { this.sub(); return true; } this.close(); return true; } if ((e.code === 'KeyB') && !e.repeat) { this.close(); return true; } if (e.code === 'KeyQ' || e.code === 'PageUp') { this.step(-1); return true; } if (e.code === 'KeyE' || e.code === 'PageDown') { this.step(1); return true; } if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') { if (document.activeElement?.tagName === 'INPUT') return false; const s = this.body.querySelector('.hs'); if (s) { s.scrollBy({ left: (e.code === 'ArrowRight' ? 1 : -1) * innerWidth * .4, behavior: 'smooth' }); return true; } } return false; }
   step(d) { const i = this.tabs.findIndex(t => t[0] === this.tab); this.show(this.tabs[(i + d + this.tabs.length) % this.tabs.length][0]); }
   show(k) { if (this.tab === k && this.page) return; this.tab = this.ui._lastTab = k; this.sub = null; this.tabEl.querySelectorAll('[data-k]').forEach(b => { const on = b.dataset.k === k; b.classList.toggle('cur', on); b.setAttribute('aria-selected', on); on && b.scrollIntoView({ inline: 'nearest', block: 'nearest' }); }); this.page?.remove(); this.page = h('section.pg.pg-' + k); this.body.append(this.page); this[k](this.page); enter(this.page); }
