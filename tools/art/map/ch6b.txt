@@ -1,0 +1,22 @@
+# 源图 方式 去处 名字… 选项（说明见 ch6.txt）
+w8_wei sheet char/weiba idle,talk,sit,hold --m 1.7
+w8_weiy sheet char/weiba_young idle,talk --cols 2 --m 1.72
+w8_kids sheet char/w8_dalang idle,-,- --cols 3 --m 1.72
+w8_kids sheet char/w8_ajiu -,hold,- --cols 3 --m 1.45
+w8_kids sheet char/w8_douzi -,-,idle --cols 3 --m 1.02
+w8_wei_f face face weiba_normal,weiba_laugh,weiba_sad --cols 3
+w8_kids_f face face w8_dalang_normal,w8_ajiu_normal,w8_douzi_normal,weiba_young_normal --cols 4
+w8_gate_759 scene weiba/gate_759
+w8_gate_739 scene weiba/gate_739
+w8_yard_759 scene weiba/yard_759
+w8_yard_739 scene weiba/yard_739
+w8_hall_759 scene weiba/hall_759
+w8_hall_739 scene weiba/hall_739
+w8_inn scene weiba/inn
+w8_dream scene weiba/dream
+w8_lamp_cg cg cg/w8_lamp
+w8_table cg cg/w8_table
+w8_door cg cg/w8_door
+w8_dream_cg cg cg/w8_dream
+w8_p1 things weiba p_chives,p_chives_cut,p_flowers,p_table,-,p_millet,p_pot,p_shoes --rows 2 --h 480
+w8_p1 things item -,-,-,-,chives,-,-,- --rows 2 --h 420
