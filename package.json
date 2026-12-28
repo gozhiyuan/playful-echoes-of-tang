@@ -4,6 +4,7 @@
  "description": "",
  "main": "index.js",
  "scripts": {
+  "review:pack": "node tools/review/pack.mjs",
   "dev": "vite",
   "build": "vite build",
   "build:artifact": "vite build --mode artifact",

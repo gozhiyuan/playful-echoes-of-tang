@@ -1,0 +1,22 @@
+// 评审包：看上一回评审以后改了哪些文件，只重录受影响的镜次，更新 docs/V2/REVIEW_PACK.md 里的表。
+// node tools/review/pack.mjs [--all] [--only 01,03] [--list] [--url 网址] [--out 目录] [--note "这一回改了什么"]
+// 录像放在 out/review/<提交号>/（不进仓库，不进网站构建）。历史记在 docs/V2/review/history.json，只加不删。
+import { execFileSync, spawnSync } from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, '../..'); process.chdir(ROOT);
+const AV = process.argv.slice(2), has = (k) => AV.includes('--' + k), opt = (k, d) => { const i = AV.indexOf('--' + k); return i < 0 ? d : AV[i + 1]; }, git = (...a) => execFileSync('git', a).toString().trim();
+// 哪些文件动了，就要重看哪一段
+const WHEN = {
+  '01_Exploration': /scenes\/|engine\/(world|eras|nature|touch|paint)|places\.js/, '02_Character_Movement': /engine\/(world|actors|retarget)|ui\/input|platform\/pad|models\//,
+  '03_Core_Gameplay': /tang\/modes\/|trials/, '04_Dialogue': /chapters\/.*\.story|ui\/(index|v2|expr)|art\/face\//, '05_Hidden_Discovery': /roads|memos|engine\/touch|HIDDEN/, '06_Poetry_Composition': /src\/compose\//,
+  '07_Poetic_Cinematic': /tang\/cinema|engine\/(cinema|painted)|audio\/cine/, '08_Mobile_Gameplay': /ui\/|platform\/|engine\/world/, '09_Personalized_Experience': /src\/(novel|studio)\/|roads|memos/ };
+const HF = 'docs/V2/review/history.json', H = fs.existsSync(HF) ? JSON.parse(fs.readFileSync(HF, 'utf8')) : [], sha = git('rev-parse', '--short', 'HEAD'), have = fs.readdirSync(HERE + '/scenes').filter((f) => !f.startsWith('_')).map((f) => f.replace('.cjs', ''));
+const last = H.at(-1)?.sha, changed = last ? git('diff', '--name-only', last, 'HEAD').split('\n') : null;
+let ids = opt('only') ? have.filter((s) => opt('only').split(',').some((q) => s.startsWith(q))) : has('all') || !changed ? have : have.filter((s) => changed.some((f) => WHEN[s]?.test(f)));
+console.log(last ? `上回 ${last}，这回 ${sha}，动了 ${changed.length} 个文件` : '第一回', '→ 要录', ids.join(' ') || '（没有）'); if (has('list')) process.exit();
+const OUT = path.join(opt('out', 'out/review'), sha), clips = []; for (const id of ids) { const r = spawnSync('nice', ['-n', '5', 'node', 'tools/review/rec.cjs', id, OUT, ...(opt('url') ? ['--url', opt('url')] : [])], { stdio: 'inherit' }); const f = path.join(OUT, id + '.json'); if (r.status === 0 && fs.existsSync(f)) clips.push(JSON.parse(fs.readFileSync(f, 'utf8'))); else clips.push({ id, failed: true }); }
+H.push({ sha, date: new Date().toISOString().slice(0, 16), note: opt('note', ''), clips: clips.map(({ facts, made, ...c }) => c) }); fs.mkdirSync(path.dirname(HF), { recursive: true }); fs.writeFileSync(HF, JSON.stringify(H, null, 1) + '\n');
+// 每个镜次最新的一条
+const newest = {}; for (const h of H) for (const c of h.clips) if (!c.failed) newest[c.id] = { ...c, sha: h.sha, date: h.date };
+const row = have.map((id) => { const c = newest[id]; return c ? `| ${id}.mp4 | ${c.secs} 秒 | ${c.sha} | ${c.date.slice(0, 10)} | ${c.shows} | ${[c.errors.length && `报错 ${c.errors.length} 条`, ...c.notes.filter((n) => /没走到|找不到|没有可点|停了/.test(n[1])).map((n) => `${n[0]} 秒：${n[1]}`)].filter(Boolean).join('；') || '无'} |` : `| ${id}.mp4 | 还没录 | | | | |`; });
+const DOC = 'docs/V2/REVIEW_PACK.md', s = fs.readFileSync(DOC, 'utf8'), A = '<!-- 录像表：由 tools/review/pack.mjs 写 -->', B = '<!-- 录像表完 -->', i = s.indexOf(A), j = s.indexOf(B);
+fs.writeFileSync(DOC, s.slice(0, i + A.length) + '\n| 文件 | 长度 | 录自提交 | 日期 | 录了什么 | 录制时自动记下的毛病 |\n|---|---|---|---|---|---|\n' + row.join('\n') + '\n' + s.slice(j)); console.log('好了', OUT, clips.filter((c) => c.failed).map((c) => '失败 ' + c.id).join(' '));

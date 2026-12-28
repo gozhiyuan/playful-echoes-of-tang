@@ -1,0 +1,3 @@
+const enter = require('./_enter.cjs');
+module.exports = { title: '09 这一趟是你的：小说与诗', max: 50, start: '起点：调试写入一份存档（庐山留了松树，白帝城把话说破），之后全是真点击', shows: '打开行卷：我的诗、写成的小说翻几页、没走过的路。', setup: enter({ ch: 'ch6', flags: { c6_met: 1, left: 'pine', leave_tree: 'pier', told_yong: 'yes' }, images: ['yuan', 'gudeng', 'gusong', 'feiliu', 'huangniu'] }),
+  run: async (R) => { await R.sec(1); await R.roll(); await R.sec(1); await R.key('KeyB'); await R.sec(2); for (const t of ['吾诗', '小说']) { await R.click('.bk-tabs button', t); await R.sec(3); } for (let i = 0; i < 6; i++) { await R.click('.bk-body button', '下一页'); await R.sec(4); } await R.click('.bk-tabs button', '岔路'); await R.sec(3.5); await R.click('.bk-tabs button', '知己'); await R.sec(3); } };

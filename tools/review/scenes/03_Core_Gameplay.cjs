@@ -1,0 +1,3 @@
+const enter = require('./_enter.cjs');
+module.exports = { title: '03 核心玩法：拉纤', max: 60, start: '起点：调试直接进第六章拉纤这一段，之后全是真按键', shows: '跟纤夫一起拉船过黄牛滩：绳子绷紧的那一下按键，早了晚了都有反应；太阳从清早走到傍晚。故意按错两回。', setup: enter({ ch: 'ch6', flags: { c6_met: 1, c6_boarded: 1 }, node: 'ch6_haul' }), ready: '!!__game.world._haul',
+  run: async (R) => { await R.sec(1); await R.roll(); let k = 0; while (R.t < 56) { const ok = await R.until(() => +(document.querySelector('.v2mode.haul')?.style.getPropertyValue('--t') || 0) > .9, 5); if (!ok && !(await R.g(() => !!document.querySelector('.v2mode.haul')))) break; if (++k === 3) { R.log('故意按晚'); await R.sec(.7); } await R.key('KeyE'); if (k === 6) { R.log('故意按早'); await R.sec(.4); await R.key('KeyE'); } } await R.read({ max: 10 }); } };
