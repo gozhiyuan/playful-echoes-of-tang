@@ -1,0 +1,36 @@
+"""大模型合成工人。只由 tts.py 用子进程拉起（或手动：<ai python> tts_worker.py jobs.json）。
+一次装载，把清单里的句子全部做完再退出；已有的输出跳过，中途被杀重跑即可续上。
+jobs.json: {"engine":"voxcpm2|qwen3","model":"模型目录","threads":3,
+            "jobs":[{"out":"x.wav","text":"…","style":"声音描述/语气","ref":"参考.wav","ref_text":"参考稿","seed":1,"cfg":2.0,"steps":10,"speaker":"","lang":"Chinese"}]}
+每条写 <out>（48k/24k 浮点 WAV），标准输出一行 json：{out,dur,sec}"""
+import sys,os,json,time,random,resource
+J=json.load(open(sys.argv[1]));N=int(J.get('threads',3))
+os.environ.update(OMP_NUM_THREADS=str(N),TOKENIZERS_PARALLELISM='false',HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',TQDM_DISABLE='1')
+import numpy as np,soundfile as sf,torch
+torch.set_num_threads(N)
+def seed(s):random.seed(s);np.random.seed(s%2**32);torch.manual_seed(s)
+def voxcpm2(path):
+    from voxcpm import VoxCPM
+    m=VoxCPM.from_pretrained(path,load_denoiser=False,optimize=False,device='cpu');t=m.tts_model;dt=torch.bfloat16
+    for lm in(t.base_lm,t.residual_lm):lm.setup_cache(1,1536,'cpu',dt)     # 默认 8192 长的缓存每步都要扫一遍，CPU 上慢很多
+    def go(j):
+        s=j.get('style');k=dict(cfg_value=j.get('cfg',2.),inference_timesteps=j.get('steps',10),retry_badcase_ratio_threshold=j.get('ratio',6.))
+        if j.get('ref'):k['reference_wav_path']=j['ref']
+        if j.get('ref') and j.get('ref_text') and not s:k.update(prompt_wav_path=j['ref'],prompt_text=j['ref_text'])   # 带稿续说：最像，但不接受语气描述
+        return m.generate(text=(f'({s})' if s else '')+j['text'],**k),t.sample_rate
+    return go
+def qwen3(path):
+    from qwen_tts import Qwen3TTSModel
+    m=Qwen3TTSModel.from_pretrained(path,device_map='cpu',dtype=torch.bfloat16,attn_implementation='sdpa')
+    def go(j):
+        w,sr=m.generate_custom_voice(text=j['text'],language=j.get('lang','Chinese'),speaker=j['speaker'],instruct=j.get('style') or None,max_new_tokens=int(j.get('max',1200)));return w[0],sr
+    return go
+t0=time.time();go=dict(voxcpm2=voxcpm2,qwen3=qwen3)[J['engine']](J['model']);print(json.dumps(dict(load=round(time.time()-t0,1))),flush=True)
+for j in J['jobs']:
+    if os.path.exists(j['out']):continue
+    try:
+        seed(j.get('seed',1));t0=time.time()
+        with torch.inference_mode():x,sr=go(j)
+        x=np.asarray(x,np.float32).ravel();os.makedirs(os.path.dirname(j['out']) or '.',exist_ok=True);tmp=j['out']+'.part.wav';sf.write(tmp,x,sr,subtype='FLOAT');os.replace(tmp,j['out'])
+        print(json.dumps(dict(out=j['out'],dur=round(len(x)/sr,2),sec=round(time.time()-t0,1),rss=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss>>20)),flush=True)
+    except Exception as e:print(json.dumps(dict(out=j['out'],error=repr(e)[:300])),flush=True)

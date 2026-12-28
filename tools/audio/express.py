@@ -1,6 +1,6 @@
 """诵读的抑扬：TD-PSOLA 变时变调。把合成的平读改成“吟”——句中顿、句末曳、起落有轻重。
 express(y, cuts, n, ...) 只处理一句；不碰辅音（清音段不拉伸），所以字头仍然清楚。"""
-import numpy as np, tts
+import numpy as np, kokoro as tts
 from scipy.ndimage import uniform_filter1d, median_filter
 from scipy.interpolate import PchipInterpolator
 SR=24000

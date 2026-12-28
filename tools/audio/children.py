@@ -1,7 +1,7 @@
 """A class of children reciting 静夜思, recorded on a phone at the back of a classroom."""
 import sys
 from lib import *
-import tts,asr
+import kokoro as tts,asr
 LN=["jing4 ye4/si1","li3 bai2","chuang2 qian2,ming2 yue4/guang1","yi2 shi4,di4 shang4/shuang1","ju3 tou2,wang4 ming2/yue4","di1 tou2,si1 gu4/xiang1"]
 SP=[.9,.95,.86,.86,.86,.82]
 V=[0,1,3,6,10,15,22,30,38,47]           # female timbres; pushed up into child range below

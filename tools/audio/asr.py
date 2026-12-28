@@ -16,7 +16,7 @@ def err(a,b):
         for j,y in enumerate(b,1): p,d[j]=d[j],min(d[j]+1,d[j-1]+1,p+(x!=y))
     return d[-1]
 
-import re,tts
+import re,kokoro as tts
 _lx=None
 def perr(line,py,heard):
     """syllable errors, tolerant of homophones: heard char counts if same character or same toneless reading"""

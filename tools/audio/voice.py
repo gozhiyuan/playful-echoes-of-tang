@@ -2,7 +2,7 @@
 usage: voice.py [cine ids...]   -> tools/audio/out/lines/<id>_<i>.wav"""
 import sys,os,json,subprocess
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-import numpy as np,soundfile as sf,tts,asr
+import numpy as np,soundfile as sf,kokoro as tts,asr
 from express import express
 from poems_py import P
 R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))));OUT=R+'/tools/audio/out/lines';os.makedirs(OUT,exist_ok=True)

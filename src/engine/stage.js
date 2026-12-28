@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { loadProp } from './actors.js';
 import * as N from './nature.js';
 import { rawMat } from './paint.js';
+import { prop as paintProp } from './scroll/play.js';
 const C = (h) => new THREE.Color(h), V = (x, y, z) => new THREE.Vector3(x, y, z), wait = (ms) => new Promise((r) => setTimeout(r, ms)), ease = (t) => t * t * (3 - 2 * t);
 const FX = { // n 个数 / 颜色 / 初速 / 重力 / 尺寸 / 秒
   splash: { n: 34, c: '#eef6f4', up: 3.4, out: 1.5, g: -9, s: .075, t: 1.1 }, drip: { n: 10, c: '#dcebea', up: .3, out: .25, g: -8, s: .05, t: .8 }, dust: { n: 16, c: '#cdbb98', up: .5, out: .9, g: -.2, s: .3, t: 1.2, a: .4 }, spark: { n: 26, c: '#ffb45a', up: 2, out: 1, g: -3, s: .05, t: 1.2, glow: 1 }, petal: { n: 26, c: '#efc4bd', up: 1.4, out: 1.3, g: -1, s: .1, t: 2.4 }, ink: { n: 28, c: '#26242a', up: 1.6, out: 1.2, g: -2.2, s: .12, t: 1.3 }, breath: { n: 6, c: '#f4f4f0', up: .12, out: .25, g: 0, s: .22, t: 1.6, a: .35 }, snow: { n: 24, c: '#fbfbf6', up: 1.2, out: 1, g: -4, s: .09, t: 1 }, leaf: { n: 18, c: '#c77b3c', up: 1.2, out: 1.2, g: -1.2, s: .12, t: 2 }, gold: { n: 24, c: '#ffd98a', up: 1.5, out: .8, g: -.6, s: .06, t: 1.8, glow: 1 },
@@ -57,6 +58,7 @@ export class Stage {
   // @prop 名 to 位置 [毫秒] [arc=米] [&]                     移动/抛/递（到 人/R 则落进手里）
   // @prop 名 off
   async prop(a, amp) {
+    if (this.w.scroll) return paintProp(this.g, this, a, amp);
     const g = this.g, id = a[0], how = a[1]; let p = this.props.get(id); if (how === 'off') { if (p) { this.drop(p); this.props.delete(id); } return; } const q = this.at(a[2]); if (!q) return;
     if (how === 'at') { if (p) this.drop(p); const model = (a.find((t) => t.startsWith('model=')) || '').slice(6) || id, mk = g.book.props?.[model], o = new THREE.Group(); o.name = 'prop:' + id; p = { o, model }; this.props.set(id, p); o.add(mk ? await mk(THREE, N) : await loadProp(model)); if (p.off) return; o.scale.setScalar(this.num(a, 'scale', 1)); p.rot = this.num(a, 'rot', 0) * Math.PI / 180; p.scale = o.scale.x; this.attach(p, q); if (a.includes('float')) this.float(p); return; }
     if (how !== 'to' || !p) return; const ms = +(a.find((x, i) => i > 2 && /^\d+$/.test(x)) || 700), arc = this.num(a, 'arc', .35); const run = async () => { p.tick && g.ticks.delete(p.tick); p.tick = null; const from = p.o.getWorldPosition(V(0, 0, 0)), ry = p.o.parent ? new THREE.Euler().setFromQuaternion(p.o.getWorldQuaternion(new THREE.Quaternion()), 'YXZ').y : 0; if (!this.w) return; this.w.scene.add(p.o); p.o.position.copy(from); p.o.rotation.set(0, ry, 0); p.o.scale.setScalar(p.scale || 1); if (!g.fast) await this.tween(ms, (k) => { const t = q.hand ? this.bone(q)?.getWorldPosition(V(0, 0, 0)) || from : V(q.x, q.y, q.z); p.o.position.lerpVectors(from, t, ease(k)); p.o.position.y += Math.sin(k * Math.PI) * arc; }); if (!p.off) this.attach(p, q); if (a.includes('float')) this.float(p); }; const r = run(); if (!amp) await r;

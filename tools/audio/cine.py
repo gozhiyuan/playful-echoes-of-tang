@@ -102,7 +102,7 @@ def murmur(r):
     """people somewhere behind the trees: words lost, only the human contour left"""
     f=OUT+'/lines/murmur.wav'
     if not os.path.exists(f):
-        import tts
+        import kokoro as tts
         a=tts.say("na4 bian1!wang3 na4 bian1/pao3 le5!",90,1.);b=tts.say("bu2 dui4,shi4 zhe4 bian1,wo3 ting1 jian4 le5.",76,1.05)
         x=np.zeros(int(6*24000));x[:len(a)]+=a;i=int(1.7*24000);x[i:i+len(b)]+=b;sf.write(f,x,24000)
     x,_=sf.read(f);x=resample_poly(x,147,80);return filt(filt(x,250),None,1150).astype(F)

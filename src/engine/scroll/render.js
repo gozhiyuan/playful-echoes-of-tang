@@ -1,0 +1,20 @@
+// 长卷的成像：每层年代画到一张纸上，再合成（撕口、绢纹、四角微暗、未着色时的淡墨）。
+import * as THREE from 'three';
+import { NOISE } from './glsl.js';
+const F = `uniform sampler2D uA,uB;uniform float uK,uTime,uAsp,uWash,uFade,uGrain;uniform vec2 uO;uniform vec3 uPaper;varying vec2 v;${NOISE}
+vec3 pic(sampler2D t,vec2 u){vec3 c=texture2D(t,u).rgb;float l=dot(c,vec3(.3,.59,.11));vec3 ink=mix(vec3(.23,.21,.2),uPaper,smoothstep(.12,.72,l));return mix(ink,c,smoothstep(0.,1.,uWash));}
+void main(){vec2 p=vec2(v.x*uAsp,v.y),o=vec2(uO.x*uAsp,1.-uO.y);vec3 c=pic(uA,v);
+if(uK>.001){vec2 d=p-o;float a=atan(d.y,d.x),r=length(d);float R=uK*(length(vec2(uAsp,1.))+.35);float n=(fbm(vec2(a*2.2+3.,r*1.3))-.5)*.34+(fbm(p*9.)-.5)*.06+(vn(p*vec2(170.,40.))-.5)*.012;float e=R-r+n*min(1.,uK*5.);
+ float in_=smoothstep(-.002,.002,e);vec3 b=pic(uB,v);float curl=smoothstep(.0,-.05,e)*step(e,0.)*1.;b*=1.-.5*smoothstep(.07,0.,e);c=mix(c,b,in_);
+ float band=smoothstep(-.055,-.046,e)*(1.-in_);float u=clamp((e+.055)/.055,0.,1.);vec3 silk=vec3(.93,.89,.80)*(.62+.5*sin(u*2.6+.25))+.05*(vn(p*vec2(240.,60.))-.5);silk*=.94+.12*vn(vec2(a*60.,r*12.));c=mix(c,silk,band);c*=1.-.38*smoothstep(-.12,-.055,e)*(1.-step(-.055,e));}
+float w=vn(gl_FragCoord.xy*vec2(.9,.16))*.5+vn(gl_FragCoord.xy*vec2(.16,.9))*.5;c*=1.+(w-.5)*.05*uGrain;vec2 q=v-.5;c*=1.-dot(q,q)*.26;c=mix(uPaper,c,uFade);gl_FragColor=vec4(c,1.);}`;
+export class ScrollView {
+  constructor(r) { this.r = r; this.sc = new THREE.Scene(); this.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); this.u = { uA: { value: null }, uB: { value: null }, uK: { value: 0 }, uTime: { value: 0 }, uAsp: { value: 1 }, uO: { value: new THREE.Vector2(.5, .5) }, uWash: { value: 1 }, uFade: { value: 1 }, uGrain: { value: 1 }, uPaper: { value: new THREE.Color(.915, .875, .79) } }; this.sc.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: this.u, vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: F }))); this.sz = new THREE.Vector2(); }
+  rt(n, w, h, s) { const k = 'rt' + n, o = this[k]; if (o && o.width === w && o.height === h && o.samples === s) return o; o?.dispose(); return this[k] = new THREE.WebGLRenderTarget(w, h, { samples: s, depthBuffer: false }); }
+  layer(w, e) { const c = w.camera.layers; c.set(0); c.enable(w.eras.indexOf(e) + 1); const save = w.drawing; w.drawing = e; for (const a of w.actors.values()) if (a.era == null && a.u) { a.u.uTint.value.copy(w.tint(e).value); a.u.uSat.value = w.sat(e).value; a.u.uEx.value = w.ex(e).value; } w.drawing = save; }
+  render(w, { samples = 4, target = null } = {}) {
+    const r = this.r, u = this.u; if (target) this.sz.set(target.width, target.height); else r.getDrawingBufferSize(this.sz); const W = this.sz.x, H = this.sz.y, P = w.peel, A = this.rt('A', W, H, samples), sm = r.shadowMap.autoUpdate; r.shadowMap.autoUpdate = false; r.setClearColor(0xe9dfc9, 1);
+    this.layer(w, w.era); r.setRenderTarget(A); r.clear(); r.render(w.scene, w.camera); u.uA.value = A.texture; if (P.k > .001) { const B = this.rt('B', W, H, samples); this.layer(w, P.other); r.setRenderTarget(B); r.clear(); r.render(w.scene, w.camera); u.uB.value = B.texture; }
+    u.uK.value = P.k; u.uO.value.set(P.x, P.y); u.uAsp.value = W / H; u.uTime.value = w.time; u.uWash.value = w.w0 ?? 1; r.setRenderTarget(target); r.render(this.sc, this.cam); r.shadowMap.autoUpdate = sm;
+  }
+}
