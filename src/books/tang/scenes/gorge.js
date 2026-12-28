@@ -8,13 +8,13 @@ import { gorgeEras } from './gorge_eras.js';
 export default {
   id: 'gorge', eraNames: { 759: '乾元二年 · 春', 725: '开元十三年 · 春' },
   eraTimes: { 725: {
-    dawn: { sun: [.6, .62, .4], sunCol: '#fff6de', shade: '#8fa8ae', mist: '#dfe9e0', top: '#7fb0c0', low: '#e9eedb', fog: [90, 620, 4, .32] },
-    morning: { sun: [.6, .62, .4], sunCol: '#fff6de', shade: '#8fa8ae', mist: '#dfe9e0', top: '#7fb0c0', low: '#e9eedb', fog: [90, 620, 4, .32] },
+    dawn: { sun: [.6, .62, .4], sunCol: '#fff6de', shade: '#8fa8ae', mist: '#dfe9e0', top: '#7fb0c0', low: '#e9eedb', fog: [90, 620, 7, .72] },
+    morning: { sun: [.6, .62, .4], sunCol: '#fff6de', shade: '#8fa8ae', mist: '#dfe9e0', top: '#7fb0c0', low: '#e9eedb', fog: [90, 620, 7, .72] },
     dusk: { sun: [.4, .3, .3], sunCol: '#f0e2cc', shade: '#8f9ba4', mist: '#dcdcd4', top: '#9fb0b4', low: '#dfd8c8', fog: [14, 90, 7, .85] } } },
   grade: [1.17, 1.09],
   times: {
-    dawn: { sun: [.78, .44, .3], sunCol: '#ffedd4', shade: '#a2a6b8', mist: '#efd9c8', top: '#94b2cc', low: '#f6ccac', fog: [90, 620, 4, .35], disc: 0, cloud: .85, ink: '#33242c', paper: '#efe2cc' },
-    morning: { sun: [.7, .55, .4], sunCol: '#fff0d6', shade: '#a0a8b6', mist: '#ecdccb', top: '#86a9c2', low: '#f3dcc0', fog: [90, 620, 4, .32], disc: 0, cloud: .7, ink: '#2e2628', paper: '#efe2cc' },
+    dawn: { sun: [.78, .44, .3], sunCol: '#ffedd4', shade: '#a2a6b8', mist: '#efd9c8', top: '#94b2cc', low: '#f6ccac', fog: [90, 620, 8, .82], disc: 0, cloud: .85, ink: '#33242c', paper: '#efe2cc' },
+    morning: { sun: [.7, .55, .4], sunCol: '#fff0d6', shade: '#a0a8b6', mist: '#ecdccb', top: '#86a9c2', low: '#f3dcc0', fog: [90, 620, 8, .82], disc: 0, cloud: .7, ink: '#2e2628', paper: '#efe2cc' },
     dusk: { sun: [.4, .3, .3], sunCol: '#f2dcc4', shade: '#92929e', mist: '#ddd2c4', top: '#a3a6ac', low: '#e0d0bc', fog: [14, 90, 7, .85], disc: 0, cloud: .5, ink: '#33282a', paper: '#efe2cc' },
     day: { sun: [.5, .7, .4], fog: [60, 330, 10, .6] },
     night: { sun: [.25, .85, -.4], sunCol: '#8198b8', shade: '#35425c', mist: '#34435c', top: '#0f1729', low: '#2b3a55', fog: [30, 210, 5, .55], stars: 1, moon: 0, cloud: .2 },
@@ -39,7 +39,8 @@ export default {
     w.bounds((x, z) => { if (x < -52) { const e = z - shore(x); return e > 1.1 && e < 15 && Math.abs(x - CX) < 19; } if (z < -60) return false; if (padAt(x, z)) return true; for (const [a, b, c, d, r] of w.ways) { const dx = c - a, dz = d - b, t = Math.max(0, Math.min(1, ((x - a) * dx + (z - b) * dz) / (dx * dx + dz * dz))); if (Math.hypot(x - a - dx * t, z - b - dz * t) < r) return true; } const [d, , i] = pathAt(x, z); if (d < (i === 6 ? 2.6 : 1.9)) return true; return Math.hypot((x + 17) * .95, z - 34) < 12.6 && x < -5 && z > 21.5; });
     const dirt = (n) => N.mixc('#c9ab7f', '#a98f6b', n);
     { const m = N.terrain({ size: 130, seg: 150, height: hA, cx: -10, cz: 5, color: (x, z, h, sl) => { const n = fbm(x * .09 + 9, z * .09, 3); let c = N.mixc('#8fae86', '#b9b583', n * 1.2); c.lerp(dirt(n), smooth(.12, .42, sl)); c.lerp(N.mixc('#b5a184', '#8c8074', n), smooth(.4, .75, sl)); const [d] = pathAt(x, z); c.lerp(N.mixc('#cdb68c', '#b79f78', n), smooth(3, 1.2, d) * .8); { const q = padAt(x, z, 1); if (q) c.lerp(N.mixc(q === PADS[4] ? '#cfc3a6' : '#cdb68c', q[3] > 10 ? '#a8b07e' : '#b79f78', n), .75 * smooth(q[2] + 1, q[2] - 1.5, Math.hypot(x - q[0], z - q[1]))); } if (Math.hypot((x + 17) * .95, z - 34) < 14) c.lerp(N.mixc('#cdb78e', '#b9a27a', n), .75); if (h < 1.4) c.lerp(new T.Color('#a8977b'), .7); return '#' + c.getHexString(); }, mat: N.solidMat({ strata: .5, wash: 1.2, line: .5 }) }); m.castShadow = true; A.add(m); }
-    A.add(N.water({ w: 260, d: 420, x: 78, z: -110, y: 0, seg: 70, flow: [0, -2.2], depth: (x, z) => (x < 60 && z > -60 ? -hA(x, z) : 6), deep: '#6d8f92', shallow: '#d9c7ad', foam: '#fff3e2' }));
+    if (w.v2) A.add(N.mesh([N.box(150, .1, 420, { color: '#5f8287', pos: [135, -.19, -110] }), N.box(34.4, .1, 420, { color: '#5f8287', pos: [43, -2.19, -110], rot: [0, 0, .1171] })], N.sharedMat(), { cast: false }));   // 深水处不透明，免得透出山根的底边
+    A.add(N.water({ w: 260, d: 420, x: 78, z: -110, y: 0, seg: 70, flow: [0, -2.2], depth: (x, z) => N.lerp(Math.max(-3, -hA(x, z)), 6, Math.max(N.smooth(30, 48, x), N.smooth(-42, -56, z))), deep: '#6d8f92', shallow: '#d9c7ad', foam: '#fff3e2' }));
     // 夔门：两壁相对
     const cl = (g, x, z, h, r, seed, o = {}) => { const m = N.mesh(cliffGeo(N, T, { h, r, seed, ...o }), N.solidMat({ strata: .55, wash: 1.1 }), { pos: [x, -5, z], cast: false }); g.add(m); return m; };
     const red = { rock: '#d6ac90', dark: '#a98b88', warm: '#e6b48c', green: '#8fae92', top: '#76a08a' }, far = { rock: '#a99fae', dark: '#7e7c98', green: '#8aa39c', top: '#7f9ba0' };
