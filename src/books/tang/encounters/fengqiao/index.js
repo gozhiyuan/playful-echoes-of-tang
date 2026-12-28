@@ -1,5 +1,5 @@
 // 外传 · 枫桥夜泊（张继）。一夜都在听：先哄睡一河的声音，再跟着钟撑船过河，最后自己去敲。
-// 地方 scene.js；听 ear.js；过河 pole.js；敲 bell.js；剧情 story.story（开头列着所有 flag）。人物模型都是借来的替身，换 M 就换人。
+// 地方 scene.js；听 ../_ear.js；过河 pole.js；敲 bell.js；剧情 story.story（开头列着所有 flag）。人物模型都是借来的替身，换 M 就换人。
 import story from './story.story?raw';
 import { addArt } from '../../../../ui/cardart.js';
 const M = { zhang: 'peidi', boatman: 'boatman', snore: 'villager_m', niang: 'villager_f', granny: 'granny', soldier: 'soldier_tang', boy: 'child', monk: 'monk', song1: 'cenxun', song2: 'hezhizhang' };

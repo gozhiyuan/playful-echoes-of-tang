@@ -4,7 +4,7 @@
 import * as N from '../../../../engine/nature.js';
 import * as A from '../../../../engine/arch.js';
 import { birds, onFlags, clamp, lerp, smooth, damp, wrap } from '../_kit.js';
-import { ears } from './ear.js';
+import { ears } from '../_ear.js';
 export const Y0 = 756, Y1 = 1083;
 const sm = N.smooth;
 export const southShore = (x) => 8.4 + .5 * Math.sin(x * .21) + .4 * Math.sin(x * .57 + 1) - 14.6 * sm(20, 36, x) - 7 * sm(-34, -56, x);
@@ -77,7 +77,7 @@ export default {
     w.point('land', -4, -54.2, 180); w.point('gate', -4, -57.4, 180); w.point('yard', -4, -60.6, 180); w.point('bell', 3, -62.95, 180); w.point('bell_c', 3, -66, 0, 3.2); w.point('boy', 1.7, -62.95, 120); w.point('beans', 1.15, -63.7, 0, 1.62); w.point('master', -6, -68.3, 0); w.point('pillar', 5.5, -63.45, 222); w.point('river', 0, -24, 0, 1); w.point('moon', -78, -50, 0, 34); w.point('fishlight', -21, 3, 0, 1.5); w.point('mid', -1, -12, 180, .3);
     w.shots = { 'ladle_c near': [[11.1, 2.3, 9.2], [13.2, .45, 5.4], 40], 'open wide': [[10.5, 3.6, .2], [2.2, 1, 5], 40], 'zhang two': [[4.6, 1.75, 8.4], [4.35, 1.1, 4.5], 40], 'zhang close': [[3.4, 1.65, 3.3], [5.2, 1.25, 4.62], 34], 'boat top': [[6.5, 7.5, -4.5], [0, .4, 5.5], 42], 'snore near': [[4, 2, 6], [1.4, .75, 5.05], 40], 'crow look': [[-5.2, 2, 8.4], [-9, 6.2, 13.4], 46], 'river wide': [[5.5, 2.5, 8.6], [-3, 1.4, -30], 42], 'temple far': [[1.5, 1.7, 3.2], [-1, 3, -58], 24], 'fish near': [[-17.4, 1.7, 1.2], [-21.4, .95, 4], 38], 'niang near': [[-10.4, 1.7, 2.2], [-13.6, .9, 4.5], 38], 'soldier near': [[36.9, 2.5, -1.6], [40.4, 2, -4.6], 38], 'village near': [[4.3, 1.9, 16.4], [5.9, 1.7, 22], 42], 'boatman near': [[-6.9, 2.9, 5.9], [-4.2, .7, 4.4], 40], 'bell wide': [[-2.6, 2.7, -60.2], [2.9, 2.5, -65.4], 42], 'bell near': [[.6, 2.5, -61.2], [2.7, 2.35, -64.6], 42], 'bell side': [[5.9, 2.35, -62.5], [2, 2.2, -64.2], 40], 'beans near': [[2.2, 2.5, -62.9], [1.1, 1.65, -63.8], 34], 'land wide': [[-9.5, 2.4, -47.6], [-3.6, 2.2, -56], 44], 'master near': [[-3.6, 2.6, -65.4], [-6, 2.1, -68.3], 40], 'pillar near': [[2.5, 2.5, -62], [5.1, 2.35, -63.9], 40], 'song wide': [[13, 4.4, -4.5], [0, 1.6, 6.5], 42], 'song table': [[4.2, 2, 8.4], [4.1, 1.15, 4.4], 42], 'stele near': [[-6.15, 2.5, 8.5], [-6.6, 2.1, 12.2], 38], 'back wide': [[-9, 5, -8], [3, .8, 5], 38], 'dawn wide': [[9.6, 2.2, 10.6], [2, 1.3, 1], 44] };
     // ================= 会动的 =================
-    const game = w.app, E = ears(w, game); w.ear = E; const PO = () => game.pl;
+    const game = w.app, E = ears(w, game, { modes: ['x_fq_pole'] }); w.ear = E; const PO = () => game.pl;
     const crows = birds(w, Array.from({ length: 11 }, (_, i) => [-9 + Math.cos(i * 2.4) * (1 + i * .13), 6.2 + (i * 7 % 5) * .42, 13.4 + Math.sin(i * 2.4) * (1 + i * .12)]), { color: '#17171d', size: 1.6 }); for (const b of crows.list) { w.scene.remove(b.g); w.layers[0].g.add(b.g); }
     E.source({ id: 'ladle', cond: '!flag.fq_ladle && !flag.fq_quiet', every: 2.6, steady: 1, make: (e) => { ladle.k = 1; e.emit('knock', { at: { x: 13.1, z: 5.9 }, vol: .75, rate: 1.35, far: 42, color: '#d9c08c', reach: 30 }); } });
     E.source({ id: 'clap', cond: '!flag.fq_clap && !flag.fq_quiet', every: 5.2, make: (e, s) => { for (let i = 0; i < 3; i++) setTimeout(() => w.scene && e.emit('hit_wood', { at: fish.position, vol: .9, rate: .8, far: 58, color: '#ffb877', reach: 40 }), i * 330); } });

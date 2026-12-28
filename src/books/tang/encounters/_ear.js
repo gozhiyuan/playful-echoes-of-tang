@@ -1,6 +1,7 @@
 // 听：每一声都从它响的地方推出一圈水纹，走到你跟前才听得见。站着不动，纹路就清楚；走动、撑船的时候，自己的声音会盖住别的。
+// 谁都能用：ears(w, game, { cx, cz, w, d 水纹铺多大一块；seg 网格；modes 哪些玩法里耳朵长在主角身上 })。
 // emit(名, {at:{x,z}, vol, rate, far, color, w}) 发一声；source({id, at, every, cond, make}) 登记一个会一直响的东西。
-import { THREE, rawMat, clamp, lerp, Snd } from '../../modes/_fx.js';
+import { THREE, rawMat, clamp, lerp, Snd } from '../modes/_fx.js';
 const N = 10, SPEED = 21;
 const FRAG = `uniform vec4 uW[${N}],uC[${N}];uniform float uStill;
 void main(){vec3 o=vec3(0.);float n=texture2D(uNoise,vWP.xz*.06).r-.5,n1=texture2D(uNoise,vWP.xz*.31+uTime*.01).r;
@@ -8,12 +9,12 @@ void main(){vec3 o=vec3(0.);float n=texture2D(uNoise,vWP.xz*.06).r-.5,n1=texture
   float a=smoothstep(q,q*.15,abs(e))*(.35+1.1*n1)+smoothstep(q*.7,0.,abs(e-q*2.6))*.45*n1+smoothstep(q*.5,0.,abs(e-q*4.6))*.22*n1+smoothstep(q*9.,0.,e)*step(0.,e)*.07;
   o+=c.rgb*a*w.w;}
  gl_FragColor=vec4(o,1.);}`;
-export function ears(w, game) {
-  const S = 150, g = new THREE.PlaneGeometry(170, 160, 120, 112).rotateX(-Math.PI / 2).translate(0, 0, -22), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, Math.max(0, w.hf(p.getX(i), p.getZ(i))) + .14);
+export function ears(w, game, { cx = 0, cz = -22, w: gw = 170, d: gd = 160, seg = [120, 112], modes = [] } = {}) {
+  const g = new THREE.PlaneGeometry(gw, gd, ...seg).rotateX(-Math.PI / 2).translate(cx, 0, cz), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, Math.max(0, w.hf(p.getX(i), p.getZ(i))) + .14);
   const u = { uW: { value: Array.from({ length: N }, () => new THREE.Vector4()) }, uC: { value: Array.from({ length: N }, () => new THREE.Vector4(1, 1, 1, .3)) }, uStill: { value: 0 } };
   const m = new THREE.Mesh(g, rawMat({ transparent: true, additive: true, uniforms: u, vert: 'void main(){vUv=uv;vec4 w=modelMatrix*vec4(position,1.);vWP=w.xyz;vec4 mv=viewMatrix*w;vD=length(mv.xyz);gl_Position=projectionMatrix*mv;}', frag: FRAG, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -6 })); m.frustumCulled = false; m.renderOrder = 12; m.name = 'waves'; w.add(m);
   const waves = [], src = [], snd = new Snd({ game, audio: game.audio }), E = { snd, still: 0, on: true, heard: 0 }; let calm = 0, lx = 0, lz = 0;
-  const ear = () => game.modeOn === 'x_fq_pole' || w.cam.mode === 'follow' ? game.pl?.pos || w.camera.position : w.cam.mode === 'shot' && E.at ? E.at : game.pl?.pos || w.camera.position;
+  const ear = () => modes.includes(game.modeOn) || w.cam.mode === 'follow' ? game.pl?.pos || w.camera.position : w.cam.mode === 'shot' && E.at ? E.at : game.pl?.pos || w.camera.position;
   /** 带方向、远近的一声：左右按镜头算，远了发闷 */
   const play = async (id, at, vol, rate, far) => {
     const A = game.audio, c = A.ctx; if (!c || !A.gS || game.paused) return; const e = ear(), dx = at.x - e.x, dz = at.z - e.z, d = Math.hypot(dx, dz), near = clamp(0, 1, 1 - d / far); if (near <= .01) return; const f = new THREE.Vector3(); w.camera.getWorldDirection(f); const l = Math.hypot(f.x, f.z) || 1, pan = d < .5 ? 0 : clamp(-1, 1, (dx * -f.z + dz * f.x) / l / d) * clamp(0, 1, d / 4) * .85;
