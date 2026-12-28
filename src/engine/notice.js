@@ -3,6 +3,8 @@ const ang = (a) => Math.atan2(Math.sin(a), Math.cos(a)), STAND = /^(idle|talk|th
 /** 每 0.12 秒对每个在场的人叫一次。d = 离玩家多远 */
 export function noticed(g, a, d) {
   if (a === g.cat || a === g.pl || a.fly || a.mount || a.rider || a.path || !a.legs || a.entry?.turn === false || !STAND.test(a.basePose) || a._once || a._hold || g.modeOn) { a._ln = 0; if (a.path) a._home = undefined; return; } const p = g.pl, w = g.world, o = Math.abs(ang(Math.atan2(p.pos.x - a.pos.x, p.pos.z - a.pos.z) - (a._home ?? a.yaw)));
+  // 站久了的人会动一动：掸掸衣裳、想想事情。手里拿着东西的、眼前有玩家的不做
+  if (a._fid === undefined) a._fid = 6 + Math.random() * 20; if ((a._fid -= .12) < 0) { a._fid = 14 + Math.random() * 18; if (a.basePose === 'idle' && d > 3 && d < 16 && !a.entry?.hold && !a.held && !a.carry) { const [n, sec] = Math.random() < .5 ? ['dust', 1.8] : ['think', 4]; a.once(n, { sec }); return; } }
   if (d < 2.6) a._ln = Math.min(3, (a._ln || 0) + (p.vel < .8 ? .12 : .05)); else a._ln = Math.max(0, (a._ln || 0) - (d > 5 ? .2 : .04));
   if (a._home === undefined) { if (a._ln > .9 && o > .7) { a._home = a.targetYaw; a.faceTo(p.pos.x, p.pos.z); } } else if (d < 4.2) { const y = Math.atan2(p.pos.x - a.pos.x, p.pos.z - a.pos.z); if (Math.abs(ang(y - a.targetYaw)) > .6) a.targetYaw = y; a._back = w.time; } else if (w.time - (a._back || 0) > 2.2) { a.targetYaw = a._home; a._home = undefined; }
 }

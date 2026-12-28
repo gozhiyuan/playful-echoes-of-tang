@@ -20,11 +20,14 @@
 | `map` | 省略或 `'auto'` 自动认 Mixamo、虚幻、Rigify、3ds Max Biped、VRM/VRoid（前缀如 `mixamorig1:` 不用管）；认不出就写对照表，一格可给几个备选 |
 | `clips` | `{ walk: 'Walking', idle: 'Breathing Idle' }`：这几个动作用模型自带的，会换算到规整后的骨架上，往前走的改成原地走。其余照用我们的 |
 
+**长袍要另加衣摆骨。** 坐、跪、骑这些姿势靠 `skirt_F/B/L/R`、`skirt2_F/B/L/R`、`sleeve_L/R` 把下摆和袖子摆开。外来模型没有这几根也能走能说，但穿长袍坐下时下摆会插进地里；请外包按这些名字加上（没有也不报错）。
+
 缺了必须的骨头（髋、脊、头、上臂前臂、大腿小腿脚）会在控制台说缺哪根，并照旧显示模型，不会卡住游戏。
 
 **检验**
 - `node tools/models3d/retarget_test.mjs`：造七副外来骨架（T 字和 A 字、厘米英寸米、z 朝上、背对、腿长腿短、骨头带乱旋转、中间多骨头），套上全部动作，四肢指向差不得超过 3°，另查身高、脚底、左右前后、皮和挂件、步态、自带动作。
-- `node tools/models3d/foreign_glb.mjs 自家.glb 出.glb ue`：把自家模型改成外来的样子，放进 `models/` 在真游戏里看。
+- `node tools/models3d/foreign_glb.mjs 自家.glb 出.glb ue`：把自家模型改成外来的样子，放进 `models/` 在真游戏里看（看完删掉）。
+- 这些和“脚底每步滑动不超过 5 厘米”都在 `npm test -- motion` 里。
 
 ### 动作层
 剧本、玩法、影片只写**语义动作名**（`idle walk run sit talk …`，全表见 CONTRACT.md）。`actors.js` 按这个次序找实际用哪一段：人物表 `clips` 对照 → 清单 `manifest.json` 的对照 → 同名 → `FALL` 里的近似动作 → 站着。所以少几个动作也能演完全书。
