@@ -23,6 +23,7 @@ export function tip(ui, id, anchor) {
   const el = h('div.tip.tip-' + id, { role: 'status' }, TEXT(ui.input.touch)[id].split('\n').map(t => h('p', { text: t }))); ui.topEl.append(el); cur = { id, el };
   const a0 = id === 'peel' && innerHeight < 500 && anchor?.isConnected && anchor.getBoundingClientRect();
   if (a0) { el.style.left = Math.max(10, a0.left - el.offsetWidth - 14) + 'px'; el.style.top = a0.top + 'px'; } // 横着拿的手机：上下都是按钮，放在“揭”左边
+  else if (id === 'read' && ui.toolsEl?.getClientRects().length) { const r = ui.toolsEl.getBoundingClientRect(), b = ui.bandEl?.getBoundingClientRect(), top = Math.min(r.top, b?.height ? b.top : r.top); el.classList.add('low'); el.style.left = Math.max(14, Math.min(innerWidth - el.offsetWidth - 14, r.left)) + 'px'; el.style.top = Math.max(10, top - el.offsetHeight - 10) + 'px'; } // 说的是“自动、疾读”那几个钮，就靠着它们，别挡脸
   else if (anchor?.isConnected) { const r0 = anchor.getBoundingClientRect(), tx = anchor.closest('.txt')?.getBoundingClientRect(), r = { left: r0.left, width: r0.width, bottom: r0.bottom, top: tx ? Math.min(r0.top, tx.top) : r0.top } /* 词在第几行都一样：让到整段台词上头 */, w = el.offsetWidth, H = el.offsetHeight, up = r.top > innerHeight / 2; const x = Math.max(10, Math.min(innerWidth - w - 10, r.left + r.width / 2 - w / 2)); el.style.left = x + 'px'; el.style.top = (up ? r.top - H - 14 : r.bottom + 12) + 'px'; el.style.setProperty('--ax', r.left + r.width / 2 - x + 'px'); el.classList.add(up ? 'up' : 'dn'); } else el.classList.add('mid');
   enter(el); tm = setTimeout(hide, 9000);
 }
