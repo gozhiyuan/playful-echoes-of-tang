@@ -50,7 +50,7 @@ const TEXFRAG = `
         #ifdef USE_PT
         {vec2 su=an.x>an.z?vWP.zy:vWP.xy;float ty=smoothstep(.5,.78,an.y+(nA.g-.5)*.3),gr=smoothstep(.0,.07,pBase.g-pBase.r+.02+(nB.r-.5)*.05);vec2 r2=mat2(.8,.6,-.6,.8)*vWP.xz;
         float fs=min(uPS,3.4);vec3 fl=mix(texture2D(uPA,vWP.xz/fs).rgb*.62+texture2D(uPA,r2/fs*.37).rgb*.38,texture2D(uPB,vWP.xz/fs).rgb*.62+texture2D(uPB,r2/fs*.37).rgb*.38,gr),st=texture2D(uPC,su/uPS).rgb*.5+texture2D(uPC,su/uPS*.31+.4).rgb*.5;
-        c*=mix(vec3(1.),mix(st,fl,ty)*2.,uPK);}
+        vec3 tx=mix(st,fl,ty);tx=mix(tx,vec3(dot(tx,vec3(.3,.59,.11))),.85*smoothstep(.0,.035,pBase.b-pBase.r));c*=mix(vec3(1.),tx*2.,uPK);}   // 雪和冷灰的石头只留深浅，不带花色
         #endif
         #ifdef USE_PT2
         {vec3 ln=abs(normalize(vLN));vec2 q=(ln.y>.6?vLP.xz:ln.x>ln.z?vLP.zy:vLP.xy)/uPS;vec3 pb=pow(max(pBase,0.),vec3(.4545));float mx=max(pb.r,max(pb.g,pb.b)),sa=(mx-min(pb.r,min(pb.g,pb.b)))/max(mx,.01),gy=smoothstep(.3,.24,sa),st=smoothstep(.52,.62,mx)*smoothstep(.3,.4,sa)*smoothstep(.78,.84,pb.g/max(pb.r,.01));

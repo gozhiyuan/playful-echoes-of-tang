@@ -3,7 +3,7 @@
 const B = 'flag.banquet', D = 'flag.c7_dawn', N = 'flag.c7_night', W = 'flag.c7_atriver';
 export default {
   id: 'ch7', no: '第七章', title: '问月', sub: '宝应元年 · 冬 · 当涂',
-  scroll: 'dangtu', scene: 'caishi', variant: null, spawn: 'start', time: 'day', weather: 'none', music: 'caishi', battery: 1,
+  scroll: 'dangtu', scene: 'caishi', world: '3d', eras: [762, 2026], variant: null, spawn: 'start', time: 'day', weather: 'none', music: 'caishi', battery: 1,
   start: 'ch7_start', paint: 'full', hours: 3, letters: ['libai', 'xiaoman', 'liyangbing'], composePoet: 'libai', cover: 'cg/c7_river',
   actors: [
     { id: 'libai', name: '李白', model: 'libai_mid', at: 'banq_li', pose: 'sit', era: 762, if: B, talk: 'ch7_banquet', wander: 0 },
@@ -25,6 +25,7 @@ export default {
     { id: 'laogu', name: '老谷', model: 'laogu', at: 'guard', pose: 'idle', era: 2026, if: `!${N} || ${D}`, talk: 'ch7_26_gu', wander: 0 },
     { id: 'driver', name: '送货的', model: 'driver', at: 'driver', pose: 'crouch', era: 2026, if: `!${N}`, talk: 'ch7_26_driver', wander: 0 },
     { id: 'pupil', name: '小学生', model: 'pupil', at: 'kids', pose: 'idle', era: 2026, if: `!${N}`, talk: 'ch7_26_kids', wander: 0 },
+    ...[1, 2, 3, 4].map((i) => ({ id: 'pupil' + i, name: '小学生', model: 'pupil', at: 'kid' + i, pose: 'idle', era: 2026, if: `!${N}`, talk: 'ch7_26_kids', wander: 0 })),
   ],
   hotspots: [
     { id: 'pine', at: 'pine', r: 2.4, era: 762, label: '老松', node: 'ch7_pine', if: `flag.c7_libai && !${B}` },
@@ -77,6 +78,7 @@ export default {
     { when: 'dip', t: '水面还没静。等它自己停。' }, { when: 'full', t: '盛上来了。一动，它就晃。' }, { when: 'spill', t: '洒了一点。月亮没少。' },
     { when: 'era1', t: '脚底下忽然是石板路。盏里还是它。' }, { when: 'era2', t: '又是雪地了。它没换过。' }, { when: 'near', t: '到门口了。' } ] },
   add: {
+    models: { libai_ill: { file: 'libai_old' }, boqin_adult: { file: 'villager_m' }, laogu: { file: 'boatman' }, driver: { file: 'villager_m' }, pupil: { file: 'child' } },
     cards: {
       diaohu: { name: '雕胡饭', cat: 'ren', mood: 'qing', ch: 7, hidden: false, desc: '黑的米，白的盘。月亮照着，分不清哪样更亮。' },
       canmo: { name: '残墨', cat: 'ren', mood: 'jing', ch: 7, hidden: false, desc: '化进江里，一缕一缕，走得很慢。' },
