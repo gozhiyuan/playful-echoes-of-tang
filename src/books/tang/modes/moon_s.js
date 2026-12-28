@@ -1,9 +1,9 @@
 // 盛月亮：先等水静，再舀；端着走，走急了它就散，停下来它自己合上。路在脚底下换了年代，盏里的一直是同一个。
 // 一个键就够：按住 = 放低手／往前走，松开 = 停下来等。没有失败，洒了一半，月亮也还是整个的。返回 'win' | 'spill'。
-import { A } from '../../../engine/asset.js';
+import { setPic } from '../../../engine/asset.js';
 const clamp = (a, b, x) => Math.max(a, Math.min(b, x)), mix = (a, b, k) => a + (b - a) * k, ease = (k) => k * k * (3 - 2 * k), TAU = Math.PI * 2;
 const DEF = { dip: '水面还没静。等它自己停。', full: '盛上来了。一动，它就晃。', spill: '洒了一点。月亮没少。', era1: '脚底下忽然是石板路。盏里还是它。', era2: '又是雪地了。它没换过。', near: '到门口了。' };
-const load = (p) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = A(p); });
+const load = (p) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); setPic(i, p); });
 export default async function moon(ctx) {
   const g = ctx.game; if (g.fast) return 'win'; const T = { ...DEF, ...Object.fromEntries((g.chapter?.lines?.moon || []).map((l) => [l.when, l.t])) }, el = document.createElement('div'); el.className = 'v2mode moon'; el.style.cssText = 'background:#0d1424;color:#e9e3d0;text-shadow:0 1px 6px rgba(5,8,18,.9)';
   el.innerHTML = '<canvas style="position:absolute;inset:0;width:100%;height:100%"></canvas><p class="mn-t" role="status" style="position:absolute;left:8%;right:8%;top:13%;margin:0;text-align:center;font-size:clamp(17px,2.6vmin,26px);letter-spacing:.12em;opacity:0;transition:opacity .7s"></p><p class="mn-h" style="position:absolute;left:0;right:0;bottom:5%;margin:0;text-align:center;font-size:clamp(14px,2vmin,18px);letter-spacing:.1em;opacity:.8"></p>';

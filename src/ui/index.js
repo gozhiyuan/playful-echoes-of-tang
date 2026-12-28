@@ -9,7 +9,7 @@ import { Book } from './book.js';
 import './ui2.css';
 import * as Q from './quest.js';
 import { tip, seenTip, readLine, isRead, flushRead } from './tips.js';
-import { A } from '../engine/asset.js'; import { register } from '../engine/fonts.js'; import { waitInk } from './loading.js';
+import { setPic } from '../engine/asset.js'; import { register } from '../engine/fonts.js'; import { waitInk } from './loading.js';
 import { titleScreen, nameEntry, chapterCard, endingPage } from './screens.js';
 
 export const DEFAULT_SETTINGS = { music: .7, sfx: .8, voice: 1, textSpeed: 1, quality: 'auto', camera: 1, shake: true, talkSize: 1, auto: false };
@@ -89,10 +89,10 @@ export class UI {
     const end = () => { clearTimeout(lp); if (this._held) this.fast = false; }; addEventListener('pointerup', end); addEventListener('pointercancel', end);
     T.addEventListener('click', e => { if (e.target.closest('button')) return; if (this._held) { this._held = false; return; } this.advance?.(); });
   }
-  charInfo(who, isPlayer) { const c = this.book_.cast?.[who] || Object.values(this.book_.cast || {}).find(x => x.name === who); if (isPlayer) return { id: 'player_' + (this.state.player?.body === 'f' ? 'f' : 'm') }; return c ? { ...c, id: c.portrait || c.model || who } : { id: who }; }
-  portraitURL(id, expr) { return A(`portraits/${id}_${expr || 'normal'}.webp`); }
+  charInfo(who, isPlayer) { const c = this.book_.cast?.[who] || Object.values(this.book_.cast || {}).find(x => x.name === who); if (isPlayer) return { id: this.game?.world?.scroll ? this.game.playerModel() : 'player_' + (this.state.player?.body === 'f' ? 'f' : 'm') }; return c ? { ...c, id: c.portrait || c.model || who } : { id: who }; }
+  portraitPath(id, expr) { return `portraits/${id}_${expr || 'normal'}.webp`; }
   // 依次尝试 表情 → normal；都缺则返回 null。结果缓存
-  portrait(id, expr = 'normal') { if (this.book_?.cast?.[id]?.portrait === null && id !== 'cat') return Promise.resolve(null); const k = id + '_' + expr; if (this.pf.has(k)) return this.pf.get(k); const p = new Promise(res => { if (!id) return res(null); const im = new Image(); im.onload = () => res(im.src); im.onerror = () => expr === 'normal' ? res(null) : this.portrait(id, 'normal').then(res); im.src = this.portraitURL(id, expr); }); this.pf.set(k, p); return p; }
+  portrait(id, expr = 'normal') { if (this.book_?.cast?.[id]?.portrait === null && id !== 'cat') return Promise.resolve(null); const k = id + '_' + expr; if (this.pf.has(k)) return this.pf.get(k); const p = new Promise(res => { if (!id) return res(null); const im = new Image(); im.onload = () => res(im.src); im.onerror = () => expr === 'normal' ? res(null) : this.portrait(id, 'normal').then(res); setPic(im, this.portraitPath(id, expr)); }); this.pf.set(k, p); return p; }
   async setPortrait(slot, id, expr, name) { const key = id + '|' + (expr || 'normal') + '|' + name; if (slot._k === key) return; const same = slot._id === id; slot._k = key; slot._id = id; const src = await this.portrait(id, expr); if (slot._k !== key) return; const old = [...slot.children]; const n = src ? h('img', { src, alt: '', draggable: 'false' }) : h('div.glyph', { data: { n: Math.min(4, [...(name || '')].length) } }, [...(name || '？')].slice(0, 4).map(c => h('b', { text: c }))); if (same) n.classList.add('swap'); slot.append(n); if (src) { try { await n.decode(); } catch { } } enter(n); old.forEach(o => { o.classList.add('gone'); setTimeout(() => o.remove(), same ? 260 : 420); }); }
   parse(text) { const out = []; String(text ?? '').split(/(\[\[.+?\]\])/).forEach(s => { const m = /^\[\[(.+?)(?:\|(.+?))?\]\]$/.exec(s); if (m) out.push({ t: m[1], codex: m[2] || Object.keys(this.book_.codex || {}).find(k => k === m[1] || this.book_.codex[k].title === m[1]) || null }); else if (s) out.push({ t: s }); }); return out; }
   async say({ who, name, portrait, text, expr, isPlayer, kind = 'say' }) {

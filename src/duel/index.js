@@ -1,6 +1,6 @@
 // 成诗由返回值 poems 交给引擎存入 state.myPoems；诗眼记在 state.combos
 // 斗诗：startDuel({root,id,game,book,audio,opts}) → {result, poems, combos}
-import { A } from '../engine/asset.js';
+import { setPic } from '../engine/asset.js';
 import './duel.css';
 import { CARDS, MOODS, CATS, POS, COMBOS, ABILITIES, DRUNK_NAME, DuelCore, fillDeck, autoDeck, evalLine } from './rules.js';
 import { OPPONENTS } from './opponents.js';
@@ -65,7 +65,7 @@ class Duel {
     this.cols('him'); this.cols('you'); this.setBar(0);
   }
   loadFace() {
-    this.imgs = {}; for (const x of ['normal', 'smile', 'laugh', 'surprise', 'serious', 'drunk', 'sad']) { const i = new Image(); i.onload = () => { this.imgs[x] = i; this.face.append(i); this.face.querySelector('.sil')?.remove(); if (x === (this.expr || 'normal')) this.setFace(x); else if (!this.face.querySelector('.on')) i.className = 'on'; }; i.src = A(`portraits/${this.opp.portrait}_${x}.webp`); }
+    this.imgs = {}; for (const x of ['normal', 'smile', 'laugh', 'surprise', 'serious', 'drunk', 'sad']) { const i = new Image(); i.onload = () => { this.imgs[x] = i; this.face.append(i); this.face.querySelector('.sil')?.remove(); if (x === (this.expr || 'normal')) this.setFace(x); else if (!this.face.querySelector('.on')) i.className = 'on'; }; setPic(i, `portraits/${this.opp.portrait}_${x}.webp`); }
   }
   setFace(x, ms) { clearTimeout(this.ft); this.expr = x; const i = this.imgs[x] || this.imgs.normal; if (i) for (const k in this.imgs) this.imgs[k].className = this.imgs[k] === i ? 'on' : ''; if (ms) this.ft = setTimeout(() => this.setFace(this.baseFace || 'normal'), ms); }
   react(kind) { this.oppEl.classList.remove('hit', 'cheer'); void this.oppEl.offsetWidth; this.oppEl.classList.add(kind); }

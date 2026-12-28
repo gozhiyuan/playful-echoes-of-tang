@@ -1,4 +1,5 @@
 // 行卷：横向展开的手卷。各栏互不依赖；新栏目在 TABS 里加一行即可。
+import { setPic } from '../engine/asset.js';
 import { h, btn, seal, sleep, enter, leave, CN, trapFocus } from './dom.js';
 import { cardURL, MOODS, CATS } from './cardart.js';
 import { evalExpr } from './expr.js';
@@ -53,8 +54,8 @@ export class Book {
   /** 问诗：挑一句问他。演=替他说的话，史=有据可查的 */
   ask(id) {
     const B = this.B, A = B.ask[id], p = B.poems[id], c = B.cast?.[A.who] || {}, st = this.gallery ? {} : ((this.ui.state.asked ||= {})[id] ||= []), done = new Set(Array.isArray(st) ? st : []), pf = A.face || c.portrait || A.who, ex = (A.ex || '').split(',');
-    const face = h('img', { alt: c.name || '', src: this.ui.portraitURL(pf, 'normal') }), out = h('div.aa', { 'aria-live': 'polite' }, h('p.a0', { text: `《${p.title}》写完了。你有什么要问${c.name || p.author}的？` })); face.onerror = () => face.remove();
-    const say = (i, b) => { const x = A.qa[i]; done.add(i); if (!this.gallery && Array.isArray(st) && !st.includes(i)) st.push(i); b.classList.add('read'); el.querySelectorAll('.aq button').forEach(y => y.classList.toggle('cur', y === b)); face.src = this.ui.portraitURL(pf, ex[i] || 'normal'); out.replaceChildren(h('p.a1', null, seal('演', { color: '#2f5f80', cls: 'tiny' }), h('span', { text: x.a })), x.s ? h('p.a2', null, seal('史', { cls: 'tiny' }), h('span', { text: x.s })) : ''); out.classList.remove('in'); out.offsetWidth; out.classList.add('in'); };
+    const face = setPic(h('img', { alt: c.name || '' }), this.ui.portraitPath(pf, 'normal')), out = h('div.aa', { 'aria-live': 'polite' }, h('p.a0', { text: `《${p.title}》写完了。你有什么要问${c.name || p.author}的？` })); face.onerror = () => face.remove();
+    const say = (i, b) => { const x = A.qa[i]; done.add(i); if (!this.gallery && Array.isArray(st) && !st.includes(i)) st.push(i); b.classList.add('read'); el.querySelectorAll('.aq button').forEach(y => y.classList.toggle('cur', y === b)); setPic(face, this.ui.portraitPath(pf, ex[i] || 'normal')); out.replaceChildren(h('p.a1', null, seal('演', { color: '#2f5f80', cls: 'tiny' }), h('span', { text: x.a })), x.s ? h('p.a2', null, seal('史', { cls: 'tiny' }), h('span', { text: x.s })) : ''); out.classList.remove('in'); out.offsetWidth; out.classList.add('in'); };
     const el = h('div.asking', null, h('div.af', null, face, h('b', { text: c.name || p.author })), h('div.ab', null, h('h3', { text: '问诗 · ' + p.title }), h('div.aq', null, A.qa.map((x, i) => btn('' + (done.has(i) ? 'read' : ''), x.q, e => say(i, e.currentTarget)))), out)); this.over(el);
   }
 

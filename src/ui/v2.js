@@ -1,7 +1,7 @@
 // V2 界面层：长卷章节里的揭、时辰、“他记得”、年代题签、大像。挂在 UI 上，不动 V1 的章节。
 import './ui3.css';
 import { h, btn, enter, leave, sleep, CN, seal } from './dom.js';
-import { A } from '../engine/asset.js';
+
 export function install(UI) {
   const P = UI.prototype;
   P.v2 = function (on) { this.el.classList.toggle('v2', !!on); if (!on) { this.peelEl?.classList.remove('in'); this.hourEl?.classList.remove('in'); this.eraEl?.classList.remove('in'); } };
@@ -26,7 +26,6 @@ export function install(UI) {
   // ---------- 他会记得 ----------
   P.memo = function (who, m) { const e = h('div.memo', { role: 'status' }, h('i'), h('span', { text: `${who}会记得` }), m.short && h('em', { text: m.short })); this.unlockEl.append(e); enter(e); setTimeout(() => leave(e, 900), 3600); return true; };
   // ---------- 大像：长卷章节用插画，没有就退回 V1 的 ----------
-  const url = P.portraitURL; P.portraitURL = function (id, expr) { return this.game?.world?.scroll && !id.startsWith('player') ? A(`art/face/${id}_${expr || 'normal'}.webp`) : url.call(this, id, expr); };
+  const url = P.portraitPath; P.portraitPath = function (id, expr) { return this.game?.world?.scroll ? `art/face/${id}_${expr || 'normal'}.webp` : url.call(this, id, expr); };
   const pt = P.portrait; P.portrait = function (id, expr) { const s = !!this.game?.world?.scroll; if (s !== this._ps) { this._ps = s; this.pf.clear(); } return pt.call(this, id, expr); };
 }
-export { A };

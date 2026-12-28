@@ -1,10 +1,10 @@
 // 夜雨剪春韭：一只手拢住，一只手往下比，松手就剪。留一寸，它还长。
 // 屋里两个人隔着窗纸对名单：问一个名字，剪一把，听一声回话。一个键：按住往下，松开剪断。不会失败。返回 'win' | 'deep'。
-import { A } from '../../../engine/asset.js';
+import { setPic } from '../../../engine/asset.js';
 const clamp = (a, b, x) => Math.max(a, Math.min(b, x)), TAU = Math.PI * 2, R = (n) => { const x = Math.sin(n * 91.7) * 4375.5; return x - Math.floor(x); };
 const ROLL = [['张十二呢？', '走了。前年。'], ['刘四呢？', '在。瘸了一条腿，脾气没瘸。'], ['崔二？', '走了。……他还欠我一把伞。'], ['孟三？', '在，当和尚了。劝人吃素，自己躲着炖肉。'], ['苏大……', '走了。我以为你知道。'], ['何五呢？', '在南边。兴许还在。'], ['卫八呢？', '……在。头发白了。']];
 const DEF = { first: '留一寸。剪到根，它就不长了。', good: '这一把齐。', high: '剪高了。阿娘要说你手松。', deep: '剪到根了……那一丛，明年得歇着。', last: '他不问了。', end: '剪了还长。人怎么不长？' };
-const load = (p) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = A(p); });
+const load = (p) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); setPic(i, p); });
 export default async function jiu(ctx) {
   const g = ctx.game; if (g.fast) return 'win'; const T = { ...DEF, ...Object.fromEntries((g.chapter?.lines?.jiu || []).map((l) => [l.when, l.t])) }, el = document.createElement('div'); el.className = 'v2mode jiu'; el.style.cssText = 'background:#0c1218;color:#ece4cf;text-shadow:0 1px 6px rgba(4,8,10,.95);touch-action:none';
   const P = 'position:absolute;margin:0;text-align:center;letter-spacing:.1em;transition:opacity .6s;opacity:0;';

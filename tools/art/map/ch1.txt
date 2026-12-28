@@ -10,6 +10,12 @@ c1_envoy_wei sheet char/envoy idle,talk,-,- --m 1.74
 c1_envoy_wei sheet char/weizichun -,-,idle,talk --m 1.74
 c1_groom_horse sheet char/groom idle,talk,- --cols 3 --m 1.75
 c1_groom_horse sheet char/horse7 -,-,idle --cols 3 --m 1.75
+pj_m sheet char/player_m idle,walk1,walk2,talk --m 1.74
+pj_f sheet char/player_f idle,walk1,walk2,talk --m 1.66
+pj_mb sheet char/player_m crouch,drink,point,hold --m 1.74
+pj_fb sheet char/player_f crouch,drink,point,hold --m 1.66
+pj_mf face face player_m_normal,player_m_smile,player_m_surprise --cols 3
+pj_ff face face player_f_normal,player_f_smile,player_f_surprise --cols 3
 c1_ly_f1 face face libai_young_normal,libai_young_smile,libai_young_laugh --cols 3
 c1_ly_f2 face face libai_young_sad,libai_young_surprise,libai_young_serious --cols 3
 c1_granny_f face face granny_normal,granny_smile,granny_sad --cols 3

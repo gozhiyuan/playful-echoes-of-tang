@@ -16,6 +16,11 @@ export function grab(p, o) { const k = __MODEL_JSON__ && packOf(p); return k ? u
 async function net(p, { priority = 'auto', tries = 3, signal } = {}) {
   for (let i = 0; ; i++) { try { const r = await fetch(A(p), { priority, signal }); if (r.ok) return r; if (r.status === 404) throw Object.assign(new Error('404 ' + p), { final: 1 }); throw new Error(r.status + ' ' + p); } catch (e) { if (e.final || signal?.aborted || i >= tries - 1) throw e; await nap(500 * 3 ** i); if (navigator.onLine === false) await new Promise((r) => { addEventListener('online', r, { once: true }); setTimeout(r, 8000); }); } }
 }
+const URLS = new Map();
+/** 给 <img> 用的网址（封在包里的先拆出来）；没有这张图时返回 null */
+export const pic = (p) => { if (!(__MODEL_JSON__ && packOf(p))) return Promise.resolve(A(p)); let u = URLS.get(p); if (!u) URLS.set(p, u = grab(p).then((r) => r.blob()).then((b) => URL.createObjectURL(b)).catch(() => null)); return u; };
+/** 把图放进 <img>；没有就当加载失败 */
+export const setPic = (im, p) => { im._p = p; pic(p).then((u) => { if (im._p !== p) return; if (u) im.src = u; else im.onerror?.(); }); return im; };
 export const json = (p) => grab(p).then((r) => r.headers.get('content-type')?.includes('json') ? r.json() : null).catch(() => null);
 /** gzip 过的二进制（模型）。新浏览器用原生解压，不占主线程 */
 export async function gunzip(r) { if (typeof DecompressionStream !== 'undefined') return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); const { gunzipSync } = await import('three/addons/libs/fflate.module.js'); return gunzipSync(new Uint8Array(await r.arrayBuffer())).buffer; }

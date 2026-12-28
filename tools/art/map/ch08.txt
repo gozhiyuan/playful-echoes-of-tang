@@ -3,8 +3,10 @@ c0_desk_night scene studio/desk_night
 c0_desk_dawn scene studio/desk_dawn
 c0_shelf_night scene studio/shelf_night
 c0_shelf_dawn scene studio/shelf_dawn
-c0_pm sheet char/player_m idle,walk1,walk2,talk --m 1.74
-c0_pf sheet char/player_f idle,walk1,walk2,talk --m 1.66
+c0_pm sheet char/player_m_work idle,walk1,walk2,talk --m 1.74
+c0_pf sheet char/player_f_work idle,walk1,walk2,talk --m 1.66
+c8_pmf face face player_m_work_normal,player_m_work_smile,player_m_work_sad --cols 3
+c8_pff face face player_f_work_normal,player_f_work_smile,player_f_work_sad --cols 3
 c8_xz sheet char/xiaozhou idle,talk,walk1,sad --m 1.64
 c0_lift cg cg/c0_lift
 c0_cat cg cg/c0_cat
