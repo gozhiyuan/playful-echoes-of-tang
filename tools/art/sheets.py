@@ -6,8 +6,8 @@ REF='m/'  # 母本所在（相对出图目录的上级）
 J=[]
 # 光写 jacket，模型会画成带扣子、翻领、口袋的近代衣服：唐人的衣服一律改说成交领、系带。羽绒服和今人不动。
 def TANG(t):
-    v='every garment wraps over with its two front edges crossing in a V on the chest, held shut only by the belt';r='every robe has a plain close round collar and falls straight from the shoulders, held by the belt'
-    R='round-collar' in t;V='wrap-over' in t or 'cross-collar' in t or not R
+    v='every garment wraps over with its two front edges crossing in a V on the chest, held shut only by the belt';r='every robe has a flat collarless round neckline like a crew neck, throat bare, no upright collar, closed at the right shoulder with a small cloth knot, held by the belt'
+    R='round neckline' in t;V='wrap-over' in t or 'cross-collar' in t or not R
     return " Every figure wears exactly the same clothes in the same colours. Eighth-century Tang Chinese dress: "+('; '.join(x for x,k in((v,V),(r,R)) if k))+"; smooth plain cloth."
 def tang(t):
     if 'down jacket' in t or 'present-day' in t or 'today' in t:return t
@@ -15,7 +15,10 @@ def tang(t):
     return re.sub(r'\bjacket\b','wrap-over tunic',t)
 def add(g,id,prompt,w,h,seed=1,ref=None,refw=640):
     q=tang(prompt)
+    # 唐代圆领袍没有立领；模型一听 round collar 就画成清末立领
+    q=re.sub(r'\bround-collar\b((?: [a-z-]+){0,3}) robe\b',r'\1 robe with a flat collarless round neckline lying low at the base of the bare throat, closed at the right shoulder,',q).replace('  ',' ')
     if g in ('cast','cast2') and 'present-day' not in q and 'today' not in q and not ref and 'animal' not in q and id!='cat' and 'bare-chested' not in q and 'caftan' not in q:q=q.replace(PLAIN,(TANG(q) if 'the same person drawn' in q else TANG(q).split('.',1)[1]).strip()+' '+PLAIN)
+    if g in('scene','scene2','cg','title') and re.search('thatch|cottage|straw hut|reed hut|tea stall|cellar|dugout|No houses|no houses',q.split('Everything belongs')[0]):q=q.replace('any buildings are plain Tang timber halls with vermilion columns, white plaster walls, very wide calm grey tiled roofs and big wooden brackets','any buildings are humble huts of rough unpainted timber, bamboo and thick straw thatch')
     prompt=q
     if len(sys.argv)<2 or g in sys.argv[1:]:J.append(dict(id=id,prompt=prompt,w=w,h=h,seed=seed,**({'ref':ref,'refw':refw} if ref else {})))
 def sheet(g,id,who,poses,seed=1,ref=None,w=1344,h=768):
