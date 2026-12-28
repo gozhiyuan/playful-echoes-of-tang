@@ -11,12 +11,12 @@ export default { id: 'c6_baidi', async create(S) {
     { a: 0, b: go + 1.2, art: 'baidi/gate_759', from: [.5, .62, 1.12], to: [.5, .5, 1.02], par: .03, mist: .25, v: { from: [.5, .6, 1.1], to: [.52, .5, 1] } },
     { a: go, b: near + .5, art: 'cg/f6_dawn', from: [.5, .7, 1.25], to: [.46, .4, 1.06], par: .035, inn: 1.3, flow: 1, v: { from: [.62, .6, 1.1], to: [.44, .5, 1] } },
     // 千里江陵一日还：长卷越流越快。船往左走，和李白特写的朝向一致（人不能镜像，衣襟会反）
-    { a: near, b: wild + .6, run: true, ...run1, cam: (u, d, p) => [0, p ? 4.7 : 4.1 + .3 * ss(0, d, u), (p ? 10.6 : 7.2) + (p ? .4 : 1.6) * ss(0, d, u)], layers: LY({ boat: { x: v ? 0 : 1.2, y: .55, dx: (u, d) => -.8 * ss(0, d, u) }, fg: (u) => ss(0, 2, u) }) },
+    { a: near, b: wild + .6, run: true, ...run1, cam: (u, d, p) => [0, p ? 4.7 : 3.6 + .2 * ss(0, d, u), (p ? 10.6 : 7.2) + (p ? .4 : 1.6) * ss(0, d, u)], layers: LY({ boat: { x: v ? 0 : 1.2, y: v ? .55 : 1, dx: (u, d) => -.8 * ss(0, d, u) }, fg: (u) => ss(0, 2, u) }) },
     // 两岸猿声啼不住：仰头，崖上一串影子
     { a: wild, b: wild + (blur - wild) * .56, art: 'cg/f6_gibbon', from: [.36, .62, 1.3], to: [.7, .5, 1.12], par: .05, inn: .55, lin: 1, v: { from: [.35, .6, 1.12], to: [.66, .5, 1.02] } },
     { a: wild + (blur - wild) * .5, b: blur + .3, art: 'cg/f6_prow', from: [.62, .5, 1.16], to: [.5, .52, 1.04], par: -.04, inn: .5, v: { from: [.62, .5, 1.06], to: [.52, .5, 1] } },
     // 轻舟已过万重山：山甩成颜色
-    { a: blur, b: open + .9, run: true, ...run2, cam: (u, d, p) => [0, p ? 4.7 : 4.2, (p ? 10.6 : 8.4) - .9 * ss(0, d, u)], layers: LY({ off: .4, boat: { x: v ? 0 : -.3, y: .6 } }) },
+    { a: blur, b: open + .9, run: true, ...run2, cam: (u, d, p) => [0, p ? 4.7 : 3.75, (p ? 10.6 : 8.4) - .9 * ss(0, d, u)], layers: LY({ off: .4, boat: { x: v ? 0 : -.3, y: v ? .6 : 1.05 } }) },
     // 已过
     { a: open, b: D + 1, art: 'cg/c6_wide', from: [.5, .5, 1.26], to: [.5, .52, 1.0], par: .022, inn: 1.5, flow: 1, v: { from: [.5, .5, 1.12], to: [.5, .5, 1] } },
   ]);
