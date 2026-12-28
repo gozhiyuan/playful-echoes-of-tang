@@ -1,6 +1,6 @@
 // 拉纤（逆水）：绳子绷紧的那一下使劲。你越拉越熟，山还是那座山——三朝三暮，黄牛如故。
 import { Run } from '../../../engine/scroll/run.js';
-import { A } from '../../../engine/asset.js';
+import { pic } from '../../../engine/asset.js';
 import { Illus } from '../../../engine/scroll/illus.js';
 const clamp = (a, b, x) => Math.max(a, Math.min(b, x));
 const SKY = [['#fff0e2', 1, 1], ['#ffffff', 1.02, 1.04], ['#ffd3ae', 1, .94], ['#8297c4', .7, .66]];
@@ -21,6 +21,6 @@ export default async function haul(ctx) {
     const ys = .72 + 1.24, sag = .55 * (1 - tight); for (let i = 0; i < N; i++) { const k = i / (N - 1), x = -9.5 + (X[2] + .15 + 9.5) * k, y = ys - (1 - Math.min(1, k * 1.25)) * 1.5 - Math.sin(Math.PI * Math.min(1, k * 1.5)) * sag * .8 + Math.sin(S.t * 30 + i) * .006 * tight; P.set([x, y + .022, 0, x, y - .022, 0], i * 6); } geo.attributes.position.needsUpdate = true;
     // 一天的光：六下好的算一天
     const D = clamp(0, 3, S.n / NEED), f = (S.day + clamp(0, 1, (S.n - S.day * NEED) / NEED)) , u = (f % 1) * 3, i = Math.min(2, Math.floor(u)), k = u - i, A = SKY[i], B = SKY[i + 1], C = R.C, c1 = new w.THREE.Color().setStyle(A[0], ''), c2 = new w.THREE.Color().setStyle(B[0], ''); C.uTint.value.lerp(c1.lerp(c2, k), Math.min(1, dt * 1.5)); C.uSat.value += (A[1] + (B[1] - A[1]) * k - C.uSat.value) * Math.min(1, dt * 1.5); C.uEx.value += (A[2] + (B[2] - A[2]) * k - C.uEx.value) * Math.min(1, dt * 1.5);
-    if (S.n >= S.day * NEED + 3 && S.saidF < S.day * 2 + 1) { S.saidF = S.day * 2 + 1; if (!LN.length) say(SAY.noon[S.day]); } if (S.n >= (S.day + 1) * NEED) { cue('dusk' + (S.day + 1)); if (!LN.length) say(SAY.dusk[S.day]); face.style.backgroundImage = `url(${A(`art/face/libai_haul${S.day + 1}.webp`)})`; face.classList.remove('in'); face.offsetWidth; face.classList.add('in'); S.saidF = S.day * 2 + 2; S.day++; if (S.day >= 3) { S.done = true; S.day = 2; S.n = 17.99; setTimeout(resolve, 5600); } else { S.t = -3.6; setTimeout(() => day(S.day), 2900); } }
+    if (S.n >= S.day * NEED + 3 && S.saidF < S.day * 2 + 1) { S.saidF = S.day * 2 + 1; if (!LN.length) say(SAY.noon[S.day]); } if (S.n >= (S.day + 1) * NEED) { cue('dusk' + (S.day + 1)); if (!LN.length) say(SAY.dusk[S.day]); pic(`art/face/libai_haul${S.day + 1}.webp`).then((u) => u && (face.style.backgroundImage = `url(${u})`)); face.classList.remove('in'); face.offsetWidth; face.classList.add('in'); S.saidF = S.day * 2 + 2; S.day++; if (S.day >= 3) { S.done = true; S.day = 2; S.n = 17.99; setTimeout(resolve, 5600); } else { S.t = -3.6; setTimeout(() => day(S.day), 2900); } }
   }; const off = ctx.tick(tick); if (g.fast) resolve(); await over; off(); removeEventListener('keydown', key); await g.fade('paper', 900); w.run = null; if (g.audio.v2) g.audio.v2.mode = null; for (const a of crew) a.dispose(); R.dispose(); geo.dispose(); el.remove(); g.ui.hud(true); g.state.flags.haul_good = S.good; g.fade('clear', 900); return 'win';
 }
