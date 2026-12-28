@@ -1,0 +1,1220 @@
+// 第二章 长安（V2 长卷 changan）—— 天宝二年上元夜（743），揭开是至德二载春（757）
+// 默认层 743。这回底下那层是“后来”：在 743 留下的，揭开就看得见它老了十四年。757 层只有痕迹，没有熟人（ch5 才见面）。
+// 进度：c2_lesson（教过字）c2_free（能揭了）c2_meet（见着李白）c2_drank c2_danced c2_poem_done c2_leaving
+// 时辰 4 个。按剩下的时辰换人：贺知章 3–4｜杜甫 2–4｜王维晁衡 1–3｜李白 0–2（之前院子空着）
+// 四样“留”：xiaoman_word('人'|'月'|'家') cellar('deep'|'none') buried_lamp dufu_early('cake'|'poem'|'shy')
+// 沿用 V1 给后章读的：silence('asked'|'mediated') my_verse c2_duel c2_hz_win c2_promise c2_shadow；新增 c2_warn（劝胡姬早走）c2_hung
+
+## ch2_start
+@peel off
+@time dusk
+@music changan
+@cg c2_lamps pull 5600
+: 满街的灯。我掉在人堆里，先挨了一脚。
+卖糖的: 眼睛呢！看灯也得看人！
+@cg none
+@cam start wide
+: 灯楼二十丈高，点了[[五万盏|a_denglou]]。人挤得脚不沾地，我是让人抬着往前走的。
+@image denghuo
+@prop ph at me/R model=phone
+@cam me near
+@act me think 1.8 &
+> 手机，百分之三十八。天宝二年，正月十五。
+> 上回见他，他二十五岁，刚下庐山。照我的日子，那是昨天。
+@prop ph off
+: 每年就这三夜，[[满城不关坊门|a_shangyuan]]。他就在这城里，不知道在哪张桌子底下。
+@cam stall near
+老儒: “大下大平”！诸位来看，这灯上写的是“大下大平”！
+: 围着的人都笑。
+@cam free
+@novel 我落在长安最挤的一条街上，正月十五，鼻子前头是别人的后脑勺，脚背上是别人的脚。踩我的是个卖糖的，踩完回头骂我，骂得字正腔圆。我站在灯底下，忽然很高兴。我修过那么多写长安的书，没有一本提过，长安是有味道的：灯油，羊肉，汗，还有一点焦了的头发。
+
+// ───────── 一、大下大平 ─────────
+
+## ch2_xiaoman
+@if !flag.c2_lesson
+  -> ch2_lesson
+@elif flag.c2_leaving
+  -> ch2_bye
+@else
+  -> ch2_xm_roam
+@end
+
+## ch2_lesson
+@goto me stall_me
+@cam xiaoman mid
+: 灯摊后头站着个小姑娘，十岁上下，下巴抬得比灯还高。
+小满: 能照亮就行。你念那么多书，念出来的亮，照得见路吗？
+老儒: 你、你这小童……
+小满: 不买别挡灯。
+: 人散了。她把那盏灯转了半圈，有字的一面朝里。
+@face xiaoman me
+小满: 你也来笑的？笑一回，两文。
+? 挺好的，什么都大。
+  @heart qi 1
+  小满|smile: ……你这人会说话。可惜会说话的都没钱。
+? 就少了两笔。我会补。
+  @heart jing 1
+  小满: 补一笔多少钱？
+  我: 不要钱。
+  小满: 不要钱的最贵。阿翁说的。
+? 这盏我买了。就要写错的。
+  @heart qing 1
+  小满|surprise: 你有钱吗？
+  : 我摸遍全身，摸出半包纸巾。
+  小满: 就知道。
+@act me point 1.6 at=pole &
+@sfx brush
+: 我借她的笔。一个“大”上加一横，一个“大”底下点一点。
+: 天下太平。
+@cam xiaoman near
+: 她凑过去，鼻尖都要碰到墨了。
+小满: 就这么两下，它就不可笑了？
+我: 就这么两下。
+小满: 你再教我一个。就一个。我不认得，你挑。
+> 我教过实习生，没教过这个。
+@cg c2_word push 9000
+? 人
+  @set xiaoman_word '人'
+  @heart hao 1
+  小满: 就两笔？你糊弄我。
+  我: 两笔最难。少一笔就倒了，得互相撑着。
+  : 她写了一个，倒了。又写一个，站住了。
+  小满: ……它长得像在走路。
+? 月
+  @set xiaoman_word '月'
+  @heart qi 1
+  : 我指指天上。她抬头看看，又低头看看。
+  小满: 不像。天上那个是圆的。
+  我: 它有时候不圆。
+  小满: 那行。月亮不要钱，这个字值。
+? 家
+  @set xiaoman_word '家'
+  @heart qing 1
+  小满: 这么多笔？
+  我: 上头是屋顶。
+  小满: 底下呢？
+  我: ……一头猪。
+  : 她没笑，数了数笔画。
+  小满: 我没有。先学着吧，万一呢。
+: 她握笔像握锤子。写到最后一笔，咬着牙往下按。
+我: 不用那么使劲。
+小满: 不按住，它跑了怎么办？
+@cg none
+@cam xiaoman~me mid
+小满: 你叫什么？
+我: 贾淳。
+> 说完自己愣了一下。顺嘴了。
+小满: 我叫小满。阿翁起的，说小满就够了，别大满，满了就要洒。
+@memo xiaoman c2_word
+小满: 招牌你也写一个。就写“灯”，写大点。
+@sfx brush
+@goto me pole d=.8
+: 火字边，加一个丁。挂上去，那位老先生又踱了回来。
+老儒: “灯”字怎么瘦成这样？[[俗字|a_jianti]]！误人子弟！
+小满: 我师父就这么写的。
+我: 谁是你师父？
+小满: 你啊。教了四个字了。
+@prop fee at xiaoman/R model=lamp
+@act xiaoman give 1.4 at=me &
+@prop fee to me/R 300 arc=.03
+@item xiaodeng 1
+小满: 给，学费。不是送的。
+: 一盏小纸灯，上头一个字，“{word}”。墨还没干。
+@prop fee off
+@set c2_lesson
+@bond xiaoman 3
+@quote 小满: 不按住，它跑了怎么办？
+@novel 我教过不少实习生，最笨的一个把浆糊刷在了自己袖子上。没有一个像她这样，把笔当锤子使，写到末一笔，连眉毛都在用力。我说不用那么使劲，她说不按住，它跑了怎么办。我当时觉得好笑。后来我见过那一笔很多回，每一回都按得那么重。
+-> ch2_edge
+
+// ───────── 二、起翘 ─────────
+
+## ch2_edge
+@goto me pole d=.6
+@cam pole near
+: 她踮着脚挂灯。我替她扶住竹竿。
+: 指甲底下，有什么翘起来一线。
+> 起翘。又是两层。庐山那回，我没敢碰。
+? 先按回去。
+  @heart jing 1
+  : 按平了。一松手，又翘起来。
+? 用指甲挑一点。
+  @heart qi 1
+  > 就看一眼。看一眼不算动手。
+@era 757
+@music none
+@cg c2_ruin still 9000
+@wait 1200
+: 声音没了。
+: 竹竿还在我手里，旧了，裂了。灯没有了，剩一个竹圈。
+: 街上一个人也没有。草从石板缝里长出来，长过了我的腰。
+@wait 1200
+: 灯楼烧得只剩架子。架子上停着乌鸦，坐得很满。
+@cg none
+@cam pole near
+: 竹圈上拿刀刻了一个字，“{word}”。末一笔按得很重，收不住，划到了圈子外头。
+> 她还在写。
+@cam me near
+> 上回揭开，底下是从前。这回底下，是后来。
+> 至德二载。我背过这个年号。十四年以后。
+@wait 900
+小满: 师父？
+@era 743
+@music changan
+: 灯火声一下子灌进耳朵里，热的。
+@cam xiaoman~me near
+小满: 你手怎么这么凉？
+? 没事。灯歪了没有？
+  @heart jing 1
+  小满: 没歪。你扶得太紧了，竿子都弯了。
+? 小满，你往后想住在哪儿？
+  @heart qing 1
+  小满: 住这儿啊。长安。还有比长安好的地方？
+  : 她等我答。我没有答上来。
+? 你怕黑吗？
+  @heart qing 1
+  小满: 谁怕黑了。
+  : 她把手边那盏灯的芯子，往上拨了一点。
+@bond xiaoman 1
+: 远处敲了一下更。
+小满: 天亮收灯，还有四个时辰。你找的那个写诗的，叫什么？
+我: 李白。
+小满: 他啊。宫里叫去了，不到后半夜不出来。住东头，花多的那个院子。
+小满: 你先逛。长安这么大，四个时辰，你逛得完？
+> 逛不完。一条街也逛不完。
+@set c2_free
+@peel on
+@cam free
+@novel 我只掀开了一线。底下是同一根竹竿，同一条街，草长到我腰这么高。那地方没有声音，连风都是一阵一阵试着吹的。我数过日子，十四年。然后有个小孩在上头喊师父，我就回来了，灯火热烘烘地扑了我一脸。她问我手怎么这么凉。我以为我是个修书的，见过的破损多了。可我见过的破损，都已经破完了。
+
+// 头一回自己揭了又回来
+## ch2_see
+@set c2_seen
+@if flag.buried_lamp || flag.cellar=='deep' || flag.c2_warn
+  : 灯还亮着，人还挤着。没有人知道我刚从哪儿回来。
+@else
+  : 一街的灯。我站了一会儿，等眼睛信了。
+@end
+
+// ───────── 三、灯市 ─────────
+
+## ch2_xm_roam
+@cam xiaoman mid
+@if hour<1
+  小满: 你找的那个人回来了。我听见他唱歌，从东头一直唱到东头。
+@elif flag.cellar=='deep'
+  小满: 我胳膊抬不起来了。灯都是拿下巴挂的。
+@elif flag.c2_x1
+  小满: 灯，八文！不还价！……你又不买，站边上点，挡亮。
+@else
+  @set c2_x1
+  : 她肚子响了一声。
+  小满: 是灯响。
+@end
+? 给你，胡饼。 {if item.hubing}
+  @prop bg at me/R model=cake
+  @act me give 1.4 at=xiaoman &
+  @prop bg to xiaoman/R 300 arc=.04
+  小满: 我不饿。
+  我: 卖剩的。再不吃就扔了。
+  小满: 那不能扔。
+  : 她掰成两半，大的那半用纸包了，塞进怀里。
+  小满: 明天的。
+  @prop bg off
+  @item hubing -1
+  @bond xiaoman 2
+? 帮你把灯挂到灯楼上去。 {if !flag.c2_hung}
+  -> ch2_hang
+? 你家在哪儿？ {if !flag.c2_home}
+  @set c2_home
+  小满: 那块石板底下。从前是七娘酒肆藏酒的，她嫌浅，不要了。
+  小满: 冬天暖和。就是矮，一坐起来就碰头。
+  我: 挖深点呢？
+  小满: 那得问七娘。窖是她的。
+  @know c2_home
+? 石板底下，夜里冷不冷？ {if flag.c2_home}
+  小满: 不冷。灯点着就不冷。……卖剩的才点。
+? 要是有一天，满城一盏灯都没有呢？ {if !flag.buried_lamp && hour>0}
+  小满: 那我的灯就能卖十文了。
+  @cam xiaoman near
+  : 她笑完，看了看我的脸，不笑了。
+  小满: ……会吗？
+  -> ch2_bury_ask
+? 你忙。
+  小满: 师父，前头有人打架，你走右边。
+@cam free
+
+## ch2_hang
+@set c2_hung
+@goto me lantern d=1
+@goto xiaoman lantern+-.8,0,0
+@cam lantern low
+: 灯楼最底下一圈，左边数，头两个钩子都有主了。
+: 我把她抱起来。她把自己那盏挂在第三个，拿一根红绳缠了三道。
+小满: 五万盏，就我这盏戳了个洞。昨天猫戳的。
+我: 那正好认。
+小满: 你说，皇帝看得见吗？
+? 看得见。
+  @heart qing 1
+  小满: 你骗人。……你再骗一句。
+? 他看不清是谁的。
+  @heart jing 1
+  小满: 不要紧。我看得清。
+@road c2_hung
+@bond xiaoman 2
+@goto xiaoman stall
+@cam free
+@novel 灯楼上有五万盏灯，皇家的，王府的，拿金箔剪的，拿琉璃吹的。最底下一圈，左边数第三个，是一盏戳了个洞的纸灯，上头一个字，末一笔按得很重。她要我把她抱高一点。她比看上去还轻。
+
+## ch2_bury_ask
+? 埋一盏。留到那时候点。（一个时辰）
+  @hour
+  @goto me pole+.7,0,.3
+  @goto xiaoman pole+1.5,0,.1
+  @cam me side
+  小满: 埋灯？灯埋了还怎么卖？
+  : 说归说，她已经把油罐子抱过来了。
+  : 灯芯拿蜡封了，油拿鱼胶封了，外头裹三层油纸，再套一只瓦罐。
+  > 防潮，防虫，避光。这个我真会。
+  @act me crouch 2.4
+  @sfx dig
+  小满: 埋深点。浅的，狗会刨。
+  小满: 上头摆三颗石子。我怕忘了。
+  @set buried_lamp
+  @set c2_fresh
+  @road c2_buried
+  @memo xiaoman c2_lamp
+  @bond xiaoman 3
+  小满: 师父，你别是知道什么吧？
+  ? 我就是怕黑。
+    @heart qi 1
+    小满|smile: 我就说！我看你就像！
+  ? 什么也不说，把土踩平。
+    @heart jing 1
+    : 她也不问了，跟着我踩。一大一小，两排脚印。
+  @novel 我们在竹竿底下埋了一盏灯。灯芯封蜡，油罐封胶，油纸裹三层，这一套是我吃饭的手艺，头一回拿来对付十四年以后。她在上头摆了三颗石子，摆完退后两步，说这样我就忘不了了。她十岁，觉得忘记是最大的麻烦。
+? 不会的。
+  @heart qing 1
+  小满: 我就说嘛。
+  : 她转身接着吆喝，声音比刚才大了一点。
+@cam free
+
+## ch2_slab
+@if flag.cellar=='deep'
+  : 石板底下一股新土味。她在板上用炭写了个“{word}”。
+@else
+  : 一块石板，边上用炭画了盏灯。底下是小满住的地方。
+@end
+? 下去看看。
+  @fade black 500
+  @panel cellar
+  @player cl_in
+  @fade clear 600
+  @if !flag.c2_cell
+    @set c2_cell
+    @cam cl_x wide
+    : 原先是藏酒的。一张草铺，半截蜡烛，一只豁口碗。
+    : 我直不起腰。墙是干的，土色很好。
+    > 三尺。再往里挖三尺，就能站直一个大人。
+  @end
+  @cam free
+? 盖好，走吧。
+  : 我把石板照原样盖好，缝对着缝。
+
+## ch2_cell_up
+@fade black 500
+@player slab_x
+@fade clear 600
+@cam free
+
+## ch2_cell_dig
+@if flag.cellar=='deep'
+  : 里头那一间能站直了。陈米码在墙根，八袋。
+@elif !flag.c2_permit
+  : 土很好挖。可这窖有主。
+  > 得先问问酒肆的七娘。
+@elif hour<1
+  : 挖不动了。天快亮了。
+@else
+  ? 往里挖三尺。（一个时辰）
+    @hour
+    @set cellar deep
+    @set c2_fresh
+    @road c2_deep
+    @show xiaoman
+    @warp xiaoman cl_k1
+    @goto me cl_d now face=cl_deep
+    @act me crouch 2.4 &
+    @sfx dig
+    : 我挖，小满拿灯笼的竹圈往外滚土。
+    小满: 你会修书，怎么还会挖土？
+    我: 挖墓的跟我们一个楼。
+    : 她想了想，离我远了一点。
+    @act me crouch 2.4
+    @sfx dig
+    : 七娘的伙计把陈米一袋一袋放下来。八袋。
+    小满: 这么多！我一个人，得吃到……
+    : 她数不出来了。我数出来了，没有说。
+    @if flag.c2_seen
+      > 要是有十几个人呢。要是都是孩子呢。
+    @end
+    小满|smile: 师父你看，我站直了！碰不着头！
+    @memo xiaoman c2_dig
+    @bond xiaoman 3
+    @warp xiaoman stall
+    @novel 我把那间地窖往里挖深了三尺。她在里头站直了，伸手够了够顶，够不着，高兴得转了一圈。八袋陈米码在墙根，她数到吃不完就不数了。我接着往下数，数到十四年以后。那笔账我算了三遍，希望它是错的。
+  ? 先不挖。
+    : 我把草铺往里挪了挪，离风口远一点。
+@end
+@cam free
+
+// ───────── 四、胡姬酒肆 ─────────
+
+## ch2_huji
+@cam huji mid
+@if !flag.c2_hu1
+  @set c2_hu1
+  胡姬: 别跟我说话，我还在转呢。
+  : 她扶着柜台站了一会儿，眼睛才停下来。
+  我: 不晕吗？
+  胡姬: 晕。可是不能叫人看出来。
+  @image huxuan
+  胡姬: 叫我米七娘。[[米国|d_miguo]]来的。
+  我: 美国？
+  胡姬: 米国！康国往南。你们长安人，耳朵都白长了。
+@elif hour<3 && !flag.c2_duel && !flag.c2_hzmiss
+  @set c2_hzmiss
+  胡姬: 你来晚了。贺监坐了半宿，押下这个，自己走回去的。
+  : 柜台上一只小金龟，背上有个牙印。
+  @image jingui
+  我: 谁咬的？
+  胡姬: 我。金的银的，都得咬过才算。
+@elif flag.c2_warn
+  胡姬: 十二年，我记着呢。你说话不像骗钱的，像欠钱的。
+@else
+  胡姬: 喝什么？
+  我: 我没钱。
+  胡姬: 今晚怎么净是你们这样的。白水在那边，自己倒。
+@end
+? 灯市那个地窖，能让人挖深点吗？ {if !flag.c2_permit}
+  @set c2_permit
+  胡姬: 卖灯那丫头住的？她给过我钱，我没要。她又塞回门缝里。
+  胡姬: 挖。挖深了，我的陈米也搁进去，正没地方放。
+  我: 那是她的地方了。
+  胡姬|smile: 米又不占铺。让她替我看着，看到生虫，就算她的。
+? 十二年以后，别在长安。 {if flag.c2_seen && !flag.c2_warn}
+  @set c2_warn
+  @set c2_fresh
+  @road c2_warn
+  @memo huji c2_warn
+  @cam huji near
+  胡姬: 十二年以后我四十六。你管我在哪儿。
+  我: 冬天以前走。往西。
+  : 她拿布擦柜台，擦的是同一块地方。
+  胡姬: 我来的时候，路上走了两年。……往西，倒是认得。
+  @heart qing 1
+? 再转一回吧。
+  @goto huji stage
+  @cam stage wide
+  @act huji cheer 3
+  : 鼓一响，满街的灯都围着她跑。她脚底下，就踩着那么一小块地方。
+  @goto huji huji
+  胡姬: 看的人多，给的人少。你喊两声好也行。
+? 喝口白水，走。
+  胡姬: 碗放那儿。
+@cam free
+
+## ch2_he
+@if flag.c2_duel
+  贺知章: 快去吧。酒凉了不要紧，人别凉了。
+@else
+  -> ch2_he_meet
+@end
+
+## ch2_he_meet
+@cam hezhizhang mid
+贺知章: 年轻人！来得正好。带钱了没有？
+我: 没有。
+贺知章|laugh: 好，同道中人。坐！
+? 坐下，陪他喝。（一个时辰）
+  -> ch2_he_sit
+? 我找人，改天。
+  贺知章: 改天？我八十五了，你跟我说改天。
+  @cam free
+
+## ch2_he_sit
+@hour
+@goto me seat face=hezhizhang
+@pose player sit
+@cam hezhizhang~me mid
+胡姬: 贺监，三坛了。上回的也没结。
+贺知章: 我堂堂秘书监，还能赖你的账？
+胡姬: 上回您也是这么说的。
+@cg c2_turtle push 9000
+: 他低头解了半天腰带，解下一只小[[金龟|a_jingui]]，拍在桌上。
+贺知章: 押这个！
+: 胡姬拿起来，先咬了一口。
+胡姬: ……这我找不开。
+贺知章: 谁叫你找了？拿酒来！
+@image jingui
+@cg none
+@cam hezhizhang near
+贺知章: 我等李白。叫宫里喊去了，写牡丹。正月里写牡丹！
+贺知章: 我头一回见他，看了他半篇诗，手抖。我说你是天上犯了事，[[谪下来的|a_zhexian]]。
+贺知章|smile: 他点点头，说有可能。
+贺知章: 干等没意思。你来一句，我接一句。接不上，我把胡子押给你。
+? 拔剑惊星落。
+  @set my_verse 拔剑惊星落
+  @heart hao 1
+  贺知章|laugh: 开坛放月来！……哎哟，谁把月亮放我碗里了。
+? 有影陪人醉。
+  @set my_verse 有影陪人醉
+  @heart jing 1
+  贺知章|laugh: 无钱遣酒来！这句是写我的，不许外传！
+? 踏雪寻灯去。
+  @set my_verse 踏雪寻灯去
+  @heart qing 1
+  贺知章|laugh: 呼童扫月来！扫一簸箕，给李白送去！
+@set c2_duel
+@set c2_hz_win
+贺知章: 你这一句留下。七娘，拿笔，我写墙上！
+我: 写谁的名字？
+贺知章: 就写“小友”。没名字的句子，人人当是自己写的。
+@memo hezhizhang c2_verse
+@road c2_he
+: 他写完，酒劲上来，声音低了下去。
+贺知章: 我是四明人。出来的时候头发是黑的，话是土的。
+贺知章: 如今头发白了，话还是土的。
+? 想回去吗？
+  @set c2_hz_home
+  贺知章: 想啊。就怕[[村口的小孩问我|d_huixiang]]，老头儿，你找谁？
+  我: 他不认得您。
+  贺知章: 不认得才好。不认得，我就能从头再给他讲一遍。
+  @heart qing 1
+  @cine x_huixiang
+  @poem huixiang
+  @road c2_huixiang
+? 给他添上酒。
+  贺知章: 别老盯着我。我还没走呢。
+  @heart jing 1
+@prop gj at hezhizhang/R model=gourd
+@act hezhizhang give 1.4 at=me &
+@prop gj to me/R 300 arc=.04
+贺知章: 我撑不住了。这壶你替我带给他，东头，花多的院子。
+贺知章: 跟他说，这是拿乌龟换的，喝慢点。
+@prop gj off
+@set c2_jug
+@pose player idle
+@cam free
+@novel 贺知章八十五岁，没有带钱，解下一只金龟押在柜上。胡姬咬了一口，说找不开。后来李白把这件事记了一辈子，写进诗里，写的时候他已经不在了。我那天坐在旁边，只觉得这个老头吵得很，胡子上沾着芝麻。他把一壶酒交给我，叮嘱了三遍要喝慢点。我后来想，他大概是在说别的。
+
+// ───────── 五、旅店 · 榜墙 ─────────
+
+## ch2_shi
+@cam shisheng mid
+@if !flag.c2_shi1
+  @set c2_shi1
+  石生: [[胡饼|a_hubing]]！刚出炉的胡饼！
+  : 摊主四十来岁，左边眉毛断了一截。
+  @if flag.granny_letter
+    : 炉子上头端端正正贴着一张发黄的包茶纸。
+    > 我的字。照我的日子，墨才干了几天。
+    @if flag.granny_letter=='said'
+      石生: 我娘的信。屋顶，鸡，被子。先生念完说，就这些？
+      石生: 我说，就这些。我蹲在炉子后头哭了一下午，饼糊了两炉。
+    @elif flag.granny_letter=='added'
+      石生: 我娘的信。末了三个字，“想你了”。她打死也不会说这种话。
+      石生: 准是写信的人替她说的。我得谢谢那个人。
+    @else
+      石生: 我娘的信。“门没闩。”先生问我，这句什么意思。
+      石生: 我说您别管了。我当天就收拾了包袱。
+    @end
+  @else
+    石生: 我是庐山人。我娘在那儿开茶寮，放姜，放盐，放葱。
+    > 我喝过。我没有说好喝。
+  @end
+@end
+@if !item.hubing
+  石生: 来一个？看你站了半天了。拿着，不要钱，灯节。
+  @item hubing 1
+@else
+  石生: 趁热。凉了能打狗。
+@end
+@cam free
+
+## ch2_dufu
+@if flag.dufu_early=='cake'
+  杜甫: 芝麻我也吃了。不敢瞒兄台。
+@elif flag.dufu_early=='poem'
+  杜甫: 我又想了想，那句“凌绝顶”，兄台真听小孩背过？
+@else
+  -> ch2_du_meet
+@end
+
+## ch2_wallb
+@if flag.dufu_early || hour<2
+  : 去年的榜，雨水淋过，名字糊成一片。没中的人，倒是一个也没糊。
+  @image jiubang
+@else
+  -> ch2_du_meet
+@end
+
+## ch2_du_meet
+@goto me wall_me
+@cam wallb wide
+: 街边一堵[[贴榜的墙|c2_bang]]。去年的榜还在，雨淋得字都化了。
+: 有个瘦高的年轻人站在底下，一个名字一个名字地看。看得很慢。
+@image jiubang
+> 三十出头。衣裳洗得发白，领口扣得很严。
+@cam me near
+> 我认得他。画像上他从来没有这么年轻过。
+? 走过去，分他半张胡饼。（一个时辰） {if item.hubing}
+  -> ch2_du_cake
+? 走过去，念一句他的诗。（一个时辰）
+  -> ch2_du_poem
+? 站远一点。看一会儿就好。
+  @set dufu_early shy
+  @road c2_du
+  @memo dufu c2_shy
+  @heart jing 1
+  : 我站在卖灯的后头。他看完最后一行，往后退一步，朝那堵墙点了点头。
+  : 临走他往我这边看了一眼。没看脸，看的是鞋。
+  > 等他认得我，还要一年半。我不急。
+  @hide dufu
+  @cam free
+
+## ch2_du_cake
+@hour
+@cg c2_dufu push 8000
+@prop bg at me/R model=cake
+: 我把饼掰开。他看看饼，又看看我，往两边看了看有没有别人。
+杜甫: 兄台认得我？
+我: 不认得。买多了。
+杜甫: ……那我替兄台吃半个。
+@prop bg off
+@item hubing -1
+@cg none
+@cam dufu~me mid
+: 他吃得很仔细，手在底下接着芝麻。
+我: 上头有你的名字吗？
+杜甫: 没有。七年前也没有。
+杜甫: 我来看看，它改主意了没有。
+@call ch2_du_mid
+@set dufu_early cake
+@memo dufu c2_cake
+@bond dufu 4
+-> ch2_du_end
+
+## ch2_du_poem
+@hour
+@cg c2_dufu push 8000
+我: 会当凌绝顶，一览众山小。
+: 他一下子转过身来，脸都红了。
+杜甫|surprise: 这首我只抄给过两个人看！
+我: 我听小孩背的。
+杜甫: 哪家的小孩？
+我: 很多家的。
+@cg none
+@cam dufu~me mid
+: 他认真想了一会儿。
+杜甫: 那准是抄串了。不是我的。
+我: 是你的。
+杜甫|smile: 兄台这么说，我今晚就不看榜了。
+@call ch2_du_mid
+@set dufu_early poem
+@memo dufu c2_poem
+@bond dufu 4
+-> ch2_du_end
+
+## ch2_du_mid
+: 他手里一个小本子，翻开着。上头记的是灯：谁家的，几盏，灭了几盏。
+我: 记这个做什么？
+杜甫: 明天就收了。总得有人记得挂过。
+@if flag.c2_seen
+  > 这条街往后没有灯的时候，他也在记。那时候记的是人。
+@end
+? 你会写出来的。
+  @heart qing 1
+  杜甫: 家父也这么说。他说的时候，眼睛看着别处。
+? 长安没那么好。
+  @heart hao 1
+  杜甫: 我知道。我就是想让它亲口跟我说。
+
+## ch2_du_end
+杜甫: 在下杜二。明早就回[[洛阳|c2_luoyang]]了，家里有老人。
+我: 贾淳。
+杜甫: 贾兄。灯底下看路，容易看不见坎。慢走。
+: 他走出去几步，又回来，把墙上一片要掉的榜纸按平了。
+@road c2_du
+@hide dufu
+@cam free
+@novel 我在一堵榜墙底下提前遇见了杜甫。史书上没有这一晚，他那几年多半在洛阳。他三十二岁，瘦，领口扣得很严，来看一张没有自己名字的榜，看它改主意了没有。走的时候，他把一片快掉下来的榜纸按平了。那上头也没有他。
+
+// ───────── 六、菩提寺 ─────────
+
+## ch2_ww
+@if flag.silence
+  王维: 墙那边还没有人。不急。
+  @if !flag.c2_moon
+    -> ch2_chao
+  @end
+@else
+  -> ch2_ww_meet
+@end
+
+## ch2_ww_meet
+@cam ww wide
+: [[菩提寺|c2_puti]]的廊下，一个穿素袍的人在弹琴。旁边那位没有看他，在看月亮。
+晁衡: 来，坐。他弹琴的时候，不许说好。
+? 坐下来听。（一个时辰）
+  -> ch2_ww_sit
+? 站一会儿就走。
+  : 琴声低下去，正好让过外头一阵锣鼓。锣鼓过了，它又起来。
+  @cam free
+
+## ch2_ww_sit
+@hour
+@goto me ww_me face=wangwei
+@pose player sit
+@cam wangwei near
+: 墙外是五万盏灯。墙里头，他把最低那根弦松了半圈。
+王维: 您的手，是修东西的手。
+我: 您怎么知道？
+王维: 进门先看墙上哪里裂了。
+: 他弹到一半，停了。手还悬着。
+我: 后头呢？
+王维: 后头得有人接。
+@cam wangwei~chaoheng mid
+晁衡|smile: 墙那边住着个会吹笛子的。他弹半支，弹了一个月了，人家在宫里，听不见。
+我: 墙那边是李白。
+@cam wangwei near
+@wait 900
+王维: 听过这个名字。
+@set silence asked
+@codex a_silence
+> 同一年生，同在一座城，朋友都是同一拨。[[谁也不提谁|a_tongsui]]。
+? 我去叫他接。
+  @set c2_half
+  @heart hao 1
+  王维: 不必说是谁弹的。
+  王维: 说墙这边有半支，就行了。
+? 您自己怎么不去？
+  @set c2_half
+  @heart jing 1
+  王维: 灯挂得太近，两盏都看不清。
+  晁衡: 他的意思是，劳驾你去。
+? 不问了。
+  @heart jing 1
+  王维: 多谢。
+@image qiangqin
+@memo wangwei c2_half
+@bond wangwei 3
+我: 我叫贾淳。
+王维: 贾君。辋川秋天好。人少。
+@pose player idle
+@cam free
+
+## ch2_chao
+@set c2_moon
+@cam chaoheng near
+我: 您在看什么？
+晁衡: 灯是长安的。月亮，我家那边也有。
+晁衡: 来了二十六年。[[三笠山|d_sanli]]上那一个，这会儿也该升起来了。
+? 想回去吗？
+  @heart qing 1
+  晁衡: 想。每年都想，每年都有事。
+? 两边都看得见它。
+  @heart jing 1
+  晁衡: 是啊。它不用选。
+@road c2_moon
+@bond wangwei 1
+@cam free
+
+## ch2_qin
+@if hour>3
+  : 琴在案上，人还没来。扫地的说，王补阙在宫里当值。
+@else
+  : 人散了。琴案上落着一瓣花，谁也没拂。
+@end
+
+## ch2_peony
+@cam peony near
+: 正月里开着一丛[[牡丹|a_mudan]]。拿炭火哄开的，花瓣边都焦了。
+@image mudan
+@if flag.c2_drank
+  : 有人夸过它了。它好像站直了一点。
+@else
+  > 它开得那么用力，不知道自己早了两个月。
+@end
+@cam free
+
+// ───────── 七、东头，花多的院子 ─────────
+
+## ch2_garden
+@if !flag.c2_g1
+  @set c2_g1
+  @cam garden wide
+  : 花多的院子。一张石桌，一只杯子，没有人。
+  : 高墙那边就是兴庆宫，灯火把半边天照成了橘子皮。
+@else
+  : 石桌还空着。月亮已经先到了。
+@end
+? 坐下来等。（一个时辰） {if !flag.c2_qing}
+  -> ch2_qing
+? 翻墙头看看，他又该练怎么笑了。 {if again && knows.c2_shadow && !flag.c2_early}
+  -> ch2_early
+? 闻闻那半杯酒。
+  : 剑南的。底下沉着一片花瓣，泡得发胖。
+  > 宫里的酒。他没喝完，是不爱喝。
+? 我去别处转转。
+  : 花多得让人不好意思走快。
+@cam free
+
+## ch2_qing
+@hour
+@pose player sit
+@cam garden mid
+: 我坐着等。花影子挪了半尺。
+? 哼两句，解闷。
+  : 我刚哼了半句，墙那边的乐声就停了，像有人在听。然后没有了。
+  > 我把长安的一首歌哼没了。
+? 不出声。
+  @wait 1500
+  : 墙那边有女孩子在排歌。唱错了，笑，又从头唱。
+  宫墙那边: “云想衣裳花想容，春风拂槛露华浓。”
+  @wait 900
+  宫墙那边: “若非群玉山头见，会向瑶台月下逢。”
+  > [[《清平调》|c2_qingping]]。墨大概还没干。
+  : 又唱了一遍。唱到“露华浓”，有个老嬷嬷说，轻点，这个字要化掉。
+  @wait 900
+  : 真好听。满院子的花，没有一朵是她们唱的那一朵。
+  @codex c2_qingping
+  @know c2_qing
+  @set c2_heard
+  @road c2_qingping
+  @memo libai c2_heard
+  @heart jing 1
+@set c2_qing
+@pose player idle
+@cam free
+@novel 我坐在李白的院子里等他。墙那边是兴庆宫，几个女孩子在学一首新歌，唱错了就笑。云想衣裳花想容。我小时候以为“想”是想念的想。一千多年里，人人都知道这首诗写得好，没有人说起过，它头一回唱出来的时候，有人唱跑了调。
+
+## ch2_early
+@set c2_early
+@road c2_early
+@cam palace mid
+: 墙头上有几片松了的瓦。上回我不知道，这回知道了。
+: 宫墙根底下，一个穿锦袍的人背对着我，朝一口水缸拱手。
+李白: 陛下圣明。……不对。陛下，圣明！
+: 他换了三种笑，对着水缸挑了挑，挑了中间那个。
+? 缩回去。
+  @heart jing 1
+  > 他没有跟我说过。我也不说我看见了。
+? 学一声鹦鹉。
+  @heart qi 1
+  我: 陛下圣明。
+  李白|surprise: 谁！
+  : 他往四下看了一圈，忽然自己笑了，拿水泼了缸里那个人一脸。
+  @set c2_parrot
+@cam free
+
+// 李白回来了
+## ch2_libai
+@if flag.c2_leaving
+  : 他枕着诗睡着了。墨印在脸上，是反的。
+@elif flag.c2_drank
+  李白: 坐下！月亮都比你坐得住。
+@else
+  -> ch2_meet
+@end
+
+## ch2_meet
+@set c2_meet
+@goto me libai d=1.3
+@cam libai~me mid
+: 他坐在石桌边上，锦袍，玉带，帽子歪着。四十三岁。
+@if flag.c2_leaving
+@else
+  李白: 放那儿吧。跟陛下说，我病了。
+@end
+我: 我不是宫里的。
+@wait 900
+@face libai me
+@cam libai close
+: 他抬起头。看了我很久。
+李白|surprise: ……贾兄？
+李白: 你怎么一点儿也没老？
+? 我们那儿的人，晒得少。
+  @heart qi 1
+  李白|laugh: 哪儿？我搬去！
+? 是你走得太快了。
+  @heart hao 1
+  李白: 十八年！我是走得快，那也不能把你落下这么远。
+? 对我来说，昨天你刚下山。
+  @heart qing 1
+  @memo libai c2_age
+  @wait 700
+  李白: ……那你昨天，过得好长。
+@if flag.told_line
+  李白: 他们问我，“疑是银河落九天”怎么想的。我说一个姓贾的背给我听的。都说我谦虚。
+  李白|laugh: 我！谦虚！
+@else
+  李白: 他们问我瀑布那首怎么来的。我说贾兄能作证。他们问，贾兄是谁。
+@end
+@bond libai 3
+@if flag.c2_jug
+  @prop gj at me/R model=gourd
+  @act me give 1.4 at=libai &
+  @prop gj to libai/R 300 arc=.04
+  我: 贺监给你的。拿乌龟换的，叫你喝慢点。
+  @cam libai near
+  : 他抱着那壶酒，没有马上开。
+  李白: 满长安，就他不叫我写花。
+  @memo libai c2_jug
+  @prop gj off
+@else
+  李白: 等着！我藏了一坛。藏在米缸里，他们以为我不做饭，就不会开米缸。
+@end
+李白: 坐。喝酒这个事，跟你欠了十八年了。
+? 坐下，喝。 {if hour<1}
+  -> ch2_drink
+? 坐下，喝。剩下的时辰都给他。 {if hour>0}
+  @hour set 0
+  -> ch2_drink
+? 我还想再转转。
+  @set c2_wait
+  李白: 去吧。墙根那棵花开得最傻，你替我夸夸它。
+  @cam free
+
+## ch2_wait_l
+@cam libai mid
+李白: 转完了？
+? 坐下，喝酒。
+  @hour set 0
+  -> ch2_drink
+? 再一会儿。
+  李白: 月亮还早。
+  @cam free
+
+## ch2_drink
+@set c2_drank
+@peel off
+@goto me gd_me now face=gd_lb
+@goto libai gd_lb now face=gd_me
+@pose player sit
+@pose libai sit
+@cam libai~me mid
+@image mingyue
+@if item.jiuzhan
+  : 我把那只缺口的酒盏摆上。缺口转到外头，就看不出来。
+  李白: ……你还留着。
+  我: 对我来说，没几天。
+@end
+李白: 贾兄。我现在什么都有了。
+李白: 皇帝给我[[调过一碗汤|d_tiaogeng]]。拿着勺，就这么调。
+我: 那不是你想要的吗？
+李白: 是啊。
+@wait 900
+李白|sad: 他们叫我写花，我就写花。写得真好，满屋子都夸。
+@if flag.c2_heard
+  我: 我听见了。墙那边在唱。
+  李白: 好听吧？……你记得就好。我回来路上就忘了。
+@end
+李白: 今晚出宫，经过一口水缸，往里看了一眼。你猜我看见什么？
+@if flag.c2_parrot
+  我: 陛下圣明。
+  @cam libai near
+  @wait 700
+  李白|laugh: 是你！我说那鸟怎么有外地口音！
+@else
+  我: 什么？
+  李白: 一只[[会念诗的鹦鹉|d_xueyi]]。
+@end
+? 你在庐山的时候，没人听你也喊。
+  @heart hao 1
+  李白: 那时候我嗓子真好。
+  李白|smile: ……现在也不坏。
+? 鹦鹉不赊账。你欠阿婆四壶酒。
+  @heart qi 1
+  : 他愣了愣，笑得把酒洒在袖子上。
+  李白|laugh: 对！欠着酒钱呢，那我还是个人！
+? 什么也不说，把他的杯子添满。
+  @heart jing 1
+  李白: 你这个人，就这点好。别人都急着劝我。
+@bond libai 2
+@if flag.silence
+  -> ch2_wall
+@else
+  -> ch2_dance
+@end
+
+// ───────── 八、隔墙 ─────────
+
+## ch2_wall
+我: 王维，你认得吗？
+@cam libai near
+@wait 900
+李白: 不熟。
+李白: 你别跟他说我说的。
+@if flag.c2_half
+  : 墙那边，琴响了。还是那半支，弹到一半，停了。
+  : 李白的杯子停在嘴边。
+  李白: 谁家的？弹半截，存心叫人睡不着。
+  ? 告诉他：后一半，等人接。
+    李白: 等谁？
+    我: 等个会吹笛子的。
+    李白: 你别告诉我是谁。
+    @cg c2_wall pan 11000
+    : 他从袖子里摸出笛子，对着墙吹。第三段快了半拍。
+    @wait 1800
+    : 琴等了他半拍，跟上来了。
+    @wait 2200
+    : 外头五万盏灯，没有一个人知道。
+    @cg none
+    @set silence mediated
+    @road c2_wall
+    @bond libai 2
+    @bond wangwei 3
+    @codex a_geqiang
+    李白: ……他等我了。
+    我: 嗯。
+    李白: 是直的。这人的琴，一点弯都不拐。真气人。
+    @novel 那天夜里墙这边是笛子，墙那边是琴。李白吹得快，到第三段，琴停下来等了他半拍。他们俩同一年生，同在一座城，朋友都是同一拨，往后一千多年里，人们翻遍两个人的集子，找不到一处提起对方。我想写一条注释，写了又划掉。注释要有出处，我的出处是一堵墙。
+  ? 什么也不说。
+    @heart jing 1
+    : 那半支又弹了一遍。墙这边没有人接。
+    李白: 可惜了。
+@end
+-> ch2_dance
+
+// ───────── 九、对影 ─────────
+
+## ch2_dance
+@goto libai garden+.6,0,-.2
+@pose libai idle
+@pose player idle
+@cam garden wide
+: 他站起来，举着杯子，朝天上让了让，又低头朝地上让了让。
+李白: 来，来，都别客气。
+@cg c2_three push 7000
+: 月亮在他背后。地上，他的影子旁边，是我的影子。
+> 他四十三，我还是那天。影子倒看不出谁老。
+@cg none
+李白: 我跳，你别跟着我。你跟着它。
+@if again && knows.c2_shadow
+  : 他指指地上。我知道他要说什么。
+  我: 我知道。我是那个影子。
+  李白|surprise: ……你怎么把我想说的先说了！
+  @set c2_first
+  @road c2_first
+@else
+  : 他指指地上。
+@end
+@mode duiying
+@if result=='win'
+  @set c2_shadow_good
+@end
+@image yingzi
+@codex a_duzhuo
+@set c2_danced
+@goto libai gd_lb
+@goto me gd_me
+@pose libai sit
+@pose player sit
+@cam libai near
+李白: 晕了。……地上那个也晕了。
+@if flag.c2_shadow_good
+  李白: 你跟得真紧。有一会儿，我都分不清哪个是我的。
+  @memo libai c2_step
+@else
+  李白: 你慢了。影子没有慢的。……慢也好，慢了我才知道你在。
+@end
+: 他找纸。没有纸，扯过一张宫里的花笺，翻过来写。
+@cine c2_yuexia
+@poem c2_yuexia
+@illus c2_yuexia
+@set c2_poem_done
+@cam me~libai near
+: 他吹吹墨，得意得很。我凑过去看。
+我: “独酌无相亲”？
+李白: 怎么样？
+我: 我明明在这儿啊。
+李白: 你不算。你是不会老的，写了没人信。人家要说，李白编的。
+李白: 所以月亮，影子，和我。
+@cam libai close
+@if flag.c2_first
+  李白: 影子是你自己说的。我可没逼你。
+@else
+  李白: 你是那个影子。
+@end
+? 那“醒时同交欢”，也有我一份？
+  @heart qing 1
+  李白: 有啊。下一句也有你一份。
+  > 下一句是，醉后各分散。
+? 影子不喝酒。酒钱你自己结。
+  @heart hao 1
+  李白|laugh: 记阿婆账上！
+? 影子就影子吧。跟得紧。
+  @heart jing 1
+  李白: 是啊。十八年才跟上来。
+@set c2_shadow
+@know c2_shadow
+@memo libai c2_shadow
+@codex a_yuexia
+@quote 李白: 你是那个影子。
+@novel 他写“独酌无相亲”，我就坐在他对面。我提出抗议。他说你不算，你是不会老的，写了没人信。于是那天晚上有月亮，有影子，有他，没有我。一千多年里，所有人读到这首诗都替他寂寞。我想替自己说句公道话：那壶酒，有一半是我喝的。
+-> ch2_verse
+
+## ch2_verse
+李白: 光说我。你也写。影子也该有首诗。
+我: 我不会。
+李白: 你满街走了一夜，看见的比我多。写。
+@compose ch2
+@if flag.verse_ch2
+  : 他拿过去，念了两遍，第二遍没有出声。
+  李白: 影子写的，比我老实。
+@else
+  李白: 写不出？那欠着。你欠我一首，我欠你十八年。
+@end
+? 你那首里，有几个字我想问问。
+  @ask c2_yuexia
+? 不问了。喝完它。
+  : 壶底还有两口。他一口，我一口。
+李白: 贾兄。下回别隔十八年。
+: 我没敢应声。
+@pose libai sleep
+@wait 900
+: 他枕着诗睡着了。墨还没干，印了半句在脸上。
+> “相期邈云汉。”约在银河边上见。我们在庐山见过一次了。
+@if flag.silence=='mediated'
+  : 墙那边，琴把前一半又弹了一遍，很轻，像替谁掖被子。
+@end
+@set c2_leaving
+@pose player idle
+@sfx drum
+@image gusheng
+: 天边鼓响了。[[开门鼓|d_quejin]]，一声一声，把灯敲灭了。
+@goto me gd_x
+-> ch2_bye
+
+## ch2_bye
+@show xiaoman gd_gate
+@goto xiaoman me d=1.2
+@cg c2_bye pull 9000
+: 巷子那头，一串灯晃过来。小满把没卖掉的灯，全点着了提在手里。
+小满: 卖不完的，提回去省得黑。……我不是怕黑。
+@cg none
+@cam xiaoman~me near
+@if flag.cellar=='deep'
+  小满: 七娘说米搁我那儿，叫我看着。我现在是有米的人了。
+@elif flag.buried_lamp
+  小满: 那三颗石子还在。我刚去看了。
+@else
+  小满: “{word}”我写了一晚上。最后那个，像你写的。
+@end
+小满: 师父，你明年还来吗？
+? 来。
+  @set c2_promise yes
+  @heart qing 1
+  小满: 说好了。摊子还摆老地方。
+? 我说不准。
+  @set c2_promise unsure
+  @heart jing 1
+  小满: 那我摆老地方。你说得准的时候，找得着。
+? （蹲下来，在她手心写了一个“等”）
+  @set c2_promise write
+  @heart qing 1
+  小满: 这个字念什么？
+  我: 明年教你。
+  小满: ……那我先不洗手。
+@bond xiaoman 3
+@cam xiaoman wide
+: 她提着灯往西走，走几步，回头看一眼灯，又看一眼我。
+@goto xiaoman gd_gate &
+@if flag.buried_lamp || flag.cellar=='deep' || flag.c2_warn || flag.c2_hung
+@else
+  @road c2_empty
+@end
+: 白从墙根漫过来，漫过花，漫过石桌。
+> 不是月光。是纸。
+@hide xiaoman
+@illus shot
+@novel 她问我明年还来吗。她十岁，她的明年有三百六十天，天天都得卖灯。我的明年有时候是一眨眼，有时候不来。白漫上来的时候，那一串灯还在巷子里晃，越来越小，最后一盏转过墙角，墙角还亮了一会儿。
+@fade paper 1600
+@chapter ch3
+
+// ───────── 757 层：痕迹 ─────────
+
+## ch2_n_pole
+@if flag.buried_lamp
+  : 竹竿底下一个小土包，三颗石子，长了青苔。还是那么摆着。
+  > 她没有忘。也还没到挖的时候。
+@else
+  : 竹圈让风吹得转半圈，又转回来。
+@end
+
+## ch2_n_slab
+: 草里一块石板，边沿干净得有点奇怪。
+@act me knock 1.5
+: 我敲了一下，底下马上静了。原来刚才不是静的。
+@if flag.cellar=='deep'
+  : 石板缝里，漏出来一丝米汤味。
+  > 八袋陈米。十四年了，还剩着底。
+@else
+  : 有个孩子咳了一声，让人捂住了。
+@end
+> 里头有人。是谁，我不敢掀。
+
+## ch2_n_lantern
+: 架子是黑的，风从中间穿过去。
+@if flag.c2_hung
+  : 最底下一圈，左边数第三个，还钉着一只铁钩。钩子上缠着半截红绳。
+@end
+
+## ch2_n_tavern
+: 酒肆塌了。瓦堆上蹲着一只黑猫，看见我，不叫。
+@if flag.c2_warn
+  : 半扇柜台板靠在墙上，刻着一行字：往西了。欠账的，下辈子还。
+  > 她走了。她听了。
+@elif flag.c2_duel
+  : 半堵墙上还看得见一行字，落款是“小友”。底下半截，跟着墙没了。
+@end
+
+## ch2_n_wallb
+: 榜没有了，墙还在。上头拿炭写着人名，一户一户，写得很小。
+@if flag.dufu_early
+  > 我认得这笔字。那晚上他拿它记灯。
+@else
+  > 这是谁的字？这么小，这么用力。
+@end
+
+## ch2_n_temple
+: 佛像倒了一半，脸朝着门，还在笑。
+: 跟隔壁院子当中那堵墙，塌得只剩半人高。
+> 当时要是这么矮，他们俩就看见了。
+
+## ch2_n_garden
+: 石桌还在。桌上一只杯子，积着雨水。
+: 我低头看，里头有我，后头是天。
+> 就两个。少了一个。
+
+## ch2_n_gate
+: 金光门关着。门洞里堆着沙袋，街鼓的鼓皮叫人割走了，剩一个木圈。
+
+## ch2_gate
+@cam drum mid
+: 金光门。门上那面街鼓，比人还高。
+@if !flag.c2_g_drum
+  @set c2_g_drum
+  @act me point 1.4 &
+  : 我把手贴上去。没有人敲，它自己在抖。满城的人在跳。
+  @image gusheng
+@else
+  : 守鼓的靠着它打盹，头一点一点的，每回都差一点磕上去。
+@end
+@cam free
+
+## ch2_toys
+: 卖糖的，卖面具的，卖泥鸟的。泥鸟尾巴上一个孔，一吹就叫。
+: 还有个人在卖“去年的灯”，半价。居然有人买。
