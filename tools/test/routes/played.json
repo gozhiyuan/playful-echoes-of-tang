@@ -50,7 +50,10 @@
 "岔9.ch6":{"ok":false,"commit":"3695edb","walk":"b3fa407e3d","content":"d3079d5af4","secs":92,"err":"卡住 {\"tn\":{},\"tb\":0,\"ended\":false,\"ch\":\"ch6\",\"x\":-84.48322736465956,\"z\":1.5812382338683133,\"y\":0.4672161302285967,\"yaw\":8.839741344543402,\"era\":759,\"busy\":true,\"node\":\"ch6_leave\",\"nn\":38,\"gazing\":false"},
 "岔10.ch6":{"ok":true,"commit":"3695edb","walk":"cb5300d1dd","content":"d3079d5af4","secs":116},
 "岔10.ch6b":{"ok":true,"commit":"3695edb","walk":"afa2917a2f","content":"87e6bc0a45","secs":49},
-"岔10.ch7":{"ok":true,"commit":"3695edb","walk":"df9aa8649c","content":"b27270019e","secs":51}
+"岔10.ch7":{"ok":true,"commit":"3695edb","walk":"df9aa8649c","content":"b27270019e","secs":51},
+"岔11.ch6":{"ok":true,"commit":"3695edb","walk":"01c132294e","content":"7d42ec3fa8","secs":108},
+"岔11.ch6b":{"ok":true,"commit":"3695edb","walk":"5bc1c41e04","content":"87e6bc0a45","secs":54},
+"岔11.ch7":{"ok":true,"commit":"3695edb","walk":"6efd842df4","content":"5614497cd1","secs":84}
 },"entries":{
 "路:c0_sign":{"seg":"guren.ch0","commit":"f4576d2","n":[0]},
 "路:c1_cup":{"seg":"gongyue.ch1","commit":"f4576d2","n":[0]},
@@ -229,5 +232,6 @@
 "照应:ch7/flag.leave_word=等":{"seg":"岔5.ch7","commit":"a6587cc","n":[0]},
 "照应:ch6/flag.told_yong=no":{"seg":"岔8.ch6","commit":"a6587cc","n":[0]},
 "照应:ch7/flag.leave_tree=tree":{"seg":"岔8.ch7","commit":"a6587cc","n":[0]},
-"照应:ch7/flag.leave_wine":{"seg":"岔10.ch7","commit":"3695edb","n":[0]}
+"照应:ch7/flag.leave_wine":{"seg":"岔10.ch7","commit":"3695edb","n":[0]},
+"照应:ch7/flag.leave_word=归":{"seg":"岔11.ch7","commit":"3695edb","n":[0]}
 }}

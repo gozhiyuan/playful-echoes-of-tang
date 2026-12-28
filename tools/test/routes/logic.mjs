@@ -4,7 +4,7 @@ export const DIR = path.join(ROOT, 'tools/test/routes'), sha = (s) => crypto.cre
 const json = (f, d) => { try { return JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')); } catch { return d; } };
 export const walks = () => JSON.parse(fs.readFileSync(FILE, 'utf8')).segs, known = () => json('known.json', {}), ledger = () => { const L = json('played.json', {}); for (const k in L.segs || {}) if (/^没有上一段|has been closed/.test(L.segs[k].err || '')) delete L.segs[k]; return L; } /* 上一段没走通、自己没轮上的，算没走过 */, firsts = () => json('first.json', {});
 /** 这一章的内容指纹：剧本 + 章节定义。真走过以后内容又改了，看得出来 */
-export const chapterHash = (B, id) => { const c = B.chapters.find((x) => x.id === id), f = c.file || id; return sha(['story', 'js'].map((e) => `src/books/tang/chapters/${f}.${e}`).filter(has).map(read).join()); };
+export const chapterHash = (B, id) => { if (id.startsWith('x_')) { const d = 'src/books/tang/encounters/' + id.slice(2); return sha(['story.story', 'index.js'].map((f) => d + '/' + f).filter(has).map(read).join()); } const c = B.chapters.find((x) => x.id === id), f = c.file || id; return sha(['story', 'js'].map((e) => `src/books/tang/chapters/${f}.${e}`).filter(has).map(read).join()); };
 export const walkHash = (s) => sha(JSON.stringify([s.ch, s.from, s.script]));
 export async function replay(X, only) {
   const W = walks(), done = new Map(), out = new Map(), need = new Set(); if (only) for (let id of only) for (; id && !need.has(id); id = W[id]?.from) need.add(id);
