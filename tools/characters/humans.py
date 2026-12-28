@@ -243,7 +243,7 @@ def xiaoman_child():
         for (x,y,w,h,col) in ((.09,.62,.050,.055,'#7f9a92'),(-.08,.80,.035,.04,'#b5694a')):
             m=ss(1.,.93,np.maximum(np.abs(t.x-x)/w,np.abs(t.y-y)/h))*t.front; t.comp(m*.95,col); t.comp(np.exp(-((np.maximum(np.abs(t.x-x)/w,np.abs(t.y-y)/h)-.86)/.04)**2)*t.front*(np.sin((t.x+t.y)*380)>0)*.8,'#f4e8cf')
     add_robed(c,R,p,hang=.03,rt=.058,trim='#a5522f',trimw=.12,shade='#8a5c34',lining='#f0dfb8',hemcol='#a5522f',hemw=.026,rows=16); cross_collar(c,R,'#a5522f',w=.034,yx=1.18,spread=.054,inner='#f4ead2',th=.008); belt(c,R,.935,.050,'#5e7f78',th=.010); sash_tails(c,R,'#5e7f78',x=.05,length=.24,w=.030)
-    paint_legs(c,'#7d8f8c',shade='#4c5c62'); add_legs(c,r=(.078,.074,.072,.062),wr=.006,bottom=.11,puff=.012); add_shoes(c,'#4a3630',toe=.012)
+    paint_legs(c,'#7d8f8c',shade='#4c5c62'); add_legs(c,r=(.078,.074,.072,.060),wr=.006,bottom=.098,puff=.012); add_shoes(c,'#4a3630',toe=.012)
     add_haircap(c,thick=.016); 
     for s in (1,-1):
         add_bun(c,(s*.082,1.640,-.020),.043,n=260); bow_ribbon(c,(s*.098,1.606,.022),'#d9301f',k=1.05,tails=.13,W='head',dirz=.3)
@@ -255,7 +255,7 @@ def child():
     c=kidbase(scale=.62,robe='#8fb3a0',skin='#f4d0ae',hair='#231c1b',brow='#231c1b',broww=11,browtilt=.001,browarch=.005,tilt=.0005,eyeh=.0136,irisr=.0125,eyew=1.08,smile=.0060,mouthw=.0165,blush=.66,lip='#c2604e',head=dict(jaw=.08,cheek=1.9,nose=.62,fw=1.07,fh=.94),hairline=.0)
     R=Robe(hem=.52,wide=1.02,deep=1.05,folds=8,amp=.014,seed=121,flare=1.15,belly=.012)
     add_robed(c,R,None,hang=.02,rt=.058,trim='#e9dcc0',trimw=.12,shade='#54786c',lining='#f4ead2',hemcol='#e9dcc0',hemw=.022,rows=15); cross_collar(c,R,'#e9dcc0',w=.032,yx=1.19,spread=.052,th=.008); belt(c,R,.93,.034,'#c8432b',th=.009)
-    paint_legs(c,'#c8a878',shade='#7a6248'); add_legs(c,r=(.078,.074,.072,.066),wr=.006,bottom=.14,puff=.01); add_shoes(c,'#5a4334',toe=.0)
+    paint_legs(c,'#c8a878',shade='#7a6248'); add_legs(c,r=(.078,.074,.072,.062),wr=.006,bottom=.098,puff=.01); add_shoes(c,'#5a4334',toe=.0)
     sk=mix(c.p['skin'],'#4a4440',.35); add_haircap(c,thick=.004,groove=0); add_bun(c,(0,1.668,.030),.036,n=260); c.sdf(lambda P:torus(P,(0,1.640,.030),.026,.008),(-.05,1.62,-.02),(.05,1.66,.08),.005,120,'#d9301f','head',head=True)
     add_fringe(c,lambda a:1.556+.012*(np.abs(a)/.3)**2,az=(-.34,.34),n=5,ytop=1.618,off=.010,jag=.007,seed=3,relief=.003)
     return c

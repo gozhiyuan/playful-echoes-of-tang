@@ -11,7 +11,7 @@ export default {
   boqin: { stand: 'child' },
   boqin_bear: { stand: 'child' },
   pingyang: { stand: 'xiaoman_child' },
-  laolu: { stand: 'woodcutter' },
+  laolu: { stand: 'villager_m' },
   mason: { stand: 'villager_m' },
 };
 
