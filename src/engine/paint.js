@@ -53,7 +53,7 @@ const TEXFRAG = `
         c*=mix(vec3(1.),mix(st,fl,ty)*2.,uPK);}
         #endif
         #ifdef USE_PT2
-        {vec3 ln=abs(normalize(vLN));vec2 q=(ln.y>.6?vLP.xz:ln.x>ln.z?vLP.zy:vLP.xy)/uPS;float mx=max(pBase.r,max(pBase.g,pBase.b)),sa=(mx-min(pBase.r,min(pBase.g,pBase.b)))/max(mx,.01),gy=smoothstep(.24,.14,sa),st=smoothstep(.52,.62,mx)*smoothstep(.3,.4,sa)*smoothstep(.78,.84,pBase.g/max(pBase.r,.01));
+        {vec3 ln=abs(normalize(vLN));vec2 q=(ln.y>.6?vLP.xz:ln.x>ln.z?vLP.zy:vLP.xy)/uPS;vec3 pb=pow(max(pBase,0.),vec3(.4545));float mx=max(pb.r,max(pb.g,pb.b)),sa=(mx-min(pb.r,min(pb.g,pb.b)))/max(mx,.01),gy=smoothstep(.3,.24,sa),st=smoothstep(.52,.62,mx)*smoothstep(.3,.4,sa)*smoothstep(.78,.84,pb.g/max(pb.r,.01));
         vec3 t=mix(mix(texture2D(uPA,q).rgb,texture2D(uPC,q).rgb,st),texture2D(uPB,q*.8).rgb,gy);float l=dot(t,vec3(.3,.59,.11));c*=mix(vec3(1.),mix(vec3(l),t,.45)*2.,uPK);}
         #endif`;
 /** 笔触材质：Lambert 光照 → 三段晕染 + 纸雾 + 留白。opts: color,map,vertexColors,side,alphaTest,transparent,wind(摆动幅度),line(0..1 折痕墨线),wash(颜料斑驳),strata(竖皴),emissive(自发光 0..1),skin(少阴影) */
