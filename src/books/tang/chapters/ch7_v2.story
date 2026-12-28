@@ -1248,17 +1248,17 @@
   @codex c7_zhao
   @memo libai c7_yao
 @end
-// 只再算一笔，挑最重的。其余的在信里
+// 只再算一笔，挑最重的。白帝城那一笔留给第六章撒过谎的人：这里还能补一句“是我”
 @if flag.parting=='told' || flag.c4_told_du
   -> ch7_zhang_shimen
 @elif flag.ww_friend=='friend' || flag.silence=='mediated'
   -> ch7_zhang_wang
-@elif flag.leave_tree || flag.leave_wine || flag.leave_word || flag.c6_confess
+@elif flag.c6_confess=='no'
   -> ch7_zhang_baidi
 @elif flag.parting=='kept'
   -> ch7_zhang_shimen
 @else
-  -> ch7_zhang_wang
+  -> ch7_zhang_baidi
 @end
 
 ## ch7_zhang_shimen
@@ -1968,7 +1968,7 @@
 @end
 @fade paper 1600
 : 白色漫过矶石，漫过雪上的脚印，漫到我脚边。
-@if flag.one_more_day && flag.silence=='mediated' && !flag.burned && count.images>=48 && (flag.ww_friend=='friend' || bond.wangwei>=50)
+@if flag.one_more_day && flag.silence=='mediated' && !flag.burned
   -> ch7_to_banquet
 @end
 @chapter ch8

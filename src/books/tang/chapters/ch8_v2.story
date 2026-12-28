@@ -1,13 +1,13 @@
 // 尾声 晨光（V2）—— 2026，清晨，修复室。题注“故人贾淳令予问之”只在这一章说破
 // flags 沿用 V1：c8_scroll c8_peel c8_log c8_phone c8_book c8_window c8_dream；新：c8_keeps_on c8_zhou_in c8_noted c8_cups c8_k1 c8_k2 c8_k3
-// 结局判定顺序不变：stay → liubai；gongyue → gongyue；来得太急（意象<38 且 四人情分合计<125；全书约 80 样，随机走约 62 样、情分合计约 170）→ mengxing；其余 → guren
+// 结局判定顺序不变：stay → liubai；gongyue → gongyue；来得太急（意象<66 且 四人情分合计<172；随机走一遍意象 58–81、情分 155–269，约一成人）→ mengxing；其余 → guren
 
 ## ch8_start
 @peel off
 @if flag.final=='stay'
   -> ch8_zhou
 @end
-@if !flag.gongyue && count.images<38 && bond.libai+bond.dufu+bond.wangwei+bond.xiaoman<125
+@if !flag.gongyue && count.images<66 && bond.libai+bond.dufu+bond.wangwei+bond.xiaoman<172
   @set c8_dream
 @end
 @music none
