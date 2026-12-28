@@ -6,7 +6,7 @@ export default {
   feiliu: { name: '飞流', cat: 'shui', mood: 'hao', ch: 1, hidden: false, desc: '站在底下喊话，对面的人只看得见你张嘴。' },
   yinhe: { name: '银河', cat: 'tian', mood: 'qi', ch: 1, hidden: false, desc: '石台上两个人躺着，谁也不肯先说出那一句。' },
   gusong: { name: '古松', cat: 'mu', mood: 'jing', ch: 1, hidden: false, desc: '歪在崖边。它往哪边歪，路就在哪边。' },
-  yunhai: { name: '云海', cat: 'shan', mood: 'jing', ch: 1, hidden: false, desc: '往下看是白的，分不清是云，还是没画完。' },
+  yunhai: { name: '云海', cat: 'shan', mood: 'jing', ch: 1, hidden: false, desc: '天黑以后，山脚就没有了。踩上去是软的，底下是硬的。' },
   bailu: { name: '白鹿', cat: 'mu', mood: 'qi', ch: 1, hidden: true, desc: '它抬起头。我们互相看了一会儿，谁也没出声。' },
   hujiu: { name: '壶酒', cat: 'ren', mood: 'hao', ch: 1, hidden: false, desc: '阿婆的酒，赊来的。欠条上的字值三壶。' },
 

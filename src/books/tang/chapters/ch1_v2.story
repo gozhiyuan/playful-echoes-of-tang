@@ -1203,6 +1203,11 @@
 @pose me sit
 @cam ledge wide
 : 石头晒了一天，还是温的。水声在脚底下，看不见瀑布，只听见它。
+@if !image.yunhai
+  : 往下看，山脚没有了，全是白的。分不清是云，还是没画完。
+  李白: 别往边上走。踩上去是软的，底下是硬的。
+  @image yunhai
+@end
 -> ch1_ledge
 
 ## ch1_ledge
