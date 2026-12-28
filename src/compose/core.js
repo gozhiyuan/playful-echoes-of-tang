@@ -1,7 +1,10 @@
 // 诗核引擎：读内容、按意象和前句筛出接得上的候选、推敲。没有界面，node 里也能跑（tools/compose_check.mjs）。
 import { metre, rhyme } from './yun.js';
-const FX = { b: 'boat', s: 'speed', t: 'tint', m: 'mist', d: 'birds', n: 'moon', w: 'wave', l: 'lamp' };
+const FX = { b: 'boat', s: 'speed', t: 'tone', m: 'mist', d: 'birds', n: 'moon', w: 'wave', l: 'lamp' };
 const fxOf = (s = '') => Object.fromEntries(s.trim().split(/\s+/).filter(Boolean).map((x) => { const [k, v] = x.split('='); return [FX[k] || k, isNaN(+v) ? v : +v]; }));
+const TONE = { dawn: ['#f3c9a8', 1], day: ['#eef0e6', 1], gold: ['#f2d59a', 1.08], dusk: ['#c9a28e', .9], night: ['#5f7390', .75], ink: ['#b9bcb8', .45], green: ['#cfe0c4', 1.12], snow: ['#e6ebef', .55] };
+/** 给画面层的最终参数：tone 是名字，tint/sat 是对应的颜色和饱和度 */
+export const paint = (fx) => fx.tone && TONE[fx.tone] ? { ...fx, tint: TONE[fx.tone][0], sat: TONE[fx.tone][1] } : fx;
 const TIME = { dawn: 0, day: 1, dusk: 2, night: 3 };
 export const POS = ['起', '承', '转', '合'];
 
@@ -45,7 +48,8 @@ export function fits(prev, L) {
 export class Poem {
   /** occ=场合（c6/index.js），images=圈中的意象，heart=心意，env=玩家经历（决定个别句子出不出现） */
   constructor(occ, images, heart, env = {}) {
-    this.occ = occ; this.images = images; this.heart = heart; this.env = env; this.lines = []; this.swaps = [null, null, null, null]; this.need = Math.min(2, images.length);
+    this.occ = occ; this.images = images; this.heart = heart; this.env = env; this.lines = []; this.swaps = [null, null, null, null]; this.words = [0, 0, 0, 0]; // words：把“一字／旧字”换成玩家亲手刻的那个字
+    this.need = Math.min(2, images.length);
     this.kernels = occ.kernels.filter((k) => k.heart === heart); this.memo = new Map();
   }
   usable(L) { return L.img.every((i) => this.images.includes(i)) && !(L.cond && this.env[L.cond] === false); }
@@ -68,21 +72,25 @@ export class Poem {
     return out;
   }
   write(L) { this.lines.push(L); return this; }
-  undo() { this.swaps[this.lines.length - 1] = null; return this.lines.pop(); }
+  undo() { this.swaps[this.lines.length - 1] = null; this.words[this.lines.length - 1] = 0; return this.lines.pop(); }
   get kernel() { return this.occ.kernels.find((k) => k.id === this.lines[0]?.k); }
   /** 现在这一句的样子（算上推敲过的字） */
-  text(i) { const L = this.lines[i], s = this.swaps[i]; return s ? [...L.text].map((c, j) => j === L.at ? s : c).join('') : L.text; }
+  text(i) { const L = this.lines[i], s = this.swaps[i], w = this.wordAt(i); return [...L.text].map((c, j) => j === L.at && s ? s : j === w && this.words[i] ? this.env.word : c).join(''); }
+  /** 刻过字的人，写到石头上那个字，可以把它写明 */
+  wordAt(i) { const L = this.lines[i], w = this.env.word; if (!w || !L.img.includes('zitai')) return -1; const j = L.text.search(/[一旧]字/), k = j < 0 ? L.text.indexOf('旧题') : j; return k < 0 || k === L.at || this.lines.some((x, n) => n !== i && x.text.includes(w)) || L.text.includes(w) ? -1 : k; }
+  wordOptions(i) { const j = this.wordAt(i), L = this.lines[i], o = [...L.text][j], w = this.env.word; return j < 0 ? [] : [{ c: o, note: '只说有个字。哪个字，你知道，看的人不知道。', fx: { tone: 'green', speed: .4 }, off: '', on: !this.words[i] }, { c: w, note: this.occ.wordNote[w] || '写明是哪个字。', fx: { tone: 'green', speed: .2, lamp: .3 }, off: '', on: !!this.words[i] }]; }
   texts() { return this.lines.map((_, i) => this.text(i)); }
   char(i) { const L = this.lines[i]; return this.swaps[i] || [...L.text][L.at]; }
   option(i, c = this.char(i)) { return this.lines[i].opts.find((o) => o.c === c); }
   /** 第 i 句那个字可以换成哪些：带上音韵说明 */
   options(i) {
     const L = this.lines[i], k = this.kernel, rest = this.texts().filter((_, j) => j !== i).join(''), marks = this.occ.marks;
-    return L.opts.filter((o) => (o.c === [...L.text][L.at] || (!rest.includes(o.c) || REPEAT_OK[o.c]) && !(marks[o.c] && !this.images.includes(marks[o.c])))).map((o) => { const t = [...L.text].map((c, j) => j === L.at ? o.c : c).join(''), m = metre(t, k.qi, i), r = i === 2 ? 'in' : rhyme([...t].at(-1), k.yun); return { ...o, text: t, off: r === 'out' ? '出韵' : r === 'near' ? '借邻韵' : m.bad.length ? '拗' : '', on: o.c === this.char(i) }; });
+    return L.opts.filter((o) => (o.c === [...L.text][L.at] || (!rest.includes(o.c) || REPEAT_OK[o.c]) && !(marks[o.c] && !this.images.includes(marks[o.c])))).map((o) => { const t = [...this.text(i)].map((c, j) => j === L.at ? o.c : c).join(''), m = metre(t, k.qi, i), r = i === 2 ? 'in' : rhyme([...t].at(-1), k.yun); return { ...o, text: t, off: r === 'out' ? '出韵' : r === 'near' ? '借邻韵' : m.bad.length ? '拗' : '', on: o.c === this.char(i) }; });
   }
   swap(i, c) { const L = this.lines[i]; this.swaps[i] = c === [...L.text][L.at] ? null : c; }
   /** 画面参数：意象的底色 + 这一句那个字 */
-  fx(i, c) { const L = this.lines[i]; return Object.assign({}, ...L.img.map((x) => this.occ.images[x]?.fx), L.time && { tint: L.time }, this.option(i, c || this.char(i))?.fx); }
-  save() { return { occasion: this.occ.id, images: this.images, heart: this.heart, path: this.lines.map((l) => l.text), swaps: this.swaps }; }
-  static load(occ, d, env) { const p = new Poem(occ, d.images, d.heart, env); const k = p.kernels.find((k) => k.pos[0].some((l) => l.text === d.path?.[0])); if (k) for (const t of d.path) { const L = k.pos[p.lines.length].find((l) => l.text === t); if (!L) break; p.write(L); } p.swaps = p.lines.length === 4 ? [0, 1, 2, 3].map((i) => d.swaps?.[i] && p.lines[i].opts.some((o) => o.c === d.swaps[i]) ? d.swaps[i] : null) : [null, null, null, null]; return p; }
+  fx(i, c) { const L = this.lines[i]; return Object.assign({}, ...L.img.map((x) => this.occ.images[x]?.fx), L.time && { tone: L.time }, this.option(i, c || this.char(i))?.fx); }
+  slots(i) { const w = this.wordAt(i); return [this.lines[i].at, ...(w >= 0 ? [w] : [])]; }
+  save() { return { occasion: this.occ.id, images: this.images, heart: this.heart, path: this.lines.map((l) => l.text), swaps: this.swaps, words: this.words }; }
+  static load(occ, d, env) { const p = new Poem(occ, d.images, d.heart, env); const k = p.kernels.find((k) => k.pos[0].some((l) => l.text === d.path?.[0])); if (k) for (const t of d.path) { const L = k.pos[p.lines.length].find((l) => l.text === t); if (!L) break; p.write(L); } p.swaps = p.lines.length === 4 ? [0, 1, 2, 3].map((i) => d.swaps?.[i] && p.lines[i].opts.some((o) => o.c === d.swaps[i]) ? d.swaps[i] : null) : [null, null, null, null]; if (p.lines.length === 4 && d.words) p.words = d.words.map((x, i) => x && p.wordAt(i) >= 0 ? 1 : 0); return p; }
 }

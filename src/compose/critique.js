@@ -68,15 +68,16 @@ export function critique(P, poet = 'libai', prev) {
   // 最好的一句：句子本身的分量 + 这个人的偏好 + 有没有话专门为它说
   const w = (l, i) => l.v + l.n * (poet === 'libai' ? 1.3 : .7) + (l.mood && [...l.mood].some((m) => V.like.includes(m)) ? 1.2 : 0) + (own && l.say ? 1.5 : 0) + (i > 1 ? .4 : 0) + (N.sw.some((s) => s.i === i) ? .3 : 0) + ((h >> i) & 1) * .5;
   const best = L.reduce((b, l, i) => w(l, i) > w(L[b], b) ? i : b, 0), mood = [...(L[best].mood || '')].sort((a, b) => V.like.includes(b) - V.like.includes(a))[0] || '';
-  const said = own && L[best].say ? L[best].say : fill(pick(V.best[mood], h), { l: T[best] });
+  const moved = P.swaps[best] && L[best].say.includes([...L[best].text][L[best].at]); // 他那句话说的是原来那个字，字换了就不能再这么说
+  const said = own && L[best].say && !moved ? L[best].say : fill(pick(V.best[mood], h), { l: T[best] });
   // 可再推敲之处
   let i = N.rh.indexOf('out'), kind = 'out'; if (i < 0) { i = N.rh.indexOf('near'); kind = 'near'; }
   if (i < 0 && own) { i = L.findIndex((l, j) => l.ask && j !== best); kind = 'ask'; }
   if (i < 0 && N.twice.length && h % 3 === 0) { i = T.findIndex((t) => t.includes(N.twice[0])); kind = 'twice'; }
   if (i < 0) { kind = 'weak'; i = L.reduce((b, l, j) => j !== best && (b < 0 || l.v + l.n + (N.sw.some((s) => s.i === j) ? 1.5 : 0) < L[b].v + L[b].n + (N.sw.some((s) => s.i === b) ? 1.5 : 0)) ? j : b, -1); if (L[i].v + L[i].n > 4 && h % 2) kind = 'fine'; }
-  const c = kind === 'out' || kind === 'near' ? [...T[i]].at(-1) : kind === 'twice' ? N.twice[0] : P.char(i), alt = P.options(i).filter((o) => !o.on && !o.off), to = alt.length ? alt[poet === 'libai' ? alt.length - 1 : 0] : null;
+  const c = kind === 'out' || kind === 'near' ? [...T[i]].at(-1) : kind === 'twice' ? N.twice[0] : P.char(i), alt = P.options(i).filter((o) => !o.on && !o.off), to = kind !== 'twice' && alt.length ? alt[poet === 'libai' ? alt.length - 1 : 0] : null;
   if (kind === 'weak' && !to) kind = 'fine';
-  const doubt = { line: i, char: c, to: to?.c || null, text: kind === 'ask' ? L[i].ask : fill(pick(V[kind], h >> 2), { l: T[i], c, d: to?.c, i: '一二三四'[i] }) + (0 && to ? to.note : '') };
+  const doubt = { line: i, char: c, to: to?.c || null, text: kind === 'ask' ? L[i].ask : fill(pick(V[kind], h >> 2), { l: T[i], c, d: to?.c, i: '一二三四'[i] }) };
   const end = pick(V.end[P.heart] || V.end.qing, h >> 4);
   let say;
   if (prev) { const j = T.findIndex((t, k) => t !== prev[k]); if (j < 0) say = [pick(V.same, h), end]; else { const A = [...prev[j]], B = [...T[j]], k = B.findIndex((x, n) => x !== A[n]), many = T.filter((t, k) => t !== prev[k]).length > 1; const bad = N.rh.includes('out') || N.rh.includes('near'); say = [many && [...prev[j]].filter((x, n) => x !== B[n]).length > 1 ? said : fill(pick(V.again, h >> 1), { a: A[k], b: B[k] }), ...(bad ? [doubt.text] : j !== best ? [said] : []), end]; } }

@@ -97,6 +97,11 @@ if __name__=='__main__' and sys.argv[1]=='sheet':
         if not face:meta['poses'][nm]={'w':round(w/ppm,3),'h':round(h/ppm,3),'ax':ax,'face':1}
         print(nm,o.shape[1],o.shape[0],os.path.getsize(f'{dst}/{nm}.webp')//1024,'KB')
     if not face:json.dump(meta,open(mp,'w'),ensure_ascii=False)
+elif __name__=='__main__' and sys.argv[1]=='key':
+    # 长卷层：把顶上那片平涂灰底抠掉（从上边漫进来，颜色接近就算底），边缘羽化
+    src,dst=sys.argv[2:4];rgb=np.array(Image.open(src).convert('RGB'));im=upscale(rgb);im=fit(im,w=arg('--w',2688));H,W=im.shape[:2];lab=cv2.cvtColor(im,cv2.COLOR_RGB2LAB).astype('float32');ref=np.median(lab[2:max(6,H//40)].reshape(-1,3),0);d=np.linalg.norm(lab-ref,axis=2);tol=arg('--tol',16.);m=(d<tol).astype('uint8');n,L,st,_=cv2.connectedComponentsWithStats(m);top=set(np.unique(L[0]))-{0};bg=np.isin(L,list(top));bg=cv2.morphologyEx(bg.astype('uint8'),cv2.MORPH_OPEN,np.ones((3,3),'uint8'));a=1-cv2.GaussianBlur(cv2.dilate(bg,np.ones((3,3),'uint8')).astype('float32'),(0,0),1.6);a=np.clip((a-.15)/.8,0,1);fb=arg('--foot',0.)
+    if fb>0:y=np.linspace(0,1,H)[:,None];a=a*np.clip((1-y)/fb,0,1)
+    save(np.dstack([im,(a*255).astype('uint8')]),dst,arg('--q',84));print(dst,W,H,os.path.getsize(dst)//1024,'KB','透明',round(float((a<.05).mean()),2))
 elif __name__=='__main__':
     how,src,dst=sys.argv[1:4];rgb=np.array(Image.open(src).convert('RGB'))
     if how in('scene','cg'):

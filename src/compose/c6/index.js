@@ -4,17 +4,17 @@ import qing from './qing.js'; import gui from './gui.js'; import xi from './xi.j
 import { REL } from './rel.js';
 /** name 题签上的字；mark 句中出现这些字就算用了它；seen 收进来那一刻；fx 画面底色 */
 export const images = {
-  caiyun:    { name: '彩云', mark: '云霞', seen: '堆到城门口，下台阶得绕着它走。', fx: { tint: 'dawn' } },
+  caiyun:    { name: '彩云', mark: '云霞', seen: '堆到城门口，下台阶得绕着它走。', fx: { tone: 'dawn' } },
   qingzhou:  { name: '轻舟', mark: '', seen: '浪托起来的那一下，底下忽然没了声音。', fx: { boat: 'light' } },
   yuansheng: { name: '猿声', mark: '猿', seen: '上一声还没落，山已经换了好几座。', fx: { mist: .3 } },
   wanshan:   { name: '万山', mark: '', seen: '一扇一扇往后退，来不及记名字。', fx: { speed: 1.4 } },
-  jiangyue:  { name: '江月', mark: '月', seen: '船停稳了，它才跟着停下来。', fx: { moon: .8, tint: 'night' } },
+  jiangyue:  { name: '江月', mark: '月', seen: '船停稳了，它才跟着停下来。', fx: { moon: .8, tone: 'night' } },
   shezhi:    { name: '赦书', mark: '赦', seen: '折痕磨毛了。他又打开看了一遍。', fx: { lamp: .3 } },
   jiulu:     { name: '旧橹', mark: '橹', seen: '握手的地方，磨出一段光。', fx: { boat: 'late' } },
   kongtan:   { name: '空坛', mark: '坛瓮', seen: '拍开泥封，空的。还是香了一下。', fx: { boat: 'still' } },
   huangniu:  { name: '黄牛石', mark: '牛', seen: '来时看了三天，去时一眨眼。', fx: { speed: 1.2 } },
-  zitai:     { name: '青苔字', mark: '苔', seen: '石头上那个字，绿了三十四年。', fx: { tint: 'green' } },
-  dashu:     { name: '大树', mark: '树', seen: '种的时候，还没有我肩膀高。', fx: { tint: 'green' } },
+  zitai:     { name: '青苔字', mark: '苔', seen: '石头上那个字，绿了三十四年。', fx: { tone: 'green' } },
+  dashu:     { name: '大树', mark: '树', seen: '种的时候，还没有我肩膀高。', fx: { tone: 'green' } },
   bailang:   { name: '白浪', mark: '浪', seen: '扑上船头，每个人脸上都有份。', fx: { wave: .7 } },
   kongbei:   { name: '空杯', mark: '杯盏', seen: '喝完了，他还拿在手里。', fx: { lamp: .5 } },
 };
@@ -34,6 +34,7 @@ export default {
   id: 'c6', where: '夜泊三峡外', when: '乾元二年春', poet: 'libai', images, hearts, kernels, marks, rel: REL, pick: [3, 4],
   /** 诗题候选：两个跟着心意走，一个跟着意象走 */
   titles: (heart, used) => [...titles[heart], ...(used[0] ? [{ caiyun: '彩云下城', qingzhou: '轻舟', yuansheng: '听猿', wanshan: '山退', jiangyue: '江月', shezhi: '一纸', jiulu: '旧橹', kongtan: '空坛', huangniu: '黄牛', zitai: '苔字', dashu: '树下', bailang: '白浪', kongbei: '空杯' }[used[0]]] : [])],
-  /** 从游戏状态里取“经历”：fog=雾里答过话 */
-  env: (g) => { const f = g?.state?.flags || {}; return { fog: f.fog_answer ? f.fog_answer !== 'silent' : true, left: !!(f.leave_tree || f.leave_word || f.leave_wine) || !g }; },
+  wordNote: { 等: '就是你刻的那个“等”。船工认了它三十四年。', 归: '就是你刻的那个“归”。刻的时候，还没有人要归。', 轻: '就是你刻的那个“轻”。摸的人多了，边上亮了一圈。' },
+  /** 从游戏状态里取“经历”：fog=雾里答过话；left=留过东西；word=刻过的字 */
+  env: (g, o = {}) => { const f = g?.state?.flags; return { fog: !f || !!f.fog_line && f.fog_line !== 'silent', left: !f || !!(f.leave_tree || f.leave_word || f.leave_wine), word: o.word || f?.leave_word || null }; },
 };
