@@ -868,7 +868,7 @@
 @fade black 900
 : 他真的数了起来。数到后来，不出声了，嘴唇还在动。
 @fade clear 1200
-@goto song_monk plank
+@goto song_monk song_side
 @if flag.fq_n==107
   圆脸客人: 一百零七？别处都是一百零八。
   寺僧: 本寺就是一百零七。祖上传下来的。
