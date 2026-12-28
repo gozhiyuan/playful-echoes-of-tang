@@ -8,13 +8,18 @@ import props from './props.js'; import trials from './trials.js'; import places 
 import ask from './ask.js'; import films from './films/index.js';
 // V2 重做的章：chapters/<id>_v2.js（def.id 仍是 chN，剧本 <id>_v2.story），写了 ready:true 才顶替旧版
 const NEW = import.meta.glob('./chapters/*_v2.js', { eager: true }), up = (c) => { const n = NEW[`./chapters/${c.id}_v2.js`]?.default; return n?.ready || (n && import.meta.env.DEV && globalThis.location?.search.includes('v2=' + c.id)) ? { file: c.id + '_v2', ...n } : c; };
+// 新添的章：chapters/chNb.js，插在 chN 后头；没写 ready:true 的只在开发时用 ?v2=chNb 打开
+const ADD = Object.values(import.meta.glob('./chapters/ch*b.js', { eager: true })).map((m) => m.default).filter((c) => c.ready || (import.meta.env.DEV && globalThis.location?.search.includes('v2=' + c.id)));
+const LIST = [ch0, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8].flatMap((c) => [up(c), ...ADD.filter((x) => x.id === c.id + 'b')]);
 const V2 = import.meta.glob(['./memos*.js', './roads*.js', './askpoem*.js'], { eager: true }), v2 = (k) => Object.assign({}, ...Object.entries(V2).filter(([p]) => p.startsWith('./' + k)).map(([, m]) => m.default)); const memos = v2('memos'), roads = v2('roads'), letters = Object.entries(V2).filter(([, m]) => m.letter).map(([, m]) => m.letter);
-const packs = Object.values(import.meta.glob('./encounters/*/index.js', { eager: true })).map((m) => m.default); const all = (k, base) => Object.assign({ ...base }, ...[ch0, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8].map(up).map((c) => c.add?.[k] || {}), ...packs.map((p) => p[k] || {}));
+const packs = Object.values(import.meta.glob('./encounters/*/index.js', { eager: true })).map((m) => m.default); const all = (k, base) => Object.assign({ ...base }, ...LIST.map((c) => c.add?.[k] || {}), ...packs.map((p) => p[k] || {}));
 // 剧本按章懒加载：进哪一章取哪一章；打开典故页时才一次取齐
-const CH = [ch0, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8].map(up), TEXT = import.meta.glob('./chapters/*.story', { query: '?raw', import: 'default' });
+const CH = LIST,  TEXT = import.meta.glob('./chapters/*.story', { query: '?raw', import: 'default' });
 const story = async (ch) => { const f = !ch.story && TEXT[`./chapters/${ch.file || ch.id}.story`]; if (f) ch.story = await f().catch(() => f()); return ch; };
 const strip = (g) => Object.fromEntries(Object.entries(g).map(([k, v]) => [k.split('/').pop().replace('.js', ''), v]));
 export default {
+  /** 剧本写着去下一章；中间若插了新章，先去那儿 */
+  detour: (from, to) => LIST.find((c) => c.id === from + 'b' && to !== c.id && LIST.findIndex((x) => x.id === to) > LIST.indexOf(c))?.id || to,
   id: 'tang', title: '梦回大唐', en: 'Echoes of Tang', cast: all('cast', cast), cards: all('cards', cards), poems: all('poems', poems), ask: all('ask', ask), endings, codex: all('codex', { ...ca, ...cb, ...cc, ...cd, ...cp }), items: all('items', { ...ia, ...ib, ...ic }), props: all('props', props), trials: all('trials', trials), places, films, pages, scrolls: strip(import.meta.glob('./scrolls/*.js')), memos, roads, askpoem: v2('askpoem'), letter: (who, st, ch) => { for (const f of letters) { const t = f(who, st, ch); if (t) return t; } return ''; }, tick, encounters: packs, chapters: CH, story, stories: () => Promise.all(CH.map(story)), storiesReady: () => CH.every((c) => c.story),
   cinema: { c0_open: { title: '入画' }, ...Object.fromEntries(Object.entries(poems).map(([k, p]) => [k, { title: p.title, poem: k }])), ...all('cinema', {}) },
   cinemaModules: { ...strip(import.meta.glob('./cinema/*.js')), ...all('films', {}) }, scenes: strip(import.meta.glob('./scenes/*.js')), modes: { ...strip(import.meta.glob(['./modes/*.js', '!./modes/*_barks.js', '!./modes/_*.js'])), ...all('modes', {}) },
