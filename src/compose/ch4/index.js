@@ -36,5 +36,7 @@ export default {
   kernels: [[xi, 'xi'], [gui, 'gui'], [yuan, 'yuan']].flatMap(([t, h]) => parse(t, h)),
   marks: Object.fromEntries(Object.entries(images).flatMap(([id, o]) => [...o.mark].map((c) => [c, id]))),
   titles: (heart, used) => [...titles[heart], ...(used[0] ? [byImg[used[0]]] : [])],
-  wordNote: {}, env: () => ({ word: null }),
+  wordNote: {}, 
+  env: (g) => { const f = g?.state?.flags; return { word: null, cover: !f || !!f.c4_cover, pulled: !f || f.c4_hair === 'pulled', fixed: !f || f.leave_corner === 'fix', hid: !f || f.truth === 'half' || f.truth === 'hidden' }; },
+  why: { cover: '你给他盖过一回', pulled: '你替他拔的那根', fixed: '你垫的那七块石头', hid: '你没告诉他的' },
 };

@@ -1,5 +1,5 @@
 // 作诗。接口和流程见 README.md
-import { Poem, paint, POS } from './core.js'; import { critique } from './critique.js'; import { OCCASIONS } from './occasions.js'; import './compose.css';
+import { Poem, paint, POS } from './core.js'; import { critique } from './critique.js'; import { OCCASIONS } from './occasions.js'; import { prosody, LEGEND } from './prosody.js'; import { duiju } from './dui/ui.js'; import './compose.css';
 import { getJSON, setJSON } from '../platform/index.js';
 export { critique } from './critique.js'; export { Poem } from './core.js'; export { OCCASIONS } from './occasions.js';
 
@@ -14,10 +14,10 @@ const TURN = 'eot_verse_turns', mem = {}, turn = (k, n) => { let o = mem; o = ge
 /** @returns {Promise<{lines,title,heart,images,swaps,critique,...}|null>} null=玩家说不写 */
 export function compose(root, { occasion = 'c6', images = [], heart, poet, game = null, onFx, restore = null, onDraft, audio = game?.audio, word, occ = OCCASIONS[occasion] } = {}) {
   const words = { ...WORDS, ...occ?.words }; if (!occ) return Promise.reject(new Error('没有这个作诗场合：' + occasion));
-  poet ||= occ.poet; const env = occ.env(game, { word }), who = game?.state?.player?.name || '贾淳', per = 5;
-  const seen = [...new Set(images)].filter((i) => occ.images[i]); for (const i of occ.always || []) if (seen.length < 3 && occ.images[i] && !seen.includes(i)) seen.push(i); // 这个场合抬头就有的
+  poet ||= occ.poet; const dui = occ.kind === 'dui', env = dui ? {} : occ.env(game, { word }), who = game?.state?.player?.name || '贾淳', per = 5;
+  const seen = [...new Set(images)].filter((i) => occ.images?.[i]); for (const i of occ.always || []) if (seen.length < 3 && occ.images[i] && !seen.includes(i)) seen.push(i); // 这个场合抬头就有的
   env.seen = seen; const card = (i) => ({ ...occ.images[i], name: game?.book?.cards?.[i]?.name || occ.images[i].name });
-  const st = { step: 'images', images: [], heart: heart || null, title: '', tries: 0, first: null, shown: null };
+  const st = { step: 'images', images: [], heart: heart || null, title: '', tries: 0, first: null, shown: null, snd: game?.state?.settings?.way === 'scholar' || game?.settings?.way === 'scholar', c1: null, his: {} };
   let P = null, done, over = false; const order = new Map(), ac = new AbortController();
   const box = el('div.cmp', { role: 'dialog', 'aria-label': '作诗' }), silk = el('div.c-silk'), page = el('div.c-page'), live = el('p.c-sr', { 'aria-live': 'polite' }); box.append(silk, page, live); root.append(box);
   const sfx = (id, v = .6, r = 1) => { try { audio?.sfx?.(id, v, r); } catch {} };
@@ -36,7 +36,7 @@ export function compose(root, { occasion = 'c6', images = [], heart, poet, game 
       const slots = mode === 'tweak' ? P.slots(i).filter((j) => (j === P.lines[i].at ? P.options(i) : P.wordOptions(i)).length > 1) : [];
       [...P.text(i)].forEach((ch, j) => { const s = slots.includes(j), on = hot && hot.i === i && hot.j === j; c.append(s ? el('button.c-ch.c-dot' + (on ? '.c-on' : ''), { type: 'button', text: ch, 'aria-label': `第${i + 1}句，“${ch}”，可以换`, 'aria-pressed': !!on, onclick: () => open(i, j) }) : el('span.c-ch', { text: ch })); }); return c;
     });
-    return el('div.c-verse' + (mode ? '.c-' + mode : ''), null, st.title && mode !== 'write' && mode !== 'tweak' ? el('div.c-head', null, el('b', { text: st.title })) : null, cols, mode === 'final' ? el('div.c-tail', null, el('span', { text: occ.when + (occ.where ? '　' + occ.where : '') }), el('span.c-nm', { text: who }), seal(who.length > 1 ? who : who + '印')) : null);
+    return el('div.c-verse' + (mode ? '.c-' + mode : ''), null, st.title && mode !== 'write' && mode !== 'tweak' ? el('div.c-head', null, el('b', { text: st.title })) : null, cols, mode === 'final' ? el('div.c-tail', null, el('span', { text: occ.when + (occ.where ? '　' + occ.where : '') }), el('span.c-nm', { text: occ.lian && poet === occ.poet ? `${NAMES[poet]}　${who}` : who }), seal(who.length > 1 ? who : who + '印')) : null);
   };
   const show = (...kids) => { page.replaceChildren(...kids.filter(Boolean)); box.dataset.step = st.step; page.classList.remove('c-in'); void page.offsetWidth; page.classList.add('c-in'); draft(); };
   const focus = (q) => setTimeout(() => { if (over || matchMedia('(pointer:coarse)').matches) return; (page.querySelector(q) || page.querySelector('button'))?.focus({ preventScroll: true }); }, 60);
@@ -59,23 +59,31 @@ export function compose(root, { occasion = 'c6', images = [], heart, poet, game 
   function begin() { P = new Poem(occ, st.images, st.heart, env); order.clear(); st.title = ''; st.tries = 0; st.first = null; stepLine(); }
   // ── 三、一句一句写 ───────────────────
   function stepLine(off = 0) {
-    st.step = 'line'; const p = P.lines.length; if (p > 3) return stepTweak(); const key = P.lines.map((l) => l.id).join('|'); if (!order.has(key)) order.set(key, P.next()); const all = order.get(key), n = all.length > per ? per : all.length, list = Array.from({ length: n }, (_, i) => all[(off + i) % all.length]);
+    st.step = 'line'; const p = P.lines.length; if (p > 3) return stepTweak(); if (occ.lian?.includes(p) && poet === occ.poet) return stepHis(p); const key = P.lines.map((l) => l.id).join('|'); if (!order.has(key)) order.set(key, P.next()); const all = order.get(key), n = all.length > per ? per : all.length, list = Array.from({ length: n }, (_, i) => all[(off + i) % all.length]);
     const v = verse('write'), ghost = v.querySelector(`[data-i="${p}"]`); let busy = false, tm; ghost.classList.add('c-next');
     const peek = (L) => { if (busy) return; ghost.replaceChildren(...[...L.text].map((c) => el('span.c-ch', { text: c }))); ghost.classList.add('c-ghost'); clearTimeout(tm); tm = setTimeout(() => { const keep = P.lines.length; P.lines.push(L); const f = P.fx(keep); P.lines.pop(); fx(f, { line: p, text: L.text, preview: true }); }, 140); };
     const put = async (L, b) => { if (busy) return; busy = true; clearTimeout(tm); const me = page.firstChild; b.classList.add('c-gone'); cands.classList.add('c-off'); P.write(L); st.shown = L.text; mood(); live.textContent = L.text; ghost.classList.remove('c-ghost'); ghost.replaceChildren(...[...L.text].map((c, i) => el('span.c-ch.c-ink', { text: c, style: `animation-delay:${i * 95}ms` }))); sfx('brush', .7, .95 + Math.random() * .1); await wait(calm() ? 200 : 1050); if (over || page.firstChild !== me) return; P.lines.length < 4 ? stepLine() : stepTweak(); };
-    const cands = el('div.c-cands', { role: 'group', 'aria-label': '接哪一句' }, list.map((L) => { const ex = P.extra(L).map((i) => card(i).name).join('、'), b = el('button.c-cand' + (ex ? '.c-ex' : ''), { type: 'button', 'aria-label': ex ? `${L.text}。又想起${ex}` : L.text, onclick: () => put(L, b), onpointerenter: (e) => e.pointerType === 'mouse' && peek(L), onfocus: () => box.classList.contains('c-kb') && peek(L) }, el('span', { text: L.text }), ex ? el('small', { text: '又想起' + ex }) : null); return b; }));
+    const cands = el('div.c-cands', { role: 'group', 'aria-label': '接哪一句' }, list.map((L) => { const ex = P.extra(L).map((i) => card(i).name).join('、'), b = el('button.c-cand' + (ex ? '.c-ex' : ''), { type: 'button', 'aria-label': ex ? `${L.text}。又想起${ex}` : L.text, onclick: () => put(L, b), onpointerenter: (e) => e.pointerType === 'mouse' && peek(L), onfocus: () => box.classList.contains('c-kb') && peek(L) }, el('span', { text: L.text }), ex ? el('small', { text: '又想起' + ex }) : L.cond && occ.why?.[L.cond] ? el('small.c-why', { text: occ.why[L.cond] }) : null); return b; }));
     cands.addEventListener('pointerleave', () => { if (!busy) { ghost.replaceChildren(); ghost.classList.remove('c-ghost'); clearTimeout(tm); mood(); } });
     show(v, el('div.c-side', null, el('p.c-lead', { text: words.lead[p] }), cands), el('div.c-foot', null, bar(act(p ? '抹去一句' : '换件事写', back), all.length > n && act('再想几句', () => stepLine((off + n) % all.length))))); focus('.c-cand'); v.classList.add('c-still');
   }
+  /** 联句：这一句是他的。他先写出来，不顺耳可以请他换，换两回他就不肯了 */
+  async function stepHis(p, again = 0) {
+    const key = 'his' + P.lines.map((l) => l.id).join('|'), H = st.his[key] ||= { all: P.next().slice(0, 5), i: 0 }, V = occ.voice.lian || {}, L = H.all[H.i % H.all.length], say = (k) => V[k]?.[turn(`${occ.id}.lian${k}`, V[k].length)] || '';
+    const v = verse('write'), col = v.querySelector(`[data-i="${p}"]`), line = again ? say('again') : say(p ? 'turn' : 'open'); col.replaceChildren(...[...L.text].map((c, i) => el('span.c-ch.c-ink', { text: c, style: `animation-delay:${400 + i * 120}ms` })));
+    const next = act('我来接', () => { P.write(L); mood(); P.lines.length < 4 ? stepLine() : stepTweak(); }, 1); show(v, el('div.c-side', null, el('p.c-lead', { text: words.lead[p] }), line && el('p.c-lead.c-his', { text: line })), el('div.c-foot', null, bar(act(p ? '抹去我那句' : '换件事写', back), again < 2 && H.all.length > 1 && act('请他换一句', () => { H.i++; stepHis(p, again + 1); }), next)));
+    v.classList.add('c-still'); P.lines.push(L); const f = P.fx(p); P.lines.pop(); fx(f, { line: p, text: L.text }); live.textContent = L.text; sfx('brush', .7); focus('.c-main');
+  }
   // ── 四、推敲 ─────────────────────
+  const sound = (is) => { const R = prosody(P); return el('div.c-snd', null, is.map((i) => el('div.c-row', { role: 'img', 'aria-label': `${P.text(i)}。${R[i].want ? '该是' + R[i].want : ''}` }, R[i].chars.map((x) => el('span' + (x.bad ? '.c-bad' : ''), null, el('i', { text: x.py }), el('b', { text: x.c }), el('u.c-t' + x.mark, null, x.ru ? el('small', { text: '入' }) : null))), el('em', { text: R[i].tail })))); };
   let hot = null, open = () => {};
   function stepTweak(at) {
-    st.step = 'tweak'; hot = null; const v = () => page.querySelector('.c-verse'), side = el('div.c-side.c-opts'), idle = () => side.replaceChildren(el('p.c-lead', { text: '有红点的字，可以换。' }), el('p.c-lead.c-dim', { text: words.look }));
+    st.step = 'tweak'; hot = null; const v = () => page.querySelector('.c-verse'), side = el('div.c-side.c-opts'), idle = () => side.replaceChildren(...(st.snd ? [sound([0, 1, 2, 3]), ...LEGEND(P).map((t, n) => el('p.c-leg', null, n ? t : ['P', 'Z', 'D'].flatMap((k, j) => [el('u.c-t' + k), ['平　', '仄　', '两读都有　'][j]]), n ? null : t))] : [el('p.c-lead', { text: '有红点的字，可以换。' }), el('p.c-lead.c-dim', { text: words.look })]));
     open = (i, j) => {
       hot = { i, j }; sfx('ui_tap', .3); const main = j === P.lines[i].at, opts = main ? P.options(i) : P.wordOptions(i); page.replaceChild(verse('tweak', hot), v()); v().classList.add('c-still'); fx(P.fx(i), { line: i, text: P.text(i) });
-      side.replaceChildren(el('p.c-lead', { text: P.text(i) }), ...opts.map((o) => el('button.c-opt' + (o.on ? '.c-on' : ''), { type: 'button', 'aria-pressed': o.on, onclick: () => { if (o.on) return; if (main) P.swap(i, o.c); else P.words[i] = o.c === env.word ? 1 : 0; sfx('brush', .5, 1.1); open(i, j); const ch = v().querySelector('.c-on'); ch?.classList.add('c-ink'); fx(main ? P.fx(i) : { ...P.fx(i), ...o.fx }, { line: i, char: o.c, text: P.text(i) }); live.textContent = P.text(i); draft(); setTimeout(() => side.querySelector('.c-opt.c-on')?.focus({ preventScroll: true }), 30); }, onpointerenter: (e) => e.pointerType === 'mouse' && fx(main ? P.fx(i, o.c) : { ...P.fx(i), ...o.fx }, { line: i, char: o.c, preview: true }) }, el('b', { text: o.c }), el('span', null, o.note, o.off ? el('i', { text: o.off }) : null))));
+      side.replaceChildren(st.snd ? sound([i]) : el('p.c-lead', { text: P.text(i) }), ...opts.map((o) => el('button.c-opt' + (o.on ? '.c-on' : ''), { type: 'button', 'aria-pressed': o.on, onclick: () => { if (o.on) return; if (main) P.swap(i, o.c); else P.words[i] = o.c === env.word ? 1 : 0; sfx('brush', .5, 1.1); open(i, j); const ch = v().querySelector('.c-on'); ch?.classList.add('c-ink'); fx(main ? P.fx(i) : { ...P.fx(i), ...o.fx }, { line: i, char: o.c, text: P.text(i) }); live.textContent = P.text(i); draft(); setTimeout(() => side.querySelector('.c-opt.c-on')?.focus({ preventScroll: true }), 30); }, onpointerenter: (e) => e.pointerType === 'mouse' && fx(main ? P.fx(i, o.c) : { ...P.fx(i), ...o.fx }, { line: i, char: o.c, preview: true }) }, el('b', { text: o.c }), el('span', null, o.note, o.off || o.fx.wild ? el('i', { text: o.off || '出格' }) : null))));
     };
-    idle(); show(verse('tweak'), side, el('div.c-foot', null, bar(act('抹去末句', back), act(st.tries ? '再给他看' : '就这样', () => st.tries ? stepPoet() : stepTitle(), 1)))); mood(); v().classList.add('c-still');
+    idle(); show(verse('tweak'), side, el('div.c-foot', null, bar(act('抹去末句', back), act(st.snd ? '收起声律' : '看声律', () => { st.snd = !st.snd; const h = hot; stepTweak(h); }), act(st.tries ? '再给他看' : '就这样', () => st.tries ? stepPoet() : stepTitle(), 1)))); mood(); v().classList.add('c-still');
     if (at) open(at.i, at.j); focus('.c-dot');
   }
   // ── 五、诗题与落款 ───────────────────
@@ -88,11 +96,13 @@ export function compose(root, { occasion = 'c6', images = [], heart, poet, game 
   }
   // ── 六、给他看 ─────────────────────
   async function stepPoet() {
-    st.step = 'poet'; const now = P.texts(), C = critique(P, poet, st.tries ? st.first : null, turn); st.tries++; const lastTime = st.tries > 1; if (!lastTime) st.first = now; st.critique = C;
+    st.step = 'poet'; const now = P.texts(), C = critique(P, poet, st.tries ? st.first : null, turn); st.tries++; const lastTime = st.tries > 1; if (!lastTime) st.first = now; if (lastTime && st.c1) { C.hui ||= st.c1.hui; if (C.fate !== 'wild') C.fate = st.c1.fate; } else st.c1 = C; st.critique = C;
     const lines = el('div.c-says'), more = el('div.c-more', { hidden: true }, el('dl', null, C.notes.flatMap((n) => [el('dt', null, n.k, el('i', { 'aria-label': `约${n.v}成` }, [1, 2, 3, 4, 5].map((k) => el('u' + (k <= n.v ? '.c-f' : ''))))), el('dd', { text: n.t })])), el('p.c-about', { text: C.about }));
     const tog = act('细看', () => { more.hidden = !more.hidden; box.classList.toggle('c-wide', !more.hidden); tog.textContent = more.hidden ? '细看' : '合上'; }), revise = act(C.doubt.to ? `再掂掂“${C.doubt.char}”` : '再改改', () => { box.classList.remove('c-wide'); const i = C.doubt.line, j = P.lines[i].at; stepTweak(P.options(i).length > 1 ? { i, j } : null); }), b = bar(tog, !lastTime && revise, act('收好', () => finish(C), 1)); b.classList.add('c-late');
     const v = verse('final'); show(v, el('div.c-side.c-talk', null, el('div.c-who', null, seal(NAMES[poet] || game?.book?.cast?.[poet]?.name || poet, 'sm')), lines, more), el('div.c-foot', null, b)); v.children[1 + C.best]?.classList.add('c-best'); const zhu = !lastTime && C.doubt.mark && C.doubt.to && v.children[1 + C.doubt.line]?.children[P.lines[C.doubt.line].at]; if (zhu) zhu.append(el('small.c-zhu', { text: C.doubt.to, 'aria-hidden': 'true' })); // 杜甫会动笔，在旁边写一个小字 mood(); if (lastTime) v.classList.add('c-still');
     await wait(calm() ? 100 : lastTime ? 500 : 1500); for (const s of C.say) { if (over || st.step !== 'poet' || !lines.isConnected) return; lines.append(el('p', { text: s })); live.textContent = s; await wait(calm() ? 150 : 700 + [...s].length * 55); }
+    if (C.after) { lines.append(el('p' + (/^（/.test(C.after) ? '.c-narr' : ''), { text: C.after })); live.textContent = C.after; await wait(calm() ? 150 : 900); if (over || !lines.isConnected) return; }
+    if (C.hui && !lastTime) { lines.append(el('div.c-hui', null, C.hui.map((t, n) => el('p', { text: t + '，。'[n], style: `animation-delay:${n * .9}s` })))); live.textContent = C.hui.join('，'); sfx('brush', .6); lines.lastChild.scrollIntoView?.({ block: 'nearest' }); await wait(calm() ? 150 : 1800); if (over || !lines.isConnected) return; }
     b.classList.remove('c-late'); focus('.c-main');
   }
 
@@ -101,9 +111,9 @@ export function compose(root, { occasion = 'c6', images = [], heart, poet, game 
     if (st.step === 'tweak') { if (hot) { hot = null; return stepTweak(); } P.undo(); st.tries = 0; st.first = null; mood(); return stepLine(); } if (st.step === 'title') return stepTweak();
   };
   function finish(C) {
-    if (over) return; over = true; draft(); ac.abort(); box.classList.add('c-out');
+    if (over) return; over = true; if (!dui) draft(); ac.abort(); box.classList.add('c-out');
     const swaps = P ? P.lines.map((l, i) => P.swaps[i] ? { line: i, from: [...l.text][l.at], to: P.swaps[i] } : null).filter(Boolean) : [];
-    const res = C && P ? { lines: P.texts(), title: st.title, heart: st.heart, images: P.used(), swaps, critique: C, occasion, sign: who, when: occ.when, by: 'player', draft: { ...P.save(), title: st.title, step: 'poet' } } : null;
+    const res = dui ? C && { ...C, occasion, kind: 'dui', by: 'player', sign: who, when: occ.when } : C && P ? { lines: P.texts(), title: st.title, heart: st.heart, images: P.used(), swaps, critique: C, poet, occasion, sign: who, ...(occ.lian && poet === occ.poet ? { lian: { with: poet, lines: occ.lian } } : {}), when: occ.when, by: 'player', draft: { ...P.save(), title: st.title, step: 'poet' } } : null;
     setTimeout(() => { box.remove(); done(res); }, calm() ? 0 : 450);
   }
 
@@ -122,7 +132,7 @@ export function compose(root, { occasion = 'c6', images = [], heart, poet, game 
   addEventListener('keyup', (e) => { if (!over && box.isConnected) e.stopPropagation(); }, { signal: ac.signal });
 
   // ── 开始，或接着上回的草稿 ─────────────────
-  if (restore?.path && restore.occasion === occasion) { st.images = restore.images.filter((i) => occ.images[i]); st.heart = restore.heart || st.heart; st.title = restore.title || ''; P = Poem.load(occ, { ...restore, images: st.images }, env); st.tries = P.lines.length === 4 && restore.tries ? 1 : 0; st.first = st.tries ? restore.first || P.texts() : null; mood(); if (P.lines.length === 4) stepTweak(); else if (st.heart && st.images.length > 1) stepLine(); else stepImages(); } else stepImages();
+  if (dui) duiju(box, page, { occ, el, act, bar, turn, sfx, fx, who, names: NAMES, scholar: () => st.snd, finish, focus, isOver: () => over }); else if (restore?.path && restore.occasion === occasion) { st.images = restore.images.filter((i) => occ.images[i]); st.heart = restore.heart || st.heart; st.title = restore.title || ''; P = Poem.load(occ, { ...restore, images: st.images }, env); st.tries = P.lines.length === 4 && restore.tries ? 1 : 0; st.first = st.tries ? restore.first || P.texts() : null; mood(); if (P.lines.length === 4) stepTweak(); else if (st.heart && st.images.length > 1) stepLine(); else stepImages(); } else stepImages();
   requestAnimationFrame(() => box.classList.add('c-open'));
   return new Promise((r) => { done = r; });
 }

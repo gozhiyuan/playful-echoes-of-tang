@@ -10,12 +10,12 @@ export const images = {
   yuansheng: { name: '猿声', mark: '猿', seen: '上一声还没落，山已经换了好几座。', fx: { mist: .3 } },
   wanshan:   { name: '万山', mark: '', seen: '一扇一扇往后退，来不及记名字。', fx: { speed: 1.4 } },
   jiangyue:  { name: '江月', mark: '月', seen: '船停稳了，它才跟着停下来。', fx: { moon: .8, tone: 'night' } },
-  shezhi:    { name: '赦书', mark: '赦', seen: '折痕磨毛了。他又打开看了一遍。', fx: { lamp: .3 } },
+  shezhi:    { name: '赦书', mark: '赦', also: /一纸|袖里文书/, seen: '折痕磨毛了。他又打开看了一遍。', fx: { lamp: .3 } },
   jiulu:     { name: '旧橹', mark: '橹', seen: '握手的地方，磨出一段光。', fx: { boat: 'late' } },
   kongtan:   { name: '空坛', mark: '坛瓮', seen: '拍开泥封，空的。还是香了一下。', fx: { boat: 'still' } },
   huangniu:  { name: '黄牛石', mark: '牛', seen: '来时看了三天，去时一眨眼。', fx: { speed: 1.2 } },
   zitai:     { name: '青苔字', mark: '苔', seen: '石头上那个字，绿了三十四年。', fx: { tone: 'green' } },
-  dashu:     { name: '大树', mark: '树', seen: '种的时候，还没有我肩膀高。', fx: { tone: 'green' } },
+  dashu:     { name: '大树', mark: '树', also: /老枝|青枝/, seen: '种的时候，还没有我肩膀高。', fx: { tone: 'green' } },
   bailang:   { name: '白浪', mark: '浪', seen: '扑上船头，每个人脸上都有份。', fx: { wave: .7 } },
   kongbei:   { name: '空杯', mark: '杯盏', seen: '喝完了，他还拿在手里。', fx: { lamp: .5 } },
   shouyin:   { name: '手印', mark: '印', also: /桐油|掌/, seen: '桐油没干，我扶了一把。', fx: { boat: 'still', lamp: .3 } },
@@ -44,4 +44,5 @@ export default {
   wordNote: { 等: '就是你刻的那个“等”。船工认了它三十四年。', 归: '就是你刻的那个“归”。刻的时候，还没有人要归。', 轻: '就是你刻的那个“轻”。摸的人多了，边上亮了一圈。' },
   /** 从游戏状态里取“经历”：fog=雾里答过话；left=留过东西；word=刻过的字 */
   env: (g, o = {}) => { const f = g?.state?.flags; return { fog: !f || !!f.fog_line && f.fog_line !== 'silent', left: !f || !!(f.leave_tree || f.leave_word || f.leave_wine), word: o.word || f?.leave_word || null }; },
+  why: { fog: '雾里你答过的那一声', left: '你在江边留下的' },
 };

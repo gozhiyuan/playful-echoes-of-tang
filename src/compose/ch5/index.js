@@ -28,5 +28,6 @@ export default {
   words: { images: ['这座城里，还剩下这些。', '圈三四样，写到墙上去。'], heart: ['哪一件，不写就没有人知道了？', '就写它。'], skip: '先空着', look: '换一个，抬头看看这座城。' },
    id: 'ch5', where: '长安，断墙下', when: '至德二载春', voice, poet: 'dufu', images, hearts, kernels, marks, rel: REL, pick: [3, 4],
   titles: (heart, used) => [...titles[heart], ...(used[0] ? [T[used[0]]] : [])], wordNote: {},
-  env: () => ({ word: null }),
+  env: (g) => { const f = g?.state?.flags; return { word: null, sole: !f || !!f.ningbi && f.c5_ningbi_way === 'sole', lantern: !f || f.c5_fire === 'lantern' }; },
+  why: { sole: '藏在鞋底的那二十八个字', lantern: '灯楼上拆下来的木头' },
 };

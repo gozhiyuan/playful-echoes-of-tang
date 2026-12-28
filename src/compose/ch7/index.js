@@ -27,4 +27,4 @@ const T = { gudeng: '灯下', hujiu: '兑水酒', baifa: '落发', qingzhou: '�
 export default {
   always: ['gudeng', 'hujiu', 'wanshan'], // 见得太少时补上
   words: { images: ['一路攒下来的，都在这儿。', '圈三四样，接他的话。'], heart: ['天黑了。哪一件，还想再说说？', '他等着你。'], skip: '接不上', look: '换一个，看看灯，看看雪。', lead: ['他说，先写眼前。', '你接一句，顺着它再看一眼。', '他说，这回往别处去。', '最后一句归你。他等着。'] },
-  id: 'ch7', where: '当涂，屋里一盏灯', when: '宝应元年冬', voice, poet: 'libai', images, hearts, kernels, marks, rel: REL, pick: [3, 4], titles: (h, used) => [...titles[h], ...(used[0] ? [T[used[0]]] : [])], wordNote: {}, env: () => ({}) };
+  id: 'ch7', where: '当涂，屋里一盏灯', when: '宝应元年冬', voice, poet: 'libai', images, hearts, kernels, marks, rel: REL, pick: [3, 4], titles: (h, used) => [...titles[h], ...(used[0] ? [T[used[0]]] : [])], wordNote: {}, env: (g) => { const f = g?.state?.flags; return { pine: !f || f.leave_ch1 === 'pine' }; }, why: { pine: '庐山你种的那棵' }, lian: [0, 2] }; // lian：联句，第一、三句是他的，你接第二、四句

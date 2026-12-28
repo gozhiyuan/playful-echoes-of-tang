@@ -1015,6 +1015,16 @@
   我: 你怎么知道？
   李白: 贺监走前抄给我的。我拿它下了三个月的酒。
 @end
+@if flag.verse_ch2_mis
+  杜甫: 太白兄路上老念一句，“{f:verse_ch2_mis}”。他说，是影子写的。
+  杜甫: 我翻了三个月的集子，没查到影子这个人。
+  李白|laugh: 查不到就对了！
+  @if flag.verse_ch2_off
+    杜甫: 贾兄方才皱了一下眉。是哪个字？
+    我: “{f:verse_ch2_best}”。
+    : 他当场掏出本子，把那个字改了。改完，吹了吹。
+  @end
+@end
 李白: 光喝没意思。杯子传着走，踩着拍子，谁手里也不许停！
 元丹丘: 停了呢？
 李白: 停了就喝！
@@ -1317,6 +1327,24 @@
   : 我把自己的外袍盖在他身上。他动了动，拿它把杯子裹住了。
   杜甫: 他夜里踢被子。
   杜甫: ……他抢被子，也踢被子。
+  @call ch4_oil
+? 替他对半副对子 {if !flag.c4_dui && (flag.c4_leg || flag.c4_eight)}
+  @set c4_dui
+  : 账本空白的地方，东一句西一句，全是半截的。
+  杜甫: 有上句，没下句。困的时候，对不出来。
+  @compose dui_ch4
+  @if flag.verse_dui_ch4_l
+    : 他翻到新的一页，写上了。
+    : “{f:verse_dui_ch4_u}，{f:verse_dui_ch4_l}。”
+    @if flag.verse_dui_ch4_how=='gong'
+      @bond dufu 3
+    @else
+      @bond dufu 2
+    @end
+    @memo dufu c4_dui
+  @else
+    杜甫: 不急。半句也不占地方。
+  @end
   @call ch4_oil
 ? “明天，你们怎么走？”
   杜甫: 我往西，去长安。他往东。

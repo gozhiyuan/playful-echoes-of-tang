@@ -236,6 +236,13 @@
   杜甫: 石门那天，你有句话没说。你脸上写着呢。
   杜甫: 我当你是沙子进了眼。……不怪你。
 @end
+@if flag.verse_ch4_best
+  杜甫: 那本账，逃难丢了大半。夹着你那首的一页，还在。
+  杜甫: “{f:verse_ch4_best}”。……底下注着：未付。
+@elif flag.verse_dui_ch4_l
+  杜甫: 那本账，逃难丢了大半。剩下的里头，有你对的半副。
+  杜甫: “{f:verse_dui_ch4_l}”。……那晚的灯，是真快没油了。
+@end
 @cam wallb near
 : 本子前头是人名，后头也是人名。墙上拿炭写的，也是。
 @image mingce
@@ -850,6 +857,10 @@
   裴迪: 他还说起你。说你在山里坐不住，老想帮忙。
   裴迪: 他说，这种时候，坐不住的人好。
   @memo wangwei c5_ww
+@end
+@if flag.verse_ch3_best
+  裴迪: 他嗓子哑着，拿手指头在地上写过一句。“{f:verse_ch3_best}”。
+  裴迪: 写完就抹了。我认得，是你那晚写的。一个字没错。
 @end
 @item ningbi_poem 1
 @set ningbi

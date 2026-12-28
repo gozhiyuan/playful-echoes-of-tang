@@ -28,5 +28,6 @@ export default {
   words: { images: ['满街走了一夜，你看见了这些。', '圈三四样，写进今晚这一首。'], heart: ['热闹里头，哪一件还在心里？', '就从那儿写。'], skip: '今晚不写', look: '换一个，抬头看看月亮。' },
    id: 'ch2', where: '长安，李白院中', when: '天宝二年上元夜', voice, poet: 'libai', images, hearts, kernels, marks, rel: REL, pick: [3, 4],
   titles: (heart, used) => [...titles[heart], ...(used[0] ? [T[used[0]]] : [])], wordNote: {},
-  env: () => ({ word: null }),
+  env: (g) => { const f = g?.state?.flags; return { word: null, hung: !f || !!f.c2_hung, buried: !f || !!f.buried_lamp }; },
+  why: { hung: '你挂上去的那盏', buried: '你埋下的那盏' },
 };

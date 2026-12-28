@@ -83,6 +83,17 @@
 .cmp dd{color:var(--ink2);line-height:1.65;padding:0 0 12px}.cmp .c-about{color:var(--ink3);font-size:16px}
 .cmp ::-webkit-scrollbar{width:5px}.cmp ::-webkit-scrollbar-thumb{background:rgba(84,73,60,.35)}
 
+/* 看声律：上头今音，下头平仄 */
+.cmp .c-snd{display:flex;flex-direction:column;gap:10px;padding:0 0 10px 6px}.cmp .c-row{display:flex;gap:2px;align-items:flex-start}
+.cmp .c-row span{width:46px;display:flex;flex-direction:column;align-items:center;line-height:1.15;color:var(--ink)}.cmp .c-row i{font:italic 13px/1.3 Georgia,'Times New Roman',serif;color:var(--ink3);white-space:nowrap}.cmp .c-row b{font:400 25px/1.2 var(--kai)}.cmp .c-row u{position:relative;margin-top:3px}.cmp .c-tP,.cmp .c-tZ,.cmp .c-tD{display:inline-block;width:9px;height:9px;border-radius:50%;border:1.4px solid currentColor;text-decoration:none;color:var(--ink2)}.cmp .c-tZ{background:currentColor}.cmp .c-tD{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}.cmp .c-leg u{margin:0 5px 0 0}.cmp .c-row u small{position:absolute;left:100%;top:-3px;font-size:11px;line-height:1.3;color:var(--ink3);margin-left:2px}
+.cmp .c-row .c-bad b,.cmp .c-row .c-bad u{color:var(--cin)}.cmp .c-row em{font-style:normal;font-size:14px;color:var(--cin);align-self:center;white-space:nowrap}
+.cmp .c-leg{font-size:15px;line-height:1.6;color:var(--ink2);padding-left:6px}
+.cmp .c-his{font-size:20px;color:var(--ink);max-height:60vh}
+.cmp .c-says .c-narr{color:var(--ink2);font-size:.92em}.cmp .c-hui{border-left:2px solid var(--cin);padding-left:14px}.cmp .c-hui p{font:400 1.3em/1.6 var(--brush);letter-spacing:.06em}
+/* 对句：下句一格一格填 */
+.cmp .c-low .c-hole::after{content:'';position:absolute;left:18%;right:18%;bottom:12%;height:1px;background:var(--ink3);opacity:.45}.cmp .c-low .c-hole.c-now::after{background:var(--cin);opacity:1;height:2px}.cmp .c-low .c-bad{color:var(--cin)}.cmp .c-low .c-dot{display:block}
+.cmp .c-opt.c-two{grid-template-columns:104px 1fr}.cmp .c-opt.c-two b{font-size:36px}.cmp .c-opt i.c-q{display:block;margin:0;color:var(--ink3);font-size:15px}.cmp dt u.c-word{width:auto;height:auto;border-radius:0;box-shadow:none;text-decoration:none;color:var(--cin);font-size:16px}
+.cmp[data-kind=dui][data-step=heart] .c-heart em{white-space:nowrap}
 /* 小一点的横屏：六件事要一眼看全 */
 @media (max-width:1180px) and (orientation:landscape){.cmp .c-hearts{height:min(74vh,520px);gap:0;align-self:start}.cmp .c-heart{font-size:16px;line-height:1.55;padding:4px 7px;letter-spacing:.04em}.cmp .c-heart em{font-size:20px;line-height:1.35;padding-top:1.6em}.cmp .c-heart em{white-space:nowrap}.cmp .c-page{column-gap:3vw}}
 /* 手机竖着：上边是江，下边是绢，拇指够得着的地方选字 */
@@ -105,6 +116,7 @@
   .cmp .c-slips.c-t{justify-content:center;direction:rtl}.cmp .c-slip.c-tt{min-height:150px;min-width:58px}.cmp input{writing-mode:horizontal-tb;width:70%;height:48px;text-align:center;font-size:24px;border-right:0;border-bottom:1px solid rgba(84,73,60,.35)}.cmp input:focus{border-right:0;border-bottom:2px solid var(--cin)}
   .cmp .c-talk{max-width:none;flex-direction:row;flex-wrap:nowrap;align-items:flex-start;gap:14px;min-height:30vh}.cmp .c-who .c-seal{font-size:19px}.cmp .c-says{width:auto;flex:1;font-size:18px;line-height:1.65;gap:8px}
   .cmp .c-more{width:auto;flex:1;max-height:34vh;font-size:16px}
+  .cmp .c-snd{align-items:center;gap:4px;padding:0}.cmp .c-row span{width:min(44px,11vw)}.cmp .c-row b{font-size:22px}.cmp .c-leg{font-size:14px;line-height:1.45}.cmp .c-his{font-size:18px;text-align:center}.cmp .c-says{max-height:44vh;overflow-y:auto;scrollbar-width:none}
 }
 /* 手机横着 */
 @media (max-height:480px) and (orientation:landscape){

@@ -97,7 +97,7 @@ export class Game {
   async afterNode() { this.ui.endTalk(); this.ui.el.classList.remove('acting'); this.ui.letterbox?.(false); this.speaker = null; for (const a of this.world.actors.values()) if ((a.nigh = false, a._talk)) { a._talk = 0; a.play(a.basePose); } if (this.world.cam.mode === 'shot' && !this.modeOn) this.world.follow(); this.talkTo = null; this.ui.flushMinor?.(); await this.sync(); this.save(); this.emit(); }
   saveMeta() { LS.set('eot_meta', JSON.stringify(this.meta)); }
   emit() { this.bus.dispatchEvent(new Event('state')); }
-  interp(t) { const s = this.state; return t.replace(/「/g, '“').replace(/」/g, '”').replace(/『/g, '‘').replace(/』/g, '’').replace(/\{name\}/g, s.player.name || '无名').replace(/\{verse\}/g, () => s.flags.my_verse || '拔剑惊星落').replace(/\{word\}/g, s.flags.xiaoman_word || '人'); }
+  interp(t) { const s = this.state; return t.replace(/「/g, '“').replace(/」/g, '”').replace(/『/g, '‘').replace(/』/g, '’').replace(/\{name\}/g, s.player.name || '无名').replace(/\{verse\}/g, () => s.flags.my_verse || '拔剑惊星落').replace(/\{word\}/g, s.flags.xiaoman_word || '人').replace(/\{f:(\w+)\}/g, (_, k) => typeof s.flags[k] === 'string' ? s.flags[k] : ''); }
   castOf(n) { if (!n) return null; if (this._cn?.[n]) return this._cn[n]; this._cn ||= {}; let id = this.chapter?.actors?.find((a) => a.name === n)?.id; if (!id) id = Object.keys(this.book.cast).find((k) => this.book.cast[k].name === n || this.book.cast[k].alias?.includes(n)); return this._cn[n] = id || null; }
   actor(id) { if (id === 'me') id = 'player'; return this.world.actors.get(id) || this.world.actors.get(this.castOf(id)); }
   pmodel() { return this.playerModel(); }

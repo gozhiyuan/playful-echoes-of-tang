@@ -33,5 +33,8 @@ export default {
   kernels: [[yi, 'yi'], [xie, 'xie'], [yuan, 'yuan']].flatMap(([t, h]) => parse(t, h)),
   marks: Object.fromEntries(Object.entries(images).flatMap(([id, o]) => [...o.mark].map((c) => [c, id]))),
   titles: (heart, used) => [...titles[heart], ...(used[0] ? [byImg[used[0]]] : [])],
-  wordNote: {}, env: () => ({ word: null }),
+  wordNote: {},
+  /** 你做过的事，写得出别人写不出的句子（句子后头标 ?pine 之类） */
+  env: (g) => { const f = g?.state?.flags, l = f?.leave_ch1; return { word: null, pine: !f || l === 'pine', shoe: !f || l === 'shoe', cup: !f || l === 'cup' }; },
+  why: { pine: '你种的那棵', shoe: '挂在矮枝上那只', cup: '塞进石缝那只' },
 };

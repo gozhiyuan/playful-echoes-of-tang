@@ -982,6 +982,25 @@
 @else
   李白: 他们问我瀑布那首怎么来的。我说贾兄能作证。他们问，贾兄是谁。
 @end
+@if flag.verse_ch1_mis
+  李白: 你那首，我也还背得。“{f:verse_ch1_mis}”。
+  @if flag.verse_ch1_fate=='borrow'
+    李白: 我拿它在酒楼上吹过牛。人家问谁写的，我说，一个怕出名的。
+  @end
+  @if flag.verse_ch1_off
+    ? 错了一个字。
+      @set verse_ch1_fix
+      我: “{f:verse_ch1_best}”。
+      李白: 十八年，就错一个字！你去翰林院问问，谁办得到？
+    ? 一个字没错。
+      @set verse_ch1_let
+      @bond libai 1
+      : 他得意得很，又背了一遍。还是错在那个字上。
+      > 替你记了十八年，那个字就归他了。
+  @else
+    李白: 一个字没掉吧？纸我也收着呢。收在哪儿，我忘了。
+  @end
+@end
 @bond libai 3
 @if flag.c2_jug
   @prop gj at me/R model=gourd

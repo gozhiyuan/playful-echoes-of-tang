@@ -295,6 +295,11 @@
   @if flag.verse_ch1 || flag.verse_ch2 || flag.verse_ch3 || flag.verse_ch4 || flag.verse_ch5 || flag.verse_c6 || flag.verse_ch7
     : 是我的诗。一句一句，都还记得是在哪儿接上的。
     > 有两处不通。他说过，别改。
+    @if flag.verse_ch7_off
+      : 末一首旁边，有一行小字。
+      : “{f:verse_ch7_best}”，一作“{f:verse_ch7_mis}”。
+      > 我校过几千个“一作”。头一回知道，另外那个字是怎么来的。
+    @end
   @else
     : 一卷白纸，裁好了，裱好了，连轴头都装上了。
     > 有人给我留了地方。
