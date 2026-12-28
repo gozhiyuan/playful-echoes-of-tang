@@ -1,22 +1,39 @@
-"""把画变成可拼接、均值中灰的质地：python tile.py 出图目录 → public/assets/art/tex/*.webp"""
-import sys,os,glob
-import numpy as np,cv2
-from PIL import Image
-CROP={'rock':(300,310,690,700),'earth':(400,250,790,640),'grass':(70,730,330,960)}   # 画成了整块东西的，只取里头一片：x0,y0,x1,y1
-O=os.path.dirname(os.path.abspath(__file__))+'/../../public/assets/art/tex/';os.makedirs(O,exist_ok=True)
-for f in sorted(glob.glob(sys.argv[1]+'/tx_*.png')):
-    a=np.array(Image.open(f).convert('RGB')).astype('float32')/255;
-    k0=os.path.basename(f)[3:-4]
-    if k0 in CROP:x0,y0,x1,y1=CROP[k0];a=cv2.resize(a[y0:y1,x0:x1],(780,780),interpolation=cv2.INTER_CUBIC)
-    # 常带一圈纸边，裁掉
-    d=np.abs(a-np.median(a[:12].reshape(-1,3),0)).sum(-1)>.12;r=np.where(d.mean(1)>.55)[0];c=np.where(d.mean(0)>.55)[0];q=14 if a.shape[0]-len(r)>30 else 0;a=a[r[0]+q:r[-1]+1-q,c[0]+q:c[-1]+1-q] if len(r)>300 and len(c)>300 else a[24:-24,24:-24];n=min(a.shape[:2]);a=a[:n,:n];m=n//5;print('留',n)
-    # 去掉大块明暗（不然一铺开就看出格子）
-    lo=cv2.GaussianBlur(np.tile(a,(3,3,1)),(0,0),n*.14)[n:2*n,n:2*n];a=a/np.maximum(lo,.05)*lo.mean((0,1))
-    # 接缝：两边各让出一条，用最小误差的弯缝叠起来
-    def seam(q):   # 左右方向
-        L,R=q[:,:m],q[:,-m:];e=((L-R)**2).sum(-1);c=e.copy()
-        for y in range(1,len(c)):p=np.pad(c[y-1],1,constant_values=9e9);c[y]+=np.minimum(np.minimum(p[:-2],p[1:-1]),p[2:])
-        x=np.zeros(len(c),int);x[-1]=c[-1].argmin()
-        for y in range(len(c)-2,-1,-1):s=max(0,x[y+1]-1);x[y]=s+c[y,s:x[y+1]+2].argmin()
-        w=(np.arange(m)[None]>x[:,None]).astype('float32');w=cv2.GaussianBlur(w,(0,0),2.2)[...,None];return np.concatenate([R*(1-w)+L*w,q[:,m:-m]],1)
-    a=seam(a);a=seam(a.transpose(1,0,2)).transpose(1,0,2);a=cv2.resize(a,(768,768),interpolation=cv2.INTER_AREA);g=a.mean((0,1));a=a/g*.5;a=.5+(a-.5)*np.array([1,1,1]);im=Image.fromarray((a.clip(0,1)*255).astype('uint8'));k=os.path.basename(f)[3:-4];im.save(O+k+'.webp',quality=82,method=6);print(k,os.path.getsize(O+k+'.webp')//1024,'KB 反差 %.3f'%a.std())
+"""江行长卷：把一张画从中间剪开、换边、叠接，做成首尾相接的图（接缝落在崖壁里，不用镜像）。出图目录写死在 P，换机器要改。"""
+from PIL import Image,ImageFilter,ImageEnhance
+import numpy as np
+R='public/assets/art/run/'
+def roll(f,cut,ov,fe,out):
+    a=np.asarray(Image.open(f).convert('RGBA')).astype(float)/255;h,w=a.shape[:2]
+    A=a[:,:cut];B=a[:,cut:] # A 左半（左边是切口），B 右半（右边是切口）；拼成 B|A，A 压在 B 上，切口羽化成斜的
+    r=np.clip((B.shape[1]-np.arange(B.shape[1]))/(ov*.55),0,1);B=B.copy();B[...,3]*=(r*r*(3-2*r))[None]
+    W=B.shape[1]+A.shape[1]-ov;o=np.zeros((h,W,4));o[:,:B.shape[1]]=B;x0=B.shape[1]-ov
+    yy=np.arange(h)[:,None];xx=np.arange(A.shape[1])[None];edge=(ov-fe)*(.5+.32*np.sin(yy/h*5.2+.6)+.12*np.sin(yy/37.)+.05*np.sin(yy/11.))*np.clip(yy/h/.42,0.02,1)
+    m=np.clip((xx-edge)/fe,0,1);m=m*m*(3-2*m)
+    bk=o[:,x0:].copy();al=A[...,3:]*m[...,None];n=al+bk[...,3:]*(1-al)
+    # B 的右端也要淡出，免得露直边
+    rgb=(A[...,:3]*al+bk[...,:3]*bk[...,3:]*(1-al))/np.maximum(n,1e-4);o[:,x0:,:3]=rgb;o[:,x0:,3:]=n
+    im=Image.fromarray((o.clip(0,1)*255).round().astype('uint8'));im.save(R+out,quality=86,method=6);print(out,im.size)
+import sys
+P='/tmp/claude-0/s/473412459574/scratchpad/v2/'
+import os,shutil
+for f in ('mid','far'):
+    if not os.path.exists(P+f'run_{f}.webp'):shutil.copy(R+f+'.webp',P+f'run_{f}.webp')
+roll(P+'run_mid.webp',1330,300,130,'mid.webp');roll(P+'run_far.webp',1000,420,260,'far.webp')
+w=np.asarray(Image.open('/tmp/claude-0/s/473412459574/scratchpad/v2/out/r_water.png').convert('RGB').crop((462,252,948,448)).resize((1536,619),Image.LANCZOS)).astype(float)/255
+g=w.mean(2,keepdims=True);w=g+(w-g)*.62;w=w*np.array([1.12,1.05,1.16])+np.array([.05,.06,.07]);h=w.shape[0]
+al=np.clip(np.arange(h)/(h*.2),0,1)[:,None];al=np.repeat(al*al*(3-2*al),w.shape[1],1)
+Image.fromarray((np.dstack([w.clip(0,1),al])*255).round().astype('uint8')).save(R+'water.webp',quality=84,method=6)
+o=Image.new('RGB',(1500,700),(240,215,190));y=0
+for f in ('mid','far'):
+    a=Image.open(R+f+'.webp').convert('RGBA');a.thumbnail((750,350));
+    for x in (0,a.width):o.paste(a,(x,y),a)
+    y+=350
+o.save(P+'ct.png')
+# 前景芦苇：画里带了山，只留左半暗绿的草和穗，镜像着接
+a=np.asarray(Image.open(P+'out/r_fg.png').convert('RGB')).astype(float)/255;h,w=a.shape[:2]
+px=[0,70,150,215,290,345,420,560,650,700,745,790,830,862,900,1000,1060,1130,1180,1240,1344];py=[130,130,160,225,270,300,325,318,335,372,420,450,448,372,332,325,298,252,220,190,180]
+top=np.interp(np.arange(w),px,py)[None];yy=np.arange(h)[:,None];L=a@np.array([.3,.59,.11]);sat=a.max(2)-a.min(2)
+from scipy.ndimage import gaussian_filter as gf
+dk=np.clip((.60-L)/.16,0,1);dens=gf((L<.42).astype(float),9);m=np.maximum(dk,np.clip((dens-.42)/.25,0,1)*np.clip((yy-top-60)/40,0,1))*np.clip((yy-top)/14,0,1)
+o=np.dstack([a*np.array([.92,1.,1.04]),gf(m,.6)]);im=Image.fromarray((o.clip(0,1)*255).astype('uint8')).crop((0,110,760,h)).resize((1520,2*(h-110)),Image.LANCZOS)
+im.save(R+'fg.webp',quality=84,method=6);b=Image.new('RGB',im.size,(200,225,225));b.paste(im,(0,0),im);b.save(P+'ct.png');print('fg',im.size)

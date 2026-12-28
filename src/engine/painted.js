@@ -1,7 +1,7 @@
 // 画片：用整幅插画拍诗影。一镜 = 一幅带深度的画慢慢推（paint），或几层长卷以不同速度流过（run）。画面完全由 t 决定，离线渲染与播放一致。
 // 用法：在影片模块里  const P = await painted(S, [镜头…]);  return { update: (t) => P.at(t), dispose: P.dispose };
 // paint 镜：{ a, b, art, from:[x,y,z], to:[x,y,z], par, inn, tint, ex, sat, v:{from,to} }   x,y=画面中心落在画上的位置(0..1)，z=放大几倍，par=深度错动幅度，inn=洇开秒数，v=竖屏另取景
-// run 镜：{ a, b, run:true, D:(u,d)=>走了多远, V:(u,d)=>速度, cam:(u,d)=>[x,y,vh], layers:[…], boat:{…} }
+// run 镜（层里 tile:true = 首尾相接的图，否则镜像接）：{ a, b, run:true, D:(u,d)=>走了多远, V:(u,d)=>速度, cam:(u,d)=>[x,y,vh], layers:[…], boat:{…} }
 import * as THREE from 'three';
 import { tex, untex, white, clear } from './scroll/tex.js';
 import { NOISE } from './scroll/glsl.js';
@@ -23,7 +23,7 @@ export async function painted(S, shots, { order = -60 } = {}) {
   const add = (geo, frag, u, z) => { const m = new THREE.Mesh(geo, new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, vertexShader: V, fragmentShader: frag, uniforms: u })); m.frustumCulled = false; m.renderOrder = z; S.ui.add(m); return m; };
   const L = await Promise.all(shots.map(async (q, i) => {
     if (!q.run) { const base = `art/${q.art}`, [t, z] = await Promise.all([T(base + '.webp'), T(base + '.d.webp')]); const ia = t ? t.userData.w / t.userData.h : 16 / 9; const u = { uT: { value: t || white() }, uZ: { value: z || white() }, uHas: { value: z ? 1 : 0 }, uC: { value: new THREE.Vector2(.5, .5) }, uS: { value: new THREE.Vector2(1, 1) }, uPar: { value: new THREE.Vector2() }, uA: { value: 1 }, uK: { value: i * 1.37 + 1 }, uTime: { value: 0 }, uSat: { value: q.sat ?? 1 }, uEx: { value: q.ex ?? 1 }, uFlow: { value: q.flow || 0 }, uMist: { value: q.mist || 0 }, uTint: { value: col(q.tint) } }; return { q, u, ia, m: add(new THREE.PlaneGeometry(2, 2), PF, u, order + 20 + i * .1) }; }
-    const g = { q, ms: [] }; for (const l of q.layers) { const t = await T(`art/${l.art}.webp`, l.sprite ? {} : { mirror: true }), ta = t ? t.userData.w / t.userData.h : 2; const u = { uT: { value: t || clear() }, uO: { value: 0 }, uW: { value: 1 }, uA: { value: 1 }, uTime: { value: 0 }, uWater: { value: l.water || 0 }, uBlur: { value: 0 }, uHaze: { value: l.haze || 0 }, uSat: { value: q.sat ?? 1 }, uEx: { value: q.ex ?? 1 }, uSp: { value: 0 }, uCut: { value: l.cut || 0 }, uTint: { value: col(q.tint) }, uHz: { value: col(q.hz || '#ede3d1') } }; g.ms.push({ l, u, ta, m: add(new THREE.PlaneGeometry(1, 1), RF, u, order + (l.order || 0) * .1 + i * .001) }); } return g;
+    const g = { q, ms: [] }; for (const l of q.layers) { const t = await T(`art/${l.art}.webp`, l.sprite ? {} : l.tile ? { tile: true } : { mirror: true }), ta = t ? t.userData.w / t.userData.h : 2; const u = { uT: { value: t || clear() }, uO: { value: 0 }, uW: { value: 1 }, uA: { value: 1 }, uTime: { value: 0 }, uWater: { value: l.water || 0 }, uBlur: { value: 0 }, uHaze: { value: l.haze || 0 }, uSat: { value: q.sat ?? 1 }, uEx: { value: q.ex ?? 1 }, uSp: { value: 0 }, uCut: { value: l.cut || 0 }, uTint: { value: col(q.tint) }, uHz: { value: col(q.hz || '#ede3d1') } }; g.ms.push({ l, u, ta, m: add(new THREE.PlaneGeometry(1, 1), RF, u, order + (l.order || 0) * .1 + i * .001) }); } return g;
   }));
   return {
     at(t) {

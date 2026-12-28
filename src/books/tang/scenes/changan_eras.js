@@ -173,6 +173,7 @@ export async function changanEras(w, def) {
   // ---------- 接口 ----------
   // 目标点跟着人走：cl_go 在街上指石板、下了地窖指小满；go_dufu 在街上指杜甫、在地窖里指梯子
   { const mk = (k, out, inn) => { const g = w.points[k] = { ...w.points[out] }; w.onUpdate(() => { const p = w.app.pl?.pos, u = p && p.y < -2.6 && inCl(p.x, p.z, 1), t = w.points[u ? inn : out], a = !u && w.actors.get(out)?.pos || t; g.x = a.x; g.z = a.z; g.y = a.y; g.yaw = t.yaw; }); }; mk('cl_go', 'slab', 'cl_x'); mk('go_dufu', 'dufu', 'cl_up'); }
+  w.via = (p, q) => p.y < -2.6 && inCl(p.x, p.z, 1) && !inCl(q.x, q.z, 1) ? w.points.cl_up : null; // 在地窖里，去外头的目标先指梯子
   let fk = null; w.api = { eras: E, inCellar: () => !!w.inCellar,
     panel(id) { const n = id === 'cellar' ? 'cl_in' : w.points[id] ? id : 'start', p = w.app.pl; if (p) { w.place(p, n); w.cam.snap = 1; w.cam.yaw = w.points[n].yaw + Math.PI; } },
     /** 743 的人和灯：ch2 喝过酒之后散场；ch5 是正月十六，本来就剩几个人 */

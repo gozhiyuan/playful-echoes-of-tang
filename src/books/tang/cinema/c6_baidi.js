@@ -5,7 +5,7 @@ export default { id: 'c6_baidi', async create(S) {
   const [L1, L2, L3, L4] = S.lines.map((l) => l.start), D = S.dur, go = S.cue('launch') || 3.4, open = S.cue('open') || 24.6, v = S.aspect < 1; S.titleColor = '#2b2320'; S.titleEnd = go + 1.6; S.titleCard?.(); S.subtitles.color = '#2a2320';
   const near = L2 - 1.1, wild = L3 - .9, blur = L4 - .8, boat = (o = {}) => ({ art: 'run/boat_l', sprite: 1, h: 2.9, cut: .02, order: 20, tilt: (t) => Math.sin(t * 2.3) * .02 + Math.sin(t * 5.1) * .008, ...o });
   const acc = (v0, a) => ({ D: (u) => -(v0 * u + a * u * u / 2), V: (u) => v0 + a * u }), run1 = acc(1.6, 2.6), run2 = acc(17, 5.5);
-  const LY = (o = {}) => [{ art: 'run/sky', y: 0, h: 9.6, k: .015, order: 0, blur: 0 }, { art: 'run/far', y: 1.6, h: 5.6, k: .1, order: 2, haze: .28, off: .1 }, { art: 'run/mid', y: 1.5, h: 7.4, k: .34, order: 4, haze: .05, off: o.off || 0 }, { art: 'run/water', y: -1.4, h: 4.1, k: .85, order: 8, water: 1 }, boat(o.boat), { art: 'run/fg', y: -1.5, h: 3.2, k: 1.9, order: 60, blur: 1.4, off: .3, a: o.fg }];
+  const LY = (o = {}) => [{ art: 'run/sky', y: 0, h: 9.6, k: .015, order: 0, blur: 0 }, { art: 'run/far', tile: 1, y: 1.6, h: 5.6, k: .1, order: 2, haze: .28, off: .1 }, { art: 'run/mid', tile: 1, y: 1.5, h: 7.4, k: .34, order: 4, haze: .05, off: o.off || 0 }, { art: 'run/water', y: -1.4, h: 4.1, k: .85, order: 8, water: 1 }, boat(o.boat), { art: 'run/fg', y: -1.5, h: 3.2, k: 1.9, order: 60, blur: 1.4, off: .3, a: o.fg }];
   const P = await painted(S, [
     // 朝辞白帝彩云间：先在云上，再往下找到那条船
     { a: 0, b: go + 1.2, art: 'baidi/gate_759', from: [.5, .62, 1.12], to: [.5, .5, 1.02], par: .03, mist: .25, v: { from: [.5, .6, 1.1], to: [.52, .5, 1] } },
