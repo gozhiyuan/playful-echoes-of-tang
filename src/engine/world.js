@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import * as N from './nature.js';
 import { G, NLAMP, NSPOT, applyTime, makeSky, TIMES, paintMat, rawMat } from './paint.js';
 import { Actor, hasModel, loadModel } from './actors.js';
+import { followCam, backToFollow, calm } from './camera.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), clamp = (a, b, x) => Math.max(a, Math.min(b, x));
 export class World {
   constructor(app) {
@@ -20,8 +21,8 @@ export class World {
   circle(x, z, r, h = 3) { this.circles.push({ x, z, r, h }); this.navDirty = true; }
   box(x, z, w, d, deg = 0, h = 4) { const a = deg * Math.PI / 180; const b = { x, z, hw: w / 2, hd: d / 2, c: Math.cos(a), s: Math.sin(a), h }; this.boxes.push(b); this.navDirty = true; return b; }
   removeBox(b) { this.boxes = this.boxes.filter((q) => q !== b); this.navDirty = true; }
-  /** 可行走平台（桥、台基、楼梯）：局部坐标矩形内，y 为常数或 (lx,lz)=>y；优先级高于地形（取较高者，除非 force） */
-  deck({ x, z, w, d, deg = 0, y, force = false }) { const a = deg * Math.PI / 180, k = { x, z, hw: w / 2, hd: d / 2, c: Math.cos(a), s: Math.sin(a), y, force }; this.decks.push(k); this.navDirty = true; return k; }
+  /** 可行走平台（桥、台基、楼梯）：局部坐标矩形内，y 为常数或 (lx,lz)=>y；优先级高于地形（取较高者，除非 force）；surf 脚步声：wood（默认）stone earth grass snow water */
+  deck({ x, z, w, d, deg = 0, y, force = false, surf }) { const a = deg * Math.PI / 180, k = { x, z, hw: w / 2, hd: d / 2, c: Math.cos(a), s: Math.sin(a), y, force, surf }; this.decks.push(k); this.navDirty = true; return k; }
   lamp(x, y, z, r = 9, color = '#ffb25e', k = 1, nightOnly = true) { const c = new THREE.Color(color), l = { p: V(x, y, z), r, c, k, nightOnly, on: 1 }; this.lamps.push(l); return l; }
   onUpdate(f) { this.updaters.push(f); }
   /** 补白：apply(cardId, world, instant) 负责把桥之类造出来并放开通行 */
@@ -31,11 +32,19 @@ export class World {
   places(n, seed, R, f, { s = [.8, 1.2], sink = 0, gap = 0, keep = 2.5 } = {}) { const r = N.mulberry(seed), out = []; const pts = Object.values(this.points); let g = 0; while (out.length < n && g++ < n * 30) { const x = (r() - .5) * 2 * R, z = (r() - .5) * 2 * R; if (r() > f(x, z)) continue; if (keep && pts.some((p) => (p.x - x) ** 2 + (p.z - z) ** 2 < keep * keep)) continue; if (gap && out.some((p) => (p[0] - x) ** 2 + (p[2] - z) ** 2 < gap * gap)) continue; out.push([x, this.hf(x, z) - sink, z, r() * 6.28, N.lerp(s[0], s[1], r())]); } return out; }
   // ---------- 查询 ----------
   heightAt(x, z) { let h = this.hf(x, z); for (const k of this.decks) { const dx = x - k.x, dz = z - k.z, lx = dx * k.c - dz * k.s, lz = dx * k.s + dz * k.c; if (Math.abs(lx) <= k.hw && Math.abs(lz) <= k.hd) { const y = typeof k.y === 'function' ? k.y(lx, lz) : k.y; h = k.force ? y : Math.max(h, y); } } return h; }
-  onDeck(x, z) { return this.decks.some((k) => { const dx = x - k.x, dz = z - k.z; return Math.abs(dx * k.c - dz * k.s) <= k.hw && Math.abs(dx * k.s + dz * k.c) <= k.hd; }); }
+  deckAt(x, z) { return this.decks.findLast((k) => { const dx = x - k.x, dz = z - k.z; return Math.abs(dx * k.c - dz * k.s) <= k.hw && Math.abs(dx * k.s + dz * k.c) <= k.hd; }); }
+  onDeck(x, z) { return !!this.deckAt(x, z); }
   blocked(x, z, r = .3) { if (!this.inB(x, z) && !this.onDeck(x, z)) return true; for (const c of this.circles) if ((x - c.x) ** 2 + (z - c.z) ** 2 < (c.r + r) ** 2) return true; for (const b of this.boxes) { const dx = x - b.x, dz = z - b.z; if (Math.abs(dx * b.c - dz * b.s) < b.hw + r && Math.abs(dx * b.s + dz * b.c) < b.hd + r) return true; } return false; }
-  tryMove(p, dx, dz, r = .3) { const h0 = this.heightAt(p.x, p.z), ok = (x, z) => { if (this.blocked(x, z, r)) return false; const st = Math.hypot(x - p.x, z - p.z), h = this.heightAt(x, z); return h - h0 < (this.stepUp || .5) && h - h0 > -1.0 && (st < .001 || Math.abs(this.heightAt(p.x + (x - p.x) / st * .5, p.z + (z - p.z) / st * .5) - h0) < (this.stepUp || .5) + .25); };
+  /** 走一小步，撞上就顺着滑。先按墙和柱子的法线把人推出来（滑得匀、不抖），边界和高台再用转角度的办法试 */
+  tryMove(p, dx, dz, r = .3) {
+    const h0 = this.heightAt(p.x, p.z), up = this.stepUp || .5, ok = (x, z) => { if (this.blocked(x, z, r)) return false; const st = Math.hypot(x - p.x, z - p.z), h = this.heightAt(x, z); return h - h0 < up && h - h0 > -1.0 && (st < .001 || Math.abs(this.heightAt(p.x + (x - p.x) / st * .5, p.z + (z - p.z) / st * .5) - h0) < up + .25); };
     if (this.blocked(p.x, p.z, r - .02)) { /* 卡住自救 */ for (let k = 1; k < 30; k++) for (let a = 0; a < 12; a++) { const x = p.x + Math.cos(a * .524) * k * .15, z = p.z + Math.sin(a * .524) * k * .15; if (!this.blocked(x, z, r)) { p.x = x; p.z = z; p.y = this.heightAt(x, z); return true; } } }
-    const c = [[dx, dz]]; for (const a of [.5, -.5, 1, -1, 1.35, -1.35]) c.push([(dx * Math.cos(a) - dz * Math.sin(a)) * Math.cos(a), (dx * Math.sin(a) + dz * Math.cos(a)) * Math.cos(a)]); for (const [ax, az] of c) if (ok(p.x + ax, p.z + az)) { p.x += ax; p.z += az; return true; } return false; }
+    if (ok(p.x + dx, p.z + dz)) { p.x += dx; p.z += dz; p._sl = 0; return true; } const len = Math.hypot(dx, dz); if (len < 1e-6) return false;
+    { const q = this.pushOut(p.x + dx, p.z + dz, r + .002), mx = q[0] - p.x, mz = q[1] - p.z, m = Math.hypot(mx, mz), k = m > len ? len / m : 1; if (mx * dx + mz * dz > len * len * .02 && ok(p.x + mx * k, p.z + mz * k)) { p.x += mx * k; p.z += mz * k; return true; } }
+    const side = p._sl || 1; for (let a = .2; a < 1.5; a += .16) for (const s of [side, -side]) { const c = Math.cos(a), x = (dx * c - dz * Math.sin(a * s)) * c, z = (dx * Math.sin(a * s) + dz * c) * c; if (ok(p.x + x, p.z + z)) { p.x += x; p.z += z; p._sl = s; return true; } } return false;
+  }
+  /** 把 (x,z) 推到所有圆和方块外面 r 米处 */
+  pushOut(x, z, r) { for (let n = 0; n < 4; n++) { let hit = 0; for (const c of this.circles) { const dx = x - c.x, dz = z - c.z, R = c.r + r, d2 = dx * dx + dz * dz; if (d2 < R * R) { const d = Math.sqrt(d2) || 1e-4; x = c.x + dx / d * (R + 1e-4); z = c.z + dz / d * (R + 1e-4); hit = 1; } } for (const b of this.boxes) { const dx = x - b.x, dz = z - b.z; let u = dx * b.c - dz * b.s, v = dx * b.s + dz * b.c; const eu = b.hw + r - Math.abs(u), ev = b.hd + r - Math.abs(v); if (eu > 0 && ev > 0) { if (eu < ev) u = Math.sign(u || 1) * (b.hw + r + 1e-4); else v = Math.sign(v || 1) * (b.hd + r + 1e-4); x = b.x + u * b.c + v * b.s; z = b.z - u * b.s + v * b.c; hit = 1; } } if (!hit) break; } return [x, z]; }
   // ---------- 导航（1m 网格，从目标做距离场） ----------
   buildNav() { const R = this.navR, c = this.navC || (R <= 50 ? .5 : 1), n = Math.ceil(R * 2 / c), w = new Uint8Array(n * n), H = new Float32Array(n * n); for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = (i + .5) * c - R, z = (j + .5) * c - R; H[j * n + i] = this.heightAt(x, z); w[j * n + i] = this.blocked(x, z, .34) ? 0 : 1; } this.nav = { R, n, w, H, c }; this.navDirty = false; this._field = {}; }
   field(tx, tz) { if (this.navDirty || !this.nav) this.buildNav(); const { R, n, w, H, c: S } = this.nav, key = (tx / S | 0) + ',' + (tz / S | 0), up = S < 1 ? .6 : .95; if (this._field[key]) return this._field[key]; const D = new Float32Array(n * n).fill(1e9), q = []; let i0 = clamp(2, n - 3, Math.floor((tx + R) / S)), j0 = clamp(2, n - 3, Math.floor((tz + R) / S)); for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) { const k = (j0 + j) * n + i0 + i; if (w[k]) { D[k] = Math.hypot(i, j); q.push(k); } } if (!q.length) { D[j0 * n + i0] = 0; q.push(j0 * n + i0); } for (let h = 0; h < q.length; h++) { const k = q[h], x = k % n, y = k / n | 0; for (const [dx, dy, c] of [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, 1.41], [1, -1, 1.41], [-1, 1, 1.41], [-1, -1, 1.41]]) { const a = x + dx, b = y + dy; if (a < 0 || b < 0 || a >= n || b >= n) continue; const m = b * n + a; if (!w[m] || Math.abs(H[m] - H[k]) > up) continue; if (dx && dy && (!w[y * n + a] || !w[b * n + x])) continue; const nd = D[k] + c; if (nd < D[m] - .01) { D[m] = nd; q.push(m); } } } const ks = Object.keys(this._field); if (ks.length > 12) delete this._field[ks[0]]; return this._field[key] = D; }
@@ -61,16 +70,13 @@ export class World {
   // ---------- 相机 ----------
   shot(pos, look, fov = 40, k = 3) { Object.assign(this.cam, { mode: 'shot', sp: pos.clone(), sl: look.clone(), fov, k }); }
   cut() { if (this.cam.mode === 'shot') { this.cam.pos.copy(this.cam.sp); this.cam.look.copy(this.cam.sl); } }
-  follow() { this.cam.mode = 'follow'; this.cam.fov = 46; this.cam.k = 4; }
+  follow() { backToFollow(this); }
   updateCam(dt, player, input) {
     const c = this.cam, cam = this.camera;
-    if (c.mode === 'follow' && player) { if (input) { const lx = input.look.dx, ly = input.look.dy; if (lx || ly) c.idle = 0; c.yaw -= lx * .0045; c.pitch = clamp(-.18, 1.1, c.pitch + ly * .0035); c.dist = clamp(2.6, 11, c.dist * (1 + (input.zoom || 0) * .25)); } c.idle += dt;
-      if (player.moving && c.idle > 1.4) { let d = player.yaw + Math.PI - c.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); if (Math.abs(d) < 2.5) c.yaw += d * dt * .55; c.pitch += (.24 - c.pitch) * dt * .4; }
-      const tall = 1.45, t = V(player.pos.x, player.pos.y + tall, player.pos.z); c.tgt.lerp(t, Math.min(1, dt * 9)); if (c.tgt.distanceTo(t) > 8) c.tgt.copy(t); let D = c.dist; const dir = V(Math.sin(c.yaw) * Math.cos(c.pitch), Math.sin(c.pitch), Math.cos(c.yaw) * Math.cos(c.pitch));
-      for (let s = .6; s <= D; s += .35) { const x = c.tgt.x + dir.x * s, z = c.tgt.z + dir.z * s, y = c.tgt.y + dir.y * s; if (this.hf(x, z) > y - .25 || this.solidAt(x, y, z) || this.ceiled(x, y, z)) { D = Math.max(.9, s - .4); break; } } if (this.camBox) { const B = this.camBox; for (; D > .9; D -= .1) { const x = c.tgt.x + dir.x * D, z = c.tgt.z + dir.z * D; if (x > B[0] && x < B[1] && z > B[2] && z < B[3]) break; } } c.D = (c.D ?? D) + (D - (c.D ?? D)) * Math.min(1, dt * (D < c.D ? 14 : 3)); const p = c.tgt.clone().addScaledVector(dir, c.D); const l = c.tgt.clone(); if (c.snap) { c.pos.copy(p); c.look.copy(l); c.snap = 0; } const k = Math.min(1, dt * 12); c.pos.lerp(p, k); c.look.lerp(l, k);
+    if (c.mode === 'follow' && player) { followCam(this, dt, player, input);
     } else if (c.mode === 'shot') { const k = 1 - Math.exp(-dt * c.k); c.pos.lerp(c.sp, k); c.look.lerp(c.sl, k); }
     else if (c.mode === 'gaze' && player) { c.yaw -= input.look.dx * .0032; c.gp = clamp(-1.0, 1.35, (c.gp ?? .1) - input.look.dy * .003); const e = V(player.pos.x, player.pos.y + 1.55, player.pos.z); c.pos.lerp(e, Math.min(1, dt * 8)); const a = c.yaw + Math.PI; c.look.copy(c.pos).add(V(Math.sin(a) * Math.cos(c.gp) * 10, Math.sin(c.gp) * 10, Math.cos(a) * Math.cos(c.gp) * 10)); }
-    cam.position.copy(c.pos); if (this.shake > 0) { this.shake -= dt; cam.position.x += (Math.random() - .5) * this.shake * .25; cam.position.y += (Math.random() - .5) * this.shake * .25; } cam.lookAt(c.look); const port = cam.aspect < 1 ? 1.32 : 1; cam.fov += (Math.min(82, c.fov * port) - cam.fov) * Math.min(1, dt * 5); cam.updateProjectionMatrix();
+    cam.position.copy(c.pos); if (this.shake > 0 && (this.shake -= dt, !calm(this.app?.settings))) { cam.position.x += (Math.random() - .5) * this.shake * .25; cam.position.y += (Math.random() - .5) * this.shake * .25; } cam.lookAt(c.look); const port = cam.aspect < 1 ? 1.32 : 1; cam.fov += (Math.min(82, c.fov * port + (c.mode === 'follow' ? c.wide || 0 : 0)) - cam.fov) * Math.min(1, dt * 5); cam.updateProjectionMatrix();
     const cut = G.uCut.value, on = c.mode === 'follow' && player; if (on) cut.set(c.tgt.x, c.tgt.y - .25, c.tgt.z, Math.min(1, cut.w + dt * 5)); else cut.w = Math.max(0, cut.w - dt * 6);
   }
   /** 屋顶：w.ceils=[{x,z,hw,hd,deg,y}]，镜头不得穿到 y 之上（出檐范围内） */

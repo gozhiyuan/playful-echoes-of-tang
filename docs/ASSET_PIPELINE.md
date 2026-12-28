@@ -9,10 +9,41 @@
 | 手里的模型 | 怎么放 |
 | --- | --- |
 | 用本游戏骨架做的 | 直接覆盖同名 `.glb`，什么都不用写 |
-| Mixamo、VRM 或外包给的骨架 | 放进 `models/`，表里写 `libai_old: { file: 'libai_v3', rig: { map: 'mixamo', height: 1.72 } }` |
+| Mixamo、虚幻、Rigify、Biped、VRM 的骨架 | 放进 `models/`，表里写 `libai_old: { file: 'libai_v3', rig: { height: 1.72 } }` |
 | 骨名自成一套 | `rig: { map: { hips: 'Bip01 Pelvis', spine: '…', … }, height: 1.72 }` |
 
-外来骨架进游戏时，`src/engine/retarget.js` 会把 87 个动作按它的比例和静止姿势重烘一遍，T 字、A 字站姿都行，厘米、米都行，手上自动补道具挂点。检验：`node tools/models3d/retarget_test.mjs`。
+外来骨架进游戏时，`src/engine/retarget.js` 的 `normalize()` 先把它**规整**成本游戏的骨架：认骨名、转正（z 朝上、背对镜头都行）、手臂摆成我们的 A 字、把皮按这个姿势烘进顶点、每根骨头的静止旋转归零、缩到指定身高、脚底放到 0。之后它和自家模型没有区别，骑姿、坐姿、手持物、脚步、转头都不用另写。手指、头发、扭转骨这些多出来的骨头跟着上一级走。
+
+| `rig` 里可写 | 意思 |
+| --- | --- |
+| `height` | 身高（米）。必写 |
+| `map` | 省略或 `'auto'` 自动认 Mixamo、虚幻、Rigify、3ds Max Biped、VRM/VRoid（前缀如 `mixamorig1:` 不用管）；认不出就写对照表，一格可给几个备选 |
+| `clips` | `{ walk: 'Walking', idle: 'Breathing Idle' }`：这几个动作用模型自带的，会换算到规整后的骨架上，往前走的改成原地走。其余照用我们的 |
+
+缺了必须的骨头（髋、脊、头、上臂前臂、大腿小腿脚）会在控制台说缺哪根，并照旧显示模型，不会卡住游戏。
+
+**检验**
+- `node tools/models3d/retarget_test.mjs`：造七副外来骨架（T 字和 A 字、厘米英寸米、z 朝上、背对、腿长腿短、骨头带乱旋转、中间多骨头），套上全部动作，四肢指向差不得超过 3°，另查身高、脚底、左右前后、皮和挂件、步态、自带动作。
+- `node tools/models3d/foreign_glb.mjs 自家.glb 出.glb ue`：把自家模型改成外来的样子，放进 `models/` 在真游戏里看。
+
+### 动作层
+剧本、玩法、影片只写**语义动作名**（`idle walk run sit talk …`，全表见 CONTRACT.md）。`actors.js` 按这个次序找实际用哪一段：人物表 `clips` 对照 → 清单 `manifest.json` 的对照 → 同名 → `FALL` 里的近似动作 → 站着。所以少几个动作也能演完全书。
+
+- **走路不用填数字。** `gait.js` 从动作本身量出步幅、触地时刻、脚底高低，按实际地速定步频步幅，走和跑按速度混合，触地的脚钉在原处，坡和台阶左右脚分别落。换了动作、换了身高都会重新量。要求只有一条：`walk`、`run` 是原地循环，脚交替着地。
+- **叠加层**（呼吸、转弯倾身、看人）只动 `spine chest neck head`，加在任何动作之上，动作里不用留空。
+- **淡变**：`FADE` 表管每种动作换进来用几秒；任何时刻权重之和为 1，不会露出 A 字站姿。
+- **脚步声**在脚真正落地时响，按 `surfaceAt()` 选声音：平台写 `w.deck({…, surf:'stone'})`，场景定义写 `step:'stone'`，或给 `w.surf = (x,z) => 'grass'`。可用 `grass earth stone wood snow water`。
+
+### 谁跟谁无关
+| 换什么 | 改哪里 | 不用动 |
+| --- | --- | --- |
+| 模型 | `models/*.glb`，外来骨架在 `models.js` 写 `rig` | 动作、玩法、剧本 |
+| 骨架 | `models.js` 的 `rig.map` | 模型以外的一切 |
+| 动作 | `anims_human.glb`（同名替换），或 `rig.clips`、`clips` | 模型、玩法 |
+| 上色 | `models.js` 的 `material` | 模型、动作 |
+| 手感 | `drive.js` 的 `FEEL`，`camera.js` | 模型、动作 |
+
+走动、镜头改过以后跑一遍 `node tools/move_bench.cjs '网址' ch6,ch2`：量每步脚底滑多少厘米、镜头的最大加速度、贴墙抖不抖。
 
 本游戏骨架约定（自己做模型时照这个）：
 - 米制，y 朝上，脸朝 +z，脚底在 y = 0；A 字站姿；每根骨头静止旋转为零。
