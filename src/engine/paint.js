@@ -1,5 +1,6 @@
 // 水墨/青绿 渲染核心：全局 uniform、笔触材质、天空、后期墨线。整个管线工作在显示(sRGB)空间，像真颜料那样直接混色。
 import * as THREE from 'three';
+import { pic } from './asset.js';
 THREE.ColorManagement.enabled = false;
 const V3 = (h) => { const c = new THREE.Color(h); return new THREE.Vector3(c.r, c.g, c.b); };
 export const rgb = (h) => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; };
@@ -38,12 +39,25 @@ vec3 unpainted(vec3 c,vec3 p,float shade){cutaway(p);float pt=paintAt(p);float g
 vec3 lamps(vec3 p,vec3 n){vec3 a=vec3(0.);for(int i=0;i<${NLAMP};i++){vec4 l=uLampP[i];if(uLampC[i].w>0.){vec3 d=l.xyz-p;float r=length(d);float k=max(0.,1.-r/l.w);a+=uLampC[i].rgb*uLampC[i].w*k*k*(.45+.55*max(0.,dot(n,d/max(r,.01))));}}return a;}
 `;
 const uni = () => { G.uNoise.value ||= noiseTex(); return G; };
+// ---------- 手绘质地 ----------
+// 可拼接的画（assets/art/tex/*.webp，均值已归到中灰，只管“笔触”，颜色仍由各处自己定）。没装好之前是一片中灰，等于没有。
+const TX = {}; let texOff = false;
+export const noPaintTex = () => { texOff = true; };
+function ptex(id) { if (!TX[id]) { const g = new THREE.DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1); g.needsUpdate = true; const u = TX[id] = { value: g }; if (!texOff) pic(`art/tex/${id}.webp`).then((s) => s && new THREE.TextureLoader().load(s, (t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; t.colorSpace = THREE.NoColorSpace; u.value = t; }, undefined, () => 0)); } return TX[id]; }
+/** 质地的搭配：[平处, 平处有草, 陡处, 一块几米, 几成] */
+const TEXSET = { cliff: ['rock', 'grass', 'cliff', 9, .85], ground: ['earth', 'grass', 'cliff', 3.4, .8], rock: ['rock', 'rock', 'rock', 2.4, .9], wood: ['wood', 'wood', 'wood', 1.6, .8] };
+const TEXFRAG = `
+        #ifdef USE_PT
+        {vec2 su=an.x>an.z?vWP.zy:vWP.xy;float ty=smoothstep(.5,.78,an.y+(nA.g-.5)*.3),gr=smoothstep(.0,.07,pBase.g-pBase.r+.02+(nB.r-.5)*.05);vec2 r2=mat2(.8,.6,-.6,.8)*vWP.xz;
+        vec3 fl=mix(texture2D(uPA,vWP.xz/uPS).rgb*.62+texture2D(uPA,r2/uPS*.37).rgb*.38,texture2D(uPB,vWP.xz/uPS).rgb*.62+texture2D(uPB,r2/uPS*.37).rgb*.38,gr),st=texture2D(uPC,su/uPS).rgb*.5+texture2D(uPC,su/uPS*.31+.4).rgb*.5;
+        c*=mix(vec3(1.),mix(st,fl,ty)*2.,uPK);}
+        #endif`;
 /** 笔触材质：Lambert 光照 → 三段晕染 + 纸雾 + 留白。opts: color,map,vertexColors,side,alphaTest,transparent,wind(摆动幅度),line(0..1 折痕墨线),wash(颜料斑驳),strata(竖皴),emissive(自发光 0..1),skin(少阴影) */
 export function paintMat(o = {}) {
-  const { foliage = false, wind = 0, line = 1, wash = 1, strata = 0, emissive = 0, soft = 0, ...rest } = o;
-  const m = new THREE.MeshLambertMaterial(rest);
+  const { foliage = false, wind = 0, line = 1, wash = 1, strata = 0, emissive = 0, soft = 0, tex = strata >= .45 ? 'cliff' : strata > .2 ? 'ground' : null, ...rest } = o;
+  const m = new THREE.MeshLambertMaterial(rest), ts = TEXSET[tex]; if (ts) m.defines = { ...m.defines, USE_PT: 1 };
   if (rest.transparent) { m.blending = THREE.CustomBlending; m.blendSrc = THREE.SrcAlphaFactor; m.blendDst = THREE.OneMinusSrcAlphaFactor; m.blendSrcAlpha = THREE.ZeroFactor; m.blendDstAlpha = THREE.OneFactor; }
-  m.userData.u = { uWash: { value: wash }, uStrata: { value: strata }, uEmis: { value: emissive }, uLineK: { value: line }, uWindA: { value: wind }, uSoft: { value: soft } };
+  m.userData.u = { uWash: { value: wash }, uStrata: { value: strata }, uEmis: { value: emissive }, uLineK: { value: line }, uWindA: { value: wind }, uSoft: { value: soft }, ...(ts && { uPA: ptex(ts[0]), uPB: ptex(ts[1]), uPC: ptex(ts[2]), uPS: { value: ts[3] }, uPK: { value: ts[4] } }) };
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, uni(), m.userData.u);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;varying vec3 vWN;uniform float uTime,uWindA,uWind;')
@@ -59,7 +73,7 @@ export function paintMat(o = {}) {
           wpp=instanceMatrix*wpp;
         #endif
         vWP=(modelMatrix*wpp).xyz;vWN=inverseTransformDirection(transformedNormal,viewMatrix);`);
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;varying vec3 vWN;uniform float uWash,uStrata,uEmis,uLineK,uSoft;' + PAINT_FNS)
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;varying vec3 vWN;uniform float uWash,uStrata,uEmis,uLineK,uSoft;\n#ifdef USE_PT\nuniform sampler2D uPA,uPB,uPC;uniform float uPS,uPK;\n#endif\n' + PAINT_FNS)
       .replace('#include <alphatest_fragment>', '#include <alphatest_fragment>\n vec3 pBase=diffuseColor.rgb;diffuseColor.rgb=vec3(1.);')
       .replace('#include <opaque_fragment>', `
         vec3 wn=normalize(vWN)*faceDirection;
@@ -72,6 +86,7 @@ export function paintMat(o = {}) {
         c*=mix(vec3(1.),vec3(.84+.32*nB.r),uWash*.8);
         c=mix(c,c*vec3(1.06,1.0,.92),(nA.r-.5)*uWash);
         if(uStrata>0.){float st=texture2D(uNoise,vec2(dot(vWP.xz,vec2(.7,.71))*.07,vWP.y*.018)).b;float stm=smoothstep(.52,.68,st+(nA.g-.5)*.12)*(1.-an.y*.8);c=mix(c,c*.55,stm*uStrata);}
+${TEXFRAG}
         float sky=.5+.5*wn.y;
         vec3 lit=mix(uShade*(.82+.18*sky),uSunCol,sh)+lamps(vWP,wn);
         {float hi=max(lit.r,max(lit.g,lit.b));if(hi>.92)lit*=(.92+.34*(1.-exp(-(hi-.92)/.5)))/hi;} // 灯下压高光：贴着炭火脸也不发白
@@ -88,7 +103,7 @@ export function paintMat(o = {}) {
       .replace('#include <normal_fragment_begin>', foliage ? THREE.ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0', '1.0') : '#include <normal_fragment_begin>')
       .replace('#include <tonemapping_fragment>', '').replace('#include <colorspace_fragment>', '').replace('#include <fog_fragment>', '');
   };
-  m.customProgramCacheKey = () => 'paint3' + (rest.transparent ? 't' : '') + (foliage ? 'f' : '');
+  m.customProgramCacheKey = () => 'paint3' + (rest.transparent ? 't' : '') + (foliage ? 'f' : '') + (ts ? 'p' : '');
   return m;
 }
 /** 自定义 shader 材质（水、瀑布、粒子等），自动注入全局 uniform 与 PAINT_FNS */

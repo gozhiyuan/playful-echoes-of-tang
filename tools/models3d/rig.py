@@ -37,7 +37,14 @@ d=np.load(a.npz);v=d['v'].astype(float);G=lambda q:np.stack([q[:,0],q[:,2],-q[:,
 cc=trimesh.graph.connected_component_labels(m.face_adjacency,node_count=len(m.faces));n=np.bincount(cc);m.update_faces(n[cc]>=max(200,.01*len(m.faces)));m.remove_unreferenced_vertices()
 gp=G(d['gp'].astype(float));gcol,go,gs=d['gc'],d['go'],d['gs'].max(1)
 lo,hi=m.vertices.min(0),m.vertices.max(0);k=H/(hi[1]-lo[1]);feet=m.vertices[:,1]<lo[1]+.05*(hi[1]-lo[1]);c0=np.array([(lo[0]+hi[0])/2,lo[1],0]);body=np.abs(m.vertices[:,1]-(lo[1]+.62*(hi[1]-lo[1])))<.02;c0[2]=np.median(m.vertices[body,2])
-TF=lambda q:(q-c0)*k;m.vertices=TF(m.vertices);gp=TF(gp);gs=gs*k;hv=np.array(m.vertices);hn=np.array(m.vertex_normals)
+TF=lambda q:(q-c0)*k;m.vertices=TF(m.vertices);gp=TF(gp)
+# 头两侧伸出来的细刺（簪尾、发丝）收回轮廓里
+q_=np.array(m.vertices)
+for y0 in np.arange(.8,1,.012)*H:
+    o=(q_[:,1]>=y0)&(q_[:,1]<y0+.012*H)
+    if o.sum()>40:u=np.abs(q_[o,0]);l=np.quantile(u,.95)*1.05;q_[o,0]=np.sign(q_[o,0])*np.where(u>l,l+(u-l)*.06,u)
+m.vertices=q_
+gs=gs*k;hv=np.array(m.vertices);hn=np.array(m.vertex_normals)
 import fast_simplification
 sv,sf=fast_simplification.simplify(hv.astype(np.float32),np.array(m.faces),target_reduction=max(0,1-a.tris/len(m.faces)),agg=5);sm=trimesh.Trimesh(sv,sf,process=True);sm.update_faces(sm.nondegenerate_faces());V=np.array(sm.vertices);F=np.array(sm.faces);print('面',len(m.faces),'→',len(F),'点',len(V))
 _,ix=cKDTree(hv).query(V,4);N=nrm(hn[ix].mean(1))
@@ -57,7 +64,7 @@ for n in('spine','chest','neck'):P[n]=P['hips']+(P0[n]-P0['hips'])*[1,sk,.6]
 P['head']=np.array([0,P['neck'][1]+.05*H*FIT.get('headup',1),near([0,Y(neck)+.05*H],.02*H)-.01*H]);
 for n in('lids','beard','hair','hair2'):P[n]=P['head']+(P0[n]-P0['head'])*FIT.get('headk',.86)
 for s,q in S.items():
-    side=(x*q>.12*H)&(y>.28*H)&(y<Y(shy));tip=hv[side][np.argmax((x*q)[side])];tip=np.median(hv[side][(x*q)[side]>tip[0]*q-.012*H],0);tip=np.array(FIT[f'tip_{s}']+[tip[2]/H])*H if f'tip_{s}' in FIT else tip;sh=np.array([q*shx*H,Y(shy),0]);sh[2]=near([sh[0]*1.25,sh[1]-.03*H],.02*H)
+    side=(x*q>.12*H)&(y>.28*H)&(y<Y(shy));arm=(x*q>FIT.get('armx',.19)*H)&(y>.28*H)&(y<Y(shy));arm=arm if arm.sum()>50 else side;tip=np.median(hv[arm][y[arm]<y[arm].min()+.014*H],0);tip=np.array(FIT[f'tip_{s}']+[tip[2]/H])*H if f'tip_{s}' in FIT else tip;sh=np.array([q*shx*H,Y(shy),0]);sh[2]=near([sh[0]*1.25,sh[1]-.03*H],.02*H)
     la,lf,lh=[L(P0[f'{b}_L']-P0[f'{c}_L']) for b,c in(('forearm','upperarm'),('hand','forearm'))]+[.155];tot=la+lf+lh;el=sh+(tip-sh)*la/tot;wr=sh+(tip-sh)*(la+lf)/tot;el[2]=FIT.get('elbow_z',near(el,.03*H)/H)*H;wr[2]=near(wr,.02*H)
     P[f'upperarm_{s}'],P[f'forearm_{s}'],P[f'hand_{s}']=sh,el,wr;R[f'upperarm_{s}']=rotto(P0[f'forearm_{s}']-P0[f'upperarm_{s}'],el-sh);r=rotto(P0[f'hand_{s}']-P0[f'forearm_{s}'],wr-el);R[f'forearm_{s}']=R[f'hand_{s}']=R[f'sleeve_{s}']=r;P[f'sleeve_{s}']=el+(wr-el)*.76
     fq=hv[(y<.035*H)&(x*q>.004*H)];fx=np.median(fq[:,0]);hz=fq[:,2].min();th=np.array([q*P0['thigh_L'][0],Y(hip),0]);an=np.array([fx,P0['foot_L'][1]/1.,hz+.05*H]);kn=th+(an-th)*.497;kn[2]+=.008
