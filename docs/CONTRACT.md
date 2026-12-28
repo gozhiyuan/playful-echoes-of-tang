@@ -40,7 +40,7 @@
 export default { id:'ch1', no:'第一章', title:'银河', sub:'开元十三年 · 秋 · 庐山', scene:'lushan', variant:null, spawn:'start', time:'day', weather:'none', music:'lushan', battery:61, start:'ch1_start',
  paint:'blank'|'full',            // 开场世界是否未着色
  actors:[{id:'libai',name:'李白',model:'libai_young',at:'pool',pose:'sit',if:'!flag.x',talk:'ch1_libai',wander:0}],  // if 不满足时不在场；同一 id 可多条，取第一条满足者
- hotspots:[{id:'bridge',at:'gully',r:3,label:'断桥',node:'ch1_bridge',if:'!flag.gully',auto:false,once:false}],
+ hotspots:[{id:'bridge',at:'gully',r:3,label:'断桥',node:'ch1_bridge',if:'!flag.gully',auto:false,once:false,pri:-.3}],   // pri 不写就按老规矩；提示一次只亮一个，热点跟能搭话的人站在同一点上，要写负数才压得过他
  gazes:[{image:'feiliu',at:'falls',y:12,if:'',range:70,node:'ch1_got_feiliu'}],  // 入神可捕捉的意象；node 可省
  goals:[{if:'!flag.met_libai',text:'顺着水声往上走',at:'pool'}, ...],   // 从上到下第一条满足者=当前主线目标，猫会带路
  sides:[{id,title,if:'出现条件',done:'完成条件',text:'说明',at:'point'}],

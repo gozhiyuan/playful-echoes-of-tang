@@ -32,6 +32,7 @@ export default {
     { id: 'gu', at: 'gu', r: 2.2, era: 762, label: '枯了的水草', node: 'ch7_gu', if: `!${N} && flag.c7_want && !flag.c7_gu` },
     { id: 'stove', at: 'stove', r: 1.6, era: 762, label: '药炉', node: 'ch7_stove', if: `flag.c7_gu && !flag.c7_ricewarm && !${N}` },
     { id: 'sill_d', at: 'door', r: 1.2, era: 762, label: '门槛', node: 'ch7_door', if: `(flag.c7_wine || item.xuejiu || flag.leave_pine7 || flag.c7_gu) && !flag.c7_lun && !${N}` },
+    { id: 'under', at: 'desk', r: 1.8, era: 762, label: '砚台底下', node: 'ch7_under', pri: -.3, if: `flag.c7_copy && !flag.c7_dapeng_got && !flag.c7_dapeng && !${N} && !${D}` },   // 李阳冰也站在案边：不压过他，这半张纸谁也够不着
     { id: 'desk', at: 'desk', r: 1.8, era: 762, label: '案上的稿子', node: 'ch7_desk', if: `flag.c7_xm && !${N}` },
     { id: 'rock', at: 'rock', r: 2.6, era: 762, label: '看月亮', node: 'ch7_moon', if: `flag.c7_phone && !flag.c7_moon && !${W}` },
     { id: 'rock_d', at: 'rock', r: 2.6, era: 762, label: '江边大石', node: 'ch7_rock', if: `!${N}` },
