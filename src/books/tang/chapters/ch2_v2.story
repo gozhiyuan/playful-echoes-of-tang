@@ -761,6 +761,12 @@
 @end
 ? 坐下来等。（一个时辰） {if !flag.c2_qing}
   -> ch2_qing
+? 再坐一个时辰。 {if flag.c2_qing && !flag.c2_drank && hour>2}
+  @hour
+  @pose player sit
+  : 花影子又挪了半尺。墙那边散了，有人在扫地，扫得很轻。
+  > 等人这件事，坐着等比站着等快。
+  @pose player idle
 ? 翻墙头看看，他又该练怎么笑了。 {if again && knows.c2_shadow && !flag.c2_early}
   -> ch2_early
 ? 闻闻那半杯酒。
