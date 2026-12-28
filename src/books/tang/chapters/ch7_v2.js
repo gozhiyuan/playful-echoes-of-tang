@@ -79,7 +79,7 @@ export default {
     { when: 'dip', t: '水面还没静。等它自己停。' }, { when: 'full', t: '盛上来了。一动，它就晃。' }, { when: 'spill', t: '洒了一点。月亮没少。' },
     { when: 'era1', t: '脚底下忽然是石板路。盏里还是它。' }, { when: 'era2', t: '又是雪地了。它没换过。' }, { when: 'near', t: '到门口了。' } ] },
   add: {
-    models: { libai_ill: { file: 'libai_old' }, boqin_adult: { file: 'villager_m' }, laogu: { file: 'boatman' }, driver: { file: 'villager_m' }, pupil: { file: 'child' } },
+    models: { libai_ill: { file: 'libai_old' }, boqin_adult: { file: 'villager_m' }, laogu: { file: 'boatman' }, driver: { file: 'player_m' }, pupil: { file: 'child' } },
     cards: {
       diaohu: { name: '雕胡饭', cat: 'ren', mood: 'qing', ch: 7, hidden: false, desc: '黑的米，白的盘。月亮照着，分不清哪样更亮。' },
       canmo: { name: '残墨', cat: 'ren', mood: 'jing', ch: 7, hidden: false, desc: '化进江里，一缕一缕，走得很慢。' },
