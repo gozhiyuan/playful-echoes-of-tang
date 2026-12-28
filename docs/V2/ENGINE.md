@@ -29,3 +29,9 @@ actors / hotspots / gazes / props 都可以写 `era:725`，只在那一层出现
 ## 人物插画 public/assets/art/char/<角色>/<姿势>.webp（透明底，全身）
 姿势（没有就按近似替）：idle talk laugh point sit sit_talk drink back walk1 walk2 read sad bow hold。
 大像 public/assets/art/face/<角色>_<表情>.webp：normal smile laugh sad surprise serious drunk。
+
+## 天气
+- 剧本 `@weather rain|snow|fog|mist|none`。雨雪只下在当时那一层年代；`@weather snow` 紧接 `@era 756`，算是下在揭开的那一层。
+- 某层年代一直下：长卷定义写 `wx: { 756: 'snow' }`，不必在剧本里开关。
+- 雨雪由 render.js 合成时画，不占模型和贴图。
+- `@ask` 的开场、收尾按 `askpoem` 里的 `poet` 说话，换诗人不用改引擎。

@@ -59,7 +59,9 @@ export class ScrollWorld {
   remove(id) { const a = this.actors.get(id); if (a) { a.stop(); this.scene.remove(a.g); a.dispose(); this.actors.delete(id); } }
   // ---------- 时辰、颜料 ----------
   setTime(t, now) { this.timeName = t; this.isNight = t === 'night'; for (const e of this.eras) { const L = this.L(e), g = { ...(HOURS[t] || HOURS.day), ...(this.def?.look?.[e] || {}), ...(this.def?.times?.[t]?.[e] || {}) }; L.t = { tint: new THREE.Color().setStyle(g.tint, THREE.LinearSRGBColorSpace), sat: g.sat ?? 1, ex: g.ex ?? 1 }; if (now || !this._lit) { L.tint.value.copy(L.t.tint); L.sat.value = L.t.sat; L.ex.value = L.t.ex; } } this._lit = 1; return {}; }
-  weather(k, now) { this.fogTo = { fog: 1, mist: .45, rain: .25, snow: .2 }[k] || 0; if (now) this.fog = this.fogTo; }
+  weather(k, now) { this.fogTo = { fog: 1, mist: .45, rain: .25, snow: .2 }[k] || 0; if (now) this.fog = this.fogTo; const f = ['rain', 'snow'].includes(k); if (f) { this.wxK = k; this.wxEra = this.era; this._wxT = this.time; } this.wxTo = f ? 1 : 0; if (now) this.wxA = this.wxTo; }
+  /** 这一层年代现在下什么：长卷定义 wx:{年代:'snow'} 是一直下的，剧本 @weather 只落在当时那一层 */
+  skyOf(e, v) { const k = this.def?.wx?.[e], a = e === this.wxEra ? this.wxA || 0 : 0; v.set(k === 'rain' ? 1 : this.wxK === 'rain' ? a : 0, k === 'snow' ? 1 : this.wxK === 'snow' ? a : 0); }
   paintSpot() { } clearSpots() { } paintAll(to = 1, ms = 3000) { this.wash = { a: this.w0 ?? 1, b: to, t: 0, T: Math.max(.01, ms / 1000) }; } litK() { return 1; }
   // ---------- 取景 ----------
   get port() { return this.camera.aspect < 1; }
@@ -82,14 +84,14 @@ export class ScrollWorld {
   // ---------- 揭：两层之间 ----------
   other() { return this.eras[(this.eras.indexOf(this.era) + 1) % this.eras.length]; }
   /** 揭到 era 层；ms 为 0 立即换 */
-  async lift(era, ms = 1700, from) { if (era === this.era || !this.eras.includes(era)) return; await this._rest; const P = this.peel; P.other = era; const f = from || this.app.pl?.pos; if (f) [P.x, P.y] = this.screen(f.x, (f.y || 0) + 1); if (ms) await new Promise((r) => { P.anim = { a: P.k, b: 1, t: 0, T: ms / 1000 * (1 - P.k * .6), r }; }); this.era = era; P.k = 0; P.anim = null; for (const a of this.actors.values()) if (!a.fly) a.pos.y = this.heightAt(a.pos.x); this.onEra?.(era); }
+  async lift(era, ms = 1700, from) { if (era === this.era || !this.eras.includes(era)) return; await this._rest; const P = this.peel; P.other = era; const f = from || this.app.pl?.pos; if (f) [P.x, P.y] = this.screen(f.x, (f.y || 0) + 1); if (ms) await new Promise((r) => { P.anim = { a: P.k, b: 1, t: 0, T: ms / 1000 * (1 - P.k * .6), r }; }); this.era = era; if (this.wxTo && this.time - this._wxT < 4) this.wxEra = era; /* 剧本先写天气再揭，说的是揭开的那一层 */ P.k = 0; P.anim = null; for (const a of this.actors.values()) if (!a.fly) a.pos.y = this.heightAt(a.pos.x); this.onEra?.(era); }
   /** 按住窥一眼：k 0..~.3 */
   peekTo(k) { const P = this.peel; if (P.anim) return; P.want = k; if (k && !P.k) { P.other = this.other(); const f = this.app.pl?.pos; if (f) [P.x, P.y] = this.screen(f.x, f.y + 1); } }
   // ---------- 每帧 ----------
   update(dt, player, input) {
     this.time += dt; this.uTime.value = this.time; for (const f of this.updaters) f(this.time, dt, this); for (const a of this.actors.values()) a.update(dt, this); const P = this.peel;
     if (P.anim) { const A = P.anim; A.t += dt / A.T; P.k = A.a + (A.b - A.a) * ease(Math.min(1, A.t)); if (A.t >= 1) { P.anim = null; A.r(); } } else if (P.want != null) { P.k += (P.want - P.k) * Math.min(1, dt * 5); if (!P.want && P.k < .004) { P.k = 0; P.want = null; } }
-    this._pt = (this._pt || 0) - dt; if (this._pt <= 0) { this._pt = .3; for (const p of this.props.values()) if (p.o.if) p.on = !!this.app.has(p.o.if); } for (const p of this.props.values()) { const u = p.u.uAlpha, w = p.on ? 1 : 0; if (this._firstP === undefined) u.value = w; else u.value += (w - u.value) * Math.min(1, dt * (p.o.fade || 1.6)); p.g.visible = u.value > .01; } this._firstP = 1; this.fog = (this.fog || 0) + ((this.fogTo || 0) - (this.fog || 0)) * Math.min(1, dt * .45);
+    this._pt = (this._pt || 0) - dt; if (this._pt <= 0) { this._pt = .3; for (const p of this.props.values()) if (p.o.if) p.on = !!this.app.has(p.o.if); } for (const p of this.props.values()) { const u = p.u.uAlpha, w = p.on ? 1 : 0; if (this._firstP === undefined) u.value = w; else u.value += (w - u.value) * Math.min(1, dt * (p.o.fade || 1.6)); p.g.visible = u.value > .01; } this._firstP = 1; this.fog = (this.fog || 0) + ((this.fogTo || 0) - (this.fog || 0)) * Math.min(1, dt * .45); this.wxA = (this.wxA || 0) + ((this.wxTo || 0) - (this.wxA || 0)) * Math.min(1, dt * .8);
     for (const e of this.eras) { const L = this.L(e), t = L.t, k = Math.min(1, dt * .9); L.tint.value.lerp(t.tint, k); L.sat.value += (t.sat - L.sat.value) * k; L.ex.value += (t.ex - L.ex.value) * k; }
     if (this.wash) { const w = this.wash; w.t = Math.min(1, w.t + dt / w.T); this.w0 = w.a + (w.b - w.a) * ease(w.t); if (w.t >= 1) this.wash = null; } this.updateCam(dt, player, input);
   }

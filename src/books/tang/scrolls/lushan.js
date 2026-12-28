@@ -2,7 +2,7 @@
 // 瀑布在 pool 幅正中（x≈45.6），草堂只在 756 层画出来（x 48–52）；两层的石头、潭、山形必须对得上。
 const L = (k) => `flag.leave_ch1=='${k}'`, art = (n) => ({ 725: `lushan/${n}_725`, 756: `lushan/${n}_756` });
 export default {
-  id: 'lushan', eras: [725, 756], eraNames: { 725: '开元十三年 · 秋', 756: '至德元载 · 冬' }, H: 9.6,
+  id: 'lushan', wx: { 756: 'snow' }, eras: [725, 756], eraNames: { 725: '开元十三年 · 秋', 756: '至德元载 · 冬' }, H: 9.6,
   look: { 725: { sat: 1.04, ex: 1.02 }, 756: { sat: .9, ex: 1 } },
   times: { night: { 725: { tint: '#c6d2ee', sat: .92, ex: .96 }, 756: { tint: '#b9c4e2', sat: .8, ex: .82 } }, dusk: { 756: { tint: '#e6dce4', sat: .85, ex: .9 } }, dawn: { 725: { tint: '#fff0e0' } } },
   amb: [{ id: 'stream', at: [3.4, 1, 0], r: 16, vol: .6 }, { id: 'waterfall', at: [45.6, 3, 0], r: 34, vol: .8 }], // at 写坐标：没有 sound() 时走旧环境声
