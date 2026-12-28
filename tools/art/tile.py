@@ -2,7 +2,7 @@
 import sys,os,glob
 import numpy as np,cv2
 from PIL import Image
-CROP={'rock':(300,310,690,700),'earth':(400,250,790,640)}   # 画成了整块东西的，只取里头一片：x0,y0,x1,y1
+CROP={'rock':(300,310,690,700),'earth':(400,250,790,640),'grass':(70,730,330,960)}   # 画成了整块东西的，只取里头一片：x0,y0,x1,y1
 O=os.path.dirname(os.path.abspath(__file__))+'/../../public/assets/art/tex/';os.makedirs(O,exist_ok=True)
 for f in sorted(glob.glob(sys.argv[1]+'/tx_*.png')):
     a=np.array(Image.open(f).convert('RGB')).astype('float32')/255;
