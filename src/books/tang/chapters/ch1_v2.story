@@ -1577,6 +1577,7 @@
 ## ch1_fill
 @set c1_water full
 @goto me shoe_near face=shoe_w
+@cam me side
 @prop wj at me/R model=gourd
 @act me crouch 1.8 &
 @sfx water

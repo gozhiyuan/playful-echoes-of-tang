@@ -66,7 +66,7 @@ export default {
     { id: 'wall7', at: 'spot', r: 1.5, era: 756, label: '窗纸上的洞', node: 'ch1_wall7', if: FREE },
   ],
   gazes: [
-    { image: 'gusong', at: 'pine_look', r: .95, era: 725, if: 'flag.c1_wood', range: 9, node: 'ch1_got_gusong' },
+    { image: 'gusong', at: 'pine_look', r: .95, era: 725, if: 'flag.c1_wood', range: 12, node: 'ch1_got_gusong' },
     { image: 'ziyan', at: 'censer_look', r: 1, era: 725, if: 'flag.met_libai && !flag.c1_dusk', range: 12, node: 'ch1_got_ziyan' },
     { image: 'feiliu', at: 'falls_look', r: 1, era: 725, if: 'flag.met_libai && !flag.c1_dusk', range: 12, node: 'ch1_got_feiliu' },
     { image: 'bailu', at: 'deer_look', r: .6, era: 756, if: FREE, range: 7, node: 'ch1_got_bailu' },
