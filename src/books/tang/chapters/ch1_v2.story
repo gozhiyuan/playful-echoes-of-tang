@@ -1,0 +1,1768 @@
+// 第一章 银河（V2 长卷 lushan）—— 庐山，开元十三年秋（725）与至德元载冬（756）
+// 默认层 725。756 这一层只到“还没有答案”的那几天：他没答应，也没拒绝。后面的事一个字不说。
+// 756 的他绝不能看见玩家：只许偷听、留痕迹（ch6 说石门以后十四年没见）。
+// 教学次序：走（跟猫）→ 说话、喝茶（上色）→ 入神（松、桥）→ 见他 → 揭 → 时辰、留 → 作诗 → 疑（玩法 yinhe）→ 说不说
+// 进度 flag：c1_cat c1_granny c1_bridge c1_met c1_shoe met_libai c1_stuck c1_free c1_dusk c1_night c1_yong c1_dawn
+// 场上谁在（756）：c1_sc = v1 | v2 | sweep | v3 | echo | none
+// 给后章：told_yong(yes/hint/no) leave_ch1(pine/shoe/cup) told_line granny_letter c1_jacket c1_iou c1_shoes c1_second c1_sit verse_ch1
+
+## ch1_start
+@peel off
+@music lushan
+@cam start wide
+@sfx water
+: 先听见的是水声。然后才看见，这里没有颜色。
+: 山是墨的，树是墨的，溪水是几道细线。只有我的手是手的颜色。
+@cam me near
+@prop ph at me/R model=phone
+: 手机：无服务。电量百分之六十一。
+> 无服务。这个我信。
+@prop ph off
+@goto cat cat1 now face=me
+@cam cat mid
+@sfx cat
+: 墨团蹲在前头。它本来就是黑的，在这儿最不吃亏。
+@set c1_cat 1
+@cam free
+@novel 我掉在一条溪边。山、树、石头都只有墨线，还没有人上色。我修过那么多褪了色的画，头一次站在褪色的那一边。猫在前面走，走得很熟，像回自己家。我没有别的主意，就跟着它。
+
+## ch1_cat1
+@set c1_cat 2
+@act me reach 1.2 at=cat &
+@goto cat cat2 run &
+@sfx cat
+: 捞了个空。
+> 我只是出来捞猫的。捞着就回去。
+
+## ch1_cat2
+@set c1_cat 3
+@goto cat cat3 run &
+@emote me 汗
+> 不是我捞它。是它遛我。
+
+## ch1_cat
+@sfx cat
+@if era==756
+  : 墨团站在雪里，四只脚轮流抬。它不喜欢这一层。
+@elif flag.c1_dusk
+  : 它卧在石头最热的那一块上，不打算让。
+@elif flag.met_libai
+  : 它在水边等鱼。鱼在水里等它走。
+@else
+  : 它绕着我的腿走了一圈，确认是我，又走开了。
+@end
+
+## ch1_stream
+@if !flag.c1_stream
+  @set c1_stream
+  @act me crouch 1.6 &
+  @sfx water
+  : 我掬了一捧。线条从指头缝里漏下去，是凉的。
+  > 纸上的水，不该有石头味。
+@else
+  : 水里照得见我：羽绒服，黑眼圈，头发里一片雪还没化完。
+@end
+
+// ───────── 一、咸茶 ─────────
+
+## ch1_granny
+@if !flag.c1_granny
+  -> ch1_tea
+@elif flag.c1_dawn
+  阿婆: 走吧走吧。壶里还有，我不留你。
+@elif flag.c1_free && !flag.granny_letter
+  -> ch1_letter
+@elif flag.granny_letter && !flag.c1_letter_c
+  @set c1_letter_c
+  阿婆: 信我揣着呢。樵夫后天下山，船上人再往北带。
+  我: 这么走，要走多久？
+  阿婆: 快的话，明年。
+  阿婆|smile: 十年都等了，还差它走这几步？
+@elif flag.met_libai && !flag.c1_egg
+  @set c1_egg
+  阿婆: 见着那个疯子了？他吃东西了没有？
+  我: 他光顾着跟瀑布吵架。
+  @act granny give 1.4 at=me &
+  : 她往我怀里塞了两个熟鸡蛋。
+  阿婆: 你一个，他一个。别叫他两个都吃了。
+  @item egg 2
+@else
+  阿婆: 茶在壶里，自己倒。我眼睛看着鸡呢。
+@end
+
+## ch1_tea
+@set c1_cat 4
+@cam granny mid
+@face granny me
+阿婆: 哎，客人。站着不累啊？
+@goto me granny d=1.2
+@cam granny~me near
+我: 您这儿……怎么都没有颜色？
+阿婆: 雾大。庐山嘛。打哪儿来？
+我: 西安。
+阿婆: 没听过。远不远？
+? 挺远的。
+  @heart jing 1
+  阿婆: 远客喝茶。
+? 睡一觉就到。
+  @heart qi 1
+  阿婆: 那不远。近客也喝茶。
+@prop bowl at granny/R model=bowl
+@act granny give 1.4 at=me &
+@prop bowl to me/R 420 arc=.05
+@pose me hold
+: 碗里有姜，有葱，有[[盐|a_tea]]。看着像能治病。
+我: 这是……茶？
+阿婆|laugh: 不然呢？
+@act me drink 2 &
+: 我咽下去了。修书的人，什么糨糊没尝过。
+@prop bowl off
+@pose me idle
+@paintall 4200
+@cam start wide
+@wait 1200
+: 那口热的走到肚子里，山就绿了。
+: 先是茶寮的草顶，再是溪边，再往上，一层一层，青的，绿的，赭的。
+@image xiancha
+@cam granny near
+阿婆: 你看，雾散了。都是没喝茶闹的。
+: 她捏了捏我的袖子。
+阿婆: 你这身衣裳，塞了多少只鸭子？
+我: ……标签上说，九成是鸭子。
+阿婆|smile: 我说呢。暖和，就是走路沙沙响，打不着猎。
+@cam granny~me mid
+阿婆: 你往上走，替我带个话。瀑布底下有个后生，赊了我三壶酒，说拿诗还。
+我: 还了吗？
+@act granny point 1.6 at=iou &
+阿婆: 还了，墙上贴着呢。我不识字，你看看写得好不好？
+@cam iou near
+: 墙上那张纸糊着个破洞。墨迹飞得要从纸上跑掉：
+: “欠酒三壶。来日还以[[金樽|d_jinzun]]。李白。”
+@music none
+@wait 1200
+> 我修过宋人刻他的集子，明人抄他的集子。我没见过他的字。
+> 他的字，此刻在堵一个漏风的窟窿。
+@music lushan
+@cam granny~me near
+阿婆: 怎么样？
+? 写得真好。
+  阿婆: 那就值三壶。
+? 阿婆，这是张欠条。
+  阿婆|laugh: 我就说嘛！写诗的人，哪有写得这么短的。
+@prop jug at granny/R model=gourd
+@prop jug to me/R 320 arc=.04
+阿婆: 你再给他带一壶。就说再不给钱，我上去拿他的剑。
+@item wine 1
+@image hujiu
+@prop jug off
+@set c1_granny
+阿婆: 顺着崖边走，有棵歪脖子老松。它歪向哪边，路就在哪边。
+@cam free
+@novel 山腰有个茶寮，卖茶的阿婆请我喝了一碗放盐和葱的茶。咽下去，山就有了颜色。墙上糊着张纸，她说是个后生拿来抵酒账的诗。我凑过去看，是一张欠条，落款两个字：李白。风从纸后面吹过来，把那两个字吹得一鼓一鼓的。我站在那儿看了很久，阿婆以为我在算账。
+
+## ch1_iou
+@if !flag.c1_granny
+  : 墙上破了个洞，拿张纸糊着，风一吹就鼓起来。
+@elif !flag.c1_iou
+  @set c1_iou
+  : 欠条边上沾着饭粒。阿婆是拿米汤贴的。
+  > 米汤其实不错，好揭，不伤纸。我忍住了。
+  ? 把翘起的角抿平
+    @act me reach 1.4 at=iou &
+    @heart jing 1
+    > 上不了博物馆，就让它再多挡一年风吧。
+  ? 不动它
+    @heart qi 1
+    > 它现在是一块补丁。补丁有补丁的活法。
+@else
+  : “来日还以金樽。”金樽。口气不小。
+@end
+
+// ───────── 二、樵夫和桥：学会“看” ─────────
+
+## ch1_wood
+@if !flag.c1_wood
+  -> ch1_wood_first
+@elif !flag.c1_bridge && image.gusong
+  樵夫: 你看过它了？再看一眼。它认得你。
+  @cam pine wide
+  -> ch1_got_gusong
+@elif !flag.c1_bridge
+  樵夫: 别拿眼睛扫。站住，看那棵松。
+  樵夫: 看到它也看你，就行了。
+@elif flag.c1_free && !flag.c1_wood_b
+  @set c1_wood_b
+  樵夫: 瀑布边上那块空地，看见没有？背风，朝阳。
+  樵夫: 我早想在那儿盖个草棚。一直没工夫。
+  我: 后来呢？
+  樵夫: 什么后来？我现在就没工夫。
+  樵夫: 你见过白鹿没有？我见过一回，下雪天。那天我没带斧子。
+  樵夫: 后来天天带斧子，就再没见过。
+@elif image.bailu
+  樵夫: 你见着了？……它胖了没有？
+  我: 挺好的。
+  樵夫|smile: 那就行。别跟人说在哪儿。
+@else
+  樵夫: 走路看脚，砍柴看手，过日子看天。没了，我就会这三句。
+@end
+
+## ch1_wood_first
+@set c1_wood
+@face woodcutter me
+@cam woodcutter~me near
+樵夫: 别往前了，前头是涧。
+我: 桥呢？
+@act woodcutter point 1.8 at=gully &
+樵夫: 桥？桥就在——
+@cam gully wide
+@wait 900
+: 那里什么都没有，连“什么都没有”都没画。只剩一片白绢。
+@cam woodcutter near
+樵夫|surprise: ……昨天还在的。
+我: 昨天你走过？
+@act woodcutter think 1.6 &
+樵夫: 走过啊。你这么一问，我倒想不起来了。
+> 纸上这一段缺了。缺的地方，连记得它的人，也跟着缺一块。
+樵夫: 我爹说过，山里的东西，没人好好看它，它就懒得待着。
+樵夫: 你要没急事，站住，把那棵松看一眼。别扫，要看。
+@cam free
+
+## ch1_got_gusong
+: 它歪得很有道理。风从左边来了几百年，它就往右让了几百年。
+: 一条根从石头里爬出来，伸到涧上，搭着一根倒了多年的老木头。
+@cam gully wide
+@set c1_bridge
+@sfx paint
+@wait 2200
+: 白的地方洇出颜色来。先是木头，再是青苔，最后是对岸。
+@cam woodcutter near
+樵夫: 看！我就说昨天还在嘛。
+> 我修画，是拿笔补。它这儿，是拿眼睛补。
+@cam free
+@novel 涧上没有桥，只有一片白绢，连樵夫都想不起它什么样。他叫我站住，把那棵歪松好好看一眼。我就看。看它的疙瘩，看它往哪边让，看着看着，它的根就伸了出去，根底下搭着一座独木桥。我补过许多窟窿，用的是笔和颜料。原来还有一种补法，是肯多看一会儿。
+
+## ch1_pine
+@if image.gusong && flag.c1_wood && !flag.c1_bridge
+  -> ch1_got_gusong
+@elif !image.gusong
+  : 凑这么近，只看得见树皮。退两步，看它整棵的样子。
+@elif !flag.c1_pine_a
+  @set c1_pine_a
+  : 树皮上刻着一道一道的杠，像小孩量身高。最高那道，才到我腰。
+  > 不知道量的是哪家的孩子。
+@else
+  : 最高那道杠，才到我腰。
+@end
+
+## ch1_seedling
+: 老松脚底下冒出几棵小的，一掌高，挤在一起晒太阳。
+@if flag.leave_ch1
+  : 少了哪一棵，看不出来。
+@elif flag.c1_has_pine
+  : 我怀里已经有一棵了。
+@else
+  ? 连土挖一棵，带上
+    @set c1_has_pine
+    @act me crouch 1.6 &
+    @sfx dig
+    : 我拿地铁卡挖的。边口正好。
+    > 种哪儿，还没想好。
+  ? 不挖。它们挤着挺好。
+    @heart jing 1
+    : 一只蚂蚁从这棵走到那棵，走了很久。
+@end
+
+## ch1_pine7
+: 三十一年，它又往右让了一点。
+@if !flag.c1_pine_b
+  @set c1_pine_b
+  : 树皮上的杠多了七八道。最高的，到我眉毛了。
+  > 后来长大了。那就好。
+@else
+  : 雪压着它。它不着急。
+@end
+
+## ch1_got_bailu
+@road c1_deer
+@codex a_bailu
+: 雪地里有两个黑点。黑点眨了一下。
+@wait 900
+: 然后才看出耳朵，脖子，背。白的，站在白的里头。
+> 它一直在那儿。画它的人大概想，这样省墨。
+: 它低头接着找草。我退着走，踩自己来时的脚印。
+
+## ch1_gully7
+: 独木桥上积了一尺雪。只有一行小蹄印，两瓣的。
+
+// ───────── 三、瀑布底下的人 ─────────
+
+## ch1_libai
+@if !flag.c1_met
+  -> ch1_meet
+@elif !flag.c1_shoe
+  李白: 鞋！往左，再往左！快，它要下山了！
+@elif !flag.met_libai
+  -> ch1_name
+@elif !flag.c1_stuck
+  -> ch1_lines
+@elif !flag.c1_dusk
+  -> ch1_roam
+@elif !flag.c1_night
+  -> ch1_ledge
+@else
+  李白: 走吧，天要亮了。
+@end
+
+## ch1_meet
+@cam falls_look wide
+@wait 900
+: “日照香炉……”
+: 瀑布底下有人在喊。水声太大，后半句给冲走了。
+: “日照香炉，什么烟！你倒是说啊！”
+@cam libai mid
+: 有个人背对着我，站在水雾里。头发还在滴水。
+@act libai scold 2 at=falls_look &
+李白: 你再说一遍！
+: 瀑布又说了一遍。
+李白: 听见没有？说来说去，就这一句！
+@goto me libai d=1.3
+我: ……我刚到。
+@emote libai ！
+@face libai me
+@cam libai near
+李白|surprise: 你是人？
+? 应该是。
+  @heart jing 1
+? 今天早上还是。
+  @heart qi 1
+李白: 那正好，来评评理。我在这儿坐了三天，四句诗，它就是不肯给全。
+: 他二十来岁，瘦高，眼睛亮得不讲道理。
+> 课本上那张画像，画的是个喝多了的中年人。没人告诉我他年轻过。
+@prop jug at me/R model=gourd
+我: 阿婆让我带壶酒给你。
+@prop jug to libai/R 300 arc=.04
+@item wine -1
+@act libai laugh 1.8 &
+李白|laugh: 好人！
+我: 她还说，再不给钱，就上来拿你的剑。
+@act libai drink 1.8 &
+李白: 上回就拿过了，她嫌沉。
+李白: 你从涧上来的？那桥好走不好走？
+我: 刚长出来的。
+李白|surprise: ……那我来的时候，走的是什么？
+@wait 700
+李白: 那天我喝了多少？
+@prop jug off
+@bond libai 1
+@set c1_met
+@cam libai mid
+@face libai falls_look
+@act libai scold 1.6 at=falls_look &
+李白: 都是你！吵得人连桥都记不住！
+@prop shoe at libai+.3,.1,0 model=shoe
+@prop shoe to shoe_w 900 arc=1.3
+@sfx splash
+@fx splash shoe_w
+@emote libai ！
+李白|surprise: 哎！我的鞋！
+: 他一脚把自己的鞋踢进了潭里。鞋在水边打转。
+李白: 贵客，劳驾！我手里有酒，腾不出来。
+@cam free
+
+## ch1_shoe
+@goto me shoe_near face=shoe_w
+@cam shoe_w near
+@act me reach 1.2 at=shoe_w &
+@prop shoe to shoe_w+.7,0,0 700 arc=0
+@sfx splash
+: 差一根指头。水把它往外推了半尺。
+? 趴下去，再够一回
+  @heart hao 1
+  @act me crouch 1.4 &
+  @prop shoe to me/R 420 arc=.1
+  @fx splash shoe_w
+  : 捞上来了。袖子湿到胳膊肘。
+? 等它自己转回来
+  @heart jing 1
+  @wait 1200
+  @prop shoe to shoe_w 900 arc=0
+  @prop shoe to me/R 320 arc=.1
+  : 它转了一圈，自己回来了。水比人讲理。
+@set c1_shoe
+@image shixie
+: 底子快磨穿了，透得过光。
+> 从蜀中走到这儿，用的就是这双。
+@cam free
+
+## ch1_name
+@goto me libai d=1.1
+@cam libai~me near
+@prop shoe to libai/R 300 arc=.05
+李白|laugh: 救命之恩！这鞋跟了我三千里。
+@prop shoe off
+李白: 喝过酒，又救过鞋，就是朋友了。朋友得有个名字。
+: 他一边说，一边揪着我的袖子看。水珠落在上面，滚下来，一点不湿。
+李白: 这是什么皮子？雨打不透的？
+@cam me near
+: 我低头看我的羽绒服。瀑布，李白，打折的羽绒服。
+我: 假……假的吧。
+李白: 贾？
+我: 我是说，这一切，纯属——
+@cam libai near
+@act libai clap 1.6 &
+李白|laugh: 贾淳！好名字！
+@wait 600
+? 不是，我叫{name}。
+  : 瀑布正好轰地一声。
+  李白: 什么？
+  我: 我叫——
+  李白|smile: 贾淳嘛，听见了！淳，酒味厚也。你爹会起名字。
+? ……对。贾淳。
+  李白|smile: 淳，酒味厚也。这名字该配一壶好酒，可惜你带的是阿婆的。
+? 那你呢？（明知故问）
+  李白: 李白。[[蜀中来的|d_chushu]]，要去天下。
+  : 他说得很随便，说完偷偷看我一眼。
+  我: 哦。
+  李白: ……你就“哦”？
+  我: 我该说什么？
+  李白|laugh: 说久仰！不要紧，过几年再说也行。
+@bond libai 2
+@set met_libai
+@quote 李白: 贾淳！好名字！
+@novel 瀑布底下坐着一个湿淋淋的年轻人，正在跟水吵架。他喝了我带的酒，问我叫什么。我当时正看着自己的羽绒服，说了句假的吧，纯属——后半句他没让我说完。从那以后，唐朝人就管我叫贾淳。我有名字的，我叫{name}。可瀑布太响了。
+@cam libai mid
+李白: 贾兄，你眼睛生。替我看两样东西，我看了三天，眼睛都看油了。
+@act libai point 1.6 at=censer_look &
+李白: 一样是香炉峰上那股烟。
+@act libai point 1.6 at=falls_look &
+李白: 一样是这水，它到底是怎么下来的。
+李白: 看进去了再回来，别拿两句好听的糊弄我。
+@cam free
+
+## ch1_got_ziyan
+@codex a_xianglu
+: 太阳照在峰顶，水汽往上走。起初是白的。
+: 盯久了，边上透出一点紫，像旧绢底子返出来的颜色。
+
+## ch1_got_feiliu
+: 它没有“挂”着。它在掉。每一滴都是头朝下，不打算回头的那种掉法。
+: 看久了，是山在往上飞。
+
+## ch1_lines
+@if !image.ziyan || !image.feiliu
+  @if !flag.c1_nag
+    @set c1_nag
+    李白: 看完了？没看完。你眼睛里还是空的。
+    @if !image.ziyan
+      李白: 香炉峰在那边，顶上冒烟的那座。站定了，慢慢看。
+    @else
+      李白: 就剩这水了。抬头，别眨眼。
+    @end
+  @else
+    李白: 还没看着？
+    ? 你陪我看。
+      李白: 早说嘛！我还当你们远方人看山要清静。
+      @goto libai me d=.8 run
+      : 他光着一只脚跑过来，扳住我的脑袋。
+      @if !image.ziyan
+        @cam censer_look wide
+        李白: 那儿！
+        @image ziyan
+        @call ch1_got_ziyan
+      @end
+      @if !image.feiliu
+        @cam falls_look wide
+        李白: 再看这个！抬头！
+        @image feiliu
+        @call ch1_got_feiliu
+      @end
+      -> ch1_lines_go
+    ? 我再去看看。
+      李白: 去！鞋别湿，湿了难干。我就这一双。
+  @end
+@else
+  -> ch1_lines_go
+@end
+
+## ch1_lines_go
+@goto me libai d=1.2
+@cam libai~me near
+李白: 烟是什么颜色？
+我: 紫的。
+李白: 胡说。烟哪有紫的。
+@act libai think 2 at=censer_look &
+@wait 1200
+@emote libai ！
+李白|surprise: ……还真有。
+李白: 我看了三天，光顾着想它像什么，没看它是什么。
+@pose libai point
+李白: 日照香炉生紫烟。遥看瀑布[[挂前川|d_changchuan]]，这句我早有了。
+李白: 可它到底是怎么下来的？
+? 直着掉下来的。像不要命。
+  @heart hao 1
+  李白: 不要命。好！飞流，直下……
+? 看久了，水不动，是山在往上飞。
+  @heart qi 1
+  李白|laugh: 你也看见了？我还当是酒的事！飞流，直下……
+? 很高。
+  @heart jing 1
+  李白: 你走了那么远的路，就为了说这个？
+  李白: ……不过也是。真的很高。飞流，直下……
+@pose libai idle
+@cam falls_look wide
+@goto libai libai+0,0,-1.1 back
+: 他仰起头，噔噔噔，倒退了三步。
+@cam libai mid
+@act libai cheer 1.8 at=falls_look &
+李白: 飞流直下三千尺！
+我: [[三千尺|d_sanqianchi]]？你量过？
+李白: 量了。你没看见？我刚才吓退了三步。
+李白|smile: 一步，一千尺。
+我: 要是有人较真，说没那么高呢？
+李白: 请他站底下抬头。他要是一步没退，我改。
+@quote 李白: 我吓退了三步。一步，一千尺。
+@bond libai 2
+@cam libai near
+@act libai think 2 &
+: 然后他卡住了。
+李白: 最后一句。像什么呢……疑是白龙下[[九天|d_jiutian]]。
+我: 有点像庙里的。
+李白: 疑是[[天孙|d_tiansun]]织的布。
+我: 像卖布的。
+李白|sad: 我也觉得。
+@set c1_stuck
+-> ch1_peel
+
+// ───────── 四、第一次揭 ─────────
+
+## ch1_peel
+@pose libai sit
+@cam slab near
+李白: 鞋呢？晒干没有？
+: 鞋搁在潭边那块大石头上。我过去拿。
+@goto me slab
+@cam me hands
+: 鞋一拿开，鞋印底下的石头翘起一个角。薄薄的，像绢。
+> 这幅画，底下还有一层。
+? 按回去
+  : 按平了。一松手，又翘起来。
+  > 我干这行的。看见起翘，没法当没看见。
+? 用指甲挑起来
+  @heart qi 1
+  > 本来只想看一眼。这话我跟主任说过很多次。
+@set c1_sc v1
+@show libai_o fallsfoot
+@goto me hide now face=porch
+@weather snow
+@era 756 2600
+@wait 900
+: 水声没了。
+: 瀑布冻住了大半，张着嘴，一点声音也没有。雪落在我睫毛上。
+@image bingpu
+@cam porch wide
+: 还是这块石头，还是这个潭。潭边多了一间草堂。
+@cam libai_o mid
+@face libai_o falls_look
+@act libai_o scold 2 at=falls_look &
+白头发的人: 你倒是说话啊！
+: 有个白头发的人，指着冰骂。
+白头发的人: 年轻的时候吵不过你，是你嗓门大。
+白头发的人: 现在你一声不吭，我倒没词了。
+@wait 700
+> 这个指着水骂人的手势，我一盏茶以前刚见过。
+@cg c1_two push 6000
+> 是他。一边嘴角还是比另一边高。头发全白了。
+: 屋里有人喊。
+宗氏: 太白！又跟它吵？进来，药凉了。
+老李白: 它先不理我的。
+@cg none
+> 他还是他。只是有人管他吃药了。
+-> ch1_v1
+
+## ch1_v1
+@show envoy yard
+@show horse7 horse
+@cam envoy~libai_o mid
+@goto libai_o porch
+@sfx horse
+: 雪地里来了两匹马，一个穿公服的。
+@codex c1_pingfeng
+使者: [[永王|c1_sanzheng]]殿下的信，请先生过目。绢二十匹，马两匹。
+老李白: 殿下找我做什么？
+使者: 北边没了两座都城。殿下东下，正缺先生这样的人。
+老李白: 我这样的人，是哪样的？
+使者: ……会写诗的。
+@cam libai_o near
+老李白|smile: 诗有现成的。你拿一首走，比我听话，还不吃饭。
+: 他真进屋拿了一张出来。
+老李白: “[[吾非济代人|c1_pingfeng]]，且隐屏风叠。”念给殿下听。
+使者: 这是……答应了？
+老李白: 这是说，我不行，我先躲躲。绢驮回去，马也驮回去。
+使者: 马……驮不了马。
+@cam envoy near
+使者: 殿下说了，还会再来请的。
+老李白: 来喝茶，行。
+@hide envoy
+@hide horse7
+@cam porch wide
+: 马蹄声下山去了。
+宗氏: 走了？
+老李白: 走了。
+宗氏: 绢呢？
+老李白: 退了。
+宗氏: 一匹没留？
+老李白: 摸了一下。
+@cam libai_o mid
+@pose libai_o back
+@wait 1200
+: 屋里关了门。他没有跟进去，站着看雪地上的马蹄印。
+> 退得很痛快。看得也很久。
+@know c1_yong
+@codex c1_sanzheng
+@peel off
+@goto me slab now face=libai
+@weather none
+@set c1_sc none
+@era 725 1500
+@hide libai_o
+@wait 500
+: 水声轰地回来了。
+@cam libai~me near
+李白: 拿只鞋拿这么久？
+@emote libai ？
+李白|surprise: 贾兄，你头上怎么有雪？
+: 我摸了一把。真是雪，化在手心里。
+李白: 才入秋。
+? 山上掉下来的。
+  @heart jing 1
+  李白: 山上也没有。……你这人，藏雪。
+? （把手心伸给他看）
+  @heart qing 1
+  : 他拿指头蘸了一点，放进嘴里。
+  李白|surprise: 真的！
+? 我去了一趟冬天。
+  @heart qi 1
+  李白: 远不远？
+  我: 就在这块石头底下。
+  李白|laugh: 你比我还会说。
+@image toushang
+@memo libai c1_snowhair
+: 他二十五岁，光着脚，头发还在滴水。
+> 三十一年以后，这个人会站在这儿看马蹄印。我看着他的后脑勺，说不出话。
+李白: 太阳还高，离天黑有三个时辰。末句不来，我就在这儿等它。
+李白: 你爱去哪儿去哪儿。别走丢，丢了我没处赔。
+@set c1_hours
+@wait 200
+@hour set 3
+@set c1_free
+> 石头那个角还翘着。上头过一个时辰，底下就过去好些天。
+> 下山的路上，阿婆问过我识不识字。那块空地，也还空着。
+@peel on
+@cam free
+@novel 我只是过去拿一只鞋。石头翘起一个角，我挑开看了一眼。底下是冬天，同一座瀑布冻得张着嘴，潭边有间草堂，一个白头发的人在骂它。有人骑马来请他下山，他推掉了，推得很痛快，然后对着马蹄印看了很久。我回来的时候，他二十五岁，光着脚，问我头上怎么有雪。
+
+// ───────── 五、三个时辰 ─────────
+
+## ch1_roam
+@goto me libai d=1.3
+@cam libai~me mid
+@if hour<1
+  李白: 天要黑了。走，上石台。白天看不出它像什么，夜里再问它一遍。
+  ? 走。
+    -> ch1_dusk
+  ? 等我一下，还有点事。
+    李白: 快些。月亮不等人，蛇也不等人。
+@elif !flag.c1_roam_a
+  @set c1_roam_a
+  李白: 疑是……疑是什么来着。你别说话，它刚才来过。
+  : 他等了一会儿。
+  李白|sad: 走了。你去忙，我接着等。
+@elif flag.leave_ch1 && !flag.c1_roam_b
+  @set c1_roam_b
+  李白: 你在那块空地上折腾什么呢？
+  @if flag.leave_ch1=='pine'
+    我: 种棵树。
+    李白: 你下山以后，谁给它浇水？
+    @act me point 1.4 at=falls_look &
+    李白|laugh: ……对，它倒是不缺。
+  @elif flag.leave_ch1=='shoe'
+    李白: 鞋挂那儿，会不会叫鸟占了？
+    我: 会。
+    李白|laugh: 那我也算有房客的人了。
+  @else
+    李白: 那只盏，我娘给的，一对。你塞牢了没有？
+    我: 塞牢了。
+    李白: 塞牢了，我就有借口回来拿。
+  @end
+@else
+  李白: 都办完了？天还没黑透呢。
+  ? 天黑了吧。上石台去。
+    -> ch1_dusk
+  ? 还没有。我再转转。
+    李白: 转。替我问问它，到底像什么。
+@end
+@cam free
+
+// 潭边坐一个时辰（隐：望庐山瀑布其一）
+## ch1_sit
+@if flag.c1_sit
+  : 石头上两块干印子，一块是我的，一块是他的。
+@elif hour<1
+  : 石头凉下来了。
+@else
+  : 潭边有块平石头，坐得下两个人。
+  ? 坐一会儿
+    @goto me sit_me now face=falls_look
+    @pose me sit
+    @goto libai sit_li now face=falls_look
+    @pose libai sit
+    @cam libai~me mid
+    : 他也坐着。我们一起看水。
+    ? 问他：想出来没有？
+      李白: 刚要来，叫你问跑了。
+      @pose me idle
+      @goto libai libai now
+      @pose libai idle
+    ? 什么也不说
+      @wait 1200
+      : 又过了一会儿。他嘴唇在动。
+      ? 问他：念什么呢？
+        李白: 没念什么。
+        : 他把嘴闭上了。
+        @pose me idle
+        @goto libai libai now
+        @pose libai idle
+      ? 还是不说
+        -> ch1_sit_poem
+  ? 不坐了
+    : 水溅得到处都是，坐下就起不来了。
+@end
+
+## ch1_sit_poem
+@set c1_sit
+@hour
+@road c1_sit
+@cam falls_look wide
+@wait 1200
+: 他念得很小声，像怕瀑布听见。
+李白: 西登香炉峰，南见瀑布水。挂流三百丈，喷壑数十里。
+@wait 900
+: 停了很久。水从一百种声音，慢慢变成一种。
+李白: ……[[海风吹不断|c1_lushan1]]，江月照还空。
+@wait 1200
+@cam libai near
+: 这两句他没有喊。
+: 他一扭头，看见我还在。
+李白|surprise: 你没走啊。
+? 这首也是你的？
+  李白: 嗯。太长，写了二十来句，它越听越得意。
+  李白: 收尾是“永愿辞人间”。写着玩的。我才二十五，人间还没去过呢。
+? （摇摇头，什么都没听见）
+  @heart jing 1
+  李白|smile: 没听见就好。后头那句“永愿辞人间”，是写着玩的。
+  李白: 我才二十五，人间还没去过呢。
+@memo libai c1_sit
+@bond libai 2
+@codex c1_lushan1
+@pose me idle
+@goto libai libai now
+@pose libai idle
+@cam free
+@novel 我陪他坐了一个时辰，一句话没说。水声听久了就不是水声了，是很安静的一种东西。他以为我走了，小声念了另一首，很长，写的也是这座瀑布，里头有两句，“海风吹不断，江月照还空”，念完自己先不响了。那首诗后来也传下来了，只是孩子们不背。它不热闹。
+
+// 写信
+## ch1_letter
+@if !flag.c1_letter_ask
+  @set c1_letter_ask
+  阿婆: 看你盯着那张纸看半天，你是识字的？
+  我: 识一些。
+  阿婆: 那替我写封信吧。我儿子石生，去长安学做饼，十年了。
+  我: 他来过信吗？
+  阿婆: 没有。他也不识字嘛。
+@else
+  阿婆: 忙完了？那信，还写不写？
+@end
+@if hour<1
+  : 天要黑了。她把包茶的纸又收回了柜子里。
+  阿婆: 不急。十年了，它又不会馊。
+@else
+  ? 替她写（一个时辰）
+    -> ch1_letter_write
+  ? 先忙别的
+    阿婆: 行。我又不走。
+@end
+
+## ch1_letter_write
+@hour
+@goto me lt_seat now face=granny
+@pose me read
+@cam me~granny near
+: 纸是包茶的纸。笔秃了一半。
+阿婆: 你就写：屋顶漏了，我拿瓦盖上了。
+阿婆: 芦花鸡死了。又买了一只，还叫芦花。
+@cam granny near
+阿婆: 你那床被子我晒着呢，年年晒。
+@act granny wipe 1.8 &
+: 她停下来，拿袖子擦了擦桌子。桌子不脏。
+阿婆: 没了。就这些。
+> 屋顶，鸡，被子。她一个“想”字也没说。
+? 一字不加，照写
+  @set granny_letter said
+  @heart jing 1
+  我: 就这些。一个字没多，一个字没少。
+  阿婆: 那就好。写多了，他还当我出了什么事。
+? 悄悄在末尾添三个字：想你了
+  @set granny_letter added
+  @heart qing 1
+  阿婆: 我说完了，你怎么还在写？
+  我: ……写日子呢。
+  : 她看着那三个字，看了好一会儿。她不识字。
+  阿婆: 这日子写得好看。
+? 停住笔：夜里门闩吗？
+  @set granny_letter door
+  @heart qing 1
+  : 她半天没作声，去把壶盖盖好，又揭开。
+  阿婆: ……你写上吧。门没闩。
+  我: 就写这个？
+  阿婆: 就写这个。他知道的。
+@pose me idle
+> 吹干了墨我才发现，我写的全是[[简体|a_jianti]]。
+@goto woodcutter lt_wood now face=me
+@cam woodcutter~me near
+樵夫: 我瞅瞅。这字怎么缺胳膊少腿的？
+@cam granny near
+阿婆: 缺胳膊少腿怎么了？缺胳膊少腿，也得回家。
+@goto woodcutter wood now
+@road c1_letter
+@memo granny c1_letter
+@codex a_jianti
+@cam free
+@if flag.granny_letter=='said'
+  @novel 我替阿婆写了一封信，给她十年没有音讯的儿子。屋顶漏了，鸡死了，被子年年在晒。她说就这些，我便只写了这些。修书的人知道，原纸上没有的字不能乱添。可我把“年年晒”那三个字写得比别的字慢。写完才发现用的是简体，但愿北边有人认得。
+@elif flag.granny_letter=='added'
+  @novel 我替阿婆写了一封信。她交代了屋顶、鸡和被子，然后说没了。我在末尾多写了三个字。这是我入行以来头一回往别人的纸上添东西，按规矩该写检讨。她不识字，却指着那三个字说，这日子写得好看。
+@else
+  @novel 阿婆说了屋顶，说了鸡，说了一床年年晒的被子，就说没了。我问她夜里闩不闩门。她把茶壶盖上，又揭开，说，你写上吧，门没闩。整封信我只记得这三个字。后来我见过许多写思乡的好句子，都不如它短。
+@end
+
+// 空地：留
+## ch1_spot
+@if flag.leave_ch1=='pine'
+  : 一棵一掌高的小松树，自己站着，还不大会。
+@elif flag.leave_ch1=='shoe'
+  : 一只鞋挂在矮枝上，漏底朝下。风一吹，像在走路。
+@elif flag.leave_ch1=='cup'
+  : 石头缝里塞着一只酒盏。不弯腰看不见。
+@else
+  @if !flag.c1_spot
+    @set c1_spot
+    : 一块空地。草长得很好，背后是山，抬头是瀑布。
+    > 三十一年以后，这儿有一间草堂。现在只有蚱蜢。
+  @else
+    : 空地还空着。
+  @end
+  @if hour<1
+    > 天黑了。空着就空着吧。
+  @else
+    ? 把小松树种在这儿（一个时辰） {flag.c1_has_pine}
+      -> ch1_leave_pine
+    ? 替他把那只漏底的鞋挂在这儿（一个时辰）
+      -> ch1_leave_shoe
+    ? 跟他要一样东西，塞进石头缝（一个时辰）
+      -> ch1_leave_cup
+    ? 先不留
+      : 蚱蜢跳到我鞋上，又跳走了。
+  @end
+@end
+
+## ch1_leave_pine
+@hour
+@act me crouch 2 &
+@sfx dig
+: 我拿地铁卡刨了个坑，把它放进去，土拍实。
+> 种在屋子后头半步。那间屋现在还没有。
+@set leave_ch1 pine
+@set c1_fresh
+@road c1_pine
+@memo libai c1_left_pine
+: 它歪了一下。我扶了扶，它又歪回去。
+> 行。看得出是谁家的。
+@novel 我在瀑布边上种了一棵松。一掌高，叶子还是软的。我修东西，讲究的是别留下自己的手，这回是头一次成心要留。三十一年对它来说不算什么。对底下那个白头发的人来说，也许刚好够靠一靠。
+
+## ch1_leave_shoe
+@hour
+@goto me spot
+@goto libai spot_li
+@cam libai~me near
+李白: 左边这只底穿了。扔了吧。
+我: 别扔。挂这儿。
+李白: 挂鞋做什么？
+? 替你占个座。
+  @heart hao 1
+  李白|laugh: 好！跟瀑布说，这儿有人了，我去去就回。
+? 它走了三千里，让它歇歇。
+  @heart qing 1
+  : 他想了想，把鞋带系了个活扣。
+  李白: 那就歇着。我光一只脚，走得还轻些。
+@set leave_ch1 shoe
+@set c1_fresh
+@road c1_shoe
+@memo libai c1_left_shoe
+@goto libai libai &
+@cam free
+@novel 他的左脚那只鞋磨穿了底，我们把它挂在瀑布边的矮树上。他系了个活扣，说好了，去去就回。我没有告诉他这“去去”有多久。鞋在风里一荡一荡，脚尖朝着外头。
+
+## ch1_leave_cup
+@hour
+@goto me libai d=1.1
+@cam libai~me near
+我: 你身上有没有什么，是丢了会心疼的？
+李白: 有啊。你问这个做什么？
+我: 借一样，塞石头缝里。往后你好回来拿。
+@act libai think 1.8 &
+: 他从怀里摸出两只旧酒盏。一只缺了口，另一只也缺了口。
+李白: 家里带出来的，一对。磕了一下，磕成两个豁。
+: 他挑了半天，挑不出哪只好一点，闭上眼睛抽了一只。
+李白: 就它。你塞。我不看，看了就惦记。
+@goto me spot
+@act me crouch 1.6 &
+: 我把它塞进空地边上的石头缝，豁口朝里。
+@set leave_ch1 cup
+@set c1_fresh
+@road c1_cup
+@memo libai c1_left_cup
+@cam free
+@novel 他有一对酒盏，从家里带出来的，磕了一下，各缺一个口，拼在一起正好严丝合缝。他闭着眼睛抽了一只，叫我塞进石头缝里，说看了就惦记。我塞得很深。一个人要是知道自己有样东西落在哪儿，大概就不算没有家。
+
+// 头一回自己动手揭
+## ch1_peel1
+@set c1_p1
+> 这回是我自己揭的。手感像揭旧裱：稳住，别急，一口气。
+: 雪地上没有别人。天黑以前，两头我都能走。
+@if flag.c1_fresh
+  @call ch1_see
+@end
+
+// 揭回底下，刚留的东西先看一眼
+## ch1_see
+@set c1_fresh false
+@goto me hide
+@cam spot wide
+@if flag.leave_ch1=='pine'
+  : 草堂后头有一棵松，高过屋脊，半边树冠替它挡着雪。
+  : 屋梁有一头直接架在树杈上。盖房的人省了一根柱子。
+  > 一掌高。我今天上午拿地铁卡种的。
+@elif flag.leave_ch1=='shoe'
+  : 草堂檐下挂着一只旧鞋，硬得像块树皮。里头塞着草，草里有一只麻雀。
+  > 鞋带还是那个活扣。没人解过它，也没人换。
+@else
+  : 草堂窗台上搁着一只缺口的酒盏。盏里有酒，结了一层薄冰。
+  > 他回来拿了。拿了，又没带走。
+@end
+@cam free
+
+// 756：空着的那几天
+## ch1_porch7
+@if flag.c1_dusk
+  : 门关着。灯亮着。
+@elif !flag.c1_second && flag.c1_v2_gone
+  : 门口的雪又踩乱了。两匹马，一个大人，一个小孩。来过，又走了。
+@elif flag.c1_second
+  : 屋里有人在小声说话。说着说着，没声了。
+@elif hour<1
+  : 门关着。门口的雪踩乱了：两匹马，一个大人，一个小孩。
+  > 第二回，我没赶上。
+  @set c1_v2_gone
+@else
+  : 屋里有人咳嗽。窗纸是新糊的，漏一点光。
+  ? 在窗根底下站一会儿（一个时辰）
+    -> ch1_v2
+  ? 绕开，别踩出声
+    : 我踩着马蹄印走。这样只算马的。
+@end
+
+## ch1_v2
+@hour
+@set c1_second
+@road c1_second
+@set c1_sc v2
+@show libai_o porch
+@show envoy yard
+@show groom groom
+@show horse7 horse
+@goto me hide now face=porch
+@pose me crouch
+@cam envoy~libai_o mid
+: 马又来了。这回多了个牵马的孩子，袖子长得盖住手。
+使者: 殿下说，先生的诗，他都读过。
+老李白: 都读过？背一句。
+使者: 疑是……疑是银河……
+: 他咳了一声。又咳了一声。
+@cam groom near
+牵马的孩子: 落九天。
+@wait 1100
+: 没人说话。孩子以为自己闯了祸，往马肚子底下躲。
+@cam libai_o near
+老李白: 你会背？
+牵马的孩子: 都会啊。我们营里喂马的都会。
+老李白: 谁教的？
+牵马的孩子: 我阿婆。她说念这个，不困。
+> 我外婆说的是，念这个，不哭。
+@cam libai_o close
+@wait 1200
+: 老李白张了张嘴。外头这么大的雪，他忘了把门关上。
+老李白: 进来，喝口热的。你也进来。马也进来！
+宗氏: 马不进来。
+@hide envoy
+@hide groom
+@hide horse7
+@wait 700
+@cam porch wide
+: 过了很久，他们走了。绢还是没留。话留下了。
+@show zongshi door7
+@cam zongshi~libai_o near
+宗氏: 他们夸的是你的诗。没说要听你的主意。
+老李白: 听见了。
+宗氏: 你听见的是前半句。
+老李白|smile: 喂马的都会背。你听见没有？喂马的。
+@cam zongshi near
+: 宗氏没接话。她把门槛边上的雪踢下去，关了门。
+@hide zongshi
+@hide libai_o
+@set c1_sc none
+@codex c1_zong
+@pose me idle
+@cam free
+@novel 第二回来的人说殿下读过他所有的诗，背一句却背不下来，是牵马的孩子替他接上的。孩子说营里喂马的都会。我看见老头张了张嘴。他二十五岁那年说过，要写得特别好，好到没人能假装没看见。原来真到了那一天，来报信的是个袖子太长的小孩，还以为自己闯了祸。
+
+// 扫雪
+## ch1_snow7
+@if flag.c1_sweep
+  : 门前一条干净的路，刚好走一个人。边上堆着雪。
+  @if flag.c1_second
+    > 路扫开了，他好走。马也好走。我扫的时候没想这个。
+  @end
+@elif hour<1
+  : 雪把门前的路埋了。扫帚靠在墙上，柄磨得发亮。
+@else
+  : 雪把门前的路埋了。扫帚靠在墙上，柄磨得发亮。
+  ? 趁没人，替他扫了（一个时辰）
+    -> ch1_sweep
+  ? 别动。扫了就知道有人来过。
+    : 屋檐上掉下一块雪，正好掉进我领子里。
+@end
+
+## ch1_sweep
+@hour
+@set c1_sweep
+@road c1_sweep
+@act me hold 2.4 &
+@sfx swish
+: 我扫得很慢。扫快了有声音。
+: 扫到最后，我倒着走，把自己的脚印也扫了。
+@set c1_sc sweep
+@goto me hide now face=porch
+@pose me crouch
+@show libai_o porch
+@cam libai_o mid
+@emote libai_o ？
+老李白: ……谁扫的？
+宗氏: 不是我。我腰疼。
+: 他探头看了看路，又看了看山。山上一个脚印也没有。
+@act libai_o bow 1.8 &
+老李白: 多谢！进来喝一口！
+@wait 900
+: 没有人应。我蹲在柴垛后头，把喘气咽下去。
+老李白|smile: 走得真快。
+@prop bw at doorstep model=bowl
+: 他倒了一碗酒，放在门槛外头，回屋去了。门没有关严。
+@hide libai_o
+@set c1_sc none
+@goto me doorstep
+@cam me near
+@act me drink 1.8 &
+@prop bw off
+: 我走过去喝了。是热的。
+@if flag.leave_ch1=='cup'
+  > 比三十一年前阿婆那壶好。他总算买得起了。
+@else
+  > 我把碗倒扣在门槛上。这样他就知道，喝完了。
+@end
+@memo libai c1_sweep
+@pose me idle
+@cam free
+@novel 我替他扫了一条路，刚好够一个人走。他开门看见了，朝空山里拱了拱手，请那个人进去喝一口。我没有应。他就把酒放在门外。那碗酒是热的，我端着它站在雪里，离他一扇没关严的门。后来我想，路扫开了，别人的马也就好走了。做好事总有这种毛病，它不管是谁在走。
+
+## ch1_wall7
+@goto me hide
+: 草堂的窗纸后头有灯。墙上贴满了纸，看不清写的什么。
+@if flag.c1_sit
+  : 只认出最边上一行：“永愿辞人间”。墨旧得发灰。
+  > 他二十五岁说是写着玩的。这会儿贴在墙上，外头有人请他下山。
+@else
+  : 灯晃了一下。有人在里头走来走去，走六步，回头，再走六步。
+@end
+
+## ch1_falls7
+: 冰底下有水在走，得把耳朵贴上去才听得见。
+> 它没有不说话。它小声了。
+
+// 756 的茶寮
+## ch1_tea7
+@if flag.c1_door
+  : 门虚掩着，里头在和面。
+@elif !flag.c1_tea7
+  @set c1_tea7
+  : 茶寮锁着门。炉子是冷的，壶倒扣着。
+  @if flag.granny_letter
+    : 屋顶上的瓦有几片是新换的，颜色浅一点。
+    > 有人回来过。不止一回。
+  @else
+    : 屋顶塌了一角，雪从那儿落进去，落在桌子上。
+    > 她说拿瓦盖上了。盖得住一年，盖不住三十一年。
+  @end
+@else
+  @if again && flag.granny_letter
+    > 门锁是挂着的，没扣上。上一回来，我没伸手。
+    ? 推一下
+      -> ch1_door
+    ? 不推
+      : 我把耳朵贴上去。里头有鸡。
+  @else
+    : 门锁着。门缝里塞着一把干葱。
+  @end
+@end
+
+## ch1_door
+@set c1_door
+@road c1_door
+@know c1_shisheng
+@show shisheng door7t
+@cam shisheng~me near
+@face shisheng me
+石生|surprise: 谁……
+@wait 700
+石生|laugh: 哟！长安那个！问灯的那个！你一点没变！
+> 这句话我听得懂。上一回走到这儿，我是听不懂的。
+我: 你怎么回来了？
+石生: 长安丢了。我背着炉子走的，走了四个月。
+石生: 路上人家背爹背娘，我背个炉子。我娘不在了，我就剩它了。
+? 灯铺那个丫头呢？
+  石生: 我喊她一块儿走。她说，灯还没收。
+  > 我知道她收了多久。我没说。
+? 信还在吗？
+  石生: 在！贴炉子上，跟着一块儿背回来的。糊了一个角。
+  石生: 你说怪不怪，糊的那个角，正好没字。
+: 一只鸡从他脚边走过去，看了我一眼。
+我: 芦花？
+石生|smile: 第八只。
+石生: 坐，喝茶。我照我娘的法子煮的，一个客人也留不住。
+@act me drink 2 &
+: 有姜，有盐，有葱。跟今天早上那碗，一个味道。
+@hide shisheng
+@cam free
+@novel 茶寮的门没有闩。石生在里头和面，他从长安背了一只炉子回来，走了四个月。他认得我，说我一点没变。他给我煮了一碗茶，咸得和他娘煮的一模一样。对他来说，那碗茶隔了几十年；对我来说，是早上刚喝过。我们俩都说，就是这个味。
+
+## ch1_iou7
+@if !flag.c1_paid
+  @set c1_paid
+  @road c1_paid
+  @cam iou near
+  : 欠条还在墙上，黑得像块膏药。底下多了一行小字，墨新一些：
+  : “四壶，还了。樽是瓦的，金的先欠着。白。”
+  > 四壶？上头写的是三壶。
+  : 墙根底下，并排放着四只酒壶，雪埋到了脖子。
+  > 他来还过。屋里没有人收。
+  @bond libai 1
+  @cam free
+@else
+  : 四只壶，排得整整齐齐。没有人动过。
+@end
+
+// ───────── 六、石台 ─────────
+
+## ch1_dusk
+@set c1_dusk
+@if !flag.leave_ch1
+  @road c1_empty
+@end
+@peel off
+@hour set 0
+@time dusk
+@cam falls_look wide
+: 太阳落到峰后面去了。瀑布从上往下，一截一截地暗下来。
+@cam libai mid
+李白: 上头有块大石台，躺得下两个人。我先去占着，有蛇就叫你。
+我: 有蛇你叫我干什么？
+李白|laugh: 让你也看看啊！
+@panel ledge
+@goto me ledge_me now face=ledge_b
+@goto libai ledge_b now face=ledge_me
+@time night
+@pose libai sit
+@pose me sit
+@cam ledge wide
+: 石头晒了一天，还是温的。水声在脚底下，看不见瀑布，只听见它。
+-> ch1_ledge
+
+## ch1_ledge
+@if flag.c1_ledge
+  -> ch1_verse
+@end
+@set c1_ledge
+@cam libai~me near
+@if item.egg
+  李白: 什么味道？鸡蛋？
+  @prop eg at me/R model=egg
+  我: 阿婆给的。一人一个。
+  @prop eg to libai/R 280 arc=.05
+  @item egg -2
+  : 他三口吃完，看着我手里那个。
+  我: 一人一个。
+  李白: 我没说话。
+  @prop eg off
+@end
+@if flag.leave_ch1!='shoe'
+  : 我把两只鞋从背后拿出来，放到他脚边。他忘在潭边了。
+  @set c1_shoes
+  : 他愣了一下，把脚往袍子底下缩了缩。
+  李白: ……谢了。
+@end
+李白: 嘘。小点声。这儿离天近，[[怕吵着上头的人|c1_yexiu]]。
+: 说完他自己先笑出了声。
+@wait 700
+李白: 贾兄，你说人写诗，图什么？
+? 图有人记得。
+  @heart qing 1
+  李白: 嗯。
+  : 他很久没说话。这个人安静下来的时候，看着更年轻。
+? 图高兴。
+  @heart hao 1
+  李白|laugh: 对！写完那一下，比喝酒还高兴。可惜就一下。
+? 你图什么？
+  @heart jing 1
+  李白: 我？我图它自己跑出来。跟我没什么关系。
+  李白: ……有一点关系。
+@cam libai near
+李白: 我爹是做买卖的。这样的出身，[[考不了功名|a_shangren]]。
+李白: 所以我得写得特别好。好到他们没法假装没看见。
+@wait 700
+@cam libai close
+李白|sad: 可要是写得特别好，还是没人看见呢？
+@wait 1000
+? 喂马的都会背。 {flag.c1_second}
+  @heart qing 1
+  李白: 什么喂马的？
+  我: ……我随便说说。
+  李白|smile: 喂马的好。喂马的不会假装。
+? （这个问题我知道答案。只有他不知道。）
+  @heart jing 1
+  > 我张了张嘴，又闭上了。
+? 那就再写一首。
+  @heart hao 1
+  李白: 你说得轻巧。
+  李白|smile: ……也对。反正也不会干别的。
+李白: 算了，不说这个。最后一句就在天上，我闻见了。它不肯下来。
+-> ch1_verse
+
+// 第一次作诗
+## ch1_verse
+@cam libai~me near
+李白: 你先来一首。
+我: 我不会作诗。
+李白: 谁让你作了？你今天看见了什么，往外扔就是。
+李白: 山听见了不往外说。瀑布聋的。我喝多了。你怕谁？
+: 他把纸和笔塞过来。纸是包茶的纸，还有葱味。
+@compose ch1
+@if flag.verse_ch1
+  @cam libai near
+  : 他就着星光看。看到第三句，不出声了。
+  李白|surprise: 你说你不会？
+  我: 我是说我不会作。
+  @act libai cheer 2 &
+  : 他站起来，把末一句冲着山喊了出去。
+  : 山也喊了一遍。山的口音不好，可是一个字没漏。
+  李白|laugh: 听见没有？有人念你的诗了。头一个是山。
+  @cam libai hands
+  : 他拿过笔，替我写落款。写了个“贾”，想了想，“淳”少写了一点。
+  李白: 归我了。哪天我穷了，拿它换酒。
+  @memo libai c1_verse
+  @bond libai 3
+@else
+  @set c1_owe
+  李白: 写不出？那先欠着。
+  : 他在纸上写：“贾淳欠诗一首。李白记。”跟阿婆那张，是同一种纸。
+  李白: 我也算有人欠我的了。
+  @memo libai c1_owed
+  @bond libai 2
+@end
+@pose libai sit
+@cam ledge wide
+: 他枕着胳膊躺下去，盯着天，不说话了。
+-> ch1_v3
+
+// ───────── 七、第三回 ─────────
+
+## ch1_v3
+@cam ledge_edge near
+: 石台边上也翘起来一线。我顺着那道缝往下摸，一直摸到潭边。
+@set c1_sc v3
+@panel pool
+@goto me hide now face=porch
+@pose me crouch
+@show libai_o window
+@era 756 2200
+@wait 700
+: 雪停了。草堂里点着灯。
+@cg c1_wall push 5200
+: 我凑到窗纸的破洞跟前。墙上全是纸，灯底下那张最旧。
+@cg none
+@if flag.verse_ch1
+  : 那张纸有葱味。隔着三十一年，我还是觉得有葱味。
+  @cam wall near
+  @mode qiangshi
+  @if flag.c1_sit
+    : 旁边一张是他自己的：“永愿辞人间”。两张挨着，一样旧。
+  @end
+  @show zongshi door7
+  @cam zongshi~libai_o near
+  宗氏: 这张总也不揭。谁写的？
+  老李白: 一个朋友。写得怎么样？
+  宗氏: 字像没长全。
+  老李白: 诗呢？
+  宗氏: ……字像没长全。诗倒是长全了。
+  老李白|laugh: 我就说！那年山也这么说！
+@else
+  @cam wall near
+  : “贾淳欠诗一首。李白记。”
+  @show zongshi door7
+  @cam zongshi~libai_o near
+  宗氏: 三十一年了，还贴着。他还得了吗？
+  老李白: 急什么。欠着，他就得来。
+@end
+@cam me near
+> 他说，写得特别好还是没人看见怎么办。我蹲在雪里，忽然想起来这也是我的问题。
+@goto me hide now face=porch
+@sfx step_grass
+: 有人敲门。没有马，没有绢。一个人，提着半壶酒。
+@show weizichun yard
+@cam weizichun~libai_o mid
+老李白|surprise: [[子春|c1_wei]]！你也替他跑腿？
+韦子春: 我替我自己。
+@hide zongshi
+韦子春: 洛阳没了，长安没了。太白，你在这儿写雪。
+老李白: 雪又没得罪谁。
+韦子春: 殿下有兵，有船。缺一个人，告诉天下，这船是去做什么的。
+老李白: 找个会写字的。
+韦子春: 会写字的，有的是。
+@cam weizichun near
+@wait 600
+韦子春: 非你不可。
+@music none
+@cg c1_third push 9000
+: 灯芯爆了一下。
+: 老李白没有笑。我认识他以来，头一回看见他接不上话。
+> 他二十五岁等的就是这四个字。来得太晚了，或者刚刚好。我分不出来。
+@wait 900
+宗氏: 太白，鞋湿了。脱下来烤。
+: 宗氏把他的两只鞋拿走，搁在火边。没有鞋，今晚谁也走不了。
+韦子春: ……我在山下等三天。
+@cg none
+@hide weizichun
+@cam porch wide
+: 脚步声下山去了。
+@if flag.leave_ch1=='pine'
+  : 走到屋后，他扶了一下那棵松。松上的雪落了他一肩膀。
+@elif flag.leave_ch1=='shoe'
+  : 檐下那只旧鞋晃了两下。麻雀没有醒。
+@elif flag.leave_ch1=='cup'
+  : 窗台上那只缺口的盏里，酒满着。没有人喝。
+@end
+@cam shoes7 near
+: 火边两只鞋，一只朝里，一只朝外。
+: 宗氏过去摆正。过了一会儿，又是一只朝里，一只朝外。
+宗氏: 去不去，先睡觉。
+老李白: 嗯。
+: 灯没有灭。
+> 后来的事，书上有。我把那一页按住了，没翻。
+@image caotang
+@hide libai_o
+@set c1_sc none
+@era 725 1500
+@panel ledge
+@goto me ledge_me now face=ledge_b
+@goto libai ledge_b now face=sky
+@pose me sit
+@pose libai sit
+@music lushan
+@cam libai~me mid
+: 石台上，他还枕着胳膊，姿势都没变。
+李白: 贾兄，过来，躺下。别看我，看上头。
+-> ch1_yinhe
+
+// ───────── 八、疑是 ─────────
+
+## ch1_yinhe
+@set c1_night
+@cam sky wide
+: 云开了一道缝，又开了一道。
+李白: 你看那儿。瀑布从哪儿来，你就往哪儿看。
+李白: 别看一大片。认准一滴，跟着它。
+@cg c1_yinhe push 7000
+@wait 1600
+@cg none
+@set c1_yi both
+@mode yinhe
+@image yinhe
+@music none
+@cam libai near
+@if flag.c1_yi=='water'
+  李白: 水？……是水。水从哪儿来的？
+@elif flag.c1_yi=='star'
+  李白: 星？……是星。那我脸上湿的是什么？
+@else
+  李白: 不知道！对，就是这个，不知道！
+@end
+@cam libai close
+: 他坐了起来。声音很轻，跟下午骂瀑布的不是一个人。
+李白: 它……它是……
+@wait 900
+> 我知道那句。外婆教我的时候我五岁，还掉着门牙，漏风。
+> [[有口井的地方|d_jingshui]]就有人会背这一句。他就差这一句。
+? 告诉他
+  -> ch1_line_told
+? 什么也不说，等他
+  -> ch1_line_wait
+
+## ch1_line_told
+@set told_line
+@heart qi 1
+我: 疑是银河落九天。
+@wait 1300
+@face libai me
+: 他慢慢转过头来。我第一次见他不笑的样子。
+李白|serious: 这句子不是你想的。
+我: ……
+李白: 是我的。它有我的味道。你是从哪儿把它背来的？
+? 很远的地方。那儿的小孩都会。
+  李白: 都会？
+  我: 掉门牙的都会。
+  @act libai wipe 1.6 &
+  : 他张着嘴，愣了半天，忽然背过身去揉了揉眼睛。
+  李白: 有虫子。
+  @bond libai 3
+? 你刚才说梦话说的。
+  李白: 我没睡着。
+  我: 所以才稀奇。
+  李白|laugh: ……好。不说拉倒。账先记着，跟阿婆的酒记在一起。
+  @bond libai 2
+@memo libai c1_told
+-> ch1_poem
+
+## ch1_line_wait
+@set c1_waited
+@heart jing 1
+: 我把那句话咽了下去。它在喉咙里烫了一下。
+@wait 1500
+: 他抬着头，嘴唇动了动，又动了动。
+@wait 1100
+李白: ……疑是银河，落九天。
+@wait 1200
+@emote libai ！
+@face libai me
+@cam libai~me near
+: 说完他自己先吓了一跳，回过头来找我。
+李白|laugh: 贾兄！你听见没有？你听见了吧！
+? 听见了。
+  李白: 好，你听见了。那就不是我做梦。
+? 瀑布太响，你再说一遍。
+  @act libai cheer 2.4 at=falls_look &
+  @sfx echo
+  : 他站起来，对着整座山又喊了一遍。山也喊了一遍。
+@bond libai 3
+@memo libai c1_waited
+-> ch1_poem
+
+## ch1_poem
+@set told_done
+@cine c1_lushan
+@poem c1_lushan
+@codex a_lushan_year
+@illus c1_lushan
+@music lushan
+@if flag.told_line
+  @novel 最后一句是我告诉他的。我没忍住。说出口我就后悔了，像在考场上递了纸条。他盯着我看了很久，说这句子不是你想的，是我的，你从哪儿背来的。所以这句诗到底是谁写的？他是从我这儿听来的，我是从外婆那儿学来的，外婆是从书上看来的，书上写着：李白。这个圈我后来想过很多次，没有找到接口。
+@else
+  @novel 我知道那句诗，全中国的孩子都知道。我一声没吭。他仰着头等，我看着他等。然后那七个字从他嘴里出来了，轻轻的，自己先吓了一跳。他回头找我，满脸都是水，问我听见没有。外婆，我听见了。我是第一个听见的。
+@end
+@cam libai~me near
+李白|smile: 二十八个字。它总算说全了。
+? 有几个字，想问问你。
+  @ask c1_lushan
+? 不问了。让它就这样。
+  @heart jing 1
+  李白: 对。问它，它又要吵。
+-> ch1_yong
+
+// ───────── 九、说不说 ─────────
+
+## ch1_yong
+@pose libai sit
+@pose me sit
+@cam libai near
+李白: 贾兄。你方才去哪儿了？
+我: 没去哪儿。
+李白: 你头上又有雪。
+@wait 900
+李白: 今天第二回了。……你那边，是冬天？
+: 他问得很随便，眼睛没看我。
+@cam libai~me near
+? 告诉他：很多年以后，有人来请你。请三回。
+  -> ch1_yong_yes
+? 说件小事：往后谁请你三回，先看看鞋。
+  -> ch1_yong_hint
+? 没什么。山上风大。
+  -> ch1_yong_no
+
+## ch1_yong_yes
+@set told_yong yes
+@road c1_yong_yes
+@heart qi 1
+我: 也在这座山上。下着雪。你头发白了。
+李白: 我头发白了，还有人请？
+我: 请了三回。
+? 你别去。
+  @set c1_yong_w dont
+? 我没看见后来。
+  @set c1_yong_w unsure
+@cam libai near
+李白|surprise: 三回……
+@wait 900
+李白|smile: 那他们一定很看得起我。
+@if flag.c1_yong_w=='dont'
+  我: 你听见后半句没有？
+  李白: 听见了，别去。前半句我也听见了。
+@else
+  我: 我说的是，我不知道那是好事还是坏事。
+  李白: 有人请，还能是坏事？
+@end
+李白: 贾兄，我二十五了。还没人请过我一回。
+@cam me near
+> 我是想在坑边插块牌子。他看见的是：那儿有个坑，专门给他挖的。
+李白: 我记着了。我留神。……三回，是吧？
+@memo libai c1_yong_yes
+@novel 我告诉他了。我说很多年以后有人来请你，三回，别去。我以为我说的是“别去”，他听见的是“三回”。他二十五岁，在瀑布底下坐了三天，除了阿婆的酒账，还没有人请过他。我那句话本来是块挡路的石头，他捡起来，擦了擦，揣进怀里了。
+-> ch1_after
+
+## ch1_yong_hint
+@set told_yong hint
+@road c1_yong_hint
+@heart jing 1
+李白: 鞋怎么了？
+我: 看看它朝哪边。
+李白: ……你这人说话，像庙里的签。
+: 他低头看自己的脚。
+@if flag.leave_ch1=='shoe'
+  李白: 我就一只。
+  我: 往后会有两只的。
+@end
+李白: 记住了。三回，看鞋。
+@wait 800
+李白: 要是一只朝里，一只朝外呢？
+@cam me near
+> 我没说过这个。
+我: ……那就先睡觉。
+李白|laugh: 这个我会！
+@memo libai c1_yong_hint
+@novel 我没有把话说破。我说往后要是有人接连请你三回，先看看鞋。他当成一句笑话记下了，还问，要是一只朝里一只朝外呢。我后脊梁一凉。我看见的事一个字都没有说，他自己猜中了那双鞋。也许他早就知道自己是这么一个人，站在门里，也站在门外。
+-> ch1_after
+
+## ch1_yong_no
+@set told_yong no
+@road c1_yong_no
+@heart qing 1
+李白: 哦。
+: 他把雪从我肩膀上拈下来，看着它在指头上化掉。
+李白: 你撒谎的时候，看自己的手。
+我: ……
+李白: 不问了。要是好事，你早憋不住了。
+: 他想了想，拿两只手比了一下，大概一尺。
+李白: 这么大的事？
+? （不动）
+  : 他又比大了一点。我还是没动。他把手放下了。
+? （点点头）
+  : 我点了头。其实不止。
+李白|smile: 行。反正是往后的。往后的事，往后的我去管。他比我有经验。
+@memo libai c1_yong_no
+@novel 我什么也没说。我说山上风大。他把我肩上的雪拈下来看着它化，说你撒谎的时候看自己的手。他没有再问，只说，要是好事你早憋不住了。我一辈子都在补别人缺掉的字，那天晚上，是我自己把一个字抠了下来，藏在袖子里。
+-> ch1_after
+
+## ch1_after
+@bond libai 2
+@pose libai lie
+@cam ledge wide
+: 他睡着了，睡相很差，占了大半块石头。
+: 石台边上那道缝，还翘着。
+? 再看一眼
+  -> ch1_echo
+? 按平，不看了
+  @heart jing 1
+  : 我按了很久。松手的时候，它没有再翘。
+  -> ch1_dawn
+
+## ch1_echo
+@set c1_echo
+@set c1_sc echo
+@panel pool
+@goto me hide now face=porch
+@show libai_o window
+@show zongshi door7
+@era 756 1800
+@wait 600
+: 还是那盏灯。
+@cam zongshi~libai_o near
+@if flag.told_yong=='yes'
+  宗氏: 还不睡？
+  老李白: 有个人早跟我说过，会来三回。
+  宗氏: 他还说什么了？
+  @if flag.c1_yong_w=='dont'
+    老李白: 说别去。
+    宗氏: 那就别去。
+  @else
+    老李白: 说他也不知道，是好是坏。
+    宗氏: 那就是没说。
+  @end
+  @wait 800
+  老李白: 可他说有三回。我等这三回，等了三十一年。
+  : 宗氏没说话。她把灯拨亮了一点。
+@elif flag.told_yong=='hint'
+  : 老李白弯着腰，在看火边那两只鞋。
+  老李白: 三回，看鞋。一只朝里，一只朝外。……他怎么知道的？
+  宗氏: 谁？
+  老李白: 他说，那就先睡觉。
+  : 他真的躺下了。过了一会儿，又坐了起来。
+@else
+  宗氏: 想什么呢？
+  老李白: 从前有个朋友，有句话没跟我说。
+  宗氏: 什么话？
+  老李白: 没说嘛。我猜了三十一年，猜的都是好事。
+  @wait 800
+  老李白: 今天晚上，头一回猜着别的。
+@end
+@cam porch wide
+: 天快亮了。鸡没有叫，雪太厚。
+> 他要是开门，我就会看见他往哪边走。我把那一层落了回来。
+@hide libai_o
+@hide zongshi
+@set c1_sc none
+@era 725 1500
+-> ch1_dawn
+
+// ───────── 十、长安见 ─────────
+
+## ch1_dawn
+@set c1_dawn
+@time dawn
+@panel tea
+@pose me idle
+@pose libai idle
+@goto me bye_me now face=bye_li
+@goto libai bye_li now face=bye_me
+@cam start wide
+: 天亮的时候，整座山都有颜色了。
+@cam libai~me near
+我: 你诗里写的是白天。可最后那句，是夜里看见的。
+李白: 对啊。
+我: 后来的人会以为你大白天看见了银河。
+李白: 后来的人又不在这儿。
+> 我在这儿。我把这句话记下了。
+@face granny me
+@cam granny~libai near
+阿婆: 都要下山？那疯子也走？欠我的呢？
+李白: 三壶。墙上写着呢，来日还以金樽。
+阿婆: 四壶。
+李白|surprise: ……四壶。
+阿婆: 都去长安。长安装得下这么多人吗？
+@if flag.granny_letter
+  阿婆: 你要是碰见我儿子，左边眉毛断一截的，就是他。
+@else
+  阿婆: 你要是碰见个左边眉毛断一截的，跟他说……
+  阿婆: 算了。跟他说茶寮还开着。
+@end
+我: 我记着了。
+@set c1_granny_bye
+@cam libai mid
+李白: 我想好了。先去金陵，再去扬州，最后，长安。
+我: 去长安做什么？
+李白: 让皇帝下来走两步，接我。
+> 他说得像在说中午吃什么。十七年后，皇帝真的下来走了两步。
+@if flag.told_line
+  李白: 昨晚那句，我知道是我的。可我是从你嘴里听见的。这算什么？
+@else
+  李白: 昨晚那句，你在场。以后谁说不是我写的，你作证。
+  我: 我作证。
+@end
+: 他绕着我走了一圈，又揪住我的袖子。
+李白: 这袍子，轻得像没有。
+? 送你了。
+  @set c1_jacket gift
+  @bond libai 2
+  李白|surprise: 真的？你可别反悔！
+? 换点什么？
+  @set c1_jacket trade
+  @bond libai 1
+  李白|laugh: 你倒会做买卖！我爹一定喜欢你。
+? 山上冷，你拿着。
+  @set c1_jacket care
+  @bond libai 2
+  : 他本来在笑，听了这句，反而不笑了。
+  李白: ……出来这一年，你是头一个问我冷不冷的。
+@memo libai c1_jacket
+: 他把羽绒服套在袍子外面，拉链研究了半天。上，下，上，下。
+@emote libai ！
+李白|surprise: 它会咬人！
+@cg c1_jacket push 6000
+> 诗仙。穿着我的羽绒服。像一只刚学会走路的鹅。
+@cg none
+@if flag.leave_ch1=='shoe'
+  : 脚上一只布鞋，一只草鞋。草鞋是樵夫给的。
+@end
+@prop cup at libai/R model=jiuzhan
+@cam libai~me hands
+李白: 不白拿你的。给。
+@prop cup to me/R 420 arc=.04
+@item jiuzhan 1
+@if flag.leave_ch1=='cup'
+  : 剩下的那只酒盏。缺口跟石头缝里那只，对得上。
+  李白: 你一只，山一只。我空着手，走得快。
+@else
+  : 一只旧酒盏，缺了个小口。
+  李白: 我从家里带出来的。喝酒的时候把缺口转到外头，就看不出来。
+@end
+@prop cup off
+@cam libai~me mid
+李白: 长安见，贾兄。
+我: 你怎么知道我会去长安？
+李白|laugh: 谁不去长安？
+@if flag.told_yong=='yes'
+  : 走出几步，他回头，冲我竖起三根指头。笑得很高兴。
+@elif flag.told_yong=='hint'
+  : 走出几步，他抬起一只脚，给我看鞋底。
+@else
+  : 走出几步，他回头，拿两只手比了一尺长。又冲我摇摇头，意思是不问。
+@end
+@goto libai exit &
+@wait 1600
+@cam start wide
+: 他沙沙地走了，走出很远还在玩那条拉链。
+-> ch1_exit
+
+## ch1_exit
+@cam me hands
+: 我把酒盏翻过来。盏底是白的。
+: 白从盏底漫出来，漫过我的手。
+@novel 天亮后我们在茶寮分了手。他穿走了我的羽绒服，给了我一只缺口的旧酒盏，说长安见。他走路没个正形，衣服沙沙响，拐过弯还能听见拉链声。那年他二十五岁，还没有人知道他。我知道。我还知道一间草堂，一盏没有灭的灯。我差一点就喊出来了。
+@quote 李白: 长安见，贾兄。
+@unpaint
+@fade paper 1600
+@chapter ch2
