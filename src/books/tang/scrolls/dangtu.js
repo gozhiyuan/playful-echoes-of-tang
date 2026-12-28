@@ -6,7 +6,7 @@ export default {
   id: 'dangtu', eras: [762, 2026], eraNames: { 762: '宝应元年 · 冬', 2026: '二〇二六 · 冬' }, H: 9.6,
   look: { 2026: { sat: .94, ex: 1.02 } },
   times: { night: { 762: { tint: '#b9c7e4', sat: .8, ex: .86 }, 2026: { tint: '#c4cbe0', sat: .82, ex: .88 } }, dawn: { 762: { tint: '#f6ece6', sat: .92 }, 2026: { tint: '#f8eee2', sat: .96 } } },
-  amb: [{ id: 'river', at: 'rock', r: 26 }],
+  amb: [{ id: 'river', at: [65, 1, .1], r: 26 }],
   panels: [
     { id: 'road', x: [0, 18], art: art('road'), ground: [[0, 1.0], [18, 1.0]], band: [-.7, .7], mist: .25 },
     { id: 'yard', x: [18, 36], art: art('yard'), ground: [[0, 1.0], [18, 1.05]], band: [-.7, .7], mist: .15 },
