@@ -2,7 +2,7 @@
 // 地方 scene.js；听 ear.js；过河 pole.js；敲 bell.js；剧情 story.story（开头列着所有 flag）。人物模型都是借来的替身，换 M 就换人。
 import story from './story.story?raw';
 import { addArt } from '../../../../ui/cardart.js';
-const M = { zhang: 'peidi', boatman: 'boatman', snore: 'villager_m', niang: 'villager_f', granny: 'granny', soldier: 'soldier_tang', boy: 'child', monk: 'monk', song1: 'hezhizhang', song2: 'cenxun' };
+const M = { zhang: 'peidi', boatman: 'boatman', snore: 'villager_m', niang: 'villager_f', granny: 'granny', soldier: 'soldier_tang', boy: 'child', monk: 'monk', song1: 'cenxun', song2: 'hezhizhang' };
 addArt({
   x_yeban(b) { const { g } = b; b.wash([[0, 0], [300, 0], [300, 420], [0, 420]], '#1c2738', .82, 3); g.save(); g.strokeStyle = 'rgba(242,220,166,.5)'; for (let i = 0; i < 7; i++) { g.lineWidth = 2.4 - i * .26; g.globalAlpha = .85 - i * .1; g.beginPath(); g.ellipse(150, 176, 62 + i * 34, 20 + i * 15, 0, 0, 7); g.stroke(); } g.globalAlpha = 1; g.fillStyle = '#54624f'; g.beginPath(); g.moveTo(122, 176); g.bezierCurveTo(130, 158, 124, 92, 150, 88); g.bezierCurveTo(176, 92, 170, 158, 178, 176); g.closePath(); g.fill(); g.strokeStyle = 'rgba(214,206,160,.6)'; g.lineWidth = 2; for (const y of [120, 150, 164]) { g.beginPath(); g.moveTo(129, y); g.quadraticCurveTo(150, y + 6, 171, y); g.stroke(); } g.fillStyle = '#121826'; g.beginPath(); g.moveTo(70, 336); g.quadraticCurveTo(150, 362, 232, 334); g.quadraticCurveTo(214, 366, 150, 368); g.quadraticCurveTo(92, 366, 70, 336); g.fill(); g.beginPath(); g.ellipse(150, 336, 42, 20, 0, Math.PI, 0); g.fill(); g.fillStyle = '#ffce7a'; g.beginPath(); g.arc(206, 326, 4.5, 0, 7); g.fill(); g.restore(); b.soft(b.blob(206, 326, 26, 26, .2), '#e6a552', .4, 16); },
 });
