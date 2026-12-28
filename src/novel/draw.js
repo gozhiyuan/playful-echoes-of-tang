@@ -22,9 +22,11 @@ export class Images {
   async load(k) { const art = () => { const c = mk(900, 1260); try { drawCard(c.getContext('2d'), k.art || 'yunhai', 900, 1260); } catch (e) { const g = c.getContext('2d'); g.fillStyle = '#e4d9c2'; g.fillRect(0, 0, 900, 1260); } return c; };
     if (k.id === 'card') return art(); if (k.id === 'shot') return (k.data && await decode(k.data)) || art();
     const o = this.over[k.id]; if (o) { const v = typeof o === 'string' ? await decode(o) : o; if (drawable(v)) return v; }
+    if (k.id.startsWith('cg:')) return (await decode(A(`art/cg/${k.id.slice(3)}.webp`))) || null; /* 特写还没画好就不放，别拿山水顶 */
     if (k.id === 'cover') { for (const s of srcCover.list) { const v = await decode(s); if (v) return v; } return null; }
     if (!this.miss.has(k.id)) { const v = await decode(A(`stills/${k.id}.jpg`)); if (v) return v; this.miss.add(k.id); } return art(); }
-  async sizeShots(ms) { for (const c of ms.chapters) for (const b of c.blocks) if (b.t === 'illus' && !b.aspect) { const i = b.id === 'shot' ? await decode(b.data) : await this.get(b); b.aspect = i ? (i.naturalWidth || i.width) / (i.naturalHeight || i.height) : 1.6; } }
+  has(id) { return ((this.known ||= {})[id] ||= decode(A(`art/cg/${id.slice(3)}.webp`)).then((v) => { if (v) free(v); return !!v; })); }
+  async sizeShots(ms) { for (const c of ms.chapters) { const no = []; await Promise.all(c.blocks.map(async (b) => { if (b.t === 'illus' && b.id.startsWith('cg:') && !(await this.has(b.id))) no.push(b); })); if (no.length) c.blocks = c.blocks.filter((b) => !no.includes(b)); } for (const c of ms.chapters) for (const b of c.blocks) if (b.t === 'illus' && !b.aspect) { const i = b.id === 'shot' ? await decode(b.data) : await this.get(b); b.aspect = i ? (i.naturalWidth || i.width) / (i.naturalHeight || i.height) : 1.6; } }
   clear() { for (const [k, v] of this.cache) if (v !== this.over[k]) free(v); this.cache.clear(); }
 }
 const cover = (g, im, x, y, w, h, fy = .5) => { const iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, s = Math.max(w / iw, h / ih), sw = w / s, sh = h / s; g.drawImage(im, (iw - sw) / 2, (ih - sh) * fy, sw, sh, x, y, w, h); };
