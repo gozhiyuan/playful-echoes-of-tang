@@ -11,6 +11,8 @@ export default {
     { id: 'pot', at: 'm_pot', r: 1.6, era: E, label: '碎酒壶', node: 'ch8_hu', if: `flag.c0_hu && flag.c8_peel && !flag.c8_hu && ${P}` }, { id: 'shelf', at: 'm_shelf', r: 2, era: E, label: '李太白全集', node: 'ch8_shelf', if: P }, { id: 'door', at: 'm_door', r: 2, era: E, label: '门', node: 'ch8_door', if: P },
   ],
   gazes: [],
+  // 日志上那个“满”，不提示。教过了
+  lines: { stroke: { ch8_peel: { ch: '满', hint: '', miss: '' } } },
   goals: [
     { if: '!flag.c8_scroll', text: '看看桌上的手卷', at: 'm_desk' }, { if: '!flag.c8_peel', text: '把剩下的命纸揭完', at: 'm_desk' }, { if: '!flag.c8_book', text: '去书架上，查一个字', at: 'm_shelf' },
   ],

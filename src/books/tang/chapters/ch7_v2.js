@@ -22,7 +22,7 @@ export default {
     { id: 'xiaoman', name: '小满', model: 'xiaoman_adult', at: 'path', pose: 'idle', era: 762, if: 'flag.c7_libai', talk: 'ch7_xm', wander: 0 },
     { id: 'boqin_b', name: '伯禽', model: 'boqin_adult', at: 'stove', pose: 'hold', era: 762, if: `flag.c7_boqin && !${B}`, talk: 'ch7_boqin_t', wander: 0 },
     // 2026
-    { id: 'laogu', name: '老谷', model: 'laogu', at: 'guard', pose: 'idle', era: 2026, if: `!${N} || ${D}`, talk: 'ch7_26_gu', wander: 0 },
+    { id: 'laogu', name: '老谷', model: 'laogu', at: 'guard', pose: 'idle', era: 2026, if: `!${N} || ${D} || flag.c7_zhang && !flag.c7_phone`, talk: 'ch7_26_gu', wander: 0 },
     { id: 'driver', name: '送货的', model: 'driver', at: 'driver', pose: 'crouch', era: 2026, if: `!${N}`, talk: 'ch7_26_driver', wander: 0 },
     { id: 'pupil', name: '小学生', model: 'pupil', at: 'kids', pose: 'idle', era: 2026, if: `!${N}`, talk: 'ch7_26_kids', wander: 0 },
     ...[1, 2, 3, 4].map((i) => ({ id: 'pupil' + i, name: '小学生', model: 'pupil', at: 'kid' + i, pose: 'idle', era: 2026, if: `!${N}`, talk: 'ch7_26_kids', wander: 0 })),
@@ -47,7 +47,7 @@ export default {
   gazes: [
     { image: 'guyan', at: 'sky', y: 7, r: 1.4, era: 762, if: `!${N}`, range: 14, node: 'ch7_got_guyan' },
   ],
-  onEra: [{ era: 2026, if: '!flag.c7_26', node: 'ch7_26_first' }, { era: 2026, if: `${D} && !flag.c7_26b`, node: 'ch7_26_after' }, { era: 762, if: `flag.c7_26 && !flag.c7_26back && !${N}`, node: 'ch7_26_back' }],
+  onEra: [{ era: 2026, if: `flag.c7_zhang && !flag.c7_26n && !flag.c7_phone`, node: 'ch7_26_night' }, { era: 2026, if: '!flag.c7_26', node: 'ch7_26_first' }, { era: 2026, if: `${D} && !flag.c7_26b`, node: 'ch7_26_after' }, { era: 762, if: `flag.c7_26 && !flag.c7_26back && !${N}`, node: 'ch7_26_back' }],
   goals: [
     { if: B, text: '坐下来', at: 'banq_me', actor: 'libai' },
     { if: '!flag.c7_yb', text: '屋前有人在扫雪，去问一声', at: 'yangbing', actor: 'liyangbing' },
@@ -55,6 +55,7 @@ export default {
     { if: '!flag.c7_xm', text: '有人踩着雪来了，去路口迎一迎', at: 'path', actor: 'xiaoman', era: 762 },
     { if: `!${N} && hour>0`, text: '陪他过这一天。想做的事，挑着做', at: 'bedside', actor: 'libai', era: 762 },
     { if: `!${N}`, text: '天要黑了，回屋去', at: 'bedside', actor: 'libai', era: 762 },
+    { if: 'flag.c7_zhang && !flag.c7_26n && !flag.c7_phone', text: '出去透口气，揭开看看那边', at: 'guard', actor: 'laogu', era: 2026 },
     { if: '!flag.c7_phone', text: '再陪他坐一会儿', at: 'bedside', actor: 'libai', era: 762 },
     { if: '!flag.c7_moon && !flag.last_night', text: '去江边，替他看一眼月亮', at: 'rock', era: 762 },
     { if: '!flag.last_night', text: '回去告诉他', at: 'bedside', actor: 'libai', era: 762 },
@@ -74,7 +75,7 @@ export default {
     items: ['phone', 'wjug', 'cup', 'broom', 'ricebowl', 'letter', 'draft', 'bottle26', 'inkstone'],
   },
   // 玩法 moon（把月亮盛进盏里端回来）里的随口话
-  lines: { moon: [
+  lines: { stroke: { ch7_dusk: { ch: '集', miss: ['小满：跑了！师父，它跑了！', '小满：按住呀。'] } }, moon: [
     { when: 'dip', t: '水面还没静。等它自己停。' }, { when: 'full', t: '盛上来了。一动，它就晃。' }, { when: 'spill', t: '洒了一点。月亮没少。' },
     { when: 'era1', t: '脚底下忽然是石板路。盏里还是它。' }, { when: 'era2', t: '又是雪地了。它没换过。' }, { when: 'near', t: '到门口了。' } ] },
   add: {
