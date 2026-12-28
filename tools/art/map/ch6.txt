@@ -1,6 +1,6 @@
 # 源图 方式 去处 名字… 选项（方式：sheet 人物｜face 大像｜things 物件｜scene 景｜cg 特写｜cut 单件｜key 去底长条）
 lo_a sheet char/libai_old idle,talk,laugh,read --m 1.78
-lo_b sheet char/libai_old walk1,walk2,point,sad --m 1.78
+lo_b sheet char/libai_old walk1,-,-,sad --m 1.78
 lo_c sheet char/libai_old sit,sit_talk,drink,sit_laugh --m 1.0
 bm sheet char/boatman idle,talk,hold,sit --m 1.95
 by sheet char/boatman_young idle,talk,hold,bow --m 1.9
