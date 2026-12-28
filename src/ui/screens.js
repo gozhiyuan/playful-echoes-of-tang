@@ -29,10 +29,10 @@ export function nameEntry(ui) {
   });
 }
 
-export async function chapterCard(ui, { no = '', title = '', sub = '', battery, id } = {}) {
+export async function chapterCard(ui, { no = '', title = '', sub = '', battery, id, hold = 5200 } = {}) {
   const chs = ui.book_.chapters || [], c = chs.find(x => x.id === id) || chs.find(x => x.title === title) || {}, art = c.art || CHAPTER_ART[c.id] || 'yunhai';
   const el = h('div.chap' + (c.cover ? '.v2c' : ''), { role: 'status' }, h('i.ch-paper'), h('div.ch-art', null, c.cover ? setPic(h('img', { alt: '' }), `art/${c.cover}.webp`) : h('img', { src: cardURL(art, 640), alt: '' })), h('div.ch-t', null, h('em', { text: no }), h('h1', null, [...title].map((t, i) => h('b', { text: t, style: { '--i': i } }))), h('p', { text: sub })), battery != null && h('div.ch-b', null, h('span', { text: '手机电量' }), h('div.batt' + (battery <= 15 ? '.low' : ''), null, h('i', null, h('b', { style: { width: Math.max(5, battery) + '%' } })), h('span', { text: battery + '%' }))));
-  let skip; const s = new Promise(r => skip = r), t0 = performance.now(), hit = () => performance.now() - t0 > 1100 && skip(); const pop = ui.open('chapter', e => { if (['Enter', 'Space', 'KeyE', 'Escape'].includes(e.code) && !e.repeat) hit(); return true; }); el.addEventListener('click', hit); ui.layer.append(el); enter(el); await Promise.race([sleep(5200), s]); pop(); el.classList.add('leaving'); await sleep(reduced() ? 100 : 900); el.remove();
+  let skip; const s = new Promise(r => skip = r), t0 = performance.now(), hit = () => performance.now() - t0 > 1100 && skip(); const pop = ui.open('chapter', e => { if (['Enter', 'Space', 'KeyE', 'Escape'].includes(e.code) && !e.repeat) hit(); return true; }); el.addEventListener('click', hit); ui.layer.append(el); enter(el); await Promise.race([sleep(hold), s]); pop(); el.classList.add('leaving'); await sleep(reduced() ? 100 : 900); el.remove();
 }
 
 const endStats = (ui, s) => { const B = ui.book_, n = Object.keys(B.cards || {}).length, m = s.playtime / 60 | 0, best = Object.entries(s.bond || {}).filter(([, v]) => v >= 40).sort((a, b) => b[1] - a[1]).map(([k]) => B.cast?.[k]?.name).filter(Boolean); return [['同行', (m >= 60 ? CN(m / 60 | 0) + '时' : '') + CN(m % 60) + '分'], ['意象', `${CN(s.images || 0)} · 共${CN(n)}`], s.poems ? ['席间得诗', CN(s.poems) + '首'] : null, best.length ? ['知己', best.join('、')] : null, s.cats ? ['摸过墨团', CN(s.cats) + '次'] : null].filter(Boolean).map(([label, value]) => ({ label, value })); };

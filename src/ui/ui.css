@@ -295,7 +295,7 @@ body{position:fixed;inset:0}
 .ch-t em{font-size:21px;letter-spacing:.42em;color:var(--cin);line-height:1.6;margin-top:6px;opacity:0;transition:opacity .9s .5s}
 .ch-t h1{font-family:var(--brush);font-size:clamp(88px,min(22vh,40vh/var(--len,2)),200px);line-height:1.12;margin:0 .1em 0 .06em;letter-spacing:.02em}
 .ch-t h1 b{display:inline-block;clip-path:inset(0 0 100% 0);transition:clip-path .95s var(--ink-ease);transition-delay:calc(.8s + var(--i)*.4s)}.in .ch-t h1 b{clip-path:inset(-15%)}
-.ch-t p{font-size:20px;letter-spacing:.26em;color:var(--ink2);line-height:1.6;align-self:flex-end;opacity:0;transition:opacity 1s 1.9s}
+.ch-t p{white-space:pre-line;font-size:20px;letter-spacing:.26em;color:var(--ink2);line-height:1.6;align-self:flex-end;opacity:0;transition:opacity 1s 1.9s}
 .in .ch-t em,.in .ch-t p{opacity:1}
 .ch-b{position:absolute;right:calc(30px + var(--sar));bottom:calc(24px + var(--sab));display:flex;gap:14px;align-items:center;color:var(--ink3);font-size:15px;opacity:0;transition:opacity 1s 2.5s}.in .ch-b{opacity:1}.ch-b .batt.low{color:var(--cin);opacity:1}.ch-b .batt{margin:0}
 /* 结局 */
