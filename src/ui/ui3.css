@@ -71,3 +71,5 @@
 @media (max-width:760px){.kps{grid-template-columns:1fr}}
 .endpg .t-menu{display:grid!important;grid-template-columns:repeat(2,minmax(0,auto));gap:20px 56px!important;justify-content:start}.endpg .tm b{white-space:nowrap}
 @media (max-width:760px){.endpg .t-menu{grid-template-columns:1fr;gap:14px!important}.endpg .tm small{display:block;margin:0;text-indent:0}}
+/* 桌面窄窗：没有触屏按钮，顶栏带字较宽，目标挪到顶栏下面 */
+@media (max-aspect-ratio:4/5){.eot-ui:not(.touch) .goal{top:calc(58px + var(--sat));max-width:70vw}}
