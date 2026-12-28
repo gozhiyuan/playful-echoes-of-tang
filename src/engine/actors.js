@@ -143,7 +143,7 @@ export class Actor {
     const cw = B.chest && mine ? .18 * big : 0, nw = B.neck ? .3 : 0; if (cw) turn(B.chest, _up, A * cw); if (nw) turn(B.neck, _up, A * nw); turn(this.head, _up, A * (1 - cw - nw)); if (Math.abs(P) > .01) { const y = this.yaw + A; _r.set(Math.cos(y), 0, -Math.sin(y)); turn(this.head, _r, P * .7); if (B.neck) turn(B.neck, _r, P * .3); }
   }
   // 手里的酒杯：喝酒、敬酒由动作端平，其余动作里由这里扶正，说话比画时不会把酒倒扣
-  cups(dt) { this.hr ??= this.bone('hand_R'); if (this.hr) for (const c of this.hr.children) if (c.userData.level) { const tilt = /^(drink|toast|sleep|lie|throw|fall)/.test(this.pose); if (tilt) _q.fromArray(c.userData.level); else _q.copy(this.hr.getWorldQuaternion(_p)).invert().multiply(this.g.getWorldQuaternion(_pi)); c.quaternion.slerp(_q, Math.min(1, dt * 12)); } }
+  cups(dt) { this.hr ??= this.bone('hand_R'); this.hl ??= this.bone('hand_L'); for (const h of [this.hr, this.hl]) if (h) for (const c of h.children) if (c.userData.level) { const tilt = /^(drink|toast|sleep|lie|throw|fall)/.test(this.pose); if (tilt) _q.fromArray(c.userData.level); else _q.copy(h.getWorldQuaternion(_p)).invert().multiply(this.g.getWorldQuaternion(_pi)); c.quaternion.slerp(_q, Math.min(1, dt * 12)); } }
 }
 /** 让骨头绕世界里的一根轴转 */
 const turn = (b, axis, a) => { _q.setFromAxisAngle(axis, a); b.parent.getWorldQuaternion(_p); _pi.copy(_p).invert(); b.quaternion.premultiply(_pi.multiply(_q).multiply(_p)); };

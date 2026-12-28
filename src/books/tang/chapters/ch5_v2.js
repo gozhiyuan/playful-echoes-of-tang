@@ -65,7 +65,7 @@ export default {
     points: ['start', 'pole', 'slab', 'slab_x', 'lantern', 'stall', 'stall_me', 'toys', 'huji', 'stove', 'wallb', 'dufu', 'wall_me', 'soldier', 'letter', 'peidi', 'garden', 'gate', 'gate_s', 'gate_me', 'gate_k', 'gate_x', 'cl_in', 'cl_up', 'cl_x', 'cl_go', 'go_dufu', 'cl_box', 'cl_d', 'cl_k1', 'cl_k2', 'cl_k3'],
     panels: ['cellar'],
     cg: ['c5_street', 'c5_knife', 'c5_read', 'c5_wait', 'c5_burn', 'c5_pin', 'c5_spring', 'c5_gate', 'c5_liu'],
-    items: ['phone', 'lamp', 'whistle', 'hook', 'book', 'letterbag', 'letter', 'coin', 'basket', 'sheet', 'inkstick', 'draft', 'babe', 'charcoal', 'timber', 'bundle', 'lantern', 'hairpin'],
+    items: ['phone', 'lamp', 'whistle', 'hook', 'knife', 'liuzhi', 'book', 'letterbag', 'letter', 'coin', 'basket', 'sheet', 'inkstick', 'draft', 'babe', 'charcoal', 'timber', 'bundle', 'lantern', 'hairpin'],
   },
   // 惊鸟：when = start 开头｜near 头一只抬头｜flush 惊起一回｜torch 火把转过来｜last 快到了
   lines: {

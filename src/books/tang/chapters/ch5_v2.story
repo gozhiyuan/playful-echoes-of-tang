@@ -79,10 +79,19 @@
 @goto me slab d=.8
 @cam slab near
 : 一块石板，边沿太干净了。我刚弯下腰，脖子上就凉了一下。
+@show xiaoman slab_x
+@goto xiaoman me+.08,0,-.62 now face=me
+@prop kn at xiaoman/R model=knife
+@hand xiaoman me+-.16,1.42,-.06 stay &
+@cam me~xiaoman near
 @cg c5_knife still 9000
 小满: 手。举起来。
+@hand me me+0,1.62,.24 LR stay
 : 我把手举起来。那把刀很稳。
 小满: 转过来。慢点。
+@hand me none
+@face me xiaoman
+@cam xiaoman near
 : 是个二十来岁的女子，袖子挽到胳膊肘，手指头是灰的。
 : 她看我的脸。看了左边，又看右边。
 @wait 900
@@ -91,24 +100,26 @@
 ? 你长高了。
   @heart qing 1
   小满: 废话。十四年了。
-  // 不演：大图盖着
+  @hand xiaoman xiaoman+.14,.92,.1 stay
   : 她把刀插回腰里，插了两次才插进去。
 ? 先把刀放下。
   @heart hao 1
   小满: 你先说，我十岁那年，一盏灯卖多少钱。
   我: 八文。不还价。
+  @hand xiaoman none
   : 刀放下了。
   小满: ……后来涨到九文了。
 ? （什么也说不出来）
   @heart jing 1
-  // 不演：大图盖着
+  @prop kn off
+  @hand xiaoman me/H stay
+  @cam me~xiaoman near
   : 她等了一会儿，把刀收了，拿袖子在我脸上抹了一把。
   小满: 你脸上有灰。
   : 她袖子上的灰更多。
 @cg none
-@show xiaoman slab_x
-@goto xiaoman me+.1,0,.95 now face=me
-@face me xiaoman
+@prop kn off
+@hand xiaoman none
 @cam xiaoman near
 @bond xiaoman 5
 @if flag.c2_warn_xm
@@ -212,9 +223,11 @@
 
 ## ch5_du_meet
 @prop bb at dufu/L model=book
-@hand dufu dufu/H 2600 &
 @cam dufu wide
-: 断墙底下坐着一个老人，膝上摊着个本子。风吹他的白头发，他用手按，按不住。
+: 断墙底下坐着一个老人，膝上摊着个本子。
+@hand dufu dufu/H 2600 &
+@cam dufu mid
+: 风吹他的白头发，他用手按，按不住。
 > 我数过日子。他四十六。
 @goto me wall_me
 @look dufu me+0,.1,0
@@ -269,7 +282,8 @@
 杜甫: 二十三户问着了。还有二十四户。
 @sfx crow
 @tremble dufu .04
-@hand dufu dufu/L R 900 &
+@hand dufu dufu/L R 1400 &
+@cam dufu near
 : 他一哆嗦，合上了本子。
 杜甫: ……没事。是鸟。
 @tremble dufu none
@@ -344,12 +358,18 @@
 @warp dufu cl_d
 @show dufu
 @fade clear 800
+@prop lt at dufu/L model=letterbag
+@cam dufu~me mid
 @cg c5_read pull 11000
+@hand dufu dufu+0,.34,.3 LR 1500 &
 : 我把信摊在箱盖上。孩子们都不说话。他没有伸手，先把手擦了擦。
 @if flag.c5_caught
   我: 原来有十七封。叫他们烧了八封。
   杜甫: 你人回来了。
 @end
+@prop lt at dufu/L model=letter
+@hand dufu dufu/L R 2600 &
+@cam dufu near
 : 他只看封皮，翻得很快。翻完，码齐，又从头翻了一遍。
 : 这一遍很慢。
 杜甫: 没有。
@@ -357,12 +377,16 @@
   @heart qing 1
   杜甫: 嗯。也许。
 ? （把手放在他背上）
+  @hand me dufu/B stay
+  @cam me hands
   @heart jing 1
   : 隔着衣服，全是骨头。
 ? 烧掉的那些里，说不定有。 {if flag.c5_caught}
   @heart hao 1
   杜甫: 也说不定没有。这样很好，两样都说得通。
 @bond dufu 3
+@hand me none
+@cam dufu near
 杜甫: 没有信，就是没有坏消息。
 杜甫: 有时候夜里听见敲门，[[我倒怕是信来了|c_fanwei]]。
 @cg none
@@ -409,7 +433,8 @@
 : 灯。满街的灯。
 @wait 1200
 : 正月十六。昨天夜里，我刚从这儿走。
-// 不演：大图盖着，她本来就趴着
+@cam xm_c mid
+// 不演：她本来就趴着
 : 人散得差不多了。小满趴在摊子上，脸压着胳膊，睡着了。
 : 摊上点着一盏灯。灯底下压着一张纸，歪歪扭扭写了一行：“师父，我一会儿就醒。”
 @wait 1500
@@ -788,12 +813,25 @@
 ## ch5_liu
 @set c5_liu
 @cam cl_k2 mid
+@hand me me/B 700
+@prop lz at me/R model=liuzhi
+@act me give 2 at=shitou &
+@cam me hands
 : 我把柳枝拿出来。底下黑，过了一会儿他们才看清。
 @cg c5_liu push 9000
+@cam shitou near
 石头: ……外头绿了？
 > 他们是去年夏天下来的。没有人告诉过他们，已经是春天了。
+@goto me shitou d=.85
+@pass lz me shitou
+@cam shitou~ajiu near
+@goto ajiu shitou d=.75
+@pass lz shitou ajiu
+@hand ajiu ajiu/R L &
 : 一只手一只手地传。谁也没有揪叶子，都是摸一摸，递给下一个。
 @cg none
+@pass lz ajiu shitou
+@cam shitou near
 石头: 这么细，谁剪的？
 ? 有个老头也这么问过。
 ? 你猜呢？
@@ -810,6 +848,7 @@
 石头: 八十多了，还不知道是谁剪的？
 我: 不知道。他就是想问问。
 : 石头很满意。原来大人也有不知道的。
+@prop lz off
 @cam xiaoman mid
 小满: 是风剪的？
 我: 诗里是这么说的。
@@ -1394,31 +1433,49 @@
 : 他从怀里摸出一叠纸。字很小，写得很用力。
 杜甫: 诗是给人写的。先烧我的。
 @cg c5_burn push 12000
-@prop dp off
+@goto me cl_fire d=.75
+@prop dp to cl_fire 900 arc=.2
 @sfx fire
+@fx spark cl_fire 2
+@cam cl_x wide
 : 火起来了。很亮。孩子们的脸一张一张从黑里浮出来。
 : 一叠纸烧不了多久。
-// 不演：以下到火光收起，都在大图里
+@prop dp off
+@goto me cl_box+.75,0,.8 now face=cl_box
+@hand xiaoman cl_box LR h=.62 stay
+@cam cl_box near
 : 小满把第三口箱子推到我面前。签上写着：李白。
 小满: 师父，你来。我抄的，我下不去手。
 > 他传世的九百多首，我都认得。这一首，没见过。第二首也没有。第三首也没有。
 ? 每烧一张，先念一遍给孩子们听。
   @set c5_burn_how read
+  @hand xiaoman none
+  @prop s4 at me/R model=sheet
+  @hand me me/R L
+  @cam me near
   @heart hao 1
-  // 不演：大图盖着
+  @act shitou laugh 2 &
+  @act ajiu laugh 2 &
   : 有一首写他喝多了，骑驴撞上县官的轿子。孩子们笑了。小豆的眼皮动了动。
   石头: 再念一个。
 ? 不念。飞快地看，能记多少记多少。
   @set c5_burn_how memorize
+  @hand xiaoman none
+  @prop s4 at me/R model=sheet
+  @hand me me/R L
+  @cam me near
   @heart jing 1
   : 看一张，放一张。到后来，新的进来，就把前头的挤掉了。
   > 我一首完整的也没有留住。
 ? 把纸递给小满，让她自己放。
   @set c5_burn_how xiaoman
   @heart qing 1
-  // 不演：大图盖着
+  @hand xiaoman none
+  @pass s4 me xiaoman model=sheet
+  @cam me~xiaoman near
   : 我递，她放。修纸的人和抄纸的人，手都很稳。
   小满: “阳”字这儿，我写坏了，本来想重抄的。
+@prop s4 off
 @bond xiaoman 4
 @cg none
 -> ch5_three
@@ -1529,12 +1586,22 @@
 @end
 ? 帮他找。
   @heart qing 1
-  // 不演：大图盖着
+  @goto me dufu+0,0,.62 face=dufu
+  @prop zz at me/R model=hairpin
+  @look dufu dufu+0,.1,.35
+  @hand me dufu/H stay
+  @cam me hands
   : 他低下头，让我替他簪。头发很少，很软。我试了三次。
-// 不演：大图盖着
 ? （坐到他旁边，一起找）
+  @goto me wall_me+0,0,.7
+  @hand me dufu+.1,.06,.55 1800
+  @act dufu pin 4 &
+  @cam dufu near
   @heart jing 1
   : 草是湿的。找着了，他自己簪，我看着。第三次才站住。
+@prop zz off
+@hand me none
+@look dufu none
 @image zanzi
 @cg none
 @bond dufu 3
@@ -1725,7 +1792,11 @@
     : 军士把簪子揣进了怀里。杜甫拔了根草，把头发绾上。
 @end
 @cg c5_gate pull 11000
+@cam gate wide
+@goto dufu gate+0,0,7 speed=1.2 &
 : 雾里只听得见草鞋的声音，一下轻，一下重。
+@rest dufu
+@face dufu me
 : 停了一次。他回头了，我看不清脸。
 @wait 1500
 @cg none

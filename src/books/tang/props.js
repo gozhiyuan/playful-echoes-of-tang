@@ -132,6 +132,14 @@ const P = {
   bookbox: (T, N) => mesh(T, N, [[bx(T, .36, .44, .22).translate(0, -.14, -.12), '#7a583c'], [bx(T, .4, .03, .26).translate(0, .1, -.12), '#8c6747'], [bx(T, .4, .03, .26).translate(0, -.37, -.12), '#5d4230'], ...[-.12, .12].map((x) => [bx(T, .035, .5, .235).translate(x, -.13, -.12), '#3f4d63']), [bx(T, .1, .14, .01).translate(0, -.12, -.235), '#efe4c8']]),
   // 树苗：一根筷子，两片叶子；根上裹着湿草
   sapling: (T, N) => mesh(T, N, [[cy(T, .005, .008, .46, 6).translate(0, .16, 0), '#7a6247'], [ball(T, .045, 1, .9, 1).translate(0, -.07, 0), '#8f7f55'], ...[[1, .36, .5], [-1, .3, -.7]].map(([s, y, r]) => [new T.SphereGeometry(1, 8, 5).scale(.028, .005, .055).translate(0, 0, .055).rotateX(-.4).rotateY(s * 1.4 + r).translate(0, y, 0), '#7fa04c'])]),
+  // 没写字的纸灯（剧本里直接叫 lamp）
+  lamp: (T, N) => wordLamp(T, N, ''),
+  // 灯楼上的铁钩，缠着半截红绳
+  hook: (T, N) => mesh(T, N, [[new T.TorusGeometry(.032, .006, 6, 16, 4.2).rotateZ(-.6), '#3d3b3c'], [cy(T, .006, .006, .07, 6).translate(.03, .05, 0), '#3d3b3c'], [new T.TorusGeometry(.011, .006, 5, 10).rotateX(Math.PI / 2).translate(.03, .05, 0), '#b23a2c'], [cy(T, .003, .003, .08, 5).rotateZ(.3).translate(.05, .02, .004), '#b23a2c']]),
+  // 白瓷碟里半碗黑米饭
+  ricebowl: (T, N) => mesh(T, N, [[cy(T, .085, .05, .024, 20, true), '#eceee6'], [cy(T, .052, .054, .008, 18).translate(0, -.012, 0), '#dfe2d8'], [ball(T, .05, 1, .55, 1).translate(0, .004, 0), '#3a2f33'], ...Array.from({ length: 9 }, (_, i) => [ball(T, .006, 1, .7, 1.7).translate(Math.cos(i * 2.4) * .03, .026, Math.sin(i * 2.4) * .03), '#5a474c'])]),
+  // 一枝柳：细枝垂下来，两边小叶子
+  liuzhi: (T, N) => { const q = [], c = new T.QuadraticBezierCurve3(new T.Vector3(0, -.05, 0), new T.Vector3(0, .34, .06), new T.Vector3(0, .02, .42)); q.push([new T.TubeGeometry(c, 14, .004, 5), '#7a6a3e']); for (let i = 1; i < 13; i++) for (const s of [-1, 1]) { const p = c.getPoint(i / 13); q.push([new T.SphereGeometry(1, 6, 4).scale(.007, .002, .036).translate(0, 0, .034).rotateX(.7).rotateY(s * .7).translate(p.x, p.y, p.z), i % 2 ? '#93b552' : '#a9c765']); } return mesh(T, N, q); },
   // 一把韭菜，草绳扎着
   chives: (T, N) => mesh(T, N, [...Array.from({ length: 16 }, (_, i) => { const a = i * 2.4, r = .004 + (i % 4) * .004; return [new T.BoxGeometry(.006, .24 + (i % 5) * .02, .002).translate(0, .13, 0).rotateZ(Math.cos(a) * .16).rotateX(Math.sin(a) * .16).translate(Math.cos(a) * r, 0, Math.sin(a) * r), i % 3 ? '#4f8a3c' : '#6aa24b']; }), [cy(T, .018, .02, .05, 8).translate(0, -.005, 0), '#eef0dc'], [new T.TorusGeometry(.02, .004, 5, 10).rotateX(Math.PI / 2).translate(0, .05, 0), '#c2a35c']]),
   // 石匠的凿子：铁杆、砸开花的顶
@@ -140,4 +148,5 @@ const P = {
   rope: (T, N) => mesh(T, N, [[new T.TorusGeometry(.07, .011, 6, 16).rotateX(1.3), '#4d4034'], [new T.TorusGeometry(.062, .011, 6, 16).rotateX(1.8).rotateY(.4), '#5a4b3c'], [cy(T, .011, .011, .5, 6).translate(.06, -.26, .02), '#4d4034']]),
   note_up: (T, N) => mesh(T, N, [[bx(T, .1, .085, .003), '#f2dc8a'], ...[-.018, .002, .022].map((y, i) => [bx(T, i ? .07 : .045, .005, .001).translate(i ? 0 : -.012, y, .002), '#3b3a40'])]),
 };
+P.cake ||= P.bread; // 剧本里两种叫法
 export default P;

@@ -1,0 +1,78 @@
+// 尾声那一卷《手卷满了》：一章一幅，从右到左，按这一局的选择现拼。
+// 每一幅是从我们自己的三维场景里拍下来的（tools/art/juan_shoot.cjs → public/assets/art/juan/），人物里没有玩家；
+// 玩家单有几张透明底的样子，挖成留白（fill:false，绢底露出来），或者填上（fill:true，只有“留白”那个结局的最后）。
+import { grab } from '../../engine/asset.js';
+
+const H = 620, W = 734, STEP = 600, RIM = 46, HEAD = 250, TAIL = 330, SILK = '#d8c39a';
+/** 每幅：什么时候有、用哪张、人站在哪儿（占幅宽/幅高的比例：脚底中点 x,y，身高 h，姿势，flip 朝另一边） */
+export const SEG = [
+  { id: 'fall', me: { x: .2, y: .9, h: .4, p: 'stand' } },
+  { id: 'lamp', me: { x: .76, y: .93, h: .42, p: 'look' } },
+  { id: 'wang', art: (f) => f.silence === 'mediated' ? 'wang_wall' : f.ww_friend === 'friend' ? 'wang_table' : 'wang_bamboo', me: { x: .2, y: .93, h: .42, p: 'back' } },
+  { id: 'river', me: { x: .84, y: .95, h: .42, p: 'sit' } },
+  { id: 'cellar', art: (f) => f.burned ? 'cellar_fire' : 'cellar_box', me: { x: .2, y: .93, h: .42, p: 'sit' } },
+  { id: 'boat', me: { x: .7, y: .7, h: .3, p: 'sit' } },
+  { id: 'tree', if: (f) => f.leave_tree === 'tree', me: { x: .3, y: .92, h: .36, p: 'look' } },
+  { id: 'door', if: (f) => !!f.w8_in, me: { x: .8, y: .93, h: .42, p: 'back' } },
+  { id: 'rock', art: (f) => f.leave_cup7 === 'take' ? 'rock_ring' : 'rock_cup', me: { x: .3, y: .92, h: .4, p: 'back' } },
+  { id: 'table', if: (f) => !!f.gongyue },
+  { id: 'stay', if: (f) => f.final === 'stay' }, // 开春的泥路，两个人抬一口书箱：人已经在画里了，男女各拍一张
+];
+/** 这一局有哪几幅，从右到左 */
+export const segs = (f = {}) => SEG.filter((s) => !s.if || s.if(f)).map((s) => ({ id: s.id, art: s.art ? s.art(f) : s.id, me: s.me }));
+
+const mk = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
+const rng = (a) => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const ss = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+const L = (() => { const r = rng(77), a = new Float32Array(4096); for (let i = 0; i < 4096; i++) a[i] = r(); return a; })();
+const nz = (x, y) => { const i = Math.floor(x), j = Math.floor(y), u = ss(0, 1, x - i), v = ss(0, 1, y - j), g = (p, q) => L[(q & 63) * 64 + (p & 63)]; return (g(i, j) * (1 - u) + g(i + 1, j) * u) * (1 - v) + (g(i, j + 1) * (1 - u) + g(i + 1, j + 1) * u) * v; };
+const fb = (x, y) => nz(x, y) * .55 + nz(x * 2.1 + 9, y * 2.1) * .29 + nz(x * 4.3, y * 4.3 + 5) * .16;
+const pic = (id) => grab(`art/juan/${id}.webp`).then((r) => r.headers.get('content-type')?.includes('html') ? null : r.blob()).then((b) => b && new Promise((res) => { const u = URL.createObjectURL(b), i = new Image(); i.onload = () => { URL.revokeObjectURL(u); res(i); }; i.onerror = () => { URL.revokeObjectURL(u); res(null); }; i.src = u; })).catch(() => null);
+
+/** 云雾边：左右各化开一段，上下也透一点绢底，边沿是横着走的云，不是直线 */
+function fog(i, first, last) {
+  const w = 184, h = 156, c = mk(w, h), g = c.getContext('2d'), d = g.createImageData(w, h);
+  for (let y = 0, k = 3; y < h; y++) for (let x = 0; x < w; x++, k += 4) { const u = x / w, v = y / h, n = fb(x / 34 + i * 7, y / 9 + i * 3), a = ss(0, .2, u - (n - .5) * .3 + .015), b = ss(0, .2, 1 - u - (n - .5) * .3 + .015), t = ss(0, .1, v - (n - .5) * .1 + .02), m = ss(0, .07, 1 - v - (n - .5) * .09 + .02); d.data[k] = 255 * a * b * t * m; }
+  g.putImageData(d, 0, 0); return c;
+}
+/** 绢：一根一根的经纬、旧色、折过的竖痕 */
+function silk(w, h, r) {
+  const s = mk(256, 256), g = s.getContext('2d'), d = g.createImageData(256, 256); for (let y = 0, i = 0; y < 256; y++) for (let x = 0; x < 256; x++, i += 4) { const k = (x % 2 ? 2 : -2) + (y % 3 ? 1 : -3) + (L[(y * 7 + x * 13) & 4095] - .5) * 9; d.data[i] = 216 + k; d.data[i + 1] = 195 + k; d.data[i + 2] = 154 + k; d.data[i + 3] = 255; } g.putImageData(d, 0, 0);
+  const c = mk(w, h), x = c.getContext('2d'); x.fillStyle = SILK; x.fillRect(0, 0, w, h); x.fillStyle = x.createPattern(s, 'repeat'); x.fillRect(0, 0, w, h);
+  const q = mk(w / 16, h / 16), y = q.getContext('2d'), e = y.createImageData(q.width, q.height); for (let j = 0, i = 0; j < q.height; j++) for (let k = 0; k < q.width; k++, i += 4) { const n = fb(k / 11, j / 7); e.data[i] = 92; e.data[i + 1] = 62; e.data[i + 2] = 28; e.data[i + 3] = 74 * ss(.45, .85, n) + 26 * (1 - ss(0, 9, Math.min(j, q.height - j))); } y.putImageData(e, 0, 0); x.imageSmoothingQuality = 'high'; x.drawImage(q, 0, 0, w, h);
+  for (let i = 0; i < w / 150; i++) { const k = r() * w; x.fillStyle = `rgba(80,52,24,${.05 + r() * .09})`; x.fillRect(k, 0, 1 + r() * 1.6, h); x.fillStyle = 'rgba(255,244,214,.12)'; x.fillRect(k + 2, 0, 1.2, h); } return c;
+}
+/** 人形：tone 'void' 只要形状（白，绢底就从这儿露出来） */
+function shape(im, w, h, col) { const c = mk(w, h), g = c.getContext('2d'); g.drawImage(im, 0, 0, w, h); g.globalCompositeOperation = 'source-in'; g.fillStyle = col; g.fillRect(0, 0, w, h); return c; }
+
+/**
+ * 拼一卷。o = { flags, body:'f'|'m', fill:bool, max:贴图最宽 }
+ * 返回 { canvas, stops:{幅名:{x,y,mx,my}}, order }；x 是占全卷宽的比例，mx,my 是那一处人形的位置
+ */
+export async function composeFull({ flags = {}, body = 'f', fill = false, max = 8192 } = {}) {
+  const list = segs(flags), poses = [...new Set(list.map((s) => s.me?.p).filter(Boolean))], [ims, mes] = await Promise.all([Promise.all(list.map((s) => pic(s.id === 'stay' ? 'stay_' + body : s.art))), Promise.all(poses.map((p) => pic(`me_${body}_${p}`)))]); if (ims.every((x) => !x)) return null;
+  const me = Object.fromEntries(poses.map((p, i) => [p, mes[i]])), n = list.length, w = TAIL + STEP * (n - 1) + W + HEAD, h = H + RIM * 2, r = rng(37), k = Math.min(1, max / w), c = mk(w * k, h * k), x = c.getContext('2d'); x.scale(k, k); x.imageSmoothingQuality = 'high'; x.drawImage(silk(w, H, r), 0, RIM);
+  const stops = {};
+  list.forEach((s, i) => {
+    const X = w - HEAD - W - i * STEP, im = ims[i]; stops[s.id] = { x: (X + W / 2) / w, y: .5 }; if (!im) return; const t = mk(W, H), g = t.getContext('2d'); g.imageSmoothingQuality = 'high'; { const z = Math.max(W / im.naturalWidth, H / im.naturalHeight); g.drawImage(im, (W - im.naturalWidth * z) / 2, (H - im.naturalHeight * z) / 2, im.naturalWidth * z, im.naturalHeight * z); }
+    const p = s.me, a = p && me[p.p]; if (a) { const mh = p.h * H, mw = mh * a.naturalWidth / a.naturalHeight, px = p.x * W - mw / 2, py = p.y * H - mh, put = (q, dx = 0, dy = 0) => { g.save(); if (p.flip) { g.translate(px * 2 + mw, 0); g.scale(-1, 1); } g.drawImage(q, px + dx, py + dy, mw, mh); g.restore(); }; stops[s.id].mx = (X + p.x * W) / w; stops[s.id].my = (RIM + p.y * H - mh * .55) / h;
+      const v = shape(a, mw, mh, '#fff'); if (!fill) { const e = shape(a, mw, mh, 'rgba(96,66,38,.5)'); for (const [dx, dy] of [[1.2, 0], [-1.2, 0], [0, 1.2], [0, -1.2]]) put(e, dx, dy); /* 一圈水痕，像颜料到这儿停住 */ put(v); put(v); } else { put(v); put(a); } }
+    g.globalCompositeOperation = 'destination-in'; g.drawImage(fog(i, i === 0, i === n - 1), 0, 0, W, H); x.globalCompositeOperation = 'multiply'; x.drawImage(t, X, RIM); x.globalCompositeOperation = 'source-over'; t.width = 0;
+  });
+  // 裱边：上下两条旧绫，靠画一道细线
+  for (const y of [0, H + RIM]) { x.fillStyle = '#6d6a55'; x.fillRect(0, y, w, RIM); x.save(); x.beginPath(); x.rect(0, y, w, RIM); x.clip(); x.strokeStyle = 'rgba(214,198,156,.2)'; x.lineWidth = 1.4; for (let i = 0; i < w / 46 + 1; i++) for (const q of [0, 1]) { const cx = i * 46 + q * 23, cy = y + (q ? RIM : 0) + (q ? -4 : 4); for (const R of [9, 14, 19]) { x.beginPath(); x.arc(cx, cy, R, 0, 7); x.stroke(); } } x.restore(); }
+  x.fillStyle = '#4a3a26'; x.fillRect(0, RIM - 3, w, 3); x.fillRect(0, H + RIM, w, 3); x.fillStyle = 'rgba(40,26,12,.16)'; x.fillRect(0, RIM, w, 7);
+  // 卷尾压一方小印
+  { const X = 236, Y = RIM + H * .7; x.fillStyle = 'rgba(166,48,34,.82)'; x.fillRect(X, Y, 46, 46); x.fillStyle = '#e6d3aa'; x.font = "34px 'EOT Kai',serif"; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('满', X + 23, Y + 25); }
+  // 两头：右边是引首和天杆，左边是木轴
+  const rod = (X, R, dir) => { const g = x.createLinearGradient(X - R, 0, X + R, 0); [[0, '#2c1a10'], [.28, '#8a5a34'], [.45, '#b98452'], [.7, '#5e3a20'], [1, '#22130b']].forEach(([a, b]) => g.addColorStop(a, b)); x.fillStyle = g; x.fillRect(X - R, 0, R * 2, h); const s = x.createLinearGradient(X + dir * R, 0, X + dir * (R + 40), 0); s.addColorStop(0, 'rgba(30,18,8,.5)'); s.addColorStop(1, 'rgba(30,18,8,0)'); x.fillStyle = s; x.fillRect(dir > 0 ? X + R : X - R - 40, 0, 40, h); };
+  x.fillStyle = '#58604f'; x.fillRect(w - 96, 0, 96, h); rod(w - 14, 14, -1); rod(34, 34, 1);
+  return { canvas: c, stops, order: list.map((s) => s.id) };
+}
+/** 折起来看：横着排不下的地方（小说的插图页）把一卷裁成几段，从上往下、每段从右往左 */
+export function fold(J, rows = 3, w = 1500) {
+  const c0 = J.canvas, n = rows, part = c0.width / n + c0.height * .12, h = w * c0.height / part, gap = h * .09, c = mk(w, (h + gap) * n + gap), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.fillStyle = '#efe6d2'; g.fillRect(0, 0, c.width, c.height);
+  for (let i = 0; i < n; i++) { const sx = Math.max(0, Math.min(c0.width - part, c0.width - part - i * (c0.width - part) / Math.max(1, n - 1))); g.drawImage(c0, sx, 0, part, c0.height, 0, gap + i * (h + gap), w, h); } return c;
+}
+/** 小说里的那张插图：读的是同一局 */
+let last = null; export async function novelArt(s) { const f = s.flags || {}, key = JSON.stringify([segs(f).map((q) => q.art), s.player?.body, f.final]); if (last?.key !== key) { const J = await composeFull({ flags: f, body: s.player?.body === 'm' ? 'm' : 'f', fill: f.final === 'stay', max: 6200 }); last = J && { key, c: fold(J) }; } return last?.c || null; }

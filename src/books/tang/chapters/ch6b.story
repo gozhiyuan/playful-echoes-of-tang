@@ -92,6 +92,13 @@
 男人的声音: ……是谁欠谁？
 : 灯又亮了。
 @set w8_in
+@show weiba door_in
+@pose weiba idle
+@goto dufu door_du
+@goto weiba door_in now face=dufu
+@prop lp at weiba/L model=lantern
+@hand weiba weiba+.12,1.25,.3 L stay &
+@cam weiba~dufu near
 @cg w8_lamp push 6500
 : 门开了。两个人隔着一盏灯，你看我，我看你。
 @image yizhandeng
@@ -104,10 +111,12 @@
 > 卫八站在屋里，一滴雨也没有淋着。
 @cg none
 @quote 卫八: 你怎么淋成这样。
+@show dalang wall
 @cam wall mid
 : 墙头上露出半张脸，全是泥。
 大郎: 阿爷，走了没有？
 卫八: 下来！是客！
+@goto dalang door_me+.6,0,-.5 run &
 @look dufu dalang
 @cam dufu near
 @goto dufu dufu+0,0,.7 speed=1.2 &
@@ -122,6 +131,8 @@
 @road w8_door
 @bond dufu 2
 @novel 灯先照见的是头发。两个人的头发都白了，谁也没有先说。卫八说，你怎么淋成这样。杜甫说，你也是。卫八明明站在屋里。后来他的儿子从墙头滑下来，十八九岁，跟二十年前的卫八长得一模一样，杜甫冲着那孩子，喊出了他父亲的名字。
+@look dufu none
+@prop lp off
 卫八: 进来，进来！叫你阿娘别躲了！
 @cam free
 
@@ -736,7 +747,11 @@
   @act dufu laugh 1.8 &
   : 杜甫也笑了。笑着笑着，两个人都去看那座山。
 @cg w8_door pull 6000
+@cam door wide
+@goto dufu tree speed=1.5
+@face dufu weiba
 : 杜甫走出去二十来步，回头。又走，又回头。
+@cam weiba mid
 : 第三回，卫八还在，灯也还提着。
 @cg none
 @bond dufu 3
@@ -859,6 +874,7 @@
 李白: 子美，不能久坐。
 杜甫: 你手上不是还有枷么？怎么出来的？
 : 李白没有答。他看见了我，也没有觉得奇怪。
+@cam libai near
 @cg w8_dream push 6500
 : 月光照在他脸上，亮得看不清。
 @image luoyue

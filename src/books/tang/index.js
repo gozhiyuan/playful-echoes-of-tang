@@ -29,6 +29,9 @@ export default {
   /** 剧情里放短版的诗影（V2 的章才有；影阁里仍是全片） */
   cuts: Object.fromEntries(Object.entries(cuts).filter(([, c]) => LIST.some((x) => x.id === c.ch && x.file))), cinemaModules: { ...strip(import.meta.glob('./cinema/*.js')), ...all('films', {}) }, scenes: { ...strip(import.meta.glob('./scenes/*.js')), ...all('scenes', {}) }, modes: { ...strip(import.meta.glob(['./modes/*.js', '!./modes/*_barks.js', '!./modes/_*.js'])), ...all('modes', {}) },
   facts: () => import('./facts.js'),
+  /** 现拼的长卷：@cg <名> 先问这里，没有才去找图；小说里的插图用同一张 */
+  rolls: { c8_full: (g, max) => import('./fulljuan.js').then((m) => m.composeFull({ flags: g.state.flags, body: g.state.player?.body === 'm' ? 'm' : 'f', fill: g.state.flags.final === 'stay', max: Math.min(8192, max) })) },
+  novelImages: (s) => ({ 'cg:c8_full': () => import('./fulljuan.js').then((m) => m.novelArt(s)) }),
   titlePaint: { art: 'title/home' },
   title3d: { scene: 'lushan', time: 'dusk', cam: [-3, 9.5, 9, 1, 15, -50], fov: 44, actors: [['libai', 'libai_young', 'ledge', 'sit']] },
 };

@@ -84,7 +84,7 @@
   李阳冰: ……就是这一竖。
   @prop br at liyangbing/R model=broom
   @hand liyangbing liyangbing/R L 1800 &
-  @cam liyangbing hands
+  @cam liyangbing mid
   : 他拿扫帚补了两笔。补得比原来还好，他自己也看出来了。
   @prop br off
   @cam liyangbing mid
@@ -202,7 +202,7 @@
   @prop c2 at libai/R model=cup
   @hand libai me/R stay &
   @act me give 2.6 at=libai &
-  @cam me hands
+  @cam me~libai hands
   : 我从怀里摸出我的，两只搁在一块儿。
   @cam libai near
   李白: 你那只，我这只，口子对口子。
@@ -1216,6 +1216,7 @@
 @act boqin_b pickup 1.6 &
 @wait 700
 @prop yg to boqin_b+.4,.02,.3 300 arc=.02
+@face boqin_b me
 @look boqin_b me
 @if flag.tm_bear
   : 他把药放下，盯着我看，忽然压低了嗓子。
@@ -1636,7 +1637,7 @@
 ## ch7_askmoon
 @goto me bedside
 @cam libai~me near
-@hand me libai+-.05,.38,.5 L stay &
+@hand me libai+-.05,.38,.55 L &
 @wait 300
 @hand libai me/L stay
 @cam me~libai hands
@@ -1812,17 +1813,23 @@
 @end
 @cg c7_river pull 6500
 : 他背对着我坐着，偏着头，跟江上说着什么。听不清。说一句，停一停。
+@look libai libai+0,1.2,4
 : 停的那一会儿，像是真有谁在答他。
 @set c7_gone
 @hide libai
 @cg none
 @wait 900
+@cam rock near
 @cg c7_cup still 7000
 : 石头上搁着那只盏子。缺了口的那一边，转在外头。
 : 盏子空了。月光照在里头。
 : 墨团蹲在旁边，看着水。
-// 不演：大图盖着
+@prop wj at me/R model=wjug
+@face me moon
+@act me throw 1.6 &
+@cam me mid
 : 我倒了一盏，洒在江里。又倒了一盏。
+@prop wj off
 @cg none
 @image kongbei
 @novel 我拿着那半壶酒回来的时候，石头上只有一只盏子。月亮在江心，也在盏子里。我没有喊他。他话那么多的一个人，走的时候一句也没有说，这不像他。后来我想，也许他说了，是跟别人说的。
@@ -1865,8 +1872,12 @@
 @cg c7_light push 6500
 : 灯灭了。屋里却很亮。
 : 床前白了一片。
+@hand me me+0,.04,.5 stay
+@cam me hands
 > 我以为是雪飘进来了，伸手去摸。
+@wait 400
 : 不是雪。
+@hand me none
 @know deng
 @cg none
 @cg c7_cup still 6000
@@ -1899,11 +1910,14 @@
 @cg c7_light push 7000
 : 窗缝亮了一条线。那条线落到地上，慢慢地，越来越宽。
 : 床前白了一片。
+@hand libai libai+-.15,-.2,.6 stay
+@cam libai hands
 : 他伸手去摸。
 李白: ……霜？
 ? 你再看看。
 ? （不说话，让他看）
 : 他的手停在那片白里，翻过来，又翻过去。
+@cam libai near
 李白|laugh: 是它！
 李白: 我写这句的时候三十不到，在客店里，一个人。那天也是伸手去摸。
 李白: 这回有两个人。
@@ -1912,6 +1926,7 @@
 @cg none
 @memo libai c7_deng
 : 他把手一直放在那片光里，手指动了动，像在跟谁打招呼。
+@hand libai none
 李白: 贾兄。那句“疑是地上霜”，疑的是谁？
 ? 是你。
   李白: 是我。今天是咱们两个。
