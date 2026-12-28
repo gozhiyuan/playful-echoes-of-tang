@@ -33,11 +33,15 @@ class Worker(Provider):
         c=CFG['engines'][s.id];os.makedirs(CACHE,exist_ok=True);f=f'{CACHE}/jobs_{s.id}_{os.getpid()}.json';py=os.environ.get('EOT_AI_PY',c.get('python',SCR+'/ai/bin/python'));lock=os.environ.get('EOT_LOCK',SCR+'/heavy.lock')
         json.dump(dict(engine=s.id,model=os.environ.get('EOT_'+s.id.upper(),c['model']),threads=c.get('threads',3),jobs=[dict(s.params(j),out=j['out'],text=j['say'],seed=j['seed']) for j in jobs]),open(f,'w'),ensure_ascii=False)
         cmd=[py,HERE+'/tts_worker.py',f];cmd=['flock',lock]+cmd if os.path.isdir(os.path.dirname(lock)) else cmd
-        with open(f'{CACHE}/{s.id}.log','a') as lg:
-            p=subprocess.Popen(cmd,stdout=subprocess.PIPE,stderr=lg,text=True)
-            for l in p.stdout:
-                if l.startswith('{'):print('  ',l.strip(),flush=True)
-            if p.wait():raise SystemExit(f'{s.id} 退出码 {p.returncode}，看 {CACHE}/{s.id}.log')
+        for r in range(200):         # 一批不超过 8 分钟，批间放开锁，让别的模型插进来
+            left=sum(not os.path.exists(j['out']) for j in jobs)
+            if not left:break
+            if r:time.sleep(10)
+            with open(f'{CACHE}/{s.id}.log','a') as lg:
+                p=subprocess.Popen(cmd,stdout=subprocess.PIPE,stderr=lg,text=True)
+                for l in p.stdout:
+                    if l.startswith('{'):print('  ',l.strip(),flush=True)
+                if p.wait() or sum(not os.path.exists(j['out']) for j in jobs)==left:raise SystemExit(f'{s.id} 没有进展（退出码 {p.returncode}），看 {CACHE}/{s.id}.log')
         os.remove(f)
 class Vox(Worker):
     id='voxcpm2';rtf=4.9
@@ -101,9 +105,11 @@ def jobs_of(S,P,takes):
     for c in S['clips']:
         v=VO[c.get('voice','narr')];lang=S.get('lang') or('en' if is_en(c['text']) else 'zh');say=c.get('say') or c['text']
         for a,b in CFG.get('say',{}).get(lang,{}).items():say=say.replace(a,b)
+        import align;en=lang=='en';W=align.units(c['text'],en);W=W if len(W)==len(align.units(say,en)) else None;at=0
         for k,t in enumerate([say] if P.id=='external' else pieces(say,cap)):
+            nu=len(align.units(t,en));alt=W and W[at:at+nu];at+=nu
             for n in range(1 if P.id in('external','kokoro') else takes):
-                j=dict(script=S['id'],id=c['id'],part=k,take=n,voice=c.get('voice','narr'),v=v,lang=lang,text=c['text'],say=t,style=c.get('style') or v.get('style',''),seed=c.get('seed',v.get('seed',1))+n*101)
+                j=dict(script=S['id'],id=c['id'],part=k,take=n,voice=c.get('voice','narr'),v=v,lang=lang,text=c['text'],say=t,alt=alt,style=c.get('style') or v.get('style',''),seed=c.get('seed',v.get('seed',1))+n*101)
                 pr=P.params(j);j['out']=f"{CACHE}/{sha(P.id,CFG['engines'].get(P.id,{}).get('rev',1),{k:v for k,v in pr.items() if k!='ref'},fhash(pr.get('ref')),t,j['seed'] if P.id not in('external','kokoro') else 0)}.wav";J.append(j)
     return J
 def report(P,J):
@@ -126,7 +132,7 @@ def tidy(x,sr,rate=1.):
 def score(j,ref):
     """越小越好：错字 + 离参考音色太远 + 语速离谱。听不见，只能防错，不能替耳朵挑好坏"""
     import align,numpy as np
-    x,sr=load(j['out']);x=tidy(x,sr,j['v'].get('rate',1.));seg,err,txt=align.segment(x,sr,sents(j['say']));sim=1.
+    x,sr=load(j['out']);x=tidy(x,sr,j['v'].get('rate',1.));seg,err,txt=align.segment(x,sr,sents(j['say']),j.get('alt'));sim=1.
     if ref is not None:
         import voice_check as C;sim=float(C.emb(align.to16(x,sr))@ref)
     r=len(x)/sr/max(.5,secs(j['say']));return err*4+max(0,.62-sim)*3+max(0,abs(np.log(r))-.35)+(0 if seg else 1),dict(x=x,sr=sr,seg=seg,err=err,sim=round(sim,2),heard=txt,ratio=round(r,2))
@@ -146,7 +152,7 @@ def build(S,P,a,outdir,name=None):
         at=T;tm=[];parts=sorted({j['part'] for j in J if j['id']==c['id']})
         for k in parts:
             R=sorted((score(j,ref(j['voice'],j['lang'])) for j in J if j['id']==c['id'] and j['part']==k),key=lambda r:r[0])[0][1];say=next(j['say'] for j in J if j['id']==c['id'] and j['part']==k)
-            if R['err']>.12 or not R['seg']:bad.append((c['id'],round(R['err'],2),R['heard']))
+            if R['err']>.12 or not R['seg']:bad.append((c['id'],round(float(R['err']),2),R['heard']))
             x,sr=R['x'],R['sr'];act=x[abs(x)>.01*abs(x).max()];x=x/np.sqrt((act**2).mean())*.1;d=len(x)/sr;Y.append((T,x,sr));tm+=[[round(T-at+p,2),round(T-at+q,2)] for p,q in(R['seg'] or [[0,d]])];T+=d+(.34 if k!=parts[-1] else 0)
         # 屏幕字幕按 text 的句子数取时间；念法 say 句数不同就摊平
         n=len(sents(c['text']))

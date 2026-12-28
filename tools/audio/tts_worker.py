@@ -1,5 +1,5 @@
 """大模型合成工人。只由 tts.py 用子进程拉起（或手动：<ai python> tts_worker.py jobs.json）。
-一次装载，把清单里的句子全部做完再退出；已有的输出跳过，中途被杀重跑即可续上。
+一次装载连续做，超过 budget 秒（默认 400，连装载约 8 分钟内）就退出让锁；已有的输出跳过，重跑即续上。
 jobs.json: {"engine":"voxcpm2|qwen3","model":"模型目录","threads":3,
             "jobs":[{"out":"x.wav","text":"…","style":"声音描述/语气","ref":"参考.wav","ref_text":"参考稿","seed":1,"cfg":2.0,"steps":10,"speaker":"","lang":"Chinese"}]}
 每条写 <out>（48k/24k 浮点 WAV），标准输出一行 json：{out,dur,sec}"""
@@ -26,9 +26,10 @@ def qwen3(path):
     def go(j):
         w,sr=m.generate_custom_voice(text=j['text'],language=j.get('lang','Chinese'),speaker=j['speaker'],instruct=j.get('style') or None,max_new_tokens=int(j.get('max',1200)));return w[0],sr
     return go
-t0=time.time();go=dict(voxcpm2=voxcpm2,qwen3=qwen3)[J['engine']](J['model']);print(json.dumps(dict(load=round(time.time()-t0,1))),flush=True)
+T0=t0=time.time();BUD=float(J.get('budget',400));go=dict(voxcpm2=voxcpm2,qwen3=qwen3)[J['engine']](J['model']);print(json.dumps(dict(load=round(time.time()-t0,1))),flush=True)
 for j in J['jobs']:
     if os.path.exists(j['out']):continue
+    if time.time()-T0>BUD:print(json.dumps(dict(more=1)),flush=True);break      # 到点让出锁，剩下的下一批再做
     try:
         seed(j.get('seed',1));t0=time.time()
         with torch.inference_mode():x,sr=go(j)

@@ -133,17 +133,21 @@ def rope(rng,D=1.6,ten=1.):
         m=N(rng.uniform(.004,.018));f=rng.uniform(420,900)*(1+.7*u[i]);t=np.arange(m)/SR;c=(np.sin(2*np.pi*f*t)+.6*np.sin(2*np.pi*f*2.37*t+1)+.5*rng.standard_normal(m))*np.exp(-t/(m/SR/4))
         x[i:i+m]+=c*rng.uniform(.15,1)**2*en[i]
     s=S('3-103401-C');a=rng.integers(0,len(s)-int(n*.6)-8);g=sp(s[a:a+int(n*.6)+6],.6)[:n];return filt(x[:n]*.35+nz(g)*en**1.5*1.3,170,5200,1)*fade(np.ones(n),.05,.15)
-def haul(n,rng,beat=2.0,men=5):
-    b=np.zeros((n,2));k=int(round(n/SR/beat));Bz=breaths();who=[(rng.uniform(-.6,.6),rng.uniform(.72,.98),rng.uniform(0,.12),rng.uniform(14,40)) for _ in range(men)]
-    for i in range(k):
-        t=i*beat*SR;cadd(b,rope(rng,beat*.95,rng.uniform(.8,1.1)),t+.18*SR,.42,rng.uniform(-.15,.15))
-        for p,r,dl,m in who:
-            g=(16/m)**.7;cadd(b,air(step_pebble(rng),m*6),t+(dl+rng.normal(0,.03))*SR,.55*g,p)
-            if rng.random()<.92:cadd(b,air(sp(Bz[rng.integers(len(Bz))],r),m*3),t+(.42+dl+rng.normal(0,.05))*SR,1.15*g*rng.uniform(.6,1),p)       # 发力之后那口气
-            if rng.random()<.6:cadd(b,air(sp(Bz[rng.integers(len(Bz))],r*1.12),m*3),t+(1.35+dl+rng.normal(0,.05))*SR,.5*g,p)
+def crew(rng,men=5):return [(rng.uniform(-.6,.6),rng.uniform(.72,.98),rng.uniform(0,.12),rng.uniform(14,40)) for _ in range(men)]
+def haul_one(b,rng,t,beat=2.,who=None):
+    Bz=breaths();cadd(b,rope(rng,beat*.95,rng.uniform(.8,1.1)),t+.18*SR,.42,rng.uniform(-.15,.15))
+    for p,r,dl,m in who or crew(rng):
+        g=(16/m)**.7;cadd(b,air(step_pebble(rng),m*6),t+(max(0,dl+rng.normal(0,.03)))*SR,.55*g,p)
+        if rng.random()<.92:cadd(b,air(sp(Bz[rng.integers(len(Bz))],r),m*3),t+(.42+dl+rng.normal(0,.05))*SR,1.15*g*rng.uniform(.6,1),p)       # 发力之后那口气
+        if rng.random()<.6:cadd(b,air(sp(Bz[rng.integers(len(Bz))],r*1.12),m*3),t+(1.35+dl+rng.normal(0,.05))*SR,.5*g,p)
+def haul(n,rng,beat=2.0):
+    b=np.zeros((n,2));who=crew(rng)
+    for i in range(int(round(n/SR/beat))):haul_one(b,rng,i*beat*SR,beat,who)
     return b
 @amb(32,-24,.75,'拉纤：五个人。两秒一步，脚陷进卵石，缆绳绷紧，喘气。没有号子声，只有号子的拍子')
 def amb_haul(n,rng):b=haul(n,rng);return b+cconv(cfilt(b,200,4000),gorge())*.06
+@sfx(4,.75,'拉纤一声：绳子吃劲、一群人脚陷进卵石、呼出一口气。约 2 秒，一步一放')
+def sfx_haul(rng,i):b=np.zeros((N(2.6),2));haul_one(b,rng,0,2.);return b
 @sfx(6,.6,'脚踩卵石（重）')
 def sfx_step_pebble(rng,i):return step_pebble(rng)
 @sfx(3,.6,'纤绳绷紧，1.6 秒')
@@ -286,6 +290,11 @@ def sfx_peel_back(rng,i):
         j=int(a*n);m=N(rng.uniform(.03,.07));m=min(m,n-j);t=np.arange(m)/SR;x[j:j+m]+=filt(rng.standard_normal(m),150,rng.uniform(900,2600))*np.exp(-t/.012)*rng.uniform(.25,.7)
     j=int(.72*n);m=min(N(.16),n-j);t=np.arange(m)/SR;x[j:j+m]+=filt(rng.standard_normal(m+400),90,620)[400:]*.8*np.exp(-t/.026)*np.clip(t/.006,0,1)
     y=sheet(np.concatenate([x,np.zeros(N(.12))]),.6);p=np.linspace(.3,-.2,len(y));return np.stack([y*np.sqrt((1-p)/2),y*np.sqrt((1+p)/2)],1)*1.2
+@sfx(6,.35,'按住揭时，指尖跟着动，纤维轻响一小下（60–180 毫秒）；拖得越快放得越密',.5)
+def sfx_peel_tick(rng,i):
+    D=(.06,.08,.10,.12,.15,.18)[i];n=N(D);x=np.zeros(n+4000);Fb=fib()
+    for j in range((2,3,3,4,5,6)[i]):c=sp(Fb[rng.integers(len(Fb))],rng.uniform(.9,2.));k=N(rng.uniform(0,D*.7));c=c[:N(.012)]*np.exp(-np.linspace(0,4,len(c[:N(.012)])));x[k:k+len(c)]+=c*rng.uniform(.3,1)*(1 if j else 1.3)
+    x[:n]+=filt(rng.standard_normal(n+300),900,4200)[300:]*np.exp(-np.arange(n)/SR/(D*.3))*.05;return sheet(x[:n],.7)
 @amb(9,-34,.4,'揭着不放：半空那张纸在颤。按住“揭”时循环')
 def amb_peel_hold(n,rng):
     g=pmod(n,16,rng);b=np.zeros((n,2));t=0;Fb=fib()
@@ -346,7 +355,13 @@ def sfx_splash(rng,i):
     lap(1,rng) if 0 else None;m=N(1.9);s=S(WAVES[i%3]);g=nz(sp(s[9000:9000+int(m*.8)+9],.8)[:m]);u=np.linspace(0,1,m);cadd(x,filt(g,110,6500)*np.where(u<.06,u/.06,np.exp(-(u-.06)*5)),0,2.2);x[:N(.4),:]+=thud(62,.09,.4,rng)[:,None]*.5
     for _ in range(26):cadd(x,sp(drops()[rng.integers(len(drops()))],rng.uniform(.6,1.5)),N(.3+rng.exponential(.45))%N(2.2),rng.uniform(.03,.2),rng.uniform(-.8,.8))
     return x
-@sfx(3,.8,'船底擦过礁石：木头闷响，一路刮过去')
+@sfx(5,.7,'擦过礁石（没撞上）：水从石头上翻过去，呼地一声从前到后')
+def sfx_swish(rng,i):
+    D=(.8,1.,1.15,.9,1.3)[i];n=N(D);u=np.linspace(0,1,n);d=1 if i%2 else -1;s=S(WAVES[i%len(WAVES)]);r=1.05;a=rng.integers(0,len(s)-int(n*r)-9);g=nz(sp(s[a:a+int(n*r)+8],r)[:n]);e=np.exp(-((u-.42)/.17)**2)      # 靠近最快、离开稍慢；经过那一刻最亮
+    lo=filt(g,160,1400);y=lo*e**.7+(filt(g,160,9000)-lo)*e**1.6*1.4;p=np.clip((u-.42)*3.2,-.9,.9)*d;o=np.zeros((n+N(.5),2));o[:n]=np.stack([y*np.sqrt((1-p)/2),y*np.sqrt((1+p)/2)],1)*1.4
+    for _ in range(12):cadd(o,sp(drops()[rng.integers(len(drops()))],rng.uniform(.6,1.4)),N(D*.5+rng.exponential(.12))%N(D),rng.uniform(.03,.1),.6*d)
+    cadd(o,sp(slaps()[rng.integers(len(slaps()))],.6),N(D*.38),.22,0);return o
+@sfx(3,.8,'撞上、刮过礁石：木头闷响，一路刮过去')
 def sfx_rock_scrape(rng,i):
     D=(1.1,1.5,.8)[i];n=N(D);u=np.linspace(0,1,n);s=S('3-103401-D');r=.42;a=rng.integers(0,len(s)//3);g=nz(sp(s[a:a+int(n*r)+8],r)[:n]);x=filt(g,90,1700,1)*np.sin(np.pi*u**.6)**1.2*1.4;return seqm(D+.7,(0,thud(58,.10,.5,rng),1.3),(.02,x,1.),(D*.55,thud(70,.07,.4,rng),.7),(0,creak(rng,.5),.7),(D*.5,creak(rng,.6),.5))
 # ================================================================ 输出
@@ -364,7 +379,7 @@ def build(id):
         f,k,vol,use,p,br=SFX[id];fs=[]
         for i in range(k):
             x=np.asarray(f(seed(id,i),i));x=x*(p/abs(x).max());e=np.nonzero((abs(x) if x.ndim<2 else abs(x).max(1))>.0012)[0];x=fade(x[max(0,e[0]-200):e[-1]+1],.001,min(.06,len(x)/SR*.2));nm=f'{id}_{i+1}' if k>1 else id;save(x,nm,br);fs.append((nm,round(len(x)/SR,2)))
-        M.append(dict(id=id,files=[f'audio/v2/{a}.mp3' for a,_ in fs],dur=[d for _,d in fs],use=use,loop=False,vol=vol));print(id,fs,flush=True)
+        M.append(dict(id=id[4:],files=[f'audio/v2/{a}.mp3' for a,_ in fs],dur=[d for _,d in fs],use=use,loop=False,vol=vol));print(id,fs,flush=True)
     os.makedirs(OUT+'/meta2',exist_ok=True);json.dump(M[0],open(f'{OUT}/meta2/{id}.json','w'),ensure_ascii=False)
 def irs():
     for k,use in(('near','江边、码头、船上：人声、凿石、橹声都过一点（wet 0.06–0.15）'),('far','声源在对岸高处或城头：猿、喊话、鸟（wet 0.3–0.6）'),('fog','雾里：把直达声低通到 1.2k 再过这个（wet 0.4–0.7）')):
@@ -374,9 +389,12 @@ MIX=dict(beach=dict(amb_river_near=.6,amb_river_mid=.6,amb_rapids_far=.4,amb_win
  steps=dict(amb_river_near=.15,amb_river_mid=.45,amb_wind_gorge=.4,amb_pines=.25,amb_birds=.4),tree=dict(amb_pines=.6,amb_wind_gorge=.25,amb_river_mid=.3,amb_birds=.45),tree_none=dict(amb_wind_gorge=.5,amb_river_mid=.3,amb_birds=.3),tea=dict(amb_fire=.35,amb_wind_cloth=.25,amb_river_mid=.3,amb_birds=.3),
  gate=dict(amb_wind_gorge=.6,amb_wind_cloth=.5,amb_river_mid=.2,amb_rapids_far=.25,amb_birds=.2),fog=dict(amb_fog=.8),haul=dict(amb_haul=.75,amb_river_near=.4,amb_river_mid=.6,amb_rapids_near=.25,amb_wind_gorge=.3),
  boat_calm=dict(amb_boat=.6,amb_oar=.6,amb_river_mid=.5,amb_gibbon=.4),boat_rapids=dict(amb_rapids_near=.85,amb_river_mid=.6,amb_boat=.4,amb_gibbon=.55),night=dict(amb_boat=.55,amb_river_mid=.4,amb_night=.45,amb_fire=.0))
+def engine_block(L):
+    """与 public/assets/audio/manifest.json 同形的三块，可直接 Object.assign 进 audio.man；files 有多条时随机取一条"""
+    f=lambda x:dict(file=x['file'],loopStart=x['loopStart'],loopEnd=x['loopEnd'],vol=x['vol']);return dict(sfx={x['id']:dict(file=x['files'][0],files=x['files'],vol=x['vol']) for x in L if 'files' in x},amb={x['id']:f(x) for x in L if x['id'].startswith('amb_')},ir={x['id']:x['file'] for x in L if x.get('ir')},stems={x['id']:{k:v for k,v in x.items() if k in('stems','loop','loopStart','loopEnd','sections','loops','vol','dur')} for x in L if 'stems' in x})
 def manifest():
     L=[json.load(open(f)) for f in sorted(glob.glob(f'{OUT}/meta2/*.json'))];L=[x for x in L if all(os.path.exists(f'{PUB[:-5]}{y}') for y in x.get('files') or x.get('stems_files') or [x['file']])]
-    for x in L:x.pop('stems_files',None);o=dict(note='由 tools/audio/env2.py 与 score2.py 生成，不要手改。循环文件用 loopStart/loopEnd（避开 mp3 首尾填充）；files 是随机变体；vol 是建议音量；mix 是各处底噪配方',mix=MIX,items=L)
+    for x in L:x.pop('stems_files',None);o=dict(note='由 tools/audio/env2.py 与 score2.py 生成，不要手改。循环文件用 loopStart/loopEnd（避开 mp3 首尾填充）；files 是随机变体；vol 是建议音量；mix 是各处底噪配方',mix=MIX,engine=engine_block(L),items=L)
     json.dump(o,open(f'{V2}/manifest.json','w'),ensure_ascii=False,indent=1);print('manifest',len(L),'项')
 def fetch():
     J=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/cc0_sources.json'));os.makedirs(f'{CC0}/esc',exist_ok=True)

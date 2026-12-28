@@ -21,6 +21,7 @@ _py=None
 def same(a,b,en):
     """同音字算对（听写分不清“他/她”“在/再”）"""
     global _py
+    if isinstance(a,tuple):return any(same(q,b,en) for q in a)      # 念法用了同音字：写法、念法听成哪个都算对
     if a==b:return True
     if en:return False
     if _py is None:
@@ -44,7 +45,7 @@ def dp(a,b,en):
     return D[n,m]/max(1,n),M
 def quiet(x,sr,thr=-38,h=.01):
     k=int(h*sr);e=np.array([np.sqrt((x[i:i+3*k]**2).mean()) for i in range(0,max(1,len(x)-3*k),k)])+1e-9;d=20*np.log10(e/np.quantile(e,.95));return d<thr,d
-def segment(x,sr,sents):
+def segment(x,sr,sents,alt=None):
     en=not any('\u4e00'<=c<='\u9fff' for c in ''.join(sents));txt,tok,ts=hear(x,sr,'en' if en else 'zh');b=[];bt=[]
     if en:       # 英文是子词，拼回整词
         for k,t in zip(tok,ts):
@@ -59,6 +60,7 @@ def segment(x,sr,sents):
     a=[];own=[]
     for i,s in enumerate(sents):
         for u in units(s,en):a.append(u);own.append(i)
+    if alt and len(alt)==len(a):a=[(p,q) if p!=q else p for p,q in zip(a,alt)]
     err,M=dp(a,b,en);q,_=quiet(x,sr);h=.01;v=np.nonzero(~q)[0];T0=v[0]*h if len(v) else 0;T1=(v[-1]+3)*h if len(v) else len(x)/sr;cut=[]
     for i in range(len(sents)-1):
         L=[bt[M[k]] for k in range(len(a)) if own[k]==i and k in M];R=[bt[M[k]] for k in range(len(a)) if own[k]==i+1 and k in M]
@@ -72,7 +74,7 @@ def segment(x,sr,sents):
                 j=z
             else:j+=1
         if best[0]==0:best=(0,r-6,r-6)
-        cut.append((best[1]*h+.02,best[2]*h))
+        cut.append((min(best[1]*h+.02,best[2]*h),best[2]*h))
     S=[];a0=T0
     for c0,c1 in cut:S.append([round(a0,2),round(max(c0,a0+.05),2)]);a0=c1
     S.append([round(a0,2),round(T1,2)]);return S,err,txt
