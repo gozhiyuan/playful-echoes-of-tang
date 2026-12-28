@@ -37,8 +37,8 @@ export default {
       { id: 'ladle', at: 'ladle', r: 3, label: '磕船的东西', node: 'fq_ladle_n', era: 756, if: 'flag.fq_met && !flag.fq_ladle' },
       { id: 'clap', at: 'clap', r: 3.2, label: '那条渔船', node: 'fq_clap_n', era: 756, if: 'flag.fq_met && !flag.fq_clap' },
       { id: 'crow', at: 'crow', r: 3, label: '树上那一团', node: 'fq_crow_n', era: 756, if: 'flag.fq_met && !flag.fq_crow' },
-      { id: 'door', at: 'village', r: 2.6, label: '草房的门', node: 'fq_door_n', era: 756, if: 'flag.fq_met && !flag.fq_door && !flag.fq_boat' },
-      { id: 'bridge', at: 'bridge', r: 3, label: '守桥的兵', node: 'fq_bridge', era: 756, if: 'flag.fq_ring && !flag.fq_bridge_ok' },
+      { id: 'door', at: 'village', r: 2.6, label: '草房的门', node: 'fq_door_n', era: 756, if: 'flag.fq_met && !flag.fq_door && !flag.fq_boat && !flag.fq_home' },
+      { id: 'bridge', at: 'bridge', r: 3, label: '守桥的兵', node: 'fq_bridge', era: 756, if: 'flag.fq_ring && !flag.fq_bridge_ok && !flag.fq_home' },
       { id: 'skiff', at: 'skiff', r: 3, label: '小划子', node: 'fq_skiff', era: 756, if: 'flag.fq_bridge_ok && !flag.fq_boat' },
       { id: 'master', at: 'pillar', r: 2.2, label: '柱子后头', node: 'fq_master_n', era: 756, if: 'flag.fq_rang && !flag.fq_master' },
       { id: 'back', at: 'land', r: 2.4, label: '解开划子', node: 'fq_back', era: 756, if: 'flag.fq_rang && !flag.fq_home' },
@@ -48,8 +48,8 @@ export default {
     gazes: [],
     goals: [
       { if: '!flag.fq_met', text: '黑' }, { if: '!flag.fq_ladle || !flag.fq_clap || !flag.fq_crow', text: '站住，听。哪几样在响？' }, { if: '!flag.fq_ring', text: '回船上告诉他', at: 'zhang_me', actor: 'zhang' },
-      { if: '!flag.fq_bridge_ok', text: '桥在东头。去对岸看看谁在敲钟', at: 'bridge' }, { if: '!flag.fq_boat', text: '桥底下有条小划子', at: 'skiff' }, { if: '!flag.fq_rang', text: '进寺里看看', at: 'boy', actor: 'boy' }, { if: '!flag.fq_home', text: '回船上去，跟张继对账', at: 'land' },
-      { if: '!flag.fq_songtime', text: '他还醒着么', at: 'zhang_me', actor: 'zhang' }, { if: '', text: '岸上立了块碑', at: 'stele' },
+      { if: 'flag.fq_home && !flag.fq_songtime', text: '他还醒着么', at: 'zhang_me', actor: 'zhang' }, { if: '!flag.fq_home && !flag.fq_bridge_ok', text: '桥在东头。去对岸看看谁在敲钟', at: 'bridge' }, { if: '!flag.fq_home && !flag.fq_boat', text: '桥底下有条小划子', at: 'skiff' }, { if: '!flag.fq_home && !flag.fq_rang', text: '进寺里看看', at: 'boy', actor: 'boy' }, { if: '!flag.fq_home', text: '回船上去，跟张继对账', at: 'land' },
+      { if: '', text: '岸上立了块碑', at: 'stele' },
     ],
     sides: [
       { id: 'x_fq_s1', title: '每九下，停一下', if: 'flag.fq_s1', done: 'flag.fq_awake', text: '卖漆的打鼾有数。等河上都静了，再去听一回。', at: 'snore_me' },
