@@ -4,6 +4,7 @@
 //   w.api.light.p = null 自己走（在石头附近站住，它就慢慢过来）；写 0..1 由玩法接管（0 还在林子那头，1 停在青苔上）。
 import * as A from '../../../engine/arch.js';
 import * as F from './_flora.js';
+import { wangchuanTouch } from './_wangchuan_touch.js';
 const D2 = Math.PI / 180, SX = -1.7, SZ = -39.2, SY = 251, SA = SY * D2, LX = Math.sin(SA), LZ = Math.cos(SA);      // 石头；石头正面朝着光来的方向
 /** 石头的左右（左为正）、前（朝光）→ 世界坐标 */
 const onStone = (l, f) => [SX + l * LZ + f * LX, SZ - l * LX + f * LZ];
@@ -136,6 +137,7 @@ export function wangchuanEras(w, { height, st, path, path2, path3, wy }) {
   // ---------- 机位 ----------
   const s = w.shots ||= {}, h = (x, z, u) => [x, height(x, z) + u, z], sh = (n, a, b, f) => { s[n] = [h(...a), h(...b), f]; }, near = (a, n, d = 4) => { const o = a === 'me' ? w.app.pl : w.actors.get(a), p = w.points[n]; return o && Math.hypot(o.pos.x - p.x, o.pos.z - p.z) < d; };
   sh('pine hands', [39.35, -33.9, .95], [38.3, -36.1, .16], 34);   // 坟前那几枝茱萸
+  wangchuanTouch(w, { height, st, wy, limb: F.limb });
   shots(w, { s, h, sh, near, onStone, hut, fy, top });
   w.def.panels = { valley: 'start', zhuli: 'path', luzhai: 'fence', moss: 'stone' };
 }
