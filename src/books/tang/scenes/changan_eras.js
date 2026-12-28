@@ -3,6 +3,7 @@
 //   门面里可以拦：几处地方腾空（gone）、人群增减（crowd）、树的朝向两层一致（scatter）。V1 一行没动。
 // 新添的地方两层位置都一样：灯摊口、榜墙巷、菩提寺、李白的院子（改门）、金光门内、地窖（真在地下六米）、几条岔巷的尽头。
 // 正东是 +x，正北是 -z。随剧情出现的东西用 w.when。
+import { changanTouch } from './_changan_touch.js';
 import * as A from '../../../engine/arch.js';
 import * as FE from './_festival.js';
 import { SHOPS } from './changan.js';
@@ -169,6 +170,7 @@ export async function changanEras(w, def) {
     for (const e of [743, 757]) w.inEra(e, () => { const po = e === 757, b = N.tree('bush', 4, { color: po ? '#7f9a5c' : '#6f8f62' }), pl = [], fl = []; for (let i = 0; i < 9; i++) { const x = 31.4 + (i % 3) * 1 + hash(i, 1) * .2, z = 34.6 + (i / 3 | 0) * .8 + hash(i, 2) * .2; pl.push([x, S.hf(x, z), z, hash(i, 3) * 6, .72 + hash(i, 4) * .3]); if (!po || i % 3 !== 1) for (let j = 0; j < 4; j++) fl.push(ball(.13 + j % 2 * .03, { color: ['#e0637e', '#f0a9b6', '#d94f70'][(i + j) % 3], pos: [x + Math.sin(j * 1.9 + i) * .36, S.hf(x, z) + .5 + j % 2 * .16, z + Math.cos(j * 1.9 + i) * .36], scale: [1, .72, 1] }, 1)); } w.scatter(b, N.foliageMat(), pl); w.add(N.mesh(N.merge(fl))); w.box(32.4, 35.4, 3.2, 2.4, 0, .6); });
     // 榜墙巷和寺里的草：757 长到人腰
     w.inEra(757, () => { const G = (n, seed, x0, x1, z0, z1, s0, s1, col, h) => { const r = N.mulberry(seed), pl = []; for (let g = 0; pl.length < n && g < n * 9; g++) { const x = x0 + r() * (x1 - x0), z = z0 + r() * (z1 - z0); if (R.blocked(x, z, .15) || nearPt(x, z, .75) || N.fbm(x * .5, z * .5, 2) < .34) continue; pl.push([x, S.hf(x, z) - .04, z, r() * 6.28, s0 + r() * (s1 - s0)]); } if (pl.length) w.scatter(N.grassGeo(col, h), N.foliageMat(), pl, { cast: false }); }; const mob = w.app.mobile ? .6 : 1; G(420 * mob, 71, 14.6, 20, -47, -28, .55, 1, '#8fb05e', 1.05); G(150 * mob, 72, 14.6, 20, -58, -46, .7, 1.2, '#a3b968', 1.05); G(330 * mob, 73, 16.2, 38, 27.8, 49, .35, .75, '#97b562', 1); G(240 * mob, 74, 39.6, 60, 27.6, 49, .4, .8, '#a0bb66', .95); G(120 * mob, 75, -60, -50, 0, 14, .5, .9, '#a8b468', .9); }); }
+  changanTouch(w, { ch5, ring: S.ring });
   shots(w); w.navDirty = true;
   // ---------- 接口 ----------
   // 目标点跟着人走：cl_go 在街上指石板、下了地窖指小满；go_dufu 在街上指杜甫、在地窖里指梯子

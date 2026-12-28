@@ -14,7 +14,8 @@ export class Touch {
   open(e) { const g = this.g, w = this.w; return (e.era == null || e.era === w.era) && g.has(e.if) && !(e.max && this.n(e.id) >= e.max) && !((this.cd[e.id] ?? -1e9) > w.time) && !!this.pos(e); }
   /** game.proximity 每 .12 秒问一次 */
   near(p, cand) {
-    for (const e of this.list) { if (this.doing.has(e.id)) continue; if (!this.open(e)) { this.in.delete(e.id); continue; } const q = this.pos(e), d = Math.hypot(q.x - p.x, q.z - p.z), r = e.r || 1.5; if (e.y != null && Math.abs(e.y - p.y) > 1.7) continue;
+    const w_ = this.w.time;   // 冷却中的 auto 不算离开过：站着不动不会一遍一遍响
+    for (const e of this.list) { if (this.doing.has(e.id)) continue; if (!this.open(e)) { if (!(this.cd[e.id] > w_)) this.in.delete(e.id); continue; } const q = this.pos(e), d = Math.hypot(q.x - p.x, q.z - p.z), r = e.r || 1.5; if (e.y != null && Math.abs(e.y - p.y) > 1.7) continue;
       if (e.auto) { const i = this.in.has(e.id); if (d < r && !i) { this.in.add(e.id); this.run(e); return; } if (d > r + .8) this.in.delete(e.id); continue; }
       cand(d, r, { label: typeof e.label === 'function' ? e.label(this.n(e.id) + 1, this.g) : e.label, pri: e.pri ?? .1, at: q, touch: e, run: () => this.run(e) }); }
   }
