@@ -370,7 +370,8 @@ def irs():
     for k,use in(('near','江边、码头、船上：人声、凿石、橹声都过一点（wet 0.06–0.15）'),('far','声源在对岸高处或城头：猿、喊话、鸟（wet 0.3–0.6）'),('fog','雾里：把直达声低通到 1.2k 再过这个（wet 0.4–0.7）')):
         h=gorge(k);h=h/abs(h).max()*.8;h=h[:N({'near':3.6,'far':4.2,'fog':1.6}[k])];h=fade(h,0,.3);save(h,f'ir_{k}','112k');json.dump(dict(id=f'ir_{k}',file=f'audio/v2/ir_{k}.mp3',use=use,loop=False,ir=True,dur=round(len(h)/SR,2),vol=1),open(f'{OUT}/meta2/ir_{k}.json','w'),ensure_ascii=False)
 def manifest():
-    L=[json.load(open(f)) for f in sorted(glob.glob(f'{OUT}/meta2/*.json'))];L=[x for x in L if all(os.path.exists(f'{PUB[:-5]}{y}') for y in x.get('files',[x.get('file')]+x.get('stems_files',[])))];o=dict(note='由 tools/audio/env2.py 与 score2.py 生成，不要手改。循环文件用 loopStart/loopEnd（避开 mp3 首尾填充）；files 是随机变体；vol 是建议音量',items=L)
+    L=[json.load(open(f)) for f in sorted(glob.glob(f'{OUT}/meta2/*.json'))];L=[x for x in L if all(os.path.exists(f'{PUB[:-5]}{y}') for y in x.get('files') or x.get('stems_files') or [x['file']])]
+    for x in L:x.pop('stems_files',None);o=dict(note='由 tools/audio/env2.py 与 score2.py 生成，不要手改。循环文件用 loopStart/loopEnd（避开 mp3 首尾填充）；files 是随机变体；vol 是建议音量',items=L)
     json.dump(o,open(f'{V2}/manifest.json','w'),ensure_ascii=False,indent=1);print('manifest',len(L),'项')
 def fetch():
     J=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/cc0_sources.json'));os.makedirs(f'{CC0}/esc',exist_ok=True)

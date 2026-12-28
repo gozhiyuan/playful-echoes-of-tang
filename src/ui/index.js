@@ -1,4 +1,5 @@
 // 《梦回大唐》UI 总入口。契约见 docs/UI.md。
+import { install as installV2 } from './v2.js';
 import './ui.css';
 import { h, btn, seal, sleep, enter, leave, CN, reduced, trapFocus } from './dom.js';
 import { installTextures, Bleed, GazeFrame } from './ink.js';
@@ -190,3 +191,4 @@ export class UI {
   static STAMP = STAMP;
 }
 export default UI;
+installV2(UI);

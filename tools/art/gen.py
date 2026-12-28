@@ -24,5 +24,8 @@ t=time.time();tr=Flux2Transformer2DModel.from_pretrained(D,subfolder='transforme
 pipe=Flux2KleinPipeline(scheduler=sch,vae=vae,text_encoder=None,tokenizer=tk,transformer=tr,is_distilled=True);pipe.set_progress_bar_config(disable=True);print('装载 %.0fs'%(time.time()-t),flush=True)
 for j in jobs:
     t=time.time();k=dict(prompt_embeds=torch.load(key(j['prompt'])),width=j.get('w',768),height=j.get('h',1024),num_inference_steps=j.get('steps',4),guidance_scale=1.,generator=torch.Generator('cpu').manual_seed(j.get('seed',1)))
-    if j.get('ref'):k['image']=[Image.open(r).convert('RGB') for r in j['ref']]
+    if j.get('ref'):
+        k['image']=[]
+        for r in j['ref']:  # 参照图按 refw（长边）缩小：注意力是平方级的
+            i=Image.open(r).convert('RGB');z=min(1,j.get('refw',640)/max(i.size));k['image'].append(i.resize((round(i.width*z/16)*16,round(i.height*z/16)*16),Image.LANCZOS))
     im=pipe(**k).images[0];im.save(O/(j['id']+'.png'));print(j['id'],'%.0fs'%(time.time()-t),flush=True)
