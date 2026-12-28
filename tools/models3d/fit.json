@@ -1,1 +1,1 @@
-{"player_f_tang": {"gain": 1.22}, "boatman_young": {"gain": 1.28}}
+{"player_f_tang": {"gain": 1.22, "plain": [0.1, 0.6]}, "boatman_young": {"gain": 1.28}}

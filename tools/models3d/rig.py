@@ -126,6 +126,9 @@ for s_ in S:
     c_=P[f'hand_{s_}'];e_=P[f'forearm_{s_}'];u=(c_-e_)/L(c_-e_);t_=(tp-c_)@u;hd=(t_>-.02*H)&(np.linalg.norm(tp-c_-np.outer(t_,u),axis=1)<.06*H);r_,g_,b_=col.T;sk_=hd&(r_>g_*1.12)&(g_>b_*1.02)&(r_>.18)
     if sk_.sum()>50:lum=col[sk_].mean(1,keepdims=True);md=np.median(lum);col[sk_]=(fc*(lum/md)**.6*.6+col[sk_]*(fc.mean()/md)*.4).clip(0,1)
 col=(col*FIT.get('gain',1)).clip(0,1)   # 在场景里显暗的衣料提一提
+if 'plain' in FIT:   # [下,上]：这段身高里发白的窄条（开衩露的里子）按衣料补回
+    y0_,y1_=FIT['plain'];z_=(tp[:,1]>y0_*H)&(tp[:,1]<y1_*H)&(np.min([np.linalg.norm(tp-P[f'hand_{q}']-.045*H*(P[f'hand_{q}']-P[f'forearm_{q}'])/L(P[f'hand_{q}']-P[f'forearm_{q}']),axis=1) for q in S],0)>.062*H);mx_=col.max(1);w_=z_&(mx_>.68)&((mx_-col.min(1))/np.maximum(mx_,.01)<.2)
+    q_=np.where(z_)[0];d_,n_=cKDTree(tp[w_]).query(tp[q_],workers=-1);b_=np.zeros(len(tp),bool);b_[q_[d_<.007*H]]=1;f_=q_[(d_>.011*H)&(d_<.05*H)];_,k_=cKDTree(tp[f_]).query(tp[b_],24,workers=-1);col[b_]=np.median(col[f_][k_],1);print('补衣料',w_.sum(),b_.sum())
 tex=np.zeros((T,T,3));tex[got]=col
 from scipy.ndimage import distance_transform_edt
 i_=distance_transform_edt(~got,return_distances=False,return_indices=True);tex=tex[i_[0],i_[1]]
