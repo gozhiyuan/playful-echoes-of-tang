@@ -1,0 +1,21 @@
+# 素材与许可总表
+
+“进包”= 随游戏发到玩家手里。没有任何素材需要付费或联网授权；游戏运行时不调用模型或外部接口。
+
+| 东西 | 来源 | 许可 | 进包 |
+|---|---|---|---|
+| 诗文原文 | 公版（核对见 SOURCES.md） | 公版 | 是 |
+| 剧本、讲解、英译、玩家作诗的句库 | 本项目 | 本项目 | 是 |
+| V2 插画、人物、特写 | 本机用 FLUX.2 klein 4B 生成，提示词在 `tools/art/` | 模型 Apache-2.0 | 图进，模型不进 |
+| 手印、爪印等小印记 | `tools/art/marks.py` 程序画 | 本项目 | 是 |
+| 放大、抠图、深度图 | Real-ESRGAN（BSD-3）、BiRefNet（MIT）、MiDaS（MIT） | 见左 | 模型不进 |
+| V1 三维模型、贴图、立绘、配乐 | 本项目代码生成 | 本项目 | 是（V2 章节不加载模型） |
+| V1 朗诵与旁白 | Kokoro-82M v1.1-zh | Apache-2.0 | 声音进，模型不进 |
+| V2 配音（选定后） | VoxCPM2；声音由文字描述造出，不模仿任何真人 | Apache-2.0 | 声音进，模型不进 |
+| V2 声景 | ESC-50 里原作者标 CC0 的单条录音，清单见 `tools/audio/cc0_sources.json` | CC0（逐条看过标注；整个数据集另有非商用条款，只取了 CC0 的那些） | 是 |
+| V2 乐器采样 | Versilian Community Sample Library | CC0 | 是（混成曲子） |
+| 字体 霞鹜文楷、Ma Shan Zheng、Zhi Mang Xing、EB Garamond、Noto Serif SC | 见 `public/assets/fonts/LICENSE-OFL.txt` | OFL 1.1 | 子集进包 |
+| three.js、mp4-muxer、webm-muxer | npm | MIT | 是 |
+| vite、esbuild | npm | MIT | 否 |
+
+注意：生成图像能否主张著作权，各地说法不一；商用前请自行判断。
