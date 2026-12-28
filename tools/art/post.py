@@ -92,12 +92,15 @@ def cutone(rgb,face=False,H=900):
     if face:y1=o.shape[0]
     o=o[y0:y1,x0:x1];o=fit(o,h=min(H,o.shape[0]));ft=o[-max(4,o.shape[0]//12):,:,3];fx=np.where(ft.max(0)>60)[0];return o,round(float((fx.min()+fx.max())/2/o.shape[1]),3)
 if __name__=='__main__' and sys.argv[1]=='sheet':
-    src,dst,names=sys.argv[2:5];names=names.split(',');cols,rows,H=arg('--cols',4),arg('--rows',1),arg('--h',900);face=arg('--mode','cut')=='face';rgb=np.array(Image.open(src).convert('RGB'));a=matte(rgb);a=a if face else flat(rgb,a);B,lab=boxes(a,cols,rows);BG=np.median(rgb[a<.02],0);mp=dst+'/meta.json';meta=json.load(open(mp)) if os.path.exists(mp) else {'poses':{}};hs=[b[3] for b in B if b];ppm=arg('--ppm',0.) or max(hs)/arg('--m',1.72)
+    src,dst,names=sys.argv[2:5];names=names.split(',');cols,rows,H=arg('--cols',4),arg('--rows',1),arg('--h',900);face=arg('--mode','cut')=='face';rgb=np.array(Image.open(src).convert('RGB'));a=matte(rgb);a=a if face else flat(rgb,a);CU=[0]+[(lambda l,r:l+int(np.argmin(cv2.blur(a[:,l:r].sum(0)[None],(5,1))[0])))(round(W0*(c/cols-.07)),round(W0*(c/cols+.07))) for W0 in [rgb.shape[1]] for c in range(1,cols)]+[rgb.shape[1]] if face else None  # 大像肩膀常挨着：在格线附近最细处切开
+    if face:
+        for c in CU[1:-1]:a[:,c-4:c+5]=0
+    B,lab=boxes(a,cols,rows);BG=np.median(rgb[a<.02],0);mp=dst+'/meta.json';meta=json.load(open(mp)) if os.path.exists(mp) else {'poses':{}};hs=[b[3] for b in B if b];ppm=arg('--ppm',0.) or max(hs)/arg('--m',1.72)
     for nm,b in zip(names,B):
         if nm=='-' or not b:
             if nm!='-':print('缺',nm)
             continue
-        x,y,w,h,_=b;p=max(8,w//10);x0,y0,x1,y1=max(0,x-p),max(0,y-p),min(rgb.shape[1],x+w+p),min(rgb.shape[0],y+h+(0 if face else p));t=rgb[y0:y1,x0:x1].copy()
+        x,y,w,h,_=b;p=max(8,w//10);lo,hi=max((c for c in CU if c<=x+w//2),default=0) if face else 0,min((c for c in CU if c>x+w//2),default=rgb.shape[1]) if face else rgb.shape[1];x0,y0,x1,y1=max(lo+(2 if lo else 0),x-p),max(0,y-p),min(hi-(2 if hi<rgb.shape[1] else 0),x+w+p),min(rgb.shape[0],y+h+(0 if face else p));t=rgb[y0:y1,x0:x1].copy()
         l=lab[y0:y1,x0:x1];oth=[i for c,B2 in enumerate(B) if B2 and B2 is not b for i in B2[4]]  # 盖掉伸进框里的邻居
         if oth and not face:
             g=cv2.dilate(np.isin(l,oth).astype('uint8'),np.ones((9,9),'uint8'))*(~np.isin(l,list(b[4]))).astype('uint8');t=np.where(g[...,None]>0,BG,t).astype('uint8')
