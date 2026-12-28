@@ -2,12 +2,14 @@
 // 他走了以后没有目标、没有提示、没有倒计时。走回城门就算完。一直留到印子没了，会看见一点别的（bx_stay）。
 import { Layer, Snd, polyline, clamp, THREE, rawMat, smooth } from '../_kit.js';
 import { LAY } from './scene.js';
+import { thought } from './fx.js';
 const LIFE = 170, PART = 44, BEND = 62;
 export default async function run(ctx) {
   const { game: g, world: w, player, ui, input } = ctx, S = w.bx, F = g.state.flags, L = new Layer(ctx, true), snd = new Snd(ctx), me = player.actor, wu = g.actor('wu'), ho = g.actor('horse'), at = polyline(LAY.road), P = S.prints, solo = !wu || !ho; if (S.snow < .9) S.setSnow(1); S.freeze = 1;
   let peek = 0, s = 9.5, ph = solo ? 2 : 0, t = 0, still = 0, ti = 0, talk = 1.5, done, last = 0, alone = 0, wait = 0, rode = 0, side = 1, bend = 0, read = 0, asked = 0, off = null, lab = '', full = 0, chen = null, reads = []; const end = new Promise((r) => { done = r; }), life0 = P.u.uLife.value; P.u.uLife.value = LIFE; const T = LINES(F);
-  player.lock(false); w.follow(); if (Math.hypot(me.pos.x - 43, me.pos.z) > 9) w.place(me, 'gate_me'); ctx.hint(null); ui.goal?.(null, null);
-  const btn = (l) => { if (l !== lab) { lab = l; ui.interact(l || null); } }, say = (who, tx, ms = 2800) => L.say(who, tx, { at: who === 'wu' ? wu : me, ms, dy: who === 'wu' && ph === 1 ? 2.75 : 2.0 }), th = (tx, ms = 3400) => { L.say('th', tx, { ms, kind: 'think' }).screen = (W, H) => [W / 2, H * (W < H ? .585 : .76)]; };
+  player.lock(false); w.follow(); if (Math.hypot(me.pos.x - 43, me.pos.z) > 9) w.place(me, 'gate_me'); w.cam.yaw = -1.19; w.cam.keepYaw = w.cam.snap = 1;   /* 从城门洞里往外看：他、马、路，都在前头 */
+  ctx.hint(null); ui.goal?.(null, null);
+  const btn = (l) => { if (l !== lab) { lab = l; ui.interact(l || null); } }, say = (who, tx, ms = 2800) => L.say(who, tx, { at: who === 'wu' ? wu : me, ms, dy: who === 'wu' && ph === 1 ? 2.75 : 2.0 }), th = (tx, ms = 3400) => { thought(L, tx, ms, (W, H) => [W / 2, H * (W < H ? .585 : .76)]); };
   const print = (q, k, lat, along = 0, yaw = q.yaw) => P.add(q.x + Math.cos(q.yaw) * lat + Math.sin(q.yaw) * along, q.z - Math.sin(q.yaw) * lat + Math.cos(q.yaw) * along, yaw, k, { hold: 1 }), hoof = (q) => { side = -side; print(q, 0, .16 * side, 0); print(q, 0, -.14 * side, .34); };
   const put = (a, q, lat, v) => { a.pos.set(q.x + Math.cos(q.yaw) * lat, 0, q.z - Math.sin(q.yaw) * lat); a.pos.y = w.heightAt(a.pos.x, a.pos.z); a.targetYaw = q.yaw; a.moveSp = v; const c = v > .1 ? 'walk' : 'idle'; if (a.pose !== c) a.play(c); };
   // 拐角后面留下的东西
@@ -20,7 +22,7 @@ export default async function run(ctx) {
     else { const c = at(BEND - 1.6), k = { x: c.x, z: c.z, yaw: Math.PI * 1.62 }; for (const o of [-.2, .2]) { P.add(k.x + Math.cos(k.yaw) * o, k.z - Math.sin(k.yaw) * o, k.yaw, 2, { hold: 1 }); P.add(k.x + Math.cos(k.yaw) * o * 1.3 + Math.sin(k.yaw) * .85, k.z - Math.sin(k.yaw) * o * 1.3 + Math.cos(k.yaw) * .85, k.yaw, 3, { hold: 1 }); } reads = [[q.x, q.z, '马在这儿停过，打了个转。'], [k.x, k.z, '两个膝盖，两只手。朝着轮台，磕了一个头。', 1]]; } };
   off = input.on('interact', () => {
     if (lab === '问他叫什么') { btn(''); asked = 1; F.bx_asked = true; say('me', '走了一路，还没问您叫什么。', 2200); setTimeout(() => { if (!L.el.isConnected) return; S.gale = 1; snd.hiss(360, .6, 3.4, 1); say('wu', '我叫武……', 1500); }, 2300); setTimeout(() => { if (!L.el.isConnected) return; say('wu', '……记住了？', 2200); S.gale = .12; }, 5600); setTimeout(() => L.el.isConnected && say('me', F.x_baixue_done ? '记住了。上回就记住了。' : '记住了。', 1900), 7600); setTimeout(() => L.el.isConnected && !F.x_baixue_done && th('风大。我一个字也没听见。', 3600), 9800); talk = F.x_baixue_done ? 9 : 10.5; }
-    else if (lab === '看') { const p = me.pos, r = reads.map((q, i) => [Math.hypot(p.x - q[0], p.z - q[1]) + (read >> i & 1 ? 99 : 0), i]).sort((a, b) => a[0] - b[0])[0]; if (r && r[0] < 2.2) { th(reads[r[1]][2], 4200); if (reads[r[1]][3]) { F.bx_bend = true; const [x, z] = reads[r[1]], y = w.heightAt(x, z); w.shot(new THREE.Vector3(x + 1.95, y + 2.1, z - .8), new THREE.Vector3(x, y, z), 40, 3); peek = 3.6; }   /* 低头看一眼；一走动就收回来 */ read |= 1 << r[1]; btn(''); } }
+    else if (lab === '看') { const p = me.pos, r = reads.map((q, i) => [Math.hypot(p.x - q[0], p.z - q[1]) + (read >> i & 1 ? 99 : 0), i]).sort((a, b) => a[0] - b[0])[0]; if (r && r[0] < 2.2) { th(reads[r[1]][2], 4200); if (reads[r[1]][3]) { F.bx_bend = true; const [x, z] = reads[r[1]], y = w.heightAt(x, z); w.shot(new THREE.Vector3(x + 1.95, y + 2.1, z - .8), new THREE.Vector3(x, y, z), 40, 3); me.g.visible = false; peek = 3.6; }   /* 低头看一眼（是自己的眼睛，看不见自己）；一走动就收回来 */ read |= 1 << r[1]; btn(''); } }
   });
   if (ph === 2) { leave(); P.release(); }
   const stop = ctx.tick((dt) => {
@@ -34,13 +36,13 @@ export default async function run(ctx) {
     } else if (ph === .5) { wait += dt; if (wait > (g.auto ? .4 : 7)) { ph = 1; g.stage.ride(['wu', 'horse']); snd.play('horse', .5); rode = 0; } }
     else if (ph === 1) { rode += dt; const v0 = g.auto ? 12 : 2.15; let v = clamp(0, 1, rode / 1.5) * v0; if (!bend && s >= BEND) { bend = g.auto ? .1 : 6.5; leave(); } if (bend > 0) { bend -= dt; v = 0; ho.targetYaw = at(s).yaw + Math.PI; if (ho.pose !== 'idle') ho.play('idle'); ho.moveSp = 0; if (bend <= 0) bend = -1; } if (v > 0) { s += v * dt; put(ho, at(s), .2, v); if (s - last > .8) { last = s; hoof({ ...at(s) }); } }
       if (s > 47) S.whiteTo = clamp(0, .42, (s - 47) / 40); if (s > 86 || (s > 76 && Math.hypot(p.x - ho.pos.x, p.z - ho.pos.z) > 34)) { g.stage.ride(['wu', 'none']); ho.g.visible = wu.g.visible = false; for (const a of [wu, ho]) { a.moveSp = undefined; a.pos.set(-30, 0, 24); } ph = 2; P.release(); S.whiteTo = .12; } }
-    else { alone += dt; if (peek > 0 && ((peek -= dt) <= 0 || (peek < 3 && g.pl.moving))) { peek = 0; w.follow(); } S.night = smooth(LIFE * .35, LIFE * 1.25, alone) * .72; if (S.words) S.words.u.uK.value = alone / (LIFE * .9); if (S.twig) { S.twig.a.visible = alone > LIFE * .45; }
+    else { alone += dt; if (peek > 0 && ((peek -= dt) <= 0 || (peek < 3 && g.pl.moving))) { peek = 0; me.g.visible = true; w.follow(); } S.night = smooth(LIFE * .35, LIFE * 1.25, alone) * .72; if (S.words) S.words.u.uK.value = alone / (LIFE * .9); if (S.twig) { S.twig.a.visible = alone > LIFE * .45; }
       const r = reads.findIndex((q, i) => !(read >> i & 1) && Math.hypot(p.x - q[0], p.z - q[1]) < 1.9); btn(r >= 0 && alone < LIFE * .85 ? '看' : '');
       if (!full && alone > LIFE * 1.22) { full = 1; F.bx_stay = true; S.whiteTo = 0; S.bloomTo = 1; if (S.twig) { S.twig.a.visible = false; S.twig.f.visible = true; } snd.play('bell', .25); if (!g.actor('chen')?.g.visible) w.spawn('chen', S.models.chen, 'gate_chen').then((a) => { chen = a; g.stage.prop(['x_lan', 'at', 'chen/R', 'model=lantern']); }).catch(() => 0); w.lamp(41.5, 2.6, 2.4, 11, '#ffb35c', 1.1, false); }
       if (g.auto) { if (alone > .6) { F.bx_auto = true; done(); } } else if (p.x < 42.6 && Math.abs(p.z) < 3.4 && alone > 1) done(); }
     L.update(dt);
   });
-  try { await end; } finally { stop(); if (peek > 0) w.follow(); off?.(); ui.interact(null); L.dispose(); P.u.uLife.value = life0; S.gale = 0; me.moveSp = undefined; if (S.twig) S.twig.kept = 1; }
+  try { await end; } finally { stop(); me.g.visible = true; if (peek > 0) w.follow(); off?.(); ui.interact(null); L.dispose(); P.u.uLife.value = life0; S.gale = 0; me.moveSp = undefined; if (S.twig) S.twig.kept = 1; }
   F.bx_alone = Math.round(alone); return 'win';
 }
 function LINES(F) { return [

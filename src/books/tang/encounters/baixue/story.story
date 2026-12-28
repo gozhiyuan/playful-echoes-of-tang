@@ -553,7 +553,7 @@
 @if flag.bx_stay
   : 城门洞里亮着一盏灯。陈金提着它，站了不知道多久，肩上两寸雪。
   陈金: 看你没动。就没叫你。
-  > 印子都没有了。路是平的，像从来没有人走过。
+  > 印子都没有了。雪上只剩我走回来的这一行。
   @image x_madeng
   @road x_baixue_stay
   @codex x_bx_yinzi

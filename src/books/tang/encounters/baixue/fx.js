@@ -117,3 +117,10 @@ export function makeBeads({ w, T, S }, [x, y, z], deg) {
   const g0 = new T.IcosahedronGeometry(.036, 0), u = { uP: { value: new T.Vector3(0, -99, 0) }, uK: { value: 0 }, uD: { value: new T.Vector2(Math.sin(a), Math.cos(a)) } }; const m = addTo(w, inst(g0, { aO: [A, 4], aS: [B, 2] }, n), rawMat({ uniforms: u, vert: 'attribute vec4 aO;attribute vec2 aS;uniform vec3 uP;uniform float uK;uniform vec2 uD;varying vec3 vN;varying float vR;void main(){vUv=uv;vR=aS.x;vN=normal;vec3 p=aO.xyz;float d=dot(uP.xz-p.xz,uD),l=length(uP.xz-p.xz);float q=smoothstep(.9,.15,l)*aO.w;float sw=(sin(uTime*2.3+aS.y*.7)*.035+sin(uTime*5.1+aS.y*2.1)*.09*uK)*aO.w;p.xz+=uD*sw;p.xz+=normalize(p.xz-uP.xz+1e-4)*q*.42;p.y+=q*q*.22;p+=position;vWP=p;vec4 mv=viewMatrix*vec4(p,1.);vD=length(mv.xyz);gl_Position=projectionMatrix*mv;}', frag: `varying vec3 vN;varying float vR;void main(){vec3 n=normalize(vN);float k=.5+.5*dot(n,normalize(uSunDir+vec3(0.,.6,0.)));vec3 c=vR<.15?vec3(.75,.24,.16):vR<.35?vec3(.30,.52,.55):mix(vec3(.72,.76,.78),vec3(1.),k);vec3 v=normalize(cameraPosition-vWP);c=c*(uShade*.7+uSunCol*.5*k+lamps(vWP,n))+pow(max(0.,dot(reflect(-v,n),normalize(uSunDir+vec3(0.,.4,0.)))),16.)*.5;c=mistMix(c,vWP,vD);c=unpainted(c,vWP,.8);gl_FragColor=vec4(c,.5);}` })); m.name = 'beads';
   let side = 0; w.onUpdate((t, dt) => { const p = S.P; u.uK.value *= Math.exp(-dt * .9); if (!p) return; u.uP.value.copy(p); const d = (p.x - x) * Math.sin(a) + (p.z - z) * Math.cos(a), l = Math.hypot(p.x - x, p.z - z), s = d > 0 ? 1 : -1; if (l < 1.3 && s !== side && side) { u.uK.value = 1; S.onBead?.(s); } side = s; }); return { u, m };
 }
+
+/** 心里话垫一片淡纸：雪地上浅字看不清 */
+export function thought(L, text, ms, screen) {
+  const s = L.say('th', text, { ms, kind: 'think' }), e = s.el.style;
+  e.background = 'radial-gradient(closest-side, rgba(244,237,222,.94), rgba(244,237,222,.8) 62%, rgba(244,237,222,0))'; e.padding = '12px 40px'; e.color = '#2b2622'; e.textShadow = 'none'; e.fontSize = '16px'; e.maxWidth = 'min(26em, 92vw)';
+  s.w = s.h = undefined; s.screen = screen; return s;
+}

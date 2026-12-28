@@ -1,6 +1,7 @@
 // 关卡「白茫」：三十步路。声音会骗人，脚会骗人，冻硬的红旗不会。三段：去取墨；抱着墨找人；领着人回来。
 import { Layer, Snd, clamp, lerp, wrap } from '../_kit.js';
 import { LAY } from './scene.js';
+import { thought } from './fx.js';
 const MARK = [ // 撞见的东西：第一回说什么，第二回说什么
   [11.5, 4.2, 3, '一口井。井也很意外。', '又是这口井。'], [-3.8, 15, 2.6, '有人！……是那副铁衣。', '铁衣。它站得比我直。'], [-9, -14.5, 3.4, '一辆车，没有牛。牛比我聪明。', '还是那辆车。'], [25.4, -8.4, 3.4, '车辙。车没动，是我在绕。', '这车今天哪儿也不去。'], [-21, -5, 4, '锅！灶还温着。', '再烤一会儿，就真不走了。'], [-6.6, -11.6, 3.4, '一堆草。看着像三个蹲着的人。', '草堆。你们好。'], [2.4, 17.4, 2.6, '一排枪，都披着雪。', '枪。绕过来了。'], [34, 0, 4, '城门关着。门神脸上也糊了雪。', '城门。走过头了。'],
 ];
@@ -11,7 +12,7 @@ export default async function run(ctx) {
   const desk = w.P('desk_out'), horse = w.P('horse_c'), T = leg === 1 ? [desk.x, desk.z] : leg === 2 ? [horse.x, horse.z] : YUAN, R = leg === 2 ? 2.4 : 2.1;
   if (Math.hypot(me.pos.x - T[0], me.pos.z - T[1]) < R + 3) w.place(me, leg === 1 ? 'door' : leg === 2 ? 'desk_out' : 'horse_c');   // 单独重闯时
   let heat = leg === 1 ? 1 : F.bx_heat ?? 1, t = 0, done, say = 3, near = 0, far = 1e9, stuck = 0, cat = 0, dir = 1, gust = 1, voice = 2.5, vi = 0, flagSaid = 0, mine = [], lost = 0, falls = 0, puff = 0, grip = 1, tired = 0; const seen = new Set(), at0 = {}; const end = new Promise((r) => { done = r; }), life0 = S.prints.u.uLife.value; S.prints.u.uLife.value = 26; S.freeze = 1; S.white = Math.max(S.white, .5); S.whiteTo = 1;
-  player.lock(false); w.follow(); const th = (s, ms = 2600) => { L.say('th', s, { ms, kind: 'think' }).screen = SPOT; say = 3.2; };
+  player.lock(false); w.follow(); const th = (s, ms = 2600) => { thought(L, s, ms, SPOT); say = 3.2; };
   if (leg === 1) { L.tip('三十步。风大，先站住', 4); ctx.hint('去文书帐取墨。风一停，抬头看旗'); } else if (leg === 2) { L.tip('墨在怀里。跑起来，风就往里灌', 4.5); ctx.hint('把墨带回中军帐'); } else { L.tip('他拽着你的袖子。别走太快', 4.5); ctx.hint('领他回中军帐。旗指着那边'); }
   const CALL = leg === 2 ? ['站住！……我说马。', '你冷不冷？……我说马。', '平安。平安。站好。'] : leg === 3 ? WALK(F) : []; const spd = g.speedK, stepOf = { x: me.pos.x, z: me.pos.z };
   const drop = () => { falls++; heat = Math.max(heat, .5); lost = 0; };
