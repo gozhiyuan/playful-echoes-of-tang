@@ -1,7 +1,7 @@
 {"segs":{
 "guren.ch0":{"ok":true,"commit":"f4576d2","walk":"5407f1dfbd","content":"f946803888","secs":23},
 "mengxing.ch0":{"ok":true,"commit":"f4576d2","walk":"582aef5205","content":"f946803888","secs":23},
-"mengxing.ch1":{"ok":true,"commit":"a6587cc","walk":"3c815f5145","content":"fa226b34b1","secs":108,"drift":2},
+"mengxing.ch1":{"ok":true,"commit":"1600523","walk":"bddc0ab8b6","content":"5428619847","secs":109,"drift":2},
 "gongyue.ch0":{"ok":true,"commit":"f4576d2","walk":"41e655361d","content":"f946803888","secs":22},
 "gongyue.ch1":{"ok":true,"commit":"f4576d2","walk":"4b974e3b54","content":"fa226b34b1","secs":122,"drift":1},
 "岔20.ch1":{"ok":true,"commit":"f4576d2","walk":"ac3a7a83e7","content":"fa226b34b1","secs":85},
@@ -26,7 +26,7 @@
 "mengxing.ch2":{"ok":true,"commit":"a6587cc","walk":"e7c22bb464","content":"d87ee8500f","secs":91,"drift":1},
 "mengxing.ch3":{"ok":true,"commit":"a6587cc","walk":"d02f7f57ef","content":"05bede3ef3","secs":76},
 "mengxing.ch4":{"ok":true,"commit":"a6587cc","walk":"188a215db7","content":"e3f12ce75f","secs":134,"drift":2},
-"mengxing.ch4b":{"ok":false,"commit":"a6587cc","walk":"b7a2fd6f72","content":"8cdc19e144","secs":10,"err":"站在 boqin 跟前，提示却是“水缸”"},
+"mengxing.ch4b":{"ok":true,"commit":"9aa041e","walk":"b7a2fd6f72","content":"8cdc19e144","secs":64,"drift":1},
 "岔4.ch4":{"ok":true,"commit":"a6587cc","walk":"e9354761c7","content":"e3f12ce75f","secs":116},
 "岔4.ch4b":{"ok":true,"commit":"a6587cc","walk":"137cc5bf5c","content":"8cdc19e144","secs":52,"drift":1},
 "岔4.ch5":{"ok":true,"commit":"a6587cc","walk":"f9b1d923d9","content":"3de101a448","secs":58},
@@ -78,7 +78,8 @@
 "liubai.ch6":{"ok":true,"commit":"1600523","walk":"2401616de9","content":"7d42ec3fa8","secs":117},
 "liubai.ch6b":{"ok":true,"commit":"1600523","walk":"b3f78a5463","content":"87e6bc0a45","secs":58},
 "liubai.ch7":{"ok":true,"commit":"1600523","walk":"b53c96b558","content":"5614497cd1","secs":75},
-"liubai.ch8":{"ok":true,"commit":"1600523","walk":"f80029d94c","content":"1df720ab13","secs":9}
+"liubai.ch8":{"ok":true,"commit":"1600523","walk":"f80029d94c","content":"1df720ab13","secs":9},
+"mengxing.ch5":{"ok":true,"commit":"9aa041e","walk":"a662df36cf","content":"3de101a448","secs":88}
 },"entries":{
 "路:c0_sign":{"seg":"guren.ch0","commit":"f4576d2","n":[0]},
 "路:c1_cup":{"seg":"gongyue.ch1","commit":"f4576d2","n":[0]},
@@ -180,7 +181,7 @@
 "路:c1_yong_no":{"seg":"guren.ch1","commit":"a6587cc","n":[0]},
 "路:c1_deer":{"seg":"guren.ch1","commit":"a6587cc","n":[0]},
 "路:c1_paid":{"seg":"guren.ch1","commit":"a6587cc","n":[0]},
-"路:c1_pine":{"seg":"mengxing.ch1","commit":"a6587cc","n":[0]},
+"路:c1_pine":{"seg":"mengxing.ch1","commit":"1600523","n":[0]},
 "照应:ch4/flag.told_yong=no":{"seg":"mengxing.ch4","commit":"a6587cc","n":[0]},
 "路:c4_kept":{"seg":"岔4.ch4","commit":"a6587cc","n":[0]},
 "路:tm_sew":{"seg":"岔4.ch4b","commit":"a6587cc","n":[0]},
