@@ -1,14 +1,22 @@
 // 走法：在 lib/sim.mjs 的模拟器上，把一章走成一张明写的清单，再照着清单一步不差地重走。
 // 清单的一步：'去 热点' '揭 年代' ['节点','选项原文'] ['=玩法','结果']。同一张清单，play.cjs 拿去真按键。
 // 找走法时用随机数，验的时候不用：清单和剧本对不上（选项改了字、热点没了）就算没过，不会拿别的凑。
-import { makeSim } from '../lib/sim.mjs'; import { load, rng } from '../lib/load.mjs';
+import fs from 'node:fs'; import { makeSim } from '../lib/sim.mjs'; import { load, rng } from '../lib/load.mjs';
 /** 自己往旗标里写结果、剧本又会去问的玩法 */
 export const PUTS = { yinhe: ['c1_yi', ['water', 'star', 'both']] };
+/** 场景的连通表（geo.cjs 在浏览器里量的）：模拟器没有地形，靠它挡住“隔着断涧说话” */
+const GEO = (() => { try { return JSON.parse(fs.readFileSync(new URL('./geo.json', import.meta.url), 'utf8')); } catch { return {}; } })();
 export async function makeWalker(B) {
   const S = await makeSim(B), { Sim } = S, { expr } = await load('/src/engine/story.js');
   class Walk extends Sim {
     init() { super.init(); this.script = null; this.ev = []; this.seen = new Set(); this.drift = []; if (this.o.meta) this.meta = structuredClone(this.o.meta); return this; }
     see(k) { this.seen.add(k); }
+    // —— 人站在哪儿 ——
+    geo() { const L = GEO[this.state.chapter]; if (!L) return null; const f = this.state.flags; let b = L[0]; for (const v of L) if (Object.entries(v.flags).every(([k, x]) => f[k] === x)) b = v; return b.eras[this.world.era]; }
+    land(at) { if (typeof at === 'string') { const n = at.match(/^\w+/)?.[0]; this.pos = this.moved?.[n] || n; } }
+    entryAt(id) { return (this.chapter.actors || []).find((e) => e.id === id && this.has(e.if))?.at; }
+    canReach(x) { const G = this.geo(), c = G?.comp[this.pos]; if (c === undefined) return true; const m = x.actor && this.stand?.[x.actor] === x.at && this.moved?.[x.actor]; if (m) return G.comp[m] === undefined || G.comp[m] === c; const N = G.near[x.id + '@' + x.at]; return !N?.length || N.includes(c); }
+    spots() { return super.spots().filter((x) => this.canReach(x)); }
     hit(k) { super.hit(k); const c = S.COV.get(this.state.chapter + '|' + k); if (c) this.see(c.kind === 'node' ? `${c.ch}|node|${c.node}` : `${c.ch}|${c.kind}|${c.node}|${c.cond === 'true' ? 'else' : c.cond}${c.kind === 'choice' ? '|' + c.text : ''}`); }
     // —— 照清单：每一步都要对得上 ——
     want(kind) { const L = this.script; return L && this.i < L.length && (kind === 'pick' ? Array.isArray(L[this.i]) && L[this.i][0][0] !== '=' : kind === 'res' ? Array.isArray(L[this.i]) && L[this.i][0][0] === '=' : typeof L[this.i] === 'string') ? L[this.i] : null; }
@@ -19,6 +27,7 @@ export async function makeWalker(B) {
     }
     res(id, L, w) { let r; if (this.script) { const s = this.want('res'); if (!s || s[0] !== '=' + id || !L.includes(s[1])) throw new Error(`清单第 ${this.i} 步 ${JSON.stringify(this.script[this.i])}，剧本这时要 ${id}`); r = s[1]; this.i++; } else r = w ? w() : L[Math.floor(this.R() * L.length)]; this.ev.push(['=' + id, r]); return r; }
     async cmd(c, a, rest) {
+      { const A = a.map((x) => String(x).replace('&', '')); if (c === 'player') this.land(A[0]); else if ((c === 'warp' || c === 'goto' || c === 'move' || c === 'walk') && A[1]) { if (A[0] === 'me' || A[0] === 'player') this.land(A[1]); else { (this.moved ||= {})[A[0]] = A[1].match(/^\w+/)?.[0]; (this.stand ||= {})[A[0]] = this.entryAt(A[0]); } } else if (c === 'jump' || c === 'panel') { const D = this.scrDef(this.state.chapter); this.land(D?.panels?.[A[0]] || A[0]); } }
       const s = this.state; if (c === 'chapter' || c === 'ending') { if (c === 'ending') { this.see('结局:' + a[0]); s.log.push({ t: 'ending', id: a[0] }); if (!s.endings.includes(a[0])) s.endings.push(a[0]); s.flags.done = true; } return super.cmd(c, a, rest); }
       if (c === 'mode') { const id = a[0]; const F = PUTS[id]; const r = this.res(id, F ? F[1] : this.modes(id)); if (F) { s.flags[F[0]] = r; this.result = 'win'; } else this.result = r; return; }
       if (c === 'duel') { this.result = this.res(a[0], ['win', 'lose'], () => this.R() < .6 ? 'win' : 'lose'); return; }
@@ -36,11 +45,11 @@ export async function makeWalker(B) {
       while (left.length) { const stop = n ? '不问了。' : '没什么要问的。', l = [...left.map((q) => ({ text: q.q, noLog: 1 })), { text: stop, noLog: 1 }], k = !this.script && this.o.askAll && this.R() < .8 ? (this.R2 = Math.floor(this.R() * left.length), this.force(l, this.R2)) : this.pick(l); if (k >= left.length) break; const q = left.splice(k, 1)[0]; n++; if (q.if) this.see(`${s.chapter}|ask|${this.node}|${q.if}`); await go(q.node); s.flags[`ask_${id}_${q.id}`] = true; } (s.asked ||= {})[id] = n;
     }
     force(l, k) { this.ev.push([this.node, l[k].text]); this.see(`${this.state.chapter}|opt|${this.node}|${l[k].text}`); return k; }
-    async do(x) { this.ev.push('去 ' + x.id); this.see(`${this.state.chapter}|spot|${x.id}`); if (x.gaze) this.see(`${this.state.chapter}|gaze|${x.gaze}`); this.standing(); await super.do(x); }
+    async do(x) { if (!x.gaze) this.pos = x.actor && this.moved?.[x.actor] || x.at; this.ev.push('去 ' + x.id); this.see(`${this.state.chapter}|spot|${x.id}`); if (x.gaze) this.see(`${this.state.chapter}|gaze|${x.gaze}`); this.standing(); await super.do(x); }
     async peel() { const w = this.world, E = w.eras; w.era = E[(E.indexOf(w.era) + 1) % E.length]; this.ev.push('揭 ' + w.era); const n = this.chapter.onEra?.find?.((x) => (x.era == null || x.era === w.era) && this.has(x.if)); if (n) await this.runner.run(n.node); }
     /** 站在画里时看得见的：人物、道具、热点的条件成立过没有 */
     standing() { for (const [k, c] of this.o.watch?.get(this.state.chapter) || []) if (!this.seen.has(k) && (c.era == null || c.era === this.world.era) && this.has(c.cond)) this.see(k); }
-    async begin(id) { this.state.log.push({ t: 'chapter', id }); this.meta.chs = [...new Set([...(this.meta.chs || []), id])]; }
+    async begin(id) { this.moved = {}; this.pos = B.chapters.find((c) => c.id === id)?.spawn || 'start'; this.state.log.push({ t: 'chapter', id }); this.meta.chs = [...new Set([...(this.meta.chs || []), id])]; }
     /** 随机走一章，记下清单 */
     async free(id) { await this.begin(id); this.ev = []; const n0 = this.state.env; const ch = B.chapters.find((c) => c.id === id); this.state.env = { ...n0, fills: { ...ch.fills } }; let r; try { r = await this.chapterRun(id, this.o.max || 260); } catch (e) { return { stuck: 3, err: e.message }; } this.standing(); return { ...r, script: this.ev }; }
     /** 照清单走一章 */

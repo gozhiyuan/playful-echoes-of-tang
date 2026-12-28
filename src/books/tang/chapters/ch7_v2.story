@@ -1253,12 +1253,10 @@
   -> ch7_zhang_shimen
 @elif flag.ww_friend=='friend' || flag.silence=='mediated'
   -> ch7_zhang_wang
-@elif flag.c6_confess=='no'
+@elif flag.c6_confess=='no' || flag.c6_confess=='yes' && flag.leave_word
   -> ch7_zhang_baidi
-@elif flag.parting=='kept'
-  -> ch7_zhang_shimen
 @else
-  -> ch7_zhang_baidi
+  -> ch7_zhang_shimen
 @end
 
 ## ch7_zhang_shimen
@@ -1322,6 +1320,11 @@
 @else
   李白: 摩诘走了，是吧。你进来三回，看了三回那块墨。
 @end
+@if flag.ww_friend=='guest'
+  李白: 你跟他熟不熟？
+  我: 不熟。他给我倒茶，很客气。
+  李白|laugh: 跟我一样！客气了一辈子！
+@end
 李白: 一座城里住了那些年，一句话没说过。
 李白: 他的诗我都背得。你别往外说。
 @if flag.leave_bamboo=='window'
@@ -1357,17 +1360,6 @@
     李白: ……你这个人，怎么这么听话。
   @end
   李白|smile: 你坐的那些下午，就算我去过了。
-@else
-  @if flag.ww_friend=='guest'
-    李白: 你跟他熟不熟？
-    我: 不熟。他给我倒茶，很客气。
-    李白|laugh: 跟我一样！客气了一辈子！
-  @end
-  李白: 一座城里住了那些年，一句话没说过。
-  李白: 他的诗我都背得。你别往外说。
-@if flag.leave_bamboo=='window'
-  李白: 听说竹子从他佛堂地底下钻出来，他把房顶拆了个洞。……这个人，我是该认得的。
-@end
 @end
 -> ch7_zhang_end
 

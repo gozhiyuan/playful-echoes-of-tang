@@ -7,8 +7,9 @@ export const FACTS = [
   ['庐山把末句说给他', (h, F) => F.told_line === true, null, /最后那一句，是我告诉他的/], ['末句是他自己喊的', (h, F) => F.told_line !== true, null, /最后那一句，他自己喊出来了/],
   ['答应小满明年来', (h, F) => F.c2_promise === 'yes', null, /我说，来。我不知道我凭什么/], ['没有答应小满', (h, F) => F.c2_promise !== 'yes', null, /我说，我不知道。她点点头/],
   ['露台全说了', (h) => h('路:c4_truth'), null, /我都告诉他了。打仗，坐牢，流放/], ['多住一天', (h) => h('路:c4_day'), null, /再待一天吧/],
-  ['扶他去江边', (h) => h('路:r7_river'), null, /我扶他去江边看月亮/], ['守了他一夜', (h) => h('路:r7_bed'), null, /我们没有出门。我守着他/],
-  ['留下', (h) => h('结局:end_liubai'), null, /这一次，我没有回去/], ['回来', (h) => !h('结局:end_liubai') && !h('结局:end_mengxing'), null, /我照旧上班/],
+  ['扶他去江边', (h) => h('路:r7_river'), null, /我扶他去江边看月亮/], ['守了他一夜', (h) => h('路:r7_bed') || h('路:r7_deng') /* 吹了灯也是守着 */, null, /我们没有出门。我守着他/],
+  ['留下', (h) => h('结局:end_liubai'), null, /这一次，我没有回去/], ['回来', (h) => !h('结局:end_liubai'), null, /我照旧上班/],
+  ['跟他说子美过得苦', (h) => h('ch6|choice|ch6_t_dufu||他过得苦，可是每天都在写。'), null, /我说，他过得苦，可是每天都在写/], ['当涂见到小满', (h) => h('ch7|node|ch7_xm_meet'), null, /小满也来了，二十九岁/], ['托他问月亮', (h, F) => !!F.c4_remember, null, /你替我问问月亮吧/],
   ['月下长桌', (h) => h('路:r7_banquet'), /白纸中间有一张长桌，坐满了人/, null],
 ];
 export async function makePerson(X) {
