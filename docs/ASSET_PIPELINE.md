@@ -24,6 +24,8 @@
 
 **不同画质的版本**：同名文件加后缀，`libai_old@hi.glb`（桌面高清）、`libai_old@lo.glb`（手机）。没有就用原样。高清版不要放进 `public/`，放在网页包之外，由桌面外壳提供（见 DESKTOP_ROADMAP）。
 
+同一份立体数据换两个参数就能出三档，十来秒一个：`rig.py … --tris 6000 --tex 512`（@lo，约 370 KB）、默认 15000 面 1024 贴图（约 850 KB）、`--tris 32000 --tex 2048`（@hi，约 1.9 MB，放 `assets-hi/models/`）。
+
 ## 二、换场景和物件
 
 - 场景脚本用 `w.prop('名字', 替身, { pos, yaw, scale })`：有 `models/prop_<名字>.glb` 就用它（底边中心为原点、朝 +z），没有就用代码搭的替身。做法见 `tools/models3d/prop.py`。

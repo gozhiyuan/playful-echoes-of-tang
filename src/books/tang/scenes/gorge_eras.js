@@ -4,6 +4,7 @@ import * as K from '../../../engine/arch.js';
 import { hullGeo, flag } from './gorge.js';
 import { paper } from '../../../engine/card.js';
 import { applyTime, TIMES } from '../../../engine/paint.js';
+import { hasModel } from '../../../engine/actors.js';
 const T7 = "flag.leave_tree=='tree'", TP = "flag.leave_tree=='pier'", W = (p) => `flag.leave_wine=='${p}'`, C = (c) => `flag.leave_word=='${c}'`;
 export function gorgeEras(w, { A, C: beach, hA, hC, TOP, shore }) {
   const { N } = w, T = w.THREE, S = N.sharedMat(), at = (m, x, z, y = null, ry = 0, s = 1) => { m.position.set(x, y ?? hA(x, z), z); m.rotation.y = ry; m.scale.setScalar(s); return m; }, mk = (p, o) => N.mesh(p, S, o);
@@ -24,10 +25,12 @@ export function gorgeEras(w, { A, C: beach, hA, hC, TOP, shore }) {
   // 茶棚：同一座，725 新、759 旧
   const TX = -3.1, TZ = -15.2, ty = hA(TX, TZ) - .02; w.ceils.push({ x: TX, z: TZ, hw: 3, hd: 2.45, y: ty + 1.9 }); const shed = (k, o) => k.put(K.hut({ w: 4.2, d: 2.9, h: 2.25, open: true, seed: 5, ...o }), TX, TZ, 0, { y: ty });
   const kitIn = (g) => new K.Kit({ __proto__: w, add: (...o) => { g.add(...o); return o[0]; } });
+  // 炉子：同一只，两层都在
+  A.add(w.prop('stove', at(mk([N.cyl(.2, .24, .4, { color: '#a8754e', pos: [0, .2, 0], jitter: .4 }, 12), N.ball(.17, { color: '#3b3a3c', pos: [0, .5, 0], scale: [1, .8, 1] }, 2)]), 0, 0, 0), { pos: [-4.5, hA(-4.5, -14.7), -14.7], yaw: .6 })); w.circle(-4.5, -14.7, .3, .7);
   // 石阶：725 棱角利；759 踏面磨凹积水
   // ================= 759 =================
   w.inEra(759, (G) => {
-    const k = kitIn(G); shed(k, { ruin: .22, straw: '#8f7f5e', wood: '#6a5a4a' }); k.put(K.table({ w: 1.1, d: .6, h: .62, color: '#6b4a36' }), .9, -13.2, 80, { y: hA(.9, -13.2) }); k.put(K.stool?.({}) || K.jars(1, 1), 1.9, -12.5, 0, { y: hA(1.9, -12.5) }); k.put(K.jars(3, 4), -5.4, -13.3, 40, { y: hA(-5.4, -13.3) }); k.flush({ halos: false });
+    const k = kitIn(G); shed(k, { ruin: .22, straw: '#8f7f5e', wood: '#6a5a4a' }); k.put(K.table({ w: 1.1, d: .6, h: .62, color: '#6b4a36' }), .9, -13.2, 80, { y: hA(.9, -13.2) }); k.put(K.stool?.({}) || K.jars(1, 1), 1.9, -12.5, 0, { y: hA(1.9, -12.5) }); if (hasModel('prop_jars')) { G.add(w.prop('jars', null, { pos: [-5.5, hA(-5.5, -13.5) - .03, -13.5], yaw: .5 })); w.circle(-5.5, -13.5, .75, .9); } else k.put(K.jars(3, 4), -5.4, -13.3, 40, { y: hA(-5.4, -13.3) }); k.flush({ halos: false });
     // 朽船：只剩龙骨和肋骨
     { const q = [N.tube([[0, .1, -2.9], [0, -.05, -1], [0, -.05, 1], [0, .22, 2.9]], [.09, .13, .12, .07], { color: '#574638' }, 6)]; for (let i = 0; i < 9; i++) { const z = -2.3 + i * .58, b = .95 * Math.pow(1 - Math.pow(Math.abs(z / 3.1), 2.4), .5), h = i === 3 || i === 6 ? .35 : .55 + (i % 3) * .24; for (const s of [-1, 1]) if (!(i === 5 && s > 0)) q.push(N.tube([[0, .02, z], [s * b * .75, .16, z], [s * b, .16 + h * .5, z], [s * b * 1.04, .16 + h, z + .04]], [.055, .06, .05, .03], { color: i % 2 ? '#64523f' : '#4c3e33' }, 5)); } q.push(N.box(.16, .05, 2.1, { color: '#6d5b48', pos: [.78, .32, -.4], rot: [0, .06, .2] })); const m = at(mk(q), 1.4, -26.4, null, 1.1); m.rotation.z = .22; G.add(m); w.circle(1.4, -26.4, 1.1, .8); }
     for (const [x, z, s] of [[-.4, -21.8, .32], [.6, -20.9, .26], [1.9, -20.2, .3], [3.3, -19.6, .24]]) G.add(at(mk(N.rock(3, { top: '#a59c86', mid: '#8f8371', base: '#6f6455' })), x, z, null, x, s));
@@ -39,7 +42,7 @@ export function gorgeEras(w, { A, C: beach, hA, hC, TOP, shore }) {
     { const q = N.tree('leaf', 5, { color: '#a7a24e', h: 5 }), g = new T.Group(); const m = N.mesh(q, N.foliageMat(), { scale: 1.75 }); g.add(m); const rt = []; for (let i = 0; i < 9; i++) { const a = i / 9 * 6.28 + .3, l = 1.7 + (i * 7 % 5) * .28; rt.push(N.tube([[Math.cos(a) * .35, .95, Math.sin(a) * .35], [Math.cos(a) * .75, .34, Math.sin(a) * .75], [Math.cos(a + .2) * l * .8, .1, Math.sin(a + .2) * l * .8], [Math.cos(a + .35) * l * 1.25, -.12, Math.sin(a + .35) * l * 1.25]], [.2, .17, .11, .05], { color: i % 2 ? '#7a6a58' : '#6a5a4a', jitter: .4 }, 6)); } for (let i = 0; i < 6; i++) { const a = i * 1.05; rt.push(N.tube([[Math.cos(a) * .16, 0, Math.sin(a) * .16], [Math.cos(a + .5) * .3, 1.5, Math.sin(a + .5) * .3], [Math.cos(a + 1) * .2, 3.1, Math.sin(a + 1) * .2]], [.24, .2, .12], { color: i % 2 ? '#74634f' : '#857560' }, 6)); } g.add(mk(rt)); g.add(N.puffs({ n: 14, at: [0, 5, 0], spread: [3, 2, 3], size: [.1, .16], rise: -.45, color: '#d9b347', alpha: .95, life: 9, drift: [.25, .1], seed: 8 })); at(g, -5, 10.4, hA(-5, 10.4) - .1); G.add(w.when(T7, g, 759, { x: -5, z: 10.4, r: .85, h: 4 })); }
     G.add(w.when(`${T7} && ${W('tree')}`, at(jar(mk, N), -3.9, 9.6, hA(-3.9, 9.6) - .16, .4, 1), 759));
     G.add(w.when(`flag.leave_tree!='tree' && ${W('tree')}`, at(N.scatter(N.grassGeo('#6fa055', .9), N.foliageMat(), Array.from({ length: 26 }, (_, i) => [Math.cos(i * 2.4) * .16 * Math.sqrt(i), 0, Math.sin(i * 2.4) * .16 * Math.sqrt(i), i, .7])), -3.6, 8.9), 759));
-    G.add(w.when(TP, at(mk([N.cyl(.3, .36, .42, { color: '#6d5844', pos: [0, .2, 0], jitter: .4 }, 12), N.cyl(.27, .27, .02, { color: '#c9a878', pos: [0, .42, 0] }, 12), N.cyl(.13, .13, .025, { color: '#a8855c', pos: [.02, .425, 0] }, 10)]), 9.3, -17.5), 759, { x: 9.3, z: -17.5, r: .34, h: .5 }));
+    G.add(w.when(TP, w.prop('stump', at(mk([N.cyl(.3, .36, .42, { color: '#6d5844', pos: [0, .2, 0], jitter: .4 }, 12), N.cyl(.27, .27, .02, { color: '#c9a878', pos: [0, .42, 0] }, 12), N.cyl(.13, .13, .025, { color: '#a8855c', pos: [.02, .425, 0] }, 10)]), 0, 0, 0), { pos: [9.3, hA(9.3, -17.5) - .02, -17.5] }), 759, { x: 9.3, z: -17.5, r: .34, h: .5 }));
     G.add(w.when('flag.c6_god', at(mk([N.cyl(.11, .06, .08, { color: '#d9d2bf', pos: [0, .05, 0] }, 12), N.ball(.1, { color: '#fbf7ea', pos: [0, .09, 0], scale: [1, .7, 1] }, 2)]), 14.35, -17.75, w.heightAt(14.3, -17.8) + .02), 759));
     G.add(w.when(W('beach'), at(new T.Mesh(new T.CircleGeometry(.42, 5).rotateX(-Math.PI / 2), N.solidMat({})), 3.4, -23.4, hA(3.4, -23.4) + .03), 759));
     for (const c of ['等', '归', '轻']) G.add(w.when(C(c), word(w, c, '#4f6a4e', .75), 759));

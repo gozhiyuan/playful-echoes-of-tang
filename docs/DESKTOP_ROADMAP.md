@@ -22,7 +22,7 @@ globalThis.__EOT_HOST__ = {
 | 存档读写集中到一处，可整份打包搬家（`packAll` / `unpackAll`，设置里“导入存档”认得） | 已做，验证过 |
 | 旧存档升级 | 沿用 `game.migrate`，只加字段不改旧字段 |
 | 导出文件 | 已集中 |
-| 画质四档 `src/platform/tiers.js`，模型可按档换文件 | 已做；高清模型还没有 |
+| 画质四档 `src/platform/tiers.js`，模型可按档换文件 | 已做；`assets-hi/models/` 里有一份高清老李白做样子（不进网页包） |
 | 手柄 `src/platform/pad.js`：标准映射，菜单与小玩法通用 | 已做，用模拟手柄测过；**没有用真手柄试过** |
 | 成就定义 `src/books/tang/achievements.js` | 先写了六条，达成会记下；界面里还不显示 |
 | 离线 | 所有素材随包，不联网也能玩 |
