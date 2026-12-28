@@ -3,6 +3,7 @@
 // 随剧情出现的东西一律 w.when。745 的山居本身在 songshan.js 里（old(...)）。
 import * as A from '../../../engine/arch.js';
 import * as F from './_flora.js';
+import { songshanTouch } from './_songshan_touch.js';
 const D2 = Math.PI / 180, CR = [38.9, -47.2], TB = [4, -.75];   // 有缝的那块石头；席
 export function songshanPoints(w) {
   const p = (n, x, z, d, y) => w.point(n, x, z, d, y);
@@ -114,6 +115,7 @@ export function songshanEras(w, { height, edge, north, base }) {
   });
   // ---------- 李白身上那件羽绒服：穿了二十年，补过 ----------
   coat(w);
+  songshanTouch(w, { height, north, board, TY });
   w.api = { ...w.api, table: { x: TB[0], z: TB[1], y: HY + .06 + .43, w: 3.1, d: 1.6 } };
   // ---------- 机位 ----------
   const s = w.shots, H3 = (x, z, u) => [x, height(x, z) + u, z], sh = (n, a, b, f) => { s[n] = [H3(...a), H3(...b), f]; };
