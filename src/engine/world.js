@@ -33,7 +33,7 @@ export class World {
   heightAt(x, z) { let h = this.hf(x, z); for (const k of this.decks) { const dx = x - k.x, dz = z - k.z, lx = dx * k.c - dz * k.s, lz = dx * k.s + dz * k.c; if (Math.abs(lx) <= k.hw && Math.abs(lz) <= k.hd) { const y = typeof k.y === 'function' ? k.y(lx, lz) : k.y; h = k.force ? y : Math.max(h, y); } } return h; }
   onDeck(x, z) { return this.decks.some((k) => { const dx = x - k.x, dz = z - k.z; return Math.abs(dx * k.c - dz * k.s) <= k.hw && Math.abs(dx * k.s + dz * k.c) <= k.hd; }); }
   blocked(x, z, r = .3) { if (!this.inB(x, z) && !this.onDeck(x, z)) return true; for (const c of this.circles) if ((x - c.x) ** 2 + (z - c.z) ** 2 < (c.r + r) ** 2) return true; for (const b of this.boxes) { const dx = x - b.x, dz = z - b.z; if (Math.abs(dx * b.c - dz * b.s) < b.hw + r && Math.abs(dx * b.s + dz * b.c) < b.hd + r) return true; } return false; }
-  tryMove(p, dx, dz, r = .3) { const h0 = this.heightAt(p.x, p.z), ok = (x, z) => { if (this.blocked(x, z, r)) return false; const st = Math.hypot(x - p.x, z - p.z), h = this.heightAt(x, z); return h - h0 < .5 && h - h0 > -1.0 && (st < .001 || Math.abs(this.heightAt(p.x + (x - p.x) / st * .5, p.z + (z - p.z) / st * .5) - h0) < .75); };
+  tryMove(p, dx, dz, r = .3) { const h0 = this.heightAt(p.x, p.z), ok = (x, z) => { if (this.blocked(x, z, r)) return false; const st = Math.hypot(x - p.x, z - p.z), h = this.heightAt(x, z); return h - h0 < (this.stepUp || .5) && h - h0 > -1.0 && (st < .001 || Math.abs(this.heightAt(p.x + (x - p.x) / st * .5, p.z + (z - p.z) / st * .5) - h0) < (this.stepUp || .5) + .25); };
     if (this.blocked(p.x, p.z, r - .02)) { /* 卡住自救 */ for (let k = 1; k < 30; k++) for (let a = 0; a < 12; a++) { const x = p.x + Math.cos(a * .524) * k * .15, z = p.z + Math.sin(a * .524) * k * .15; if (!this.blocked(x, z, r)) { p.x = x; p.z = z; p.y = this.heightAt(x, z); return true; } } }
     const c = [[dx, dz]]; for (const a of [.5, -.5, 1, -1, 1.35, -1.35]) c.push([(dx * Math.cos(a) - dz * Math.sin(a)) * Math.cos(a), (dx * Math.sin(a) + dz * Math.cos(a)) * Math.cos(a)]); for (const [ax, az] of c) if (ok(p.x + ax, p.z + az)) { p.x += ax; p.z += az; return true; } return false; }
   // ---------- 导航（1m 网格，从目标做距离场） ----------
@@ -44,6 +44,8 @@ export class World {
   // ---------- 角色 ----------
   async spawn(id, model, at, pose = 'idle') { let a = this.actors.get(id); if (a && a.model !== model) { this.remove(id); a = null; } if (!a) { a = new Actor(id, model); this.actors.set(id, a); await a.load(); this.scene.add(a.g); } this.place(a, at); a.setPose(pose); a.g.visible = true; return a; }
   place(a, at) { const p = this.P(at); a.pos.set(p.x, p.y ?? this.heightAt(p.x, p.z), p.z); a.yaw = a.targetYaw = p.yaw || 0; a.path = null; }
+  /** 有年代之分的世界另有判断（eras.js） */
+  here() { return true; }
   remove(id) { const a = this.actors.get(id); if (a) { a.stop(); this.scene.remove(a.g); this.actors.delete(id); } }
   // ---------- 时辰/颜料 ----------
   setTime(t) { this.timeName = t; const p = applyTime(t, { ...(this.def?.times?.[t] || {}), ...(this.times[t] || {}) }); this.isNight = t === 'night'; this.sun.intensity = Math.PI; this.lampT = 0; return p; }

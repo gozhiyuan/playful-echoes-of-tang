@@ -18,7 +18,7 @@ async function carve(o) {
 }
 export class ScrollWorld {
   constructor(app) {
-    this.app = app; this.scroll = true; this.scene = new THREE.Scene(); this.camera = new THREE.PerspectiveCamera(24, 16 / 9, .3, 200); this.THREE = THREE; this.D = 14; this.uTime = { value: 0 }; this.time = 0; this.points = {}; this.actors = new Map(); this.props = new Map(); this.panels = []; this.updaters = []; this.lamps = []; this.circles = []; this.boxes = []; this.decks = []; this.blanks = {}; this.times = {}; this.shake = 0; this.ceils = [];
+    this.app = app; this.scroll = this.v2 = true; this.scene = new THREE.Scene(); this.camera = new THREE.PerspectiveCamera(24, 16 / 9, .3, 200); this.THREE = THREE; this.D = 14; this.uTime = { value: 0 }; this.time = 0; this.points = {}; this.actors = new Map(); this.props = new Map(); this.panels = []; this.updaters = []; this.lamps = []; this.circles = []; this.boxes = []; this.decks = []; this.blanks = {}; this.times = {}; this.shake = 0; this.ceils = [];
     this.cam = { mode: 'follow', tgt: V(0, 0, 0), yaw: 0, pitch: 0, pos: V(0, 2, 14), look: V(0, 2, 0), x: 0, y: 2.4, vh: 6, sx: 0, sy: 2.4, svh: 6, k: 4, fov: 24, lead: 0, gx: 0, gy: 0 }; this.eras = [0]; this.era = 0; this.look_ = {}; this.peel = { k: 0, to: 0, x: .5, y: .5, other: 0 }; this.hf = (x) => this.groundAt(x); this.navDirty = false;
   }
   // ---------- 调色：每个年代一套，时辰再叠一层 ----------

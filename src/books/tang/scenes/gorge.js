@@ -4,15 +4,22 @@
 const D2R = Math.PI / 180;
 import { villagers } from './_folk.js';
 import * as K from '../../../engine/arch.js';
+import { gorgeEras } from './gorge_eras.js';
 export default {
-  id: 'gorge',
+  id: 'gorge', eraNames: { 759: '乾元二年 · 春', 725: '开元十三年 · 春' },
+  eraTimes: { 725: {
+    dawn: { sun: [.6, .62, .4], sunCol: '#fff6de', shade: '#8fa8ae', mist: '#dfe9e0', top: '#7fb0c0', low: '#e9eedb', fog: [90, 620, 4, .32] },
+    morning: { sun: [.6, .62, .4], sunCol: '#fff6de', shade: '#8fa8ae', mist: '#dfe9e0', top: '#7fb0c0', low: '#e9eedb', fog: [90, 620, 4, .32] },
+    dusk: { sun: [.4, .3, .3], sunCol: '#f0e2cc', shade: '#8f9ba4', mist: '#dcdcd4', top: '#9fb0b4', low: '#dfd8c8', fog: [14, 90, 7, .85] } } },
   times: {
     dawn: { sun: [.78, .44, .3], sunCol: '#ffdfc0', shade: '#9a92b0', mist: '#eccfc2', top: '#7f9fc0', low: '#f4bfa2', fog: [90, 620, 4, .35], disc: 0, cloud: .85, ink: '#33242c', paper: '#efe2cc' },
+    morning: { sun: [.7, .55, .4], sunCol: '#fff0d6', shade: '#9698ae', mist: '#ecdccb', top: '#86a9c2', low: '#f3dcc0', fog: [90, 620, 4, .32], disc: 0, cloud: .7, ink: '#2e2628', paper: '#efe2cc' },
+    dusk: { sun: [.4, .3, .3], sunCol: '#f2dcc4', shade: '#92929e', mist: '#ddd2c4', top: '#a3a6ac', low: '#e0d0bc', fog: [14, 90, 7, .85], disc: 0, cloud: .5, ink: '#33282a', paper: '#efe2cc' },
     day: { sun: [.5, .7, .4], fog: [60, 330, 10, .6] },
     night: { sun: [.25, .85, -.4], sunCol: '#8198b8', shade: '#35425c', mist: '#34435c', top: '#0f1729', low: '#2b3a55', fog: [30, 210, 5, .55], stars: 1, moon: 0, cloud: .2 },
   },
   build(w) {
-    const { N } = w, { fbm, smooth, ridge, PIG, lerp } = N, T = w.THREE; w.navR = 112;
+    const { N } = w, { fbm, smooth, ridge, PIG, lerp } = N, T = w.THREE; w.navR = 112; w.ways = [];
     const A = new T.Group(), C = new T.Group(); A.name = 'baidi'; C.name = 'beach'; w.add(A, C);
     const region = () => { const p = w.camera.position; const c = p.x < -52 && p.z > -200, b = p.z < -300; C.visible = c; A.visible = !c && !b; }; w.onUpdate(region);
     w.onUpdate(() => { /* 开场第一帧前镜头未就位，也按目标判断 */ if (w.cam.mode === 'shot' && w.cam.sp && w.cam.sp.x < -52) { C.visible = true; A.visible = false; } });
@@ -20,14 +27,17 @@ export default {
     const TOP = 17, PATH = [[-12, 32, TOP], [-15, 20.5, TOP], [-15, 6.5, 10.6], [-11, 2.2, 10.6], [2.6, -6.2, 4.2], [6.2, -8.6, 4.2], [11, -16.5, 1.0], [12.4, -19, 1.0]];
     const pathAt = (x, z) => { let bd = 1e9, by = 0, bt = 0; for (let i = 0; i < PATH.length - 1; i++) { const [ax, az, ay] = PATH[i], [bx, bz, bY] = PATH[i + 1], dx = bx - ax, dz = bz - az, t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz))), d = Math.hypot(x - ax - dx * t, z - az - dz * t); if (d < bd) { bd = d; by = lerp(ay, bY, t); bt = i; } } return [bd, by, bt]; };
     const bankX = (z) => 9.5 + 2.4 * Math.sin(z * .09) + 1.3 * Math.sin(z * .23 + 1);
-    const hA = (x, z) => { const e = bankX(z) - x, n = fbm(x * .07 + 3, z * .07, 3); let h = -3 + 3.6 * smooth(-3, 1.5, e) + (TOP - .6) * smooth(1.5, 13 + 5 * n, e + (n - .5) * 7) * smooth(-46, -14, z + n * 8) + 5 * smooth(2, 10, e) * smooth(-14, -46, z); h += smooth(22, 44, e) * 8 * ridge(x * .035, z * .035, 3) + (ridge(x * .1, z * .1, 3) - .5) * 1.8 * smooth(3, 7, e); const pl = smooth(18.5, 13.5, Math.hypot((x + 17) * .95, z - 34)); h = lerp(h, TOP - .05, pl); const [d, y] = pathAt(x, z); if (y > .95) h = lerp(h, y - .16, smooth(4.6, 1.9, d)); return h; };
+    const hA0 = (x, z) => { const e = bankX(z) - x, n = fbm(x * .07 + 3, z * .07, 3); let h = -3 + 3.6 * smooth(-3, 1.5, e) + (TOP - .6) * smooth(1.5, 13 + 5 * n, e + (n - .5) * 7) * smooth(-46, -14, z + n * 8) + 5 * smooth(2, 10, e) * smooth(-14, -46, z); h += smooth(22, 44, e) * 8 * ridge(x * .035, z * .035, 3) + (ridge(x * .1, z * .1, 3) - .5) * 1.8 * smooth(3, 7, e); const pl = smooth(18.5, 13.5, Math.hypot((x + 17) * .95, z - 34)); h = lerp(h, TOP - .05, pl); const [d, y] = pathAt(x, z); if (y > .95) h = lerp(h, y - .16, smooth(4.6, 1.9, d)); return h; };
+    // V2：半山、茶棚、江滩三块平地（[x,z,半径,高]），两层年代共用
+    const PADS = w.v2 ? [[-4.6, 9, 5.4, 10.5, 4], [-9.6, 5.1, 2.1, 10.55, 2], [-1.6, -13.6, 5.2, 4.1, 2.6], [2.2, -9.6, 2.2, 4.12, 2], [5.6, -22.6, 6, .8, 3.2]] : [], padAt = (x, z, k = 0) => PADS.find((p) => Math.hypot(x - p[0], z - p[1]) < p[2] + k);
+    const hA = !w.v2 ? hA0 : (x, z) => { let h = hA0(x, z); for (const [a, b, r, y, f] of PADS) { const d = Math.hypot(x - a, z - b); if (d < r + f) h = lerp(h, y, smooth(r + f, r + .2, d)); } return h; };
     // ================= C 夜滩 =================
     const CX = -82, CZ = 0; const shore = (x) => -8.5 + 2.2 * Math.sin((x - CX) * .14) + ((x - CX) * .06) ** 2 * 1.3;
     const hC = (x, z) => { const e = z - shore(x); return -2.6 + 2.75 * smooth(-7, 1.2, e) + e * .035 * smooth(0, 4, e) + smooth(15, 34, e + (fbm(x * .08, z * .08, 3) - .5) * 9) * 42 * (.55 + .6 * ridge(x * .05, z * .05, 3)) + smooth(20, 28, Math.abs(x - CX)) * smooth(-6, 6, e) * 24 + (fbm(x * .5, z * .5, 2) - .5) * .28; };
-    w.hf = (x, z) => (z < -300 ? -6 : x < -52 ? hC(x, z) : hA(x, z));
-    w.bounds((x, z) => { if (x < -52) { const e = z - shore(x); return e > 1.1 && e < 15 && Math.abs(x - CX) < 19; } if (z < -60) return false; const [d, , i] = pathAt(x, z); if (d < (i === 6 ? 2.6 : 1.9)) return true; return Math.hypot((x + 17) * .95, z - 34) < 12.6 && x < -5 && z > 21.5; });
+    w.hf = (x, z) => (z < -300 ? w.riverH?.(x, z) ?? -6 : x < -52 ? hC(x, z) : hA(x, z));
+    w.bounds((x, z) => { if (x < -52) { const e = z - shore(x); return e > 1.1 && e < 15 && Math.abs(x - CX) < 19; } if (z < -60) return false; if (padAt(x, z)) return true; for (const [a, b, c, d, r] of w.ways) { const dx = c - a, dz = d - b, t = Math.max(0, Math.min(1, ((x - a) * dx + (z - b) * dz) / (dx * dx + dz * dz))); if (Math.hypot(x - a - dx * t, z - b - dz * t) < r) return true; } const [d, , i] = pathAt(x, z); if (d < (i === 6 ? 2.6 : 1.9)) return true; return Math.hypot((x + 17) * .95, z - 34) < 12.6 && x < -5 && z > 21.5; });
     const dirt = (n) => N.mixc('#c9ab7f', '#a98f6b', n);
-    { const m = N.terrain({ size: 130, seg: 150, height: hA, cx: -10, cz: 5, color: (x, z, h, sl) => { const n = fbm(x * .09 + 9, z * .09, 3); let c = N.mixc('#8fae86', '#b9b583', n * 1.2); c.lerp(dirt(n), smooth(.12, .42, sl)); c.lerp(N.mixc('#b5a184', '#8c8074', n), smooth(.4, .75, sl)); const [d] = pathAt(x, z); c.lerp(N.mixc('#cdb68c', '#b79f78', n), smooth(3, 1.2, d) * .8); if (Math.hypot((x + 17) * .95, z - 34) < 14) c.lerp(N.mixc('#cdb78e', '#b9a27a', n), .75); if (h < 1.4) c.lerp(new T.Color('#a8977b'), .7); return '#' + c.getHexString(); }, mat: N.solidMat({ strata: .5, wash: 1.2, line: .5 }) }); m.castShadow = true; A.add(m); }
+    { const m = N.terrain({ size: 130, seg: 150, height: hA, cx: -10, cz: 5, color: (x, z, h, sl) => { const n = fbm(x * .09 + 9, z * .09, 3); let c = N.mixc('#8fae86', '#b9b583', n * 1.2); c.lerp(dirt(n), smooth(.12, .42, sl)); c.lerp(N.mixc('#b5a184', '#8c8074', n), smooth(.4, .75, sl)); const [d] = pathAt(x, z); c.lerp(N.mixc('#cdb68c', '#b79f78', n), smooth(3, 1.2, d) * .8); { const q = padAt(x, z, 1); if (q) c.lerp(N.mixc(q === PADS[4] ? '#cfc3a6' : '#cdb68c', q[3] > 10 ? '#a8b07e' : '#b79f78', n), .75 * smooth(q[2] + 1, q[2] - 1.5, Math.hypot(x - q[0], z - q[1]))); } if (Math.hypot((x + 17) * .95, z - 34) < 14) c.lerp(N.mixc('#cdb78e', '#b9a27a', n), .75); if (h < 1.4) c.lerp(new T.Color('#a8977b'), .7); return '#' + c.getHexString(); }, mat: N.solidMat({ strata: .5, wash: 1.2, line: .5 }) }); m.castShadow = true; A.add(m); }
     A.add(N.water({ w: 260, d: 420, x: 78, z: -110, y: 0, seg: 70, flow: [0, -2.2], depth: (x, z) => (x < 60 && z > -60 ? -hA(x, z) : 6), deep: '#6d8f92', shallow: '#d9c7ad', foam: '#fff3e2' }));
     // 夔门：两壁相对
     const cl = (g, x, z, h, r, seed, o = {}) => { const m = N.mesh(cliffGeo(N, T, { h, r, seed, ...o }), N.solidMat({ strata: .55, wash: 1.1 }), { pos: [x, -5, z], cast: false }); g.add(m); return m; };
@@ -60,7 +70,7 @@ export default {
     for (const [x, z, c] of [[-11.6, 21, '#b9412e'], [-18.4, 21, '#3d6a7c'], [-4.2, 37.2, '#c99a3e']]) flag(w, A, x, TOP + .6, z, c);
     kit.flush({ halos: false });
     // 植被
-    const pines = [1, 4].map((s) => N.tree('pine', s, { color: s > 1 ? '#5b7a5c' : '#466f5e' })), leaf = N.tree('leaf', 2, { color: '#9bae72' }), blo = N.tree('blossom', 3, { color: '#f0b9ad' }); const free = (x, z) => pathAt(x, z)[0] > 3.4 && Math.hypot((x + 17) * .95, z - 34) > 15.5; const sc = (geo, n, seed, R, f, o, mat = N.foliageMat()) => { const pl = w.places(n, seed, R, f, o); A.add(N.scatter(geo, mat, pl)); return pl; };
+    const pines = [1, 4].map((s) => N.tree('pine', s, { color: s > 1 ? '#5b7a5c' : '#466f5e' })), leaf = N.tree('leaf', 2, { color: '#9bae72' }), blo = N.tree('blossom', 3, { color: '#f0b9ad' }); const free = (x, z) => !padAt(x, z, 1.4) && pathAt(x, z)[0] > 3.4 && Math.hypot((x + 17) * .95, z - 34) > 15.5; const sc = (geo, n, seed, R, f, o, mat = N.foliageMat()) => { const pl = w.places(n, seed, R, f, o); A.add(N.scatter(geo, mat, pl)); return pl; };
     const inA = (x, z) => x > -44 && hA(x, z) > .8 && (x < -20 || z < 4 ? hA(x, z) < 12 || x < -26 : hA(x, z) < 7); pines.forEach((g, i) => sc(g, 20, 31 + i, 46, (x, z) => (inA(x, z) && free(x, z) ? .5 : 0), { s: [.55, 1.05], gap: 3.6, keep: 4 })); sc(leaf, 14, 41, 40, (x, z) => (inA(x, z) && free(x, z) ? .4 : 0), { s: [.55, .9], gap: 4, keep: 4 });
     for (const [x, z, s, r] of [[-22, 27.6, .95, 1], [-6.6, 41.6, .85, 2], [-19, 11, .8, 0], [-1, 1.2, .75, 3]]) { const m = N.mesh(blo, N.foliageMat(), { pos: [x, hA(x, z) - .1, z], scale: s, rotY: r }); A.add(m); w.circle(x, z, .35, 4); }
     const rk = [1, 2].map((s) => N.rock(s, { top: '#b9b48c', mid: '#b59d80', base: '#8c7560' })); rk.forEach((g, i) => { const pl = sc(g, 26, 51 + i, 44, (x, z) => { const e = bankX(z) - x; return x > -44 && pathAt(x, z)[0] > 3 && (Math.abs(e) < 2.5 ? .9 : free(x, z) ? .08 : 0); }, { s: [.4, 1.7], sink: .2, gap: 1.6 }, N.rockMat()); });
@@ -68,7 +78,7 @@ export default {
     const cp = N.mesh(N.tree('pine', 9, { h: 6.5, layers: 8, color: '#3f6957' }), N.foliageMat(), { pos: [-7.4, hA(-7.4, 16.5) - .2, 16.5], scale: .85 }); cp.rotation.z = -.3; A.add(cp);
     // 靠码头的船
     const boat = makeBoat(w); const moor = { x: 21.3, z: -23.4, yaw: 172 * D2R }; boat.position.set(moor.x, .05, moor.z); boat.rotation.set(0, moor.yaw, 0); A.add(boat); w.onUpdate((t) => { if (boat.parent === A) { boat.position.y = .05 + .05 * Math.sin(t * 1.1); boat.rotation.z = .025 * Math.sin(t * .8); } });
-    { const b2 = N.mesh(N.merge([hullGeo(N, T, 5.2, 1.15), N.box(.9, .05, .3, { color: '#7c5a40', pos: [0, .3, 0] })]), N.sharedMat(), { pos: [8.2, .55, -24], rotY: .7 }); b2.rotation.z = .35; A.add(b2); }
+    if (!w.v2) { const b2 = N.mesh(N.merge([hullGeo(N, T, 5.2, 1.15), N.box(.9, .05, .3, { color: '#7c5a40', pos: [0, .3, 0] })]), N.sharedMat(), { pos: [8.2, .55, -24], rotY: .7 }); b2.rotation.z = .35; A.add(b2); }
     // ================= C 夜泊 =================
     { const m = N.terrain({ size: 96, seg: 110, height: hC, cx: CX, cz: 8, color: (x, z, h, sl) => { const n = fbm(x * .3 + 9, z * .3, 3); let c = N.mixc('#a59c8b', '#857f77', n); c.lerp(N.mixc('#6f7a6c', '#8c8472', n), smooth(.15, .5, sl)); if (z - shore(x) < 1.6) c.lerp(new T.Color('#5f6468'), .6); return '#' + c.getHexString(); }, mat: N.solidMat({ strata: .5, wash: 1.3, line: .4 }) }); C.add(m); }
     C.add(N.water({ w: 200, d: 130, x: CX, z: -66, y: 0, seg: 70, flow: [1.5, 0], depth: (x, z) => -hC(x, z), deep: '#2f4a5c', shallow: '#5a7078', foam: '#b9c6cc', lines: .7 }));
@@ -93,7 +103,7 @@ export default {
     const board = (g) => { crewOn = [[g.pl, 'player', 0], [g.actor('libai'), 'libai', 0], [g.actor('boatman'), 'boatman', .35]].filter((c) => c[0]); for (const [x] of crewOn) x.scripted = true; seatAll(); };
     const shove = (g, m = 14, ms = 5200) => { if (!crewOn) board(g); if (g.fast) return; const z0 = boat.position.z, x0 = boat.position.x, sn = Math.sin(boat.rotation.y), cs = Math.cos(boat.rotation.y); return g.stage.tween(+ms, (k) => { const e = k * k * (1.6 - .6 * k); boat.position.x = x0 + sn * m * e; boat.position.z = z0 + cs * m * e; if (boat.userData.oar) boat.userData.oar.rotation.y = Math.sin(k * 14) * .3; seatAll(); }); };
     const ashore = () => { if (!crewOn) return; for (const [x] of crewOn) x.fly = false; crewOn = null; boat.position.x = moor.x; boat.position.z = moor.z; };
-    w.api = { boat, moor, vessel: { obj: boat, home: [moor.x, moor.z, moor.yaw], seat: boat.userData.seat, oar: boat.userData.oar }, A, C, board, shove, ashore,  }; villagers(w, 'gorge');
+    w.api = { boat, moor, vessel: { obj: boat, home: [moor.x, moor.z, moor.yaw], seat: boat.userData.seat, oar: boat.userData.oar }, A, C, board, shove, ashore,  }; if (w.v2) gorgeEras(w, { A, C, hA, hC, TOP, PADS, shore }); else villagers(w, 'gorge');
     w.amb = [{ id: 'river', at: [24, 0, -20], r: 60 }, { id: 'wind', at: [-14, 20, 32], r: 34 }, { id: 'fire', at: [FX, fy, FZ], r: 12 }, { id: 'river', at: [CX, 0, -16], r: 40 }];
   },
 };

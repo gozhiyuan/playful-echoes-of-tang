@@ -9,7 +9,7 @@ const SEC = [
   { id: 'xiling', name: '西陵峡', sub: '滩多水急', from: S2, to: FIN },
   { id: 'out', name: '出峡', sub: '江陵在望', from: FIN, to: 9999 }];
 // 三峡的光：朝霞赭红 → 深碧云雾 → 午前青金 → 出峡大开
-const LIGHT = [
+export const LIGHT = [
   [0, { sun: [.8, .5, .35], sunCol: '#ffdcb8', shade: '#8c84a4', mist: '#ecc7b4', top: '#8aa6c4', low: '#f6c09e', fog: [70, 330, 4, .35], deep: '#5f7f80', shal: '#c5b59a', foam: '#fff1df' }],
   [360, { sun: [.8, .55, .35], sunCol: '#ffe2c0', shade: '#8a88a2', mist: '#e6cdbc', top: '#8fabc2', low: '#eec8ac', fog: [70, 330, 4, .35], deep: '#5b8084', shal: '#bdb79e', foam: '#fff3e4' }],
   [520, { sun: [-.5, .7, .4], sunCol: '#e9f0e4', shade: '#6f8e98', mist: '#c3d5d2', top: '#86a9b0', low: '#cfdcd2', fog: [36, 230, 7, .6], deep: '#2f6c6b', shal: '#8fb8a4', foam: '#f3faf2' }],
@@ -115,7 +115,7 @@ function makeHud(root) {
     update(S) { const p = Math.round(Math.min(1, S.s / FIN) * 400) / 4; if (p !== pct) { pct = p; $('.p u').style.width = p + '%'; $('.p em').style.left = p + '%'; } const m = Math.round((S.high > 0 ? S.high / 7.5 : S.mood) * 100); if (m !== md) { md = m; $('.m i').style.width = m + '%'; } $('.l').style.opacity = Math.min(.85, S.boost * .5 + Math.max(0, S.v - 15) * .05); }, close() { el.style.transition = 'opacity .8s'; el.style.opacity = 0; setTimeout(() => el.remove(), 900); } };
 }
 // ───────────────────────── 河 ─────────────────────────
-function river(w) {
+export function river(w) {
   if (w._river) { w._river.reset(); return w._river; }
   const { N } = w, T = w.THREE, { lerp, smooth, fbm, mulberry } = N, G = w.G, root = new T.Group(); root.name = 'river'; w.add(root); const r = mulberry(20), n = LEN + 80;
   // ---- 河道 ----

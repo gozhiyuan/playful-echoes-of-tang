@@ -9,7 +9,7 @@ export function install(UI) {
   P.peelBtn = function (on, names) {
     if (!this.peelEl) {
       const e = this.peelEl = btn('peel', [h('i.pc'), h('b', { text: '揭' }), h('kbd', { text: 'F' })], null, { 'aria-label': '按住：揭开这一层' }); this.hudEl.append(e); const g = () => this.game; let t0 = 0, raf = 0;
-      const ok = () => { const G = g(); return G?.playing && G.world?.scroll && !G.runner.busy && !G.modeOn && !G.gazing && !G.locks && !G.paused && e.classList.contains('in') && !this.modals.length; };
+      const ok = () => { const G = g(); return G?.playing && G.world?.v2 && !G.runner.busy && !G.modeOn && !G.gazing && !G.locks && !G.paused && e.classList.contains('in') && !this.modals.length; };
       const stop = () => { if (!t0) return; t0 = 0; cancelAnimationFrame(raf); e.style.setProperty('--k', 0); e.classList.remove('hold'); g()?.world?.peelTo?.(0); this._pl2?.(); this._pl2 = null; };
       const step = () => { if (!t0) return; const G = g(), k = Math.min(1, (performance.now() - t0) / 900); e.style.setProperty('--k', k); if (!ok() && !this._held) return stop(); G.world.peekTo(.05 + k * .26); if (k >= 1) { t0 = 0; e.classList.remove('hold'); e.style.setProperty('--k', 0); this._pl2 = null; G.world.peel.want = null; commit(G); return; } raf = requestAnimationFrame(step); };
       const commit = async (G) => { const w = G.world, to = w.other(), back = to === w.eras[0]; G.locks++; e.classList.add('busy'); G.audio.sfx(back ? 'peel_back' : 'peel'); await w.lift(to, 1100); await G.sync(); G.locks--; e.classList.remove('busy'); const n = G.chapter.onEra?.find?.((x) => (x.era == null || x.era === to) && G.has(x.if)); if (n) G.start(n.node); else G.save(); };
@@ -26,6 +26,6 @@ export function install(UI) {
   // ---------- 他会记得 ----------
   P.memo = function (who, m) { const e = h('div.memo', { role: 'status' }, h('i'), h('span', { text: `${who}会记得` }), m.short && h('em', { text: m.short })); this.unlockEl.append(e); enter(e); setTimeout(() => leave(e, 900), 3600); return true; };
   // ---------- 大像：长卷章节用插画，没有就退回 V1 的 ----------
-  const url = P.portraitPath; P.portraitPath = function (id, expr) { return this.game?.world?.scroll ? `art/face/${id}_${expr || 'normal'}.webp` : url.call(this, id, expr); };
-  const pt = P.portrait; P.portrait = function (id, expr) { const s = !!this.game?.world?.scroll; if (s !== this._ps) { this._ps = s; this.pf.clear(); } return pt.call(this, id, expr); };
+  const url = P.portraitPath; P.portraitPath = function (id, expr) { return this.game?.world?.v2 ? `art/face/${id}_${expr || 'normal'}.webp` : url.call(this, id, expr); };
+  const pt = P.portrait; P.portrait = function (id, expr) { const s = !!this.game?.world?.v2; if (s !== this._ps) { this._ps = s; this.pf.clear(); } return pt.call(this, id, expr); };
 }

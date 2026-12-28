@@ -68,7 +68,7 @@
 const F = '!flag.c6_boarded';
 export default {
   id: 'ch6', no: '第六章', title: '轻舟', sub: '乾元二年 · 春 · 白帝城',
-  scroll: 'baidi', scene: 'gorge', variant: null, spawn: 'start', time: 'dawn', weather: 'none', music: 'gorge', battery: 4,
+  scroll: 'baidi', scene: 'gorge', world: '3d', variant: null, spawn: 'start', time: 'dawn', weather: 'none', music: 'gorge', battery: 4,
   start: 'ch6_start', paint: 'full', hours: 3, cover: 'cg/f6_dawn',
   actors: [
     { id: 'libai', name: '李白', model: 'libai_old', at: 'night_b', pose: 'sit', if: 'flag.c6_night', talk: 'ch6_libai', wander: 0 },
@@ -107,7 +107,7 @@ export default {
     { id: 'y_beach', at: 'beach', r: 3, era: 725, label: '新船', node: 'ch6_y_beach' },
   ],
   gazes: [
-    { image: 'caiyun', at: 'gate_sky', y: 4, r: 1, era: 759, if: F, range: 14, node: 'ch6_got_caiyun' },
+    { image: 'caiyun', at: 'gate_sky', y: 4, r: 1, era: 759, if: F, range: 20, node: 'ch6_got_caiyun' },
   ],
   // 每次落回 759，如果刚在旧层留了东西，先看一眼它老成了什么样
   onEra: [{ era: 759, if: 'flag.c6_fresh', node: 'ch6_see' }],

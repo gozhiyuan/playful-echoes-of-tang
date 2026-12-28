@@ -17,6 +17,9 @@ const fetchGLB = (id) => { if (!cache.has(id)) cache.set(id, loadBytes(base0(id)
 export function evict(keep) { const K = new Set(['anims_human', ...keep.map(real)]); for (const [id, p] of [...cache]) if (!K.has(id)) { cache.delete(id); p.then((g) => g?.scene.traverse((o) => { if (!o.isMesh) return; o.geometry.dispose(); const m = o.material; if (m.map) { m.map.dispose(); m.map.source?.data?.close?.(); } m.dispose(); o.skeleton?.dispose(); })); } }
 export const preload = (ids, tick) => { const L = [...new Set(ids.map(real))]; let n = 0; return Promise.all(L.map((id) => fetchGLB(id).then((g) => { tick?.(++n / L.length); return g; }))); };
 export async function loadModel(id0) { const id = real(id0), g = await fetchGLB(id); if (g) { const root = skClone(g.scene); return { root, clips: g.animations, face: Face.of(root) }; } const m = new THREE.Mesh(new THREE.CapsuleGeometry(.25, id === 'cat' ? .1 : 1.1), paintMat({ color: '#b98' })); m.position.y = .8; m.castShadow = true; const r = new THREE.Group(); r.add(m); return { root: r, clips: [], missing: true }; }
+/** 有没有这个模型文件（清单在构建时由 models/ 目录生成） */
+const MODELS = new Set(__MODELS__);
+export const hasModel = (id) => MODELS.has(id);
 export async function loadProp(id) { const g = await fetchGLB('prop_' + id); return g ? g.scene.clone() : new THREE.Group(); }
 // 一次性动作（其余循环）。模型动作集缺某个动作时按 FALL 找最近的替身
 const LOOP1 = new Set(['bow', 'reach', 'pickup', 'give', 'take', 'throw', 'hug', 'pat', 'shake', 'nod', 'wave', 'toast', 'stumble', 'startle', 'cough', 'wipe', 'scold', 'beckon', 'draw', 'knock', 'push', 'dust', 'standup', 'sitdown', 'fall', 'bow_deep']);
