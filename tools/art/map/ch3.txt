@@ -1,0 +1,27 @@
+# 空山（辋川）。源图 方式 去处 名字… 选项
+c3_ww_a sheet char/wangwei idle,talk,back,walk1 --m 1.74
+c3_ww_b sheet char/wangwei sit,sit_talk,play,sit_read --m 1.15
+c3_pd sheet char/peidi idle,talk,crouch,read --m 1.72
+c3_wood sheet char/woodcutter idle,talk,laugh --cols 3 --m 1.7
+c3_monk sheet char/monk_boy idle,talk,laugh --cols 3 --m 1.45
+c3_cui sheet char/cui sit,hold,walk1 --cols 3 --m 1.5
+c3_lu sheet char/deer idle,crouch,walk1 --cols 3 --m 1.35
+c3_f_ww face face wangwei_normal,wangwei_smile,wangwei_serious --cols 3
+c3_f_pd face face peidi_normal,peidi_laugh,peidi_surprise --cols 3
+c3_f_mix face face woodcutter_normal,monk_boy_normal,cui_normal --cols 3
+wangchuan_valley scene wangchuan/valley_744
+wangchuan_valley_758 scene wangchuan/valley_758
+wangchuan_zhuli scene wangchuan/zhuli_744
+wangchuan_zhuli_758 scene wangchuan/zhuli_758
+wangchuan_luzhai scene wangchuan/luzhai_744
+wangchuan_luzhai_758 scene wangchuan/luzhai_758
+wangchuan_moss scene wangchuan/moss_744
+wangchuan_moss_758 scene wangchuan/moss_758
+c3_cup cg cg/c3_cup
+c3_deer cg cg/c3_deer
+c3_moss cg cg/c3_moss
+c3_zhuli cg cg/c3_zhuli
+c3_seat cg cg/c3_seat
+c3_p1 things wangchuan p_cups,p_rhizome,p_shoots,p_hoof --h 420
+c3_p2 things wangchuan p_bamboo,p_gate,p_arch,p_treewall --h 900
+c3_p3 things wangchuan p_stone_744,p_stone_friend,p_stone_guest,p_grave --h 420

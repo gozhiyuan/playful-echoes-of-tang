@@ -1,0 +1,33 @@
+# 源图 方式 去处 名字… 选项（格式见 map/ch6.txt）
+c1_ly_a sheet char/libai_young idle,talk,laugh,point --m 1.78
+c1_ly_b sheet char/libai_young walk1,walk2,sit,back --m 1.78
+c1_ly_c sheet char/libai_young drink,sit_talk,sad,hold --m 1.78
+c1_lo sheet char/libai_old back,bow,scold,sit_drink --m 1.78
+c1_granny sheet char/granny idle,talk,hold,point --m 1.52
+c1_wood sheet char/woodcutter idle,talk,point --cols 3 --m 1.75
+c1_zong sheet char/zongshi idle,talk,hold,crouch --m 1.62
+c1_envoy_wei sheet char/envoy idle,talk,-,- --m 1.74
+c1_envoy_wei sheet char/weizichun -,-,idle,talk --m 1.74
+c1_groom_horse sheet char/groom idle,talk,- --cols 3 --m 1.75
+c1_groom_horse sheet char/horse7 -,-,idle --cols 3 --m 1.75
+c1_ly_f1 face face libai_young_normal,libai_young_smile,libai_young_laugh --cols 3
+c1_ly_f2 face face libai_young_sad,libai_young_surprise,libai_young_serious --cols 3
+c1_granny_f face face granny_normal,granny_smile,granny_sad --cols 3
+c1_zong_f face face zongshi_normal,zongshi_smile,zongshi_sad --cols 3
+c1_wei_f face face weizichun_normal,weizichun_serious,weizichun_sad --cols 3
+lushan_tea_725 scene lushan/tea_725
+lushan_tea_725_756 scene lushan/tea_756
+lushan_gully_725 scene lushan/gully_725
+lushan_gully_725_756 scene lushan/gully_756
+lushan_pool_725 scene lushan/pool_725
+lushan_pool_725_756 scene lushan/pool_756
+lushan_ledge_725 scene lushan/ledge_725
+c1_two cg cg/c1_two
+c1_wall cg cg/c1_wall
+c1_third cg cg/c1_third
+c1_yinhe cg cg/c1_yinhe
+c1_jacket cg cg/c1_jacket
+c1_o1 things item bowl,gourd,shoe,jiuzhan --h 420
+c1_o2 things lushan p_iou,p_jugs,p_sapling,p_broom --h 560
+c1_o3 things lushan p_shoehung,p_shoenest,p_woodpile,p_shoes_hearth --h 480
+c1_pine31 cut lushan/p_pine31 --h 1400

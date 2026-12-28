@@ -31,7 +31,7 @@ faces('face','by_f',BY,['cocky, calm','grinning widely','embarrassed and worried
 faces('face','tl_f',"the tea-stall keeper",['calm, direct gaze','the smallest hint of a smile','looking down, sad, lost in thought'],2,['out/tl.png'])
 faces('face','tg_f',"the tea-stall girl",['curious','laughing','surprised, mouth open'],2,['out/tg.png'])
 # ---------- 景 ----------
-OLD="Spring dawn, rose and apricot clouds, warm golden light, everything a little faded and weathered like an old painting."
+OLD="Early spring dawn, bamboo, pines and bare-branched trees with first green leaves, no pink blossom; rose and apricot clouds, warm golden light, everything a little faded and weathered like an old painting."
 NEW="The same place, exactly the same viewpoint and the same composition, thirty-four years earlier on a clear spring morning: fresh vivid azurite and malachite greens, cool clean light, "
 SC={
 'pier':(PATH+"A river landing at the foot of the cliffs in the Three Gorges of the Yangtze: at the left a pebble beach with the rotten ribs of a wrecked wooden boat half buried in the sand and a row of mooring stones; in the middle and right an old timber pier of worn grey planks along the water; behind it the wide pale jade river with mist, towering cliffs on the far bank. No boats on the water.","a brand new upturned wooden boat and a fishing net on the beach instead of the wreck, the pier planks new pale timber."),

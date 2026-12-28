@@ -1,14 +1,5 @@
 """空山章（辋川）出图。python ch3.py [组名…] > jobs.json。744 是默认层，先出；758 用 744 作参照。
-切图对应（post.py sheet … 名1,名2；- 表示不要）：
-  c3_ww_a → char/wangwei  idle,talk,back,walk1      c3_ww_b → char/wangwei  sit,sit_talk,play,read
-  c3_pd   → char/peidi    idle,talk,crouch,read     c3_wood → char/woodcutter idle,talk,laugh（一行三格）
-  c3_monk → char/monk_boy idle,talk,laugh           c3_cui  → char/cui      sit,give,walk1
-  c3_lu   → char/deer     idle,crouch,walk1         （crouch＝低头吃草）
-  c3_f_ww → face/wangwei  normal,smile,serious      c3_f_pd → face/peidi    normal,laugh,surprise
-  c3_f_mix → face/woodcutter_normal, face/monk_boy_normal, face/cui_normal
-  c3_p1 → wangchuan/ p_cups,p_rhizome,p_shoots,p_hoof       c3_p2 → wangchuan/ p_bamboo,p_gate,p_arch,p_treewall
-  c3_p3 → wangchuan/ p_stone_744,p_stone_friend,p_stone_guest,p_grave
-王维的 smile 缺省也给 laugh 用；sad 用 serious；surprise 用 normal。"""
+每张图切成什么、放哪儿，见 map/ch3.txt。"""
 from sheets import *
 WW="the poet Wang Wei aged forty-four: slender and upright, long oval pale face, high smooth forehead, thin straight brows, quiet half-lowered eyes with long lids, a narrow nose, a small closed mouth, thin neat black moustache and a small pointed black beard; black hair in a small tidy topknot under a soft black gauze cap; wearing a plain undyed pale grey-green hemp robe with a straight crossed collar and long narrow sleeves, a dark cord belt, a string of small dark wooden prayer beads around his left wrist, straw sandals"
 PD="the young poet Pei Di aged twenty-eight: slight and quick, round open face, thick eyebrows that rise when he speaks, bright eager eyes, wide mouth, almost beardless with a wisp of black moustache; black hair in a topknot that is coming loose with a dry leaf stuck in it; wearing a tea-brown round-collar robe tucked up into his belt, wet mud up to his knees, cloth leggings, one shoe missing"

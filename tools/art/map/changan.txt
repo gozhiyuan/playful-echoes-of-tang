@@ -1,0 +1,59 @@
+# 长安（ch2、ch5）。源图 方式 去处 名字… 选项（说明见 ch6.txt）
+ca_lb sheet char/libai_mid sit,sit_talk,drink,point --m 1.86
+ca_hz sheet char/hezhizhang idle,talk,laugh,hold --m 1.62
+ca_hu sheet char/huji idle,talk,laugh,hold --m 1.7
+ca_xc sheet char/xiaoman_child idle,talk,write,lie --m 1.3
+ca_xa sheet char/xiaoman_adult -,hold,sit,sad --m 1.6
+ca_dy sheet char/dufu idle,talk,bow,read --m 1.7
+ca_do sheet char/dufu_old idle,talk,walk1,crouch --m 1.66
+ca_do2 sheet char/dufu_old sit,sit_talk,warm,pin --m .95
+ca_mix1 sheet char/chaoheng idle,talk,-,- --m 1.72
+ca_mix1 sheet char/soldier_rebel -,-,idle,talk --m 2.2
+ca_mix2 sheet char/villager_m idle,talk,-,- --m 1.7
+ca_mix2 sheet char/laoru -,-,idle,talk --m 1.68
+ca_kids sheet char/child sit,sit_talk,-,- --m 1.2
+ca_kids sheet char/ajiu -,-,sit,idle --m 1.12
+ca_hz_f face face hezhizhang_normal,hezhizhang_laugh,hezhizhang_sad --cols 3
+ca_hu_f face face huji_normal,huji_smile,huji_sad --cols 3
+ca_xc_f face face xiaoman_child_normal,xiaoman_child_laugh,xiaoman_child_sad --cols 3
+ca_dy_f face face dufu_normal,dufu_smile,dufu_surprise --cols 3
+ca_do_f face face dufu_old_normal,dufu_old_smile,dufu_old_serious --cols 3
+ca_mix_f face face chaoheng_normal,soldier_rebel_normal,villager_m_normal,laoru_normal --cols 4
+changan_gate scene changan/gate_743
+changan_gate_757 scene changan/gate_757
+changan_market scene changan/market_743
+changan_market_757 scene changan/market_757
+changan_tavern scene changan/tavern_743
+changan_tavern_757 scene changan/tavern_757
+changan_inn scene changan/inn_743
+changan_inn_757 scene changan/inn_757
+changan_temple scene changan/temple_743
+changan_temple_757 scene changan/temple_757
+changan_garden scene changan/garden_743
+changan_garden_757 scene changan/garden_757
+changan_cellar scene changan/cellar_743
+changan_cellar_757 scene changan/cellar_757
+c2_lamps cg cg/c2_lamps
+c2_word cg cg/c2_word
+c2_ruin cg cg/c2_ruin
+c2_turtle cg cg/c2_turtle
+c2_dufu cg cg/c2_dufu
+c2_wall cg cg/c2_wall
+c2_three cg cg/c2_three
+c2_bye cg cg/c2_bye
+c5_street cg cg/c5_street
+c5_knife cg cg/c5_knife
+c5_wait cg cg/c5_wait
+c5_read cg cg/c5_read
+c5_burn cg cg/c5_burn
+c5_spring cg cg/c5_spring
+c5_pin cg cg/c5_pin
+c5_gate cg cg/c5_gate
+ca_p1 things changan p_lampole,p_ringpole,p_slab,p_mound --h 900
+ca_p2 things changan p_boxes,p_ash,p_fire --cols 3 --h 420
+ca_p3 things changan f_lanterns,f_grass --cols 2 --h 800
+ca_i1 things changan i_lamp,i_gourd,i_turtle,i_cake --h 320
+ca_i2 things changan i_bag,i_pin,i_whistle,i_charcoal --h 320
+ca_i3 things changan i_timber,i_hook --cols 2 --h 320
+ca_kids_g cut changan/p_kids --h 560
+ca_crowd cut changan/p_crowd --h 640
