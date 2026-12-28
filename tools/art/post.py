@@ -13,7 +13,7 @@ _s={}
 def sess(n):
     import onnxruntime as ort
     if n not in _s:
-        o=ort.SessionOptions();o.intra_op_num_threads=int(os.environ.get('T','3'));o.log_severity_level=3
+        o=ort.SessionOptions();o.intra_op_num_threads=int(os.environ.get('T','3'));o.log_severity_level=3;o.enable_cpu_mem_arena=False;o.enable_mem_pattern=False  # 不关掉，抠图要吃 13 GB
         _s[n]=ort.InferenceSession(f'{AUX}/{n}.onnx',o,providers=['CPUExecutionProvider'])
     return _s[n]
 def upscale(rgb):

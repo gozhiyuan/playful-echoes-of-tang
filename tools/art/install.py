@@ -1,5 +1,5 @@
 """把出好的图装进游戏：python install.py 出图目录 [chN …] [--force]
-照 map/chN.txt 逐行处理；源图比上次装的新才重做（记录在 出图目录/.installed.json）。一次两行并行，每行两线程，不抢出图。"""
+照 map/chN.txt 逐行处理；源图比上次装的新才重做（记录在 出图目录/.installed.json）。在 heavy.lock 里独占，用满四线程。"""
 import sys,os,json,subprocess
 from concurrent.futures import ThreadPoolExecutor
 H=os.path.dirname(os.path.abspath(__file__));O=os.path.abspath(sys.argv[1]);ch=[a for a in sys.argv[2:] if a[0]!='-'] or [f[:-4] for f in sorted(os.listdir(H+'/map'))];A=os.path.abspath(H+'/../../public/assets/art');R=O+'/.installed.json';done=json.load(open(R)) if os.path.exists(R) else {}
@@ -13,7 +13,7 @@ for c in ch:
 def run(x):
     s,k,(i,how,dst,*r)=x;d=f'{A}/{dst}'
     c=['sheet',s,d,*r] if how in('sheet','things') else ['sheet',s,d,*r,'--mode','face','--h','720'] if how=='face' else [how,s,d+('.webp' if how in('cut','key') else ''),*r]
-    p=subprocess.run([sys.executable,'-W','ignore',H+'/post.py',*c],capture_output=True,text=True,env={**os.environ,'T':'2'});ok=p.returncode==0
+    p=subprocess.run([sys.executable,'-W','ignore',H+'/post.py',*c],capture_output=True,text=True,env={**os.environ,'T':'4'});ok=p.returncode==0
     if ok:done[k]=os.path.getmtime(s)
     print('好' if ok else '错',i,dst,p.stdout.strip().replace('\n',' | ')[:200] if ok else p.stderr[-400:],flush=True)
 # 同一个人物目录共用 meta.json，不能同时写：按去处分组

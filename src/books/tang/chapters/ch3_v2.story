@@ -1044,8 +1044,10 @@
 ## ch3_count
 @if flag.c3_q1 + flag.c3_q2 + flag.c3_q3 + flag.c3_q4 + flag.c3_q5 + flag.c3_q6 >= 3
   @set ww_friend friend
+  @bond wangwei 34
 @else
   @set ww_friend guest
+  @bond wangwei 14
 @end
 @fade paper 1000
 @set c3_night
