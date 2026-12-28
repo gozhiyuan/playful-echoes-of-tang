@@ -1,4 +1,5 @@
 // 大屏：标题、签名、章节题卡、结局
+import { A } from '../engine/asset.js';
 import { h, btn, seal, sleep, enter, leave, CN, reduced, trapFocus } from './dom.js';
 import { cardURL, CHAPTER_ART } from './cardart.js';
 
@@ -30,7 +31,7 @@ export function nameEntry(ui) {
 
 export async function chapterCard(ui, { no = '', title = '', sub = '', battery, id } = {}) {
   const chs = ui.book_.chapters || [], c = chs.find(x => x.id === id) || chs.find(x => x.title === title) || {}, art = c.art || CHAPTER_ART[c.id] || 'yunhai';
-  const el = h('div.chap', { role: 'status' }, h('i.ch-paper'), h('div.ch-art', null, h('img', { src: cardURL(art, 640), alt: '' })), h('div.ch-t', null, h('em', { text: no }), h('h1', null, [...title].map((t, i) => h('b', { text: t, style: { '--i': i } }))), h('p', { text: sub })), battery != null && h('div.ch-b', null, h('span', { text: '手机电量' }), h('div.batt' + (battery <= 15 ? '.low' : ''), null, h('i', null, h('b', { style: { width: Math.max(5, battery) + '%' } })), h('span', { text: battery + '%' }))));
+  const el = h('div.chap' + (c.cover ? '.v2c' : ''), { role: 'status' }, h('i.ch-paper'), h('div.ch-art', null, h('img', { src: c.cover ? A(`art/${c.cover}.webp`) : cardURL(art, 640), alt: '' })), h('div.ch-t', null, h('em', { text: no }), h('h1', null, [...title].map((t, i) => h('b', { text: t, style: { '--i': i } }))), h('p', { text: sub })), battery != null && h('div.ch-b', null, h('span', { text: '手机电量' }), h('div.batt' + (battery <= 15 ? '.low' : ''), null, h('i', null, h('b', { style: { width: Math.max(5, battery) + '%' } })), h('span', { text: battery + '%' }))));
   let skip; const s = new Promise(r => skip = r), t0 = performance.now(), hit = () => performance.now() - t0 > 1100 && skip(); const pop = ui.open('chapter', e => { if (['Enter', 'Space', 'KeyE', 'Escape'].includes(e.code) && !e.repeat) hit(); return true; }); el.addEventListener('click', hit); ui.layer.append(el); enter(el); await Promise.race([sleep(5200), s]); pop(); el.classList.add('leaving'); await sleep(reduced() ? 100 : 900); el.remove();
 }
 

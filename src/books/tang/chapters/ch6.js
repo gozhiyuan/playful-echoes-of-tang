@@ -69,7 +69,7 @@ const F = '!flag.c6_boarded';
 export default {
   id: 'ch6', no: '第六章', title: '轻舟', sub: '乾元二年 · 春 · 白帝城',
   scroll: 'baidi', scene: 'gorge', variant: null, spawn: 'start', time: 'dawn', weather: 'none', music: 'gorge', battery: 4,
-  start: 'ch6_start', paint: 'full', hours: 3,
+  start: 'ch6_start', paint: 'full', hours: 3, cover: 'cg/f6_dawn',
   actors: [
     { id: 'libai', name: '李白', model: 'libai_old', at: 'night_b', pose: 'sit', if: 'flag.c6_night', talk: 'ch6_libai', wander: 0 },
     { id: 'libai', name: '李白', model: 'libai_old', at: 'boat_b', pose: 'sit', if: 'flag.c6_boarded', talk: 'ch6_libai', wander: 0 },

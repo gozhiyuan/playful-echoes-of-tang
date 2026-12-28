@@ -16,7 +16,7 @@ import { UI } from '../ui/index.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const LS = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } }, del: (k) => { try { localStorage.removeItem(k); } catch { } } };
 const SFX = { water: 'splash', cat: 'cat_meow', pour: 'drink', drum: 'drum_curfew', bells: 'bell', phone: 'phone_low', qin: 'card_chain' }, SFXAMB = ['crowd', 'river', 'wind', 'fire', 'market', 'stream', 'birds'];
-export const DEFAULTS = { music: .7, sfx: .8, voice: 1, textSpeed: 1, quality: 'auto', camera: 1, shake: true, hud: 'full', duel: 'normal' };
+export const DEFAULTS = { music: .7, sfx: .8, voice: 1, textSpeed: 1, quality: 'auto', camera: 1, shake: true, hud: 'full', duel: 'normal', way: 'poet' };
 export const newState = () => ({ v: 1, player: { name: '', body: 'm' }, heart: { hao: 1, qing: 1, jing: 1, qi: 1 }, bond: { libai: 0, dufu: 0, wangwei: 0, xiaoman: 0 }, flags: {}, images: [], poems: [], codex: [], items: {}, cines: [], endings: [], myPoems: [], log: [], chapter: null, scene: null, at: null, playtime: 0, met: [], cats: 0, combos: [], env: { time: 'day', weather: 'none', music: 'none', paint: 1, fills: {}, persist: null } });
 export class Game {
   constructor(root, book) {
@@ -185,7 +185,7 @@ export class Game {
   }
   async loadScroll(ch) {
     const tok = this._lt = {}, stale = () => this._lt !== tok, n = this.book.chapters.indexOf(ch); this._lp = .15; const fonts = fontSlices(...chapterFonts(n)); this.stage.clear(); this.persist?.stop(); this.persist = null; const o = this.world; if (o) { this.setWeather('none'); this.world = null; o.dispose(); } this.cg?.hide(); evict([]); this.audio.drop(this.mobile ? /\/(sfx|voice)\// : /\/voice\//);
-    const w = await SC.load(this, ch, stale); if (!w || stale()) { w?.dispose(); return false; } this._lp = .8; await fonts; if (stale()) { w.dispose(); return false; } this.world = w; this.ui.v2(true); this.ui.peelBtn(!!this.state.flags._peel); if (ch.hours) this.ui.hours(this.state.hour ??= ch.hours, ch.hours); this.setWeather(this.state.env.weather); this.audio.ambient(w.amb); const q = w.P(ch.spawn || 'start'); w.frame(q.x, w.heightAt(q.x) + 1.6, 6); w.cut(); w.update(.016, null, null); this._lp = 1; return true;
+    const w = await SC.load(this, ch, stale); if (!w || stale()) { w?.dispose(); return false; } this._lp = .8; await fonts; if (stale()) { w.dispose(); return false; } this.world = w; this.ui.v2(true); this.ui.peelBtn(!!this.state.flags._peel); if (ch.hours) this.ui.hours(this.state.hour ??= ch.hours && ch.hours + (this.settings.way === 'wander' ? 2 : 0), ch.hours && ch.hours + (this.settings.way === 'wander' ? 2 : 0)); this.setWeather(this.state.env.weather); this.audio.ambient(w.amb); const q = w.P(ch.spawn || 'start'); w.frame(q.x, w.heightAt(q.x) + 1.6, 6); w.cut(); w.update(.016, null, null); this._lp = 1; return true;
   }
   async loadScene(ch) {
     if (ch.scroll) return this.loadScroll(ch); this.ui.v2(false); if (this.audio.v2) SC.leave(this);
