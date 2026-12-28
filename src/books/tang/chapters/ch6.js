@@ -135,6 +135,8 @@ export default {
   },
   // 玩法里的随口话（一句一行，按次序或随机出）。when 由玩法决定
   lines: {
+    // 末一笔（modes/stroke_3.js），按节点取
+    stroke: { ch6_carve: { ch: '{leave_word}', skin: 'stone', miss: ['凿子滑了。字往边上跑。', '又跑了。石头没拦它。'] } },
     haul: [
       { who: 'libai', when: 'day1', t: '早上开船，它在那儿。' },
       { who: 'libai', when: 'day1', t: '你看它。它不看你。' },

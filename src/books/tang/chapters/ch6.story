@@ -651,9 +651,11 @@
   : 我把凿子又揣了回去。
   @cam free
   -> ch6_y_rock
-@act me knock 2.4
+@act me knock 2.4 &
 @fx dust rock 1
-@sfx hit_wood
+@mode stroke
+@pose me sit
+@cam me hands
 @if flag.leave_word=='等'
   : 头两笔凿滑了。竹字头，看着像草字头。
   > 就这样吧。草也是要等的。
