@@ -2,9 +2,12 @@
 import sys,os,glob
 import numpy as np,cv2
 from PIL import Image
+CROP={'rock':(300,310,690,700),'earth':(400,250,790,640)}   # 画成了整块东西的，只取里头一片：x0,y0,x1,y1
 O=os.path.dirname(os.path.abspath(__file__))+'/../../public/assets/art/tex/';os.makedirs(O,exist_ok=True)
 for f in sorted(glob.glob(sys.argv[1]+'/tx_*.png')):
     a=np.array(Image.open(f).convert('RGB')).astype('float32')/255;
+    k0=os.path.basename(f)[3:-4]
+    if k0 in CROP:x0,y0,x1,y1=CROP[k0];a=cv2.resize(a[y0:y1,x0:x1],(780,780),interpolation=cv2.INTER_CUBIC)
     # 常带一圈纸边，裁掉
     d=np.abs(a-np.median(a[:12].reshape(-1,3),0)).sum(-1)>.12;r=np.where(d.mean(1)>.55)[0];c=np.where(d.mean(0)>.55)[0];q=14 if a.shape[0]-len(r)>30 else 0;a=a[r[0]+q:r[-1]+1-q,c[0]+q:c[-1]+1-q] if len(r)>300 and len(c)>300 else a[24:-24,24:-24];n=min(a.shape[:2]);a=a[:n,:n];m=n//5;print('留',n)
     # 去掉大块明暗（不然一铺开就看出格子）

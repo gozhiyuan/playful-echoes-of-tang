@@ -45,11 +45,11 @@ const TX = {}; let texOff = false;
 export const noPaintTex = () => { texOff = true; };
 function ptex(id) { if (!TX[id]) { const g = new THREE.DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1); g.needsUpdate = true; const u = TX[id] = { value: g }; if (!texOff) pic(`art/tex/${id}.webp`).then((s) => s && new THREE.TextureLoader().load(s, (t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; t.colorSpace = THREE.NoColorSpace; u.value = t; }, undefined, () => 0)); } return TX[id]; }
 /** 质地的搭配：[平处, 平处有草, 陡处, 一块几米, 几成] */
-const TEXSET = { cliff: ['rock', 'grass', 'cliff', 9, .85], ground: ['earth', 'grass', 'cliff', 3.4, .8], rock: ['rock', 'rock', 'rock', 2.4, .9], made: ['wood', 'rock', 'thatch', 1.7, .75, 1] };   // made：人做的东西，褐的当木、灰的当石、黄的当草，跟着物件自己的坐标走（船动画不动）
+const TEXSET = { cliff: ['earth', 'grass', 'cliff', 9, .85], ground: ['earth', 'grass', 'cliff', 3.4, .8], rock: ['rock', 'rock', 'rock', 2.4, .9], made: ['wood', 'rock', 'thatch', 1.7, .75, 1] };   // made：人做的东西，褐的当木、灰的当石、黄的当草，跟着物件自己的坐标走（船动画不动）
 const TEXFRAG = `
         #ifdef USE_PT
         {vec2 su=an.x>an.z?vWP.zy:vWP.xy;float ty=smoothstep(.5,.78,an.y+(nA.g-.5)*.3),gr=smoothstep(.0,.07,pBase.g-pBase.r+.02+(nB.r-.5)*.05);vec2 r2=mat2(.8,.6,-.6,.8)*vWP.xz;
-        vec3 fl=mix(texture2D(uPA,vWP.xz/uPS).rgb*.62+texture2D(uPA,r2/uPS*.37).rgb*.38,texture2D(uPB,vWP.xz/uPS).rgb*.62+texture2D(uPB,r2/uPS*.37).rgb*.38,gr),st=texture2D(uPC,su/uPS).rgb*.5+texture2D(uPC,su/uPS*.31+.4).rgb*.5;
+        float fs=min(uPS,3.4);vec3 fl=mix(texture2D(uPA,vWP.xz/fs).rgb*.62+texture2D(uPA,r2/fs*.37).rgb*.38,texture2D(uPB,vWP.xz/fs).rgb*.62+texture2D(uPB,r2/fs*.37).rgb*.38,gr),st=texture2D(uPC,su/uPS).rgb*.5+texture2D(uPC,su/uPS*.31+.4).rgb*.5;
         c*=mix(vec3(1.),mix(st,fl,ty)*2.,uPK);}
         #endif
         #ifdef USE_PT2
