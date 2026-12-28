@@ -1,0 +1,84 @@
+// 第三章 空山（V2 长卷 'wangchuan'）。剧本 ch3_v2.story。开发时地址加 ?v2=ch3。
+// 744 秋是默认层；揭开是 758：庄子已经舍作寺院，王维人在长安，偶尔回来坐坐。
+// 能不能成朋友，由怎么待着决定，见剧本文件头的 c3_q1–c3_q6。
+// 玩法 @mode jingzuo（modes/jingzuo_s.js）：坐着，看光走过来。result 'still' 坐住了 ｜ 'loud' 没坐住。都接得上。
+// 给长卷：点位左右次序见 scrolls/wangchuan.js。
+const D = '!flag.c3_poem';
+export default {
+  id: 'ch3', no: '第三章', title: '空山', sub: '天宝三载 · 秋 · 辋川',
+  scroll: 'wangchuan', scene: 'wangchuan', variant: null, spawn: 'start', time: 'day', weather: 'fog', music: 'none', battery: 24,
+  start: 'ch3_start', paint: 'full', hours: 4, composePoet: 'wangwei', letters: ['wangwei', 'peidi'], juan: { to: 72 },
+  actors: [
+    { id: 'wangwei', name: '王维', model: 'wangwei', at: 'ww', pose: 'back', era: 744, if: '!flag.c3_met_wang', talk: 'ch3_wangwei', wander: 0 },
+    { id: 'wangwei', name: '王维', model: 'wangwei', at: 'ww', pose: 'sit', era: 744, talk: 'ch3_wangwei', wander: 0 },
+    { id: 'peidi', name: '裴迪', model: 'peidi', at: 'peidi', pose: 'crouch', era: 744, if: 'flag.c3_met_wang', talk: 'ch3_peidi', wander: 0 },
+    { id: 'woodcutter', name: '樵夫', model: 'woodcutter', at: 'woodcutter', pose: 'idle', era: 744, if: 'flag.c3_peidi', talk: 'ch3_woodcutter', wander: 0 },
+    { id: 'cui', name: '老夫人', model: 'cui', at: 'pine_m', pose: 'sit', era: 744, if: 'flag.c3_met_wang && !flag.c3_pine_sat && hour>0', talk: 'ch3_pine', wander: 0 },
+    { id: 'deer', name: '鹿', model: 'deer', at: 'deer', pose: 'idle', era: 744, if: 'flag.c3_deer_here && !flag.c3_deer', talk: 'ch3_moss', wander: 0 },
+    // 758
+    { id: 'monk_boy', name: '小和尚', model: 'monk_boy', at: 'monk', pose: 'idle', era: 758, talk: 'ch3_o_monk', wander: 0 },
+    { id: 'deer2', name: '鹿', model: 'deer', at: 'gate3', pose: 'idle', era: 758, if: "flag.leave_gap=='open' && !flag.c3_poem", talk: 'ch3_o_fence', wander: 0 },
+  ],
+  hotspots: [
+    { id: 'bridge', at: 'bridge', r: 1.8, era: 744, label: '木板桥', node: 'ch3_h_bridge', if: D },
+    { id: 'stream', at: 'stream', r: 1.8, era: 744, label: '溪边', node: 'ch3_stream', if: 'flag.c3_met_wang && ' + D },
+    { id: 'pine', at: 'pine', r: 1.8, era: 744, label: '老松', node: 'ch3_pine', if: 'flag.c3_met_wang && ' + D },
+    { id: 'hut', at: 'hut', r: 1.6, era: 744, label: '竹里馆', node: 'ch3_h_hut', if: 'flag.c3_met_wang && ' + D },
+    { id: 'bamboo', at: 'window', r: 1.5, era: 744, label: '一根竹鞭', node: 'ch3_bamboo', if: 'flag.c3_met_wang && ' + D },
+    { id: 'fence', at: 'fence', r: 1.8, era: 744, label: '鹿柴', node: 'ch3_fence', if: D },
+    { id: 'tracks', at: 'tracks', r: 1.4, era: 744, label: '湿泥', node: 'ch3_tracks', if: D },
+    { id: 'moss', at: 'stone', r: 2.2, era: 744, label: '林中石头', node: 'ch3_moss' },
+    // 758
+    { id: 'o_stream', at: 'stream', r: 1.8, era: 758, label: '溪边', node: 'ch3_o_stream' },
+    { id: 'o_pine', at: 'pine', r: 1.8, era: 758, label: '老松', node: 'ch3_o_pine' },
+    { id: 'o_hut', at: 'hut', r: 1.8, era: 758, label: '佛堂', node: 'ch3_o_hut' },
+    { id: 'o_fence', at: 'fence', r: 2, era: 758, label: '旧栅栏', node: 'ch3_o_fence' },
+    { id: 'o_stone', at: 'stone', r: 2.2, era: 758, label: '林中石头', node: 'ch3_o_stone' },
+  ],
+  gazes: [{ image: 'kongshan', at: 'notch', y: 5, r: 1, era: 744, if: 'flag.c3_met_wang && ' + D, range: 16, node: 'ch3_got_kongshan' }],
+  onEra: [{ era: 758, if: "flag.c3_fresh=='bamboo' || flag.c3_fresh=='gate'", node: 'ch3_see' }],
+  goals: [
+    { if: '!flag.c3_met_wang', text: '往竹林里走走。慢一点', at: 'ww', actor: 'wangwei', era: 744 },
+    { if: '!flag.c3_peidi', text: '循着声音，把裴迪找回来', at: 'peidi', actor: 'peidi', era: 744 },
+    { if: 'hour>0 && !flag.c3_poem', text: '找个地方坐坐。坐哪儿都行', at: 'ww', actor: 'wangwei', era: 744 },
+    { if: '!flag.c3_poem', text: '日头低了。去林子里那块石头', at: 'stone', era: 744 },
+    { if: 'flag.c3_night && !flag.c3_night_done', text: '灯还亮着。回去坐坐', at: 'ww', actor: 'wangwei', era: 744 },
+    { if: 'flag.c3_poem', text: '跟他们道个别', at: 'bridge', era: 744 },
+  ],
+  sides: [
+    { id: 's3_tracks', title: '另外半头鹿', if: 'flag.c3_peidi && !flag.c3_poem', done: 'flag.c3_tracks_told', text: '裴迪差一首《鹿柴》。栅栏那头的湿泥上，好像有点什么。', at: 'tracks' },
+    { id: 's3_pine', title: '一百文', if: "flag.c3_pine=='asked' || flag.c3_pine=='known'", done: "flag.c3_pine=='done'", text: '樵夫收了三年钱，不砍一棵不想砍的树。去问问为什么。', at: 'pine' },
+  ],
+  needs: {
+    points: ['start', 'stream', 'bridge', 'pine', 'pine_m', 'pine_seat', 'path', 'zhuli', 'cup', 'ww', 'hut', 'window', 'listen', 'qin', 'monk', 'fence', 'gate3', 'woodcutter', 'tracks', 'peidi', 'peidi_n', 'deer', 'seat_l', 'stone', 'seat_r', 'notch'],
+    panels: ['valley', 'zhuli', 'luzhai', 'moss'],
+    cg: ['c3_cup', 'c3_deer', 'c3_moss', 'c3_zhuli', 'c3_seat'],
+    items: [],
+  },
+  // 听山：when 是先后。say=自己过去的声音；ask=等人应一声的声音（应了，光就往回缩一缩）；ans=应了以后的回话
+  lines: {
+    jingzuo: [
+      { who: 'wangwei', when: 'open', t: '看着就是。' },
+      { who: 'peidi', when: 'ask1', t: '贾兄——！你那边有没有——！' },
+      { who: 'peidi', when: 'ans1', t: '有还是没有——！什么叫“这边”——！' },
+      { who: 'player', when: 'ask2', t: '有只蚊子，落在手背上。', btn: '拍它' },
+      { who: 'player', when: 'ans2', t: '拍着了自己。整座林子都听见了。' },
+      { who: 'woodcutter', when: 'ask3', t: '往右——！是羊——！' },
+      { who: 'woodcutter', when: 'ans3', t: '……城里来的，别添乱——！' },
+      { who: 'player', when: 'ask4', t: '我忽然想起一句话，很想现在就说。', btn: '说给他听' },
+      { who: 'wangwei', when: 'ans4', t: '嗯。' },
+      { who: 'wangwei', when: 'end', t: '……来了。' },
+    ],
+  },
+  add: {
+    cast: {
+      cui: { name: '老夫人', model: 'cui', portrait: 'cui', alive: '生卒不详', codex: false, bio: '王维的母亲，崔氏。信佛三十多年，穿粗布，吃素，爱山林清静。史书没有留下她的名字。' },
+      monk_boy: { name: '小和尚', model: 'monk_boy', portrait: 'monk_boy', alive: '虚构', fict: true, codex: false, bio: '虚构。庄子舍作寺院以后来的，扫地，不爱背经。' },
+      deer: { name: '鹿', model: 'deer', portrait: 'deer', alive: '虚构', fict: true, codex: false },
+    },
+    codex: {
+      c3_shizhuang: { title: '施庄为寺', type: '疑', text: '王维上过一道表，请把山庄捐作寺院，说竹林果园都是亡母坐过、走过的地方。通行的说法是安史乱后，乾元元年前后。哪一年、是不是就是辋川这一处，学者有不同看法。寺里的小和尚是本作演绎。', src: '王维《请施庄为寺表》；《旧唐书·王维传》；今人考证诸说' },
+      c3_zhuliguan: { title: '竹里馆', type: '史', text: '“独坐幽篁里，弹琴复长啸。深林人不知，明月来相照。”《辋川集》二十首之一。长啸不是喊叫，是撮口吹出长长的声音，魏晋人喜欢在山里这样做。那天晚上竹子外头站着一个人，是本作演绎。', src: '王维《辋川集·竹里馆》' },
+    },
+  },
+};
