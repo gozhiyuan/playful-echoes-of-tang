@@ -6,10 +6,11 @@ import { PAGES as pages, codex as cp } from './pages.js'; import { tick } from '
 import props from './props.js'; import trials from './trials.js'; import places from './places.js';
 // 外传/扩展人物：encounters/<id>/index.js 放进去就会自动登记（见 docs/EXTEND.md）
 import ask from './ask.js'; import films from './films/index.js';
+const dev = (id) => /v2=all/.test(globalThis.location?.search || '') || !!globalThis.location?.search.includes('v2=' + id); // 开发时 ?v2=all 全开，?v2=ch3 只开一章
 // V2 重做的章：chapters/<id>_v2.js（def.id 仍是 chN，剧本 <id>_v2.story），写了 ready:true 才顶替旧版
-const NEW = import.meta.glob('./chapters/*_v2.js', { eager: true }), up = (c) => { const n = NEW[`./chapters/${c.id}_v2.js`]?.default; return n?.ready || (n && import.meta.env.DEV && globalThis.location?.search.includes('v2=' + c.id)) ? { file: c.id + '_v2', ...n } : c; };
+const NEW = import.meta.glob('./chapters/*_v2.js', { eager: true }), up = (c) => { const n = NEW[`./chapters/${c.id}_v2.js`]?.default; return n?.ready || (n && import.meta.env.DEV && dev(c.id)) ? { file: c.id + '_v2', ...n } : c; };
 // 新添的章：chapters/chNb.js，插在 chN 后头；没写 ready:true 的只在开发时用 ?v2=chNb 打开
-const ADD = Object.values(import.meta.glob('./chapters/ch*b.js', { eager: true })).map((m) => m.default).filter((c) => c.ready || (import.meta.env.DEV && globalThis.location?.search.includes('v2=' + c.id)));
+const ADD = Object.values(import.meta.glob('./chapters/ch*b.js', { eager: true })).map((m) => m.default).filter((c) => c.ready || (import.meta.env.DEV && dev(c.id)));
 const LIST = [ch0, ch1, ch2, ch3, ch4, ch5, ch6, ch7, ch8].flatMap((c) => [up(c), ...ADD.filter((x) => x.id === c.id + 'b')]);
 const V2 = import.meta.glob(['./memos*.js', './roads*.js', './askpoem*.js'], { eager: true }), v2 = (k) => Object.assign({}, ...Object.entries(V2).filter(([p]) => p.startsWith('./' + k)).map(([, m]) => m.default)); const memos = v2('memos'), roads = v2('roads'), letters = Object.entries(V2).filter(([, m]) => m.letter).map(([, m]) => m.letter);
 const packs = Object.values(import.meta.glob('./encounters/*/index.js', { eager: true })).map((m) => m.default); const all = (k, base) => Object.assign({ ...base }, ...LIST.map((c) => c.add?.[k] || {}), ...packs.map((p) => p[k] || {}));
