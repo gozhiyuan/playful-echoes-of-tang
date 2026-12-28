@@ -9,6 +9,6 @@ WHO={
 }
 WEAR={
 "libai_young":"white hemp travelling robe with a wide indigo cross collar and wide sleeves, dark blue sash, a small brown gourd at the waist, a sheathed straight jian sword with a black scabbard slung on his back",
-"libai_mid":"loose white hemp robe with a wide indigo cross collar and wide sleeves, plain dark blue sash, no emblem",
-"libai_old":"plain faded off-white hemp robe with a washed-out indigo cross collar and wide sleeves, no patches, no emblem, rope belt, a small worn gourd at the waist",
+"libai_mid":"loose white hemp robe with a wide indigo cross collar and wide sleeves, plain dark blue sash, no emblem, black cloth boots",
+"libai_old":"plain faded off-white hemp robe with a washed-out indigo cross collar and wide sleeves, no patches, no emblem, rope belt, a small worn gourd at the waist, old grey closed cloth shoes",
 }
