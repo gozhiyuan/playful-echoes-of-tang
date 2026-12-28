@@ -7,7 +7,7 @@ export function touches() {
   for (const f of fs.readdirSync(DIR).filter((f) => /^_\w+_touch\.js$/.test(f))) { const t = read('src/books/tang/scenes/' + f), P = [...t.matchAll(/add\(\{ (?:\.\.\.\w+, )?id: '(\w+)'/g)];
     P.forEach((m, i) => { const ch = 'ch' + /^c(\d+b?)_/.exec(m[1])[1], C = { ch5: ch === 'ch5', ring: true }; for (const c of t.matchAll(/\b([A-Z]\w*|hold9) = ('[^']*'|`[^`]*`|[A-Z]\w*)(?=[,;])/g)) { const v = ev(c[2], C); if (typeof v === 'string' && !(c[1] in C)) C[c[1]] = v; }
       const b = t.slice(m.index, P[i + 1]?.index), head = b.slice(0, b.indexOf('async do')), c = /\bif: (.*?), (?=(?:max|auto|cool|label|pri|hold|y|r|at|era)\b|$)/.exec(head)?.[1], v = c ? ev(c, C) : ''; if (c && v === undefined) console.warn('看不懂的条件', m[1], c);
-      out.push({ ch, id: m[1], era: +/\bera: (\d+)/.exec(head)?.[1] || null, if: v || '', max: +/\bmax: (\d+)/.exec(head)?.[1] || 0, auto: /\bauto: true/.test(head), hold: /\bhold: true/.test(head), node: /g\.start\('(\w+)'\)/.exec(b)?.[1], sets: [...b.matchAll(/\bt\.set\('(\w+)'/g)].map((x) => `t_${m[1]}_${x[1]}`), label: /label: '([^']*)'/.exec(head)?.[1] || '' }); }); }
+      out.push({ ch, id: m[1], era: +/\bera: (\d+)/.exec(head)?.[1] || null, if: v || '', max: +/\bmax: (\d+)/.exec(head)?.[1] || 0, auto: /\bauto: true/.test(head), hold: /\bhold: true/.test(head), node: /g\.start\('(\w+)'\)/.exec(b)?.[1], sets: [...[...b.matchAll(/\bt\.set\('(\w+)'/g)].map((x) => `t_${m[1]}_${x[1]}`), ...[...b.matchAll(/\.flags\.(t_\w+) = true/g)].map((x) => x[1])], label: /label: '([^']*)'/.exec(head)?.[1] || '' }); }); }
   return out;
 }
 /** 外传当成一章来走：id 前面加 x_，跟引擎里一样 */

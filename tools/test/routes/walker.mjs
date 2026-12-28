@@ -7,7 +7,7 @@ export const PUTS = { yinhe: ['c1_yi', ['water', 'star', 'both']] };
 /** 场景的连通表（geo.cjs 在浏览器里量的）：模拟器没有地形，靠它挡住“隔着断涧说话” */
 const GEO = (() => { try { return JSON.parse(fs.readFileSync(new URL('./geo.json', import.meta.url), 'utf8')); } catch { return {}; } })();
 /** 上手演完自己写的旗标（只写剧本条件里会问到的；没写在这里的，就会报“没有覆盖”） */
-const TFX = { c5_ball7: (f, n) => { if (n >= 2) f.t_c5_ball7_got = true; }, c6_watch: (f) => { if (!f.fog_line) f.t_c6_watch_sail = true; }, c6_cairn9: (f, n) => { if (n >= 3) f.t_c6_cairn9_down = true; } };
+const TFX = { c4_rock: (f) => { f.t_c4_rock_gone = true; }, c5_ball7: (f, n) => { if (n >= 2) f.t_c5_ball7_got = true; }, c6_watch: (f) => { if (!f.fog_line) f.t_c6_watch_sail = true; }, c6_cairn9: (f, n) => { if (n >= 3) f.t_c6_cairn9_down = true; } };
 export async function makeWalker(B0) {
   const B = { ...B0, chapters: [...B0.chapters, ...sides(B0)] }, TO = touches(), S = await makeSim(B), { Sim } = S, { expr } = await load('/src/engine/story.js');
   class Walk extends Sim {

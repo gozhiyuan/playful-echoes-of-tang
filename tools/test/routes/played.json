@@ -93,7 +93,7 @@
 "liubai2.ch5":{"ok":true,"commit":"705f914","walk":"a1112e2857","content":"cd69dece1c","secs":133},
 "liubai2.ch6":{"ok":true,"commit":"c723e08","walk":"029f6397d0","content":"7d42ec3fa8","secs":116},
 "liubai2.ch6b":{"ok":true,"commit":"c723e08","walk":"457ccc2939","content":"87e6bc0a45","secs":65},
-"liubai2.ch7":{"ok":true,"commit":"c723e08","walk":"b4c4695a6d","content":"5614497cd1","secs":115},
+"liubai2.ch7":{"ok":true,"commit":"cb1f118","walk":"b4c4695a6d","content":"2d14cc289f","secs":172},
 "liubai2.ch8":{"ok":true,"commit":"c723e08","walk":"e65298b341","content":"1df720ab13","secs":9},
 "岔20.ch3":{"ok":true,"commit":"c723e08","walk":"e62fadfd43","content":"d253414e57","secs":55},
 "mengxing2.ch0":{"ok":true,"commit":"c723e08","walk":"ee6f9d6d02","content":"f946803888","secs":88},
@@ -125,7 +125,8 @@
 "mengxing2.ch6b":{"ok":true,"commit":"705f914","walk":"b10ce307b8","content":"87e6bc0a45","secs":70},
 "mengxing2.ch7":{"ok":true,"commit":"705f914","walk":"43a09e1acc","content":"5614497cd1","secs":96},
 "mengxing2.ch8":{"ok":true,"commit":"705f914","walk":"49a2cd8547","content":"1df720ab13","secs":13},
-"guren2.ch0":{"ok":true,"commit":"705f914","walk":"19cc8ccbe5","content":"f946803888","secs":110}
+"guren2.ch0":{"ok":true,"commit":"705f914","walk":"19cc8ccbe5","content":"f946803888","secs":110},
+"岔1.ch4":{"ok":true,"commit":"cb1f118","walk":"8c072c5638","content":"e3f12ce75f","secs":171}
 },"entries":{
 "路:c0_sign":{"seg":"guren.ch0","commit":"f4576d2","n":[0]},
 "路:c1_cup":{"seg":"gongyue.ch1","commit":"c723e08","n":[0]},
@@ -360,9 +361,9 @@
 "照应:ch5/flag.c4_told_du":{"seg":"liubai2.ch5","commit":"705f914","n":[0]},
 "路:w8_told":{"seg":"liubai2.ch6b","commit":"c723e08","n":[0]},
 "照应:ch6b/flag.c4_told_du":{"seg":"liubai2.ch6b","commit":"c723e08","n":[0]},
-"重走:ch7/ch7_phone_xm/choice/again/底下一句是低头。你为什么":{"seg":"liubai2.ch7","commit":"c723e08","n":[0]},
-"照应:ch7/flag.xiaoman_word=月":{"seg":"liubai2.ch7","commit":"c723e08","n":[0]},
-"照应:ch7/flag.dufu_early=poem":{"seg":"liubai2.ch7","commit":"c723e08","n":[0]},
+"重走:ch7/ch7_phone_xm/choice/again/底下一句是低头。你为什么":{"seg":"liubai2.ch7","commit":"cb1f118","n":[0]},
+"照应:ch7/flag.xiaoman_word=月":{"seg":"liubai2.ch7","commit":"cb1f118","n":[0]},
+"照应:ch7/flag.dufu_early=poem":{"seg":"liubai2.ch7","commit":"cb1f118","n":[0]},
 "路:c3_window":{"seg":"岔20.ch3","commit":"c723e08","n":[0]},
 "照应:ch7/flag.leave_bamboo=window":{"seg":"岔20.ch7","commit":"c723e08","n":[0]},
 "上手:c1_mei":{"seg":"岔23.ch1","commit":"9d9ebff","n":[0]},
