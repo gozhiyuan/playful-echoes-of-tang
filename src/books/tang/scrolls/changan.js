@@ -38,13 +38,16 @@ export default {
     // 地窖
     { id: 'boxes', art: 'changan/p_boxes', at: 'cl_box', h: 1.05, era: 757 }, { id: 'jars4', art: 'baidi/p_jars', at: 'cl_box', h: .95, era: 743 }, { id: 'rice4', art: 'baidi/p_jars', x: 127.6, z: -.35, h: 1, era: 743, if: "flag.cellar=='deep'" },
     { id: 'ash', art: 'changan/p_ash', at: 'cl_fire', h: .5, era: 757, if: `!${F('burned')} && !${F('c5_fire')}` }, { id: 'fire', art: 'changan/p_fire', at: 'cl_fire', h: .85, sway: 1, era: 757, if: `(${F('burned')} || ${F('c5_fire')})` },
-    // 酒肆瓦堆、信袋
+    { id: 'kids', art: 'changan/p_kids', x: 124.5, z: -.5, h: 1.05, era: 757, if: `${F('c5_met_xiaoman')} && !${F('c5_dufu_gone')}` },
+    // 看灯的人，只在上元那一夜
+    { id: 'crowd1', art: 'changan/p_crowd', x: 30, z: -.62, h: 1.8, era: 743, if: `!${F('c5_met_xiaoman')} && !${F('c2_drank')}` }, { id: 'crowd2', art: 'changan/p_crowd', x: 51.4, z: -.62, h: 1.75, flip: 1, era: 743, if: `!${F('c5_met_xiaoman')} && !${F('c2_drank')}` },
+    // 酒肆瓦堆
     { id: 'tan', art: 'changan/i_charcoal', at: 'stove', h: .55, era: 757, if: `(${F('c5_stash')} || ${F('c2_warn')}) && ${F('c5_met_xiaoman')} && !item.charcoal && !${F('c5_night')}` },
     // 前景
     { id: 'f1', art: 'changan/f_lanterns', x: 21, z: 2.4, y: 6.4, h: 2.6, sway: .6, blur: 1.2, era: 743 }, { id: 'f2', art: 'changan/f_lanterns', x: 47.4, z: 2.4, y: 6.5, h: 2.6, sway: .6, blur: 1.2, flip: 1, era: 743 }, { id: 'f3', art: 'changan/f_grass', x: 19.6, z: 2.6, dy: -1.1, h: 2.4, sway: 1, blur: 1.2, era: 757 }, { id: 'f4', art: 'changan/f_grass', x: 54.6, z: 2.6, dy: -1.1, h: 2.4, sway: 1, blur: 1.2, flip: 1, era: 757 }, { id: 'f5', art: 'changan/f_grass', x: 73.6, z: 2.6, dy: -1.2, h: 2.2, sway: 1, blur: 1.2, era: 757 }],
   items: {
     phone: { art: 'item/phone', h: .2 }, sheet: { art: 'item/draft', h: .34 }, letter: { art: 'item/draft', h: .26 }, lamp: { art: 'changan/i_lamp', h: .42, sway: .6 }, gourd: { art: 'changan/i_gourd', h: .38 }, turtle: { art: 'changan/i_turtle', h: .16 }, cake: { art: 'changan/i_cake', h: .2 },
-    letterbag: { art: 'changan/i_bag', h: .4 }, hairpin: { art: 'changan/i_pin', h: .2 }, whistle: { art: 'changan/i_whistle', h: .16 }, charcoal: { art: 'changan/i_charcoal', h: .5 }, timber: { art: 'changan/i_timber', h: .5 },
+    letterbag: { art: 'changan/i_bag', h: .4 }, hairpin: { art: 'changan/i_pin', h: .2 }, whistle: { art: 'changan/i_whistle', h: .16 }, charcoal: { art: 'changan/i_charcoal', h: .5 }, timber: { art: 'changan/i_timber', h: .5 }, hook: { art: 'changan/i_hook', h: .22 },
   },
   cg: {
     c2_lamps: { focus: [.5, .5], how: 'pull' }, c2_word: { focus: [.5, .5] }, c2_ruin: { focus: [.5, .5] }, c2_turtle: { focus: [.5, .4] }, c2_wall: { focus: [.4, .5] }, c2_three: { focus: [.6, .5] }, c2_dufu: { focus: [.5, .4] }, c2_bye: { focus: [.5, .5], how: 'pull' },

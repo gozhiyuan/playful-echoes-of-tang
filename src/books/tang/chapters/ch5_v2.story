@@ -1,0 +1,1261 @@
+// 第五章 春望（V2 长卷 changan）—— 至德二载春（757），揭开是天宝二年正月十六（743），你走后的第二夜
+// 默认层 757（章定义 eras:[757,743]）。底下那层灯还亮着，十岁的小满在摊子上等你，等睡着了。
+// 进度：c5_met_xiaoman c5_boxes c5_met_dufu c5_letters c5_read(之后能揭，时辰 4) c5_night c5_cold c5_dawn c5_song c5_dufu_gone xiaoman_leave
+// 过夜的火四种：炭 c5_stash/c2_warn → item.charcoal｜灯楼木头 lantern_wood｜cellar=='deep'+埋的灯 c5_dug｜烧诗 burned(c5_burn_how)
+// 读前章：xiaoman_word cellar buried_lamp dufu_early c2_warn c2_hung c2_promise my_verse c2_duel granny_letter | ww_friend c3_deer wang_ink | parting one_more_day
+// 给后章：burned c5_burn_how ningbi c5_ningbi_way lantern_wood xiaoman_leave item.xiaoman_lamp c5_fourteen（窖深，多活一个孩子）c5_wait
+
+## ch5_start
+@peel off
+@time day
+@music none
+@cg c5_street still 9000
+: 我认得这条街。
+@wait 1200
+: 上回来的时候，人挤得脚不沾地。有个卖糖的踩了我一脚，还回头骂我。
+: 草从石板缝里长出来，长过了我的腰。
+@cg none
+@cam lantern wide
+: 灯楼还站着，烧得只剩一副架子。架子上停着乌鸦，坐得很满。
+@image hanya
+@image chuncao
+@prop ph at me/R model=phone
+@cam me near
+> 手机，百分之八。至德二载，三月。[[长安陷落|c_dufu_captive]]，第九个月。
+@prop ph off
+> 上回我替他们掀开看过一眼。那时候看完，还能盖回去。
+@music ruin
+@cam free
+@novel 我落在同一条街上。上一回这里挤满了人，我被一个卖糖的踩了一脚。这一回我站在街心，能听见自己的鞋底。草长到腰那么高，开着小花。我找了一会儿那个卖糖的站过的地方，没有找着，都是草。
+
+// ───────── 一、刀 ─────────
+
+## ch5_pole
+@if !flag.c5_met_xiaoman
+  @cam pole near
+  : 那根竹竿还在。灯没有了，剩一个竹圈，圈上刻着一个字：“{word}”。
+  : 末一笔按得很重，划到了圈子外头，像支箭，指着街那边一块石板。
+@elif flag.buried_lamp && !flag.c5_dug
+  -> ch5_dig
+@elif flag.c5_dug
+  : 坑填平了。三颗石子，小满揣走了。
+@else
+  : 竹圈让风吹得转半圈，又转回来。
+@end
+@cam free
+
+## ch5_slab
+@if !flag.c5_met_xiaoman
+  -> ch5_knife
+@else
+  : 石板底下是地窖。
+  ? 下去。
+    -> ch5_down
+  ? 先不下去。
+    : 我拿草把石板的边沿盖了盖。
+@end
+
+## ch5_down
+@fade black 500
+@panel cellar
+@player cl_in
+@fade clear 600
+@cam free
+
+## ch5_up
+@if flag.c5_night && !flag.c5_dawn
+  : 石板上压着雪。推不动，也不该推。
+@else
+  @fade black 500
+  @player slab_x
+  @fade clear 600
+  @cam free
+@end
+
+## ch5_knife
+@goto me slab d=.8
+@cam slab near
+: 一块石板，边沿太干净了。我刚弯下腰，脖子上就凉了一下。
+@cg c5_knife still 9000
+小满: 手。举起来。
+: 我把手举起来。那把刀很稳。
+小满: 转过来。慢点。
+: 是个二十来岁的女子，袖子挽到胳膊肘，手指头是灰的。
+: 她看我的脸。看了左边，又看右边。
+@wait 900
+小满: ……师父。
+小满: 你怎么还是这个样子。
+? 你长高了。
+  @heart qing 1
+  小满: 废话。十四年了。
+  : 她把刀插回腰里，插了两次才插进去。
+? 先把刀放下。
+  @heart hao 1
+  小满: 你先说，我十岁那年，一盏灯卖多少钱。
+  我: 八文。不还价。
+  : 刀放下了。
+  小满: ……后来涨到九文了。
+? （什么也说不出来）
+  @heart jing 1
+  : 她等了一会儿，把刀收了，拿袖子在我脸上抹了一把。
+  小满: 你脸上有灰。
+  : 她袖子上的灰更多。
+@cg none
+@bond xiaoman 5
+@if flag.c2_promise=='yes'
+  小满: 你说明年来。
+  我: ……嗯。
+  小满: 我就是说一声。下来，别站在亮处。
+@elif flag.c2_promise=='write'
+  : 她摊开手心给我看。什么也没有。
+  小满: “等”。我后来自己查着的。下来，别站在亮处。
+@else
+  小满: 下来。别站在亮处。
+@end
+@set c5_met_xiaoman
+@fade black 600
+@panel cellar
+@player cl_in
+@fade clear 800
+-> ch5_boxes
+
+## ch5_boxes
+@set c5_boxes
+@cam cl_x wide
+@if flag.cellar=='deep'
+  : 里头那间比我挖的又大了一圈。墙上有新铲子印，一层叠一层。
+@else
+  : 地窖还是那么矮。我一直腰，碰着了头。
+@end
+小满: 都出来吧。这是我师父。
+@if flag.cellar=='deep'
+  @set c5_fourteen
+  : 十四个孩子。最大的不过十一二，最小的裹在一面旧酒旗里。
+  小满: 里头那间，本来只躺得下十三个。你多挖了三尺。
+  : 有个缺门牙的从最里头探出脸来，看了我一眼，又缩回去。
+  @memo xiaoman c5_one
+  @road c5_fourteen
+@else
+  : 十三个孩子。最大的不过十一二，最小的裹在一面旧酒旗里。
+  : 墙上拿炭写着名字，十四个。末一个上头，画了一道。
+  : 我没有问。小满也没有说。
+@end
+石头: 你不是说你师父很老了吗？
+小满: 我说的是，早该很老了。
+@cam cl_box near
+: 靠墙码着六口木箱，一口一张签。箱签上的字，横平竖直，全是简体。
+> 整个长安，从前只有我一个人这么写字。
+小满: 诗。酒肆墙上的，庙里的，人家搬家扔了的。李学士落在店里的，有大半箱。
+小满: 起先抄来练字。后来灯卖不动了，就光抄。
+@if flag.my_verse && flag.c2_duel
+  小满: 这句也是墙上的，“{verse}”。落款就两个字，“小友”。
+  我: 写得一般。
+  小满: 我倒喜欢。孩子们学写字，头一句抄的就是它。
+@end
+小满: 有位老先生翻了两页，说我写的全是[[俗字|c_suzi]]。
+小满: 我说，我师父就这么写。
+我: 他怎么说？
+小满: 说我师父是个白字先生。我把他请出去了。
+小满: ……饭还是让他吃完的。
+@bond xiaoman 3
+小满: 墙角那个位子是杜先生的。天一亮就出去走，不听劝。
+我: 哪个杜先生？
+小满: 杜甫。写诗的，没什么名气。头发全白的那个。
+小满: 你找黑头发的，会找不着。
+@quote 小满: 我说，我师父就这么写。
+@novel 小满二十四岁了。她在旧酒窖里藏着一窝孩子和六箱诗。她的字是跟我学的，一个老先生骂她写的全是俗字，她说，我师父就这么写。我看着那些箱签，每一笔都比我写得好。我一直在修别人留下来的东西，头一回看见有人替我留。
+@cam free
+
+// ───────── 二、四十七户 ─────────
+
+## ch5_dufu
+@if flag.c5_song
+  -> ch5_gate
+@elif flag.c5_dawn
+  -> ch5_dawn
+@elif flag.c5_cold
+  : 他的手还伸在那盆灰上。
+  杜甫: 贾兄，那孩子几岁？
+@elif flag.c5_read
+  -> ch5_du_day
+@elif flag.c5_met_dufu
+  -> ch5_bag
+@else
+  -> ch5_du_meet
+@end
+
+## ch5_du_meet
+@goto me wall_me
+@cam dufu wide
+: 断墙底下坐着一个老人，膝上摊着个本子。风吹他的白头发，他用手按，按不住。
+> 我数过日子。他四十六。
+: 我走近了。他没有抬头，先看见我的鞋。
+杜甫: ……系得好好的。
+杜甫|smile: 贾兄。
+@cam dufu~me mid
+? 你的鞋。
+  @heart qing 1
+  : 麻编的，左脚前头开了口，用草绳扎着。
+  杜甫: 啊。这双好，凉快。
+? 你在记什么？
+  @heart jing 1
+  杜甫: 从前的毛病。
+? 杜二，酒账结了没有？
+  @heart hao 1
+  : 他愣了一下，笑了，笑着笑着咳起来。
+  杜甫: 没有。三坛。他还欠我三坛。
+@bond dufu 4
+@if flag.dufu_early=='cake'
+  杜甫: 你看这面墙。那年上元，你在这底下分我半张胡饼。
+  杜甫: 我后来走到哪儿，都吃着差一点芝麻。
+@elif flag.dufu_early=='poem'
+  杜甫: 你看这面墙。那年上元，你在这底下念我的诗。
+  杜甫: 如今我替它记名字。还是在这底下。
+@elif flag.dufu_early=='shy'
+  杜甫: 你看这面墙。那年上元，有个人隔着灯看了我半天。
+  杜甫: 我认鞋。没说破，怕你要讨债。
+@end
+@if flag.parting=='told'
+  杜甫: 石门那天，你叫我多看他两眼。我多看了两眼。
+  杜甫: 这十来年，就靠那两眼。
+@elif flag.parting=='kept'
+  杜甫: 石门那天，你有句话没说。你脸上写着呢。
+  杜甫: 我当你是沙子进了眼。……不怪你。
+@end
+@cam wallb near
+: 本子前头是人名，后头也是人名。墙上拿炭写的，也是。
+@image mingce
+杜甫: 这条街，从前四十七户。我一户一户问过去。
+杜甫: 二十三户问着了。还有二十四户。
+@sfx crow
+@tremble dufu .04
+: 他一哆嗦，合上了本子。
+杜甫: ……没事。是鸟。
+@tremble dufu none
+@set c5_met_dufu
+杜甫: 去年八月，我给家里寄过一封信。在鄜州，妻子，还有几个孩子。
+杜甫: 七个月了。
+杜甫: 有个姓胡的老卒，专替人偷着带信。他前几日没了，信袋藏在前头坊墙根下。
+我: 你坐着，我去。
+杜甫: 巡街的见人就搜。草里还有鸟。鸟一起来，他们就过来。
+@novel 杜甫坐在断墙底下，头发全白了。他四十六岁。他没有认我的脸，先认了我的鞋带，说，系得好好的。那条街原来有四十七户，他问着了二十三户，剩下的一个一个写在墙上，好像写上去，人就还欠着他一声答应。
+-> ch5_bag
+
+## ch5_bag
+@if flag.c5_letters
+  -> ch5_read
+@end
+杜甫: 若是没有我的，也不要紧。你先回来。
+? 弯下腰，进草里。
+  -> ch5_go
+? 再等等。
+  : 风大一点再走。风大，草自己会响。
+@cam free
+
+// ───────── 三、惊鸟 ─────────
+
+## ch5_go
+@mode jingniao
+@set c5_letters
+@item letters 1
+@if result=='caught'
+  @set c5_caught
+  @cam letter mid
+  : 鸟全起来了。火把围过来，照着我的脸，照着我手里的油布袋。
+  军士: 家信？念念。
+  : 他抽出一叠，凑到火把上，一张一张看它们卷起来。
+  军士: 都是娘啊儿的。没意思。
+  : 他拍拍手，走了。剩下的散在草里，我跪着捡，捡回来九封。
+@else
+  @cam letter mid
+  : 墙根下一个洞，油纸裹了三层。我把它揣进怀里，十七封，隔着衣服硌人。
+  : 草里那些鸟看了我一眼，接着低头找吃的。
+@end
+-> ch5_read
+
+## ch5_read
+@set c5_read
+@fade black 600
+@panel cellar
+@player cl_k1
+@warp dufu cl_d
+@show dufu
+@fade clear 800
+@cg c5_read pull 11000
+: 我把信摊在箱盖上。孩子们都不说话。他没有伸手，先把手擦了擦。
+@if flag.c5_caught
+  我: 原来有十七封。叫他们烧了八封。
+  杜甫: 你人回来了。
+@end
+: 他只看封皮，翻得很快。翻完，码齐，又从头翻了一遍。
+: 这一遍很慢。
+杜甫: 没有。
+? 也许还有别的信袋。
+  @heart qing 1
+  杜甫: 嗯。也许。
+? （把手放在他背上）
+  @heart jing 1
+  : 隔着衣服，全是骨头。
+? 烧掉的那些里，说不定有。 {if flag.c5_caught}
+  @heart hao 1
+  杜甫: 也说不定没有。这样很好，两样都说得通。
+@bond dufu 3
+杜甫: 没有信，就是没有坏消息。
+杜甫: 有时候夜里听见敲门，[[我倒怕是信来了|c_fanwei]]。
+@cg none
+@cam dufu mid
+杜甫|serious: 来，念信。有认得的，应一声。
+: 念到第六个名字，后头有人动了一下。
+杜甫: “永兴坊西巷，石二郎家。”
+石头: ……我爹。
+杜甫: “吾儿石头。爹在潼关，饭管饱。鞋收到了，稍大，垫了草正好。”
+杜甫: “你娘的腰，叫她别挑水，你挑。过年爹就回来。”
+: 他念到末尾，停了一下。
+杜甫: “天宝十五载五月。”
+> [[潼关|c_tongguan]]是那年六月丢的。
+石头: 他说过年回来。
+杜甫: 是这么写的。
+石头: 先生，“鞋”字是哪个？
+@image jiashu
+@quote 杜甫: 没有信，就是没有坏消息。
+@novel 信里没有一封是给杜甫的。他翻了两遍，第二遍很慢。然后他坐直了，把别人的信一封一封念给孩子们听。有一封是给石头的，他爹从潼关写来，说饭管饱，说过年回来。地窖里认得字的三个人都知道潼关是六月丢的。谁也没有说。石头问，“鞋”字是哪一个，杜甫指给他看。
+@cam xiaoman mid
+小满: 今晚要倒春寒，我看云就知道。
+小满: 炭只剩底下一层了。离天黑还有四个时辰，师父，你帮我想想办法。
+> 四个时辰。我能把这条街翻过来找一遍。
+> 这条街，底下还有一条。
+@warp dufu dufu
+@fade black 500
+@player slab_x
+@fade clear 600
+@peel on
+@cam free
+
+// ───────── 四、底下那层：正月十六 ─────────
+
+## ch5_first743
+@set c5_first743
+@music changan
+@goto me stall_me now
+@cg c5_wait push 12000
+: 灯。满街的灯。
+@wait 1200
+: 正月十六。昨天夜里，我刚从这儿走。
+: 人散得差不多了。小满趴在摊子上，脸压着胳膊，睡着了。
+: 摊上点着一盏灯。灯底下压着一张纸，歪歪扭扭写了一行：“师父，我一会儿就醒。”
+@wait 1500
+@cg none
+> 她等的是我。
+> 十四年以后，就在那块石板边上，她刚拿刀指过我。
+@cam free
+@novel 我掀开三月的草，底下是正月十六的灯。我昨天夜里才从那儿走。十岁的小满趴在摊子上睡着了，怕我来了找不着她，点着一盏灯，灯下压了张字条，说我一会儿就醒。她在那儿，热的，流了一点口水。而同一个地方，十四年以后，她蹲在地底下数炭。
+
+## ch5_wait
+@if flag.c5_wait
+  : 她还睡着。灯亮着。我没有再走近。
+@else
+  @goto me stall_me
+  @cam xm_c near
+  : 她手里攥着个铜钱，攥得很紧。灯芯烧短了，火一跳一跳的。
+  ? 把灯芯拨亮。不叫她。
+    @set c5_wait wick
+    @heart jing 1
+    @act me crouch 1.6
+    : 我挑起灯芯，添了油，把火拢圆了。够烧到天亮。
+    : 她动了一下，没有醒。
+  ? 叫醒她。
+    @set c5_wait wake
+    @heart qing 1
+    我: 小满。
+    十岁的小满: ……师父？
+    我: 嗯。
+    十岁的小满: 我梦见你走了。
+    @wait 900
+    我: 睡吧。
+    十岁的小满: 那你看着点摊子。八文，不还价……
+    : 她又睡着了。明天她会当这是做梦。
+  ? 坐在她旁边，守一会儿。（一个时辰） {if hour>0}
+    @hour
+    @set c5_wait sit
+    @heart qing 1
+    @pose player sit
+    : 来了个买灯的。我收了八文，搁在她手边。
+    : 又来了一个。我说，不还价。
+    : 收摊的时候，铜钱码了三摞。她睡得很沉，肩膀让灯照着，是暖的。
+    @pose player idle
+  @road c5_wait
+  @memo xiaoman c5_awake
+@end
+@cam free
+
+## ch5_o_huji
+@cam huji mid
+@if !flag.c5_o_hu
+  @set c5_o_hu
+  胡姬: 打烊了。你昨晚的碗还在那儿，没人动。
+@else
+  胡姬: 还有事？
+@end
+? 灶台后头，能替我藏半篓炭吗？ {if !flag.c5_stash && !flag.c2_warn}
+  @set c5_stash
+  胡姬: 藏多久？
+  我: 十四年。
+  : 她看了我一会儿，转身去搬炭篓。搬完了，拿笔在木牌上记账。
+  胡姬: 谁付钱？
+  ? 记贺监账上。
+    @heart qi 1
+    胡姬: 那只乌龟还没找呢。行，正好。
+  ? 我付。给你洗碗。
+    @heart jing 1
+    胡姬: 你洗。洗完我写“已付”。
+  @memo huji c5_stash
+? 你叫我往西，我记着呢？ {if flag.c2_warn}
+  胡姬: 十二年。我数着。走以前，我把用不上的都留给那丫头。
+? 你会跳到哪一天？
+  胡姬: 跳到晕为止。晕了，就不叫跳了。
+? 没事。碗我洗。
+  : 我把昨晚那只碗洗了，倒扣在柜上。
+@cam free
+
+## ch5_o_lantern
+@cam lantern wide
+: 五万盏灯，最后一夜。底下有人搬梯子，明早要拆。
+@if flag.c2_hung
+  : 左边第三个，戳了洞的那盏，还亮着。
+@end
+@if flag.lantern_wood
+  > 我记得每一根榫头在哪儿。我昨天刚把它们卸下来。
+@else
+  > 木头是好木头。松木，浸了一个月灯油。
+@end
+@cam free
+
+## ch5_o_toys
+@if item.whistle || flag.c5_whistle_given
+  : 摊子收了。地上掉着一根泥鸟的尾巴。
+@elif flag.c5_ajiu
+  : 卖泥鸟的在收摊，筐里还剩一只，尾巴上一个孔。
+  ? 就要这一只。
+    : 他听说是给不肯说话的孩子，摆摆手，没要钱。
+    @item whistle 1
+    @heart qing 1
+  ? 再看看。
+    : 他也不急，把那只鸟摆在筐沿上，让它看灯。
+@else
+  : 卖泥鸟的在收摊。泥鸟尾巴上一个孔，一吹就叫，跟真的一样。
+@end
+
+## ch5_o_wallb
+: 去年的榜糊了一半。底下没有人。那个人今早回洛阳去了。
+> 再过十四年，他会坐在这儿写别人的名字。墙倒是同一堵。
+
+## ch5_o_garden
+: 石桌上一张宫里的花笺，压着砚台。人又叫宫里喊去了。
+: 花笺反面写着：贾兄，你又没叫我。
+> 他那会儿四十三。他这会儿五十七，在寻阳的牢里。
+
+## ch5_o_cell
+: 草铺空着，主人在上头等人。半截蜡烛，一只豁口碗，倒扣着，怕落灰。
+@if flag.cellar=='deep'
+  : 八袋陈米码在墙根。她在最上头那袋上写了个“{word}”。
+@end
+> 往后这儿要挤进十几个孩子。今晚只有一个，还不在家。
+
+## ch5_o_gate
+: 城门大开着。进城的，出城的，一个查的也没有。
+> 走出去就是凤翔。早十四年，谁都能走。
+
+// ───────── 五、白天的事 ─────────
+
+## ch5_xiaoman
+@if flag.c5_dufu_gone
+  -> ch5_leave
+@elif flag.c5_song
+  小满: 他往金光门去了。走，送送他。
+@elif flag.c5_dawn
+  小满: 他天没亮就上去了，在断墙那边。你去看看他。
+@elif flag.c5_cold
+  -> ch5_choice
+@elif !flag.c5_read
+  小满: 杜先生在榜墙那边。草里走，别走石板，石板有声。
+@else
+  -> ch5_xm_day
+@end
+
+## ch5_xm_day
+@cam xiaoman mid
+@if flag.c5_wait && !flag.c5_wait_told
+  @set c5_wait_told
+  小满: 师父，我一直有件事想不通。
+  小满: 你走的第二天，我守着摊子等你，等睡着了。
+  @if flag.c5_wait=='wick'
+    小满: 醒来天亮了，灯还亮着。那点油，烧不了一夜的。
+    小满: 我不信神，可我谢了好几个神。
+  @elif flag.c5_wait=='wake'
+    小满: 梦见你叫了我一声。真真的。我还叫你看摊子。
+    小满: 我醒来气坏了，梦里你都不肯多待一会儿。
+  @else
+    小满: 醒来手边三摞铜钱。灯少了二十四盏，钱一文不差。
+    小满: 我就想，长安真好，没人看着也有人付钱。
+  @end
+  ? ……是啊。
+    @heart jing 1
+    : 她看着我。看了一会儿，把脸转过去数炭。
+    小满: 我就问问。
+  ? 是我。
+    @heart qing 1
+    @wait 900
+    小满: ……你怎么不叫醒我。
+    : 我答不上来。她也没有真的在等。
+  @bond xiaoman 4
+@elif again && knows.c5_cold && !flag.c5_early
+  @set c5_early
+  @road c5_early
+  我: 小豆抱过来，放在里头。脚先搓热。
+  小满: 还没冷呢。
+  我: 会的。后半夜。
+  : 她没有问我怎么知道。她把小豆抱过来，塞进我怀里，自己去找布。
+@else
+  小满: 炭还是那一层。数了也不会多。
+@end
+? 灯楼上的木头，拆几根能烧一夜。 {if !flag.lantern_wood && hour>0}
+  -> ch5_wood
+? 那孩子怎么老捂着嘴？ {if !flag.c5_ajiu}
+  @set c5_ajiu
+  小满: 阿九。来的那天就不说话。不是哑巴，我听过他说梦话。
+  石头: 他从前有个泥哨子，会学鸟叫。跑的时候丢了。
+? 写假信那个，一匹绢？ {if !flag.c5_fake}
+  @set c5_fake
+  小满: 她儿子两年没消息了，叫我照着口气写一封。
+  我: 写了？
+  小满: 写了。没收绢。饭管饱，鞋收到了。
+? 天黑吧。今晚就守在这儿。
+  -> ch5_dusk_ask
+? 我再上去看看。
+  小满: 小心鸟。
+@cam free
+
+## ch5_wood
+@cam xiaoman near
+: 她没有马上说话。她在订纸，一针，又一针。
+@if flag.c2_hung
+  小满: 最底下一层，左边数第三个钩子，是我的。你抱我挂上去的。
+@else
+  小满: 我那盏灯，挂过最底下一层。左边数第三个。
+@end
+? 那就不拆了。
+  @heart qing 1
+  小满: 拆。
+? （等她自己说）
+  @heart jing 1
+  @wait 900
+  小满: 拆吧。
+小满: 它本来就是拿来亮的。
+? 走，一起去。（一个时辰）
+  @hour
+  @fade black 500
+  @player lantern
+  @warp xiaoman slab_x
+  @fade clear 600
+  @cam lantern wide
+  : 外头烧成了炭，里头的木头还是黄的。我顺着榫头，一根一根往下卸。
+  > 榫卯。这个我会。修了这么多年书，没想到用在这儿。
+  : 最后一根上钉着一只铁钩，钩子上还缠着半截红绳。
+  @prop hk at xiaoman/R model=hook
+  : 小满把钩子摘下来，攥在手里，没说要烧。
+  @prop hk off
+  @set lantern_wood
+  @image dengjia
+  @road c5_wood
+  @memo xiaoman c5_hook
+  @bond xiaoman 3
+  @warp xiaoman cl_x
+  @novel 我和小满拆了灯楼。上元夜它有二十丈高，挂着五万盏灯，其中一盏上的字是我徒弟写的。外面烧成了炭，里头的木头还是黄的。我一根一根往下卸，每一根都看了看是谁做的。做得真好。
+? 先想想别的办法。
+  小满: 嗯。
+@cam free
+
+## ch5_dusk_ask
+@if hour>0
+  : 天还没黑透。
+  ? 不找了。跟他们待在一起。
+    @hour set 0
+    -> ch5_night
+  ? 还有工夫，再找找。
+    小满: 那你快点。
+@else
+  -> ch5_night
+@end
+
+## ch5_n_lantern
+@if flag.lantern_wood
+  : 灯楼矮了一截。剩下的，还站着。
+@else
+  : 主梁烧成了炭，斜撑里头还是好木头，拆得下来。
+  > 先问问小满。
+@end
+
+## ch5_n_tavern
+@if item.charcoal || flag.c5_night
+  : 瓦堆上一个浅坑。猫走了。
+@elif flag.c5_stash || flag.c2_warn
+  -> ch5_coal
+@else
+  : 酒肆塌了。瓦堆上蹲着一只黑猫，低头闻一条瓦缝，像是那底下应该有点什么。
+@end
+
+## ch5_coal
+: 黑猫蹲在瓦堆上，低头闻一条瓦缝。
+? 扒开瓦片。（一个时辰） {if hour>0}
+  @hour
+  @act me crouch 2.4
+  @sfx dig
+  : 我扒了很久，指甲劈了一个。灶台压塌了，后头斜着一只篓。
+  @if flag.c2_warn && !flag.c5_stash
+    : 半篓炭，一点没烧着。木牌上刻着：往西了。炭留给卖灯的丫头。
+    > 她数到了第十二年。她真走了。
+  @else
+    : 半篓炭，一点没烧着。木牌上记着账，头一行：贺监，金龟一只，不找。
+    > 老头。这回算你请的。
+  @end
+  @item charcoal 1
+  @road c5_coal
+  @heart qi 1
+  @novel 我在酒肆的瓦堆底下扒出半篓炭，整整齐齐，一点没烧着，篓子上还挂着账牌。它在灶台后头等了十四年，等一场三月的雪。我抱着它往回走，抱得像偷来的。
+? 天黑了，记住地方。 {if hour<1}
+  : 猫在那条瓦缝上坐下来，像是替谁占着位子。
+? 等会儿再来。
+  : 猫看了我一眼，又低下头去闻。
+
+## ch5_dig
+@cam pole near
+: 竹竿底下，三颗石子，长着青苔。还是那么摆着。
+? 挖出来。
+  @act me crouch 2.4
+  @sfx dig
+  : 瓦罐没有裂。油纸裹了三层，一层一层剥开，里头是干的。
+  : 灯芯是白的。油没有走。
+  > 防潮，防虫，避光。十四年。我这辈子修得最好的一件东西。
+  @set c5_dug
+  @road c5_dug
+  @memo xiaoman c5_stones
+  @heart qing 1
+? 再等等。还不到时候。
+  : 我把歪了的那颗石子摆正。
+
+## ch5_ajiu
+@if flag.c5_whistle_given
+  : 他把哨子举起来给我看，又藏回去。
+@elif item.whistle
+  @set c5_whistle_given
+  @item whistle -1
+  @prop ws at me/R model=whistle
+  @act me give 1.4 at=ajiu &
+  @prop ws to ajiu/R 300 arc=.03
+  : 阿九看着那只泥鸟，看了半天，不敢接。
+  : 他放到嘴边，没有吹，看了看小满。
+  小满: 夜里不能吹。
+  : 他点点头，把哨子含在嘴里。就那么含着。
+  @prop ws off
+  @road c5_whistle
+  @bond xiaoman 3
+@else
+  @set c5_ajiu
+  : 一个瘦小的男孩，两只手拢在嘴边，像捧着个东西。手里是空的。
+  石头: 阿九。他从前有个泥哨子，会学鸟叫。跑的时候丢了。
+@end
+
+## ch5_kids
+@if flag.c5_night
+  : 他们挤成一团，分不出谁是谁。
+@elif flag.c5_kid1
+  石头: “鞋”字好难。我先写个“革”，剩下那半明天写。
+@else
+  @set c5_kid1
+  石头: 小满姐说你教过她三样东西。
+  我: 哪三样？
+  石头: 写字，不还价，还有灯油要省着用。
+  > 后两样不是我教的。
+@end
+
+## ch5_box
+@cam cl_box near
+: 六口箱子。第三口最满，签上写着：李白。
+: 纸裁得齐齐整整，订线用的是灯笼上的麻绳。
+> 我想打开。我怕我一打开，今天就什么也不干了。
+@cam free
+
+// ── 裴迪 ──
+## ch5_peidi
+@if flag.ningbi
+  裴迪: 他头一句问我，竹子浇了没有。我说浇了。我哪有空浇！
+  @if flag.c3_deer=='kept'
+    裴迪: 等他出来，我要告诉他，那天真的是鹿。
+    > 我张了张嘴。王维替我瞒了十三年，我也再瞒一阵。
+  @end
+@else
+  -> ch5_pei_meet
+@end
+
+## ch5_pei_meet
+@goto me peidi d=1.2
+@cam peidi mid
+: 庙门没了，佛像倒了一半，还在笑。墙角蹲着一个人，胡子拉碴。
+我: ……裴迪？
+: 他张开嘴，又马上用手捂住。
+> 我认识的裴迪，掉进坑里都能讲一路。
+: 他竖起两根手指，又竖起八根。指指自己的脑袋，又做了个写字的手势。
+? 二十八个字？拿纸来，我写。（一个时辰） {if hour>0}
+  -> ch5_pei_write
+? 把纸笔留给他。 {if hour<1}
+  : 他摇摇头，把手伸给我看。十个指头都冻裂了，握不住笔。
+? 你先歇着，我一会儿来。
+  : 他闭着眼点点头，嘴唇一直在动，没有声音。
+  @cam free
+
+## ch5_pei_write
+@hour
+@if item.wang_ink
+  : 我掏出辋川那半锭墨。裴迪看见它，不动了。
+@end
+: 他闭上眼睛，一个字一个字往外拿，像从怀里掏鸡蛋。
+裴迪: 万，户，伤，心，生，野，烟。
+裴迪: 百，官，何，日，再，朝，天。
+裴迪: 秋，槐，叶，落，空，宫，里。
+裴迪: [[凝碧池|c_ningbichi]]头，奏，管，弦。
+@sfx brush
+: 他对着我写的，默默对了一遍口型。对完，整个人往墙上一靠。
+裴迪: 对了。没掉。
+裴迪: 是摩诘兄的。他在洛阳，被他们关着，逼他做官。他吃药把嗓子弄哑了，还是不行。
+裴迪: 我走了十一天，一句话没说。怕一张嘴，就掉了一个字。
+裴迪|smile: 贾兄，我憋死了。
+裴迪: 关他的那座庙，也叫[[菩提寺|c5_puti]]。我走到这儿，看见门上那三个字，腿就软了。
+@if flag.ww_friend=='friend'
+  裴迪: 他说，贾君若在长安，会替你记。我说你怎么知道他在？
+  裴迪: 他说，他坐得住。坐得住的人，走不远。
+  @memo wangwei c5_ww
+@elif flag.ww_friend=='guest'
+  裴迪: 他还说起你。说你在山里坐不住，老想帮忙。
+  裴迪: 他说，这种时候，坐不住的人好。
+  @memo wangwei c5_ww
+@end
+@item ningbi_poem 1
+@set ningbi
+@road c5_ningbi
+@bond wangwei 4
+裴迪: 得送到凤翔去。让天子知道，他人在贼营，心不在。[[这能救他的命|c_wangwei_pardon]]。
+裴迪: 可城门搜得严，片纸都不许带。
+? 藏在鞋底里。鞋我会修。
+  @set c5_ningbi_way sole
+  @heart qi 1
+  裴迪: 踩着摩诘的诗走……他要是知道，准说，走轻点就是了。
+? 糊进灯骨里。小满糊的灯，没人看得出来。
+  @set c5_ningbi_way lantern
+  @heart jing 1
+  裴迪: 灯？……好。暗处的人，看不见灯里头。
+? 不用纸。叫子美背下来。
+  @set c5_ningbi_way memory
+  @heart hao 1
+  我: 他从前替人记过更长的。那位还打嗝。
+  裴迪: 那我现在就去念给他听！我正愁没人听我说话！
+@cam free
+@novel 裴迪从洛阳走到长安，十一天，没有说过一句话。他脑子里装着王维的二十八个字，没有纸，怕一张嘴就掉了一个。我替他写了下来，他对着口型核了一遍，一个没少。然后他靠着墙说，贾兄，我憋死了。接着他给我讲了小半个时辰的话，全是关于一头鹿的。
+
+// ── 田家老五 ──
+## ch5_soldier
+@if flag.c5_soldier
+  守街的兵: 先生快走。换班的那个，脾气不好。
+@else
+  @cam soldier mid
+  : 街口站着个兵，铁甲大了一圈，拿草绳在腰里勒着，打的是蝴蝶结。
+  > 十六七岁。这条街上的草，是因为他们才长起来的。
+  守街的兵: 你会写字？
+  ? 会。（一个时辰） {if hour>0}
+    -> ch5_sol_write
+  ? 天黑了，改天吧。 {if hour<1}
+    守街的兵: 改天……我也不知道我改天在哪儿。
+  ? （摇头，走开）
+    守街的兵: 哦。
+    : 他把脸转过去，对着墙站好。
+@end
+@cam free
+
+## ch5_sol_write
+@hour
+守街的兵: 我娘在幽州。我姓田，排第五。出来的时候，说是去打猎。
+? 写你平安，叫她别惦记。
+  @set c5_soldier safe
+  @heart qing 1
+  守街的兵: 对，对。平安。再写一句，说我长高了。
+? 你想说实话吗？
+  @set c5_soldier real
+  @heart hao 1
+  守街的兵: ……写，娘，我不想打猎了。
+  : 我照着写了。他叫我念一遍，听完点点头，又叫我把那句划掉。
+  守街的兵: 别划太黑。
+守街的兵: 你这字，怎么少笔画？
+我: 我师门都这么写。
+守街的兵: 好。省墨。
+@road c5_tian
+@novel 我替一个叛军写了封家信。他十六七岁，姓田，幽州人，出门的时候别人告诉他是去打猎。我写的时候一直在想潼关那封信，想石头他爹。写完我把笔洗了，水是黑的，跟写别的一样黑。
+
+// ── 杜甫，天黑以前 ──
+## ch5_du_day
+@cam dufu mid
+@if flag.c5_yueye
+  杜甫: 贾兄，回去吧。天要冷了。
+@elif !flag.c5_du1
+  @set c5_du1
+  杜甫: 有太白兄的消息没有？
+  ? 没有。
+    @heart jing 1
+    杜甫: 有人说他上了永王的船。船头风大，他一定站在船头。
+  ? 他会回来的。
+    @heart qing 1
+    杜甫: 你说会，我就先记下。记在后头，等着勾。
+@else
+  杜甫: 第二十四户，问着了。姓陈，往南走了，有人看见。
+@end
+? 坐下，陪他一会儿。（一个时辰） {if hour>0 && !flag.c5_yueye}
+  -> ch5_yueye
+? 墙上还有二十四户？ {if hour<1 || flag.c5_yueye}
+  杜甫: 有几户，怕是问不着了。先空着，不划掉。
+? 我去别处看看。
+  杜甫: 草里走。
+@cam free
+
+## ch5_yueye
+@hour
+@set c5_yueye
+@goto me wall_me
+@pose player sit
+@cam dufu~me mid
+: 天上有个白月亮，薄薄的，天没黑就出来了。
+: 他看了一会儿。
+? 想家了？
+  杜甫: 嗯。
+  : 他低头去翻本子，翻了几页，都是别人家的名字。
+  @heart qing 1
+? （不说话）
+  @heart jing 1
+  @wait 1200
+  : 他也没说。过了很久，像是对着本子，念了几句。
+  杜甫: “今夜鄜州月，闺中只独看。”
+  杜甫: “遥怜小儿女，未解忆长安。”
+  @wait 900
+  我: 是你想她。怎么写成了她看月亮？
+  杜甫: 她那边的月亮，好看些。
+  : 他用袖子擦了擦眼角，说，这儿风大。
+  @codex c5_yueye
+  @road c5_yueye
+  @memo dufu c5_yueye
+  @novel 他念了一首写给妻子的诗，[[《月夜》|c5_yueye]]。人在长安，诗里却没有长安，只有她一个人，站在鄜州的窗前看月亮。我问他，明明是你想她，怎么写成了她看月亮。他说，她那边的月亮好看些。后来注诗的人为这四句写了几千字，都没有他这一句明白。
+@bond dufu 3
+@pose player idle
+@cam free
+
+## ch5_n_garden
+: 石桌还在，杯子里积着雨水。墙那边的宫殿锁着门，柳树倒是绿了。
+@if hour<3 && !flag.c5_aijiang
+  @set c5_aijiang
+  @road c5_aijiang
+  : 墙根有一行炭字，写得很小：“江头宫殿锁千门，细柳新蒲为谁绿。”
+  > [[《哀江头》|p_aijiangtou]]。他偷偷来过。哭都不敢出声。
+@end
+
+## ch5_n_gate
+: 城门关着，只开半扇。守门的在搜一个老妇人的篮子，把鸡蛋一个个对着光看。
+: 远远一点红，在城外的山上。
+@image fenghuo
+> 从前看见红光，我会当是灯。
+
+// ───────── 六、夜 ─────────
+
+## ch5_night
+@set c5_night
+@peel off
+@era 757
+@fade black 900
+@panel cellar
+@time night
+@weather snow
+@music none
+@player cl_k1
+@warp xiaoman cl_x
+@show dufu
+@warp dufu cl_d
+@pose dufu sit
+@fade clear 1500
+@cam cl_x wide
+: 石板盖上了。后半夜，外头下了雪。三月的雪。
+@image chunxue
+@act dufu warm 4 &
+: 炭烧完了。杜甫还伸着两只手，对着那盆灰烤。
+石头: 先生，没有火。
+杜甫: 你当它有，手就先热一点。
+> “[[炉存火似红|c_duixue]]”。我以前以为那是个比喻。
+@if flag.c5_early
+  : 小豆在里头，裹了三层，脚是温的。这一回，她只是冷。
+@else
+  : 最小的那个叫小豆，牙齿咬得直响。小满把她裹进自己衣服里，一下一下搓她的脚。
+  : 后来，不响了。
+@end
+小满: 师父。
+小满: 她不抖了。
+> 不抖了，不是暖和了。
+: 小满看着那六口箱子。看了很久，像是头一回看清楚那是什么做的。
+小满: ……纸能烧。
+@set c5_cold
+@know c5_cold
+-> ch5_choice
+
+## ch5_choice
+? 把那半篓炭倒进盆里。 {if item.charcoal}
+  @item charcoal -1
+  @set c5_fire charcoal
+  -> ch5_unburned
+? 把灯楼的木头架起来。 {if flag.lantern_wood}
+  @set c5_fire lantern
+  -> ch5_unburned
+? 都挪到里间去。点那盏埋了十四年的灯。 {if flag.c5_dug && flag.cellar=='deep'}
+  @set c5_fire lamp
+  -> ch5_unburned
+? 打开箱子。
+  -> ch5_burn
+? 再等一等，也许天就亮了。 {if !flag.c5_waited}
+  @set c5_waited
+  : 我掀开石板一条缝。雪往里飘。离天亮还有两个时辰。
+  : 我把手放到小豆鼻子底下，等了很久，才有一点气。
+  -> ch5_choice
+? 问问他们俩。 {if flag.c5_waited}
+  杜甫: 贾兄，纸是干的。
+  小满: 我抄的时候，挑的都是好纸。
+  -> ch5_choice
+
+## ch5_burn
+@set burned
+@cam cl_box near
+: 小满的手按在箱盖上，没有用力，就是搁着。
+> 一片虫蛀的残页，指甲盖那么大，我能趴着补三天。我没有烧过一张。
+杜甫: 等一等。
+: 他从怀里摸出一叠纸。字很小，写得很用力。
+杜甫: 诗是给人写的。先烧我的。
+@cg c5_burn push 12000
+@sfx fire
+: 火起来了。很亮。孩子们的脸一张一张从黑里浮出来。
+: 一叠纸烧不了多久。
+: 小满把第三口箱子推到我面前。签上写着：李白。
+小满: 师父，你来。我抄的，我下不去手。
+> 他传世的九百多首，我都认得。这一首，没见过。第二首也没有。第三首也没有。
+? 每烧一张，先念一遍给孩子们听。
+  @set c5_burn_how read
+  @heart hao 1
+  : 有一首写他喝多了，骑驴撞上县官的轿子。孩子们笑了。小豆的眼皮动了动。
+  石头: 再念一个。
+? 不念。飞快地看，能记多少记多少。
+  @set c5_burn_how memorize
+  @heart jing 1
+  : 看一张，放一张。到后来，新的进来，就把前头的挤掉了。
+  > 我一首完整的也没有留住。
+? 把纸递给小满，让她自己放。
+  @set c5_burn_how xiaoman
+  @heart qing 1
+  : 我递，她放。修纸的人和抄纸的人，手都很稳。
+  小满: “阳”字这儿，我写坏了，本来想重抄的。
+@bond xiaoman 4
+@cg none
+-> ch5_three
+
+## ch5_three
+@cam dufu near
+: 箱子底下，有三张是单独拿线订在一起的。我看了题目，手停住了。
+我: 子美。这个你看看。
+> 后来的人说，他写了十几首给李白，李白回他的，[[就那么两三首|c_lidu_count]]。
+杜甫: ……他写我数酒坛。
+杜甫: 他写我数错了一个，他没有告诉我。
+@if flag.burned
+  : 他从头又看了一遍，嘴唇在动。小豆的手刚有一点热。
+  ? 这三张留着。
+    @heart qing 1
+    杜甫: 贾兄。她的手才热。
+  ? （什么也不说）
+    @heart jing 1
+    @wait 900
+  杜甫|smile: 我记下了。
+  杜甫: 他写了，我看见了。这就行了。
+  : 火一直烧到天亮。
+  > “[[当时著述，十丧其九|c_shisangqijiu]]。”我一直以为是战乱。
+  > 原来是我。
+  @codex c_burn
+  @quote 杜甫: 诗是给人写的。先烧我的。
+  @novel 李白的集子有一篇序，里面说：当时著述，十丧其九。我读过很多遍，替他可惜了很多年，一直怪罪于战乱。那天夜里我烧掉了整整一箱。有一个叫小豆的孩子活了下来。早上她醒了，说饿。
+@else
+  ? 你带走吧。
+    @heart qing 1
+    杜甫: 我过不了城门。放回去。
+  ? （不说话）
+    @heart jing 1
+    杜甫: 放回去吧。
+  杜甫: 在箱子里，总还有人会看见。
+  > 没有人看见。我查过。[[十成里丢了九成|c_shisangqijiu]]，不是今夜，就是往后哪一夜。
+  : 我把三张纸放回箱底，拿手压平。
+  > 至少不是今夜。
+  @quote 杜甫: 在箱子里，总还有人会看见。
+  @novel 天亮以前，我在箱子底下翻到三首李白写给杜甫的诗，后世没有人见过。杜甫看完，叫我放回去，说在箱子里，总还有人会看见。我没有告诉他，这几箱诗后来还是散了。我只是把纸压平。那天早上小豆醒了，说饿。
+@end
+@bond dufu 4
+-> ch5_dawn_in
+
+## ch5_unburned
+@sfx fire
+@if flag.c5_fire=='charcoal'
+  : 黑的，沉的，哗啦一声。
+  小满: ……你哪儿来的？
+  我: 贺监请的。
+  : 她张了张嘴，低下头去吹火，吹得很用力。
+@elif flag.c5_fire=='lantern'
+  : 小满亲手点的。木头里有陈年的灯油，火是黄的，带一点香。
+  小满: 上元的味道。
+@else
+  : 里间窄，一个挨一个，正好躺满。小满把那盏灯摆在当中。
+  : 我没有用火石。灯芯凑到最后一点炭灰上，自己着了。
+  小满: ……还点得着。
+  : 一盏灯，四面土墙，十几个人的气。过了一会儿，墙上有了汗。
+  @road c5_lampnight
+  @memo xiaoman c5_lit
+@end
+: 小豆又开始抖了。小满抱着她，自己也跟着抖。
+小满: 好。抖就好。
+: 有了火，人就活泛了。石头去掀箱子，问哪个字念什么。
+@bond xiaoman 4
+-> ch5_three
+
+// ───────── 七、簪 ─────────
+
+## ch5_dawn_in
+@set c5_dawn
+@fade black 1200
+@time dawn
+@weather none
+@player slab_x
+@warp dufu dufu
+@pose dufu sit
+@fade clear 1500
+@goto me wall_me
+-> ch5_dawn
+
+## ch5_dawn
+@cam dufu wide
+: 雪化了。草上全是水。
+: 断墙的缝里开了一枝花。杜甫对着那枝花，不知道坐了多久。
+@image luohua
+@sfx crow
+@tremble dufu .04
+: 是鸟。
+@tremble dufu none
+@cg c5_pin push 10000
+@act dufu pin 4 &
+: 他抬手去扶簪子。扶住了，松手，它又滑下来，掉进草里。
+@if flag.c4_hairpin
+  > 有一年他说，家母嫌这孩子头发太多，费簪子。
+@end
+? 帮他找。
+  @heart qing 1
+  : 他低下头，让我替他簪。头发很少，很软。我试了三次。
+? （坐到他旁边，一起找）
+  @heart jing 1
+  : 草是湿的。找着了，他自己簪，我看着。第三次才站住。
+@image zanzi
+@cg none
+@bond dufu 3
+@memo dufu c5_pin
+@cam dufu~me mid
+杜甫: 贾兄。山还在。
+杜甫: 我方才数的。南边那几座，都在。
+: 本子翻到最后，还剩半页空白。
+@cg c5_spring still 6000
+@wait 900
+@cg none
+@cine c5_chunwang
+@poem c5_chunwang
+@illus c5_chunwang
+@set c5_song
+: 他写完了，吹干，改了一个字，又改回去。
+> 李白的诗里有一个影子，王维的诗里有一座假装没人的山。
+> 这一首，我从头到尾找了一遍。都是真的。
+杜甫: 还剩一点墨。贾兄，你也写几句。
+我: 写在哪儿？
+杜甫: 墙上。那二十四户底下，还有空。
+@compose ch5
+@if flag.verse_ch5
+  : 他把我写的看了一遍，拿袖子替我把墙上的灰掸掉了。
+  杜甫: 好。这句是人话。
+@else
+  杜甫: 那就空着。空着也算一行。
+@end
+? 你那首里，有几个字我想问问。
+  @ask c5_chunwang
+? 天快亮了，走吧。
+  : 他把本子合上，拿草绳捆了两道。
+杜甫: 今日雾大。雾大，好出城。
+@if flag.ningbi && flag.c5_ningbi_way=='sole'
+  : 他把脚伸过来。我把二十八个字缝进了鞋底，针脚朝里。
+@elif flag.ningbi && flag.c5_ningbi_way=='lantern'
+  : 小满连夜糊了一盏灯，二十八个字卷在竹骨里，外头看不见。
+@elif flag.ningbi
+  杜甫: 摩诘那二十八个字，背下了。裴君念了四遍，还想念第五遍。
+@end
+@novel 他们每个人的诗都骗过我一点。瀑布没有三千尺，山里不是没有人，月亮底下也不是三个人。我把杜甫这首从头到尾找了一遍，想找出哪怕一处。山在，草在，花上是水，鸟叫的时候他肩膀真的跳了一下，簪子真的掉进了草里。没有谎。所以也就没有地方可以躲。
+-> ch5_gate
+
+// ───────── 八、金光门 ─────────
+
+## ch5_gate
+@fade paper 800
+@show xiaoman
+@warp dufu gate
+@warp xiaoman gate_k
+@player gate_me
+@fade clear 900
+@cam gate wide
+: 金光门开了半扇。雾里有几个人影在排队，谁也不出声。
+: 小满领着孩子们站在墙后头。她给杜甫包了四个饼。
+@cam dufu near
+杜甫: 石头。双儿。阿九。大头。小豆……
+: 他一个一个看过去，一个没漏。
+@if flag.c5_fourteen
+  杜甫: 我到了凤翔，就跟他们说，城里还有十四个。
+  小满: 十五个。
+  杜甫|smile: 十五个。
+@else
+  杜甫: 我到了凤翔，就跟他们说，城里还有十三个。
+  小满: 十四个。
+  杜甫|smile: 十四个。
+@end
+@if flag.c5_whistle_given
+  : 有人扯了扯他的衣角。
+  阿九: 先生。
+  : 小满的手停在半空。
+  阿九: 鞋。
+  : 杜甫低头。左脚的草绳松了。他蹲下去系，系了很久很久。
+  @bond dufu 3
+@end
+? 路上别记账，看路。
+  @heart qing 1
+  杜甫: 好。……那我记在心里。
+? 你的诗，会比城长久。
+  @heart hao 1
+  : 他想了想，摇头。
+  杜甫: 我倒愿意换。
+杜甫: 见着太白兄，替我说一声。
+杜甫: 那天他没有回头，我知道的。背挺得那么直，一看就是忍着。
+@goto dufu gate_s
+: 轮到他了。
+@if flag.c5_soldier
+  : 守门的把脸抬起来。是那个姓田的，甲还是大一圈。
+  @if flag.ningbi && flag.c5_ningbi_way=='sole'
+    : 他摸到鞋底新的针脚。停住了。
+  @elif flag.ningbi && flag.c5_ningbi_way=='lantern'
+    : 他举起那盏灯，竹骨上有一条很细的胶缝。
+  @else
+    : 他翻开杜甫的本子。一页一页，全是人名。
+  @end
+  : 他看了看我。
+  @if flag.c5_soldier=='real'
+    守街的兵: ……这老丈，去打猎的？
+    我: 嗯。打猎。
+  @else
+    守街的兵: 我娘也这个岁数。
+  @end
+  守街的兵: 走。快走。
+@else
+  : 饼一个一个掰开，本子抖了三遍，又去拆他的发髻。
+  @if flag.ningbi && flag.c5_ningbi_way=='sole'
+    : 军士踢了踢那双麻鞋，嫌脏，没有碰。
+  @elif flag.ningbi && flag.c5_ningbi_way=='lantern'
+    : 军士拿起灯晃了晃，没有油，扔还给他。
+  @end
+  : 军士捏着那根簪子掂了掂。铜的。
+  ? 军爷，那是我爹的。
+    @heart hao 1
+    军士: 你爹？你穿的这叫什么东西？
+    我: 所以他才气白了头。
+    : 后头有谁没忍住，笑了一声。那军士也扯了扯嘴角，把簪子扔在地上。
+    杜甫: ……令尊知道吗？
+  ? （低下头，不出声）
+    @set c5_hairpin_lost
+    : 军士把簪子揣进了怀里。杜甫拔了根草，把头发绾上。
+@end
+@cg c5_gate pull 11000
+: 雾里只听得见草鞋的声音，一下轻，一下重。
+: 停了一次。他回头了，我看不清脸。
+@wait 1500
+: 我站得笔直，一直看到看不见。
+@cg none
+@hide dufu
+@set c5_dufu_gone
+@codex c_jinguangmen
+@novel 杜甫在一个有雾的早上，从金光门出了城。他回了一次头。我想起李白的话，说看了他就走不成了。我还是看了，一直看到雾里什么也没有。他要走三百里山路去凤翔，脚上是一双开了口的麻鞋。后来他写自己见到天子的样子，两只袖子都露着胳膊肘。他没有写，鞋是谁提醒他系好的。
+-> ch5_leave
+
+// ───────── 九、小满 ─────────
+
+## ch5_leave
+@goto me xiaoman d=1.2
+@cam xiaoman~me mid
+: 孩子们一个一个往回走。她数到最后一个，没有跟上去。
+小满: 你要走了。
+我: 你怎么知道？
+小满: 你站的样子。脚尖朝外。十岁那年我就看见了。
+? 跟我走。出城，往南。
+  @set xiaoman_leave urge
+  @heart hao 1
+  小满: 这些孩子，这些箱子。你扛哪个？
+  我: 我都扛。
+  小满: 师父，你连自己哪天走都说了不算。
+  : 她说得不重。我没有话可以回。
+  小满: 你想让我好，我知道。我就在这儿好。
+? 你留下，是想好了的？
+  @set xiaoman_leave stay
+  @heart jing 1
+  小满: 总得有人在。人回来了，街上得有盏灯，不然他当走错了。
+  我: 好。
+  : 她等了等，等我劝她。我没有劝。
+  小满: ……你倒是变了点。
+@memo xiaoman c5_light
+@prop fee at xiaoman/R model=lamp
+@act xiaoman give 1.4 at=me &
+@prop fee to me/R 300 arc=.03
+: 一盏灯，很小，糊得很匀，还没有点。上头一个字，墨没干透：“{word}”。
+@prop fee off
+@item xiaoman_lamp 1
+小满: 纸是边角料，没字的。别心疼。
+@if flag.burned
+  小满: 箱子我再抄。有些诗，外头还有人记得。
+  小满: 杜先生问人，我问诗。差不多的活。
+@else
+  小满: 箱子我守着。守得住一天是一天。
+@end
+@bond xiaoman 5
+小满: 师父。下回你来，我多大？
+我: ……不知道。
+小满: 那我尽量别长太快。
+@if !flag.lantern_wood && !item.charcoal && !flag.c5_dug && !flag.ningbi && !flag.c5_soldier && !flag.c5_wait
+  @road c5_empty
+@end
+@quote 小满: 那我尽量别长太快。
+: 白从街那头漫过来，漫过灯楼，漫过草。
+: 她没有挥手，拿袖子擦了一下脸，擦得满脸是灰。
+@if flag.c5_whistle_given
+  : 身后有鸟叫了两声。我知道是谁。
+@end
+@hide xiaoman
+@illus shot
+@novel 小满送给我一盏灯。她问，下回你来，我多大？我说不知道。她说，那我尽量别长太快。我听见底下有个孩子喊饿。她应了一声，下去了。白漫过来的时候，我最后看见的是那根竹竿，竹圈空着，让风吹得转半圈，又转回来。
+@fade paper 1600
+@chapter ch6
+
+// 揭回 757：刚在底下留过东西
+## ch5_back
+@set c5_backed
+: 酒肆的瓦堆上，多了一只黑猫。刚才没有的。它低头闻一条瓦缝。

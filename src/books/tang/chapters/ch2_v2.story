@@ -282,7 +282,6 @@
   小满: 埋深点。浅的，狗会刨。
   小满: 上头摆三颗石子。我怕忘了。
   @set buried_lamp
-  @set c2_fresh
   @road c2_buried
   @memo xiaoman c2_lamp
   @bond xiaoman 3
@@ -307,6 +306,7 @@
   : 一块石板，边上用炭画了盏灯。底下是小满住的地方。
 @end
 ? 下去看看。
+  @peel off
   @fade black 500
   @panel cellar
   @player cl_in
@@ -326,6 +326,7 @@
 @fade black 500
 @player slab_x
 @fade clear 600
+@peel on
 @cam free
 
 ## ch2_cell_dig
@@ -340,7 +341,6 @@
   ? 往里挖三尺。（一个时辰）
     @hour
     @set cellar deep
-    @set c2_fresh
     @road c2_deep
     @show xiaoman
     @warp xiaoman cl_k1
@@ -405,7 +405,6 @@
   胡姬|smile: 米又不占铺。让她替我看着，看到生虫，就算她的。
 ? 十二年以后，别在长安。 {if flag.c2_seen && !flag.c2_warn}
   @set c2_warn
-  @set c2_fresh
   @road c2_warn
   @memo huji c2_warn
   @cam huji near
@@ -1128,6 +1127,9 @@
   小满: 这个字念什么？
   我: 明年教你。
   小满: ……那我先不洗手。
+@if flag.cellar!='deep'
+  @set cellar none
+@end
 @bond xiaoman 3
 @cam xiaoman wide
 : 她提着灯往西走，走几步，回头看一眼灯，又看一眼我。
