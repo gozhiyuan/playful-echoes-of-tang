@@ -3,6 +3,7 @@
 // 两层共用同一份地形、崖壁、石头的几何，只换材质和颜色；凡是“一样的东西”都走 both()。
 import * as F from './_flora.js';
 import * as A from '../../../engine/arch.js';
+import { lushanTouch } from './_lushan_touch.js';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 export const FL = 5.7, WL = 5.0, LIP = [1, 78, -59], POOL = [.5, -44];           // 潭边地面、潭水、瀑布口、潭心
 const TOP = 64;                                                                     // 石台
@@ -136,6 +137,7 @@ export default function lushan3(w) {
   w.inEra(756, () => w.add(N.puffs({ n: 8, at: [-29, 92, -57], spread: [5, 3, 4], size: [6, 12], rise: .1, alpha: .2, life: 18, color: '#e4e8f4', seed: 5, drift: [.4, .1] })));
   galaxy(w);
   houses(w, { mk, dress, height, woodM, leafM, rockM, bare, R0, lerp });
+  lushanTouch(w, { mk, both, height, woodM, leafM, rockM, bare, R0, Bs, Ss, FL, wallE });   // 上手的小东西（不说话的互动）
   shots(w);
   // ---------- 光 ----------
   const day = (h) => { const k = Math.max(0, Math.min(3, h)) / 3, mx = (a, b) => hx(N.mixc(a, b, k)), v = (a, b) => a.map((q, i) => lerp(q, b[i], k)); return [{ sun: v([-.72, .3, .5], [-.3, .62, .62]), sunCol: mx('#ffdca0', '#fff4d8'), shade: mx('#8b86ae', '#8f9cbe'), mist: mx('#efd6b8', '#e8e8da'), top: mx('#8fa6c2', '#7db4cd'), low: mx('#f3d2a2', '#f2ead0'), cloud: .5, fog: [70, 340, 5, .34] }, { sun: v([-.7, .3, .5], [-.3, .6, .62]), sunCol: mx('#f0e2e0', '#f1f4fa'), shade: mx('#7078a2', '#7c8cb4'), mist: mx('#d6d6e4', '#dfe6f0'), top: mx('#8e9cc0', '#9db2cc'), low: mx('#e2d8e0', '#e6eaf0'), cloud: .85, fog: [48, 250, 6, .46] }]; };

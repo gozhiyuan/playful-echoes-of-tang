@@ -674,6 +674,8 @@
     -> ch1_dusk
   ? 等我一下，还有点事。
     李白: 快些。月亮不等人，蛇也不等人。
+@elif flag.t_c1_shi && !flag.c1_shi_give
+  -> ch1_shi
 @elif !flag.c1_roam_a
   @set c1_roam_a
   李白: 疑是……疑是什么来着。你别说话，它刚才来过。
@@ -703,6 +705,34 @@
   ? 还没有。我再转转。
     李白: 转。替我问问它，到底像什么。
 @end
+@cam free
+
+// 袖子里的柿子（上手 c1_shi）
+## ch1_shi
+@cam libai near
+李白: 你袖子里鼓的是什么？
+? 柿子。给你。
+  @set c1_shi_give yes
+  @memo libai c1_shi
+  @bond libai 1
+  @act me give 1.4 at=libai &
+  : 他接过去，在袍子上蹭了蹭，咬了一大口。
+  @wait 700
+  @act libai startle 1.2 &
+  : 他不动了。
+  李白|surprise: ……我舌头呢？
+  我: 这种是涩的，要放软了才能吃。
+  李白: 你怎么不早说！
+  ? 你没问。
+    : 他瞪着我，把剩下的也吃完了。
+    李白: 扔了可惜。它长了一年呢。
+  ? 你咬得太快。
+    李白|laugh: 我做什么都太快！
+    : 他皱着脸，把剩下的也吃完了。
+? 没什么。
+  @set c1_shi_give no
+  李白: 没什么，怎么是圆的？
+  : 我把袖子捏紧了一点。他很大度地看了会儿瀑布。
 @cam free
 
 // 潭边坐一个时辰（隐：望庐山瀑布其一）

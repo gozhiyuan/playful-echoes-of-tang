@@ -14,6 +14,7 @@ import { under, prefetch, clearPrefetch, prefetchGate, netTier } from './asset.j
 import { Stage } from './stage.js';
 import * as SC from './scroll/play.js';
 import { EraWorld, TearView } from './eras.js';
+import { Touch } from './touch.js';
 import { UI } from '../ui/index.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const LS = store; // 存档走平台层
@@ -63,6 +64,7 @@ export class Game {
     for (const [id, a] of w.actors) { if (id === 'player') { a.look = null; continue; } if (!w.here(a)) continue; const d = Math.hypot(a.pos.x - p.x, a.pos.z - p.z); a.look = d < (a.look ? 5.6 : 4.6) && a.g.visible ? p : null; const e = a.entry; if (e?.talk && a.g.visible && !a.path) cand(d, 2.9, { label: e.name || this.book.cast[id]?.name || id, talk: 1, run: () => this.start(e.talk, null, a) }); }
     const c = this.cat; if (c && !c.entry?.talk && c.g.visible && !(w.v2 && !this.has(this.chapter.petIf || '1'))) cand(Math.hypot(c.pos.x - p.x, c.pos.z - p.z), 1.5, { label: '摸摸墨团', pri: 1.2, run: () => this.petCat() });
     const cn = w.crowdNear?.(p.x, p.z, 1.6); if (cn) cand(cn.d, 1.6, { label: '搭话 · ' + cn.name, pri: 1.4, run: () => this.bark(cn.name, cn.say(), 3400) }); // 路人闲话（crowd.js）
+    if (w.touch || ch.touch) (w._touch ||= new Touch(this, w, ch)).near(p, cand); // 上手（touch.js）
     if (!this.near || !best || this.near.label !== best.label) this.ui.interact(best ? (best.talk ? '与' + best.label + '说话' : best.label) : null); this.near = best;
     const g = this.goal = (ch.goals || []).find((g) => this.has(g.if)); let gp = g && !(w.v2 && g.era != null && g.era !== w.era) && (w.actors.get(g.actor)?.pos || w.points[g.at]); if (gp) gp = w.via?.(p, gp) || gp; /* 隔着一层（人在地窖里）：先指出口 */ const reach = gp && w.dist(p.x, p.z, gp.x, gp.z); const look = !!g?.look && (ch.gazes || []).some((z) => z._ok && z.at === g.at && this.gazeDist(z) < (z.range || 60)); let dir = null; if (gp) { const f = w.camera.getWorldDirection(V(0, 0, 0)), a = Math.atan2(gp.x - p.x, -(gp.z - p.z)) - Math.atan2(f.x, -f.z); dir = Math.atan2(Math.sin(a), Math.cos(a)); } this.ui.goal(g?.text || '', reach ? Math.round(reach) : null, dir, look); this.goalP = gp;
     for (const z of ch.gazes || []) z._ok = !this.state.images.includes(z.image) && this.has(z.if) && (z.era == null || z.era === w.era); const gz = (ch.gazes || []).find((z) => z._ok && this.gazeDist(z) < Math.min(z.range || 60, 55)); if (gz && !this._gzHint) { this._gzHint = 1; this.ui.gazeCue?.(true); } else if (!gz && this._gzHint) { this._gzHint = 0; this.ui.gazeCue?.(false); }

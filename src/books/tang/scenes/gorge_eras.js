@@ -5,6 +5,7 @@ import { hullGeo, flag } from './gorge.js';
 import { paper } from '../../../engine/card.js';
 import { applyTime, TIMES } from '../../../engine/paint.js';
 import { hasModel } from '../../../engine/actors.js';
+import { gorgeTouch } from './_gorge_touch.js';
 const T7 = "flag.leave_tree=='tree'", TP = "flag.leave_tree=='pier'", W = (p) => `flag.leave_wine=='${p}'`, C = (c) => `flag.leave_word=='${c}'`;
 export function gorgeEras(w, { A, C: beach, hA, hC, TOP, shore }) {
   const { N } = w, T = w.THREE, S = N.sharedMat(), at = (m, x, z, y = null, ry = 0, s = 1) => { m.position.set(x, y ?? hA(x, z), z); m.rotation.y = ry; m.scale.setScalar(s); return m; }, mk = (p, o) => N.mesh(p, S, o);
@@ -67,6 +68,7 @@ export function gorgeEras(w, { A, C: beach, hA, hC, TOP, shore }) {
     G.add(w.when(T7, at(sap(), -4.2, 9.6), 725), w.when(TP, at(sap(), 9.3, -17.5), 725)); const dirt = () => mk([N.ball(.34, { color: '#7c5f46', scale: [1.1, .28, .8], jitter: .5 }, 2)]); G.add(w.when(W('beach'), at(dirt(), 3.4, -23.4), 725), w.when(W('tree'), at(dirt(), -3.6, 8.9), 725), w.when(W('tea'), at(dirt(), -3.4, -17.2), 725));
     for (const c of ['等', '归', '轻']) G.add(w.when(C(c), word(w, c, '#f3efe4', 1), 725)); G.add(w.when('flag.c6_free', hand(w, 'baidi/p_hand', post), 725), w.when('flag.c6_paw', paws(w), 725));
   }, A);
+  gorgeTouch(w, { A, beach, hA, hC, TOP, shore });   // 上手的小东西（不说话的互动）
   // ---------- 江上 ----------
   let R = null, D = null; const V = (x, y, z) => new T.Vector3(x, y, z), OZ = -420;
   const seats = () => { const b = R.boat, s = b.userData.seat; b.updateMatrixWorld(true); const put = (n, k, dy = 0) => { const v = V(s[k][0], s[k][1] + dy, s[k][2]).applyMatrix4(b.matrixWorld); w.points[n] = { x: v.x, y: v.y, z: v.z, yaw: b.rotation.y + ({ boat: 0, boat_b: Math.PI, boat_c: 0 })[n] }; }; put('boat', 'player'); put('boat_b', 'libai'); put('boat_c', 'boatman'); };
