@@ -1,4 +1,5 @@
 // 现代 · 西安 · 古籍修复室（雪夜 / 晨光）。房间 9×7m：北墙大窗，长案居中偏北，西墙书架，东墙纸墙（大墙板），南墙门。
+import { studioEras } from './studio_eras.js';
 import { FONT } from '../../../engine/cinema.js'; import { fontSlices } from '../../../engine/fonts.js';
 const W2 = 4.5, D2 = 3.5, H = 3.3, TY = .8;                       // 半宽 半深 层高 案面高
 const SW = 2.0, SH = .43, SX = -.1, SZ = -1.42, PX = 2400, PY = 520, PEEL = .5;   // 手卷尺寸(米)/画布/揭裱区宽
@@ -117,6 +118,7 @@ export default {
     };
     w.onUpdate((t) => { lampA.k = (w.isNight ? 1.35 : .5) * (1 + .012 * Math.sin(t * 11)); lampB.k = w.isNight ? .42 : .12; if (w.isNight && phL.k > 0) phL.k = .55 + .35 * (Math.sin(t * 30) > 0 ? 1 : 0) * (t % 3 < .8 ? 1 : 0); });
     w.amb = [];
+    if (w.v2) studioEras(w, { TY });
   },
 };
 // ============ 局部构件 ============

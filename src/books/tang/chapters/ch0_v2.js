@@ -1,7 +1,7 @@
 // 序章 留白（V2 长卷 'studio' 的雪夜两幅）。剧本 ch0_v2.story。目标：两分钟内伸手进画。
 const S = '!flag.c0_signed';
 export default {
-  id: 'ch0', no: '序章', title: '留白', sub: '2026 · 冬夜 · 西安', scroll: 'studio', scene: 'studio', variant: null,
+  id: 'ch0', no: '序章', title: '留白', sub: '2026 · 冬夜 · 西安', scroll: 'studio', scene: 'studio', world: '3d', eras: [2026], variant: null,
   spawn: 'start', time: 'night', weather: 'none', music: 'studio', battery: 87, start: 'ch0_start', paint: 'full', cover: 'cg/c0_lift',
   juan: { to: 36, skip: true }, letters: [], // 序章没有卷末手卷：skip 要导演在 gotoChapter 里认一下；没认之前也只画雪夜两幅
   actors: [{ id: 'cat', name: '墨团', model: 'cat', at: 'cat', pose: 'sit', era: 2026, if: 'flag.c0_signed', talk: 'ch0_idle', wander: 0 }],
