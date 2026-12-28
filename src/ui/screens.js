@@ -37,7 +37,7 @@ export async function chapterCard(ui, { no = '', title = '', sub = '', battery, 
 
 const endStats = (ui, s) => { const B = ui.book_, n = Object.keys(B.cards || {}).length, m = s.playtime / 60 | 0, best = Object.entries(s.bond || {}).filter(([, v]) => v >= 40).sort((a, b) => b[1] - a[1]).map(([k]) => B.cast?.[k]?.name).filter(Boolean); return [['同行', (m >= 60 ? CN(m / 60 | 0) + '时' : '') + CN(m % 60) + '分'], ['意象', `${CN(s.images || 0)} · 共${CN(n)}`], s.poems ? ['席间得诗', CN(s.poems) + '首'] : null, best.length ? ['知己', best.join('、')] : null, s.cats ? ['摸过墨团', CN(s.cats) + '次'] : null].filter(Boolean).map(([label, value]) => ({ label, value })); };
 
-const againLine = (ui) => { const n = Object.values(ui.book_.roads || {}).length, m = new Set(ui.game?.meta?.roads || []).size; return n && m < n ? `你走过${CN(m)}条路。还有人在别的路上等` : '有些话，这回知道该怎么说了'; };
+const againLine = (ui) => { const n = Object.values(ui.book_.roads || {}).length, m = new Set(ui.game?.meta?.roads || []).size; return n && m && m < n ? `你走过${CN(m)}条路。还有人在别的路上等` : '有些话，这回知道该怎么说了'; };
 export function endingPage(ui, { id, title = '', text = '', stats } = {}) {
   return new Promise(res => {
     const paras = (Array.isArray(text) ? text : String(text).split(/\n+/)).filter(Boolean), st = stats && typeof stats.playtime === 'number' ? endStats(ui, stats) : Array.isArray(stats) ? stats.map(s => Array.isArray(s) ? { label: s[0], value: s[1] } : s) : Object.entries(stats || {}).map(([label, value]) => ({ label, value })); let done = false;
