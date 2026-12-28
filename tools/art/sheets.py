@@ -5,14 +5,17 @@ from lib import *
 REF='m/'  # 母本所在（相对出图目录的上级）
 J=[]
 # 光写 jacket，模型会画成带扣子、翻领、口袋的近代衣服：唐人的衣服一律改说成交领、系带。羽绒服和今人不动。
-TANG=" Everyone's clothes are eighth-century Tang Chinese: every garment is either a wrap-over with its two front edges crossing in a V on the chest and held shut only by the belt, or a plain round-necked robe; plain smooth cloth."
+def TANG(t):
+    v='every garment wraps over with its two front edges crossing in a V on the chest, held shut only by the belt';r='every robe has a plain close round collar and falls straight from the shoulders, held by the belt'
+    R='round-collar' in t;V='wrap-over' in t or 'cross-collar' in t or not R
+    return " Every figure wears exactly the same clothes in the same colours. Eighth-century Tang Chinese dress: "+('; '.join(x for x,k in((v,V),(r,R)) if k))+"; smooth plain cloth."
 def tang(t):
     if 'down jacket' in t or 'present-day' in t or 'today' in t:return t
     t=re.sub(r'\bsleeveless ([a-z -]*?)jacket\b',r'\1wrap-over tunic with bare arms',t);t=re.sub(r'\bjacket and (long )?skirt\b','narrow-sleeved wrap-over top tucked into a long skirt tied high under the bust with a ribbon',t)
     return re.sub(r'\bjacket\b','wrap-over tunic',t)
 def add(g,id,prompt,w,h,seed=1,ref=None,refw=640):
     q=tang(prompt)
-    if g in ('cast','cast2') and 'present-day' not in q and 'today' not in q and not ref and 'animal' not in q and id!='cat':q=q.replace(PLAIN,TANG.strip()+' '+PLAIN)
+    if g in ('cast','cast2') and 'present-day' not in q and 'today' not in q and not ref and 'animal' not in q and id!='cat' and 'bare-chested' not in q and 'caftan' not in q:q=q.replace(PLAIN,(TANG(q) if 'the same person drawn' in q else TANG(q).split('.',1)[1]).strip()+' '+PLAIN)
     prompt=q
     if len(sys.argv)<2 or g in sys.argv[1:]:J.append(dict(id=id,prompt=prompt,w=w,h=h,seed=seed,**({'ref':ref,'refw':refw} if ref else {})))
 def sheet(g,id,who,poses,seed=1,ref=None,w=1344,h=768):
