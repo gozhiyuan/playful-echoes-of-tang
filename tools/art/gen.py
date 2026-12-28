@@ -1,5 +1,5 @@
 """V2 插画出图：FLUX.2 klein 4B（Apache 2.0）本机 CPU 渲染，不调用任何付费接口。
-usage: gen.py jobs.json out_dir        已有的图跳过；--force 重画
+usage: gen.py jobs.json out_dir        已有的图跳过；--force 重画；--encode 只编码提示词
 jobs: [{"id","prompt","w","h","seed","steps":4,"ref":["参考图路径"]}]   ref = 照着这张图改（同一个人换表情、换姿势）
 环境变量 FLUX_DIR 指向权重目录（见 docs/V2/ART.md）"""
 import sys,os,json,hashlib,time,gc,torch
@@ -20,6 +20,7 @@ if need:
     enc=Flux2KleinPipeline._get_qwen3_prompt_embeds
     for x in need:torch.save(enc(text_encoder=te,tokenizer=tk,prompt=[x],dtype=torch.bfloat16,device='cpu',max_sequence_length=512,hidden_states_layers=(9,18,27)),key(x))
     print('编码',len(need),'条 %.0fs'%(time.time()-t),flush=True);del te;gc.collect()
+if '--encode' in sys.argv:sys.exit()
 t=time.time();tr=Flux2Transformer2DModel.from_pretrained(D,subfolder='transformer',torch_dtype=torch.bfloat16);vae=AutoencoderKLFlux2.from_pretrained(D,subfolder='vae',torch_dtype=torch.bfloat16)
 pipe=Flux2KleinPipeline(scheduler=sch,vae=vae,text_encoder=None,tokenizer=tk,transformer=tr,is_distilled=True);pipe.set_progress_bar_config(disable=True);print('装载 %.0fs'%(time.time()-t),flush=True)
 for j in jobs:
