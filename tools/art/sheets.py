@@ -13,10 +13,10 @@ def faces(g,id,who,ex,seed=1,ref=None):
     add(g,id,f"Expression sheet: the same person drawn three times side by side in three equal columns with empty gaps between them, each a waist-up half-length portrait turned three-quarters towards the left, same size. The person: {who}. In the left column: {ex[0]}. In the middle column: {ex[1]}. In the right column: {ex[2]}. {PLAIN} {STYLE}",1344,640,seed,ref)
 def things(id,L,seed=1,w=1280,h=448,g='prop'):
     add(g,id,f"Object sheet: {len(L)} separate objects drawn side by side in {len(L)} equal columns with wide empty gaps, each complete and centred in its column, seen from the side at eye level, no shadows on the ground, no people. "+' '.join(f"Column {i+1}: {t}." for i,t in enumerate(L))+f" {PLAIN} "+STYLE.replace('figure painting','painting of objects'),w,h,seed)
-PATH="Eye-level side view like a stage. A flat level path runs straight across the bottom of the picture from the left edge to the right edge, wide and empty of people. "
+PATH="Eye-level side view like a stage. An old footpath of pale trodden earth, worn irregular river stones and tufts of grass, with soft uneven natural edges, runs straight and level across the bottom of the picture from the left edge to the right edge, wide and empty of people. "
 def scene(id,desc,era='',other=None,seed=6):
     """id 例 lushan/gully；other=(后缀, 同一处在另一年代的不同之处) 会用第一张做参照，构图不变"""
     add('scene',id.replace('/','_'),PATH+desc+' '+era+' '+LAND,1344,768,seed)
     if other:add('scene2',id.replace('/','_')+'_'+other[0],'The same place, exactly the same viewpoint and the same composition, '+other[1]+' No people, no text.',1344,768,seed,[f"out/{id.replace('/','_')}.png"],896)
-def cg(id,desc,seed=7,ref=None):add('cg',id,desc+' '+LAND,1344,768,seed,ref)
+def cg(id,desc,seed=7,ref=None):add('cg',id,desc+' '+LAND,1216,688,seed,ref)
 def dump():json.dump(J,sys.stdout,ensure_ascii=False)
