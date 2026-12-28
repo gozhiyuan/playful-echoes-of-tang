@@ -18,6 +18,7 @@ wangchuan_luzhai_758 scene wangchuan/luzhai_758
 wangchuan_moss scene wangchuan/moss_744
 wangchuan_moss_758 scene wangchuan/moss_758
 c3_cup cg cg/c3_cup
+c3_zhuyu cg cg/c3_zhuyu
 c3_deer cg cg/c3_deer
 c3_moss cg cg/c3_moss
 c3_zhuli cg cg/c3_zhuli

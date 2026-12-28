@@ -1,14 +1,23 @@
 """出图清单的公用写法：sheet 定妆表（一张四姿势）、faces 表情表、things 物件表、scene 一幅景（含另一个年代）、cg 特写。各章脚本 from sheets import *，最后 dump()。
 命令行：python chN.py [组名…] > jobs.json；组名：cast cast2 face scene scene2 cg prop run title。cast2/face/scene2 里的参照图依赖前面的组先出完。"""
-import json,sys
+import json,re,sys
 from lib import *
 REF='m/'  # 母本所在（相对出图目录的上级）
 J=[]
+# 光写 jacket，模型会画成带扣子、翻领、口袋的近代衣服：唐人的衣服一律改说成交领、系带。羽绒服和今人不动。
+TANG=" Everyone's clothes are eighth-century Tang Chinese: every garment is either a wrap-over with its two front edges crossing in a V on the chest and held shut only by the belt, or a plain round-necked robe; plain smooth cloth."
+def tang(t):
+    if 'down jacket' in t or 'present-day' in t or 'today' in t:return t
+    t=re.sub(r'\bsleeveless ([a-z -]*?)jacket\b',r'\1wrap-over tunic with bare arms',t);t=re.sub(r'\bjacket and (long )?skirt\b','narrow-sleeved wrap-over top tucked into a long skirt tied high under the bust with a ribbon',t)
+    return re.sub(r'\bjacket\b','wrap-over tunic',t)
 def add(g,id,prompt,w,h,seed=1,ref=None,refw=640):
+    q=tang(prompt)
+    if g in ('cast','cast2') and 'present-day' not in q and 'today' not in q and not ref and 'animal' not in q and id!='cat':q=q.replace(PLAIN,TANG.strip()+' '+PLAIN)
+    prompt=q
     if len(sys.argv)<2 or g in sys.argv[1:]:J.append(dict(id=id,prompt=prompt,w=w,h=h,seed=seed,**({'ref':ref,'refw':refw} if ref else {})))
 def sheet(g,id,who,poses,seed=1,ref=None,w=1344,h=768):
-    n=len(poses);L=['left','second','third','right'] if n==4 else ['left','middle','right'] if n==3 else ['left','right']
-    add(g,id,f"Character pose sheet: the same person drawn {n} times standing side by side in one row on one single continuous plain background, wide empty space between the figures, no dividing lines, no panels, never touching or overlapping, elbows and hands kept close to the body, all the same size, every figure complete from the top of the head to the feet, toes covered by closed soft cloth shoes, every figure turned three-quarters towards the left edge of the picture. The person: {who}. "+' '.join(f"{a.capitalize()} figure: {p}." for a,p in zip(L,poses))+f" {PLAIN} {STYLE}",w,h,seed,ref)
+    n=len(poses);feet='' if re.search('bare feet|bare foot|foot is bare|sandals|animal',who) else ', toes covered by closed soft cloth shoes';L=['left','second','third','right'] if n==4 else ['left','middle','right'] if n==3 else ['left','right']
+    add(g,id,f"Character pose sheet: the same person drawn {n} times standing side by side in one row on one single continuous plain background, wide empty space between the figures, no dividing lines, no panels, never touching or overlapping, elbows and hands kept close to the body, all the same size, every figure complete from the top of the head to the feet{feet}, every figure turned three-quarters towards the left edge of the picture. The person: {who}. "+' '.join(f"{a.capitalize()} figure: {p}." for a,p in zip(L,poses))+f" {PLAIN} {STYLE}",w,h,seed,ref)
 def faces(g,id,who,ex,seed=1,ref=None):
     add(g,id,f"Expression sheet: the same person drawn three times side by side in one row on one single continuous plain background, wide empty space between them, no dividing lines, no panels, each a waist-up half-length portrait turned three-quarters towards the left, same size. The person: {who}. Left: {ex[0]}. Middle: {ex[1]}. Right: {ex[2]}. {PLAIN} {STYLE}",1344,640,seed,ref)
 def things(id,L,seed=1,w=1280,h=448,g='prop'):

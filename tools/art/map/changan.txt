@@ -36,6 +36,7 @@ changan_cellar_757 scene changan/cellar_757
 c2_lamps cg cg/c2_lamps
 c2_word cg cg/c2_word
 c2_ruin cg cg/c2_ruin
+c2_huabi cg cg/c2_huabi
 c2_turtle cg cg/c2_turtle
 c2_dufu cg cg/c2_dufu
 c2_wall cg cg/c2_wall
@@ -45,6 +46,7 @@ c5_street cg cg/c5_street
 c5_knife cg cg/c5_knife
 c5_wait cg cg/c5_wait
 c5_read cg cg/c5_read
+c5_liu cg cg/c5_liu
 c5_burn cg cg/c5_burn
 c5_spring cg cg/c5_spring
 c5_pin cg cg/c5_pin
