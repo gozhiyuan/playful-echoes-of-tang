@@ -5,6 +5,7 @@
 // 手里拿着：c6_has_tree c6_has_wine c6_has_chisel
 // 旧层小事：c6_paw(猫脚印) c6_swim(他不会水) c6_match(撮合) c6_song(听见歌) c6_third(第三层) c6_god(河神) c6_early(早到)
 // 雾里那句：fog_line('jiangling'|'huilai'|'zhongjian'|'tianxia'|'silent'|'name'|'huangniu')，认不认：c6_confess('yes'|'no'|'ask')
+// 念赦书信不信：c6_xin(yes|no|fold)  水边往西往东：c6_home(said|kept)  夜里三根柴：c6_log1 c6_log2 c6_log3
 // 花时辰的事：种、埋、刻、绑橹、坐着听歌，各一个。章初三个时辰（ch6.js hours）。
 
 ## ch6_start

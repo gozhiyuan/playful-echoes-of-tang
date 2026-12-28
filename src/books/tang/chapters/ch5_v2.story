@@ -2,7 +2,9 @@
 // 默认层 757（章定义 eras:[757,743]）。底下那层灯还亮着，十岁的小满在摊子上等你，等睡着了。
 // 进度：c5_met_xiaoman c5_boxes c5_met_dufu c5_letters c5_read(之后能揭，时辰 4) c5_night c5_cold c5_dawn c5_song c5_dufu_gone xiaoman_leave
 // 过夜的火四种：炭 c5_stash/c2_warn → item.charcoal｜灯楼木头 lantern_wood｜cellar=='deep'+埋的灯 c5_dug｜烧诗 burned(c5_burn_how)
-// 读前章：xiaoman_word cellar buried_lamp dufu_early c2_warn c2_hung c2_promise my_verse c2_duel granny_letter | ww_friend c3_deer wang_ink | parting one_more_day
+// 前三种也要一张纸引火：c5_fire(charcoal|lantern|lamp) c5_lit_with(lv|jiu|yu)，第六、七章认这一张
+// 先替兵写信再见裴迪：c5_pei_shut，蹲下陪他一个时辰 c5_pei_ok
+// 读前章：c2_warn_xm c4_told_du xiaoman_word cellar buried_lamp dufu_early c2_warn c2_hung c2_promise my_verse c2_duel granny_letter | ww_friend c3_deer wang_ink | parting one_more_day
 // 给后章：burned c5_burn_how ningbi c5_ningbi_way lantern_wood xiaoman_leave item.xiaoman_lamp c5_fourteen（窖深，多活一个孩子）c5_wait
 
 ## ch5_start
@@ -229,7 +231,7 @@
   杜甫: 石门那句话，我没有告诉他。十二年了，就咱们俩知道。
 @elif flag.parting=='told'
   杜甫: 石门那天，他把我的包袱重新捆了一遍。捆了那么久。
-  杜甫: 走到兖州城外我才想明白，你跟他说了什么。
+  杜甫: 走出去三十里我才想明白，你跟他说了什么。
 @elif flag.parting=='kept'
   杜甫: 石门那天，你有句话没说。你脸上写着呢。
   杜甫: 我当你是沙子进了眼。……不怪你。

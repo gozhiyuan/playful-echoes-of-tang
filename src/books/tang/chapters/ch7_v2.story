@@ -1,6 +1,6 @@
 // 第七章 问月（V2 长卷）—— 当涂，宝应元年冬（762）与 2026 年冬，墓园
 // 进度：c7_yb c7_libai c7_xm │ 花时辰的事（各一个）：c7_wine c7_copy c7_rice c7_reply leave_pine7
-// 夜里：c7_night → @compose ch7 → c7_zhang（算账，读前面各章留下的东西）→ c7_phone → c7_moon → last_night('moon'|'bed')
+// 夜里：c7_night → @compose ch7 → c7_zhang（算两笔，读前面各章留下的东西）→ 揭一回 c7_26n（可不去）→ c7_phone c7_pct(play|rec|keep) → c7_moon → last_night('moon'|'bed')
 // 天亮：c7_gone c7_dawn leave_cup7('stay'|'xiaoman'|'take') final('stay'|'return') banquet gongyue
 // 揭：2026 那一层不花时辰。c7_26 c7_peanut(knows.peanut) c7_peanut_told
 // 不许说破：他说“你托我的事，我办了”，到此为止。那是什么事，尾声才知道。
@@ -1456,6 +1456,7 @@
 
 ## ch7_phone_rec
 @act me reach 1.6 at=libai &
+@cam libai near
 : 我把它搁在他枕头边上，按了一下。一个红点亮起来。
 李白: 你那块东西怎么亮着？
 我: 它在听。
