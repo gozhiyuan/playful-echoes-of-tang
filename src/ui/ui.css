@@ -62,7 +62,7 @@ body{position:fixed;inset:0}
 .prompt.in::before{animation:wipe .4s var(--ink-ease) both}
 .act,.stick{display:none!important}
 .touch .prompt{display:none}
-.touch .act{pointer-events:none;position:absolute;right:calc(26px + var(--sar));bottom:calc(30px + var(--sab));width:104px;height:104px;display:grid!important;place-items:center;text-align:center!important;font-size:18px!important;line-height:1.25!important;letter-spacing:.06em;opacity:0;transform:scale(.8);transition:opacity .2s,transform .35s var(--ease);touch-action:none!important}
+.touch .act{color:#f3ead5;pointer-events:none;position:absolute;right:calc(26px + var(--sar));bottom:calc(30px + var(--sab));width:104px;height:104px;display:grid!important;place-items:center;text-align:center!important;font-size:18px!important;line-height:1.25!important;letter-spacing:.06em;opacity:0;transform:scale(.8);transition:opacity .2s,transform .35s var(--ease);touch-action:none!important}
 .touch .act.in{opacity:1;transform:none;pointer-events:auto}
 .act span{white-space:pre-line;position:relative;max-width:4.4em;text-wrap:balance}.gazing .act{opacity:0!important;pointer-events:none!important}
 .act .ring{position:absolute;inset:0;background:rgba(27,25,23,.72);mask:var(--tex-blot) center/118% 118% no-repeat}
