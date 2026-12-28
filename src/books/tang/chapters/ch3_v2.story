@@ -1216,7 +1216,7 @@
 ? 过去跟他说一声
   @warp wangwei ww
   @pose wangwei sit
-  @goto me ww+-1.9,0,.5 now
+  @goto me ww+.5,0,-1.9 now
   @face me wangwei
   @cam wangwei~me mid cut
   @sfx pour

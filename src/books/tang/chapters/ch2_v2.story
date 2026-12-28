@@ -900,6 +900,7 @@
 
 ## ch2_qing
 @hour
+@goto me gd_me now
 @pose player sit
 @cam garden mid
 : 我坐着等。花影子挪了半尺。
