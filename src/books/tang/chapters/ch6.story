@@ -1845,10 +1845,23 @@
   -> ch6_t_girl
 ? 为什么去[[永王|z_yongwang]]那里？ {if !flag.c6_t_yong}
   -> ch6_t_yong
-? 等他先说。
+? 等他先说。 {if !flag.c6_wait2}
   @wait 900
-  : 他没有说。江替他说了半天。
+  @if !flag.c6_wait1
+    @set c6_wait1
+    : 他没有说。江替他说了半天。
+  @else
+    @set c6_wait2
+    李白: 你比牢头有耐性。他等到第三句，就要拍桌子。
+    李白: 在里头我学会一件事。没人说话的时候，听得出谁是在等你。
+    李白|smile: 四个月，没有。今晚有。
+    @heart qing 1
+    @bond libai 1
+  @end
   -> ch6_fire
+? 接着等。 {if flag.c6_wait2}
+  : 这一回，是江先不说了。
+  -> ch6_verse
 ? 不说了。看火。
   @heart jing 1
   : 两个人看着同一团火。过了很久，他把脚往火边挪了挪。

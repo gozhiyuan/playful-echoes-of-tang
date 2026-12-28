@@ -17,7 +17,7 @@ export function parse(text, heart) {
     if (raw[0] !== ' ') {
       const [head, ...at] = raw.trim().split(/\s+/), text = head.replace(/[[\]]/g, ''), slot = [...head.replace(/\]/g, '')].indexOf('[');
       L = { id: k.id + '.' + p + '.' + k.pos[p].length, k: k.id, p, text, at: slot, opts: [], img: [], after: [], not: [], v: 2, n: 2, mood: '', say: '', ask: '', note: '' };
-      for (const a of at) { const b = a.slice(1); if (a[0] === '#') L.img = b.split(','); else if (a[0] === '*') { L.v = +b[0]; L.n = +b[1]; } else if (a[0] === '&') L.mood = b; else if (a[0] === '@') L.time = b; else if (a[0] === '^') L.label = b; else if (a[0] === '?') L.cond = b; else if (a[0] === '<') for (const x of b.split(',')) (x[0] === '!' || L.not.length ? L.not : L.after).push(x.replace('!', '')); }
+      for (const a of at) { const b = a.slice(1); if (a[0] === '#') L.img = b.split(','); else if (a[0] === '*') { L.v = +b[0]; L.n = +b[1]; } else if (a[0] === '&') L.mood = b; else if (a[0] === '@') L.time = b; else if (a[0] === '^') L.label = b; else if (a[0] === '?') L.cond = b; else if (a[0] === '>') L.want = b.split(','); else if (a[0] === '<') for (const x of b.split(',')) (x[0] === '!' || L.not.length ? L.not : L.after).push(x.replace('!', '')); }
       k.pos[p].push(L); continue;
     }
     const s = raw.slice(1);
@@ -38,6 +38,7 @@ export function fits(prev, L) {
     if (L.not.some((x) => q.text.includes(x))) return false;
   }
   for (const c in REPEAT_OK) if ([...prev, L].reduce((n, q) => n + [...q.text].filter((x) => x === c).length, 0) > 3) return false;
+  if (L.want && !L.want.some((x) => prev.some((q) => q.text.includes(x)))) return false;
   return !(L.p === 3 && L.after.length && !L.after.includes(prev[2].label));
 }
 
