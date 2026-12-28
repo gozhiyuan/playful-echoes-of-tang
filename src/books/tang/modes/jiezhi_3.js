@@ -17,7 +17,7 @@ export default async function jiezhi(ctx) {
   // 镊子，和毛掉的纸茬
   const root = new TH.Group(), tw = N.mesh([N.tube([[0, 0, .004], [.03, .06, .012], [.075, .15, .004]], [.0016, .004, .005], { color: '#a9b0b4' }, 6), N.tube([[0, 0, -.004], [.03, .06, -.012], [.075, .15, -.004]], [.0016, .004, .005], { color: '#8f979c' }, 6)], N.solidMat({ line: .7, wash: .4 })); root.add(tw); w.scene.add(root);
   const scar = (x, z) => { const s = new TH.Shape(); for (let i = 0; i < 11; i++) { const a = i / 11 * 6.283, r = .011 * (.55 + .9 * Math.abs(Math.sin(i * 5.3 + st.fray * 2))); s[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r * 1.5); } const m = new TH.Mesh(new TH.ShapeGeometry(s), w.paintMat({ color: '#dccba0', side: TH.DoubleSide, line: .5, wash: 1.6 })); m.rotation.x = -Math.PI / 2; m.position.set(x, A.y + .009, z); w.scene.add(m); };
-  const port = () => w.port, view = () => port() ? [V(A.x + .27, A.y + 1.02, A.z + .4), V(A.x + .27, A.y, A.z + .0), 40] : [V(A.x + .34, A.y + .56, A.z + .4), V(A.x + .31, A.y, A.z + .015), 42];
+  const port = () => w.port, view = () => port() ? [V(A.x + .33, A.y + 1.02, A.z + .4), V(A.x + .33, A.y, A.z + .0), 41] : [V(A.x + .34, A.y + .56, A.z + .4), V(A.x + .31, A.y, A.z + .015), 42];
   ctx.player.lock(true); g.ui.hud(false); const me = ctx.player.actor; if (me) me.g.visible = false; const c0 = w.camera.position.clone(), d0 = V(0, 0, 0); w.camera.getWorldDirection(d0); const l0 = c0.clone().addScaledVector(d0, .9), f0 = w.camera.fov; w.cam.mode = 'ext'; w.cam.pos.copy(c0); w.cam.look.copy(l0); w.cam.fov = f0;
   let done; const over = new Promise((r) => done = r); requestAnimationFrame(() => el.focus({ preventScroll: true })); if (import.meta.env?.DEV) w._jz0 = st;
   const stop = ctx.tick((dt) => {
@@ -34,7 +34,7 @@ export default async function jiezhi(ctx) {
       if (st.p >= 1) { st.end = 1; st.v = 0; say(''); setTimeout(done, calm ? 600 : 1500); }
     }
     st.back = Math.max(0, st.back - dt * .02); const p = clamp(0, 1, st.p - st.back), k = p * END, sk = mix(.44, .06, sm(.72, 1, p)) * sm(0, .06, p), ten = sm(.25, 1, st.over); S.setPeel(k, sk, calm ? 0 : ten * .0035);
-    { const e = A.w * (1 - k * .985) - .022, z = -.05, ee = e + z * sk * (1 - k), r = .02 + (A.w - ee) * .012; tw.position.set(A.x + ee + r * .6, A.y + .01 + r * 1.7 + (calm ? 0 : ten * .002 * Math.sin(st.t * 60)), A.z + z); tw.rotation.y = -.5; }
+    { const e = A.w * (1 - k * .985) - .022, z = .165, ee = e + z * sk * (1 - k), r = .02 + (A.w - ee) * .012; tw.position.set(A.x + ee + r * .6, A.y + .01 + r * 1.7 + (calm ? 0 : ten * .002 * Math.sin(st.t * 60)), A.z + z); tw.rotation.y = -1.15; }
     const [cp, cl, cf] = view(), q = sm(0, 1.1, st.t), px = -.05 * p; w.cam.pos.lerpVectors(c0, cp, q); w.cam.look.lerpVectors(l0, cl, q); w.cam.pos.x += px * q; w.cam.look.x += px * q; w.cam.fov = mix(f0, cf, q);
   });
   try { await over; } finally { stop(); off.forEach((f) => f()); clearTimeout(st.tt); S.setPeel(END); w.scene.remove(root); tw.geometry.dispose(); el.remove(); if (me) me.g.visible = true; ctx.player.lock(false); g.ui.hud(true); }
