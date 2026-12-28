@@ -2,7 +2,7 @@
 // 时间紧接第六章：同一年（759），李白遇赦东下，杜甫不知道。接口见 docs/V2/ch6b.md。
 const A = 'flag.w8_autumn', S = '!flag.w8_autumn', M = 'flag.w8_morn', N = 'flag.w8_night', H = 'flag.w8_hall', DR = 'flag.w8_dream';
 export default {
-  id: 'ch6b', no: '第六章 · 外篇', title: '客秦州', sub: '乾元二年 · 春 · 卫八家', scroll: 'weiba', scene: 'studio', spawn: 'start', time: 'night', weather: 'rain', music: 'none', battery: 1,
+  id: 'ch6b', no: '第六章 · 外篇', title: '客秦州', sub: '乾元二年 · 春 · 卫八家', scroll: 'weiba', scene: 'weiba', world: '3d', spawn: 'start', time: 'night', weather: 'rain', music: 'none', battery: 1,
   start: 'w8_start', paint: 'full', hours: 3, letters: ['dufu', 'weiba', 'ajiu'], composePoet: 'dufu', cover: 'cg/w8_lamp', ready: false,
   actors: [
     { id: 'libai', name: '李白', model: 'libai_old', at: 'maple', pose: 'sad', era: 759, if: DR, talk: 'w8_dreaming', wander: 0 },
@@ -55,6 +55,7 @@ export default {
     { when: 'first', t: '留一寸。剪到根，它就不长了。' }, { when: 'good', t: '这一把齐。' }, { when: 'high', t: '剪高了。阿娘要说你手松。' },
     { when: 'deep', t: '剪到根了……那一丛，明年得歇着。' }, { when: 'last', t: '窗纸上，两个人影都不动了。' }, { when: 'end', t: '剪了还长。人怎么不长？' } ] },
   add: {
+    models: { weiba: { file: 'villager_m' }, weiba_young: { file: 'player_m_tang' }, w8_dalang: { file: 'villager_m' }, w8_ajiu: { file: 'villager_f' }, w8_douzi: { file: 'child' } },   // 新模型画好以前先用这些顶着
     cards: {
       yizhandeng: { name: '一盏灯', cat: 'ren', mood: 'qing', ch: 6, hidden: false, desc: '两个人隔着它，你看我，我看你。头发先被照见。' },
       chunjiu: { name: '春韭', cat: 'mu', mood: 'qing', ch: 6, hidden: false, desc: '下着雨才嫩。留一寸，明年还长。' },
