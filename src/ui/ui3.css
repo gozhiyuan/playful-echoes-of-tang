@@ -2,6 +2,8 @@
 .v2 .eot-hud{color:var(--ink);text-shadow:0 0 6px rgba(240,230,205,.9),0 0 2px rgba(240,230,205,.95)}
 .v2 .goal::before,.v2 .hud-r::before{background:rgba(238,228,204,.86)}
 .v2 .goal .ga{color:var(--cin)}.v2 .goal .gd{color:var(--ink2);opacity:1}
+.touch.v2 .hud-r .hbtn:not(.hb-gaze)>i{background:var(--ink);filter:none}
+.v2 .batt.low{color:var(--cin);text-shadow:none}
 .v2 .prompt{color:#f3ead5;bottom:calc(4.5vh + var(--sab));font-size:18px}
 /* 对白 */
 .v2 .band i{background:linear-gradient(#efe6d0,#e2d6b9);opacity:.95}
