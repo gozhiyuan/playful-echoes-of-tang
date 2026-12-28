@@ -98,7 +98,16 @@
 "岔20.ch3":{"ok":true,"commit":"c723e08","walk":"e62fadfd43","content":"d253414e57","secs":55},
 "mengxing2.ch0":{"ok":true,"commit":"c723e08","walk":"ee6f9d6d02","content":"f946803888","secs":88},
 "岔20.ch4":{"ok":true,"commit":"c723e08","walk":"caf3989fe6","content":"e3f12ce75f","secs":109},
-"mengxing2.ch1":{"ok":true,"commit":"c723e08","walk":"7643dee9c5","content":"5428619847","secs":92,"drift":2}
+"mengxing2.ch1":{"ok":true,"commit":"c723e08","walk":"7643dee9c5","content":"5428619847","secs":92,"drift":2},
+"岔20.ch4b":{"ok":true,"commit":"c723e08","walk":"ef14e9b8cf","content":"8cdc19e144","secs":53,"drift":1},
+"mengxing2.ch2":{"ok":true,"commit":"c723e08","walk":"b3a161ea1c","content":"3394bea29c","secs":75},
+"岔20.ch5":{"ok":true,"commit":"c723e08","walk":"72687d54ee","content":"3de101a448","secs":61},
+"mengxing2.ch3":{"ok":true,"commit":"c723e08","walk":"b90b5f917e","content":"d253414e57","secs":62},
+"岔20.ch6":{"ok":true,"commit":"c723e08","walk":"dfbfbe3d57","content":"7d42ec3fa8","secs":97},
+"mengxing2.ch4":{"ok":true,"commit":"c723e08","walk":"9d352123ce","content":"e3f12ce75f","secs":111},
+"岔20.ch6b":{"ok":true,"commit":"c723e08","walk":"7dcf3c38f2","content":"87e6bc0a45","secs":77},
+"mengxing2.ch4b":{"ok":true,"commit":"c723e08","walk":"8016d89af0","content":"8cdc19e144","secs":81,"drift":1},
+"岔20.ch7":{"ok":true,"commit":"c723e08","walk":"7d21a08a5f","content":"5614497cd1","secs":104}
 },"entries":{
 "路:c0_sign":{"seg":"guren.ch0","commit":"f4576d2","n":[0]},
 "路:c1_cup":{"seg":"gongyue.ch1","commit":"c723e08","n":[0]},
@@ -336,6 +345,7 @@
 "重走:ch7/ch7_phone_xm/choice/again/底下一句是低头。你为什么":{"seg":"liubai2.ch7","commit":"c723e08","n":[0]},
 "照应:ch7/flag.xiaoman_word=月":{"seg":"liubai2.ch7","commit":"c723e08","n":[0]},
 "照应:ch7/flag.dufu_early=poem":{"seg":"liubai2.ch7","commit":"c723e08","n":[0]},
-"路:c3_window":{"seg":"岔20.ch3","commit":"c723e08","n":[0]}
+"路:c3_window":{"seg":"岔20.ch3","commit":"c723e08","n":[0]},
+"照应:ch7/flag.leave_bamboo=window":{"seg":"岔20.ch7","commit":"c723e08","n":[0]}
 },"books":{
 }}
