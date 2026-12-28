@@ -92,12 +92,16 @@ tp=pos[got];tn_=nrm(nor[got]);ok=go>.15;tr=cKDTree(gp[ok]);dd,ii=tr.query(tp,16,
 def view(sgn,colr,S_=1000):   # 从正（+z）或背（-z）看：返回 图、深度
     s=S_*.94/H;q=np.array(m.vertices);sx=lambda p:(S_/2+sgn*p[:,0]*s);sy=lambda p:(S_*.97-p[:,1]*s);z_=np.full((S_,S_),-9.,np.float32);im=np.ones((S_,S_,3),np.float32);X=sx(tp).astype(int).clip(0,S_-1);Y_=sy(tp).astype(int).clip(0,S_-1);zz=tp[:,2]*sgn;o=np.argsort(zz)
     fp,fi=trimesh.sample.sample_surface(m,900000,seed=1);a1=sx(fp).astype(int).clip(0,S_-1);a2=sy(fp).astype(int).clip(0,S_-1);o2=np.argsort(fp[:,2]*sgn);z_[a2[o2],a1[o2]]=fp[o2,2]*sgn;z_=cv2.dilate(z_,np.ones((3,3)));_,q=cKDTree(tp).query(fp[o2],1,workers=-1);im[a2[o2],a1[o2]]=colr[q];return im,z_,sx,sy
+def pick(q,X,Y,smooth):
+    if not smooth:return q[np.round(Y).astype(int).clip(0,q.shape[0]-1),np.round(X).astype(int).clip(0,q.shape[1]-1)]
+    from scipy.ndimage import map_coordinates as mc
+    c=np.stack([Y,X]);return mc(q,c,order=1,mode='nearest') if q.ndim==2 else np.stack([mc(q[...,i],c,order=1,mode='nearest') for i in range(q.shape[2])],1)
 src=np.zeros_like(col);wt=np.zeros(len(col));dbg=[]
 for sgn,pth in((1,a.front),(-1,a.back)):
     if pth=='-':continue
-    im,zb,sx,sy=view(sgn,col);I=np.array(Image.open(pth).convert('RGBA'))/255.;al=I[...,3]>.5;ys,xs=np.where(al);sil=zb>-8;y2,x2=np.where(sil);mp=lambda u,s0,s1,d0,d1:(u-s0)/(s1-s0)*(d1-d0)+d0;gy,gx=np.mgrid[0:1000,0:1000].astype(np.float32);B=cv2.remap(I.astype(np.float32),mp(gx,x2.min(),x2.max(),xs.min(),xs.max()),mp(gy,y2.min(),y2.max(),ys.min(),ys.max()),cv2.INTER_AREA);B3=B[...,:3]*B[...,3:]+1-B[...,3:]
+    im,zb,sx,sy=view(sgn,col);I=Image.open(pth).convert('RGBA');kz=min(1,1080/I.height);I=np.array(I.resize((round(I.width*kz),round(I.height*kz)),Image.LANCZOS))/255.;al=I[...,3]>.5;ys,xs=np.where(al);sil=zb>-8;y2,x2=np.where(sil);mp=lambda u,s0,s1,d0,d1:((u-s0)/(s1-s0)*(d1-d0)+d0).astype(np.float32);gy,gx=np.mgrid[0:1000,0:1000].astype(np.float32);B=cv2.remap(I.astype(np.float32),mp(gx,x2.min(),x2.max(),xs.min(),xs.max()),mp(gy,y2.min(),y2.max(),ys.min(),ys.max()),cv2.INTER_LINEAR);B3=B[...,:3]*B[...,3:]+1-B[...,3:]
     g8=lambda q:cv2.cvtColor((q.clip(0,1)*255).astype(np.uint8),cv2.COLOR_RGB2GRAY);fl=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM);fl.setFinestScale(1);f=fl.calc(g8(cv2.GaussianBlur(im,(0,0),1.5)),g8(cv2.GaussianBlur(B3,(0,0),1.5)),None);f=cv2.GaussianBlur(f,(0,0),7);mg=np.linalg.norm(f,axis=-1,keepdims=True);f*=np.minimum(1,22/np.maximum(mg,1e-3));C=cv2.remap(B,gx+f[...,0],gy+f[...,1],cv2.INTER_LINEAR);ca=cv2.erode(C[...,3],np.ones((5,5)))
-    X=sx(tp).astype(np.float32);Yp=sy(tp).astype(np.float32);cs=cv2.remap(C[...,:3],X[None],Yp[None],cv2.INTER_LINEAR)[0];as_=cv2.remap(ca,X[None],Yp[None],cv2.INTER_LINEAR)[0];zz=cv2.remap(zb,X[None],Yp[None],cv2.INTER_NEAREST)[0];vis=np.clip(1-(zz-tp[:,2]*sgn-.012)/.012,0,1);wn=np.clip((tn_[:,2]*sgn-.28)/.35,0,1);q=vis*wn*np.clip((as_-.6)/.35,0,1)
+    X=sx(tp).astype(np.float32);Yp=sy(tp).astype(np.float32);rm=lambda q,md:pick(q,X,Yp,md);cs=rm(C[...,:3],1);as_=rm(ca,1);zz=rm(zb,0);vis=np.clip(1-(zz-tp[:,2]*sgn-.012)/.012,0,1);wn=np.clip((tn_[:,2]*sgn-.28)/.35,0,1);q=vis*wn*np.clip((as_-.6)/.35,0,1)
     # 先把色点那层的整体色调往原画上靠
     s_=q>.6;
     if s_.sum()>500:g_=cs[s_].mean(0)/np.maximum(col[s_].mean(0),.02);dbg+=[im,B3,C[...,:3]*C[...,3:]+1-C[...,3:]];print('色偏',np.round(g_,2))
