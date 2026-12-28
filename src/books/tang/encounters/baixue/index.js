@@ -4,7 +4,7 @@ import { addArt } from '../../../../ui/cardart.js';
 import { onFlags } from '../_kit.js';
 const M = { cen: 'liuzongyuan', wu: 'cenxun', chen: 'woodcutter', gen: 'chaoheng', bing: 'soldier_tang', cook: 'villager_m', pipa: 'huji', horse: 'horse' };   // 都是借来的模型，换人只改这里
 async function setup(w, g) {
-  const S = w.bx, api = (w.api ||= {}); let snow = -1, look = 0, first = true;
+  const S = w.bx, api = (w.api ||= {}); S.models = M; let snow = -1, look = 0, first = true;
   const { crowd } = await import('../../../../engine/crowd.js'), P = (d, r) => [-14 + Math.sin(d * Math.PI / 180) * r, 12 + Math.cos(d * Math.PI / 180) * r], sit = (d, r, act, type = 'guard') => { const [x, z] = P(d, r); return [x, z, d + 180, true, { type, act, y: S.hall.y0 + .09, fix: true }]; };
   const feast = crowd(w, { seed: 5, lanterns: 0, stand: [sit(190, 6, 'drink'), sit(218, 6.2, 'chat', 'gent'), sit(286, 6.2, 'clap'), sit(322, 6.2, 'drink', 'hu'), sit(342, 5, 'cheer'), sit(20, 5.6, 'clap', 'hu'), sit(138, 5.4, 'chat', 'hu'), sit(162, 5.6, 'clap', 'elder')] });
   const sleep = crowd(w, { seed: 8, lanterns: 0, stand: [sit(195, 5.6, 'sleepy'), sit(212, 5.9, 'sleepy'), sit(228, 5.6, 'sleepy', 'elder'), sit(284, 6, 'sleepy', 'hu'), sit(330, 5.7, 'sleepy'), sit(346, 6, 'sleepy', 'gent'), sit(12, 5.7, 'sleepy'), sit(150, 5.8, 'sleepy', 'hu')] });

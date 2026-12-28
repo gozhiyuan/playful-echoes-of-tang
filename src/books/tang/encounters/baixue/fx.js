@@ -22,7 +22,7 @@ export function makeGrass({ w, h, R, segD, LAY }) {
       float y=p.y,k=.42*aS.x;float bend=(uGale*(.35+.75*gust)+edge*.9)*y*y*.62;p.xz+=uW*bend;p.y-=bend*.38*y;
       if(br>0.&&y>k){float o=y-k;p.y=mix(p.y,k*.92-o*.34+.02,br);p.xz+=uW*o*.86*br;}
       p.xz+=uW*sin(uTime*7.+aS.y*40.+y*5.)*.02*y*uGale;p.y*=1.-.42*uSnow*(.6+.4*aS.y);
-      p*=smoothstep(.7,2.2,distance(cameraPosition.xz,aO.xz));vec3 wp=aO.xyz+p;vec2 d=wp.xz-uMe.xz;float q=smoothstep(.85,.1,length(d))*step(abs(aO.y-uMe.y),2.);wp.xz+=normalize(d+1e-4)*q*.42*y;wp.y-=q*.35*y;
+      p*=smoothstep(1.6,4.8,distance(cameraPosition.xz,aO.xz));vec3 wp=aO.xyz+p;vec2 d=wp.xz-uMe.xz;float q=smoothstep(.85,.1,length(d))*step(abs(aO.y-uMe.y),2.);wp.xz+=normalize(d+1e-4)*q*.42*y;wp.y-=q*.35*y;
       vWP=wp;vec4 mv=viewMatrix*vec4(wp,1.);vD=length(mv.xyz);gl_Position=projectionMatrix*mv;}`,
     frag: `uniform float uSnow,uGale;varying float vT,vR,vB,vG;void main(){float n=texture2D(uNoise,vWP.xz*.05).r;vec3 c=mix(vec3(.60,.50,.33),vec3(.93,.88,.72),smoothstep(.0,.85,vT+(vR-.5)*.3));c=mix(c,vec3(.80,.66,.42),smoothstep(.55,.8,n)*.5);c+=vG*.14*vT;c*=mix(1.,.9,vB);c=mix(c,vec3(.96,.975,1.),uSnow*smoothstep(.15,.6,vT+vR*.3)*.9);
       c*=${LIT}*(.72+.34*vT);c=mistMix(c,vWP,vD);c=unpainted(c,vWP,.8);gl_FragColor=vec4(c,.5);}` })); m.name = 'grass';
