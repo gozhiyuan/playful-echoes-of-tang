@@ -1,0 +1,5 @@
+// 长卷：每一层、每一处，脚下都得有个高度。算不出来镜头就飞了，整章只剩一张白纸（第四章外篇出过）
+import { test, after } from 'node:test'; import assert from 'node:assert/strict'; import { book, load, close } from '../lib/load.mjs'; import { none } from '../lib/soft.mjs';
+const B = await book(), { ScrollWorld } = await load('/src/engine/scroll/world.js'); after(close);
+for (const [id, f] of Object.entries(B.scrolls)) test('长卷 ' + id, async () => { const def = (await f()).default, bad = new Set(), P = def.panels || [], ch = B.chapters.filter((c) => c.scroll === id); const eras = new Set([...(def.eras || [0]), ...ch.flatMap((c) => c.eras || [])]); assert.ok(P.length, '没有画幅');
+  for (const era of eras) { const w = { def, era, x0: P[0].x[0], x1: P.at(-1).x[1] }; w.panelAt = ScrollWorld.prototype.panelAt; const at = (x, why) => { const h = ScrollWorld.prototype.groundAt.call(w, x); if (!Number.isFinite(h)) bad.add(`${era} 年 x=${x} ${why}：${h}`); }; for (let x = w.x0; x <= w.x1; x += 1.5) at(x, ''); for (const [k, q] of Object.entries(def.points || {})) at(q.x, k); } none([...bad].slice(0, 12), '脚下没有高度'); });
