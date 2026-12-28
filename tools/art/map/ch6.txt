@@ -3,7 +3,7 @@ lo_a sheet char/libai_old idle,talk,laugh,read --m 1.78
 lo_b sheet char/libai_old walk1,-,-,sad --m 1.78
 lo_c sheet char/libai_old sit,sit_talk,drink,sit_laugh --m 1.0
 bm sheet char/boatman idle,talk,hold,sit --m 1.95
-by sheet char/boatman_young idle,talk,hold,bow --m 1.9
+by sheet char/boatman_young idle,talk,hold,- --m 1.9
 tl sheet char/tealady idle,talk,sit --cols 3 --m 1.64
 tg sheet char/teagirl idle,talk,laugh --cols 3 --m 1.52
 ms sheet char/mason sit,sit_talk --cols 2 --m 1.3
