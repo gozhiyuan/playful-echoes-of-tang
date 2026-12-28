@@ -49,8 +49,8 @@ export function settle(G, o) {
       da = Math.atan2(Math.sin(l.pa - yaw), Math.cos(l.pa - yaw)); l.off.set(l.px - t.x, 0, l.pz - t.z); t.y += up; spinA = da; if (l.off.lengthSq() > 4e-5 || Math.abs(da) > .02 || up) work = true;
     } else { l.planted = false; l.on = null; l.off.multiplyScalar(Math.exp(-dt * 10)); }
     t.x += l.off.x; t.z += l.off.z; if (o.low < -.004) { t.y -= o.low; work = true; } /* 有的动作脚底踩得比地低 */ if (l.off.lengthSq() > 4e-6) work = true; let dy = 0, pit = 0;
-    if (o.ground) { const x = s[j].x + l.off.x, z = s[j].z + l.off.z, y = world.heightAt(x, z), y2 = con ? y : Math.max(y, world.heightAt(x + ux * .16 * loco, z + uz * .16 * loco)); dy = clamp(-.34 * k, .34 * k, y2 - base); const f = Math.sin(yaw), c = Math.cos(yaw), dh = world.heightAt(x + f * .1, z + c * .1) - world.heightAt(x - f * .1, z - c * .1); if (Math.abs(dh) < .13) pit = -Math.atan2(dh, .2) * clamp(0, 1, 1 - h / (.1 * k)); }
-    l.dy += (dy - l.dy) * (1 - Math.exp(-dt * 20)); l.pit = (l.pit || 0) + (pit - (l.pit || 0)) * (1 - Math.exp(-dt * 14)); t.y += l.dy; if (Math.abs(l.dy) > .006 || Math.abs(l.pit) > .02) work = true; need = Math.min(need, l.dy); out.push([l, t, qd.clone(), spinA]);
+    if (o.ground) { const x = s[j].x + l.off.x, z = s[j].z + l.off.z, y = world.heightAt(x, z), y2 = con ? y : Math.max(y, world.heightAt(x + ux * .16 * loco, z + uz * .16 * loco)); if (l.hy === undefined || Math.abs(l.hy - base) > .7) l.hy = y2; l.hy += (y2 - l.hy) * (1 - Math.exp(-dt * 20)); /* 记的是地面的绝对高：人在下坡，踩着的脚不跟着往下沉 */ dy = clamp(-.34 * k, .34 * k, l.hy - base); l.dy = dy; const f = Math.sin(yaw), c = Math.cos(yaw), dh = world.heightAt(x + f * .1, z + c * .1) - world.heightAt(x - f * .1, z - c * .1); if (Math.abs(dh) < .13) pit = -Math.atan2(dh, .2) * clamp(0, 1, 1 - h / (.1 * k)); }
+    if (!o.ground) { l.dy *= Math.exp(-dt * 20); l.hy = undefined; } l.pit = (l.pit || 0) + (pit - (l.pit || 0)) * (1 - Math.exp(-dt * 14)); t.y += l.dy; if (Math.abs(l.dy) > .006 || Math.abs(l.pit) > .02) work = true; need = Math.min(need, l.dy); out.push([l, t, qd.clone(), spinA]);
   }
   if (!work && G.drop < .002) { G.drop = 0; return false; }
   const a0 = loco > .05 ? G.L.map((l) => swing(l, H)) : 0;
@@ -63,4 +63,4 @@ export function settle(G, o) {
   return true;
 }
 /** 人被挪走、换场：忘掉脚原来在哪儿 */
-export function lift(G) { if (G) for (const l of G.L) { l.off.set(0, 0, 0); l.on = null; l.planted = false; l.st = 0; } }
+export function lift(G) { if (G) for (const l of G.L) { l.off.set(0, 0, 0); l.on = null; l.planted = false; l.st = 0; l.hy = undefined; } }
