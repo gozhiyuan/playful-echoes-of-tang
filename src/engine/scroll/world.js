@@ -13,7 +13,7 @@ void main(){vec4 c=uBlur>0.?texture2D(uT,vUv,uBlur):texture2D(uT,vUv);if(c.a<.01
 export class ScrollWorld {
   constructor(app) {
     this.app = app; this.scroll = true; this.scene = new THREE.Scene(); this.camera = new THREE.PerspectiveCamera(24, 16 / 9, .3, 200); this.THREE = THREE; this.D = 14; this.uTime = { value: 0 }; this.time = 0; this.points = {}; this.actors = new Map(); this.props = new Map(); this.panels = []; this.updaters = []; this.lamps = []; this.circles = []; this.boxes = []; this.decks = []; this.blanks = {}; this.times = {}; this.shake = 0; this.ceils = [];
-    this.cam = { mode: 'follow', yaw: 0, pitch: 0, pos: V(0, 2, 14), look: V(0, 2, 0), x: 0, y: 2.4, vh: 6, sx: 0, sy: 2.4, svh: 6, k: 4, fov: 24, lead: 0, gx: 0, gy: 0 }; this.eras = [0]; this.era = 0; this.look_ = {}; this.peel = { k: 0, to: 0, x: .5, y: .5, other: 0 }; this.hf = (x) => this.groundAt(x); this.navDirty = false;
+    this.cam = { mode: 'follow', tgt: V(0, 0, 0), yaw: 0, pitch: 0, pos: V(0, 2, 14), look: V(0, 2, 0), x: 0, y: 2.4, vh: 6, sx: 0, sy: 2.4, svh: 6, k: 4, fov: 24, lead: 0, gx: 0, gy: 0 }; this.eras = [0]; this.era = 0; this.look_ = {}; this.peel = { k: 0, to: 0, x: .5, y: .5, other: 0 }; this.hf = (x) => this.groundAt(x); this.navDirty = false;
   }
   // ---------- 调色：每个年代一套，时辰再叠一层 ----------
   L(e) { return this.look_[e] ||= { tint: { value: new THREE.Color(1, 1, 1) }, sat: { value: 1 }, ex: { value: 1 }, t: { tint: new THREE.Color(1, 1, 1), sat: 1, ex: 1 } }; }
@@ -53,6 +53,7 @@ export class ScrollWorld {
   remove(id) { const a = this.actors.get(id); if (a) { a.stop(); this.scene.remove(a.g); a.dispose(); this.actors.delete(id); } }
   // ---------- 时辰、颜料 ----------
   setTime(t, now) { this.timeName = t; this.isNight = t === 'night'; for (const e of this.eras) { const L = this.L(e), g = { ...(HOURS[t] || HOURS.day), ...(this.def?.look?.[e] || {}), ...(this.def?.times?.[t]?.[e] || {}) }; L.t = { tint: new THREE.Color().setStyle(g.tint, THREE.LinearSRGBColorSpace), sat: g.sat ?? 1, ex: g.ex ?? 1 }; if (now || !this._lit) { L.tint.value.copy(L.t.tint); L.sat.value = L.t.sat; L.ex.value = L.t.ex; } } this._lit = 1; return {}; }
+  weather(k, now) { this.fogTo = { fog: 1, mist: .45, rain: .25, snow: .2 }[k] || 0; if (now) this.fog = this.fogTo; }
   paintSpot() { } clearSpots() { } paintAll(to = 1, ms = 3000) { this.wash = { a: this.w0 ?? 1, b: to, t: 0, T: Math.max(.01, ms / 1000) }; } litK() { return 1; }
   // ---------- 取景 ----------
   get port() { return this.camera.aspect < 1; }
@@ -82,7 +83,7 @@ export class ScrollWorld {
   update(dt, player, input) {
     this.time += dt; this.uTime.value = this.time; for (const f of this.updaters) f(this.time, dt, this); for (const a of this.actors.values()) a.update(dt, this); const P = this.peel;
     if (P.anim) { const A = P.anim; A.t += dt / A.T; P.k = A.a + (A.b - A.a) * ease(Math.min(1, A.t)); if (A.t >= 1) { P.anim = null; A.r(); } } else if (P.want != null) { P.k += (P.want - P.k) * Math.min(1, dt * 5); if (!P.want && P.k < .004) { P.k = 0; P.want = null; } }
-    this._pt = (this._pt || 0) - dt; if (this._pt <= 0) { this._pt = .3; for (const p of this.props.values()) if (p.o.if) p.on = !!this.app.has(p.o.if); } for (const p of this.props.values()) { const u = p.u.uAlpha, w = p.on ? 1 : 0; if (this._firstP === undefined) u.value = w; else u.value += (w - u.value) * Math.min(1, dt * (p.o.fade || 1.6)); p.g.visible = u.value > .01; } this._firstP = 1;
+    this._pt = (this._pt || 0) - dt; if (this._pt <= 0) { this._pt = .3; for (const p of this.props.values()) if (p.o.if) p.on = !!this.app.has(p.o.if); } for (const p of this.props.values()) { const u = p.u.uAlpha, w = p.on ? 1 : 0; if (this._firstP === undefined) u.value = w; else u.value += (w - u.value) * Math.min(1, dt * (p.o.fade || 1.6)); p.g.visible = u.value > .01; } this._firstP = 1; this.fog = (this.fog || 0) + ((this.fogTo || 0) - (this.fog || 0)) * Math.min(1, dt * .45);
     for (const e of this.eras) { const L = this.L(e), t = L.t, k = Math.min(1, dt * .9); L.tint.value.lerp(t.tint, k); L.sat.value += (t.sat - L.sat.value) * k; L.ex.value += (t.ex - L.ex.value) * k; }
     if (this.wash) { const w = this.wash; w.t = Math.min(1, w.t + dt / w.T); this.w0 = w.a + (w.b - w.a) * ease(w.t); if (w.t >= 1) this.wash = null; } this.updateCam(dt, player, input);
   }

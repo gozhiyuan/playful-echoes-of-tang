@@ -44,3 +44,12 @@
 .dr-line{position:absolute;left:8vw;top:12vh;writing-mode:vertical-rl;font-family:var(--brush);font-size:clamp(32px,5.6vh,54px);letter-spacing:.1em;animation:hday 4.2s both}
 .dr-grip{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 160px 40px rgba(40,30,20,calc(var(--g,0)*.5))}
 @media (max-width:700px){.hm-hint,.dr-hint{font-size:16px}.hm-cue{bottom:calc(15vh + var(--sab))}.dr-line{left:6vw}}
+/* 问诗 */
+.v2-layer{position:absolute;inset:0;z-index:40;pointer-events:auto}
+.askp{position:absolute;inset:0;z-index:25;pointer-events:none;opacity:0;transition:opacity .7s}.askp.in{opacity:1}
+.askp-p{position:absolute;left:9vw;top:7vh;display:flex;flex-direction:column;writing-mode:vertical-rl;padding:26px 30px;isolation:isolate}.askp-p::before{content:'';position:absolute;inset:-20px -34px;z-index:-1;background:rgba(241,232,210,.93);mask:var(--tex-wash) center/108% 108% no-repeat}
+.askp-p h3{font-size:19px;color:var(--ink3);letter-spacing:.16em;margin:0 0 0 .6em!important}.askp-p p{font-family:var(--brush);font-size:clamp(26px,4.6vh,42px);line-height:1.5;letter-spacing:.06em}.askp-p b{display:inline-block;transition:color .6s,opacity .6s,transform .6s var(--ease)}.askp.foc b{opacity:.32}.askp.foc b.lit{opacity:1;color:var(--cin);transform:scale(1.14)}
+.askp-s{position:absolute;right:8vw;top:12vh;width:min(430px,38vw);padding:22px 28px;background:#efe6d0;box-shadow:0 14px 40px rgba(40,30,16,.25);opacity:0;visibility:hidden;transform:translateY(12px);transition:.5s;pointer-events:none}.askp-s.in{opacity:1;visibility:visible;transform:none;pointer-events:auto}.askp-s small{color:var(--ink3);font-size:15px}.askp-s div{margin:12px 0;font-size:17px;line-height:1.65}.askp-s div .eot-seal{margin-right:10px}.askp-s div em{display:block;font-size:14px;color:var(--ink3)}
+@media (max-width:700px){.askp-p{left:auto;right:7vw;top:5vh;padding:16px 14px}.askp-p p{font-size:min(6.4vw,3.6vh)}.askp-s{left:5vw;right:5vw;width:auto;top:auto;bottom:6vh}}
+.hm-face{position:absolute;left:5vw;top:14vh;height:52vh;width:44vh;background:center bottom/contain no-repeat;opacity:0;pointer-events:none;mask:radial-gradient(ellipse 60% 52% at 50% 42%,#000 45%,transparent 92%)}.hm-face.in{animation:hface 5s both}@keyframes hface{0%{opacity:0;filter:blur(9px)}25%,70%{opacity:.92;filter:none}100%{opacity:0;filter:blur(6px)}}
+@media (max-width:700px){.hm-face{left:8vw;height:40vh;width:60vw}}

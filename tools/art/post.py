@@ -3,6 +3,7 @@ python post.py scene in.png out_path_no_ext [--w 2688]          整幅景：out.
 python post.py cg    in.png out_path_no_ext [--w 1920]
 python post.py cut   in.png out.webp --h 900 [--pad 6]         抠像（人、物件），打印裁切后的宽高与锚点
 python post.py face  in.png out.webp --h 760                   半身大像：抠像，不裁底
+python post.py sheet in.png 目录 名1,名2,... [--cols 4 --rows 1] [--h 900] [--mode cut|face]   定妆表：先粗抠找到每个人的框，再逐个精抠；名写 - 表示不要
 AUX=模型目录"""
 import os,sys,json,numpy as np,cv2
 from PIL import Image
@@ -62,7 +63,41 @@ def fit(im,w=None,h=None):
     if im.shape[2]==4:
         a=im[...,3:].astype('float32')/255;p=cv2.resize(im[...,:3]*a,(w,h),interpolation=cv2.INTER_AREA);b=cv2.resize(a,(w,h),interpolation=cv2.INTER_AREA);return np.dstack([(p/np.maximum(b,1e-3)[...,None]),b*255]).clip(0,255).astype('uint8')
     return cv2.resize(im,(w,h),interpolation=cv2.INTER_AREA if w<W else cv2.INTER_CUBIC)
-if __name__=='__main__':
+def boxes(a,cols,rows):
+    """按格子找每格里最大的一块，再把框外扩"""
+    H,W=a.shape;m=(a>.35).astype('uint8');m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((5,5),'uint8'));n,lab,st,ce=cv2.connectedComponentsWithStats(m);out=[]
+    for r in range(rows):
+        for c in range(cols):
+            best=None
+            for i in range(1,n):
+                x,y,w,h,ar=st[i]
+                if ar<H*W*.0015:continue
+                if int(ce[i][0]*cols/W)==c and int(ce[i][1]*rows/H)==r and (best is None or ar>st[best][4]):best=i
+            if best is None:out.append(None);continue
+            x,y,w,h,_=st[best]
+            for i in range(1,n):  # 同格里的碎块（飘带、手里的东西）并进来
+                X,Y,ww,hh,ar=st[i]
+                if i!=best and ar>60 and int(ce[i][0]*cols/W)==c and int(ce[i][1]*rows/H)==r and X<x+w+14 and X+ww>x-14 and Y<y+h+14 and Y+hh>y-14:x2=max(x+w,X+ww);y2=max(y+h,Y+hh);x=min(x,X);y=min(y,Y);w=x2-x;h=y2-y
+            out.append((x,y,w,h,set([best])))
+    return out,lab
+def cutone(rgb,face=False,H=900):
+    a=matte(rgb);im=upscale(rgb);a=cv2.resize(a,(im.shape[1],im.shape[0]),interpolation=cv2.INTER_CUBIC).clip(0,1);soft=cv2.resize(rgb,(im.shape[1],im.shape[0]),interpolation=cv2.INTER_CUBIC);im=(im*.7+soft*.3).astype('uint8')  # 掺三成原图：全用放大网络会有塑料感
+    o=refine(im,a);ys,xs=np.where(o[...,3]>40);x0,x1,y0,y1=xs.min(),xs.max()+1,ys.min(),ys.max()+1
+    if face:y1=o.shape[0]
+    o=o[y0:y1,x0:x1];o=fit(o,h=min(H,o.shape[0]));ft=o[-max(4,o.shape[0]//12):,:,3];fx=np.where(ft.max(0)>60)[0];return o,round(float((fx.min()+fx.max())/2/o.shape[1]),3)
+if __name__=='__main__' and sys.argv[1]=='sheet':
+    src,dst,names=sys.argv[2:5];names=names.split(',');cols,rows,H=arg('--cols',4),arg('--rows',1),arg('--h',900);face=arg('--mode','cut')=='face';rgb=np.array(Image.open(src).convert('RGB'));a=matte(rgb);B,lab=boxes(a,cols,rows);mp=dst+'/meta.json';meta=json.load(open(mp)) if os.path.exists(mp) else {'poses':{}};hs=[b[3] for b in B if b];ppm=arg('--ppm',0.) or max(hs)/arg('--m',1.72)
+    for nm,b in zip(names,B):
+        if nm=='-' or not b:
+            if nm!='-':print('缺',nm)
+            continue
+        x,y,w,h,_=b;p=max(8,w//10);x0,y0,x1,y1=max(0,x-p),max(0,y-p),min(rgb.shape[1],x+w+p),min(rgb.shape[0],y+h+(0 if face else p));t=rgb[y0:y1,x0:x1].copy()
+        # 盖掉伸进框里的邻居
+        o,ax=cutone(t,face,H);save(o,f'{dst}/{nm}.webp',arg('--q',86))
+        if not face:meta['poses'][nm]={'w':round(w/ppm,3),'h':round(h/ppm,3),'ax':ax,'face':1}
+        print(nm,o.shape[1],o.shape[0],os.path.getsize(f'{dst}/{nm}.webp')//1024,'KB')
+    if not face:json.dump(meta,open(mp,'w'),ensure_ascii=False)
+elif __name__=='__main__':
     how,src,dst=sys.argv[1:4];rgb=np.array(Image.open(src).convert('RGB'))
     if how in('scene','cg'):
         c=arg('--crop',0)

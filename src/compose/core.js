@@ -1,0 +1,87 @@
+// 诗核引擎：读内容、按意象和前句筛出接得上的候选、推敲。没有界面，node 里也能跑（tools/compose_check.mjs）。
+import { metre, rhyme } from './yun.js';
+const FX = { b: 'boat', s: 'speed', t: 'tint', m: 'mist', d: 'birds', n: 'moon', w: 'wave', l: 'lamp' };
+const fxOf = (s = '') => Object.fromEntries(s.trim().split(/\s+/).filter(Boolean).map((x) => { const [k, v] = x.split('='); return [FX[k] || k, isNaN(+v) ? v : +v]; }));
+const TIME = { dawn: 0, day: 1, dusk: 2, night: 3 };
+export const POS = ['起', '承', '转', '合'];
+
+/** 内容文本 → 诗核数组（格式见 README） */
+export function parse(text, heart) {
+  const out = []; let k, p = -1, L;
+  for (const raw of text.split('\n')) {
+    if (!raw.trim() || raw.startsWith('//')) continue;
+    let m;
+    if (m = raw.match(/^== (\S+) (\S+) (平|仄) (\S+) \| (.+)$/)) { out.push(k = { id: m[1], heart, tag: m[2], qi: m[3], yun: m[4], name: m[5], arc: '', pos: [[], [], [], []] }); p = -1; L = null; continue; }
+    if (POS.includes(raw.trim())) { p = POS.indexOf(raw.trim()); L = null; continue; }
+    if (p < 0) { if (raw.startsWith(': ')) k.arc = raw.slice(2).trim(); continue; }
+    if (raw[0] !== ' ') {
+      const [head, ...at] = raw.trim().split(/\s+/), text = head.replace(/[[\]]/g, ''), slot = [...head.replace(/\]/g, '')].indexOf('[');
+      L = { id: k.id + '.' + p + '.' + k.pos[p].length, k: k.id, p, text, at: slot, opts: [], img: [], after: [], not: [], v: 2, n: 2, mood: '', say: '', ask: '', note: '' };
+      for (const a of at) { const b = a.slice(1); if (a[0] === '#') L.img = b.split(','); else if (a[0] === '*') { L.v = +b[0]; L.n = +b[1]; } else if (a[0] === '&') L.mood = b; else if (a[0] === '@') L.time = b; else if (a[0] === '^') L.label = b; else if (a[0] === '?') L.cond = b; else if (a[0] === '<') for (const x of b.split(',')) (x[0] === '!' || L.not.length ? L.not : L.after).push(x.replace('!', '')); }
+      k.pos[p].push(L); continue;
+    }
+    const s = raw.slice(1);
+    if (s.startsWith(': ')) L.note = s.slice(2).trim(); else if (s.startsWith('! ')) L.say = s.slice(2).trim(); else if (s.startsWith('? ')) L.ask = s.slice(2).trim();
+    else { const [a, fx] = s.split('|'), c = [...a][0]; L.opts.push({ c, note: a.slice(c.length).trim(), fx: fxOf(fx) }); }
+  }
+  return out;
+}
+
+export const REPEAT_OK = { 一: 2, 不: 2 }; // 虚字可以隔句再用一次；其余一律不撞
+const clash = (a, b) => { const B = new Set(b); return [...new Set(a)].filter((c) => B.has(c)); };
+/** 这句能不能接在 prev 后头 */
+export function fits(prev, L) {
+  const count = {};
+  for (const q of prev) {
+    for (const c of clash(q.text, L.text)) { if (!REPEAT_OK[c]) return false; count[c] = (count[c] || 1) + 1; if (count[c] > REPEAT_OK[c]) return false; }
+    if (q.time && L.time && TIME[q.time] > TIME[L.time]) return false;
+    if (L.not.some((x) => q.text.includes(x))) return false;
+  }
+  for (const c in REPEAT_OK) if ([...prev, L].reduce((n, q) => n + [...q.text].filter((x) => x === c).length, 0) > 3) return false;
+  return !(L.p === 3 && L.after.length && !L.after.includes(prev[2].label));
+}
+
+export class Poem {
+  /** occ=场合（c6/index.js），images=圈中的意象，heart=心意，env=玩家经历（决定个别句子出不出现） */
+  constructor(occ, images, heart, env = {}) {
+    this.occ = occ; this.images = images; this.heart = heart; this.env = env; this.lines = []; this.swaps = [{}, {}, {}, {}].map(() => null); this.need = Math.min(2, images.length);
+    this.kernels = occ.kernels.filter((k) => k.heart === heart); this.memo = new Map();
+  }
+  usable(L) { return L.img.every((i) => this.images.includes(i)) && !(L.cond && this.env[L.cond] === false); }
+  used(ls = this.lines) { return [...new Set(ls.flatMap((l) => l.img))]; }
+  /** 从 prev 往下，一共能写成几首 */
+  ways(k, prev) {
+    if (prev.length === 4) return this.used(prev).length >= this.need ? 1 : 0;
+    const key = prev.map((l) => l.id).join() || k.id; if (this.memo.has(key)) return this.memo.get(key);
+    let n = 0; for (const L of k.pos[prev.length]) if (this.usable(L) && fits(prev, L)) n += this.ways(k, [...prev, L]);
+    this.memo.set(key, n); return n;
+  }
+  /** 下一句的全部候选，已排好先后：没用过的意象在前，不同诗核、不同意象错开 */
+  next(rand = Math.random) {
+    const p = this.lines.length; if (p > 3) return [];
+    const ks = p ? this.kernels.filter((k) => k.id === this.lines[0].k) : this.kernels, done = this.used();
+    const all = ks.flatMap((k) => k.pos[p].filter((L) => this.usable(L) && fits(this.lines, L) && this.ways(k, [...this.lines, L]) > 0));
+    const w = new Map(all.map((L) => [L, L.img.filter((i) => !done.includes(i)).length * 2 + (L.v + L.n) * .25 + rand()])); all.sort((a, b) => w.get(b) - w.get(a));
+    const out = [], left = [...all], seenI = {}, seenK = {};
+    while (left.length) { let bi = 0, bs = -1e9; left.forEach((L, i) => { const s = w.get(L) - (seenI[L.img.join()] || 0) * 1.6 - (p ? 0 : (seenK[L.k] || 0) * .9); if (s > bs) { bs = s; bi = i; } }); const [L] = left.splice(bi, 1); out.push(L); seenI[L.img.join()] = (seenI[L.img.join()] || 0) + 1; seenK[L.k] = (seenK[L.k] || 0) + 1; }
+    return out;
+  }
+  write(L) { this.lines.push(L); return this; }
+  undo() { this.swaps[this.lines.length - 1] = null; return this.lines.pop(); }
+  get kernel() { return this.occ.kernels.find((k) => k.id === this.lines[0]?.k); }
+  /** 现在这一句的样子（算上推敲过的字） */
+  text(i) { const L = this.lines[i], s = this.swaps[i]; return s ? [...L.text].map((c, j) => j === L.at ? s : c).join('') : L.text; }
+  texts() { return this.lines.map((_, i) => this.text(i)); }
+  char(i) { const L = this.lines[i]; return this.swaps[i] || [...L.text][L.at]; }
+  option(i, c = this.char(i)) { return this.lines[i].opts.find((o) => o.c === c); }
+  /** 第 i 句那个字可以换成哪些：带上音韵说明 */
+  options(i) {
+    const L = this.lines[i], k = this.kernel, rest = this.texts().filter((_, j) => j !== i).join(''), marks = this.occ.marks;
+    return L.opts.filter((o) => (o.c === [...L.text][L.at] || (!rest.includes(o.c) || REPEAT_OK[o.c]) && !(marks[o.c] && !this.images.includes(marks[o.c])))).map((o) => { const t = [...L.text].map((c, j) => j === L.at ? o.c : c).join(''), m = metre(t, k.qi, i), r = i === 2 ? 'in' : rhyme([...t].at(-1), k.yun); return { ...o, text: t, off: r === 'out' ? '出韵' : r === 'near' ? '借邻韵' : m.bad.length ? '拗' : '', on: o.c === this.char(i) }; });
+  }
+  swap(i, c) { const L = this.lines[i]; this.swaps[i] = c === [...L.text][L.at] ? null : c; }
+  /** 画面参数：意象的底色 + 这一句那个字 */
+  fx(i, c) { const L = this.lines[i]; return Object.assign({}, ...L.img.map((x) => this.occ.images[x]?.fx), L.time && { tint: L.time }, this.option(i, c || this.char(i))?.fx); }
+  save() { return { occasion: this.occ.id, images: this.images, heart: this.heart, path: this.lines.map((l) => l.text), swaps: this.swaps }; }
+  static load(occ, d, env) { const p = new Poem(occ, d.images, d.heart, env); const k = p.kernels.find((k) => k.pos[0].some((l) => l.text === d.path?.[0])); if (k) for (const t of d.path) { const L = k.pos[p.lines.length].find((l) => l.text === t); if (!L) break; p.write(L); } p.swaps = p.lines.length === 4 ? [0, 1, 2, 3].map((i) => d.swaps?.[i] && p.lines[i].opts.some((o) => o.c === d.swaps[i]) ? d.swaps[i] : null) : [null, null, null, null]; return p; }
+}

@@ -17,7 +17,14 @@ def bank(k,v=''):
 @functools.lru_cache(300)
 def raw(rel):
     x=V(rel).mean(1);t=np.argmax(abs(x)>.02*abs(x).max());x=x[max(0,t-int(.002*SR)):];return x/ (np.sqrt((x[:int(.6*SR)]**2).mean())+1e-9)*.1
-def near(k,m,v='',lean=0):b=bank(k,v);q=min(b,key=lambda a:abs(a-m-lean));return raw(b[q]),q
+@functools.lru_cache(300)
+def tune(rel,q):
+    """个别采样本身没调准（越南筝的 C# 高了六十来分）：量一下，按真实音高算"""
+    from kokoro import f0
+    x=raw(rel)[int(.25*SR):int(1.1*SR)];f=f0(x/abs(x).max()*.5,SR,50,1800);f=f[f>0]
+    if len(f)<8:return q
+    d=69+12*np.log2(np.median(f)/440)-q;d-=12*round(d/12);return q+d if abs(d)<.9 else q
+def near(k,m,v='',lean=0):b=bank(k,v);q=min(b,key=lambda a:abs(a-m-lean));return raw(b[q]),tune(b[q],q)
 def rs(x,rate):
     """按逐点速率读采样（用来做吟、猱、绰、注和滑音）"""
     p=np.cumsum(rate)-rate[0];p=p[p<len(x)-2];i=p.astype(int);f=p-i;return x[i]*(1-f)+x[i+1]*f
@@ -157,7 +164,7 @@ def shunshui():
                         for i,v in((0,.72),(2,.4),(3,.6),(5,.42)):s.add('ruan',ruan(b+(12 if i in(2,5) else 0),1.1*e,v,'',rng),q0+i*e,.85,.15)
                     if not off:
                         s.pad('pad',[x for x in chord(c,k,50)][:3],q0,bar,.12+.04*hot,.25,.5)
-                        s.drum('drum','da',q0,.5+.15*hot,.8,0,1.);s.drum('drum','gu',q0+3*e,.45+.1*hot,.55,.1)
+                        s.drum('drum','da',q0,.40+.10*hot,.5,0,1.06);s.drum('drum','gu',q0+3*e,.45+.1*hot,.55,.1)
                         for i in(1,2,4,5):s.drum('drum','xiao',q0+i*e,(.2,.34)[i in(2,5)]+.06*hot,.5,.3 if i%2 else -.25)
                         if h and j%4==3:
                             for i in range(6):s.drum('drum','gu',q0+3*e+i*e/2,.3+.08*i,.5,-.1)
@@ -166,14 +173,14 @@ def shunshui():
     # 一根弦：先还跟着船速，后来自己慢下来，最后两个音是“抬脚”那一步，落在泛音上
     sec.append(dict(name='一根弦',start=round(t,3),bpm=112,bars=0));e=60/112/3
     c=sorted(chord("1 3 5",k,57));c+= [x+12 for x in c]
-    tt=t;seq='012343210123';w=e/2;i=0;
+    tt=t-2*bar;sec[-1]['start']=round(tt,3);seq='012343210123';w=e/2;i=0;      # 接住“撤”的最后两小节，别断
     while w<.42:
         s.add('solo',zheng(c[int(seq[i%12])] if i<20 else 74 if i%2==0 else 69,max(w*1.4,.5),max(.18,.46-.011*i),'',rng),tt,.55,0);tt+=w;w*=1.035 if i<20 else 1.085;i+=1
     ev,B=parse("5:1 6:2 5:1 3:2 2~:3",k);q=.46
     for b,d,m,o in ev:s.add('solo',zheng(m,d*q*1.3,.42,o,rng),tt+.5+b*q*(1+.035*b),.85,0)
     te=tt+.5+B*q*1.33;s.add('solo',qin(57,3,.42,'',rng),te,1.0,0);s.add('solo',harm(74,6,.5,'',rng),te+2.1,1.1,0);end=te+2.1+7;s.n=int(end*SR);s.dur=end
     for a in s.tr:s.tr[a]=s.tr[a][:s.n] if len(s.tr[a])>=s.n else np.pad(s.tr[a],((0,s.n-len(s.tr[a])),(0,0)))
-    s.out('shunshui',dict(qin=(1.35,.4,'hall'),zheng=(.85,.35,'hall'),ruan=(.95,.18,'hall'),lead=(1.0,.55,'hall'),drum=(.95,.22,'hall'),pad=(1.15,.4,'hall'),solo=(1.15,.8,'hall')),-18,extra=dict(use='顺水一日。同一条时间线，各层同时起播；撞礁时把 lead、drum 压 0.6 秒；最后 solo 单独留下。玩得慢就在 loops 里的段落上回绕（小节线处 0.12 秒交叉）',sections=sec,loops=['二','三','三又','四','四又']))
+    s.out('shunshui',dict(qin=(.72,.4,'hall'),zheng=(1.75,.35,'hall'),ruan=(.72,.18,'hall'),lead=(1.25,.55,'hall'),drum=(3.4,.22,'hall'),pad=(3.2,.4,'hall'),solo=(1.5,.8,'hall')),-18,extra=dict(use='顺水一日。同一条时间线，各层同时起播；撞礁时把 lead、drum 压 0.6 秒；最后 solo 单独留下。玩得慢就在 loops 里的段落上回绕（小节线处 0.12 秒交叉）',sections=sec,loops=['二','三','三又','四','四又']))
 def qing():
     """探索层：同一副和声两张皮。now=759（低琴、远处一支埙样的陶笛），then=725（筝、竖笛，亮）。揭的时候两层互相淡"""
     k=50;s=Score(72,34);CH=["1 5 3","6 3 1","4 1 6","5 2 5","1 5 3","6 1 3","2 6 4","5 2 5"]

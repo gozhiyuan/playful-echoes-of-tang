@@ -1,0 +1,26 @@
+{
+ "provider": "voxcpm2",
+ "engines": {
+  "voxcpm2": {"model": "/tmp/claude-0/s/473412459574/scratchpad/v2/vox", "python": "/tmp/claude-0/s/473412459574/scratchpad/v2/ai/bin/python", "threads": 3, "cfg": 2.0, "steps": 10, "max_sec": 24, "rev": 1, "licence": "Apache-2.0"},
+  "qwen3": {"model": "/tmp/claude-0/s/473412459574/scratchpad/v2/qwen", "python": "/tmp/claude-0/s/473412459574/scratchpad/v2/ai/bin/python", "threads": 3, "max_sec": 24, "rev": 1, "licence": "Apache-2.0"},
+  "kokoro": {"max_sec": 8, "rev": 1, "licence": "Apache-2.0"},
+  "inworld": {"url": "https://api.inworld.ai/tts/v1/voice", "model": "inworld-tts-1.5-max", "usd_per_mchar": 10.0, "max_sec": 60, "rev": 1, "note": "凭记忆写的端点与价格，没有调用过；启用前对照官方文档"}
+ },
+ "say": {"zh": {"仗剑": "仗剑"}, "en": {}},
+ "ref_text": {
+  "zh": "这一卷，我修了三个月。有些地方的墨已经淡得看不见了，要侧着光，才认得出是个字。我没有补它，只是把旁边的纸，一点一点接上。",
+  "en": "I worked on this scroll for three months. In some places the ink had faded so far you had to tilt it to the light to see there was ever a word there. I didn't fill it in. I just mended the paper around it, a little at a time.",
+  "li25": "蜀中的山，我看够了。听说前头江面宽得望不见对岸，那才叫水！船家，再快些，天黑以前，我要到江陵。",
+  "li59": "这条江，我三十多年前走过。那时候我站在船头，什么都不怕。现在也不怕。只是，走得慢了一点。",
+  "boat": "这条江我撑了四十年。哪块石头长在哪儿，我闭着眼都晓得。人心里头的石头，我就不晓得了。"
+ },
+ "voices": {
+  "narr": {"name": "旁白·修复师（主角）", "design": "三十多岁的女性，声音低沉，离得很近，语气克制平静，像坐在工作台边慢慢讲给身边一个人听，不是播音腔", "seed": 1, "rate": 1.0, "qwen3": {"speaker": "serena", "style": "声音压低，离得很近，克制、平静，像在工作台边慢慢讲给身边一个人听，不要播音腔"}, "kokoro": {"zh": 32, "en": 2}},
+  "narr_warm": {"name": "旁白·修复师（夜里，更累更暖）", "design": "三十多岁的女性，声音低而微哑，夜深了，有点疲惫但很温暖，轻声说话，带一点气声，语速慢", "seed": 1, "rate": 1.0, "qwen3": {"speaker": "serena", "style": "夜深了，有点疲惫但很温暖，轻声说，语速慢"}, "kokoro": {"zh": 32, "en": 2}},
+  "teller": {"name": "说书人（男）", "design": "五十岁左右的男性，声音低沉松弛，像老说书人喝着茶随口讲起一件旧事，不拿腔调，从容", "seed": 1, "rate": 1.0, "qwen3": {"speaker": "uncle_fu", "style": "低沉松弛，像喝着茶随口讲起一件旧事，不拿腔调，从容"}, "kokoro": {"zh": 58, "en": 13}},
+  "scholar": {"name": "讲解（女，好奇）", "design": "四十岁左右的女性，声音成熟清楚，有学识，带着好奇心，像在给朋友讲一个刚弄明白的发现，自然不做作", "seed": 1, "rate": 1.0, "qwen3": {"speaker": "serena", "style": "清楚、自然，带着好奇心，像在给朋友讲一个刚弄明白的发现"}, "kokoro": {"zh": 32, "en": 2}},
+  "libai25": {"name": "李白 二十五岁", "design": "二十五岁的男性，声音清亮有力，意气风发，爱笑，中气足", "seed": 1, "ref_text": "li25", "qwen3": {"speaker": "dylan", "style": "意气风发，带着笑"}},
+  "libai59": {"name": "李白 五十九岁", "design": "六十岁的男性，声音苍老沙哑，底子仍然清朗，说话不快，偶尔自嘲", "seed": 1, "ref_text": "li59", "qwen3": {"speaker": "uncle_fu", "style": "苍老沙哑，说话不快，偶尔自嘲"}},
+  "boatman": {"name": "老艄公", "design": "六十多岁的老船工，男性，嗓子粗哑，慢悠悠的，带一点四川口音，冷冷地打趣", "seed": 1, "ref_text": "boat", "qwen3": {"speaker": "uncle_fu", "style": "六十多岁的老船工，嗓子粗哑，慢悠悠的，冷冷地打趣"}}
+ }
+}

@@ -14,10 +14,11 @@ def voxcpm2(path):
     m=VoxCPM.from_pretrained(path,load_denoiser=False,optimize=False,device='cpu');t=m.tts_model;dt=torch.bfloat16
     for lm in(t.base_lm,t.residual_lm):lm.setup_cache(1,1536,'cpu',dt)     # 默认 8192 长的缓存每步都要扫一遍，CPU 上慢很多
     def go(j):
-        s=j.get('style');k=dict(cfg_value=j.get('cfg',2.),inference_timesteps=j.get('steps',10),retry_badcase_ratio_threshold=j.get('ratio',6.))
+        s=j.get('style');tx=(f'({s})' if s else '')+j['text'];zh=sum('\u4e00'<=c<='\u9fff' for c in j['text']);est=zh/3.2+len(j['text'].split())/1.9*(zh==0)+1.5      # 偶尔不肯停：按念得最慢也就这么长截断重来（默认上限把描述也算进长度，会空转十几分钟）
+        k=dict(cfg_value=j.get('cfg',2.),inference_timesteps=j.get('steps',10),retry_badcase_ratio_threshold=max(.4,est*1.35*6.25/len(t.text_tokenizer(tx))))
         if j.get('ref'):k['reference_wav_path']=j['ref']
         if j.get('ref') and j.get('ref_text') and not s:k.update(prompt_wav_path=j['ref'],prompt_text=j['ref_text'])   # 带稿续说：最像，但不接受语气描述
-        return m.generate(text=(f'({s})' if s else '')+j['text'],**k),t.sample_rate
+        return m.generate(text=tx,**k),t.sample_rate
     return go
 def qwen3(path):
     from qwen_tts import Qwen3TTSModel
