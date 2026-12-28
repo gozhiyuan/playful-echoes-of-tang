@@ -10,16 +10,16 @@ export default async function run(ctx) {
   const SAY = [
     [['bai', '（压着嗓子）嘎——嘎。'], ['me', '（他学的是水鸟。水鸟听了都不会认。）', 1]],
     [['chuan', '是水獭！'], ['bai', '水獭不会说“是水獭”。']],
-    [['pipa', '过来就过来。别学水獭。']]];
-  const hearUs = () => { caught++; heard = 0; cd = 3.2; v *= .3; E.emit('splash', { at: { x: B.x + 4, z: B.z }, vol: .7, far: 60, color: '#ffffff', reach: 30, w: .5 }); w.moonK = .1; const p = act('pipa'); if (p) p.look = me.pos; SAY[Math.min(2, caught - 1)].forEach(([who, x, th], i) => setTimeout(() => w.scene && !(over && who !== 'pipa') && L.say(who, x, { at: who === 'me' ? me : act(who) || me, ms: 2600, kind: th ? 'think' : '', dy: who === 'bai' || who === 'pipa' ? 1.35 : 2 }), i * 1700)); if (caught >= 3) { over = 1; LU.stop(); setTimeout(() => { over = 2; LU.play('dance'); }, 2600); } };
+    [['ppnu', '过来就过来。别学水獭。']]];
+  const hearUs = () => { caught++; heard = 0; cd = 3.2; v *= .3; E.emit('splash', { at: { x: B.x + 4, z: B.z }, vol: .7, far: 60, color: '#ffffff', reach: 30, w: .5 }); w.moonK = .1; const p = act('ppnu'); if (p) p.look = me.pos; SAY[Math.min(2, caught - 1)].forEach(([who, x, th], i) => setTimeout(() => w.scene && !(over && who !== 'ppnu') && L.say(who, x, { at: who === 'me' ? me : act(who) || me, ms: 2600, kind: th ? 'think' : '', dy: who === 'bai' || who === 'ppnu' ? 1.35 : 2 }), i * 1700)); if (caught >= 3) { over = 1; LU.stop(); setTimeout(() => { over = 2; LU.play('dance'); }, 2600); } };
   const cam = (dt, cut) => { const p = V(B.x + 5.3, 0, B.z), port = w.camera.aspect < 1, k = s / D, h = V(9.4, 1, -15.2), a = V(p.x - (port ? 5.6 : 4.4) - 1.2 * k, 3.1 + .5 * (1 - k), p.z + (port ? 5.4 : 4.4)), l = V(lerp(p.x, h.x, .55), .9, lerp(p.z, h.z, .5)); w.shot(a, l, port ? 46 : 42, 3); if (cut) w.cut(); w.cam.yaw = Math.atan2(a.x - l.x, a.z - l.z); };
   cam(0, 1);
   const stop = ctx.tick((dt) => {
     dt = Math.min(dt, .1); t += dt; pt -= dt; cd -= dt;
     if (!over) {
       if (ph === 'play' && pt <= 0) { ph = 'slow'; pt = 1.15; slow = 1; LU.slow = 1; }
-      else if (ph === 'slow' && pt <= 0) { if (cycle > 1 && cycle % 3 === 2 && !w._feint) { w._feint = 1; ph = 'play'; pt = 2.6; LU.slow = 0; L.say('n', '（慢了，又没停。在调弦。）', { at: me, ms: 1800, kind: 'think' }); } else { w._feint = 0; ph = 'rest'; pt = 1.7 + (cycle * 7 % 4) * .32; stops++; LU.stop(); const p = act('pipa'); if (p) p.look = V(B.x + 4, 1, B.z); if (stops === 1) L.say('n', '（停了。）', { at: me, ms: 1300, kind: 'think' }); } }
-      else if (ph === 'rest' && pt <= 0 && cd < 1.2) { cycle++; ph = 'play'; pt = 3.6 + (cycle * 5 % 4) * .55; LU.play(ST[cycle % ST.length]); const p = act('pipa'); if (p) p.look = null; }
+      else if (ph === 'slow' && pt <= 0) { if (cycle > 1 && cycle % 3 === 2 && !w._feint) { w._feint = 1; ph = 'play'; pt = 2.6; LU.slow = 0; L.say('n', '（慢了，又没停。在调弦。）', { at: me, ms: 1800, kind: 'think' }); } else { w._feint = 0; ph = 'rest'; pt = 1.7 + (cycle * 7 % 4) * .32; stops++; LU.stop(); const p = act('ppnu'); if (p) p.look = V(B.x + 4, 1, B.z); if (stops === 1) L.say('n', '（停了。）', { at: me, ms: 1300, kind: 'think' }); } }
+      else if (ph === 'rest' && pt <= 0 && cd < 1.2) { cycle++; ph = 'play'; pt = 3.6 + (cycle * 5 % 4) * .55; LU.play(ST[cycle % ST.length]); const p = act('ppnu'); if (p) p.look = null; }
     }
     const b = g.auto ? !over && ph === 'play' && pt > .1 && g.autoLose !== 1 || (g.autoLose === 1 && !over) : input.buttons.has('interact'), pull = b && !over && cd <= 0; held = pull ? held + dt : 0;
     v += pull ? (1 - v) * dt * 1.5 : -v * Math.min(1, dt * 2.1); if (over === 1) v *= 1 - Math.min(1, dt * 3); if (over === 2) { v += (2.6 - v) * dt * 1.5; if (s >= D - .1) { over = 3; LU.stop(); setTimeout(() => done('lose'), 500); } } s = Math.min(D, s + v * dt * 1.02);
@@ -31,6 +31,6 @@ export default async function run(ctx) {
     cam(dt); L.update(dt); if (!over && s >= D - .05) { over = 1; LU.stop(); LU.hit('one'); setTimeout(() => done('win'), 900); }
   });
   L.tip(input.touch ? '她弹的时候，按住圆钮拉缆。弦一慢就松手' : '她弹的时候，按住 E（或空格）拉缆。弦一慢就松手', 6);
-  let r; try { r = await end; } finally { over = 1; stop(); ui.interact(null); LU.stop(); E.speed = null; w.hush = false; const p = act('pipa'); if (p) p.look = null; L.dispose(); B.to(...BB); me.play('idle', .3); me.pos.set(B.x + 4.2, w.heightAt(B.x + 4, B.z), B.z - .4); player.lock(false); }
+  let r; try { r = await end; } finally { over = 1; stop(); ui.interact(null); LU.stop(); E.speed = null; w.hush = false; const p = act('ppnu'); if (p) p.look = null; L.dispose(); B.to(...BB); me.play('idle', .3); me.pos.set(B.x + 4.2, w.heightAt(B.x + 4, B.z), B.z - .4); player.lock(false); }
   const f = g.state.flags; f.pp_caught = caught; f.pp_yi = Math.round(t); return { result: r, stars: r !== 'win' ? 1 : caught ? 2 : 3, score: caught, detail: [['被听见', caught + ' 回'], ['等她停过', stops + ' 回'], ['用了', Math.round(t) + ' 息']] };
 }

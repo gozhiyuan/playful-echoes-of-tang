@@ -2,7 +2,7 @@
 import { THREE, Layer } from '../_kit.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), WORDS = ['你还好么？', '后来呢？', '对不起。'], LEN = 25;
 export default async function run(ctx) {
-  const { game: g, world: w, player, input, ui } = ctx, L = new Layer(ctx), act = (id) => w.actors.get(id), her = act('pipa'), f = g.state.flags; player.lock(true); let t = 0, n = -1, said = null, quiet = 0, over = 0, done; const end = new Promise((r) => { done = r; });
+  const { game: g, world: w, player, input, ui } = ctx, L = new Layer(ctx), act = (id) => w.actors.get(id), her = act('ppnu'), f = g.state.flags; player.lock(true); let t = 0, n = -1, said = null, quiet = 0, over = 0, done; const end = new Promise((r) => { done = r; });
   // 不说话的时候，看得见的事
   const SEE = [[0, 'stand near'], [5, 'moon still'], [9.5, 'bai near', () => L.say('a', '（他的嘴张开，又合上了。）', { at: act('bai'), ms: 2400, kind: 'think', dy: 1.35 })], [13.5, 'ke near', () => L.say('a', '（客人把包袱放下了。）', { at: act('ke'), ms: 2400, kind: 'think', dy: 1.35 })], [17.5, 'stand near', () => L.say('a', '（她的手指在弦上走了一遍。没有拨。）', { at: her, ms: 2800, kind: 'think' })], [22, 'moon still']];
   const shot = (k) => { const a = w.shots[k]; w.shot(V(...a[0]), V(...a[1]), a[2], 2); w.cut(); }; shot('stand near'); w.hush = true; w.moonK = .6; let si = 0; ui.goal?.('她站着', null);

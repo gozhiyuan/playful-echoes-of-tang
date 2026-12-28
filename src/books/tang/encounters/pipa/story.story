@@ -178,7 +178,7 @@
   @cam her awn cut
   @wait 900
   : 船帮挨着船帮。她拨完那一下，抬起头，看见一船的人。
-  @emote pipa ！
+  @emote ppnu ！
   @wait 700
   她: ……你们什么时候来的？
   我: 刚来。
@@ -206,7 +206,7 @@
   她: 你们船上没生火。我看得见。
 ? “娘子，那笛子实在太难听了。”
   @set pp_call 'flute'
-  @emote pipa 笑
+  @emote ppnu 笑
   她: 我听了一个晚上了。
 ? “您接着弹。我们不说话。”
   @set pp_call 'hush'
@@ -214,11 +214,11 @@
 @cam both low
 : 又叫了三遍。司马叫的是官话，客人叫的是“劳驾”，船夫叫的是“哎”。
 @wait 600
-@pose pipa idle
+@pose ppnu idle
 @api pipa veil
-@goto pipa her
+@goto ppnu her
 @set pp_out1
-@face pipa me
+@face ppnu me
 @cam her near
 @wait 700
 : 她出来了。琵琶竖着抱在怀里，挡住半边脸。
@@ -228,12 +228,12 @@
 -> pp_look
 
 ## pp_look
-@look pipa me
+@look ppnu me
 : 她把我们看了一圈。看到我，停了一下。
 她: 你……
 我: 我？
 她: 没什么。像一个递东西的。
-@look pipa none
+@look ppnu none
 @set pp_link
 @cam both low
 @wait 500
@@ -259,9 +259,9 @@
   她: 还是我过去吧。你们会压着我的货。
 @api pipa hold
 @cam both low
-@goto pipa her_a
+@goto ppnu her_a
 @set pp_on
-@pose pipa sit
+@pose ppnu sit
 @codex x_pp_chuan
 @cam party wide
 白居易|laugh: 添酒！把灯都点上！重来！
@@ -309,7 +309,7 @@
   : 甲板开始有一点斜。
 ? 不动，看她怎么办
   @set pp_drink 'her'
-  @act pipa give 1.2
+  @act ppnu give 1.2
   : 她把碗推回去，一直推到他面前。
   她: 我这手，一会儿要按弦的。手抖了，错一个音，算您的，还是算我的？
   白居易: ……算我的。
@@ -331,9 +331,9 @@
 
 ## pp_play
 @goto me me_sit now
-@face me pipa
+@face me ppnu
 @pose me sit
-@pose pipa play
+@pose ppnu play
 @api pipa play
 @cam play wide cut
 @api lute tune
@@ -459,7 +459,7 @@
 -> pp_tale
 
 ## pp_tale
-@pose pipa idle
+@pose ppnu idle
 @api pipa hold
 @goto me stand now
 @cam stand near
@@ -478,7 +478,7 @@
 @act bai wipe 1.4
 > 她脸上没有妆。
 @cam stand near
-@face pipa me
+@face ppnu me
 : 他低头擦眼睛的工夫，她转过来，跟我说话。
 她: 他爱听这一段。
 我: 是编的？
@@ -495,7 +495,7 @@
   -> pp_after
 
 ## pp_peel
-@act pipa give 1.2
+@act ppnu give 1.2
 : 她把拨子放在我手里。凉的。
 @codex x_pp_bo
 @set pp_seen
@@ -628,8 +628,8 @@
 
 ## pp_after
 @player stand
-@face me pipa
-@pose pipa idle
+@face me ppnu
+@pose ppnu idle
 @api pipa hold
 @cam stand near cut
 @wait 500
@@ -687,7 +687,7 @@
 @cam stand near
 : 她把轴拧松，抽出那张纸，递给他。
 @set pp_out
-@act pipa give 1.4
+@act ppnu give 1.4
 @api lute one
 @cam bai near
 @sfx paper_unfold
@@ -750,7 +750,7 @@
 @cam stand near cut
 @if flag.pp_li=='still'
   : 谁也没有说话。她站了很久，自己坐下了。
-  @memo pipa x_pipa_stand
+  @memo ppnu x_pipa_stand
 @else
   @if flag.pp_word=='你还好么？'
     我: 你还好么？
@@ -769,10 +769,10 @@
     : 我答不上来。
     她: 那先放着。等你知道了再说。
   @end
-  @memo pipa x_pipa_word
+  @memo ppnu x_pipa_word
 @end
-@pose pipa sit
-@pose pipa play
+@pose ppnu sit
+@pose ppnu play
 @api pipa play
 @cam play near
 @if flag.pp_out
@@ -827,8 +827,8 @@
 @time dawn
 @warp bai shore_b
 @pose bai write
-@warp pipa home
-@pose pipa idle
+@warp ppnu home
+@pose ppnu idle
 @warp boy shore_c
 @player shore
 @pose me idle
@@ -905,7 +905,7 @@
   白居易: 睡不着。我现在满脑子都是琵琶。
 
 ## pp_her3
-@cam pipa near
+@cam ppnu near
 @if !flag.pp_named
   : 她搭他们的船过来，买盐。
   她: 写我了？
@@ -965,7 +965,7 @@
   @novel 诗写好了，八十八句。序里说六百一十二个字，我数了两遍，是六百一十六。他说多出来的四个字算利息。十六年前他欠她一首诗，欠条垫在琴轴底下，垫到纸都脆了。这件事他没有写进去。他写的是“相逢何必曾相识”。她说别改，认得她的人看得懂。我想了想，我大概是第一个看懂的。
 @else
   @road x_pipa_kept
-  @memo pipa x_pipa_kept
+  @memo ppnu x_pipa_kept
   @image x_sixian
   @novel 他写“相逢何必曾相识”。我知道写错了，她也知道。那张欠条还在琴轴底下，纸已经折成了木头的一部分。我本来可以说的。话到了嘴边，她朝我点了点头，我就没有说。后来全天下的人都会背这一句，背得很顺。只有两个人背到这里，会停一下。其中一个，现在在岸边买盐。
 @end
@@ -984,7 +984,7 @@
 @set pp_heard
 @fade paper 900
 @player box_me
-@pose pipa sit
+@pose ppnu sit
 @api pipa hold
 @cam box near cut
 @fade clear 1200
@@ -1013,7 +1013,7 @@
 @cam her awn
 : 她合上账本，把琵琶抱过来。
 她: 没有人的时候，我弹这个。
-@pose pipa play
+@pose ppnu play
 @api pipa play
 @api lute dance
 @wait 3000
@@ -1043,14 +1043,14 @@
 @wait 700
 : 船帮挨着船帮。白居易站在船头，很体面，袖子上全是水。
 白居易: 我们刚到。
-@emote pipa 笑
+@emote ppnu 笑
 她: 是。我也刚看见。
-@pose pipa idle
+@pose ppnu idle
 @api pipa veil
 @goto me her_side now
-@goto pipa her
+@goto ppnu her
 @set pp_out1
-@face pipa bai
+@face ppnu bai
 @cam her near
 白居易: （小声，对客人）她怕生。
 : 她把琵琶又往上抱了抱。我看见她在后头笑。

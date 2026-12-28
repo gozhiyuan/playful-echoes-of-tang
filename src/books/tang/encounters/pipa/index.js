@@ -19,7 +19,7 @@ export default {
     },
     actors: [
       { id: 'bai', name: '白居易', model: M.bai, at: 'shore_b', pose: 'write', era: 816, if: 'flag.pp_morning', talk: 'pp_bai', wander: 0 }, { id: 'bai', name: '白居易', model: M.bai, at: 'bai', pose: 'sit', era: 816, if: ready, wander: 0 }, { id: 'bai', name: '白居易', model: M.bai, at: 'bai', pose: 'sit', era: 816, talk: 'pp_bai', wander: 0 },
-      { id: 'pipa', name: '她', model: M.pipa, at: 'home', pose: 'idle', era: 816, if: 'flag.pp_morning', talk: 'pp_her3', wander: 0 }, { id: 'pipa', name: '她', model: M.pipa, at: 'her_a', pose: 'play', era: 816, if: 'flag.pp_on', wander: 0 }, { id: 'pipa', name: '她', model: M.pipa, at: 'her', pose: 'idle', era: 816, if: 'flag.pp_out1', wander: 0 }, { id: 'pipa', name: '她', model: M.pipa, at: 'her_in', pose: 'sit', era: 816, if: alone, talk: 'pp_her1', wander: 0 }, { id: 'pipa', name: '她', model: M.pipa, at: 'her_in', pose: 'play', era: 816, wander: 0 },
+      { id: 'ppnu', name: '她', model: M.pipa, at: 'home', pose: 'idle', era: 816, if: 'flag.pp_morning', talk: 'pp_her3', wander: 0 }, { id: 'ppnu', name: '她', model: M.pipa, at: 'her_a', pose: 'play', era: 816, if: 'flag.pp_on', wander: 0 }, { id: 'ppnu', name: '她', model: M.pipa, at: 'her', pose: 'idle', era: 816, if: 'flag.pp_out1', wander: 0 }, { id: 'ppnu', name: '她', model: M.pipa, at: 'her_in', pose: 'sit', era: 816, if: alone, talk: 'pp_her1', wander: 0 }, { id: 'ppnu', name: '她', model: M.pipa, at: 'her_in', pose: 'play', era: 816, wander: 0 },
       { id: 'ke', name: '客人', model: M.ke, at: 'ke_up', pose: 'idle', era: 816, if: 'flag.pp_morning && !flag.pp_gone', wander: 0 }, { id: 'ke', name: '客人', model: M.ke, at: 'ke', pose: 'sit', era: 816, if: '!flag.pp_morning && (flag.pp_ke2 || flag.pp_ke3)', wander: 0 }, { id: 'ke', name: '客人', model: M.ke, at: 'ke', pose: 'sit', era: 816, if: '!flag.pp_morning', talk: 'pp_ke', wander: 0 },
       { id: 'boy', name: '吹笛的孩子', model: M.boy, at: 'shore_c', pose: 'sit', era: 816, if: 'flag.pp_morning', talk: 'pp_boy3', wander: 0 }, { id: 'boy', name: '吹笛的孩子', model: M.boy, at: 'boy', pose: 'sit', era: 816, if: ready, wander: 0 }, { id: 'boy', name: '吹笛的孩子', model: M.boy, at: 'boy', pose: 'sit', era: 816, talk: 'pp_boy', wander: 0 },
       { id: 'chuan', name: '船夫', model: M.chuan, at: 'chuan', pose: 'idle', era: 816, if: '!flag.pp_gone && !flag.pp_morning', talk: 'pp_chuan', wander: 0 }, { id: 'chuan', name: '船夫', model: M.chuan, at: 'chuan', pose: 'idle', era: 816, if: '!flag.pp_gone', wander: 0 },
@@ -33,9 +33,9 @@ export default {
     ],
     gazes: [],
     goals: [
-      { if: '!flag.pp_met', text: '黑' }, { if: alone, text: '她在篷里算账', at: 'her_in', actor: 'pipa' }, { if: '!flag.pp_heard', text: '到船头去站一站', at: 'bow' }, { if: '!flag.pp_near', text: '水上有琵琶' }, { if: 'flag.pp_feast && !flag.pp_lamp', text: '把灯点上', at: 'lampA' }, { if: 'flag.pp_feast && !flag.pp_wine', text: '把酒热上', at: 'stove' }, { if: '!flag.pp_jing', text: '坐下，听', at: 'me_sit' },
+      { if: '!flag.pp_met', text: '黑' }, { if: alone, text: '她在篷里算账', at: 'her_in', actor: 'ppnu' }, { if: '!flag.pp_heard', text: '到船头去站一站', at: 'bow' }, { if: '!flag.pp_near', text: '水上有琵琶' }, { if: 'flag.pp_feast && !flag.pp_lamp', text: '把灯点上', at: 'lampA' }, { if: 'flag.pp_feast && !flag.pp_wine', text: '把酒热上', at: 'stove' }, { if: '!flag.pp_jing', text: '坐下，听', at: 'me_sit' },
       { if: 'flag.pp_qu && !flag.pp_girl', text: '台上那个小姑娘', at: 'girl_me' }, { if: 'flag.pp_qu && !flag.pp_slip', text: '岸上，柳树后头有个没坐下的人', at: 'young_me' }, { if: 'flag.pp_qu && !flag.pp_gave', text: '把纸递到台上去', at: 'girl_me' }, { if: '!flag.pp_morning', text: '夜很深了' },
-      { if: '!flag.pp_counted', text: '他写了一夜', at: 'shore_b', actor: 'bai' }, { if: '!flag.pp_named', text: '她来买盐', at: 'home', actor: 'pipa' }, { if: '', text: '该走了', at: 'plank' },
+      { if: '!flag.pp_counted', text: '他写了一夜', at: 'shore_b', actor: 'bai' }, { if: '!flag.pp_named', text: '她来买盐', at: 'home', actor: 'ppnu' }, { if: '', text: '该走了', at: 'plank' },
     ],
     sides: [{ id: 'x_pp_s1', title: '给谁送行', if: 'flag.pp_ke1', done: 'flag.pp_ke2 || flag.pp_morning', text: '客人还没走成。灯点上以后，再去看看他。', at: 'ke' }],
   },
@@ -43,13 +43,13 @@ export default {
   trials: { x_pp_yi: { title: '移船', place: 'xunyang', scene: 'x_pipa', variant: null, at: 'bow', time: 'night', weather: 'none', desc: '她弹，你拉缆。她停，你别动。', stars: ['过来了', '没被听见三回', '一回也没被听见'], unit: '回', low: true, unlock: 'flag.x_pipa_done' } },
   cast: {
     bai: { name: '白居易', model: M.bai, portrait: M.bai, alive: '772—846', side: 'pipa', bio: '字乐天，太原人。二十九岁中进士，四十四岁上书得罪了人，贬到江州做司马。司马有俸禄，没有事做。他写了一首很长的诗，说有一天晚上，他哭得最多。' },
-    pipa: { name: '她', model: M.pipa, portrait: M.pipa, alive: '不详', side: 'pipa', bio: '长安人，家在虾蟆陵。会弹琵琶，会看账。诗里没有写她的名字。她说别写。' },
+    ppnu: { name: '她', model: M.pipa, portrait: M.pipa, alive: '不详', side: 'pipa', bio: '长安人，家在虾蟆陵。会弹琵琶，会看账。诗里没有写她的名字。她说别写。' },
     ke: { name: '客人', model: M.ke, portrait: M.ke, side: 'pipa', bio: '那条船是他的。一船人坐在上头，他走不了。' }, boy: { name: '吹笛的孩子', model: M.boy, portrait: M.boy, side: 'pipa', bio: '吹到第二天。昨天比今天难听。' }, chuan: { name: '船夫', model: M.chuan, portrait: M.chuan, side: 'pipa', bio: '会唱两支山歌，会学水獭。' }, shan: { name: '老师傅', model: M.shan, portrait: M.shan, alive: '贞元年间', side: 'pipa', bio: '教坊里弹琵琶的。不在她前头弹了。' }, girl: { name: '小姑娘', model: M.girl, portrait: M.girl, alive: '贞元年间', side: 'pipa', bio: '十三岁。手指头磨破两个。' }, young: { name: '新进士', model: M.young, portrait: M.young, alive: '贞元十六年', side: 'pipa', bio: '十七个人里头最小的一个。身上有七文钱。' },
   },
   memos: {
     x_pipa_hush: { who: 'bai', short: '那段静，有人守着', line: '最好的那一段，一个音也没有。' }, x_pipa_broke: { who: 'bai', short: '银瓶真的掉了', line: '银瓶乍破。人家问我怎么想出来的，我说听来的。' },
-    x_pipa_stand: { who: 'pipa', short: '你没有说话', line: '那天晚上，有个人忍住了没问。' }, x_pipa_word: { who: 'pipa', short: '你问了她一句', line: '有人问了我一句话。我想了一路。' },
-    x_pipa_told: { who: 'bai', short: '欠条还上了', line: '欠一首，还了八十八句。多四个字，是利息。' }, x_pipa_kept: { who: 'pipa', short: '你没有说破', line: '有一句他写错了。知道的人，有三个。' }, x_pipa_guest: { who: 'ke', short: '给他送了行', line: '一船人给我送行。记得的，就一个。' },
+    x_pipa_stand: { who: 'ppnu', short: '你没有说话', line: '那天晚上，有个人忍住了没问。' }, x_pipa_word: { who: 'ppnu', short: '你问了她一句', line: '有人问了我一句话。我想了一路。' },
+    x_pipa_told: { who: 'bai', short: '欠条还上了', line: '欠一首，还了八十八句。多四个字，是利息。' }, x_pipa_kept: { who: 'ppnu', short: '你没有说破', line: '有一句他写错了。知道的人，有三个。' }, x_pipa_guest: { who: 'ke', short: '给他送了行', line: '一船人给我送行。记得的，就一个。' },
   },
   roads: {
     x_pipa_told: { ch: 'x_pipa', text: '琴轴底下那张欠条，十六年后，还上了。', hint: '“相逢何必曾相识。”真的不认识么？' }, x_pipa_kept: { ch: 'x_pipa', text: '你知道他写错了一句。你没有说。', hint: '有的话，说破了就没有了。' },

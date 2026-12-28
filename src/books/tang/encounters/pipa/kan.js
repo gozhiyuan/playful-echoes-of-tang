@@ -3,15 +3,15 @@ import { THREE, Layer, clamp, lerp } from '../_kit.js';
 import { BA, BB } from './scene.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const GOT = [
-  [['bai', '（压着嗓子）嘎——嘎。'], ['pipa', '（用气声）那是司马。上回他学的也是这个。']],
-  [['chuan', '是水獭！'], ['pipa', '（抱着琵琶，肩膀在抖。）', 1]],
-  [['ke', '我能走了么？'], ['pipa', '哟，还有人质。']],
-  [['bai', '（他单脚站着，举着一只杯子，一动不动。）', 1], ['pipa', '你看他站得多用心。']]];
+  [['bai', '（压着嗓子）嘎——嘎。'], ['ppnu', '（用气声）那是司马。上回他学的也是这个。']],
+  [['chuan', '是水獭！'], ['ppnu', '（抱着琵琶，肩膀在抖。）', 1]],
+  [['ke', '我能走了么？'], ['ppnu', '哟，还有人质。']],
+  [['bai', '（他单脚站着，举着一只杯子，一动不动。）', 1], ['ppnu', '你看他站得多用心。']]];
 export default async function run(ctx) {
   const { game: g, world: w, player, input, ui } = ctx, L = new Layer(ctx), E = w.ear, LU = w.lute, me = player.actor, B = w.boat, D = Math.hypot(BB[0] - BA[0], BB[1] - BA[1]), act = (id) => w.actors.get(id); player.lock(true);
   let s = 0, v = 0, t = 0, on = 0, off = 9, wary = 0, got = 0, empty = 0, tt = 0, wash = 0, over = 0, wasOn = false, cd = 0, st = 0, done; const end = new Promise((r) => { done = r; }), ST = ['sad', 'dance', 'low', 'high', 'mix'];
   const cam = (cut) => { const port = w.camera.aspect < 1, l = V(lerp(8, B.x, .55), 1, lerp(-14, B.z, .5)), a = V(9.6 + (port ? 1.4 : 1), port ? 3.6 : 2.9, -18.6 - (port ? 1.6 : 0)); w.shot(a, l, port ? 48 : 40, 3); if (cut) w.cut(); w.cam.yaw = Math.atan2(a.x - l.x, a.z - l.z); }; me.pos.set(9.7, w.heightAt(9.6, -15.6), -15.7); me.targetYaw = me.yaw = -.6; me.moving = false; me.basePose = 'crouch'; me.play('crouch', .3); cam(1); w.moonK = .5;
-  const catchThem = () => { got++; cd = 3.4; const S = GOT[(got - 1) % GOT.length]; S.forEach(([who, x, th], i) => setTimeout(() => w.scene && L.say(who, x, { at: act(who) || me, ms: 2700, kind: th ? 'think' : '', dy: who === 'pipa' ? 1.4 : 1.9 }), i * 1800)); E.emit('splash', { at: { x: B.x + 5, z: B.z }, vol: .7, far: 50, color: '#fff', reach: 26, w: .4 }); w.moonK = .15; for (const id of ['bai', 'chuan', 'ke']) { const a = act(id); if (a) { a._was ??= a.basePose; a.play(id === 'bai' ? 'toast' : 'startle', .1); a.act?.setEffectiveTimeScale?.(.05); setTimeout(() => { a.act?.setEffectiveTimeScale?.(1); a.play(a.basePose, .3); }, 2600); } } };
+  const catchThem = () => { got++; cd = 3.4; const S = GOT[(got - 1) % GOT.length]; S.forEach(([who, x, th], i) => setTimeout(() => w.scene && L.say(who, x, { at: act(who) || me, ms: 2700, kind: th ? 'think' : '', dy: who === 'ppnu' ? 1.4 : 1.9 }), i * 1800)); E.emit('splash', { at: { x: B.x + 5, z: B.z }, vol: .7, far: 50, color: '#fff', reach: 26, w: .4 }); w.moonK = .15; for (const id of ['bai', 'chuan', 'ke']) { const a = act(id); if (a) { a._was ??= a.basePose; a.play(id === 'bai' ? 'toast' : 'startle', .1); a.act?.setEffectiveTimeScale?.(.05); setTimeout(() => { a.act?.setEffectiveTimeScale?.(1); a.play(a.basePose, .3); }, 2600); } } };
   const stop = ctx.tick((dt) => {
     dt = Math.min(dt, .1); t += dt; cd -= dt; const b = !over && (g.auto ? cd <= 0 && (on < 3.4 || !wasOn && off > 1) : input.buttons.has('interact') && cd <= 0);
     if (b) { if (!wasOn) { on = 0; LU.play(ST[st++ % ST.length]); } on += dt; off = 0; } else { if (wasOn) { LU.stop(); off = 0; } off += dt; if (g.auto) on = off > 1 ? 0 : on; } wasOn = b;
