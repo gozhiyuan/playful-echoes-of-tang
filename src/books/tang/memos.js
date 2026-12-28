@@ -21,12 +21,14 @@ const memos = {
   c6_oar: { who: 'boatman', short: '那根不认命的木头', line: '这根木头不认命，下水从不断。', letter: '码头边那棵黄葛，不知是哪个闲人插的。我拿它拴了三十年船，又拿它做了橹。软木头，不断。人也是，太硬的我见得多了。' },
   c6_swim: { who: 'boatman', short: '你知道他不会水', line: '小点声。四十年，就你一个知道。', letter: '我不会水这件事，四十年就两个人知道，一个是年轻时候教我打结的外乡人，一个是你。你们俩的手，一般白。' },
   c6_match: { who: 'boatman', short: '有人喊他去扶柱子', line: '年轻时候有人喊了我一嗓子，叫我去扶根柱子。', letter: '年轻时候有个人冲我喊，柱子要倒了。柱子没倒，我扶了一辈子。她今天又嫌我碎了碗，你要是撞见那个人，替我骂他一句。' },
+  c6_home: { who: 'libai', short: '再往西，就是你家', line: '你那句话，我想了一路。怎么就往东开了呢。', letter: '你说再往西就是我家。我想了一路。那天早上我站在船头，风那么大，没有听见它叫我。' },
+  c6_water: { who: 'libai', short: '一碗江水', line: '那碗水是家里的。你舀的时候知道不知道？', letter: '你端给我的那碗水，是家里来的。我喝得一滴没剩。你当时有话要说，我看见了，你没说。' },
 };
 export default memos;
 
 const S = (state) => { const m = state?.memos || state?.memo || [], f = state?.flags || {}; return { has: (id) => Array.isArray(m) ? m.includes(id) : !!m[id], f }; };
 const n = (s) => [...s.replace(/\s/g, '')].length;
-const MID = ['c6_pardon', 'c6_iou', 'c6_rootwine', 'c6_shade', 'c6_jar', 'c6_word'];   // 事情发生的先后
+const MID = ['c6_home', 'c6_water', 'c6_pardon', 'c6_iou', 'c6_rootwine', 'c6_shade', 'c6_jar', 'c6_word'];   // 事情发生的先后
 /** 一页信。who: 'libai' | 'boatman'；state 是存档状态（用到 memos 和 flags）。返回纯文本，段落用 \n 分开 */
 export function letter(who, state, ch = 'ch6') {
   if (ch !== 'ch6') return '';

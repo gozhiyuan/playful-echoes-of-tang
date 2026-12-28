@@ -97,6 +97,7 @@ export default {
     { id: 'n_pier', at: 'pier', r: 1.6, era: 759, label: '码头', node: 'ch6_n_pier', if: 'flag.c6_free && ' + F },
     { id: 'n_post', at: 'post', r: 1.6, era: 759, label: '木桩上的手印', node: 'ch6_n_post', if: 'flag.c6_free && ' + F },
     { id: 'n_beach', at: 'beach', r: 3, era: 759, label: '朽船', node: 'ch6_n_beach', if: F },
+    { id: 'n_water', at: 'night_w', r: 1.8, era: 759, label: '水边', node: 'ch6_shui', if: 'flag.c6_night && !flag.c6_shui && !flag.c6_fire && !flag.c6_poem_done && !flag.c6_parting' },
     // 725
     { id: 'y_gate', at: 'gate', r: 3, era: 725, label: '空城', node: 'ch6_y_gate' },
     { id: 'y_tree', at: 'tree', r: 2.6, era: 725, label: '空地', node: 'ch6_y_tree' },
@@ -180,7 +181,18 @@ export default {
       mason: { name: '石匠', model: 'mason', portrait: 'mason', alive: '虚构', fict: true, codex: false },
       guard: { name: '守城的汉子', model: 'soldier_tang', portrait: 'soldier_tang', alive: '虚构', fict: true, codex: false },
     },
+    poems: {
+      c6_banu: { title: '巴女词', author: '李白', year: '作年不详，一说早年出蜀时在江上', en_title: 'Song of a Girl of Ba',
+        lines: ['巴水急如箭', '巴船去若飞', '十月三千里', '郎行几岁归'],
+        en: ['The waters of Ba run fast as an arrow,', 'the boats of Ba go off as if in flight.', 'Ten months, three thousand li:', 'in what year, love, will you come home?'],
+        fact: '收在李白集中，像民歌。', lie: '头一个念它的人，在白帝城底下洗碗。集子上没有写。' },
+      c6_jingmen: { title: '渡荆门送别', author: '李白', year: '开元十二、十三年（724、725），出蜀时', en_title: 'Crossing Beyond Jingmen, a Farewell',
+        lines: ['渡远荆门外', '来从楚国游', '山随平野尽', '江入大荒流', '月下飞天镜', '云生结海楼', '仍怜故乡水', '万里送行舟'],
+        en: ['I have crossed far, out beyond Jingmen,', 'to travel in the land of Chu.', 'The mountains end where the level plain begins;', 'the river runs on into the great waste.', 'The moon comes down, a mirror flown from the sky;', 'the clouds pile up, towers over a sea.', 'Still I love these waters of my home:', 'ten thousand li they see my boat along.'],
+        fact: '荆门山在今湖北宜都，出了三峡，山到这里为止。“仍怜”《全唐诗》作“仍连”。题目叫“送别”，送他的是水。', lie: '水送了他一万里。他一回也没有回去看过它。' },
+    },
     codex: {
+      c6_jingmen: { title: '他没有回去过', type: '疑', text: '李白在蜀中长大，二十四五岁出蜀，此后的诗文里看不出他回去过。长流夜郎的路要逆水上三峡，乾元二年春遇赦，通行的说法是在白帝城一带。那是他出蜀以后，离家最近的一次。这一夜的话是本作虚构。', src: '李白《渡荆门送别》《早发白帝城》；系年据通行说法' },
       c6_zhe: { title: '流罪以下', type: '疑', text: '乾元二年春，因旱下制，死罪减为流放，流罪以下放免。“天下见禁囚徒”几句，今人讲李白遇赦时常引，说出自《唐大诏令集》。他在哪里接到这张纸，有白帝城、巫山等说法。念赦书的情景是本作演绎。', src: '《新唐书·肃宗纪》；《唐大诏令集》（据年谱转引）' },
       c6_banu: { title: '巴女词', type: '疑', text: '“巴水急如箭，巴船去若飞。十月三千里，郎行几岁归。”收在李白集中，像民歌。有人认为是早年出蜀时在江上写的，没有定论。茶棚娘子先念，是本作演绎。', src: '李白《巴女词》' },
       c6_emei: { title: '峨眉山月歌', type: '史', text: '“峨眉山月半轮秋，影入平羌江水流。夜发清溪向三峡，思君不见下渝州。”一般认为是李白初离蜀地时所作。二十八个字里有五个地名，像一个人急着把路走完。', src: '李白《峨眉山月歌》；系年据通行说法' },

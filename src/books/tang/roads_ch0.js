@@ -7,4 +7,5 @@ export default {
   c8_liubai: { ch: 'ch8', text: '没有回来。椅背上贴着：加班去了。', hint: '江边，有人递给你一方砚台。' },
   c8_mengxing: { ch: 'ch8', text: '回来了，忘了是谁在招手。', hint: '走得太急，山还没长出来。' },
   c8_rest: { ch: 'ch8', text: '把录音听完了。一分零七秒。', hint: '手机里还剩半段录音。' },
-};
+
+  c8_hu: { ch: 'ch8', hidden: true, text: '一只碎酒壶，缺一片。二十个字，说的好像是我们。', hint: '出门以前，架子上的东西，多看一眼。' },};

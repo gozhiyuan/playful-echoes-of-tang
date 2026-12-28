@@ -16,4 +16,7 @@ export default {
   r7_sat: { ch: 'ch7', hidden: true, text: '三个时辰都没用，陪他坐到天黑。', hint: '时辰不一定要拿来做事。' },
   r7_deng: { ch: 'ch7', hidden: true, again: true, text: '把灯吹了。这一回，他也看见了。', hint: '你知道月光几时到床前。他不知道。' },
   r7_banquet: { ch: 'ch7', hidden: true, text: '白纸中间有一张长桌，人都到齐了。', hint: '不拆穿一堵墙，不烧一箱诗，不急着赶路。' },
+  r7_lun: { ch: 'ch7', hidden: true, text: '在门槛上跺了两脚。他在里头喊了另一个人的名字。', hint: '从雪地里回来，鞋上带着雪。别急着脱。' },
+  r7_heng: { ch: 'ch7', hidden: true, text: '有一首哭人的诗，哭错了。', hint: '上元夜，寺里那位看月亮的客人，后来怎么样了？' },
+  r7_ditou: { ch: 'ch7', hidden: true, again: true, text: '问了他一句：你为什么低头。', hint: '孩子们没念完的那一句，这回可以替他们问。' },
 };

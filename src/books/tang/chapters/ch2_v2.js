@@ -59,7 +59,7 @@ export default {
   needs: {
     points: ['start', 'stall', 'stall_me', 'pole', 'lantern', 'slab', 'slab_x', 'huji', 'hz', 'seat', 'stage', 'dufu', 'wallb', 'wall_me', 'shisheng', 'ww', 'ww_me', 'ch', 'peony', 'garden', 'palace', 'gd_me', 'gd_lb', 'gd_gate', 'gd_x', 'cl_in', 'cl_d', 'cl_up', 'cl_deep', 'cl_x'],
     panels: ['cellar'],
-    cg: ['c2_lamps', 'c2_word', 'c2_ruin', 'c2_turtle', 'c2_dufu', 'c2_wall', 'c2_three', 'c2_bye'],
+    cg: ['c2_lamps', 'c2_word', 'c2_ruin', 'c2_huabi', 'c2_turtle', 'c2_dufu', 'c2_wall', 'c2_three', 'c2_bye'],
     items: ['phone', 'lamp', 'cake', 'gourd'],
   },
   // 对影：when 是第几段。1 月在东 2 月当头 3 月偏西（越跳越乱）
@@ -89,6 +89,22 @@ export default {
       c2_luoyang: { title: '杜甫在哪儿', type: '疑', text: '天宝初年的杜甫多半在洛阳、偃师一带。没有材料说他天宝二年上元到过长安，但也没有材料记得他每一天在哪里。这一晚是本作虚构。他和李白正式见面，要到天宝三载的春夏。', src: '今人年谱通行说法' },
       c2_puti: { title: '平康坊菩提寺', type: '疑', text: '长安平康坊有一座菩提寺，和传说中李白常去的酒肆隔得不远。王维后来被囚的那座菩提寺，一般认为在洛阳，不是这一座。同名，隔着八百里。王维在此弹琴、与李白的院子一墙之隔，是本作虚构。', src: '段成式《寺塔记》；王维《菩提寺禁裴迪来相看》' },
       c2_qingping: { title: '清平调', type: '疑', text: '“云想衣裳花想容，春风拂槛露华浓。若非群玉山头见，会向瑶台月下逢。”一共三首。晚唐笔记说是牡丹花开时李白奉诏所作，李龟年唱的。具体哪一年、有没有这段故事，都有争议。放在上元夜，是本作挪的。', src: '李白《清平调词三首》；李濬《松窗杂录》' },
+      c2_qiting: { title: '旗亭画壁', type: '疑', text: '王昌龄、高适、王之涣冒雪到酒楼赊酒，听歌女唱曲，约好谁的诗被唱到就在墙上划一道。故事出自唐人小说，后人指出过年月对不上的地方，多半是编的。王之涣卒于天宝元年二月，见他的墓志。《全唐诗》里他只剩六首。', src: '薛用弱《集异记》；靳能撰王之涣墓志（通行说法）；胡姬的话是本作虚构' },
+      c2_guinian: { title: '李龟年', type: '疑', text: '开元、天宝间最有名的歌手。安史乱后流落江南，据说每逢良辰美景唱几曲，满座停杯掩泣。杜甫在潭州遇见他，写了四句，一般系在大历五年（770）春，是杜甫最后的绝句。岐王和崔九都死在开元十四年，杜甫那时十五岁，前人因此疑心过这首诗。', src: '杜甫《江南逢李龟年》；郑处诲《明皇杂录》；上元夜听见他，是本作虚构' },
+    },
+    poems: {
+      c2_qingping: { title: '清平调词三首 · 其一', author: '李白', year: '天宝初年，长安。具体哪一年没有定论', en_title: 'Qingping Tune, I',
+        lines: ['云想衣裳花想容', '春风拂槛露华浓', '若非群玉山头见', '会向瑶台月下逢'],
+        en: ['The clouds recall her robes, the flowers her face;', 'spring wind strokes the railing, the dew lies rich.', 'If not upon the Mountain of Many Jades,', 'then under the moon on the Jasper Terrace we shall meet.'],
+        fact: '一共三首，此为其一。奉诏咏牡丹的故事出自晚唐笔记。', lie: '头一回唱出来，有人唱跑了调。这件事只有隔墙坐着的人知道。' },
+      c2_liangzhou: { title: '凉州词二首 · 其一', author: '王之涣', year: '作年不详，开元年间', en_title: 'Song of Liangzhou, I',
+        lines: ['黄河远上白云间', '一片孤城万仞山', '羌笛何须怨杨柳', '春风不度玉门关'],
+        en: ['The Yellow River climbs far off among white clouds;', 'one lonely wall, ten thousand feet of hills.', 'Why should the Qiang flute blame the willow trees?', 'The spring wind never crosses Jade Gate Pass.'],
+        fact: '“春风”《全唐诗》作“春光”，“黄河远上”又作“黄沙直上”。“杨柳”是笛曲《折杨柳》。', lie: '“春风不度”。关外头有个人不同意。' },
+      c2_guinian: { title: '江南逢李龟年', author: '杜甫', year: '大历五年（770）春，潭州，通行系年', en_title: 'Meeting Li Guinian South of the River',
+        lines: ['岐王宅里寻常见', '崔九堂前几度闻', '正是江南好风景', '落花时节又逢君'],
+        en: ['In the Prince of Qi’s halls I saw you often;', 'before Cui the Ninth’s house I heard you, how many times?', 'Now, when the South is at its loveliest,', 'in the season of falling flowers, I meet you again.'],
+        fact: '李龟年是开元年间的名歌手，乱后流落江南。岐王李范、崔涤都死于开元十四年，有人因此怀疑过这首诗的作者。', lie: '“几度闻”。他什么都记个数，就这一样没有数过。' },
     },
   },
 };

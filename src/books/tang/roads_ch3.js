@@ -11,4 +11,5 @@ export default {
   c3_pine: { ch: 'ch3', hidden: true, text: '松树底下，陪一位老夫人坐到底。得了三颗松子。', hint: '有人比王维还坐得住。' },
   c3_zhuli: { ch: 'ch3', hidden: true, text: '半夜站在竹林外头，听见一首诗还没写出来的时候。', hint: '还有一首诗藏在夜里。走近了就没有了。' },
   c3_first: { ch: 'ch3', hidden: true, again: true, text: '没有找人，先去石头上坐下，坐了他的位置。', hint: '既然知道最后都要去那块石头，何必绕路。' },
+  c3_jiu: { ch: 'ch3', hidden: true, text: '四枝并排，一枝在旁边。她问我，哪个字是说她的。', hint: '有人上山的时候，把蒲团忘了。' },
 };

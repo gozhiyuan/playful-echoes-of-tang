@@ -15,7 +15,7 @@ export default {
   points: {
     beach: { x: 4 }, boat_new: { x: 7.5 }, boatman: { x: 9.5, z: .1, deg: 90 }, post: { x: 12, z: -.1 }, pier: { x: 14.4 }, libai: { x: 16.4, z: .1, deg: -90 }, rock: { x: 21.5 }, steps: { x: 29, deg: -90 }, steps_wet: { x: 29.6, z: .3 }, tree: { x: 40.5 }, tree_seat: { x: 41.6, z: .3, deg: -90 }, tree_sit: { x: 39.9, z: .2, deg: 90 },
     tea: { x: 48, z: -.2, deg: -90 }, tea_seat: { x: 46.8, z: .3, deg: 90 }, tea_jars: { x: 50.4, z: -.4 }, tea_back: { x: 47.4, z: -.7 }, tea_post: { x: 49, z: -.4, deg: -90 }, iou: { x: 49.4, z: -.6, y: 2.8 }, child: { x: 52.2, z: .1, deg: -90 }, gate: { x: 61 }, gate_sky: { x: 60, y: 6.2 }, guard: { x: 58.5, z: -.2, deg: 90 }, start: { x: 64, deg: -90 },
-    boat: { x: 87.6, y: 1.75, deg: 90 }, boat_b: { x: 89.6, y: 1.7, deg: -90 }, boat_c: { x: 85.6, y: 1.95, deg: 90 }, night: { x: 109.5, z: .1, deg: 90 }, night_b: { x: 111.4, z: .1, deg: -90 }, fire: { x: 110.5, z: .35 }, night_c: { x: 116.5, z: -.1, deg: -90 } },
+    boat: { x: 87.6, y: 1.75, deg: 90 }, boat_b: { x: 89.6, y: 1.7, deg: -90 }, boat_c: { x: 85.6, y: 1.95, deg: 90 }, night: { x: 109.5, z: .1, deg: 90 }, night_b: { x: 111.4, z: .1, deg: -90 }, fire: { x: 110.5, z: .35 }, night_c: { x: 116.5, z: -.1, deg: -90 }, night_w: { x: 105.4, z: .45, deg: -90 } },
   shots: { 'start wide': [62, 4.7, 9.2, .8], 'river wide': [88, 4.6, 9, .8], 'gate_sky wide': [60, 5.6, 7, .8], 'tree wide': [41, 4.6, 8.8, 1] },
   // 随条件变的景物
   props: [

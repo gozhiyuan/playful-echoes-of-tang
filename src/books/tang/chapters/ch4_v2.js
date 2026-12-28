@@ -69,7 +69,7 @@ export default {
   ],
   needs: {
     points: ['west', 'start', 'sm_l', 'shimen', 'crack', 'sm_r', 'desk_me', 'desk', 'dufu', 'corn', 'kid', 'boy', 'horse', 'seat_me', 'sl', 'table', 'stele', 'sd', 'sc', 'sy', 'furnace', 'grass1', 'grass2', 'grass3', 'pine', 'corner', 'ter_me', 'terrace', 'river'],
-    panels: ['shimen', 'tang', 'lutai'], cg: ['c4_river', 'c4_cup', 'c4_hair', 'c4_night', 'c4_part', 'c4_crack'], items: [],
+    panels: ['shimen', 'tang', 'lutai'], cg: ['c4_river', 'c4_cup', 'c4_hair', 'c4_night', 'c4_part', 'c4_crack', 'c4_kong'], items: [],
   },
   // 传杯：when 见 modes/beimoting_s.js。pass 传得顺，spill 洒了，slow 停在你手里，out_* 有人睡着，last 只剩两个人
   lines: {
@@ -97,6 +97,13 @@ export default {
     codex: {
       c4_zenglibai: { title: '赠李白', type: '史', text: '杜甫：“秋来相顾尚飘蓬，未就丹砂愧葛洪。痛饮狂歌空度日，飞扬跋扈为谁雄。”一般认为作于天宝四载秋，两人同游齐鲁时。它被风吹走、又被人捡回来，是本作演绎。', src: '杜甫《赠李白》；仇兆鳌《杜诗详注》' },
       c4_baxian: { title: '饮中八仙', type: '疑', text: '“知章骑马似乘船，眼花落井水底眠。”“李白斗酒诗百篇，长安市上酒家眠。”杜甫写了八个爱喝酒的人，成诗在天宝五载到长安以后，哪一年说法不一。说他在嵩山就记下了头几行，是本作演绎。', src: '杜甫《饮中八仙歌》；历代注家诸说' },
+      c4_huanghelou: { title: '孟夫子下扬州', type: '疑', text: '孟浩然比李白大十二岁。李白在黄鹤楼送他，通行系在开元十八年前后。孟浩然卒于开元二十八年（740），《新唐书》说他背疽将愈，因为招待王昌龄吃了鲜鱼，疽发而死。石门分手以后李白又走回来，是本作虚构。', src: '李白《黄鹤楼送孟浩然之广陵》；王士源《孟浩然集序》；《新唐书·孟浩然传》' },
+    },
+    poems: {
+      c4_huanghelou: { title: '黄鹤楼送孟浩然之广陵', author: '李白', year: '开元十八年（730）前后，通行系年', en_title: 'At Yellow Crane Tower, Seeing Meng Haoran Off to Guangling',
+        lines: ['故人西辞黄鹤楼', '烟花三月下扬州', '孤帆远影碧山尽', '唯见长江天际流'],
+        en: ['My old friend leaves the west at Yellow Crane Tower,', 'in the mist and blossom of March, bound for Yangzhou.', 'His lone sail’s far shape is gone behind blue hills;', 'I see only the Long River, flowing into the sky.'],
+        fact: '广陵就是扬州。“碧山”一作“碧空”。', lie: '“唯见”。他不是在看江。' },
     },
   },
 };

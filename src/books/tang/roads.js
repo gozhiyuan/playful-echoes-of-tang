@@ -15,4 +15,5 @@ export default {
   c6_third: { ch: 'ch6', hidden: true, text: '城头底下还有第三层。看了一眼，盖上了。', hint: '同一个地方揭得太勤，绢会起毛。' },
   c6_early: { ch: 'ch6', hidden: true, again: true, text: '早到了几个时辰，听见他在练怎么介绍自己。', hint: '既然知道雾里要来船，何必等雾。' },
   c6_god: { ch: 'ch6', hidden: true, again: true, text: '有人把你当成了河神，供了三十四年的饭。', hint: '有些事他还没告诉你，你已经知道了。' },
+  c6_shui: { ch: 'ch6', hidden: true, text: '夜里舀了一碗江水给他。他尝出来是哪儿的。', hint: '火边上有人等着说话。不过，江也在等。' },
 };

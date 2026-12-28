@@ -71,6 +71,7 @@ export default {
       douzi: { name: '豆子', model: 'w8_douzi', portrait: 'w8_douzi', alive: '虚构', fict: true, codex: false, bio: '虚构。什么都要问到底。' },
     },
     codex: {
+      w8_shedi: { title: '有弟皆分散', type: '疑', text: '杜甫的弟弟颖、观、丰散在河南、山东，占跟着他西行。乾元二年九月，史思明又打下洛阳。诗里的“无家问死生”是说，要有个家，才有地方打听谁死谁活。三封没写地方的信，是本作虚构。', src: '杜甫《月夜忆舍弟》；杜甫写给诸弟的诗；《资治通鉴》' },
       w8_weiba: { title: '卫八处士', type: '疑', text: '“处士”是没有做官的读书人，“八”是他在同族兄弟里的排行。他叫什么，后人猜过几个名字，都没有确证。诗通常系在乾元二年春，杜甫从洛阳回华州的路上。两个人后来有没有再见，没有记载。', src: '杜甫《赠卫八处士》；历代注家说法不一' },
       w8_shihao: { title: '石壕村', type: '史', text: '乾元二年三月，唐军在邺城大败，沿路抓人补兵。杜甫从洛阳回华州，一路写下“三吏三别”。《石壕吏》里，老翁翻墙逃走，老妇说三个儿子都在邺城，两个已经战死，最后自己跟着差役去了军营。', src: '杜甫《石壕吏》；《资治通鉴》乾元二年' },
       w8_xinan: { title: '多大算一个兵', type: '史', text: '唐制，天宝三载以后，十八岁为“中男”，二十三岁成丁。按规矩，中男不上战场。《新安吏》里写：“府帖昨夜下，次选中男行。”丁抓完了，就轮到他们。', src: '杜甫《新安吏》；《通典·食货》' },
@@ -83,6 +84,14 @@ export default {
     },
     items: {},
     poems: {
+      w8_shihao: { title: '石壕吏', author: '杜甫', year: '乾元二年（759）春，由洛阳回华州途中', en_title: 'The Officer at Stone Moat Village',
+        lines: ['暮投石壕村', '有吏夜捉人', '老翁逾墙走', '老妇出门看', '吏呼一何怒', '妇啼一何苦', '听妇前致词', '三男邺城戍', '一男附书至', '二男新战死', '存者且偷生', '死者长已矣', '室中更无人', '惟有乳下孙', '有孙母未去', '出入无完裙', '老妪力虽衰', '请从吏夜归', '急应河阳役', '犹得备晨炊', '夜久语声绝', '如闻泣幽咽', '天明登前途', '独与老翁别'],
+        en: ['At dusk I stopped at Stone Moat Village;', 'an officer came by night to seize men.', 'The old man climbed the wall and ran,', 'the old woman went out to the door.', 'How the officer roared in his anger!', 'How bitterly the woman wept!', 'I heard her step forward and speak:', '“My three sons are at the siege of Ye.', 'One of them has sent a letter home:', 'the other two have just been killed.', 'The living will live while they can;', 'the dead are finished forever.', 'There is no one else in the house,', 'only a grandson still at the breast.', 'His mother is here because of him;', 'she has no whole skirt to go out in.', 'I am old, and my strength is failing,', 'but let me go back with you tonight.', 'If we hurry to the work at Heyang', 'I can still cook the morning meal.”', 'The night wore on, the voices stopped;', 'I seemed to hear a stifled sobbing.', 'At daybreak I went on my way,', 'and said goodbye to the old man alone.'],
+        fact: '“三吏三别”之一。那年三月，唐军在邺城大败，沿路抓人补兵。', lie: '一百二十个字，没有一个“我”。他那时是华州司功参军，也是个吏。' },
+      w8_shedi: { title: '月夜忆舍弟', author: '杜甫', year: '乾元二年（759）秋，秦州', en_title: 'Moonlit Night, Thinking of My Brothers',
+        lines: ['戍鼓断人行', '边秋一雁声', '露从今夜白', '月是故乡明', '有弟皆分散', '无家问死生', '寄书长不达', '况乃未休兵'],
+        en: ['The watch-drums have stopped all travelers;', 'autumn on the border, one wild goose cries.', 'From tonight the dew turns white;', 'the moon is brighter over my old home.', 'I have brothers, all of them scattered,', 'and no home where I could ask if they live.', 'The letters I send never arrive,', 'and still the fighting has not ceased.'],
+        fact: '杜甫有四个弟弟：颖、观、丰、占。“边秋”一作“秋边”，“不达”一作“不避”。', lie: '“月是故乡明”。他知道是同一个。' },
       w8_weiba: { cine: 'x_w8_weiba', title: '赠卫八处士', author: '杜甫', year: '乾元二年（759）春', en_title: 'For Wei the Eighth, Who Holds No Office',
         lines: ['人生不相见', '动如参与商', '今夕复何夕', '共此灯烛光', '少壮能几时', '鬓发各已苍', '访旧半为鬼', '惊呼热中肠', '焉知二十载', '重上君子堂', '昔别君未婚', '儿女忽成行', '怡然敬父执', '问我来何方', '问答乃未已', '儿女罗酒浆', '夜雨剪春韭', '新炊间黄粱', '主称会面难', '一举累十觞', '十觞亦不醉', '感子故意长', '明日隔山岳', '世事两茫茫'],
         en: ['In life we do not meet;', 'we move like two stars that never share a sky.', 'What night is this, then, of all nights,', 'that you and I share the light of this lamp?', 'Youth and strength, how long do they last?', 'Your hair and mine have both gone grey.', 'I ask for old friends: half of them are ghosts.', 'I cry out, and it burns me inside.', 'How could I know it would be twenty years', 'before I climbed the steps to your hall again?', 'When we parted you were not yet married.', 'Now, all at once, your children stand in a row.', 'Gladly they pay respect to their father’s friend', 'and ask me what place I have come from.', 'Before the questions and answers are done', 'your children have set out the wine.', 'In the night rain you cut spring chives;', 'the fresh-cooked rice is mixed with yellow millet.', 'My host says, it is hard for us to meet,', 'and at one go we drink ten cups.', 'Ten cups, and still I am not drunk;', 'what moves me is how long you have been my friend.', 'Tomorrow mountains will stand between us,', 'and the world’s affairs, for both of us, are lost in haze.'],

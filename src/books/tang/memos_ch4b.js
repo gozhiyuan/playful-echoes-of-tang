@@ -10,6 +10,7 @@ const M = {
   tm_ping_told: { who: 'libai', short: '药熏的。', line: '你说平阳哭了。我那天走得很快。', letter: '你追上来说平阳哭了。我没有回头。这件事我一直没有写进诗里，后来写了。' },
   tm_moonowe: { who: 'boqin', short: '拉过钩。', line: '你说看完了还我。' }, tm_sat: { who: 'boqin', short: '你替我坐过。', line: '要坐当中。月亮在当中。' }, tm_bear: { who: 'boqin', short: '你像牛。', line: '你那个不是熊，是牛。' },
   tm_opened: { who: 'boqin', short: '门是我开的。', line: '门是我开的，不是他们把他带走的。' }, tm_three: { who: 'boqin', short: '你说三年。', line: '你说三年，我阿爷说三个月。你说得准。' }, tm_tree: { who: 'boqin', short: '每天量一量。', line: '我每天都量。它比我长得快。' },
+  tm_sqcarry: { who: 'pingyang', short: '酒没有坏', line: '那张纸你带走了。他夜里摸了个空，也没有问。' }, tm_sqkeep: { who: 'pingyang', short: '在就行', line: '那张纸还在枕头底下。又多了一道折。' },
   tm_ping_keep: { who: 'pingyang', short: '药熏的。', line: '你没有告诉他。' }, tm_peach: { who: 'pingyang', short: '都别松手。', line: '那棵树是四个人种的。' },
 };
 export default M;

@@ -52,7 +52,7 @@ export default {
   needs: {
     points: ['start', 'stream', 'bridge', 'pine', 'pine_m', 'pine_seat', 'path', 'zhuli', 'cup', 'ww', 'hut', 'window', 'listen', 'qin', 'monk', 'fence', 'gate3', 'woodcutter', 'tracks', 'peidi', 'peidi_n', 'deer', 'seat_l', 'stone', 'seat_r', 'notch'],
     panels: ['valley', 'zhuli', 'luzhai', 'moss'],
-    cg: ['c3_cup', 'c3_deer', 'c3_moss', 'c3_zhuli', 'c3_seat'],
+    cg: ['c3_cup', 'c3_zhuyu', 'c3_deer', 'c3_moss', 'c3_zhuli', 'c3_seat'],
     items: [],
   },
   // 听山：when 是先后。say=自己过去的声音；ask=等人应一声的声音（应了，光就往回缩一缩）；ans=应了以后的回话
@@ -85,6 +85,17 @@ export default {
     codex: {
       c3_shizhuang: { title: '施庄为寺', type: '疑', text: '王维上过一道表，请把山庄捐作寺院，说竹林果园都是亡母坐过、走过的地方。通行的说法是安史乱后，乾元元年前后。哪一年、是不是就是辋川这一处，学者有不同看法。寺里的小和尚是本作演绎。', src: '王维《请施庄为寺表》；《旧唐书·王维传》；今人考证诸说' },
       c3_zhuliguan: { title: '竹里馆', type: '史', text: '“独坐幽篁里，弹琴复长啸。深林人不知，明月来相照。”《辋川集》二十首之一。长啸不是喊叫，是撮口吹出长长的声音，魏晋人喜欢在山里这样做。那天晚上竹子外头站着一个人，是本作演绎。', src: '王维《辋川集·竹里馆》' },
+      c3_jiuri: { title: '忆山东兄弟', type: '疑', text: '王维自注“时年十七”，那时他一个人在长安。“山东”是华山以东，他家在蒲州。他是长子，史书说他有四个弟弟，父亲大概死得早，“亲”字古书里多指父母。崔氏怎么读这首诗，没有人记过，是本作虚构。', src: '王维《九月九日忆山东兄弟》原注；《旧唐书·王维传》；《新唐书·宰相世系表》' },
+    },
+    poems: {
+      c3_zhuliguan: { title: '竹里馆', author: '王维', year: '辋川时期，作年不详', en_title: 'The Lodge in the Bamboo',
+        lines: ['独坐幽篁里', '弹琴复长啸', '深林人不知', '明月来相照'],
+        en: ['I sit alone in the dark bamboo,', 'play the zither, and whistle long.', 'Deep in the grove, no one knows I am here;', 'the bright moon comes to shine on me.'],
+        fact: '《辋川集》二十首之一。长啸是撮口吹出长长的声音。', lie: '“深林人不知”。竹子外头站着一个。' },
+      c3_jiuri: { title: '九月九日忆山东兄弟', author: '王维', year: '原注“时年十七”，开元初年，长安', en_title: 'On the Ninth of the Ninth, Thinking of My Brothers East of the Mountains',
+        lines: ['独在异乡为异客', '每逢佳节倍思亲', '遥知兄弟登高处', '遍插茱萸少一人'],
+        en: ['Alone, a stranger in a strange land,', 'at every festival I miss my own twice over.', 'Far off, I know, my brothers climb the height,', 'all wearing dogwood sprigs, and one of us not there.'],
+        fact: '“山东”是华山以东，指家乡蒲州。重阳登高，插茱萸避邪。“亲”字古书里多指父母。', lie: '题目上说忆兄弟。有一个字不是说兄弟的，他没有告诉她。' },
     },
   },
 };

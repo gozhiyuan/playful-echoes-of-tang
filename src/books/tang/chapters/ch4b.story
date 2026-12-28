@@ -266,6 +266,8 @@
 @if flag.tm_woke
   : 席子上还有一个人形的印子，竹篾压出来的。
   > 这就是“枕席”。
+@elif flag.tm_stovedone && !flag.sq_seen
+  -> tm_shaqiu
 @else
   @cam bed mid
   : 他睡得很沉，嘴角往上翘，两只脚在被子里一蹬一蹬。
@@ -278,6 +280,66 @@
   @end
 @end
 @cam free
+
+// 藏诗：沙丘城下寄杜甫。药熬好了以后，回头看看他
+## tm_shaqiu
+@cam bed mid
+: 他翻了个身，被子掉了一半。枕头底下露出一角纸。
+: 折痕都磨毛了。折起来，又打开过许多回。
+? 抽出来看看。
+  -> tm_shaqiu_read
+? 给他把被子拉上。
+  : 他抓住我的袖子，含含糊糊地说：“……子美，你数错了。”
+  : 抓了一会儿，自己松开了。
+  @cam free
+
+## tm_shaqiu_read
+@set sq_seen
+: 纸上有酒印子，一个圈，又一个圈。
+> “我来竟何事，高卧沙丘城。城边有古树，日夕连秋声。”
+> “鲁酒不可醉，齐歌空复情。思君若汶水，浩荡寄南征。”
+: 题目写得很端正：[[寄杜甫|tm_shaqiu]]。没有写寄到哪儿。
+@warp pingyang bed_girl
+@pose pingyang idle
+@cam pingyang near
+平阳: 别念出声。他要醒的。
+: 她端着药站在后头，不知道站了多久。
+平阳: 这张托人带过三回。
+平阳: 人家都问，杜二是谁，做什么官的。
+平阳: 没有官，就不好带。
+> 这一年，满天下晓得杜甫的人，大概坐不满一张桌子。
+@wait 900
+平阳: 他写这个那天，一个人喝了一坛。坐到半夜，跟我说，这酒坏了。
+? 坏了？
+  平阳: 我尝了。没坏。
+? 他也有喝不醉的时候。
+  平阳: 他跟外头人喝，一碗就醉。跟自己喝，怎么也不醉。
+@wait 1200
+> “鲁酒不可醉”。集子底下有条注，说是鲁地的酒味道薄。
+? 给我。我替他带到。
+  @set sq_letter carry
+  @memo pingyang tm_sqcarry
+  平阳: 你认得杜二？
+  我: 认得。瘦，领口扣得很严，什么都记账。
+  : 她看了我一会儿，照原来的印子把纸折好，递给我。
+  平阳: 那你跟他说，酒没有坏。
+? 放回去。让他自己寄。
+  @set sq_letter keep
+  @memo pingyang tm_sqkeep
+  : 她把纸塞回枕头底下，塞得很深。
+  平阳: 他夜里要摸一摸的。在就行。
+@poem tm_shaqiu
+@codex tm_shaqiu
+@road tm_shaqiu
+@heart qing 1
+@if flag.m_beast
+  @warp pingyang ygate_p
+@else
+  @warp pingyang stove
+  @pose pingyang sit
+@end
+@cam free
+@novel 后来的人替杜甫不平，说他给李白写了十几首，李白回他的只有两三首。我在沙丘的院子里见过一首，压在枕头底下，折痕都磨毛了。没寄出去，是因为没有人知道该寄给谁。天宝五载，“杜甫”两个字，拿去问路是问不着的。
 
 ## tm_jar
 @cam jar mid

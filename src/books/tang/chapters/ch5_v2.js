@@ -29,6 +29,7 @@ export default {
     { id: 'n_garden', at: 'garden', r: 2.4, era: 757, label: '石桌', node: 'ch5_n_garden', if: DAY },
     { id: 'n_gate', at: 'gate', r: 3, era: 757, label: '金光门', node: 'ch5_n_gate', if: DAY },
     { id: 'cl_up', at: 'cl_up', r: 1.4, label: '梯子', node: 'ch5_up' },
+    { id: 'cl_bag', at: 'cl_k1', r: 1, era: 757, label: '空信袋', node: 'ch5_ben', if: DAY + ' && !flag.c5_ben' },
     { id: 'cl_box', at: 'cl_box', r: 1, era: 757, label: '六口木箱', node: 'ch5_box', if: DAY },
     // 743
     { id: 'o_cell', at: 'cl_d', r: 2.4, era: 743, label: '草铺', node: 'ch5_o_cell' },
@@ -61,7 +62,7 @@ export default {
   needs: {
     points: ['start', 'pole', 'slab', 'slab_x', 'lantern', 'stall', 'stall_me', 'toys', 'huji', 'stove', 'wallb', 'dufu', 'wall_me', 'soldier', 'letter', 'peidi', 'garden', 'gate', 'gate_s', 'gate_me', 'gate_k', 'gate_x', 'cl_in', 'cl_up', 'cl_x', 'cl_box', 'cl_d', 'cl_k1', 'cl_k2', 'cl_k3'],
     panels: ['cellar'],
-    cg: ['c5_street', 'c5_knife', 'c5_read', 'c5_wait', 'c5_burn', 'c5_pin', 'c5_spring', 'c5_gate'],
+    cg: ['c5_street', 'c5_knife', 'c5_read', 'c5_wait', 'c5_burn', 'c5_pin', 'c5_spring', 'c5_gate', 'c5_liu'],
     items: ['phone', 'lamp', 'whistle', 'hook'],
   },
   // 惊鸟：when = start 开头｜near 头一只抬头｜flush 惊起一回｜torch 火把转过来｜last 快到了
@@ -87,6 +88,26 @@ export default {
     codex: {
       c5_puti: { title: '两座菩提寺', type: '疑', text: '王维被囚的菩提寺，一般认为在洛阳。《旧唐书》写作“普施寺”。长安平康坊也有一座菩提寺。他给裴迪口诵的诗，后来成了减罪的凭据。裴迪一路走到长安、在同名的庙里歇脚，是本作虚构。', src: '王维《菩提寺禁裴迪来相看》；《旧唐书·王维传》；段成式《寺塔记》' },
       c5_yueye: { title: '月夜', type: '史', text: '“今夜鄜州月，闺中只独看。遥怜小儿女，未解忆长安。香雾云鬟湿，清辉玉臂寒。何时倚虚幌，双照泪痕干。”一般认为作于前一年秋天，杜甫刚陷在长安的时候。通篇写的是她在看月亮。他念给别人听，是本作虚构。', src: '杜甫《月夜》；系年据通行说法' },
+      c5_yongliu: { title: '二月春风', type: '疑', text: '贺知章，天宝三载告老还乡，同年去世，八十六岁。《咏柳》哪一年写的没有人知道，放在这里是本作的安排。唐代的二月是农历，大致在今天三月；长安春天倒寒是常事。杜甫《春望》写的，就是这样一个草木很深的春天。', src: '贺知章《咏柳》；《旧唐书·贺知章传》' },
+      c5_censhen: { title: '报平安', type: '疑', text: '天宝八载（749），岑参头一回赴安西，在节度使高仙芝幕中任职，《逢入京使》通行系在这一年。天宝十一载秋，杜甫、高适、岑参等人同登慈恩寺塔，各有诗。至德二载六月，杜甫又联名举荐岑参。牵马的老卒和他的本子，是本作虚构。', src: '岑参《逢入京使》；杜甫《同诸公登慈恩寺塔》《为补遗荐岑参状》' },
+    },
+    poems: {
+      c5_yueye: { title: '月夜', author: '杜甫', year: '至德元载（756）八月，长安，通行系年', en_title: 'Moonlit Night',
+        lines: ['今夜鄜州月', '闺中只独看', '遥怜小儿女', '未解忆长安', '香雾云鬟湿', '清辉玉臂寒', '何时倚虚幌', '双照泪痕干'],
+        en: ['Tonight, the moon over Fuzhou:', 'in her room she watches it alone.', 'Far off, I pity my little ones,', 'too young to know why Chang’an is missed.', 'Her cloud of hair is damp with scented mist,', 'her arms of jade are cold in the clear light.', 'When shall we lean at the thin curtain,', 'both of us lit, the tracks of tears gone dry?'],
+        fact: '杜甫陷在长安，妻子和几个孩子在鄜州。诗里从头到尾没有写自己。', lie: '后四句他没有念出来。他说那是写给她一个人的。' },
+      c5_ningbi: { title: '凝碧池', author: '王维', year: '至德元载（756）秋，洛阳', en_title: 'At Frozen Jade Pool',
+        lines: ['万户伤心生野烟', '百官何日再朝天', '秋槐叶落空宫里', '凝碧池头奏管弦'],
+        en: ['Ten thousand homes grieve; wild smoke rises.', 'When will the officials face the throne again?', 'Autumn locust leaves fall in the empty palace;', 'by Frozen Jade Pool, pipes and strings are playing.'],
+        fact: '原题很长，说明是在菩提寺里口诵给裴迪听的。《全唐诗》作“百僚何日更朝天”。这四句后来成了他减罪的凭据。', lie: '二十八个字是一路捂着嘴带到长安来的。路上掉没掉过字，只有裴迪知道。' },
+      c5_yongliu: { title: '咏柳', author: '贺知章', year: '作年不详', en_title: 'The Willow',
+        lines: ['碧玉妆成一树高', '万条垂下绿丝绦', '不知细叶谁裁出', '二月春风似剪刀'],
+        en: ['A tree as tall as jade dressed up in green,', 'ten thousand silken braids let down.', 'Who cut these slender leaves, I do not know;', 'the February wind is like a pair of scissors.'],
+        fact: '“碧玉”既是颜色，也是古乐府里一个小户人家女孩的名字。', lie: '“似剪刀”。站在太阳底下的人，和坐在地窖里的人，听着不是一回事。' },
+      c5_censhen: { title: '逢入京使', author: '岑参', year: '天宝八载（749），赴安西途中，通行系年', en_title: 'Meeting a Messenger Bound for the Capital',
+        lines: ['故园东望路漫漫', '双袖龙钟泪不干', '马上相逢无纸笔', '凭君传语报平安'],
+        en: ['I look east for home: the road goes on and on;', 'both my sleeves are soaked, the tears will not dry.', 'We meet on horseback, no paper, no brush.', 'Please carry just the words: I am safe and well.'],
+        fact: '“龙钟”在这里是沾湿的样子。', lie: '带口信的人看见了袖子，没有告诉他家里。' },
     },
   },
 };

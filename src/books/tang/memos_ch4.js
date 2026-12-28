@@ -13,6 +13,7 @@ const memos = {
   c4_known: { who: 'dufu', short: '“我知道”', line: '明年两个字，说得响的，都没有成。', letter: '贾兄在石门同我说的话，我没有记在本子上。我记着就是了。' },
   c4_cen: { who: 'cenxun', short: '听他把话说完的人', line: '我这辈子说完过一回话。是贾兄听的。' },
   c4_fix: { who: 'yuandanqiu', short: '丑，但是稳', line: '那一角是贾淳垫的。丑。我天天躺在上头。' },
+  c4_look: { who: 'libai', short: '你别跟他说', line: '我回来看了一眼。这事就你知道。', letter: '石门那天我绕回去，看了一眼那条路。这件事只有你晓得。你要是已经跟他说了，也罢，省得我自己说。' },
 };
 export default memos;
 const n = (s) => [...s.replace(/\s/g, '')].length;
@@ -20,7 +21,7 @@ const n = (s) => [...s.replace(/\s/g, '')].length;
 export function letter(who, state, ch) {
   if (ch !== 'ch4' || (who !== 'libai' && who !== 'dufu')) return '';
   const has = (id) => (state?.memos || []).includes(id), f = state?.flags || {}, li = who === 'libai';
-  const got = (li ? ['c4_told', 'c4_kept', 'c4_remember', 'c4_sword', 'c4_hair', 'c4_jacket'] : ['c4_known', 'c4_day', 'c4_draft', 'c4_eight', 'c4_corn']).filter(has).map((id) => memos[id].letter);
+  const got = (li ? ['c4_look', 'c4_told', 'c4_kept', 'c4_remember', 'c4_sword', 'c4_hair', 'c4_jacket'] : ['c4_known', 'c4_day', 'c4_draft', 'c4_eight', 'c4_corn']).filter(has).map((id) => memos[id].letter);
   const open = li ? '贾淳：\n我到东鲁了。这里的酒淡，要喝两倍才够。' : '贾兄：\n甫已到长安，住处在城南，屋小，朝北。';
   const end = li ? (f.leave_cup === 'keep' ? '你那只杯子带着没有？路上喝水，别老喝凉的。\n明年秋天。\n白' : '杯子还在石头缝里。明年秋天，谁先到，谁先喝。\n白') : '太白兄近来可有信？他若写信给你，不写给我，也请告诉我一声。\n天冷了，鞋带要系双结。\n甫';
   const spare = li ? ['路过的人问我是不是李白，我说不是，李白比我高。', '夜里月亮好，我替你问过了。它不理我。明天再问。'] : ['米价每斗比去年贵了三文。考试的事没有消息，我每五天去看一回墙。', '昨日替人抄书，得了一顿饭，有豆腐。我记在“还来”那一栏了。'];

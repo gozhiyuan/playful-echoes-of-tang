@@ -10,4 +10,5 @@ export default {
   w8_told: { ch: 'ch6b', text: '你告诉他，李白在船上，一路在吐。', hint: '他问你，有没有消息。' },
   w8_letter: { ch: 'ch6b', text: '袖子里多了一封信，封口抹了三遍。', hint: '两首诗，没有地方寄。' },
   w8_liasked: { ch: 'ch6b', text: '你在别人的梦里，问了李白一句话。', hint: '同一个梦，第二回进去，可以问他好不好。', again: true, hidden: true },
-};
+
+  w8_di: { ch: 'ch6b', hidden: true, text: '三封信都封好了，没有写地方。', hint: '秦州客舍的窗台上，压着什么。' },};

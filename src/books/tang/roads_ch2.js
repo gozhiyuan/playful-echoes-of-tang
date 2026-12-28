@@ -12,5 +12,7 @@ export default {
   c2_empty: { ch: 'ch2', text: '逛了一夜灯，两只手空着走的。', hint: '也可以只是来看灯。' },
   c2_qingping: { ch: 'ch2', hidden: true, text: '隔着宫墙，听见一首很有名的歌，头一回有人唱跑调。', hint: '空院子里，坐着，别出声。' },
   c2_early: { ch: 'ch2', hidden: true, again: true, text: '看见他对着一口水缸，练怎么笑。', hint: '他回来以前，其实已经回来过了。' },
+  c2_liang: { ch: 'ch2', hidden: true, text: '听一个关外来的人说：我们那儿有春天，晚一点。', hint: '贺监走了以后，他身后那面墙才露出来。' },
+  c2_guinian: { ch: 'ch2', hidden: true, again: true, text: '街上过去半句歌。有个人后悔从前没有数过。', hint: '榜墙底下那个人，这一回听见了一点什么。' },
   c2_first: { ch: 'ch2', hidden: true, again: true, text: '这一回，是我先说的：我是那个影子。', hint: '有句话他说过了。下一回，也许轮到你先说。' },
 };

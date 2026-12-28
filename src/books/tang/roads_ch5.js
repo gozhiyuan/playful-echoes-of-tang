@@ -13,4 +13,7 @@ export default {
   c5_aijiang: { ch: 'ch5', hidden: true, text: '宫墙根底下有一行小字。他来过，没敢哭出声。', hint: '锁着的宫门外头，有人半天里悄悄来过。' },
   c5_lampnight: { ch: 'ch5', hidden: true, text: '一盏灯，一间深三尺的屋子，熬过了一夜。', hint: '光有灯不够，光有窖也不够。' },
   c5_early: { ch: 'ch5', hidden: true, again: true, text: '这一回，天还没冷，你先把那孩子的脚搓热了。', hint: '有的冷，你知道它几时来。' },
+  c5_liu: { ch: 'ch5', hidden: true, text: '带了一枝柳条下地窖。有个孩子问，叶子是谁剪的。', hint: '宫墙底下的柳树绿了。底下的人还不知道。' },
+  c5_kou: { ch: 'ch5', hidden: true, text: '几百句口信，都是同两个字。有一条，涂掉了两个字。', hint: '空了的信袋，底下还硬着一块。' },
+  c5_sq: { ch: 'ch5', hidden: true, text: '一封走了十一年的信，到了。', hint: '有一张纸，得先从东鲁的枕头底下拿出来。' },
 };

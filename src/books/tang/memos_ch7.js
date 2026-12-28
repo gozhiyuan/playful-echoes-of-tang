@@ -13,6 +13,8 @@ const memos = {
   c7_mingzhi: { who: 'xiaoman', short: '写在命纸底下', line: '等它坏了，修的人会揭开。', letter: '师父说的那个地方，我记着呢。画心和命纸中间，没人看得见，就没人动它。' },
   c7_bing: { who: 'liyangbing', short: '你没踩那一竖', line: '知道让字的人，不多了。', letter: '贤侄进门那日，脚悬在半空，绕过老夫一竖。老夫为官多年，见绕着人走的多，绕着字走的，只此一回。' },
   c7_shui: { who: 'liyangbing', short: '他说是好酒', line: '他说是好酒。那就好。', letter: '那壶酒的事，你说他没尝出来。老夫耳朵不好，心里还算明白。多谢。' },
+  c7_lun: { who: 'libai', short: '跺两脚，我听得见', line: '那两声我听见了。响。', letter: '门槛上那两脚，我听见了。汪伦要是还在，该收你做徒弟。往后你走，也这么跺。我睡着了也听得见。' },
+  c7_heng: { who: 'libai', short: '那我白哭了', line: '晁衡没有死。我白哭了。真好。', letter: '晁衡还活着，这件事我想起来就笑。我叫丫头把那首诗寄给他。他看见了，不知道是哭好，还是笑好。' },
 };
 export default memos;
 const n = (s) => [...s.replace(/\s/g, '')].length;
@@ -22,7 +24,7 @@ export function letter(who, state = {}, ch = 'ch7') {
   const fit = (head, body, end, fill) => { const out = [...body]; while (n(head + out.join('') + end) > 248 && out.length) out.pop(); for (const t of fill) if (n(head + out.join('') + end) < 125) out.push(t); return [head, ...out, end].join('\n'); };
   if (who === 'libai') {
     const head = '贾兄：\n这一封是口述的，小满执笔。她说你看得懂少几笔的字。';
-    const body = L(['c7_deng', 'c7_bei', 'c7_peanut', 'c7_sat', 'c7_rice', 'c7_moon', 'c7_yao', 'c7_yong', 'c7_water', 'c7_reply'], 3);
+    const body = L(['c7_heng', 'c7_lun', 'c7_deng', 'c7_bei', 'c7_peanut', 'c7_sat', 'c7_rice', 'c7_moon', 'c7_yao', 'c7_yong', 'c7_water', 'c7_reply'], 3);
     return fit(head, body, '你送我的东西，我都还不上。欠着吧。欠着的人，才会再来。\n白', ['我这几天很好。大夫的话不要信，我叔父的酒不要喝。', '窗子朝得不对，我托人改过，没改成。你来的时候，替我多看两眼。']);
   }
   if (who === 'xiaoman') {

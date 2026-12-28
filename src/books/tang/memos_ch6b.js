@@ -16,13 +16,14 @@ const M = {
   w8_kept: { who: 'dufu', short: '你说你手冷', line: '秦州是冷。我没有问。', letter: '那天你说手冷，我就当是冷。你有不说的道理，我等着。等人这件事，我做惯了。' },
   w8_letter: { who: 'dufu', short: '鞋要拿火烤', line: '信你带走了。封口我抹了三遍。', letter: '信你带走了。路上折了，淋了，都不要紧，字还认得就行。鞋的事，你别忘了说。' },
   w8_keep: { who: 'dufu', short: '压在枕头底下', line: '信还在枕头底下。他没有再来。', letter: '信还压在枕头底下。他后来没有再来，我想，是走得顺，不用来了。' },
+  w8_di: { who: 'dufu', short: '颖，观，丰', line: '那三封信又走了一程，还是没有地方写。', letter: '窗台上那三封信，我带着上路了。地方还空着。你要是先碰见他们哪一个，就说月亮的事，是我写假了。' },
 };
 export default M;
 const n = (s) => [...s.replace(/\s/g, '')].length;
 export function letter(who, st = {}, ch) {
   if (ch !== 'ch6b') return ''; const f = st.flags || {}, h = (id) => (st.memos || []).includes(id), L = (ids, k = 3) => ids.filter(h).slice(0, k).map((id) => M[id].letter);
   const fit = (head, body, end, fill) => { const out = [...body]; while (n(head + out.join('') + end) > 248 && out.length) out.pop(); for (const t of fill) if (n(head + out.join('') + end) < 125) out.push(t); return [head, ...out, end].join('\n'); };
-  if (who === 'dufu') return fit('贾兄：\n我们又要走了，这回往南。两个孩子都会认柴胡了。', L(['w8_told', 'w8_half', 'w8_kept', 'w8_letter', 'w8_keep', 'w8_wrote', 'w8_doze', 'w8_dreamli']), '你要是饿了，就去敲门。六扇里头，总有三扇是开的。\n甫', ['这儿的山太多，看久了，觉得每一座后头都有个认得的人。', '卫八给的韭菜，走到华州真的蔫了。我还是吃了。']);
+  if (who === 'dufu') return fit('贾兄：\n我们又要走了，这回往南。两个孩子都会认柴胡了。', L(['w8_di', 'w8_told', 'w8_half', 'w8_kept', 'w8_letter', 'w8_keep', 'w8_wrote', 'w8_doze', 'w8_dreamli']), '你要是饿了，就去敲门。六扇里头，总有三扇是开的。\n甫', ['这儿的山太多，看久了，觉得每一座后头都有个认得的人。', '卫八给的韭菜，走到华州真的蔫了。我还是吃了。']);
   if (who === 'weiba') return fit('贾兄：\n我不大会写信，这是大郎替我写的，他写一句，嫌我一句。', L(['w8_bet', 'w8_mouth', 'w8_plant', 'w8_dalang', 'w8_niang']), (f.w8_age === '16' ? '前些天有人来点名，大郎说他十六。他说得很稳。\n' : '前些天有人来敲门，大郎往东边翻的。\n') + '韭菜又长了一茬。\n卫八', ['子美有没有信，你要是知道，捎个话。我不急，就是问问。', '家里都好。灯油贵了，我们睡得早，有人敲门还是听得见的。']);
   if (who === 'ajiu') return fit('阿叔：\n阿爷不知道我给你写信。纸是包盐的，你凑合看。', L(['w8_cut', 'w8_ash']), '豆子问你鞋破了没有。\n阿韭', ['你们走了以后，阿爷把那顿剩的半坛水当酒喝了，还说好。', f.w8_cut ? '你剪过的那几丛，先冒的尖。' : '韭菜先冒尖的，是靠灯那一边。', '阿娘说下回来，要早点说，好多买半斤米。']);
   return '';
