@@ -1,0 +1,28 @@
+lt_a sheet char/libai_mid idle,talk,laugh,sad --m 1.78
+lt_b sheet char/libai_mid walk1,walk2,sit_up,read --m 1.78
+lt_sleep sheet char/libai_mid sleep --cols 1 --m .5
+py sheet char/pingyang idle,talk,sit,hold --m 1.42
+bq sheet char/boqin idle,talk,sit,bow --m 1.24
+bb sheet char/boqin_bear sit,idle,laugh --cols 3 --m 1.36
+ll sheet char/laolu idle,talk --cols 2 --m 1.7
+lt_f1 face face libai_mid_normal,libai_mid_laugh,libai_mid_surprise --cols 3
+lt_f2 face face libai_mid_sad,libai_mid_serious,libai_mid_smile --cols 3
+py_f face face pingyang_normal,pingyang_smile,pingyang_sad --cols 3
+bq_f face face boqin_normal,boqin_laugh,boqin_sad --cols 3
+tianmu_lake_746 scene tianmu/lake_746
+tianmu_lake_1 scene tianmu/lake_1
+tianmu_stair_746 scene tianmu/stair_746
+tianmu_stair_1 scene tianmu/stair_1
+tianmu_wood_746 scene tianmu/wood_746
+tianmu_wood_1 scene tianmu/wood_1
+tianmu_gate_746 scene tianmu/gate_746
+tianmu_gate_1 scene tianmu/gate_1
+tm_layers cg cg/tm_layers
+tm_fly cg cg/tm_fly
+tm_sun cg cg/tm_sun
+tm_gate cg cg/tm_gate
+tm_xian cg cg/tm_xian
+tm_wake cg cg/tm_wake
+tm_p1 things tianmu p_moon,p_lid,p_clogs,p_rooster --h 420
+tm_p2 things tianmu p_pot,p_peach,p_lamps,p_qin --h 480
+tm_p3 things tianmu p_boat,p_rung,p_cloudstep --cols 3 --h 420

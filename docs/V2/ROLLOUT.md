@@ -27,6 +27,7 @@
 - 一张图约 2–3 分钟，配额见派工单，超了就砍。优先级：景（两层）> 人物定妆表 > 表情 > 特写 > 物件。
 - 每幅景是一座**能走人的舞台**：下方一条平路横贯左右，活动物件（船、树苗、灯、桌上的东西）不要画进景里，另出物件。两层年代同构图（scene 的 other 参数）。
 - 人物一律朝左画，一张四姿势；人物固定特征写成一个字符串反复用；同一个人的不同年龄用 `ref` 指向母本：李白 25 岁 `m/libai_young.png`、55 岁 `m/libai_old.png`；四十出头的他：`m/libai_mid.png`（导演会出）。别的人物先出定妆表，再用它当脸的参照。
+- 每张图去哪儿写在 `tools/art/map/chN.txt`（照 map/ch6.txt：源图 方式 去处 名字 选项；--m 是那张里最高的人有几米），`tools/art/install.py` 照它自动切、抠、压缩装进游戏。清单里的每个 id 都要在 map 里有一行。
 - 提示词写英文，写具体的东西：衣服形制（唐：圆领袍、幞头、襦裙、半臂）、手在干什么、光从哪来。不写画风（STYLE/LAND 会自动加）。不要出现文字、印章。
 - 表情差分名：normal smile laugh sad surprise serious drunk。姿势名：idle talk laugh point sit sit_talk drink back walk1 walk2 read sad bow hold crouch sleep。
 

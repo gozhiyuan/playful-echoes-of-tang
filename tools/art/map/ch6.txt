@@ -1,0 +1,74 @@
+# 源图 方式 去处 名字… 选项（方式：sheet 人物｜face 大像｜things 物件｜scene 景｜cg 特写｜cut 单件｜key 去底长条）
+lo_a sheet char/libai_old idle,talk,laugh,read --m 1.78
+lo_b sheet char/libai_old walk1,walk2,point,sad --m 1.78
+lo_c sheet char/libai_old sit,sit_talk,drink,sit_laugh --m 1.0
+bm sheet char/boatman idle,talk,hold,sit --m 1.95
+by sheet char/boatman_young idle,talk,hold,bow --m 1.9
+tl sheet char/tealady idle,talk,sit --cols 3 --m 1.64
+tg sheet char/teagirl idle,talk,laugh --cols 3 --m 1.52
+ms sheet char/mason sit,sit_talk --cols 2 --m 1.3
+ch sheet char/child sit,sit_talk,hold --cols 3 --m 1.2
+gd sheet char/soldier_tang idle,talk --cols 2 --m 2.2
+pm_a sheet char/player_m_tang idle,walk1,walk2,talk --m 1.74
+pf_a sheet char/player_f_tang idle,walk1,walk2,talk --m 1.66
+pm_b sheet char/player_m_tang crouch,haul,behind,read --m 1.74
+pf_b sheet char/player_f_tang crouch,haul,behind,read --m 1.66
+pm_c sheet char/player_m_tang sit,drink,sit_talk --cols 3 --m 1.0
+pf_c sheet char/player_f_tang sit,drink,sit_talk --cols 3 --m .97
+hl sheet char/hauler_a haul,- --cols 2 --m 1.5
+hl sheet char/hauler_b -,haul --cols 2 --m 1.5
+cat sheet char/cat sit,walk1,walk2,sleep --m .34 --h 420
+lo_f1 face face libai_old_normal,libai_old_smile,libai_old_laugh --cols 3
+lo_f2 face face libai_old_sad,libai_old_surprise,libai_old_serious --cols 3
+lo_h face face libai_haul1,libai_haul2,libai_haul3 --cols 3
+pm_f face face player_m_tang_normal,player_m_tang_smile,player_m_tang_surprise --cols 3
+pf_f face face player_f_tang_normal,player_f_tang_smile,player_f_tang_surprise --cols 3
+bm_f face face boatman_normal,boatman_laugh,boatman_serious --cols 3
+by_f face face boatman_young_normal,boatman_young_smile,boatman_young_sad --cols 3
+tl_f face face tealady_normal,tealady_smile,tealady_sad --cols 3
+tg_f face face teagirl_normal,teagirl_laugh,teagirl_surprise --cols 3
+pier_759 scene baidi/pier_759
+pier_725 scene baidi/pier_725
+rock_759 scene baidi/rock_759
+rock_725 scene baidi/rock_725
+hill_759 scene baidi/hill_759
+hill_725 scene baidi/hill_725
+gate_759 scene baidi/gate_759
+gate_725 scene baidi/gate_725
+river scene baidi/river
+night scene baidi/night
+o_post things baidi p_post_old,p_post_new,p_stump,p_dirt --h 640
+o_jar things baidi p_jar,p_jars,p_rice,p_fire --h 520
+o_oar things item oar_old,oar_broken,stick,- --h 900
+o_oar things baidi -,-,-,p_sapling --h 420
+o_small things item ginger,coin,draft,phone --h 420
+o_misc things baidi p_iou,-,-,p_pool --h 360
+o_misc things item -,iou_clean,tissue,- --h 360
+o_plant things baidi f_reeds,f_branch,p_child_saplings,- --h 640
+o_bigtree cut baidi/p_bigtree --h 1500
+o_boats things baidi p_boat759,p_boat725 --cols 2 --h 640
+r_boat cut run/boat --h 900
+r_boatup cut run/boat_up --h 600
+r_empty cut run/boat_empty --h 640
+r_rocks things run rock1,rock2,rock3 --cols 3 --h 560
+r_far key run/far
+r_mid key run/mid
+r_haulpath key run/haul_path
+r_fg key run/fg
+r_water cg run/water --w 2048
+r_sky cg run/sky --w 2048
+r_haulfar cg run/haul_far --w 2048
+home scene title/home
+home_p scene title/home_p --w 1536
+c6_fog cg cg/c6_fog
+c6_fogpass cg cg/c6_fogpass
+c6_layers cg cg/c6_layers
+c6_palm cg cg/c6_palm
+c6_pardon cg cg/c6_pardon
+c6_song cg cg/c6_song
+c6_third cg cg/c6_third
+c6_tree cg cg/c6_tree
+c6_wide cg cg/c6_wide
+f6_dawn cg cg/f6_dawn
+f6_gibbon cg cg/f6_gibbon
+f6_prow cg cg/f6_prow
