@@ -164,6 +164,7 @@ export class Post {
         float na=texture2D(tC,p+vec2(e.x,0.)).a,nb=texture2D(tC,p-vec2(e.x,0.)).a,ns=texture2D(tC,p+vec2(0.,e.y)).a,nt=texture2D(tC,p-vec2(0.,e.y)).a;
         float ne=smoothstep(.13,.4,abs(na-nb)+abs(ns-nt))*(1.-smoothstep(25.,70.,d));
         float ln=max(le,ne*.62)*uLine*(1.-smoothstep(60.,260.,d)*.92)*(.72+.5*n.r);
+        {float m=d,k=c0.a;if(a<m){m=a;k=na;}if(b<m){m=b;k=nb;}if(s<m){m=s;k=ns;}if(t<m)k=nt;ln*=1.-.72*step(abs(k-.5),.006)*(1.-smoothstep(12.,40.,d));}   // 近处的草叶不勾线：最靠前那一点是叶子（alpha 恰为 .5）就淡下去
         float isMist=1.-smoothstep(.02,.22,distance(c,uMist));ln*=1.-isMist*.75*uPaint;
         c=mix(c,uInk*.6+c*.22,clamp(ln,0.,1.)*.82);
         if(uBloom>0.){vec3 b=texture2D(tB,p).rgb;c+=b*uBloom*(1.-c*.55);}
