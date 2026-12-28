@@ -13,7 +13,7 @@ export function duiju(box, page, { occ, el, act, bar, turn, sfx, fx, who, names,
     return el('div.c-verse.c-still', null, up, low, live ? null : el('div.c-tail', null, el('span', { text: occ.when + '　' + occ.where }), el('span.c-nm', { text: `${names.dufu}　${who}` })));
   };
   function pick() {
-    box.dataset.kind = 'dui'; show('heart', el('div.c-ask', null, el('h2', { text: '账本里有三个上句。' }), el('p', { text: '都没有下句。挑一个，替他对。' })), el('div.c-hearts', null, occ.ups.map((x) => el('button.c-heart', { type: 'button', onclick: () => { U = x; picks = []; sfx('page', .5); step(0); } }, el('span', { text: x.from }), el('em', { text: x.text })))), el('div.c-foot', null, bar(act('不对了', () => finish(null))))); focus('.c-heart');
+    box.dataset.kind = 'dui'; show('heart', el('div.c-ask', null, el('h2', { text: '账本里有三个上句。' }), el('p', { text: '都没有下句。挑一个，替他对。' })), el('div.c-hearts', null, occ.ups.map((x) => el('button.c-heart', { type: 'button', onclick: () => { U = x; picks = []; sfx('page', .5); step(0); } }, el('span', { text: x.from }), el('em', { text: x.text })))), el('div.c-foot', null, bar(act('先不对', () => finish(null))))); focus('.c-heart');
   }
   /** 填第 i 格 */
   function step(i) {
@@ -30,7 +30,7 @@ export function duiju(box, page, { occ, el, act, bar, turn, sfx, fx, who, names,
   }
   async function done() {
     const J = judge(U, picks), bad = [...J.text][J.bad[0]] || '', heC = J.cells.find((c) => c.k === '合掌')?.l || '', fill = (s) => s.replace('{c}', bad || heC).replace('{l}', J.text), good = J.how === 'gong' || J.how === 'kuan', again = tried++ > 0 && !good;
-    const L = [HIT[J.text] && !J.bad.length ? HIT[J.text] : good ? fill(say(J.how)) : again ? say('keep') : fill(say(J.san ? 'san' : J.how)), ...(good ? [say('done')] : [])]; kept = again;
+    const L = [HIT[J.text], good ? !HIT[J.text] && fill(say(J.how)) : again ? say('keep') : fill(say(J.san && !J.he ? 'san' : J.how)), good && say('done')].filter(Boolean); kept = again;
     const lines = el('div.c-says'), more = el('div.c-more', { hidden: true }, el('dl', null, J.cells.flatMap((c) => [el('dt', null, `${c.u}　对　${c.l}`, el('i', null, el('u.c-word', { text: c.k + (c.off ? '，平仄没有错开' : '') }))), el('dd', { text: c.t })])), ...RULES.map((t) => el('p.c-about', { text: t })));
     const tog = act('细看', () => { more.hidden = !more.hidden; box.classList.toggle('c-wide', !more.hidden); tog.textContent = more.hidden ? '细看' : '合上'; });
     show('poet', verse(false), el('div.c-side.c-talk', null, el('div.c-who', null, el('span.c-seal.c-sm', { 'aria-hidden': 'true' }, [...names.dufu].map((c) => el('i', { text: c })))), lines, more), el('div.c-foot', null, bar(tog, act('再换一个字', () => { box.classList.remove('c-wide'); step(J.bad.length ? J.cells.findIndex((c) => c.off) : Math.max(0, J.cells.findIndex((c) => c.k === '合掌'))); }), act(good || kept ? '记进账本' : '就这样', () => finish({ lines: [U.text, J.text], how: J.how, cells: J.cells.map((c) => c.k), say: L }), 1))));
