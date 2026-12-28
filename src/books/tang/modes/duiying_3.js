@@ -18,11 +18,12 @@ export default async function duiying3(ctx) {
   on(window, 'keydown', (e) => { if (DIR[e.code]) { keys.add(e.code); S.auto = 0; S.aim = null; e.preventDefault(); } else if (['KeyE', 'Space', 'Enter'].includes(e.code)) { e.preventDefault(); if (!e.repeat) { S.auto = S.auto ? -S.auto : 1; S.aim = null; } } }); on(window, 'keyup', (e) => keys.delete(e.code)); on(window, 'blur', () => keys.clear());
   const G = w.G, cam = w.sun.shadow.camera, R0 = w.shadowR, mats = new Map(); me.root?.traverse((o) => { if (o.isMesh) for (const m of [o.material].flat()) if (m?.color) mats.set(m, m.color.clone()); });
   ctx.player.lock(true); g.ui.hud(false); w.cam.mode = 'ext'; w.shadowR = 9; cam.near = 75; cam.updateProjectionMatrix(); // 只让四五米内的东西投影：正房的屋檐不来抢
-  me.setPose('idle'); lb.path = null; lb.basePose = 'idle'; let cx = lb.pos.x, cz = lb.pos.z, done; const over = new Promise((r) => done = r), POSE = ['drink', 'laugh', 'dance', 'toast', 'idle', 'dance', 'startle', 'point'], cp = V(0, 0, 0), cl = V(0, 0, 0); let ini = 0; me.pos.set(cx - 1.4, w.heightAt(cx - 1.4, cz - .6), cz - .6);
+  const dim = w.lamps.filter((l) => l.p.x > 38 && l.p.z > 26).map((l) => [l, l.on]); // 灯暗下去，月亮才亮得出来
+  me.setPose('idle'); lb.path = null; lb.basePose = 'idle'; if (Math.hypot(lb.pos.x - C[0], lb.pos.z - C[1]) > 7 || !w.clear(lb.pos.x, lb.pos.z, C[0], C[1], .2)) lb.pos.set(C[0] + 1.6, w.heightAt(C[0] + 1.6, C[1]), C[1]); let cx = lb.pos.x, cz = lb.pos.z, done; const over = new Promise((r) => done = r), POSE = ['drink', 'laugh', 'dance', 'toast', 'idle', 'dance', 'startle', 'point'], cp = V(0, 0, 0), cl = V(0, 0, 0); let ini = 0; me.pos.set(cx - 1.4, w.heightAt(cx - 1.4, cz - .6), cz - .6);
   const stop = ctx.tick((dt) => {
     dt = Math.min(dt, .05); S.t += dt; const t = S.t, p = clamp(0, 1, t / T), seg = Math.min(3, 1 + Math.floor(p * 3)), wild = mix(.55, 1.25, ease(p));
     // 月亮：从东边屋角起来，走到当头，往西落。影子长短跟着它
-    const th = mix(1, -1, ease(p)), L = V(th * .78, .5 + .16 * (1 - th * th), .8).normalize(); G.uSunDir.value.copy(L); G.uSunCol.value.set(.78, .83, 1); G.uMoon.value.set(L.x, L.y, L.z, .062); const sh = [-L.x / L.y, -L.z / L.y], sl = Math.hypot(...sh);
+    const th = mix(1, -1, ease(p)), L = V(th * .78, .5 + .16 * (1 - th * th), .8).normalize(); G.uSunDir.value.copy(L); G.uSunCol.value.set(.78, .83, 1); G.uMoon.value.set(L.x, L.y, L.z, .062); for (const [l, o] of dim) l.on = o * mix(1, .22, clamp(0, 1, t / 3)); const sh = [-L.x / L.y, -L.z / L.y], sl = Math.hypot(...sh);
     // 他跳：头一段慢慢晃，末一段脚底下没准
     const ax = C[0] + Math.sin(t * .42) * 1.5 * wild + Math.sin(t * 1.07 + 1.3) * .6 * wild + (seg === 3 ? Math.sin(t * 1.9) * .5 : 0), az = C[1] + .7 + Math.cos(t * .33) * .8 * wild + Math.sin(t * .9) * .35 * wild, k = Math.min(1, dt * 3), lim = 2.2 * dt; let dx = (ax - lb.pos.x) * k, dz = (az - lb.pos.z) * k; const dl = Math.hypot(dx, dz); if (dl > lim) { dx *= lim / dl; dz *= lim / dl; } if (!w.blocked(lb.pos.x + dx, lb.pos.z + dz, .25)) { lb.pos.x += dx; lb.pos.z += dz; } lb.pos.y = w.heightAt(lb.pos.x, lb.pos.z);
     if (t > S.dance) { S.dance = t + mix(3.4, 1.7, p); lb.play(POSE[S.di = ((S.di ?? -1) + 1) % POSE.length]); } if (dl / dt > .3) lb.targetYaw = Math.atan2(dx, dz) + Math.sin(t * 1.3) * .7 * wild; else lb.targetYaw = Math.PI + Math.sin(t * .7) * 1.2; lb.g.rotation.z = Math.sin(t * 1.6) * .07 * wild;
@@ -43,7 +44,7 @@ export default async function duiying3(ctx) {
   });
   try { await over; } finally {
     stop(); if (g.audio.v2) g.audio.v2.mode = null; off.forEach((f) => f()); subs.forEach(clearTimeout); clearTimeout(S.tt); el.remove(); for (const [m, c] of mats) m.color.copy(c); me.root?.traverse((o) => { if (o.isMesh) o.castShadow = true; });
-    w.shadowR = R0; cam.near = 1; cam.updateProjectionMatrix(); w._lit = null; me.g.rotation.z = lb.g.rotation.z = 0; me.moveSp = 0; me.setPose('idle'); lb.setPose('idle'); w.follow(); w.cam.snap = 1; ctx.player.lock(false); g.ui.hud(true);
+    for (const [l, o] of dim) l.on = o; w.shadowR = R0; cam.near = 1; cam.updateProjectionMatrix(); w._lit = null; me.g.rotation.z = lb.g.rotation.z = 0; me.moveSp = 0; me.setPose('idle'); lb.setPose('idle'); w.follow(); w.cam.snap = 1; ctx.player.lock(false); g.ui.hud(true);
   }
   return S.inT / Math.max(1, S.all) > .55 ? 'win' : 'slow';
 }

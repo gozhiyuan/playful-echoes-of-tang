@@ -4,7 +4,8 @@
 const D = '!flag.c2_drank', FREE = 'flag.c2_free && ' + D;
 export default {
   id: 'ch2', no: '第二章', title: '长安', sub: '天宝二年 · 上元夜 · 长安',
-  scroll: 'changan', scene: 'changan', variant: 'sheng', spawn: 'start', time: 'dusk', weather: 'none', music: 'changan', battery: 38,
+  scroll: 'changan', world: '3d', scene: 'changan', variant: 'sheng', spawn: 'start', time: 'dusk', weather: 'none', music: 'changan', battery: 38,
+  models: ['libai_mid', 'xiaoman_child', 'huji', 'hezhizhang', 'dufu', 'villager_m', 'wangwei', 'chaoheng'],
   start: 'ch2_start', paint: 'full', hours: 4, letters: ['libai', 'xiaoman'], juan: { to: 108 },
   actors: [
     { id: 'libai', name: '李白', model: 'libai_mid', at: 'gd_lb', pose: 'sleep', era: 743, if: 'flag.c2_leaving', talk: 'ch2_libai', wander: 0 },
@@ -12,7 +13,7 @@ export default {
     { id: 'libai', name: '李白', model: 'libai_mid', at: 'gd_lb', pose: 'sit', era: 743, if: 'flag.c2_free && (hour<3 || flag.c2_drank)', talk: 'ch2_libai', wander: 0 },
     { id: 'xiaoman', name: '小满', model: 'xiaoman_child', at: 'gd_gate', pose: 'idle', era: 743, if: 'flag.c2_leaving', talk: 'ch2_xiaoman', wander: 0 },
     { id: 'xiaoman', name: '小满', model: 'xiaoman_child', at: 'stall', pose: 'idle', era: 743, talk: 'ch2_xiaoman', wander: 0 },
-    { id: 'laoru', name: '老儒', model: 'laoru', at: 'laoru', pose: 'point', era: 743, if: '!flag.c2_lesson', talk: 'ch2_xiaoman', wander: 0 },
+    { id: 'laoru', name: '老儒', model: 'villager_m', at: 'laoru', pose: 'point', era: 743, if: '!flag.c2_lesson', talk: 'ch2_xiaoman', wander: 0 },
     { id: 'huji', name: '胡姬', model: 'huji', at: 'huji', pose: 'idle', era: 743, talk: 'ch2_huji', wander: 0 },
     { id: 'hezhizhang', name: '贺知章', model: 'hezhizhang', at: 'hz', pose: 'sit', era: 743, if: 'hour>2 && ' + FREE, talk: 'ch2_he', wander: 0 },
     { id: 'dufu', name: '看榜的人', model: 'dufu', at: 'dufu', pose: 'back', era: 743, if: 'hour>1 && !flag.dufu_early && ' + FREE, talk: 'ch2_dufu', wander: 0 },

@@ -10,6 +10,7 @@ export default {
   id: 'changan',
   times: {},
   build(w, variant) {
+    if (w.v2) return import('./changan_eras.js').then((m) => m.changanEras(w, this)); // V2：两层年代一起搭，见 changan_eras.js
     const po = variant === 'po', { N } = w, A = w.arch, { fbm, smooth, lerp, PIG } = N, T = w.THREE, rnd = N.mulberry(po ? 57 : 43), R = (a, b) => a + rnd() * (b - a);
     w.times = po ? {
       day: { sun: [-.45, .62, .5], sunCol: '#eceadb', shade: '#9aa6a7', mist: '#cbd1c6', top: '#97a6a8', low: '#d3d5c6', fog: [30, 165, 9, .6], cloud: .95, ink: '#23262a', paper: '#e6e2d3' },
@@ -199,7 +200,7 @@ function points(w, po) { const p = (n, x, z, d, y) => w.point(n, x, z, d, y);
 // ================= 上元夜 =================
 const LOC = (x, z, deg, lx, lz) => { const a = deg * D2R; return [x + lx * Math.cos(a) + lz * Math.sin(a), z - lx * Math.sin(a) + lz * Math.cos(a)]; };
 // 货摊 [种类, x, z, 朝向, 摊主类型, 摊主名, 吆喝…]
-const SHOPS = [
+export const SHOPS = [
   ['bun', -5.7, 62.6, 90, 'maid', '卖蒸饼的', ['蒸饼！刚出笼！烫嘴，不赔舌头！', '一个两文，两个四文。不讲价，讲道理也不行。']], ['sugar', -5.7, 57.4, 90, 'elder', '卖糖的', ['糖兔子，糖老虎，糖李白。……糖李白卖完了，还剩一条腿。', '小孩哭了找我，大人哭了去找酒家。']],
   ['mask', 5.7, 57.2, -90, 'gent', '卖面具的', ['戴上谁也不认识你。包括你欠钱的那位。', '这张是兰陵王，这张是钟馗，这张……是我岳父。']], ['fan', 5.7, 62.4, -90, 'maid', '卖风车的', ['风车！没风也转，你跑就行。', '正月卖扇子怎么了？便宜。']],
   ['bing', -5.75, 45.3, 90, 'hu', '打胡饼的', ['胡饼！芝麻不要钱，饼要钱！', '炉子烧到第三天了，它比我精神。']], ['silk', -5.75, 40.4, 90, 'hunv', '卖绢的', ['这匹石榴红，穿上它，灯都得给你让道。', '摸可以，拿糖的手不可以。']], ['spice', -5.75, 33, 90, 'hu', '卖香料的', ['胡椒按粒卖。你别打喷嚏，那一下值半斗米。', '这个治头疼，那个治心疼。心疼的贵。']], ['fruit', -5.75, 28.6, 90, 'granny', '卖果子的', ['柑橘是剑南来的，路上坐船，比我出门多。', '酸？酸你自己。甜的都摆在上头呢。']],

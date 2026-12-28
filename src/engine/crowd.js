@@ -163,7 +163,7 @@ bool crowdXf(inout vec3 p,inout vec3 n){float id=aB.x,acc=aB.z,w=aB.w;if(acc>.5&
  else if(id>3.5&&id<5.5){float s=id<4.5?1.:-1.;mat3 r=cwX(-sin(ph)*am*.62*s);vec3 H=vec3(0.,.86,0.);p=H+r*(p-H);n=r*n;p.y+=max(0.,cos(ph)*s)*am*.09;}
  else if(id>5.5&&id<7.5){float s=id<6.5?-1.:1.;vec3 h=vec3(s*${(SH[0] + .031).toFixed(3)},${HAND - .03},.01),q=h,m=n;cwArm(s,1.,q,m);float sw=sin(T*2.1+ph)*.03;p+=q-h;p.x+=sw*max(0.,h.y-p.y+q.y-h.y)*.9;}
  else if(id>7.5){float k=sin(ph)*am;p.z+=k*.15*w*clamp(p.x*9.,-1.,1.)-am*.06*w*w;p.x+=(sin(T*1.25+iH.z*.13+p.y*2.)*.010+cos(ph)*am*.022)*w;float f=sin(atan(p.x,p.z)*5.+ph+T)*am*.02*w;p.xz*=1.+f;}
- if(sit>.01){if(id<1.||id>3.5&&id<5.5||id>7.5){float y=min(p.y,${HIP});float k=1.-y/${HIP};float yy=mix(y,y*.36,sit)+(p.y-y)-(p.y>${HIP}?.55*sit:0.);p.z=mix(p.z,p.z*(1.+.45*k)+.2*k,sit);p.x*=1.+.38*sit*k;p.y=yy;}else p.y-=.55*sit;}
+ if(sit>.01){if(id<1.||id>3.5&&id<5.5||id>7.5){float y=min(p.y,${HIP});float k=1.-y/${HIP};float yy=mix(y,y*.36,sit)+(p.y-y);p.z=mix(p.z,p.z*(1.+.45*k)+.2*k,sit);p.x*=1.+.38*sit*k;p.y=yy;}else p.y-=.55*sit;}
  return true;}`;
 const inject = (s, depth) => { s.uniforms.uTimeC = GU.uTime; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float uTimeC;' + VDEF + (depth ? '' : 'varying vec3 vOP,vPB,vSk;varying vec4 vPt;varying vec3 vFc;')); };
 const SKINS = ['#ffe3cf', '#f7d3b8', '#ecbf9d', '#d9a37c', '#b97f58'], HAIRS = ['#26201f', '#3d2a22', '#8f8a84', '#d9d6cf', '#7a4a2a'];
