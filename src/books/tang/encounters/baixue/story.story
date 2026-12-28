@@ -657,8 +657,8 @@
 @api bloom 0
 @cam road_b wide
 : 轮台东门送君去，去时雪满天山路。
-@api mayin
 @cam bend wide
+@api mayin
 @wait 700
 : 山回路转不见君，雪上空留马行处。
 @wait 1600
