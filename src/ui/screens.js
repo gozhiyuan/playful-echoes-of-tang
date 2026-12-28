@@ -29,9 +29,12 @@ export function nameEntry(ui) {
   });
 }
 
+/** 封面大图；还没有这张图就退回意象卡画 */
+const coverPic = (id, art) => { const im = h('img', { alt: '' }); im.onerror = () => { im.onerror = null; im.closest('.chap')?.classList.remove('v2c'); im.src = cardURL(art, 640); }; return setPic(im, `art/${id}.webp`); };
+
 export async function chapterCard(ui, { no = '', title = '', sub = '', battery, id, hold = 5200 } = {}) {
   const chs = ui.book_.chapters || [], c = chs.find(x => x.id === id) || chs.find(x => x.title === title) || {}, art = c.art || CHAPTER_ART[c.id] || 'yunhai';
-  const el = h('div.chap' + (c.cover ? '.v2c' : ''), { role: 'status' }, h('i.ch-paper'), h('div.ch-art', null, c.cover ? setPic(h('img', { alt: '' }), `art/${c.cover}.webp`) : h('img', { src: cardURL(art, 640), alt: '' })), h('div.ch-t', null, h('em', { text: no }), h('h1', null, [...title].map((t, i) => h('b', { text: t, style: { '--i': i } }))), h('p', { text: sub })), battery != null && h('div.ch-b', null, h('span', { text: '手机电量' }), h('div.batt' + (battery <= 15 ? '.low' : ''), null, h('i', null, h('b', { style: { width: Math.max(5, battery) + '%' } })), h('span', { text: battery + '%' }))));
+  const el = h('div.chap' + (c.cover ? '.v2c' : ''), { role: 'status' }, h('i.ch-paper'), h('div.ch-art', null, c.cover ? coverPic(c.cover, art) : h('img', { src: cardURL(art, 640), alt: '' })), h('div.ch-t', null, h('em', { text: no }), h('h1', null, [...title].map((t, i) => h('b', { text: t, style: { '--i': i } }))), h('p', { text: sub })), battery != null && h('div.ch-b', null, h('span', { text: '手机电量' }), h('div.batt' + (battery <= 15 ? '.low' : ''), null, h('i', null, h('b', { style: { width: Math.max(5, battery) + '%' } })), h('span', { text: battery + '%' }))));
   let skip; const s = new Promise(r => skip = r), t0 = performance.now(), hit = () => performance.now() - t0 > 1100 && skip(); const pop = ui.open('chapter', e => { if (['Enter', 'Space', 'KeyE', 'Escape'].includes(e.code) && !e.repeat) hit(); return true; }); el.addEventListener('click', hit); ui.layer.append(el); enter(el); await Promise.race([sleep(hold), s]); pop(); el.classList.add('leaving'); await sleep(reduced() ? 100 : 900); el.remove();
 }
 

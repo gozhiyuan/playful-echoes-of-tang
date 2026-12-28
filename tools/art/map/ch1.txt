@@ -28,6 +28,7 @@ lushan_gully_725_756 scene lushan/gully_756
 lushan_pool_725 scene lushan/pool_725
 lushan_pool_725_756 scene lushan/pool_756
 lushan_ledge_725 scene lushan/ledge_725
+f1_falls cg cg/f1_falls
 c1_two cg cg/c1_two
 c1_wall cg cg/c1_wall
 c1_third cg cg/c1_third

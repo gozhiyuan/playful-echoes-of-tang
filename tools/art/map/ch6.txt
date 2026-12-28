@@ -60,7 +60,6 @@ r_water cg run/water --w 2048
 r_sky cg run/sky --w 2048
 r_haulfar cg run/haul_far --w 2048
 home scene title/home
-home_p scene title/home_p --w 1536
 c6_fog cg cg/c6_fog
 c6_fogpass cg cg/c6_fogpass
 c6_layers cg cg/c6_layers
