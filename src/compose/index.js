@@ -12,8 +12,8 @@ const WORDS = { images: ['这一路，你看见了这些。', '圈三四样，�
 const TURN = 'eot_verse_turns', mem = {}, turn = (k, n) => { let o = mem; o = getJSON(TURN, mem); const i = o[k] | 0; o[k] = i + 1; mem[k] = i + 1; setJSON(TURN, o); return i % n; };
 
 /** @returns {Promise<{lines,title,heart,images,swaps,critique,...}|null>} null=玩家说不写 */
-export function compose(root, { occasion = 'c6', images = [], heart, poet, game = null, onFx, restore = null, onDraft, audio = game?.audio, word } = {}) {
-  const occ = OCCASIONS[occasion], words = { ...WORDS, ...occ?.words }; if (!occ) return Promise.reject(new Error('没有这个作诗场合：' + occasion));
+export function compose(root, { occasion = 'c6', images = [], heart, poet, game = null, onFx, restore = null, onDraft, audio = game?.audio, word, occ = OCCASIONS[occasion] } = {}) {
+  const words = { ...WORDS, ...occ?.words }; if (!occ) return Promise.reject(new Error('没有这个作诗场合：' + occasion));
   poet ||= occ.poet; const env = occ.env(game, { word }), who = game?.state?.player?.name || '贾淳', per = 5;
   const seen = [...new Set(images)].filter((i) => occ.images[i]); for (const i of occ.always || []) if (seen.length < 3 && occ.images[i] && !seen.includes(i)) seen.push(i); // 这个场合抬头就有的
   env.seen = seen; const card = (i) => ({ ...occ.images[i], name: game?.book?.cards?.[i]?.name || occ.images[i].name });
@@ -91,7 +91,7 @@ export function compose(root, { occasion = 'c6', images = [], heart, poet, game 
     st.step = 'poet'; const now = P.texts(), C = critique(P, poet, st.tries ? st.first : null, turn); st.tries++; const lastTime = st.tries > 1; if (!lastTime) st.first = now; st.critique = C;
     const lines = el('div.c-says'), more = el('div.c-more', { hidden: true }, el('dl', null, C.notes.flatMap((n) => [el('dt', null, n.k, el('i', { 'aria-label': `约${n.v}成` }, [1, 2, 3, 4, 5].map((k) => el('u' + (k <= n.v ? '.c-f' : ''))))), el('dd', { text: n.t })])), el('p.c-about', { text: C.about }));
     const tog = act('细看', () => { more.hidden = !more.hidden; box.classList.toggle('c-wide', !more.hidden); tog.textContent = more.hidden ? '细看' : '合上'; }), revise = act(C.doubt.to ? `再掂掂“${C.doubt.char}”` : '再改改', () => { box.classList.remove('c-wide'); const i = C.doubt.line, j = P.lines[i].at; stepTweak(P.options(i).length > 1 ? { i, j } : null); }), b = bar(tog, !lastTime && revise, act('收好', () => finish(C), 1)); b.classList.add('c-late');
-    const v = verse('final'); show(v, el('div.c-side.c-talk', null, el('div.c-who', null, seal(NAMES[poet] || poet, 'sm')), lines, more), el('div.c-foot', null, b)); v.children[1 + C.best]?.classList.add('c-best'); const zhu = !lastTime && C.doubt.mark && C.doubt.to && v.children[1 + C.doubt.line]?.children[P.lines[C.doubt.line].at]; if (zhu) zhu.append(el('small.c-zhu', { text: C.doubt.to, 'aria-hidden': 'true' })); // 杜甫会动笔，在旁边写一个小字 mood(); if (lastTime) v.classList.add('c-still');
+    const v = verse('final'); show(v, el('div.c-side.c-talk', null, el('div.c-who', null, seal(NAMES[poet] || game?.book?.cast?.[poet]?.name || poet, 'sm')), lines, more), el('div.c-foot', null, b)); v.children[1 + C.best]?.classList.add('c-best'); const zhu = !lastTime && C.doubt.mark && C.doubt.to && v.children[1 + C.doubt.line]?.children[P.lines[C.doubt.line].at]; if (zhu) zhu.append(el('small.c-zhu', { text: C.doubt.to, 'aria-hidden': 'true' })); // 杜甫会动笔，在旁边写一个小字 mood(); if (lastTime) v.classList.add('c-still');
     await wait(calm() ? 100 : lastTime ? 500 : 1500); for (const s of C.say) { if (over || st.step !== 'poet' || !lines.isConnected) return; lines.append(el('p', { text: s })); live.textContent = s; await wait(calm() ? 150 : 700 + [...s].length * 55); }
     b.classList.remove('c-late'); focus('.c-main');
   }

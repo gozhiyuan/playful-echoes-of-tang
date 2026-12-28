@@ -1,6 +1,6 @@
 // V2 界面层：长卷章节里的揭、时辰、“他记得”、年代题签、大像。挂在 UI 上，不动 V1 的章节。
 import './ui3.css';
-import { h, btn, enter, leave, sleep, CN, seal } from './dom.js';
+import { h, btn, enter, leave, sleep, CN, seal } from './dom.js'; import { setPic } from '../engine/asset.js';
 
 export function install(UI) {
   const P = UI.prototype;
@@ -27,5 +27,5 @@ export function install(UI) {
   P.memo = function (who, m) { const e = h('div.memo', { role: 'status' }, h('i'), h('span', { text: `${who}会记得` }), m.short && h('em', { text: m.short })); this.unlockEl.append(e); enter(e); setTimeout(() => leave(e, 900), 3600); return true; };
   // ---------- 大像：长卷章节用插画，没有就退回 V1 的 ----------
   const url = P.portraitPath; P.portraitPath = function (id, expr) { return this.game?.world?.v2 ? `art/face/${id}_${expr || 'normal'}.webp` : url.call(this, id, expr); };
-  const pt = P.portrait; P.portrait = function (id, expr) { const s = !!this.game?.world?.v2; if (s !== this._ps) { this._ps = s; this.pf.clear(); } return pt.call(this, id, expr); };
+  const pt = P.portrait; P.portrait = function (id, expr) { const s = !!this.game?.world?.v2; if (s !== this._ps) { this._ps = s; this.pf.clear(); } const r = pt.call(this, id, expr); if (!s || !id || !this.game.state?._x) return r; /* 外传的人还没有新像，先用旧的 */ const old = (x) => new Promise((ok) => { const im = new Image(); im.onload = () => ok(im.src); im.onerror = () => x === 'normal' ? ok(null) : old('normal').then(ok); setPic(im, url.call(this, id, x)); }); return r.then((u) => u || old(expr || 'normal')); };
 }

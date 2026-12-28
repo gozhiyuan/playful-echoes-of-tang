@@ -14,12 +14,12 @@
 ```text
 请先读 CLAUDE.md 和 docs/EXTEND.md，再帮我给《梦回大唐》加一篇外传。
 
-诗人：[张继]
-诗：[枫桥夜泊]
-诗的原文（我核对过）：[月落乌啼霜满天，江枫渔火对愁眠。姑苏城外寒山寺，夜半钟声到客船。]
-我想看见的那一刻：[他落榜了，睡不着，船上只有他一个人醒着。钟响了，他数了，数错了。]
-玩家要动手做的事：[帮他数钟声]
-要玩家选的事：[告诉他数错了，还是不告诉]
+诗人：[王翰]
+诗：[凉州词]
+诗的原文（我核对过）：[葡萄美酒夜光杯，欲饮琵琶马上催。醉卧沙场君莫笑，古来征战几人回。]
+我想看见的那一刻：[酒刚倒上，催人的琵琶就响了。满桌的人没有一个站起来。]
+玩家要动手做的事：[替每个人把酒倒满，不许洒，倒到最后一个，壶空了]
+要玩家选的事：[把自己那杯给他，还是告诉他没有了]
 语气：[先好笑，后安静]
 
 请这样做：
@@ -44,18 +44,18 @@
 ## 二、一篇外传里有什么
 
 ```
-src/books/tang/encounters/fengqiao/
+src/books/tang/encounters/liangzhou/
   index.js      这一篇的“资料页”：地点、时辰、人物站哪、目标、史料、诗、意象
   story.story   剧本
-  （可选）count.js   自己的小游戏      set.js   自己的布景
+  （可选）pour.js   自己的小游戏      set.js   自己的布景      scene.js   自己的整块地方
 ```
 
 先生成一篇能玩的，再改：
 
 ```bash
-node tools/new_encounter.mjs fengqiao 张继 枫桥夜泊 --scene gorge --place suzhou \
-     --lines "月落乌啼霜满天/江枫渔火对愁眠/姑苏城外寒山寺/夜半钟声到客船"
-node tools/check_pack.mjs fengqiao
+node tools/new_encounter.mjs liangzhou 王翰 凉州词 --scene songshan --place liangzhou \
+     --lines "葡萄美酒夜光杯/欲饮琵琶马上催/醉卧沙场君莫笑/古来征战几人回"
+node tools/check_pack.mjs liangzhou
 ```
 
 生成的文件里，凡是“待写”的地方都等着你写。没写完也能跑，检查时会提醒你。
@@ -75,26 +75,26 @@ node tools/check_pack.mjs fengqiao
 ## 三、写剧本
 
 ```
-## fengqiao_start               一个节点的开始
+## liangzhou_start              一个节点的开始
 @fade clear 1200                @ 开头是命令
-: 船停在桥外头。                  旁白
-> 我数了数，整条河只有一盏灯。     心里话
-张继: 你也睡不着？                人物台词（名字和 index.js 里的一致）
-张继|laugh: 你听，又来了。         带表情：smile laugh sad surprise serious drunk
-我: 几下了？                      玩家说话
-@act zhangji pointup 1.2        动作：先动作，后台词
-张继: 九十九。
-? “一百零八下。你数漏了。”         选项
-  @set x_fengqiao_word 'tell'    记住这个选择（缩进两格）
-  张继: ……那我是第几下睡着的？
-? 不告诉他
-  @set x_fengqiao_word 'keep'
-@if flag.x_fengqiao_word=='tell'  按选择走不同的话
+: 一桌人。杯子都是满的。           旁白
+> 我数了数杯子，比人多一只。       心里话
+王翰: 你也来一杯？                人物台词（名字和 index.js 里的一致）
+王翰|laugh: 坐，坐下说。          带表情：smile laugh sad surprise serious drunk
+我: 外头在催了。                  玩家说话
+@act wanghan give 1.2           动作：先动作，后台词
+王翰: 听见了。先喝。
+? “多出来的那只，是谁的？”          选项
+  @set x_liangzhou_word 'ask'    记住这个选择（缩进两格）
+  王翰: ……去年坐这儿的。
+? 不问，喝了
+  @set x_liangzhou_word 'keep'
+@if flag.x_liangzhou_word=='ask'  按选择走不同的话
 @novel 写进玩家那本小说里的一段。
 @else
 @novel 另一段。
 @end
-@set x_fengqiao_done true        结尾固定三行
+@set x_liangzhou_done true       结尾固定三行
 @fade paper 1600
 @leave
 ```
@@ -135,7 +135,7 @@ node tools/check_pack.mjs fengqiao
 看清某处的坐标：运行 `npm run dev` 后打开 `http://localhost:5173/tools/scene.html?s=gorge&t=night`。
 
 ### 舆图上的地点
-`place` 填 `src/books/tang/places.js` 里的名字。已经备好、专等外传来用的有洛阳 luoyang、成都 chengdu、武昌、扬州 yangzhou、凉州 liangzhou、玉门关、会稽、浔阳 xunyang、宣城、金陵 jinling、姑苏 suzhou、洪州、幽州 youzhou、鹳雀楼、终南山、永州 yongzhou 等。没有的照样子加一行，`ll` 是经纬度。
+`place` 填 `src/books/tang/places.js` 里的名字。已经备好、专等外传来用的有洛阳 luoyang、成都 chengdu、武昌、扬州 yangzhou、凉州 liangzhou、玉门关、会稽、浔阳 xunyang、宣城、金陵 jinling、洪州、幽州 youzhou、鹳雀楼、终南山、永州 yongzhou 等。没有的照样子加一行，`ll` 是经纬度。
 
 ## 五、人物的样子
 
@@ -143,10 +143,10 @@ node tools/check_pack.mjs fengqiao
 2. **做自己的。** 人物是用 Python 代码捏的。需要 Python 3 和 `numpy scipy pillow scikit-image`：
    - 在 `tools/characters/humans.py` 里照 `jiadao()` 或 `lishangyin()` 写一个函数：袍色、脸型、胡子、帽子。
    - 在同一文件开头的 `WHO` 表里加一行。男子长袍再把名字加进 `build.py` 的 `ROBED`。
-   - `python tools/characters/build.py zhangji` 生成 `public/assets/models/zhangji.glb`，用 `tools/characters/preview.html` 看。
-3. **立绘。** 在 `tools/portraits/chars4.js` 照 `jiadao` 加一段，运行 `PY=python3 tools/portraits/build.sh zhangji`，得到 `public/assets/portraits/zhangji_*.webp`。没有立绘也能玩，对话框里就只有名字。
+   - `python tools/characters/build.py wanghan` 生成 `public/assets/models/wanghan.glb`，用 `tools/characters/preview.html` 看。
+3. **立绘。** 在 `tools/portraits/chars4.js` 照 `jiadao` 加一段，运行 `PY=python3 tools/portraits/build.sh wanghan`，得到 `public/assets/portraits/wanghan_*.webp`。没有立绘也能玩，对话框里就只有名字。
 
-跟 Claude Code 说“照贾岛的做法给张继做模型和立绘，做完截图给我看”就行。
+跟 Claude Code 说“照贾岛的做法给王翰做模型和立绘，做完截图给我看”就行。
 
 ## 六、意象、史料、诗
 
@@ -158,19 +158,60 @@ node tools/check_pack.mjs fengqiao
 
 ## 七、小游戏、关卡、诗影
 
-- **小游戏**：在自己的文件夹里写 `count.js`，导出 `async function run(ctx)`，返回 `{ result, stars, score, detail }`；在 `index.js` 写 `modes: { x_count: () => import('./count.js') }`，剧本里 `@mode x_count`。最短的样板是 `tuiqiao/knock.js`。必须能用摇杆加一个按钮玩，失败了也要能继续。见到 `game.auto` 就自己打完，方便自动测试。
+- **小游戏**：在自己的文件夹里写 `pour.js`，导出 `async function run(ctx)`，返回 `{ result, stars, score, detail }`；在 `index.js` 写 `modes: { x_pour: () => import('./pour.js') }`，剧本里 `@mode x_pour`。最短的样板是 `tuiqiao/knock.js`。必须能用摇杆加一个按钮玩，失败了也要能继续。见到 `game.auto` 就自己打完，方便自动测试。
 - **关卡**：在 `trials` 里登记同一个 id，玩家以后可以单独重玩、刷星。
-- **诗影**：在 `films: { x_fengqiao: () => import('./film.js') }` 和 `cinema: { x_fengqiao: { title, poem: 'x_fengqiao' } }` 里登记，剧本里 `@cine x_fengqiao`。写法见 `docs/CINEMA.md`；朗诵和配乐放 `public/assets/audio/cine/x_fengqiao.mp3` 和同名 `.json`。
+- **诗影**：在 `films: { x_liangzhou: () => import('./film.js') }` 和 `cinema: { x_liangzhou: { title, poem: 'x_liangzhou' } }` 里登记，剧本里 `@cine x_liangzhou`。写法见 `docs/CINEMA.md`；朗诵和配乐放 `public/assets/audio/cine/x_liangzhou.mp3` 和同名 `.json`。
+
+## 七之二、新版的界面和命令（V2）
+
+主线重做以后多了一套东西：没有框的对白、“他记得”、岔路、插画特写、两层年代、问诗、作诗、分层的声音。外传也能用。在 `def` 里写一项 `v2`，就全开了；不写，还是原来的样子。
+
+```bash
+node tools/new_encounter.mjs liangzhou 王翰 凉州词 --v2 --place liangzhou --lines "…"   # 不写 --scene，连自己的一小块地方（scene.js）也一起生成
+```
+
+```js
+export default {
+  id: 'liangzhou', …,
+  scenes: { x_liangzhou: () => import('./scene.js') },          // 自带的三维场景，名字以 x_ 开头；写法见 docs/SCENES.md
+  def: { scene: 'x_liangzhou', …,
+    v2: {                                                       // 有这一项就是新版。下面每一样都可以不写
+      eras: [735, 734], eraNames: { 735: '今夜', 734: '去年' },   // 两层年代：场景里 w.inEra(734, () => {…}) 造的东西只在那一层
+      cg: { x_lz_cup: { art: 'cg/x_lz_cup', focus: [.5, .5], how: 'push' } },     // 插画的取景。图放 public/assets/art/cg/，没有图就跳过
+      sound: ({ p, era, g, w, st }) => ({ amb: { wind_cloth: .6 }, mus: null }),   // 按站的地方 p 混声音，id 见 docs/V2/AUDIO.md
+    },
+    setup(w, g) { … } },                                        // 这里也能用 w.inEra / w.when / w.api
+  memos: { x_liangzhou_cup: { who: 'liangzhou_poet', short: '你问了那只杯子', line: '“多出来的那只，他问了。”' } },
+  roads: { x_liangzhou_ask: { ch: 'x_liangzhou', text: '你问了。', hint: '也可以问一句。' } },     // hidden:true 只说还有一条；again:true 重玩才有
+  askpoem: { x_liangzhou: { poet: 'liangzhou_poet', face: 'villager_m', open: '…', close: '…', asks: […] } },   // 格式见 src/books/tang/askpoem.js
+  compose: { x_liangzhou: () => import('./verse.js') },          // 作诗的场合，格式见 src/compose/README.md
+};
+```
+
+| 想要 | 写法 |
+|---|---|
+| 他记住了 | `@memo liangzhou_poet x_liangzhou_cup`；条件 `memo.x_liangzhou_cup` |
+| 走了哪条路 | `@road x_liangzhou_ask`；条件 `road.x_liangzhou_ask`。行卷“岔路”一页看得到 |
+| 插画 | `@cg x_lz_cup push 8000`，收起 `@cg none` |
+| 换一层年代 | `@era 734`；让玩家自己揭：`@peel on` |
+| 问诗 / 作诗 | `@ask x_liangzhou`、`@compose x_liangzhou` |
+| 知道了一件事，下回开口就能用 | `@know x_lz_name`；条件 `knows.x_lz_name` |
+| 这是第二回来 | 条件 `again`（这篇外传以前走完过） |
+
+记住三件事：
+- `memos`、`roads` 的名字以 `x_<id>_` 开头。重玩时这一篇的从头记；存进主线的一条也不会丢。
+- `x_` 开头的 flag 会一直跟着玩家，重玩也在。只在这一趟里用的，不要加 `x_`。
+- 对白框用 `public/assets/art/face/<立绘名>_<表情>.webp`，没有就退回旧立绘。
 
 ## 八、测试
 
 ```bash
-node tools/check_pack.mjs fengqiao                  # 几秒。“错”必须改，“注意”看着办
+node tools/check_pack.mjs liangzhou                 # 几秒。“错”必须改，“注意”看着办
 npm run dev                                         # 另开一个窗口，一直开着
 npm i -D playwright && npx playwright install chromium   # 只需要一次
-node tools/play_pack.cjs fengqiao --fast            # 自动从头走到尾，核对主线存档没被动过
-node tools/play_pack.cjs fengqiao --fast --pick 1   # 第一个选择选第二项，再来一遍
-node tools/play_pack.cjs fengqiao --out out         # 真的渲染，每秒一格，拼成 out/fengqiao_0.png
+node tools/play_pack.cjs liangzhou --fast            # 自动从头走到尾，核对主线存档没被动过
+node tools/play_pack.cjs liangzhou --fast --pick 1   # 第一个选择选第二项，再来一遍
+node tools/play_pack.cjs liangzhou --out out         # 真的渲染，每秒一格，拼成 out/liangzhou_0.png
 ```
 
 看巡片时一张一张问：人站在墙里吗？镜头被树挡了吗？台词说“他把信递给我”，信在哪儿？
