@@ -8,9 +8,10 @@ with contextlib.redirect_stdout(io.StringIO()):import cast3d
 T={'out/'+i+'.png':'out/t3_'+k+'.png' for k,(m,i) in cast3d.ART.items()}
 T.update({'out/pj_m.png':'out/t3_player_m.png','out/pj_f.png':'out/t3_player_f.png','out/c0_pm.png':'out/t3_player_m.png','out/c0_pf.png':'out/t3_player_f.png'})
 H=os.path.dirname(os.path.abspath(__file__))
+MORE={'c3_deer':['wangwei'],'c3_zhuli':['wangwei'],'c7_bing':['liyangbing'],'w8_lamp_cg':['dufu_old','weiba'],'w8_door':['dufu_old'],'c5_gate':['dufu_old']}  # 露脸的人都要带上自己的转身图，不然画出来是另一个人
 for o in json.loads(subprocess.run([sys.executable,f'{H}/{mod}.py',grp],capture_output=True,text=True,check=True).stdout):
     if ids and o['id'] not in ids:continue
-    r=[x if os.path.exists(x) else T.get(x) for x in (o.get('ref') or [])];r=[x for x in r if x and os.path.exists(x)]
+    r=[x if os.path.exists(x) else T.get(x) for x in (o.get('ref') or [])+['out/t3_'+m+'.png' for m in MORE.get(o['id'],[])]];r=[x for x in r if x and os.path.exists(x)]
     o['ref']=r or None
     if not r:o.pop('ref')
     json.dump([o],open(f"{dst}/{o['id']}.json",'w'),ensure_ascii=False);print(o['id'])
