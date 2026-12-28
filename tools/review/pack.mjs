@@ -1,7 +1,7 @@
 // 评审包：看上一回评审以后改了哪些文件，只重录受影响的镜次，更新 docs/V2/REVIEW_PACK.md 里的表。
-// node tools/review/pack.mjs [--all] [--only 01,03] [--list] [--url 网址] [--out 目录] [--note "这一回改了什么"]
+// node tools/review/pack.mjs [--all] [--only 01,03] [--list] [--url 网址] [--out 目录] [--jobs 2] [--note "这一回改了什么"]
 // 录像放在 out/review/<提交号>/（不进仓库，不进网站构建）。历史记在 docs/V2/review/history.json，只加不删。
-import { execFileSync, spawnSync } from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+import { execFileSync, spawn } from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, '../..'); process.chdir(ROOT);
 const AV = process.argv.slice(2), has = (k) => AV.includes('--' + k), opt = (k, d) => { const i = AV.indexOf('--' + k); return i < 0 ? d : AV[i + 1]; }, git = (...a) => execFileSync('git', a).toString().trim();
 // 哪些文件动了，就要重看哪一段
@@ -13,7 +13,8 @@ const HF = 'docs/V2/review/history.json', H = fs.existsSync(HF) ? JSON.parse(fs.
 const last = H.at(-1)?.sha, changed = last ? git('diff', '--name-only', last, 'HEAD').split('\n') : null;
 let ids = opt('only') ? have.filter((s) => opt('only').split(',').some((q) => s.startsWith(q))) : has('all') || !changed ? have : have.filter((s) => changed.some((f) => WHEN[s]?.test(f)));
 console.log(last ? `上回 ${last}，这回 ${sha}，动了 ${changed.length} 个文件` : '第一回', '→ 要录', ids.join(' ') || '（没有）'); if (has('list')) process.exit();
-const OUT = path.join(opt('out', 'out/review'), sha), clips = []; for (const id of ids) { const r = spawnSync('nice', ['-n', '5', 'node', 'tools/review/rec.cjs', id, OUT, ...(opt('url') ? ['--url', opt('url')] : [])], { stdio: 'inherit' }); const f = path.join(OUT, id + '.json'); if (r.status === 0 && fs.existsSync(f)) clips.push(JSON.parse(fs.readFileSync(f, 'utf8'))); else clips.push({ id, failed: true }); }
+const OUT = path.join(opt('out', 'out/review'), sha), clips = []; const one = (id) => new Promise((ok) => { const [c, ...a] = ['nice', '-n', opt('nice', '5'), 'node', 'tools/review/rec.cjs', id, OUT, ...(opt('url') ? ['--url', opt('url')] : [])]; spawn(c, a, { stdio: 'inherit' }).on('exit', (code) => { const f = path.join(OUT, id + '.json'); clips.push(code === 0 && fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : { id, failed: true }); ok(); }); });
+const Q = [...ids]; await Promise.all(Array.from({ length: +opt('jobs', 1) }, async () => { while (Q.length) await one(Q.shift()); })); clips.sort((a, b) => a.id < b.id ? -1 : 1);
 H.push({ sha, date: new Date().toISOString().slice(0, 16), note: opt('note', ''), clips: clips.map(({ facts, made, ...c }) => c) }); fs.mkdirSync(path.dirname(HF), { recursive: true }); fs.writeFileSync(HF, JSON.stringify(H, null, 1) + '\n');
 // 每个镜次最新的一条
 const newest = {}; for (const h of H) for (const c of h.clips) if (!c.failed) newest[c.id] = { ...c, sha: h.sha, date: h.date };
