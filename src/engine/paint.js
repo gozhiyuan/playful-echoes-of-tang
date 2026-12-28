@@ -43,7 +43,7 @@ const uni = () => { G.uNoise.value ||= noiseTex(); return G; };
 // 可拼接的画（assets/art/tex/*.webp，均值已归到中灰，只管“笔触”，颜色仍由各处自己定）。没装好之前是一片中灰，等于没有。
 const TX = {}; let texOff = false;
 export const noPaintTex = () => { texOff = true; };
-function ptex(id) { if (!TX[id]) { const g = new THREE.DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1); g.needsUpdate = true; const u = TX[id] = { value: g }; if (!texOff) pic(`art/tex/${id}.webp`).then((s) => s && new THREE.TextureLoader().load(s, (t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; t.colorSpace = THREE.NoColorSpace; u.value = t; }, undefined, () => 0)); } return TX[id]; }
+export function ptex(id) { if (!TX[id]) { const g = new THREE.DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1); g.needsUpdate = true; const u = TX[id] = { value: g }; if (!texOff) pic(`art/tex/${id}.webp`).then((s) => s && new THREE.TextureLoader().load(s, (t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; t.colorSpace = THREE.NoColorSpace; u.value = t; }, undefined, () => 0)); } return TX[id]; }
 /** 质地的搭配：[平处, 平处有草, 陡处, 一块几米, 几成] */
 const TEXSET = { cliff: ['earth', 'grass', 'cliff', 9, .85], ground: ['earth', 'grass', 'cliff', 3.4, .8], rock: ['rock', 'rock', 'rock', 2.4, .9], made: ['wood', 'rock', 'thatch', 1.7, .75, 1, 'brick'] };   // made：人做的东西，褐的当木、灰的当石、黄的当草，跟着物件自己的坐标走（船动画不动）
 const TEXFRAG = `
