@@ -25,6 +25,9 @@ export class EraWorld extends World {
   here(a) { return a.era == null || a.era === this.era; }
   // ---------- 光 ----------
   setTime(t) { super.setTime(t); return this.light(this.era); }
+  /** 起雾：把当下时辰的雾距往近处收 */
+  weather(k, now) { this.fogTo = { fog: 1, mist: .45 }[k] || 0; if (now) this.fogK = this.fogTo; }
+  haze() { const v = this.G.uFog.value; if (!this._fw || !v.equals(this._fw)) this._f0 = v.clone(); const k = this.fogK || 0; if (k > .002 || this._fw) { v.copy(this._f0).lerp(this._fv ||= this._f0.clone().set(5, 40, 14, .97), k * k * (3 - 2 * k)); this._fw = k > .002 ? v.clone() : null; } }
   light(era) { const t = this.timeName; this._lit = era + t; const p = applyTime(t, { ...(this.def?.times?.[t] || {}), ...(this.times[t] || {}), ...(this.def?.eraTimes?.[era]?.[t] || {}) }); return p; }
   // ---------- 揭 ----------
   other() { return this.eras[(this.eras.indexOf(this.era) + 1) % this.eras.length]; }
@@ -37,10 +40,10 @@ export class EraWorld extends World {
   // ---------- 每帧 ----------
   update(dt, player, input) {
     const P = this.peel; if (P.anim) { const A = P.anim; A.t += dt / A.T; P.k = A.a + (A.b - A.a) * ease(Math.min(1, A.t)); if (A.t >= 1) { P.anim = null; A.r(); } } else if (P.want != null) { P.k += (P.want - P.k) * Math.min(1, dt * 5); if (!P.want && P.k < .004) { P.k = 0; P.want = null; } }
-    this._ct = (this._ct || 0) - dt; if (this._ct <= 0) { this._ct = .4; this.refresh(); } super.update(dt, player, input);
+    this.fogK = (this.fogK || 0) + ((this.fogTo || 0) - (this.fogK || 0)) * Math.min(1, dt * .45); this._ct = (this._ct || 0) - dt; if (this._ct <= 0) { this._ct = .4; this.refresh(); } super.update(dt, player, input);
   }
   /** 只留 era 这一层的东西，画完复原 */
-  pass(era, draw) { const S = [], hide = (o) => { if (o.visible) { S.push(o); o.visible = false; } }, show = []; for (const L of this.layers) if (L.era !== era) hide(L.g); for (const a of this.actors.values()) if (a.era != null && a.era !== era) hide(a.g); for (const c of this.conds) if (c.on && (c.era == null || c.era === era) && !c.obj.visible) { c.obj.visible = true; show.push(c.obj); } if (this._lit !== era + this.timeName) this.light(era); try { draw(); } finally { for (const o of S) o.visible = true; for (const o of show) o.visible = false; } }
+  pass(era, draw) { const S = [], hide = (o) => { if (o.visible) { S.push(o); o.visible = false; } }, show = []; for (const L of this.layers) if (L.era !== era) hide(L.g); for (const a of this.actors.values()) if (a.era != null && a.era !== era) hide(a.g); for (const c of this.conds) if (c.on && (c.era == null || c.era === era) && !c.obj.visible) { c.obj.visible = true; show.push(c.obj); } if (this._lit !== era + this.timeName) this.light(era); this.haze(); try { draw(); } finally { for (const o of S) o.visible = true; for (const o of show) o.visible = false; } }
   render3(post, view) {
     const P = this.peel, r = post.r; if (P.k < .001) { this.pass(this.era, () => post.render(this.scene, this.camera)); return; }
     view.fit(post.w, post.h); this.pass(P.other, () => post.render(this.scene, this.camera, view.b)); this.pass(this.era, () => post.render(this.scene, this.camera, view.a)); view.draw(P, this.time);
