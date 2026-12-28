@@ -77,7 +77,7 @@ export class Poem {
   /** 现在这一句的样子（算上推敲过的字） */
   text(i) { const L = this.lines[i], s = this.swaps[i], w = this.wordAt(i); return [...L.text].map((c, j) => j === L.at && s ? s : j === w && this.words[i] ? this.env.word : c).join(''); }
   /** 刻过字的人，写到石头上那个字，可以把它写明 */
-  wordAt(i) { const L = this.lines[i], w = this.env.word; if (!w || !L.img.includes('zitai')) return -1; const j = L.text.search(/[一旧]字/), k = j < 0 ? L.text.indexOf('旧题') : j; return k < 0 || k === L.at || this.lines.some((x, n) => n !== i && x.text.includes(w)) || L.text.includes(w) ? -1 : k; }
+  wordAt(i) { const L = this.lines[i], w = this.env.word; if (!w || !L.img.includes('zitai')) return -1; const k = L.text.search(/[一旧]字/); return k < 0 || k === L.at || this.lines.some((x, n) => n !== i && x.text.includes(w)) || L.text.includes(w) ? -1 : k; }
   wordOptions(i) { const j = this.wordAt(i), L = this.lines[i], o = [...L.text][j], w = this.env.word; return j < 0 ? [] : [{ c: o, note: '只说有个字。哪个字，你知道，看的人不知道。', fx: { tone: 'green', speed: .4 }, off: '', on: !this.words[i] }, { c: w, note: this.occ.wordNote[w] || '写明是哪个字。', fx: { tone: 'green', speed: .2, lamp: .3 }, off: '', on: !!this.words[i] }]; }
   texts() { return this.lines.map((_, i) => this.text(i)); }
   char(i) { const L = this.lines[i]; return this.swaps[i] || [...L.text][L.at]; }

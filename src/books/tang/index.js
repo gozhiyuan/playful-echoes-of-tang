@@ -17,5 +17,6 @@ export default {
   cinema: { c0_open: { title: '入画' }, ...Object.fromEntries(Object.entries(poems).map(([k, p]) => [k, { title: p.title, poem: k }])), ...all('cinema', {}) },
   cinemaModules: { ...strip(import.meta.glob('./cinema/*.js')), ...all('films', {}) }, scenes: strip(import.meta.glob('./scenes/*.js')), modes: { ...strip(import.meta.glob(['./modes/*.js', '!./modes/*_barks.js', '!./modes/_*.js'])), ...all('modes', {}) },
   facts: () => import('./facts.js'),
+  titlePaint: { art: 'title/home', v: { art: 'title/home_p' } },
   title3d: { scene: 'lushan', time: 'dusk', cam: [-3, 9.5, 9, 1, 15, -50], fov: 44, actors: [['libai', 'libai_young', 'ledge', 'sit']] },
 };
