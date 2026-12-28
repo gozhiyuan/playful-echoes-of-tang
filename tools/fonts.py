@@ -62,7 +62,7 @@ CINE = {'ch1': 'c1_*', 'ch2': '*[2x]_[yh]u*', 'ch3': '*[3x]_[lw]*', 'ch4': 'c4_*
 def groups():
     """开场（界面+序章+标题场景）→ 各章新字 → 其余内容 → 生僻字（玩家取名、AI 续写才可能用到）"""
     B = 'books/tang/'; g = {'core': S('ui/index.js', 'ui/screens.js', 'ui/quest.js', 'ui/tips.js', 'ui/dom.js', 'ui/loading.js', 'engine/game.js', 'engine/arch.js', B + 'props.js', B + 'chapters/ch0.*', B + 'scenes/studio.js', B + 'scenes/lushan.js', B + 'cinema/c0_open.js') | set('梦回大唐一二三四五六七八九十百千零')}
-    for i in range(1, 9): c = f'ch{i}'; g[f'c{i}'] = S(B + f'chapters/{c}.*', B + f'scenes/{SCENE[c]}.js', B + f'cinema/{CINE[c]}.js') | (S(B + 'scenes/_*.js') if i == 2 else S('duel/*.js', B + 'cards.js', 'ui/*.js') if i == 1 else set())
+    for i in range(1, 9): c = f'ch{i}'; g[f'c{i}'] = S(B + f'chapters/{c}*.*', B + f'memos_{c}*.js', B + f'roads_{c}*.js', B + f'askpoem_{c}*.js', f'compose/{c}*/*.js', B + f'scenes/{SCENE[c]}.js', B + f'cinema/{CINE[c]}.js') | (S(B + 'scenes/_*.js') if i == 2 else S('duel/*.js', B + 'cards.js', 'ui/*.js', 'compose/*.js') if i == 1 else S('compose/c6/*.js', B + 'memos.js', B + 'roads.js', B + 'askpoem.js') if i == 6 else set())
     return g
 
 NAMES = {'kai': 'EOT Kai', 'brush': 'EOT Brush', 'cursive': 'EOT Cursive'}
@@ -87,7 +87,7 @@ def split(src, chars, key, G, faces, info, pool):
 def display_text():
     # 书法体只收“会以书法显示”的字：UI 全文、books/*.js 里的短字符串（标题、名字、意象、诗句）、剧本说话人
     import re
-    t = scan('src/ui') | lits(os.path.join(ROOT, 'src/duel/lines_more.js')) | lits(os.path.join(ROOT, 'src/duel/theme.js'))
+    t = scan('src/ui') | lits(os.path.join(ROOT, 'src/duel/lines_more.js')) | lits(os.path.join(ROOT, 'src/duel/theme.js')) | S('compose/*.js', 'compose/c*/*.js') # 作诗：诗句和换字都用手写体，在长模板字符串里
     for r, _, fs in os.walk(os.path.join(ROOT, 'src')):
         for f in fs:
             p = os.path.join(r, f)
