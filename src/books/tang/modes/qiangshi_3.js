@@ -3,7 +3,7 @@
 import { versePaper } from '../scenes/lushan_eras.js';
 const clamp = (a, b, x) => Math.max(a, Math.min(b, x)), ease = (k) => k * k * (3 - 2 * k);
 export default async function qiangshi(ctx) {
-  const g = ctx.game, f = g.state.flags, L = Array.isArray(f.verse_ch1) ? f.verse_ch1.slice(0, 4) : null; if (g.fast || !L?.length) return 'win'; const w = ctx.world, T = w.THREE;
+  const g = ctx.game, f = g.state.flags, L = Array.isArray(f.verse_ch1) ? f.verse_ch1.slice(0, 4) : null; if (g.fast || !L?.length) return 'win'; ctx.player.lock(true); const w = ctx.world, T = w.THREE;
   const paper = versePaper(w, f), at = w.points.wall, C = w.cam, keep = { mode: C.mode, fov: C.fov, pos: C.pos.clone(), look: C.look.clone(), sp: C.sp?.clone(), sl: C.sl?.clone() };
   const el = document.createElement('div'); el.className = 'v2mode qiangshi'; el.tabIndex = -1; el.style.cssText = 'opacity:0;transition:opacity .9s;cursor:pointer';
   // 窗纸：中间一个毛边的洞

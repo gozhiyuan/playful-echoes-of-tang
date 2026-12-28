@@ -2,12 +2,14 @@
 import { villagers } from './_folk.js';
 import * as F from './_flora.js';
 import * as A from '../../../engine/arch.js';
+import lushan3 from './lushan_eras.js';
 const S = (z) => 9 + 5 * Math.sin(z * .055) + 2 * Math.sin(z * .13);        // 溪流中线 x
 const RZ = (x) => 15 + 2.5 * Math.sin(x * .11);                              // 断涧中线 z
 const PX = (z) => S(z) - 7.5 + 2 * Math.sin(z * .09);                         // 主路中线 x
 export default {
   id: 'lushan', times: { day: { fog: [46, 235, 8, .42], sun: [.62, .7, .42] }, dusk: { sun: [-.7, .34, .42], fog: [44, 240, 8, .45] }, dawn: { fog: [38, 220, 9, .55] }, night: { fog: [60, 330, 5, .2], sun: [-.3, .7, .55], sunCol: '#9db2cc', shade: '#40506a', cloud: .12 } },
   build(w) {
+    if (w.v2) return lushan3(w); // 第二版：三维两层，另起一份
     const { N } = w, { fbm, smooth, ridge, PIG, lerp } = N, T = w.THREE;
     const base = (z) => 2 + (55 - z) * .055;
     const waterY = (x, z) => { const zr = RZ(x); return z > zr ? base(z) - 1.15 : z > zr - 3 ? lerp(base(z) - 6.2, base(z) - .75, smooth(0, 3, zr - z)) : base(z) - .75; };

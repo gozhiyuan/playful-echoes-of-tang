@@ -4,14 +4,16 @@
 //   libai_o 跟着 c1_sc（v1/v2/sweep/v3/echo），其余人的条件故意不成立，换层时自动收走。
 // 【白绢】断涧上那块没画完的，是 setup 里盖上去的一张白纸，看过古松（c1_bridge）才洇开；不用另画。
 // 【给别章】见 docs/V2/ch1.md
+// 【三维】world:'3d'，场景在 scenes/lushan_eras.js；地址加 ?scroll 看长卷版。下面 setup 的前半截（白绢、水线、雪）只给长卷用。
 const OUT = "flag.c1_sc=='x'", DAY = '!flag.c1_dusk', FREE = 'flag.c1_free';
 /** 能走到哪儿：没过涧、石台单独一幅、旧层与新层一样 */
 const limits = (w, f, x) => { if (x > 57) return [60.8, 75.2]; if (!f.c1_bridge) return [.8, 25.8]; return [.8, 53.2]; };
 export default {
   id: 'ch1', no: '第一章', title: '银河', sub: '开元十三年 · 秋 · 庐山',
-  scroll: 'lushan', scene: 'lushan', variant: null, spawn: 'start', time: 'day', weather: 'none', music: 'lushan', battery: 61,
+  scroll: 'lushan', scene: 'lushan', world: '3d', variant: null, spawn: 'start', time: 'day', weather: 'none', music: 'lushan', battery: 61,
   start: 'ch1_start', paint: 'blank', hours: 0, cover: 'cg/f1_falls', letters: ['libai', 'granny'], juan: { to: 57 }, models: ['libai_old', 'zongshi', 'weizichun', 'envoy', 'groom'],
   setup(w, g) {
+    if (!w.scroll) return import('../scenes/lushan_eras.js').then((m) => m.stage3(w, g, this));
     const T = w.THREE, P = w.points; w.lim = limits(w, g.state.flags, P.start.x); const ch = this; if (g.state.flags.c1_hours) ch.hours = 3; else ch.hours = 0;
     // 断涧上的白绢：帘纹、毛边，洇开时从边上往里退
     const u = { uK: { value: g.state.flags.c1_bridge ? 0 : 1 }, uTime: w.uTime }, H = w.H, sheet = new T.Mesh(new T.PlaneGeometry(9, H * 1.1), new T.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, uniforms: u, vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform float uK;varying vec2 v;float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}void main(){float e=min(v.x,1.-v.x)*2.,m=n(v*vec2(9.,11.))*.6+n(v*vec2(27.,31.))*.4;float a=smoothstep(0.,.10,e-.12-m*.3-(1.-uK)*1.35);if(a<.01)discard;float l=.985+.015*step(.5,fract(v.y*150.));vec3 c=vec3(.925,.895,.82)*l;c-=.05*smoothstep(.12,.0,e-.18-m*.3);gl_FragColor=vec4(c,a);}' }));
@@ -79,10 +81,10 @@ export default {
     { if: '!flag.c1_stuck && !image.ziyan', text: '看进去：香炉峰上的烟', at: 'libai', actor: 'libai' },
     { if: '!flag.c1_stuck && !image.feiliu', text: '看进去：这水到底怎么下来的', at: 'libai', actor: 'libai' },
     { if: '!flag.c1_free', text: '回去告诉他，你看见了什么', at: 'libai', actor: 'libai' },
-    { if: '!flag.c1_dusk && hour>0 && !flag.c1_p1', text: '底下那一层也能走走（按住 F，手机按住“揭”）', at: 'slab' },
-    { if: '!flag.c1_dusk && hour>0 && !flag.leave_ch1', text: '天黑前还有事可做。瀑布边那块地还空着', at: 'spot' },
+    { if: '!flag.c1_dusk && hour>0 && !flag.c1_p1', text: '底下那一层也能走走（按住 F，手机按住“揭”）', at: 'slab', era: 756 },
+    { if: '!flag.c1_dusk && hour>0 && !flag.leave_ch1', text: '天黑前还有事可做。瀑布边那块地还空着', at: 'spot', era: 725 },
     { if: '!flag.c1_dusk && hour>0', text: '两层都去看看。阿婆那儿，草堂那儿', at: 'libai', actor: 'libai' },
-    { if: '!flag.c1_dusk', text: '天要黑了。去找李白', at: 'libai', actor: 'libai' },
+    { if: '!flag.c1_dusk', text: '天要黑了。去找李白', at: 'libai', actor: 'libai', era: 725 },
     { if: '!flag.c1_dawn', text: '到石台上去', at: 'ledge_b', actor: 'libai' },
   ],
   sides: [
@@ -96,6 +98,8 @@ export default {
     items: ['phone', 'bowl', 'gourd', 'shoe', 'egg', 'jiuzhan'],
   },
   add: {
+    // 还没做模型的人，先借别人的身子。做好了把 glb 放进 models/，删掉对应这一行
+    models: { zongshi: { file: 'villager_f' }, weizichun: { file: 'villager_m' }, envoy: { file: 'villager_m' }, groom: { file: 'child' }, shisheng: { file: 'villager_m' }, horse7: { file: 'horse' } },
     cards: {
       xiancha: { name: '咸茶', cat: 'ren', mood: 'jing', ch: 1, hidden: false, desc: '姜，盐，葱。咽下去，山就绿了。' },
       shixie: { name: '湿鞋', cat: 'ren', mood: 'hao', ch: 1, hidden: false, desc: '底子透光。从蜀中到这儿，三千里，一脚踢进潭里。' },
