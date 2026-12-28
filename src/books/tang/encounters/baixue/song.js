@@ -20,7 +20,7 @@ export default async function run(ctx) {
     else { const c = at(BEND - 1.6), k = { x: c.x, z: c.z, yaw: Math.PI * 1.62 }; for (const o of [-.2, .2]) { P.add(k.x + Math.cos(k.yaw) * o, k.z - Math.sin(k.yaw) * o, k.yaw, 2, { hold: 1 }); P.add(k.x + Math.cos(k.yaw) * o * 1.3 + Math.sin(k.yaw) * .85, k.z - Math.sin(k.yaw) * o * 1.3 + Math.cos(k.yaw) * .85, k.yaw, 3, { hold: 1 }); } reads = [[q.x, q.z, '马在这儿停过，打了个转。'], [k.x, k.z, '两个膝盖，两只手。朝着轮台，磕了一个头。', 1]]; } };
   off = input.on('interact', () => {
     if (lab === '问他叫什么') { btn(''); asked = 1; F.bx_asked = true; say('me', '走了一路，还没问您叫什么。', 2200); setTimeout(() => { if (!L.el.isConnected) return; S.gale = 1; snd.hiss(360, .6, 3.4, 1); say('wu', '我叫武……', 1500); }, 2300); setTimeout(() => { if (!L.el.isConnected) return; say('wu', '……记住了？', 2200); S.gale = .12; }, 5600); setTimeout(() => L.el.isConnected && say('me', F.x_baixue_done ? '记住了。上回就记住了。' : '记住了。', 1900), 7600); setTimeout(() => L.el.isConnected && !F.x_baixue_done && th('风大。我一个字也没听见。', 3600), 9800); talk = F.x_baixue_done ? 9 : 10.5; }
-    else if (lab === '看') { const p = me.pos, r = reads.map((q, i) => [Math.hypot(p.x - q[0], p.z - q[1]), i]).sort((a, b) => a[0] - b[0])[0]; if (r && r[0] < 2.2) { th(reads[r[1]][2], 4200); if (reads[r[1]][3]) F.bx_bend = true; read |= 1 << r[1]; btn(''); } }
+    else if (lab === '看') { const p = me.pos, r = reads.map((q, i) => [Math.hypot(p.x - q[0], p.z - q[1]) + (read >> i & 1 ? 99 : 0), i]).sort((a, b) => a[0] - b[0])[0]; if (r && r[0] < 2.2) { th(reads[r[1]][2], 4200); if (reads[r[1]][3]) F.bx_bend = true; read |= 1 << r[1]; btn(''); } }
   });
   if (ph === 2) { leave(); P.release(); }
   const stop = ctx.tick((dt) => {

@@ -12,8 +12,10 @@
 : 草一排一排跪下去，从天边跪到我跟前。咔，咔，咔。
 > “北风卷地白草折。”我背过。背的时候，没想到它有声音。
 @set bx_wind true
-@cam chen~me mid
+@cam chen mid
 : 风过去，草矮了一截，露出一个人，抱着一捆草，牵着一匹马。
+@goto chen field_b speed=1.8
+@cam chen~me mid
 陈金: 你也来割草？
 我: 我路过。
 陈金: 这儿没有路。
@@ -39,7 +41,7 @@
 陈金: 天不识字，没看过历书。
 @codex x_bx_nian
 @set bx_snow 0.35
-@cam horse near
+@cam horse mid
 陈金: 平安，走。
 : 应声的是那匹马。
 我: 它叫平安？
@@ -101,7 +103,7 @@
 岑参: 武判官明天归京。沿路换马，全凭这张牒。
 岑参: 我写，你呵。墨一硬，就写不下去了。
 @mode x_he
-@cam cen~me mid
+@cam cen mid
 岑参|smile: 成了。就是这儿不好看。
 : 名字的地方，冻着一个墨疙瘩。上头还有半个字，涂掉了。
 > 涂掉的半个字，是个“山”。
