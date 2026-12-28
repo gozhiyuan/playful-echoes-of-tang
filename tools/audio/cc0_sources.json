@@ -1,0 +1,463 @@
+{
+ "note": "声景用到的真实录音，全部是原作者以 CC0 放出的（ESC-50 的 LICENSE 逐条标注）。CC0 不要求署名，这里照样列出来。乐器采样来自 Versilian Community Sample Library，CC0。",
+ "vcsl": "https://github.com/sgossner/vcsl",
+ "esc50_base": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/",
+ "esc50_repo": "https://github.com/karolpiczak/ESC-50",
+ "esc50": {
+  "1-17808-A": {
+   "file": "1-17808-A-12.wav",
+   "title": "Foc.WAV",
+   "by": "Everard",
+   "url": "http://www.freesound.org/people/Everard/sounds/17808/",
+   "licence": "CC0"
+  },
+  "1-17808-B": {
+   "file": "1-17808-B-12.wav",
+   "title": "Foc.WAV",
+   "by": "Everard",
+   "url": "http://www.freesound.org/people/Everard/sounds/17808/",
+   "licence": "CC0"
+  },
+  "1-29532-A": {
+   "file": "1-29532-A-16.wav",
+   "title": "wind3.wav",
+   "by": "eliasheuninck",
+   "url": "http://www.freesound.org/people/eliasheuninck/sounds/29532/",
+   "licence": "CC0"
+  },
+  "1-30709-A": {
+   "file": "1-30709-A-23.wav",
+   "title": "breath.wav",
+   "by": "UncleSigmund",
+   "url": "http://www.freesound.org/people/UncleSigmund/sounds/30709/",
+   "licence": "CC0"
+  },
+  "1-30709-B": {
+   "file": "1-30709-B-23.wav",
+   "title": "breath.wav",
+   "by": "UncleSigmund",
+   "url": "http://www.freesound.org/people/UncleSigmund/sounds/30709/",
+   "licence": "CC0"
+  },
+  "1-50623-A": {
+   "file": "1-50623-A-15.wav",
+   "title": "water_splash_10shots.wav",
+   "by": "vibe_crc",
+   "url": "http://www.freesound.org/people/vibe_crc/sounds/50623/",
+   "licence": "CC0"
+  },
+  "2-122616-A": {
+   "file": "2-122616-A-14.wav",
+   "title": "Song thrush (pevchiy drozd)",
+   "by": "urupin",
+   "url": "http://www.freesound.org/people/urupin/sounds/122616/",
+   "licence": "CC0"
+  },
+  "2-124564-A": {
+   "file": "2-124564-A-15.wav",
+   "title": "water-drip-rhythm.aif",
+   "by": "alienistcog",
+   "url": "http://www.freesound.org/people/alienistcog/sounds/124564/",
+   "licence": "CC0"
+  },
+  "2-125966-A": {
+   "file": "2-125966-A-11.wav",
+   "title": "Waves in sea.wav",
+   "by": "Ryding",
+   "url": "http://www.freesound.org/people/Ryding/sounds/125966/",
+   "licence": "CC0"
+  },
+  "2-133863-A": {
+   "file": "2-133863-A-11.wav",
+   "title": "EXT RED SEA.wav",
+   "by": "vhlam",
+   "url": "http://www.freesound.org/people/vhlam/sounds/133863/",
+   "licence": "CC0"
+  },
+  "2-91912-A": {
+   "file": "2-91912-A-33.wav",
+   "title": "Dock,Wood,Creak,Water,Laping.wav",
+   "by": "Filipe Chagas",
+   "url": "http://www.freesound.org/people/Filipe%20Chagas/sounds/91912/",
+   "licence": "CC0"
+  },
+  "2-91912-B": {
+   "file": "2-91912-B-33.wav",
+   "title": "Dock,Wood,Creak,Water,Laping.wav",
+   "by": "Filipe Chagas",
+   "url": "http://www.freesound.org/people/Filipe%20Chagas/sounds/91912/",
+   "licence": "CC0"
+  },
+  "3-103401-A": {
+   "file": "3-103401-A-33.wav",
+   "title": "kast_extreem_kraken.mp3",
+   "by": "stijnjobse",
+   "url": "http://www.freesound.org/people/stijnjobse/sounds/103401/",
+   "licence": "CC0"
+  },
+  "3-103401-B": {
+   "file": "3-103401-B-33.wav",
+   "title": "kast_extreem_kraken.mp3",
+   "by": "stijnjobse",
+   "url": "http://www.freesound.org/people/stijnjobse/sounds/103401/",
+   "licence": "CC0"
+  },
+  "3-103401-C": {
+   "file": "3-103401-C-33.wav",
+   "title": "kast_extreem_kraken.mp3",
+   "by": "stijnjobse",
+   "url": "http://www.freesound.org/people/stijnjobse/sounds/103401/",
+   "licence": "CC0"
+  },
+  "3-103401-D": {
+   "file": "3-103401-D-33.wav",
+   "title": "kast_extreem_kraken.mp3",
+   "by": "stijnjobse",
+   "url": "http://www.freesound.org/people/stijnjobse/sounds/103401/",
+   "licence": "CC0"
+  },
+  "3-108160-A": {
+   "file": "3-108160-A-23.wav",
+   "title": "Breath_Woman.wav",
+   "by": "audione",
+   "url": "http://www.freesound.org/people/audione/sounds/108160/",
+   "licence": "CC0"
+  },
+  "3-117504-A": {
+   "file": "3-117504-A-16.wav",
+   "title": "winter wind 01a.aiff",
+   "by": "klangfabrik",
+   "url": "http://www.freesound.org/people/klangfabrik/sounds/117504/",
+   "licence": "CC0"
+  },
+  "3-117504-B": {
+   "file": "3-117504-B-16.wav",
+   "title": "winter wind 01a.aiff",
+   "by": "klangfabrik",
+   "url": "http://www.freesound.org/people/klangfabrik/sounds/117504/",
+   "licence": "CC0"
+  },
+  "3-129678-A": {
+   "file": "3-129678-A-13.wav",
+   "title": "crickets",
+   "by": "FreethinkerAnon",
+   "url": "http://www.freesound.org/people/FreethinkerAnon/sounds/129678/",
+   "licence": "CC0"
+  },
+  "3-134802-A": {
+   "file": "3-134802-A-13.wav",
+   "title": "barrage_of_crickets_chirping.wav",
+   "by": "ianjuby",
+   "url": "http://www.freesound.org/people/ianjuby/sounds/134802/",
+   "licence": "CC0"
+  },
+  "3-145774-A": {
+   "file": "3-145774-A-12.wav",
+   "title": "crackling_fire_021012.wav",
+   "by": "sagetyrtle",
+   "url": "http://www.freesound.org/people/sagetyrtle/sounds/145774/",
+   "licence": "CC0"
+  },
+  "3-146033-A": {
+   "file": "3-146033-A-13.wav",
+   "title": "Crickets",
+   "by": "thedogryan420",
+   "url": "http://www.freesound.org/people/thedogryan420/sounds/146033/",
+   "licence": "CC0"
+  },
+  "3-156907-A": {
+   "file": "3-156907-A-15.wav",
+   "title": "Water drop",
+   "by": "Elfman-Rox",
+   "url": "http://www.freesound.org/people/Elfman-Rox/sounds/156907/",
+   "licence": "CC0"
+  },
+  "3-158476-A": {
+   "file": "3-158476-A-12.wav",
+   "title": "fire burning.mp3",
+   "by": "SoundCollectah",
+   "url": "http://www.freesound.org/people/SoundCollectah/sounds/158476/",
+   "licence": "CC0"
+  },
+  "3-162786-A": {
+   "file": "3-162786-A-13.wav",
+   "title": "CricketFX.wav",
+   "by": "Mark_Ian",
+   "url": "http://www.freesound.org/people/Mark_Ian/sounds/162786/",
+   "licence": "CC0"
+  },
+  "3-164592-A": {
+   "file": "3-164592-A-15.wav",
+   "title": "Water splash 3.wav",
+   "by": "Adam_N",
+   "url": "http://www.freesound.org/people/Adam_N/sounds/164592/",
+   "licence": "CC0"
+  },
+  "3-164593-A": {
+   "file": "3-164593-A-15.wav",
+   "title": "Water splash 2.wav",
+   "by": "Adam_N",
+   "url": "http://www.freesound.org/people/Adam_N/sounds/164593/",
+   "licence": "CC0"
+  },
+  "3-164594-A": {
+   "file": "3-164594-A-15.wav",
+   "title": "Water splash 1.wav",
+   "by": "Adam_N",
+   "url": "http://www.freesound.org/people/Adam_N/sounds/164594/",
+   "licence": "CC0"
+  },
+  "3-164595-A": {
+   "file": "3-164595-A-15.wav",
+   "title": "Water splash 6.wav",
+   "by": "Adam_N",
+   "url": "http://www.freesound.org/people/Adam_N/sounds/164595/",
+   "licence": "CC0"
+  },
+  "3-181132-A": {
+   "file": "3-181132-A-14.wav",
+   "title": "bird chirps.wav",
+   "by": "keweldog",
+   "url": "http://www.freesound.org/people/keweldog/sounds/181132/",
+   "licence": "CC0"
+  },
+  "3-94342-A": {
+   "file": "3-94342-A-25.wav",
+   "title": "Fotsteg i p\\xe5 v\\xe5ta l\\xf6v.wav",
+   "by": "Ryding",
+   "url": "http://www.freesound.org/people/Ryding/sounds/94342/",
+   "licence": "CC0"
+  },
+  "3-94344-A": {
+   "file": "3-94344-A-25.wav",
+   "title": "Fotsteg p\\xe5 grus.wav",
+   "by": "Ryding",
+   "url": "http://www.freesound.org/people/Ryding/sounds/94344/",
+   "licence": "CC0"
+  },
+  "3-94355-A": {
+   "file": "3-94355-A-33.wav",
+   "title": "Knakande d\\xf6rr.wav",
+   "by": "Ryding",
+   "url": "http://www.freesound.org/people/Ryding/sounds/94355/",
+   "licence": "CC0"
+  },
+  "4-117627-A": {
+   "file": "4-117627-A-25.wav",
+   "title": "footsteps - gravel pavement.wav",
+   "by": "soundmary",
+   "url": "http://www.freesound.org/people/soundmary/sounds/117627/",
+   "licence": "CC0"
+  },
+  "4-117630-A": {
+   "file": "4-117630-A-25.wav",
+   "title": "footsteps woodland.wav",
+   "by": "soundmary",
+   "url": "http://www.freesound.org/people/soundmary/sounds/117630/",
+   "licence": "CC0"
+  },
+  "4-180453-A": {
+   "file": "4-180453-A-17.wav",
+   "title": "KOFFIE1.wav",
+   "by": "RTFS",
+   "url": "http://www.freesound.org/people/RTFS/sounds/180453/",
+   "licence": "CC0"
+  },
+  "4-181563-A": {
+   "file": "4-181563-A-12.wav",
+   "title": "Fire Crackling 01.wav",
+   "by": "kingsrow",
+   "url": "http://www.freesound.org/people/kingsrow/sounds/181563/",
+   "licence": "CC0"
+  },
+  "4-182368-A": {
+   "file": "4-182368-A-12.wav",
+   "title": "Fire Crackling 02.mp3",
+   "by": "kingsrow",
+   "url": "http://www.freesound.org/people/kingsrow/sounds/182368/",
+   "licence": "CC0"
+  },
+  "4-182369-A": {
+   "file": "4-182369-A-12.wav",
+   "title": "Fire Crackling 01.mp3",
+   "by": "kingsrow",
+   "url": "http://www.freesound.org/people/kingsrow/sounds/182369/",
+   "licence": "CC0"
+  },
+  "4-182613-A": {
+   "file": "4-182613-A-11.wav",
+   "title": "CFX-20130331-UK-DorsetSeaBeach02.wav",
+   "by": "Carlvus",
+   "url": "http://www.freesound.org/people/Carlvus/sounds/182613/",
+   "licence": "CC0"
+  },
+  "4-182613-B": {
+   "file": "4-182613-B-11.wav",
+   "title": "CFX-20130331-UK-DorsetSeaBeach02.wav",
+   "by": "Carlvus",
+   "url": "http://www.freesound.org/people/Carlvus/sounds/182613/",
+   "licence": "CC0"
+  },
+  "4-182795-A": {
+   "file": "4-182795-A-14.wav",
+   "title": "bird chirps4.wav",
+   "by": "keweldog",
+   "url": "http://www.freesound.org/people/keweldog/sounds/182795/",
+   "licence": "CC0"
+  },
+  "4-187769-B": {
+   "file": "4-187769-B-14.wav",
+   "title": "binaural-birds-06-05-2013.flac",
+   "by": "dwareing",
+   "url": "http://www.freesound.org/people/dwareing/sounds/187769/",
+   "licence": "CC0"
+  },
+  "4-188293-A": {
+   "file": "4-188293-A-15.wav",
+   "title": "Water Drop",
+   "by": "willstepp",
+   "url": "http://www.freesound.org/people/willstepp/sounds/188293/",
+   "licence": "CC0"
+  },
+  "4-202749-A": {
+   "file": "4-202749-A-13.wav",
+   "title": "Soft, Chilled Crickets Field Recording",
+   "by": "rayjensen",
+   "url": "http://www.freesound.org/people/rayjensen/sounds/202749/",
+   "licence": "CC0"
+  },
+  "4-204618-A": {
+   "file": "4-204618-A-11.wav",
+   "title": "8am.wav",
+   "by": "jareilly",
+   "url": "http://www.freesound.org/people/jareilly/sounds/204618/",
+   "licence": "CC0"
+  },
+  "4-205526-A": {
+   "file": "4-205526-A-23.wav",
+   "title": "Breathing.mp3",
+   "by": "movethemoon",
+   "url": "http://www.freesound.org/people/movethemoon/sounds/205526/",
+   "licence": "CC0"
+  },
+  "4-205526-B": {
+   "file": "4-205526-B-23.wav",
+   "title": "Breathing.mp3",
+   "by": "movethemoon",
+   "url": "http://www.freesound.org/people/movethemoon/sounds/205526/",
+   "licence": "CC0"
+  },
+  "4-212604-B": {
+   "file": "4-212604-B-15.wav",
+   "title": "Water droplets",
+   "by": "l3ardoc",
+   "url": "http://www.freesound.org/people/l3ardoc/sounds/212604/",
+   "licence": "CC0"
+  },
+  "4-212604-C": {
+   "file": "4-212604-C-15.wav",
+   "title": "Water droplets",
+   "by": "l3ardoc",
+   "url": "http://www.freesound.org/people/l3ardoc/sounds/212604/",
+   "licence": "CC0"
+  },
+  "4-218304-A": {
+   "file": "4-218304-A-25.wav",
+   "title": "01-21 Footsteps, sneakers on gravel and leaves.wav",
+   "by": "MentalSanityOff",
+   "url": "http://www.freesound.org/people/MentalSanityOff/sounds/218304/",
+   "licence": "CC0"
+  },
+  "4-218304-B": {
+   "file": "4-218304-B-25.wav",
+   "title": "01-21 Footsteps, sneakers on gravel and leaves.wav",
+   "by": "MentalSanityOff",
+   "url": "http://www.freesound.org/people/MentalSanityOff/sounds/218304/",
+   "licence": "CC0"
+  },
+  "4-223127-A": {
+   "file": "4-223127-A-14.wav",
+   "title": "general birdsong.wav",
+   "by": "keweldog",
+   "url": "http://www.freesound.org/people/keweldog/sounds/223127/",
+   "licence": "CC0"
+  },
+  "4-251645-A": {
+   "file": "4-251645-A-49.wav",
+   "title": "Woodshop sawing planing.wav",
+   "by": "BitsyMcNics",
+   "url": "http://www.freesound.org/people/BitsyMcNics/sounds/251645/",
+   "licence": "CC0"
+  },
+  "5-117773-A": {
+   "file": "5-117773-A-16.wav",
+   "title": "roaring wind.aiff",
+   "by": "klangfabrik",
+   "url": "http://www.freesound.org/people/klangfabrik/sounds/117773/",
+   "licence": "CC0"
+  },
+  "5-189212-A": {
+   "file": "5-189212-A-12.wav",
+   "title": "Burning Fire",
+   "by": "Vurca",
+   "url": "http://www.freesound.org/people/Vurca/sounds/189212/",
+   "licence": "CC0"
+  },
+  "5-191497-A": {
+   "file": "5-191497-A-33.wav",
+   "title": "Creaking pier",
+   "by": "morosopher",
+   "url": "http://www.freesound.org/people/morosopher/sounds/191497/",
+   "licence": "CC0"
+  },
+  "5-205589-A": {
+   "file": "5-205589-A-17.wav",
+   "title": "WATER_INTO_GLASS_CLOSE_01.wav",
+   "by": "justingregoire",
+   "url": "http://www.freesound.org/people/justingregoire/sounds/205589/",
+   "licence": "CC0"
+  },
+  "5-208810-A": {
+   "file": "5-208810-A-11.wav",
+   "title": "sea waves atmo.wav",
+   "by": "monotraum",
+   "url": "http://www.freesound.org/people/monotraum/sounds/208810/",
+   "licence": "CC0"
+  },
+  "5-208810-B": {
+   "file": "5-208810-B-11.wav",
+   "title": "sea waves atmo.wav",
+   "by": "monotraum",
+   "url": "http://www.freesound.org/people/monotraum/sounds/208810/",
+   "licence": "CC0"
+  },
+  "5-214362-A": {
+   "file": "5-214362-A-17.wav",
+   "title": " pouring Water into a glass ",
+   "by": "edhutschek",
+   "url": "http://www.freesound.org/people/edhutschek/sounds/214362/",
+   "licence": "CC0"
+  },
+  "5-241846-A": {
+   "file": "5-241846-A-15.wav",
+   "title": "Splashing Water.wav",
+   "by": "rafael45",
+   "url": "http://www.freesound.org/people/rafael45/sounds/241846/",
+   "licence": "CC0"
+  },
+  "5-257349-A": {
+   "file": "5-257349-A-15.wav",
+   "title": "small water drops",
+   "by": "arseniiv",
+   "url": "http://www.freesound.org/people/arseniiv/sounds/257349/",
+   "licence": "CC0"
+  },
+  "5-263491-A": {
+   "file": "5-263491-A-25.wav",
+   "title": "footsteps crunchy ice.wav",
+   "by": "lwdickens",
+   "url": "http://www.freesound.org/people/lwdickens/sounds/263491/",
+   "licence": "CC0"
+  }
+ }
+}

@@ -1,0 +1,727 @@
+{
+ "note": "由 tools/audio/env2.py 与 score2.py 生成，不要手改。循环文件用 loopStart/loopEnd（避开 mp3 首尾填充）；files 是随机变体；vol 是建议音量；mix 是各处底噪配方",
+ "mix": {
+  "beach": {
+   "amb_river_near": 0.6,
+   "amb_river_mid": 0.6,
+   "amb_rapids_far": 0.4,
+   "amb_wind_gorge": 0.25,
+   "amb_birds": 0.35
+  },
+  "pier": {
+   "amb_river_near": 0.45,
+   "amb_river_mid": 0.6,
+   "amb_boat": 0.4,
+   "amb_rapids_far": 0.35,
+   "amb_birds": 0.25
+  },
+  "rock": {
+   "amb_river_near": 0.75,
+   "amb_river_mid": 0.6,
+   "amb_rapids_far": 0.4
+  },
+  "steps": {
+   "amb_river_near": 0.15,
+   "amb_river_mid": 0.45,
+   "amb_wind_gorge": 0.4,
+   "amb_pines": 0.25,
+   "amb_birds": 0.4
+  },
+  "tree": {
+   "amb_pines": 0.6,
+   "amb_wind_gorge": 0.25,
+   "amb_river_mid": 0.3,
+   "amb_birds": 0.45
+  },
+  "tree_none": {
+   "amb_wind_gorge": 0.5,
+   "amb_river_mid": 0.3,
+   "amb_birds": 0.3
+  },
+  "tea": {
+   "amb_fire": 0.35,
+   "amb_wind_cloth": 0.25,
+   "amb_river_mid": 0.3,
+   "amb_birds": 0.3
+  },
+  "gate": {
+   "amb_wind_gorge": 0.6,
+   "amb_wind_cloth": 0.5,
+   "amb_river_mid": 0.2,
+   "amb_rapids_far": 0.25,
+   "amb_birds": 0.2
+  },
+  "fog": {
+   "amb_fog": 0.8
+  },
+  "haul": {
+   "amb_haul": 0.75,
+   "amb_river_near": 0.4,
+   "amb_river_mid": 0.6,
+   "amb_rapids_near": 0.25,
+   "amb_wind_gorge": 0.3
+  },
+  "boat_calm": {
+   "amb_boat": 0.6,
+   "amb_oar": 0.6,
+   "amb_river_mid": 0.5,
+   "amb_gibbon": 0.4
+  },
+  "boat_rapids": {
+   "amb_rapids_near": 0.85,
+   "amb_river_mid": 0.6,
+   "amb_boat": 0.4,
+   "amb_gibbon": 0.55
+  },
+  "night": {
+   "amb_boat": 0.55,
+   "amb_river_mid": 0.4,
+   "amb_night": 0.45,
+   "amb_fire": 0.0
+  }
+ },
+ "items": [
+  {
+   "id": "amb_birds",
+   "file": "audio/v2/amb_birds.mp3",
+   "use": "黎明的鸟：近的在崖上灌木里，远的隔着江，叫声落进峡谷才慢慢散掉",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 49.25,
+   "dur": 49.0,
+   "vol": 0.45,
+   "lufs": -32.9
+  },
+  {
+   "id": "amb_boat",
+   "file": "audio/v2/amb_boat.mp3",
+   "use": "船上：船底兜着水，旧木头一阵一阵地响。坐在船里、夜泊时用",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 43.25,
+   "dur": 43.0,
+   "vol": 0.6,
+   "lufs": -27.9
+  },
+  {
+   "id": "amb_fire",
+   "file": "audio/v2/amb_fire.mp3",
+   "use": "火堆：江滩夜里的篝火，或茶棚的灶",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 37.25,
+   "dur": 37.0,
+   "vol": 0.55,
+   "lufs": -28.0
+  },
+  {
+   "id": "amb_fog",
+   "file": "audio/v2/amb_fog.mp3",
+   "use": "雾里：所有声音都退到棉絮后面。只剩低的，和偶尔一声不知道从哪儿来的木头响",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 43.25,
+   "dur": 43.0,
+   "vol": 0.7,
+   "lufs": -30.9
+  },
+  {
+   "id": "amb_gibbon",
+   "file": "audio/v2/amb_gibbon.mp3",
+   "use": "猿声：两岸各有一群。一只起头，对岸应，再有第三只跟上，回声还没散下一声又来。顺水一日的“啼不住”，随船移动声像",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 58.25,
+   "dur": 58.0,
+   "vol": 0.6,
+   "lufs": -30.0
+  },
+  {
+   "id": "amb_haul",
+   "file": "audio/v2/amb_haul.mp3",
+   "use": "拉纤：五个人。两秒一步，脚陷进卵石，缆绳绷紧，喘气。没有号子声，只有号子的拍子",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 32.25,
+   "dur": 32.0,
+   "vol": 0.75,
+   "lufs": -24.0
+  },
+  {
+   "id": "amb_night",
+   "file": "audio/v2/amb_night.mp3",
+   "use": "夜虫：近处两三只有名有姓，远处一片。夜泊用",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 53.25,
+   "dur": 53.0,
+   "vol": 0.45,
+   "lufs": -34.0
+  },
+  {
+   "id": "amb_oar",
+   "file": "audio/v2/amb_oar.mp3",
+   "use": "橹声循环：十二下，每下 2.7 秒，下下不同",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 32.65,
+   "dur": 32.4,
+   "vol": 0.7,
+   "lufs": -25.1
+  },
+  {
+   "id": "amb_peel_hold",
+   "file": "audio/v2/amb_peel_hold.mp3",
+   "use": "揭着不放：半空那张纸在颤。按住“揭”时循环",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 9.25,
+   "dur": 9.0,
+   "vol": 0.4,
+   "lufs": -34.1
+  },
+  {
+   "id": "amb_pines",
+   "file": "audio/v2/amb_pines.mp3",
+   "use": "松风：半山那棵树底下。不是沙沙响，是一片一片涌过来的“涛”",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 41.25,
+   "dur": 41.0,
+   "vol": 0.5,
+   "lufs": -28.9
+  },
+  {
+   "id": "amb_rapids_far",
+   "file": "audio/v2/amb_rapids_far.mp3",
+   "use": "远处的滩：峡口外面持续的低吼，被风推近推远。告诉玩家下游有东西等着",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 53.25,
+   "dur": 53.0,
+   "vol": 0.5,
+   "lufs": -30.0
+  },
+  {
+   "id": "amb_rapids_near",
+   "file": "audio/v2/amb_rapids_near.mp3",
+   "use": "船在滩里：白浪砸在船头和礁石上，宽频，压人。顺水一日、避礁时用；音量随船速走",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 37.25,
+   "dur": 37.0,
+   "vol": 0.8,
+   "lufs": -20.0
+  },
+  {
+   "id": "amb_river_mid",
+   "file": "audio/v2/amb_river_mid.mp3",
+   "use": "中流：低频的整条江，暗涌翻起来又沉下去。常开，几乎听不出，关掉才发现少了东西",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 47.25,
+   "dur": 47.0,
+   "vol": 0.6,
+   "lufs": -27.0
+  },
+  {
+   "id": "amb_river_near",
+   "file": "audio/v2/amb_river_near.mp3",
+   "use": "江边：水一下一下拍在石头上，退回石缝里。站在江滩、码头、水边大石时最近的一层",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 41.25,
+   "dur": 41.0,
+   "vol": 0.55,
+   "lufs": -26.9
+  },
+  {
+   "id": "amb_wind_cloth",
+   "file": "audio/v2/amb_wind_cloth.mp3",
+   "use": "风过衣：城头、船头站着时，衣摆和旧旗扑动",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 29.25,
+   "dur": 29.0,
+   "vol": 0.5,
+   "lufs": -28.0
+  },
+  {
+   "id": "amb_wind_gorge",
+   "file": "audio/v2/amb_wind_gorge.mp3",
+   "use": "峡风：贴着崖壁灌下来，低，偶尔擦出一点啸",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 47.25,
+   "dur": 47.0,
+   "vol": 0.5,
+   "lufs": -30.0
+  },
+  {
+   "id": "ir_far",
+   "file": "audio/v2/ir_far.mp3",
+   "use": "声源在对岸高处或城头：猿、喊话、鸟（wet 0.3–0.6）",
+   "loop": false,
+   "ir": true,
+   "dur": 4.2,
+   "vol": 1
+  },
+  {
+   "id": "ir_fog",
+   "file": "audio/v2/ir_fog.mp3",
+   "use": "雾里：把直达声低通到 1.2k 再过这个（wet 0.4–0.7）",
+   "loop": false,
+   "ir": true,
+   "dur": 1.6,
+   "vol": 1
+  },
+  {
+   "id": "ir_near",
+   "file": "audio/v2/ir_near.mp3",
+   "use": "江边、码头、船上：人声、凿石、橹声都过一点（wet 0.06–0.15）",
+   "loop": false,
+   "ir": true,
+   "dur": 3.6,
+   "vol": 1
+  },
+  {
+   "id": "mus_nishui",
+   "loop": true,
+   "dur": 64,
+   "stems": {
+    "base": "audio/v2/mus_nishui_base.mp3",
+    "drum": "audio/v2/mus_nishui_drum.mp3",
+    "qin": "audio/v2/mus_nishui_qin.mp3",
+    "xiao": "audio/v2/mus_nishui_xiao.mp3",
+    "rope": "audio/v2/mus_nishui_rope.mp3"
+   },
+   "vol": 0.8,
+   "lufs": -23,
+   "loopStart": 0.25,
+   "loopEnd": 64.25,
+   "use": "逆水三天。base 常开；drum 与 amb_haul 同拍（一步 2 秒）；玩家按住拉纤时淡入 rope，松手淡出；qin 从第二天起；xiao 只在第三天",
+   "beat": 2.0
+  },
+  {
+   "id": "mus_qing",
+   "loop": true,
+   "dur": 72,
+   "stems": {
+    "base": "audio/v2/mus_qing_base.mp3",
+    "now": "audio/v2/mus_qing_now.mp3",
+    "then": "audio/v2/mus_qing_then.mp3"
+   },
+   "vol": 0.8,
+   "lufs": -26,
+   "loopStart": 0.25,
+   "loopEnd": 72.25,
+   "use": "自由探索。base 常开；now 与 then 随“揭”的开合互相淡（等功率）；进雾只留 base"
+  },
+  {
+   "id": "mus_shunshui",
+   "loop": false,
+   "dur": 102.49,
+   "stems": {
+    "qin": "audio/v2/mus_shunshui_qin.mp3",
+    "zheng": "audio/v2/mus_shunshui_zheng.mp3",
+    "pad": "audio/v2/mus_shunshui_pad.mp3",
+    "ruan": "audio/v2/mus_shunshui_ruan.mp3",
+    "drum": "audio/v2/mus_shunshui_drum.mp3",
+    "lead": "audio/v2/mus_shunshui_lead.mp3",
+    "solo": "audio/v2/mus_shunshui_solo.mp3"
+   },
+   "vol": 0.8,
+   "lufs": -18,
+   "use": "顺水一日。同一条时间线，各层同时起播；撞礁时把 lead、drum 压 0.6 秒；最后 solo 单独留下。玩得慢就在 loops 里的段落上回绕（小节线处 0.12 秒交叉）",
+   "sections": [
+    {
+     "name": "推开",
+     "start": 0.0,
+     "bpm": 56,
+     "bars": 4
+    },
+    {
+     "name": "一",
+     "start": 8.571,
+     "bpm": 66,
+     "bars": 8
+    },
+    {
+     "name": "二",
+     "start": 23.117,
+     "bpm": 76,
+     "bars": 8
+    },
+    {
+     "name": "三",
+     "start": 35.748,
+     "bpm": 88,
+     "bars": 8
+    },
+    {
+     "name": "三又",
+     "start": 46.658,
+     "bpm": 92,
+     "bars": 8
+    },
+    {
+     "name": "四",
+     "start": 57.092,
+     "bpm": 102,
+     "bars": 8
+    },
+    {
+     "name": "四又",
+     "start": 66.504,
+     "bpm": 108,
+     "bars": 8
+    },
+    {
+     "name": "撤",
+     "start": 75.393,
+     "bpm": 112,
+     "bars": 8
+    },
+    {
+     "name": "一根弦",
+     "start": 81.822,
+     "bpm": 112,
+     "bars": 0
+    }
+   ],
+   "loops": [
+    "二",
+    "三",
+    "三又",
+    "四",
+    "四又"
+   ]
+  },
+  {
+   "id": "sfx_breath",
+   "files": [
+    "audio/v2/sfx_breath_1.mp3",
+    "audio/v2/sfx_breath_2.mp3",
+    "audio/v2/sfx_breath_3.mp3",
+    "audio/v2/sfx_breath_4.mp3",
+    "audio/v2/sfx_breath_5.mp3"
+   ],
+   "dur": [
+    0.63,
+    0.49,
+    0.34,
+    0.66,
+    0.5
+   ],
+   "use": "发力时的一口气，不是喊",
+   "loop": false,
+   "vol": 0.5
+  },
+  {
+   "id": "sfx_bury",
+   "files": [
+    "audio/v2/sfx_bury_1.mp3",
+    "audio/v2/sfx_bury_2.mp3"
+   ],
+   "dur": [
+    2.79,
+    2.85
+   ],
+   "use": "埋土：几捧土盖下去，掌根拍实两下",
+   "loop": false,
+   "vol": 0.65
+  },
+  {
+   "id": "sfx_chisel",
+   "files": [
+    "audio/v2/sfx_chisel_1.mp3",
+    "audio/v2/sfx_chisel_2.mp3",
+    "audio/v2/sfx_chisel_3.mp3",
+    "audio/v2/sfx_chisel_4.mp3",
+    "audio/v2/sfx_chisel_5.mp3",
+    "audio/v2/sfx_chisel_6.mp3"
+   ],
+   "dur": [
+    1.78,
+    2.29,
+    2.29,
+    2.29,
+    2.29,
+    1.78
+   ],
+   "use": "凿石一下：铁落在石上，碎屑掉下来，隔着江壁有一点回声",
+   "loop": false,
+   "vol": 0.65
+  },
+  {
+   "id": "sfx_creak",
+   "files": [
+    "audio/v2/sfx_creak_1.mp3",
+    "audio/v2/sfx_creak_2.mp3",
+    "audio/v2/sfx_creak_3.mp3",
+    "audio/v2/sfx_creak_4.mp3",
+    "audio/v2/sfx_creak_5.mp3",
+    "audio/v2/sfx_creak_6.mp3"
+   ],
+   "dur": [
+    1.08,
+    2.14,
+    0.44,
+    0.87,
+    1.39,
+    1.24
+   ],
+   "use": "旧木头吱呀：船身、栈桥、茶棚都能用",
+   "loop": false,
+   "vol": 0.5
+  },
+  {
+   "id": "sfx_dig",
+   "files": [
+    "audio/v2/sfx_dig_1.mp3",
+    "audio/v2/sfx_dig_2.mp3",
+    "audio/v2/sfx_dig_3.mp3",
+    "audio/v2/sfx_dig_4.mp3"
+   ],
+   "dur": [
+    1.02,
+    1.04,
+    0.96,
+    1.04
+   ],
+   "use": "挖一下土：锹头咬进去，土翻起来落下",
+   "loop": false,
+   "vol": 0.65
+  },
+  {
+   "id": "sfx_gibbon",
+   "files": [
+    "audio/v2/sfx_gibbon_1.mp3",
+    "audio/v2/sfx_gibbon_2.mp3",
+    "audio/v2/sfx_gibbon_3.mp3"
+   ],
+   "dur": [
+    21.45,
+    14.75,
+    17.95
+   ],
+   "use": "一只猿的长鸣（6–16 秒，带峡谷回声）",
+   "loop": false,
+   "vol": 0.6
+  },
+  {
+   "id": "sfx_gibbon_reply",
+   "files": [
+    "audio/v2/sfx_gibbon_reply_1.mp3",
+    "audio/v2/sfx_gibbon_reply_2.mp3",
+    "audio/v2/sfx_gibbon_reply_3.mp3"
+   ],
+   "dur": [
+    6.81,
+    6.75,
+    6.42
+   ],
+   "use": "对岸的应答（3–7 秒，带回声）",
+   "loop": false,
+   "vol": 0.55
+  },
+  {
+   "id": "sfx_jar",
+   "files": [
+    "audio/v2/sfx_jar_1.mp3",
+    "audio/v2/sfx_jar_2.mp3"
+   ],
+   "dur": [
+    1.5,
+    1.5
+   ],
+   "use": "酒坛：坛底落地，酒在里面晃",
+   "loop": false,
+   "vol": 0.6
+  },
+  {
+   "id": "sfx_oar",
+   "files": [
+    "audio/v2/sfx_oar_1.mp3",
+    "audio/v2/sfx_oar_2.mp3",
+    "audio/v2/sfx_oar_3.mp3",
+    "audio/v2/sfx_oar_4.mp3"
+   ],
+   "dur": [
+    2.57,
+    2.62,
+    2.62,
+    2.7
+   ],
+   "use": "摇橹一下（吱—哗，吱—哗），2.7 秒一拍",
+   "loop": false,
+   "vol": 0.7
+  },
+  {
+   "id": "sfx_paper_unfold",
+   "files": [
+    "audio/v2/sfx_paper_unfold_1.mp3",
+    "audio/v2/sfx_paper_unfold_2.mp3",
+    "audio/v2/sfx_paper_unfold_3.mp3",
+    "audio/v2/sfx_paper_unfold_4.mp3"
+   ],
+   "dur": [
+    1.34,
+    1.67,
+    1.91,
+    1.21
+   ],
+   "use": "拆开旧纸、展开赦书：脆，折痕一道一道地开",
+   "loop": false,
+   "vol": 0.6
+  },
+  {
+   "id": "sfx_peel",
+   "files": [
+    "audio/v2/sfx_peel_1.mp3",
+    "audio/v2/sfx_peel_2.mp3",
+    "audio/v2/sfx_peel_3.mp3",
+    "audio/v2/sfx_peel_4.mp3",
+    "audio/v2/sfx_peel_5.mp3"
+   ],
+   "dur": [
+    0.79,
+    0.93,
+    1.05,
+    1.17,
+    1.27
+   ],
+   "use": "揭：把上面那层纸从浆糊上揭起来。起头黏一下，然后纤维成片地断，最后离开时空了一下。0.7–1.2 秒",
+   "loop": false,
+   "vol": 0.75
+  },
+  {
+   "id": "sfx_peel_back",
+   "files": [
+    "audio/v2/sfx_peel_back_1.mp3",
+    "audio/v2/sfx_peel_back_2.mp3",
+    "audio/v2/sfx_peel_back_3.mp3",
+    "audio/v2/sfx_peel_back_4.mp3"
+   ],
+   "dur": [
+    0.6,
+    0.7,
+    0.8,
+    0.9
+   ],
+   "use": "落回：松手，纸盖回去。先是风，再一片一片贴实，最后掌根压一下。0.6–0.9 秒",
+   "loop": false,
+   "vol": 0.65
+  },
+  {
+   "id": "sfx_plant",
+   "files": [
+    "audio/v2/sfx_plant.mp3"
+   ],
+   "dur": [
+    5.87
+   ],
+   "use": "种树：放苗、培土、踩实、浇一瓢水，叶子抖一下",
+   "loop": false,
+   "vol": 0.65
+  },
+  {
+   "id": "sfx_pour",
+   "files": [
+    "audio/v2/sfx_pour_1.mp3",
+    "audio/v2/sfx_pour_2.mp3",
+    "audio/v2/sfx_pour_3.mp3"
+   ],
+   "dur": [
+    4.03,
+    3.15,
+    2.94
+   ],
+   "use": "倒酒进粗陶碗",
+   "loop": false,
+   "vol": 0.6
+  },
+  {
+   "id": "sfx_rock_scrape",
+   "files": [
+    "audio/v2/sfx_rock_scrape_1.mp3",
+    "audio/v2/sfx_rock_scrape_2.mp3",
+    "audio/v2/sfx_rock_scrape_3.mp3"
+   ],
+   "dur": [
+    1.8,
+    2.2,
+    1.5
+   ],
+   "use": "船底擦过礁石：木头闷响，一路刮过去",
+   "loop": false,
+   "vol": 0.8
+  },
+  {
+   "id": "sfx_rope",
+   "files": [
+    "audio/v2/sfx_rope_1.mp3",
+    "audio/v2/sfx_rope_2.mp3",
+    "audio/v2/sfx_rope_3.mp3"
+   ],
+   "dur": [
+    1.63,
+    1.63,
+    1.63
+   ],
+   "use": "纤绳绷紧，1.6 秒",
+   "loop": false,
+   "vol": 0.6
+  },
+  {
+   "id": "sfx_splash",
+   "files": [
+    "audio/v2/sfx_splash_1.mp3",
+    "audio/v2/sfx_splash_2.mp3",
+    "audio/v2/sfx_splash_3.mp3"
+   ],
+   "dur": [
+    1.9,
+    1.9,
+    2.1
+   ],
+   "use": "浪头打上船帮",
+   "loop": false,
+   "vol": 0.7
+  },
+  {
+   "id": "sfx_step_pebble",
+   "files": [
+    "audio/v2/sfx_step_pebble_1.mp3",
+    "audio/v2/sfx_step_pebble_2.mp3",
+    "audio/v2/sfx_step_pebble_3.mp3",
+    "audio/v2/sfx_step_pebble_4.mp3",
+    "audio/v2/sfx_step_pebble_5.mp3",
+    "audio/v2/sfx_step_pebble_6.mp3"
+   ],
+   "dur": [
+    0.47,
+    0.51,
+    0.71,
+    0.69,
+    0.68,
+    0.74
+   ],
+   "use": "脚踩卵石（重）",
+   "loop": false,
+   "vol": 0.6
+  },
+  {
+   "id": "sfx_unseal",
+   "files": [
+    "audio/v2/sfx_unseal.mp3"
+   ],
+   "dur": [
+    2.4
+   ],
+   "use": "撬开三十四年的泥封：干泥裂开，布塞子拔出来，“啵”一声",
+   "loop": false,
+   "vol": 0.6
+  }
+ ]
+}

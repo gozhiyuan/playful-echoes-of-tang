@@ -369,9 +369,14 @@ def build(id):
 def irs():
     for k,use in(('near','江边、码头、船上：人声、凿石、橹声都过一点（wet 0.06–0.15）'),('far','声源在对岸高处或城头：猿、喊话、鸟（wet 0.3–0.6）'),('fog','雾里：把直达声低通到 1.2k 再过这个（wet 0.4–0.7）')):
         h=gorge(k);h=h/abs(h).max()*.8;h=h[:N({'near':3.6,'far':4.2,'fog':1.6}[k])];h=fade(h,0,.3);save(h,f'ir_{k}','112k');json.dump(dict(id=f'ir_{k}',file=f'audio/v2/ir_{k}.mp3',use=use,loop=False,ir=True,dur=round(len(h)/SR,2),vol=1),open(f'{OUT}/meta2/ir_{k}.json','w'),ensure_ascii=False)
+# 各处的底噪配方（id: 音量）。层与层长短互质，叠起来几分钟内不重样；两处之间 1.2 秒等功率过渡
+MIX=dict(beach=dict(amb_river_near=.6,amb_river_mid=.6,amb_rapids_far=.4,amb_wind_gorge=.25,amb_birds=.35),pier=dict(amb_river_near=.45,amb_river_mid=.6,amb_boat=.4,amb_rapids_far=.35,amb_birds=.25),rock=dict(amb_river_near=.75,amb_river_mid=.6,amb_rapids_far=.4),
+ steps=dict(amb_river_near=.15,amb_river_mid=.45,amb_wind_gorge=.4,amb_pines=.25,amb_birds=.4),tree=dict(amb_pines=.6,amb_wind_gorge=.25,amb_river_mid=.3,amb_birds=.45),tree_none=dict(amb_wind_gorge=.5,amb_river_mid=.3,amb_birds=.3),tea=dict(amb_fire=.35,amb_wind_cloth=.25,amb_river_mid=.3,amb_birds=.3),
+ gate=dict(amb_wind_gorge=.6,amb_wind_cloth=.5,amb_river_mid=.2,amb_rapids_far=.25,amb_birds=.2),fog=dict(amb_fog=.8),haul=dict(amb_haul=.75,amb_river_near=.4,amb_river_mid=.6,amb_rapids_near=.25,amb_wind_gorge=.3),
+ boat_calm=dict(amb_boat=.6,amb_oar=.6,amb_river_mid=.5,amb_gibbon=.4),boat_rapids=dict(amb_rapids_near=.85,amb_river_mid=.6,amb_boat=.4,amb_gibbon=.55),night=dict(amb_boat=.55,amb_river_mid=.4,amb_night=.45,amb_fire=.0))
 def manifest():
     L=[json.load(open(f)) for f in sorted(glob.glob(f'{OUT}/meta2/*.json'))];L=[x for x in L if all(os.path.exists(f'{PUB[:-5]}{y}') for y in x.get('files') or x.get('stems_files') or [x['file']])]
-    for x in L:x.pop('stems_files',None);o=dict(note='由 tools/audio/env2.py 与 score2.py 生成，不要手改。循环文件用 loopStart/loopEnd（避开 mp3 首尾填充）；files 是随机变体；vol 是建议音量',items=L)
+    for x in L:x.pop('stems_files',None);o=dict(note='由 tools/audio/env2.py 与 score2.py 生成，不要手改。循环文件用 loopStart/loopEnd（避开 mp3 首尾填充）；files 是随机变体；vol 是建议音量；mix 是各处底噪配方',mix=MIX,items=L)
     json.dump(o,open(f'{V2}/manifest.json','w'),ensure_ascii=False,indent=1);print('manifest',len(L),'项')
 def fetch():
     J=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/cc0_sources.json'));os.makedirs(f'{CC0}/esc',exist_ok=True)
