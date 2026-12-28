@@ -1,15 +1,16 @@
 // 外传 · 白雪歌送武判官归京（岑参）。轮台、判官、马料账、入京使都有出处；谁送的平安、拐角后头有什么，是本作的演绎。
 import story from './story.story?raw';
 import { addArt } from '../../../../ui/cardart.js';
-import { onFlags } from '../_kit.js';
+import { onFlags, polyline } from '../_kit.js';
 const M = { cen: 'liuzongyuan', wu: 'cenxun', chen: 'woodcutter', gen: 'chaoheng', bing: 'soldier_tang', cook: 'villager_m', pipa: 'huji', horse: 'horse' };   // 都是借来的模型，换人只改这里
 async function setup(w, g) {
   const S = w.bx, api = (w.api ||= {}); S.models = M; let snow = -1, look = 0, first = true;
-  const { crowd } = await import('../../../../engine/crowd.js'), P = (d, r) => [-14 + Math.sin(d * Math.PI / 180) * r, 12 + Math.cos(d * Math.PI / 180) * r], sit = (d, r, act, type = 'guard') => { const [x, z] = P(d, r); return [x, z, d + 180, true, { type, act, y: S.hall.y0 + .09, fix: true }]; };
+  const { LAY } = await import('./scene.js'), { crowd } = await import('../../../../engine/crowd.js'), P = (d, r) => [-14 + Math.sin(d * Math.PI / 180) * r, 12 + Math.cos(d * Math.PI / 180) * r], sit = (d, r, act, type = 'guard') => { const [x, z] = P(d, r); return [x, z, d + 180, true, { type, act, y: S.hall.y0 + .09, fix: true }]; };
   const feast = crowd(w, { seed: 5, lanterns: 0, stand: [sit(190, 6, 'drink'), sit(218, 6.2, 'chat', 'gent'), sit(286, 6.2, 'clap'), sit(322, 6.2, 'drink', 'hu'), sit(342, 5, 'cheer'), sit(20, 5.6, 'clap', 'hu'), sit(138, 5.4, 'chat', 'hu'), sit(162, 5.6, 'clap', 'elder')] });
   const sleep = crowd(w, { seed: 8, lanterns: 0, stand: [sit(195, 5.6, 'sleepy'), sit(212, 5.9, 'sleepy'), sit(228, 5.6, 'sleepy', 'elder'), sit(284, 6, 'sleepy', 'hu'), sit(330, 5.7, 'sleepy'), sit(346, 6, 'sleepy', 'gent'), sit(12, 5.7, 'sleepy'), sit(150, 5.8, 'sleepy', 'hu')] });
   api.front = () => new Promise((r) => { const u = S.grass.uFront, t0 = performance.now(); S.grass.uGale.value = 1; if (g.fast) { u.value = 60; S.grass.uGale.value = .5; r(); return; } g.audio.sfx('wind', .8); const f = () => { const t = (performance.now() - t0) / 1000; u.value = -78 + t * 12; if (t > 7.5) { u.value = 60; S.grass.uGale.value = .5; g.ticks.delete(f); r(); } }; g.ticks.add(f); });
   api.mise = (G) => G.sync(true);   // 剧情中途换场：把人按 flag 重新摆好
+  api.mayin = () => { const at = polyline(LAY.road); let e = 1; for (let s = 48; s < 80; s += .8) { const q = at(s); e = -e; for (const [l, a] of [[.16 * e, 0], [-.14 * e, .34]]) S.prints.add(q.x + Math.cos(q.yaw) * l + Math.sin(q.yaw) * a, q.z - Math.sin(q.yaw) * l + Math.cos(q.yaw) * a, q.yaw, 0, { hold: 1 }); } };   // 念到末句，雪上要有那行印子
   api.bloom = (G, k) => { S.bloomTo = +k; if (g.fast) S.bloom = +k; };
   onFlags(w, g, (f) => {
     const k = +(f.bx_snow || 0); if (k !== snow) { S.setSnow(k); snow = k; S.prints.clear(); } S.freeze = f.bx_dawn ? 1 : 0; if (f.bx_wind && S.grass.uFront.value < -500) { S.grass.uFront.value = 60; S.grass.uGale.value = .5; } if (f.bx_dawn) S.grass.uGale.value = f.bx_white ? 1 : .12;

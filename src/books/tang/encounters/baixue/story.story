@@ -15,6 +15,8 @@
 @cam chen mid
 : 风过去，草矮了一截，露出一个人，抱着一捆草，牵着一匹马。
 @goto chen field_b speed=1.8
+@face chen me
+@face me chen
 @cam chen~me mid
 陈金: 你也来割草？
 我: 我路过。
@@ -103,17 +105,19 @@
 岑参: 武判官明天归京。沿路换马，全凭这张牒。
 岑参: 我写，你呵。墨一硬，就写不下去了。
 @mode x_he
-@cam cen mid
+@cam ink near
 岑参|smile: 成了。就是这儿不好看。
 : 名字的地方，冻着一个墨疙瘩。上头还有半个字，涂掉了。
 > 涂掉的半个字，是个“山”。
 ? 您刚才要写“岑”
   @set bx_shan true
+  @cam cen near
   : 他拿袖子把那儿盖住了。
   岑参: 手顺。自己的名字，写惯了。
   @wait 1000
   > 归京的牒。他写着写着，写成了自己。
 ? （装作没看见）
+  @cam cen near
   : 他看见我看见了。
   岑参: 天冷。手不听话。
 岑参: 我头一回来安西，路上碰见个回京的使者。没有纸，没有笔。
@@ -147,7 +151,7 @@
 将军: 一只狐狸，能有多大。
 火长: 往里挤挤。再挤挤。这是谁的脚？
 : 没有人承认。
-@cam wu~me mid
+@cam wu near
 : 武判官没睡，在收行李。衣裳一件一件叠好，叠好了，又打开。
 武判官: 睡不着？
 我: 冷。
@@ -180,6 +184,7 @@
 @pose player idle
 @warp me hall_me
 @wait 700
+@cam me mid
 @fade clear 2200
 : 我是被静醒的。
 > 风没有了。鼾声也没有了。像有人把声音都收走了。
@@ -192,7 +197,7 @@
 @cam elm wide
 @api bloom 1 &
 @wait 2600
-: 院里这几棵榆树，昨天还光着。
+: 院里这几棵榆树，昨天还挂着黄叶子。
 > 我先以为是雪。看久了，就不是了。
 @wait 1200
 : 一朵一朵，从近处开到远处，翻过城墙，还在开。
@@ -217,12 +222,14 @@
 @fade paper 600
 @warp me elm_b
 @show wu elm
+@pose wu idle
 @fade clear 900
 @cam wu mid
 : 他披着被子出来，一只脚穿着靴子。
 武判官: 谁家的……
 : 他没说完，往前走。走得很快，像在走一条走熟了的路。
 @goto wu elm_b speed=2.2
+@cam wu mid
 @act wu reach 2
 : 走到树底下，伸手去摸。
 @wait 900
@@ -240,6 +247,7 @@
 @fade paper 600
 @warp me elm_b
 @show cen elm
+@pose cen idle
 @fade clear 900
 @cam cen mid
 : 他出来，看了一眼，就开始在身上摸。袖子，怀里，腰带。
@@ -268,6 +276,7 @@
 @wait 2600
 : 帐子后头，有人咳了一声。
 @show cen elm_b
+@pose cen idle
 @cam cen mid
 : 岑参站在那儿。雪没到脚面，来的脚印已经填平了。
 我: 您什么时候来的？
@@ -310,7 +319,7 @@
 @cam free
 
 ## bx_flag
-@cam yuan_out mid
+@cam yuan wide
 : 辕门口的红旗冻住了。我弹了一下，当的一声。
 : 它硬邦邦地伸着，指着中军帐。
 > 风已经走了。旗还记得它往哪儿去。
@@ -407,6 +416,7 @@
 -> bx_wu
 
 ## bx_wu
+@face me wu
 @cam wu~me mid
 : 马槽边上有个影子，抱着马脖子。
 我: 武判官？
@@ -478,7 +488,7 @@
   : 我从怀里掏出葫芦。墨是活的，还带着肚子的热气。
   岑参: 有纸，有笔，有墨。这回齐全了。
   @act cen write 3
-  : 他把纸铺在马鞍上，提起笔，站了很久。
+  : 他把纸按在城门上，提起笔，站了很久。
   : 写完，折好，塞给武判官。
   > 我看见了。还是那两个字。平安。
 @else
@@ -488,7 +498,7 @@
   岑参|laugh: 又没有纸笔了！
   岑参: 那还是老样子。到了京里，替我报个平安。
 @end
-@cam wu~cen mid
+@cam cen~wu mid
 @if flag.bx_say=='self'
   @if flag.bx_knew
     武判官: 你早知道了。
@@ -595,7 +605,7 @@
   岑参: 他要是问，就说是墨冻了。
 @end
 @cam cen near
-: 他把纸按在城门上，借着雪光，把最后两句补上。
+: 他又把纸按在城门上，借着雪光，把最后两句补上。
 @act cen write 3
 岑参: “山回路转不见君，雪上空留马行处。”
 @if flag.bx_told
@@ -647,6 +657,7 @@
 @api bloom 0
 @cam road_b wide
 : 轮台东门送君去，去时雪满天山路。
+@api mayin
 @cam bend wide
 @wait 700
 : 山回路转不见君，雪上空留马行处。
