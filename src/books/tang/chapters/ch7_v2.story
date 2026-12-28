@@ -210,6 +210,7 @@
 : 外头有脚步声，踩雪踩得很深。
 李白: 去看看。背着重东西呢。
 @look libai none
+@peel on
 @cam free
 
 // ───────── 三、背书箱的人 ─────────
@@ -1060,6 +1061,7 @@
 
 ## ch7_dusk
 @set c7_night
+@peel off
 @time night
 @era 762
 @warp player bedside
@@ -1674,6 +1676,7 @@
 : 天亮了。雪地上多了一行脚印，从屋里到江边，是小满的。她在洗砚。
 : 伯禽站在灶前。药煎好了，他端着，没有地方端去。
 : 李阳冰坐在案前写字，写了很久，没有抬头。
+@peel on
 @cam free
 
 ## ch7_preface
@@ -1732,6 +1735,7 @@
 @cam free
 
 ## ch7_final
+@peel off
 @goto me wash_b
 @image canmo
 @cam xiaoman near
@@ -1770,6 +1774,7 @@
   -> ch7_return
 ? 再站一会儿。
   : 她没有催。江水从她脚边过去，带着一点墨色。
+  @peel on
   @cam free
 
 ## ch7_stay

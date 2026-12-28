@@ -45,7 +45,7 @@ export default {
   onEra: [{ era: 743, if: 'flag.c2_free && !flag.c2_seen', node: 'ch2_see' }],
   goals: [
     { if: '!flag.c2_lesson', text: '去看看那个卖灯的小姑娘', at: 'stall', actor: 'xiaoman' },
-    { if: 'hour>3 && !flag.c2_drank', text: '李白还没出宫。先逛逛，想去哪条街都行', at: 'hz', actor: 'hezhizhang' },
+    { if: 'hour>3 && !flag.c2_duel && !flag.c2_drank', text: '李白还没出宫。先逛逛，想去哪条街都行', at: 'hz', actor: 'hezhizhang' },
     { if: 'hour>2 && !flag.dufu_early && !flag.c2_drank', text: '李白还没出宫。榜墙底下站着个人', at: 'dufu', actor: 'dufu' },
     { if: 'hour>2 && !flag.c2_drank', text: '李白还没出宫。去他院子里等等，也行', at: 'garden' },
     { if: 'hour>0 && !flag.c2_drank', text: '李白回来了，在东头院子。时辰还有，不急也行', at: 'gd_lb', actor: 'libai' },

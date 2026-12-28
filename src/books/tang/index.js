@@ -24,7 +24,7 @@ export default {
   /** 剧本写着去下一章；中间若插了新章，先去那儿 */
   detour: (from, to) => LIST.find((c) => c.id === from + 'b' && to !== c.id && LIST.findIndex((x) => x.id === to) > LIST.indexOf(c))?.id || to,
   id: 'tang', title: '梦回大唐', en: 'Echoes of Tang', cast: all('cast', cast), models: all('models', models), achievements: [...achievements, ...LIST.flatMap((c) => c.add?.achievements || [])], cards: all('cards', cards), poems: all('poems', poems), ask: all('ask', ask), endings, codex: all('codex', { ...ca, ...cb, ...cc, ...cd, ...cp }), items: all('items', { ...ia, ...ib, ...ic }), props: all('props', props), trials: all('trials', trials), places, films, pages, scrolls: strip(import.meta.glob('./scrolls/*.js')), memos, roads, askpoem: all('askpoem', v2('askpoem')), compose: all('compose', {}), letter: (who, st, ch) => { for (const f of letters) { const t = f(who, st, ch); if (t) return t; } return ''; }, tick, encounters: packs, chapters: CH, story, stories: () => Promise.all(CH.map(story)), storiesReady: () => CH.every((c) => c.story),
-  cinema: { c0_open: { title: '入画' }, ...Object.fromEntries(Object.entries(poems).map(([k, p]) => [k, { title: p.title, poem: k }])), ...all('cinema', {}) },
+  cinema: { c0_open: { title: '入画' }, ...Object.fromEntries(Object.entries(poems).map(([k, p]) => [p.cine || k, { title: p.title, poem: k }])), ...all('cinema', {}) },
   cinemaModules: { ...strip(import.meta.glob('./cinema/*.js')), ...all('films', {}) }, scenes: { ...strip(import.meta.glob('./scenes/*.js')), ...all('scenes', {}) }, modes: { ...strip(import.meta.glob(['./modes/*.js', '!./modes/*_barks.js', '!./modes/_*.js'])), ...all('modes', {}) },
   facts: () => import('./facts.js'),
   titlePaint: { art: 'title/home' },

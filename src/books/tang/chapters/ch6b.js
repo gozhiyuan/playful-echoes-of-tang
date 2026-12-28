@@ -33,11 +33,11 @@ export default {
   goals: [
     { if: A, text: '陪他坐到天亮', at: 'inn_me', actor: 'dufu' },
     { if: '!flag.w8_asked', text: '树底下有个人在淋雨', at: 'tree', actor: 'dufu' },
-    { if: '!flag.w8_in', text: '去敲那扇门。也可以先揭开看看二十年前', at: 'door' },
-    { if: '!flag.w8_hall', text: '进屋，见见卫八一家', at: 't_me', actor: 'weiba' },
-    { if: '!flag.w8_cut', text: '去菜地剪韭菜，阿韭掌灯', at: 'bed_me', actor: 'ajiu' },
-    { if: `!${M} && hour>0`, text: '还有几个时辰天亮。谁都不想睡，随便坐坐', at: 't_me', actor: 'weiba' },
-    { if: `!${M}`, text: '天要亮了，去跟卫八说一声', at: 't_me', actor: 'weiba' },
+    { if: '!flag.w8_in', text: '去敲那扇门。也可以先揭开看看二十年前', at: 'door', era: 759 },
+    { if: '!flag.w8_hall', text: '进屋，见见卫八一家', at: 't_me', actor: 'weiba', era: 759 },
+    { if: '!flag.w8_cut', text: '去菜地剪韭菜，阿韭掌灯', at: 'bed_me', actor: 'ajiu', era: 759 },
+    { if: `!${M} && hour>0`, text: '还有几个时辰天亮。谁都不想睡，随便坐坐', at: 't_me', actor: 'weiba', era: 759 },
+    { if: `!${M}`, text: '天要亮了，去跟卫八说一声', at: 't_me', actor: 'weiba', era: 759 },
   ],
   sides: [
     { id: 's_drink', title: '十杯', if: `${N} && !${M}`, done: 'flag.w8_drink', text: '卫八和杜甫在算，那顿饭到底是谁欠谁。', at: 't_me' },

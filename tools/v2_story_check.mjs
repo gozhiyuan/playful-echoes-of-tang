@@ -32,7 +32,7 @@ for (const id of ids) {
   for (const c of needs.cg || []) if (!cgs.has(c)) err(id, '登记了没用的插画', c); if (cgs.size > 9) err(id, '插画超过 9 张', cgs.size); const doc = path.join(ROOT, `docs/V2/CG_${id}.md`); if (fs.existsSync(doc)) { const t = fs.readFileSync(doc, 'utf8'); for (const c of cgs) if (!t.includes(`**${c}**`)) err(id, '插画没有描述', c); }
   for (const [k, m] of Object.entries(memos)) if (k.startsWith(def.id.replace('ch', 'c') + '_') && !new RegExp('@memo\\s+\\S+\\s+' + k + '\\b').test(src)) err(id, 'memo 没有人触发', k, m.who); for (const [k, r] of Object.entries(roads)) if (r.ch === id && !new RegExp('@road\\s+' + k + '\\b').test(src)) err(id, 'road 没有人触发', k);
   for (const l of [...(def.lines?.haul || []), ...(def.lines?.rapids || [])]) { if (len(l.t) > 45) err(id, '玩法台词过长', l.t); cond(l.if, 'lines'); }
-  if (!new RegExp('@chapter\\s+ch\\d').test(src)) err(id, '没有转章'); console.log(`${id}：${Object.keys(N).length} 节点，${lines} 句，${chars} 字，${choices} 处选择，${cgs.size} 张插画`);
+  if (!/@(chapter\s+ch\d|ending\s+\w)/.test(src)) err(id, '没有转章'); console.log(`${id}：${Object.keys(N).length} 节点，${lines} 句，${chars} 字，${choices} 处选择，${cgs.size} 张插画`);
 }
 // 记忆与路
 for (const [k, m] of Object.entries(memos)) { for (const f of ['who', 'short', 'line', ...(WRITERS.includes(m.who) ? ['letter'] : [])]) if (!m[f]) err('memo', k, '缺', f); if (!cast[m.who]) err('memo', k, '人?', m.who); if (len(m.line) > 45) err('memo', k, 'line 太长'); } for (const [k, r] of Object.entries(roads)) { if (!r.ch || !r.text || !r.hint) err('road', k, '缺字段'); if (len(r.text) > 45 || len(r.hint) > 45) err('road', k, '太长'); }

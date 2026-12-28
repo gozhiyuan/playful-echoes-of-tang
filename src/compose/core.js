@@ -92,7 +92,7 @@ export class Poem {
   /** 第 i 句那个字可以换成哪些：带上音韵说明 */
   options(i) {
     const L = this.lines[i], k = this.kernel, rest = this.texts().filter((_, j) => j !== i).join(''), marks = this.occ.marks;
-    return L.opts.filter((o) => (o.c === [...L.text][L.at] || (!rest.includes(o.c) || REPEAT_OK[o.c]) && !(marks[o.c] && !this.images.includes(marks[o.c])))).map((o) => { const t = [...this.text(i)].map((c, j) => j === L.at ? o.c : c).join(''), m = metre(t, k.qi, i), r = i === 2 ? 'in' : rhyme([...t].at(-1), k.yun); return { ...o, text: t, off: r === 'out' ? '出韵' : r === 'near' ? '借邻韵' : m.bad.length ? '拗' : '', on: o.c === this.char(i) }; });
+    return L.opts.filter((o) => (o.c === [...L.text][L.at] || ([...rest].filter((x) => x === o.c).length < (REPEAT_OK[o.c] || 1)) && !(marks[o.c] && !this.images.includes(marks[o.c])))).map((o) => { const t = [...this.text(i)].map((c, j) => j === L.at ? o.c : c).join(''), m = metre(t, k.qi, i), r = i === 2 ? 'in' : rhyme([...t].at(-1), k.yun); return { ...o, text: t, off: r === 'out' ? '出韵' : r === 'near' ? '借邻韵' : m.bad.length ? '拗' : '', on: o.c === this.char(i) }; });
   }
   swap(i, c) { const L = this.lines[i]; this.swaps[i] = c === [...L.text][L.at] ? null : c; }
   /** 画面参数：意象的底色 + 这一句那个字 */

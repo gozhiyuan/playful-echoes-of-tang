@@ -718,7 +718,7 @@
   : 这一句，谁替他答都不对。
 李白: 我把鹿放在青崖上。要走的时候，骑上就走，要回来，骑上就回来。
 伯禽: 鹿是几月？
-@image bailu
+@image tm_bailu
 : 没有人笑。李白也没有答出来。
 @pose libai idle
 @cam libai near

@@ -35,6 +35,7 @@ export default {
     { if: '!flag.m_flew', text: '月亮出来了，回梦里找李白', at: 'lake_b', actor: 'libai', era: 1 },
     { if: '!flag.m_stair', text: '云梯断了。院子里也有一架梯子', at: 'ladder', era: 746 },
     { if: '!flag.m_sun', text: '上山', at: 'stair', era: 1 },
+    { if: 'flag.tm_beardone && !flag.m_beast', text: '熊认出来了。还有一条“龙”，在灶上', at: 'stove', era: 746 },
     { if: '!flag.m_beast', text: '梦里有熊，有龙。去院子里看看是谁', at: 'pile', era: 746 },
     { if: '!flag.m_gate', text: '石门不开。院门外好像有人在敲', at: 'ygate', era: 746 },
     { if: '!flag.tm_woke', text: '石门开了', at: 'gate_b', actor: 'libai', era: 1 },
@@ -50,7 +51,7 @@ export default {
       shifei: { name: '石扉', cat: 'shan', mood: 'qi', ch: 4, hidden: false, desc: '雷声每回敲三下。门闩比那孩子的胳膊还粗。' },
       nichang: { name: '霓衣', cat: 'tian', mood: 'qi', ch: 4, hidden: false, desc: '穿彩虹的那些人，凑近了看，都是他认识的。' },
       zhenxi: { name: '枕席', cat: 'ren', mood: 'jing', ch: 4, hidden: false, desc: '他往前一抓，抓住了一把席子。' },
-      bailu: { name: '白鹿', cat: 'shan', mood: 'qing', ch: 4, hidden: false, desc: '养在青崖上，要走要回都骑它。孩子问，鹿是几月。' },
+      tm_bailu: { name: '青崖鹿', cat: 'shan', mood: 'qing', ch: 4, hidden: false, desc: '养在青崖上，要走要回都骑它。孩子问，鹿是几月。' },
       taomiao: { name: '桃苗', cat: 'mu', mood: 'qing', ch: 4, hidden: false, desc: '种在楼东头，推窗就看得见。种下那天，到他肚脐眼。' },
     },
     cast: {

@@ -9,7 +9,10 @@
   "build:artifact": "vite build --mode artifact",
     "build:demo": "vite build --mode demo",
   "serve": "node tools/serve_cf.mjs dist 8788",
-  "audit": "node tools/audit_build.mjs dist"
+  "audit": "node tools/audit_build.mjs dist",
+  "test": "node tools/test/run.mjs",
+  "test:compose": "node tools/compose_check.mjs 2",
+  "coverage": "node tools/test/coverage.mjs"
  },
  "keywords": [],
  "author": "",

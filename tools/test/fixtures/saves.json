@@ -1,0 +1,953 @@
+{
+ "说明": "真存档的样子，冻结在这里：不要为了让测试通过去改它。v1_fields 是 2026 年 V1（main 分支 newState）的全部字段。",
+ "v1_fields": {
+  "v": 1,
+  "player": {
+   "name": "",
+   "body": "m"
+  },
+  "heart": {
+   "hao": 1,
+   "qing": 1,
+   "jing": 1,
+   "qi": 1
+  },
+  "bond": {
+   "libai": 0,
+   "dufu": 0,
+   "wangwei": 0,
+   "xiaoman": 0
+  },
+  "flags": {},
+  "images": [],
+  "poems": [],
+  "codex": [],
+  "items": {},
+  "cines": [],
+  "endings": [],
+  "myPoems": [],
+  "log": [],
+  "chapter": null,
+  "scene": null,
+  "at": null,
+  "playtime": 0,
+  "met": [],
+  "cats": 0,
+  "combos": [],
+  "env": {
+   "time": "day",
+   "weather": "none",
+   "music": "none",
+   "paint": 1,
+   "fills": {},
+   "persist": null
+  }
+ },
+ "saves": {
+  "V1 序章中途": {
+   "v": 1,
+   "player": {
+    "name": "林晚",
+    "body": "f"
+   },
+   "heart": {
+    "hao": 3,
+    "qing": 2,
+    "jing": 2,
+    "qi": 4
+   },
+   "bond": {
+    "libai": 35,
+    "dufu": 10,
+    "wangwei": 5,
+    "xiaoman": 20
+   },
+   "flags": {
+    "met_libai": true,
+    "xiaoman_word": "月",
+    "_st_ch0": true,
+    "c0_signed": true
+   },
+   "images": [
+    "gudeng"
+   ],
+   "poems": [
+    "c1_lushan"
+   ],
+   "codex": [
+    "a_mingzhi"
+   ],
+   "items": {
+    "jade": 1
+   },
+   "cines": [],
+   "endings": [],
+   "myPoems": [],
+   "log": [
+    {
+     "t": "chapter",
+     "id": "ch1",
+     "no": "第一章",
+     "title": "银河",
+     "sub": ""
+    },
+    {
+     "t": "novel",
+     "text": "我醒在画里。"
+    },
+    {
+     "t": "choice",
+     "prompt": "？",
+     "text": "好。",
+     "node": "ch1_libai"
+    }
+   ],
+   "chapter": "ch0",
+   "scene": "studio",
+   "at": [
+    3.2,
+    -1.5,
+    0.7
+   ],
+   "playtime": 1834.2,
+   "met": [
+    "libai"
+   ],
+   "cats": 2,
+   "combos": [],
+   "env": {
+    "time": "dusk",
+    "weather": "none",
+    "music": "changan",
+    "paint": 1,
+    "fills": {
+     "gully": "gusong"
+    },
+    "persist": null
+   }
+  },
+  "V1 第一章中途": {
+   "v": 1,
+   "player": {
+    "name": "林晚",
+    "body": "f"
+   },
+   "heart": {
+    "hao": 3,
+    "qing": 2,
+    "jing": 2,
+    "qi": 4
+   },
+   "bond": {
+    "libai": 35,
+    "dufu": 10,
+    "wangwei": 5,
+    "xiaoman": 20
+   },
+   "flags": {
+    "met_libai": true,
+    "xiaoman_word": "月",
+    "_st_ch1": true,
+    "gully": "gusong"
+   },
+   "images": [
+    "gudeng",
+    "ziyan",
+    "feiliu",
+    "yinhe"
+   ],
+   "poems": [
+    "c1_lushan"
+   ],
+   "codex": [
+    "a_mingzhi"
+   ],
+   "items": {
+    "jade": 1
+   },
+   "cines": [
+    "c0_open",
+    "c1_lushan"
+   ],
+   "endings": [],
+   "myPoems": [
+    {
+     "ch": "ch2",
+     "with": "hezhizhang",
+     "lines": [
+      "拔剑惊星落",
+      "倾杯见月来",
+      "一声歌未了",
+      "四座酒先开"
+     ],
+     "score": 71,
+     "own": 0
+    }
+   ],
+   "log": [
+    {
+     "t": "chapter",
+     "id": "ch1",
+     "no": "第一章",
+     "title": "银河",
+     "sub": ""
+    },
+    {
+     "t": "novel",
+     "text": "我醒在画里。"
+    },
+    {
+     "t": "choice",
+     "prompt": "？",
+     "text": "好。",
+     "node": "ch1_libai"
+    }
+   ],
+   "chapter": "ch1",
+   "scene": "lushan",
+   "at": [
+    3.2,
+    -1.5,
+    0.7
+   ],
+   "playtime": 1834.2,
+   "met": [
+    "libai"
+   ],
+   "cats": 2,
+   "combos": [],
+   "env": {
+    "time": "dusk",
+    "weather": "none",
+    "music": "changan",
+    "paint": 1,
+    "fills": {
+     "gully": "gusong"
+    },
+    "persist": null
+   }
+  },
+  "V1 第二章中途（带宵禁）": {
+   "v": 1,
+   "player": {
+    "name": "林晚",
+    "body": "f"
+   },
+   "heart": {
+    "hao": 3,
+    "qing": 2,
+    "jing": 2,
+    "qi": 4
+   },
+   "bond": {
+    "libai": 35,
+    "dufu": 10,
+    "wangwei": 5,
+    "xiaoman": 20
+   },
+   "flags": {
+    "met_libai": true,
+    "xiaoman_word": "月",
+    "_st_ch2": true,
+    "c2_met": true
+   },
+   "images": [
+    "gudeng",
+    "ziyan",
+    "feiliu",
+    "yinhe"
+   ],
+   "poems": [
+    "c1_lushan"
+   ],
+   "codex": [
+    "a_mingzhi"
+   ],
+   "items": {
+    "jade": 1
+   },
+   "cines": [
+    "c0_open",
+    "c1_lushan"
+   ],
+   "endings": [],
+   "myPoems": [
+    {
+     "ch": "ch2",
+     "with": "hezhizhang",
+     "lines": [
+      "拔剑惊星落",
+      "倾杯见月来",
+      "一声歌未了",
+      "四座酒先开"
+     ],
+     "score": 71,
+     "own": 0
+    }
+   ],
+   "log": [
+    {
+     "t": "chapter",
+     "id": "ch1",
+     "no": "第一章",
+     "title": "银河",
+     "sub": ""
+    },
+    {
+     "t": "novel",
+     "text": "我醒在画里。"
+    },
+    {
+     "t": "choice",
+     "prompt": "？",
+     "text": "好。",
+     "node": "ch1_libai"
+    }
+   ],
+   "chapter": "ch2",
+   "scene": "changan",
+   "at": [
+    3.2,
+    -1.5,
+    0.7
+   ],
+   "playtime": 1834.2,
+   "met": [
+    "libai"
+   ],
+   "cats": 2,
+   "combos": [],
+   "env": {
+    "time": "night",
+    "weather": "none",
+    "music": "changan",
+    "paint": 1,
+    "fills": {},
+    "persist": "stealth_curfew"
+   }
+  },
+  "V1 第三章中途": {
+   "v": 1,
+   "player": {
+    "name": "林晚",
+    "body": "f"
+   },
+   "heart": {
+    "hao": 3,
+    "qing": 2,
+    "jing": 2,
+    "qi": 4
+   },
+   "bond": {
+    "libai": 35,
+    "dufu": 10,
+    "wangwei": 5,
+    "xiaoman": 20
+   },
+   "flags": {
+    "met_libai": true,
+    "xiaoman_word": "月",
+    "_st_ch3": true,
+    "c3_x": 1
+   },
+   "images": [
+    "gudeng",
+    "ziyan",
+    "feiliu",
+    "yinhe"
+   ],
+   "poems": [
+    "c1_lushan"
+   ],
+   "codex": [
+    "a_mingzhi"
+   ],
+   "items": {
+    "jade": 1
+   },
+   "cines": [
+    "c0_open",
+    "c1_lushan"
+   ],
+   "endings": [],
+   "myPoems": [
+    {
+     "ch": "ch2",
+     "with": "hezhizhang",
+     "lines": [
+      "拔剑惊星落",
+      "倾杯见月来",
+      "一声歌未了",
+      "四座酒先开"
+     ],
+     "score": 71,
+     "own": 0
+    }
+   ],
+   "log": [
+    {
+     "t": "chapter",
+     "id": "ch1",
+     "no": "第一章",
+     "title": "银河",
+     "sub": ""
+    },
+    {
+     "t": "novel",
+     "text": "我醒在画里。"
+    },
+    {
+     "t": "choice",
+     "prompt": "？",
+     "text": "好。",
+     "node": "ch1_libai"
+    }
+   ],
+   "chapter": "ch3",
+   "scene": "wangchuan",
+   "at": [
+    3.2,
+    -1.5,
+    0.7
+   ],
+   "playtime": 1834.2,
+   "met": [
+    "libai"
+   ],
+   "cats": 2,
+   "combos": [],
+   "env": {
+    "time": "dusk",
+    "weather": "none",
+    "music": "changan",
+    "paint": 1,
+    "fills": {
+     "gully": "gusong"
+    },
+    "persist": null
+   }
+  },
+  "V1 第五章中途": {
+   "v": 1,
+   "player": {
+    "name": "林晚",
+    "body": "f"
+   },
+   "heart": {
+    "hao": 3,
+    "qing": 2,
+    "jing": 2,
+    "qi": 4
+   },
+   "bond": {
+    "libai": 35,
+    "dufu": 10,
+    "wangwei": 5,
+    "xiaoman": 20
+   },
+   "flags": {
+    "met_libai": true,
+    "xiaoman_word": "月",
+    "_st_ch5": true,
+    "c5_night": true,
+    "buried_lamp": true
+   },
+   "images": [
+    "gudeng",
+    "ziyan",
+    "feiliu",
+    "yinhe"
+   ],
+   "poems": [
+    "c1_lushan"
+   ],
+   "codex": [
+    "a_mingzhi"
+   ],
+   "items": {
+    "jade": 1
+   },
+   "cines": [
+    "c0_open",
+    "c1_lushan"
+   ],
+   "endings": [],
+   "myPoems": [
+    {
+     "ch": "ch2",
+     "with": "hezhizhang",
+     "lines": [
+      "拔剑惊星落",
+      "倾杯见月来",
+      "一声歌未了",
+      "四座酒先开"
+     ],
+     "score": 71,
+     "own": 0
+    }
+   ],
+   "log": [
+    {
+     "t": "chapter",
+     "id": "ch1",
+     "no": "第一章",
+     "title": "银河",
+     "sub": ""
+    },
+    {
+     "t": "novel",
+     "text": "我醒在画里。"
+    },
+    {
+     "t": "choice",
+     "prompt": "？",
+     "text": "好。",
+     "node": "ch1_libai"
+    }
+   ],
+   "chapter": "ch5",
+   "scene": "changan",
+   "at": [
+    3.2,
+    -1.5,
+    0.7
+   ],
+   "playtime": 1834.2,
+   "met": [
+    "libai"
+   ],
+   "cats": 2,
+   "combos": [],
+   "env": {
+    "time": "dusk",
+    "weather": "none",
+    "music": "changan",
+    "paint": 1,
+    "fills": {
+     "gully": "gusong"
+    },
+    "persist": null
+   }
+  },
+  "V1 尾声走完": {
+   "v": 1,
+   "player": {
+    "name": "林晚",
+    "body": "f"
+   },
+   "heart": {
+    "hao": 3,
+    "qing": 2,
+    "jing": 2,
+    "qi": 4
+   },
+   "bond": {
+    "libai": 35,
+    "dufu": 10,
+    "wangwei": 5,
+    "xiaoman": 20
+   },
+   "flags": {
+    "met_libai": true,
+    "xiaoman_word": "月",
+    "_st_ch8": true,
+    "done": true
+   },
+   "images": [
+    "gudeng",
+    "ziyan",
+    "feiliu",
+    "yinhe"
+   ],
+   "poems": [
+    "c1_lushan"
+   ],
+   "codex": [
+    "a_mingzhi"
+   ],
+   "items": {
+    "jade": 1
+   },
+   "cines": [
+    "c0_open",
+    "c1_lushan"
+   ],
+   "endings": [
+    "end_guren"
+   ],
+   "myPoems": [
+    {
+     "ch": "ch2",
+     "with": "hezhizhang",
+     "lines": [
+      "拔剑惊星落",
+      "倾杯见月来",
+      "一声歌未了",
+      "四座酒先开"
+     ],
+     "score": 71,
+     "own": 0
+    }
+   ],
+   "log": [
+    {
+     "t": "chapter",
+     "id": "ch1",
+     "no": "第一章",
+     "title": "银河",
+     "sub": ""
+    },
+    {
+     "t": "novel",
+     "text": "我醒在画里。"
+    },
+    {
+     "t": "choice",
+     "prompt": "？",
+     "text": "好。",
+     "node": "ch1_libai"
+    }
+   ],
+   "chapter": "ch8",
+   "scene": "studio",
+   "at": [
+    3.2,
+    -1.5,
+    0.7
+   ],
+   "playtime": 1834.2,
+   "met": [
+    "libai"
+   ],
+   "cats": 2,
+   "combos": [],
+   "env": {
+    "time": "dusk",
+    "weather": "none",
+    "music": "changan",
+    "paint": 1,
+    "fills": {
+     "gully": "gusong"
+    },
+    "persist": null
+   }
+  },
+  "V1 很早的（没有 combos/met/cats/env.spots）": {
+   "v": 1,
+   "player": {
+    "name": "林晚",
+    "body": "f"
+   },
+   "heart": {
+    "hao": 3,
+    "qing": 2,
+    "jing": 2,
+    "qi": 4
+   },
+   "bond": {
+    "libai": 35,
+    "dufu": 10,
+    "wangwei": 5,
+    "xiaoman": 20
+   },
+   "flags": {
+    "met_libai": true,
+    "xiaoman_word": "月",
+    "_st_ch4": true
+   },
+   "images": [
+    "gudeng",
+    "ziyan",
+    "feiliu",
+    "yinhe"
+   ],
+   "poems": [
+    "c1_lushan"
+   ],
+   "codex": [
+    "a_mingzhi"
+   ],
+   "cines": [
+    "c0_open",
+    "c1_lushan"
+   ],
+   "myPoems": [
+    {
+     "ch": "ch2",
+     "with": "hezhizhang",
+     "lines": [
+      "拔剑惊星落",
+      "倾杯见月来",
+      "一声歌未了",
+      "四座酒先开"
+     ],
+     "score": 71,
+     "own": 0
+    }
+   ],
+   "log": [
+    {
+     "t": "chapter",
+     "id": "ch1",
+     "no": "第一章",
+     "title": "银河",
+     "sub": ""
+    },
+    {
+     "t": "novel",
+     "text": "我醒在画里。"
+    },
+    {
+     "t": "choice",
+     "prompt": "？",
+     "text": "好。",
+     "node": "ch1_libai"
+    }
+   ],
+   "chapter": "ch4",
+   "scene": "songshan",
+   "at": [
+    3.2,
+    -1.5,
+    0.7
+   ],
+   "playtime": 1834.2,
+   "env": {
+    "time": "day"
+   }
+  },
+  "V2 早期第六章（长卷）": {
+   "v": 1,
+   "player": {
+    "name": "林晚",
+    "body": "f"
+   },
+   "heart": {
+    "hao": 3,
+    "qing": 2,
+    "jing": 2,
+    "qi": 4
+   },
+   "bond": {
+    "libai": 35,
+    "dufu": 10,
+    "wangwei": 5,
+    "xiaoman": 20
+   },
+   "flags": {
+    "met_libai": true,
+    "xiaoman_word": "月",
+    "_st_ch6": true,
+    "c6_met": true,
+    "c6_free": true,
+    "leave_tree": "tree",
+    "leave_word": "等",
+    "_peel": true
+   },
+   "images": [
+    "gudeng",
+    "ziyan",
+    "feiliu",
+    "yinhe"
+   ],
+   "poems": [
+    "c1_lushan"
+   ],
+   "codex": [
+    "a_mingzhi"
+   ],
+   "items": {
+    "jade": 1
+   },
+   "cines": [
+    "c0_open",
+    "c1_lushan"
+   ],
+   "endings": [],
+   "myPoems": [
+    {
+     "ch": "ch2",
+     "with": "hezhizhang",
+     "lines": [
+      "拔剑惊星落",
+      "倾杯见月来",
+      "一声歌未了",
+      "四座酒先开"
+     ],
+     "score": 71,
+     "own": 0
+    }
+   ],
+   "log": [
+    {
+     "t": "chapter",
+     "id": "ch1",
+     "no": "第一章",
+     "title": "银河",
+     "sub": ""
+    },
+    {
+     "t": "novel",
+     "text": "我醒在画里。"
+    },
+    {
+     "t": "choice",
+     "prompt": "？",
+     "text": "好。",
+     "node": "ch1_libai"
+    }
+   ],
+   "chapter": "ch6",
+   "at": [
+    3.2,
+    -1.5,
+    0.7
+   ],
+   "playtime": 1834.2,
+   "met": [
+    "libai"
+   ],
+   "env": {
+    "time": "dawn",
+    "weather": "none",
+    "music": "gorge",
+    "paint": 1,
+    "fills": {}
+   },
+   "hour": 2,
+   "memos": [
+    "c6_fog_dufu"
+   ],
+   "roads": [
+    "c6_tree"
+   ],
+   "eng": "scroll"
+  },
+  "V2 第六章中途": {
+   "v": 1,
+   "player": {
+    "name": "林晚",
+    "body": "f"
+   },
+   "heart": {
+    "hao": 3,
+    "qing": 2,
+    "jing": 2,
+    "qi": 4
+   },
+   "bond": {
+    "libai": 35,
+    "dufu": 10,
+    "wangwei": 5,
+    "xiaoman": 20
+   },
+   "flags": {
+    "met_libai": true,
+    "xiaoman_word": "月",
+    "_st_ch6": true,
+    "c6_met": true,
+    "c6_free": true,
+    "leave_tree": "tree",
+    "leave_word": "等",
+    "_peel": true
+   },
+   "images": [
+    "gudeng",
+    "ziyan",
+    "feiliu",
+    "yinhe"
+   ],
+   "poems": [
+    "c1_lushan"
+   ],
+   "codex": [
+    "a_mingzhi"
+   ],
+   "items": {
+    "jade": 1
+   },
+   "cines": [
+    "c0_open",
+    "c1_lushan"
+   ],
+   "endings": [],
+   "myPoems": [
+    {
+     "ch": "ch2",
+     "with": "hezhizhang",
+     "lines": [
+      "拔剑惊星落",
+      "倾杯见月来",
+      "一声歌未了",
+      "四座酒先开"
+     ],
+     "score": 71,
+     "own": 0
+    }
+   ],
+   "log": [
+    {
+     "t": "chapter",
+     "id": "ch1",
+     "no": "第一章",
+     "title": "银河",
+     "sub": ""
+    },
+    {
+     "t": "novel",
+     "text": "我醒在画里。"
+    },
+    {
+     "t": "choice",
+     "prompt": "？",
+     "text": "好。",
+     "node": "ch1_libai"
+    }
+   ],
+   "chapter": "ch6",
+   "at": [
+    8,
+    0.4,
+    1.57
+   ],
+   "playtime": 1834.2,
+   "met": [
+    "libai"
+   ],
+   "env": {
+    "time": "dawn",
+    "weather": "none",
+    "music": "gorge",
+    "paint": 1,
+    "fills": {},
+    "era": 725,
+    "spots": []
+   },
+   "hour": 2,
+   "memos": [
+    "c6_fog_dufu"
+   ],
+   "roads": [
+    "c6_tree"
+   ],
+   "eng": "3d",
+   "c0": {
+    "bond": {
+     "libai": 30
+    },
+    "t": 1500
+   },
+   "cx": {
+    "a_mingzhi": {
+     "ch": "ch1",
+     "w": "李白",
+     "l": "……",
+     "r": 1
+    }
+   },
+   "asked": {
+    "c6_baidi": 2
+   }
+  }
+ }
+}

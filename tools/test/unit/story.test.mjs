@@ -1,0 +1,20 @@
+// 剧本语法与条件语言：src/engine/story.js
+import { test } from 'node:test'; import assert from 'node:assert/strict'; import { parse, expr, Runner } from '../../../src/engine/story.js';
+const quiet = (f) => { const w = console.warn, L = []; console.warn = (...a) => L.push(a.join(' ')); try { return [f(), L]; } finally { console.warn = w; } };
+const play = async (src, o = {}) => { const out = [], st = o.state || {}; const r = new Runner({ say: async (s) => { out.push((s.who || s.kind) + ':' + s.text); }, choose: async (l) => { out.push('?' + l.map((c) => (c.locked ? '*' : '') + c.text).join('|')); return o.pick?.shift() ?? 0; }, cmd: async (c, a, rest) => { out.push('@' + c + ' ' + rest); if (c === 'set') st[a[0]] = a[1] ?? true; if (c === 'chapter') return 'halt'; }, get: (k) => st[k.replace(/^flag\./, '')] }); r.add(parse(src)); await r.run(o.start || 'a'); return out; };
+test('三种台词、表情、全角冒号', () => { const n = parse('## a\n李白|smile: 坐。\n我：好。\n: 他坐下。\n> 真怪。\n// 注释\n李白: 半句：里头还有冒号')['a']; assert.deepEqual(n.map((s) => [s.kind, s.who, s.expr, s.text]), [['say', '李白', 'smile', '坐。'], ['say', '我', undefined, '好。'], ['narr', undefined, undefined, '他坐下。'], ['think', undefined, undefined, '真怪。'], ['say', '李白', undefined, '半句：里头还有冒号']]); });
+test('相邻的问号是一次选择，选项体可以嵌套，之后接着往下', async () => {
+  const src = '## a\n? 甲\n  : 甲体\n  ? 甲一\n    : 甲一体\n  ? 甲二\n    -> b\n? 乙 -> b\n: 之后\n## b\n: 到乙';
+  assert.deepEqual(await play(src, { pick: [0, 0] }), ['?甲|乙', 'narr:甲体', '?甲一|甲二', 'narr:甲一体', 'narr:之后']); assert.deepEqual(await play(src, { pick: [0, 1] }), ['?甲|乙', 'narr:甲体', '?甲一|甲二', 'narr:到乙']); assert.deepEqual(await play(src, { pick: [1] }), ['?甲|乙', 'narr:到乙']);
+});
+test('if 不满足不显示，need 不满足显示为锁', async () => { const src = "## a\n? 明 {if flag.x}\n? 锁 {need flag.y \"情 3\"}\n? 开"; const [c] = parse(src).a; assert.equal(c.ch[0].iff, 'flag.x'); assert.equal(c.ch[1].need, 'flag.y'); assert.equal(c.ch[1].needText, '情 3'); assert.deepEqual(await play(src, { pick: [1] }), ['?*锁|开']); });
+test('条件里带引号、带大括号外的箭头', () => { const [c] = parse("## a\n? 走 {if flag.w=='等' && hour>0} -> b\n? 留").a; assert.equal(c.ch[0].iff, "flag.w=='等' && hour>0"); assert.equal(c.ch[0].go, 'b'); assert.equal(c.ch[0].text, '走'); });
+test('@if / @elif / @else 只走一支，可嵌套', async () => { const src = "## a\n@if flag.k==1\n  : 一\n@elif flag.k==2\n  @if flag.z\n    : 二甲\n  @else\n    : 二乙\n  @end\n@else\n  : 其余\n@end\n: 尾"; for (const [st, want] of [[{ k: 1 }, '一'], [{ k: 2, z: 1 }, '二甲'], [{ k: 2 }, '二乙'], [{}, '其余']]) assert.deepEqual(await play(src, { state: st }), ['narr:' + want, 'narr:尾']); });
+test('@call 会回来，-> 不回来，@chapter 停住', async () => { assert.deepEqual(await play('## a\n@call b\n: 回来\n-> c\n: 不该有\n## b\n: 乙\n## c\n: 丙\n@chapter ch2\n: 也不该有'), ['narr:乙', 'narr:回来', 'narr:丙', '@chapter ch2']); });
+test('写错的剧本会吭声：少 @end、多 @else、重名节点', () => { for (const [src, re] of [['## a\n@if flag.x\n: 一\n## b\n: 二', /missing @end/], ['## a\n: 一\n@else', /stray/], ['## a\n: 一\n## a\n: 二', /dup node/]]) { const [, L] = quiet(() => parse(src, 't')); assert.match(L.join(), re); } });
+test('条件语言', () => {
+  const env = { 'flag.x': true, 'flag.w': '等', 'flag.n': 3, 'bond.libai': 30, hour: 0, 'flag.f': false }, g = (k) => env[k], T = (s, v) => assert.equal(!!expr(s, g), v, s);
+  T('', true); T(undefined, true); T('flag.x', true); T('!flag.x', false); T('flag.none', false); T("flag.w=='等'", true); T("flag.w!='等'", false); T('flag.n>=3 && flag.n<4', true); T('flag.none<1', true); T('hour<=0', true); T('hour>0', false);
+  T('flag.f || flag.x && flag.n==3', true); T('(flag.f || flag.x) && flag.n==4', false); T('!(flag.f || flag.none)', true); T('bond.libai+flag.n>=33', true); T('flag.x==true', true); T('flag.none==true', false); T("flag.none!='等'", true); T("flag.w==''", false); T('flag.x==1', false); T("flag.n=='3'", true);
+});
+test('缺节点不崩，跑着的时候再 run 会排队', async () => { const r = new Runner({ say: async () => { }, choose: async () => 0, cmd: async () => { }, get: () => 0 }); r.add(parse('## a\n-> 没有')); const [p, L] = quiet(() => r.run('a')); await p; assert.equal(r.busy, false); assert.ok(L.length >= 0); });

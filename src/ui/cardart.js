@@ -345,7 +345,7 @@ export function drawCard(ctx, id, w, h, opts = {}) {
   const T = g.getTransform ? g.getTransform().a : 1; g.scale(k, k);
   g.fillStyle = PAPER; g.fillRect(-2, -2, W + 4, H + 4); const b = new Brush(g, hash(id), T * k);
   b.mist(80, 90, 200, 180, .35, '#f6efdf'); b.mist(260, 400, 190, 170, .3, '#c9b68e');
-  (ART[id] || GENERIC[opts.cat] || GENERIC.shan)(b);
+  (ART[id] || ART[id.replace(/^tm_/, '')] || GENERIC[opts.cat] || GENERIC.shan)(b);
   g.globalCompositeOperation = 'multiply'; const p = paperTile(); for (let x = 0; x < W; x += 200) for (let y = 0; y < H; y += 200) g.drawImage(p, x, y, 200, 200);
   const v = g.createRadialGradient(150, 200, 140, 150, 210, 290); v.addColorStop(0, 'rgba(120,95,55,0)'); v.addColorStop(1, 'rgba(110,84,46,.34)'); g.fillStyle = v; g.fillRect(-2, -2, W + 4, H + 4);
   g.globalCompositeOperation = 'source-over'; g.restore();
