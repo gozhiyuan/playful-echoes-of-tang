@@ -17,7 +17,7 @@ export default {
     start: { x: 2.6, deg: 90 }, path: { x: 5.2, z: .1, deg: -90 }, pine: { x: 11.6 }, pine_dig: { x: 12.6, z: .2, deg: -90 }, tag: { x: 11.2, z: .1 },
     yangbing: { x: 23, z: -.1, deg: 90 }, bing: { x: 24.6, z: .3 }, porch: { x: 32.4, z: 0, deg: 90 }, guard: { x: 23, z: -.1, deg: 90 }, bottles: { x: 28.6, z: -.3 }, bei: { x: 31.6, z: -.3 },
     door: { x: 37.4 }, stove: { x: 39.4, z: -.2 }, desk: { x: 42, z: -.2, deg: 90 }, desk_b: { x: 43.3, z: -.1, deg: -90 }, bedside: { x: 45.9, z: .2, deg: 90 }, bed: { x: 47.3, z: -.15, y: 1.62, deg: -90 }, window: { x: 50.4, z: -.3 }, sill: { x: 50.4, z: -.4, y: 2.5 },
-    tomb: { x: 47.3, z: -.2 }, offer: { x: 45.4, z: .1 }, driver: { x: 44, z: .1, deg: 90 }, kids: { x: 40.4, z: -.1, deg: 90 },
+    tomb: { x: 47.3, z: -.2 }, offer: { x: 45.4, z: .1 }, driver: { x: 44, z: .1, deg: 90 }, kids: { x: 40.4, z: -.1, deg: 90 }, kid1: { x: 38.6, z: -.25, deg: 90 }, kid2: { x: 39.2, z: .25, deg: 90 }, kid3: { x: 37.8, z: .1, deg: 90 }, kid4: { x: 41.2, z: -.3, deg: 90 },
     gu: { x: 57.4, z: .2 }, wash: { x: 60.6, z: .3, deg: 90 }, wash_b: { x: 61.9, z: .1, deg: -90 }, rock: { x: 65, z: .1 }, rock_b: { x: 66.3, z: 0, deg: -90 }, moon: { x: 65, y: 3.4 }, sky: { x: 64, y: 7 },
     banq_wang: { x: 95.2, z: -.1, deg: 90 }, banq_li: { x: 97, z: -.1, deg: 90 }, banq_he: { x: 99, z: -.2, deg: -90 }, banq_du: { x: 101.4, z: -.1, deg: -90 }, banq_xm: { x: 103, z: -.1, deg: -90 }, banq_me: { x: 100.2, z: .5, deg: -90 }, table: { x: 99, z: .1 } },
   shots: { 'start wide': [7, 4.8, 9.2, .8], 'rock wide': [64, 4.8, 9.2, .8], 'moon wide': [64.5, 5, 9, .8], 'table wide': [99, 4.6, 9, .9], 'tomb wide': [46, 4.4, 8.6, .9], 'yangbing wide': [25, 4.2, 8, .9] },
