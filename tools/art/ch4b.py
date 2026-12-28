@@ -1,7 +1,6 @@
 """天姥章出图。python ch4b.py [组名…]。景两层：1=梦，746=院子，同一构图位置摆不同的东西。"""
 from sheets import *
-MID=WHO['libai_old'].split(':')[0]
-LB="the poet Li Bai aged forty-five: lean, long face with high cheekbones, strong high-bridged nose, deep-set long narrow bright black eyes, straight black brows with a small notch missing near the outer end of his left brow, one corner of the mouth higher than the other when he smiles, neat black moustache and short black beard with a few grey hairs; black hair in a slightly loose topknot tied with a pale cloth band; wearing a loose white hemp robe with a wide indigo cross collar and wide sleeves, a plain dark sash"
+LB=WHO['libai_mid']+'; wearing a '+WEAR['libai_mid']
 sheet('cast','lt_a',LB,['standing relaxed, arms loose, looking up in wonder','talking, one open hand raised in a lively gesture','laughing heartily with his head thrown back','standing with head slightly bowed, quiet and sad, arms hanging'],2,[REF+'libai_mid.png'])
 sheet('cast','lt_b',LB,['walking, left foot forward, sleeves swinging','walking, right foot forward, sleeves swinging','sitting on the edge of a low bamboo couch, knees apart, hands on his knees','standing and writing with a brush on a sheet of paper held in his other hand'],3,[REF+'libai_mid.png'])
 add('cast','lt_sleep',"Side view: "+LB+"; he lies asleep on his back on a low bamboo couch under a thin blue quilt, smiling in his sleep, head at the left, feet at the right. "+PLAIN+' '+STYLE,1024,512,4,[REF+'libai_mid.png'])

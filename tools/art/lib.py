@@ -4,9 +4,11 @@ LAND=("Classical Chinese Tang dynasty blue-green landscape painting (qinglu shan
 PLAIN="Plain flat pale grey background, nothing else in the picture."
 WHO={
 "libai_young":"the poet Li Bai aged twenty-five: lean and tall, long face with high cheekbones, strong high-bridged nose, deep-set long narrow bright eyes, straight black brows with a small notch missing near the outer end of his left brow, one corner of the mouth higher than the other when he smiles, clean-shaven; glossy black hair in a high topknot tied with a pale blue cloth band whose ends hang loose, a few strands escaping",
+"libai_mid":"the poet Li Bai aged forty-five: lean, long face with high cheekbones, strong high-bridged nose, deep-set long narrow bright black eyes, straight black brows with a small notch missing near the outer end of his left brow, one corner of the mouth higher than the other when he smiles, neat thin black moustache and a short sparse black beard with a few grey hairs; black hair in a slightly loose high topknot tied with a pale blue cloth band, strands escaping",
 "libai_old":"the poet Li Bai aged fifty-five: lean, sun-browned firm face with only a few fine lines at the corners of the eyes, high cheekbones, strong high-bridged nose, deep-set long narrow jet-black eyes full of light, dark grey straight brows with a small notch missing near the outer end of his left brow, one corner of the mouth higher than the other when he smiles, short thin grey-white moustache and a sparse grey-white beard to the collarbone; long white hair with a few dark grey strands in a loose untidy topknot held by a plain wooden pin, strands escaping",
 }
 WEAR={
 "libai_young":"white hemp travelling robe with a wide indigo cross collar and wide sleeves, dark blue sash, a small brown gourd at the waist, a sheathed straight jian sword with a black scabbard slung on his back",
-"libai_old":"faded off-white hemp robe with a washed-out indigo cross collar and wide sleeves, one neat patch, rope belt, a small worn gourd at the waist",
+"libai_mid":"loose white hemp robe with a wide indigo cross collar and wide sleeves, plain dark blue sash, no emblem",
+"libai_old":"plain faded off-white hemp robe with a washed-out indigo cross collar and wide sleeves, no patches, no emblem, rope belt, a small worn gourd at the waist",
 }
