@@ -65,6 +65,8 @@ export default {
   },
   // 对影：when 是第几段。1 月在东 2 月当头 3 月偏西（越跳越乱）
   lines: {
+    // 末一笔（modes/stroke_3.js）：她拽着我的手一起按
+    stroke: { ch2_lesson: { ch: '{word}', miss: ['小满：松早了！它跑了！', '小满：按住！数三下！'] } },
     duiying: [
       { who: 'libai', when: 1, t: '别踩着它！跟它并排走。' },
       { who: 'libai', when: 1, t: '它往左，你也往左。这个不用学。' },

@@ -5,11 +5,19 @@ const seen = get('eot_tips', {}); let cur = null, tm;
 export const seenTip = id => { if (cur?.id === id) hide(); if (seen[id]) return; seen[id] = 1; put('eot_tips', seen); };
 function hide() { if (!cur) return; clearTimeout(tm); leave(cur.el, 300); cur = null; }
 const TEXT = t => ({
+  walk: t ? '左边按住，往哪儿拖就往哪儿走\n右边拖动，转头看' : '方向键走动　拖动画面，转头看\n走近了，按 E',
+  peel: t ? '按住“揭”，撕开这一层\n到了底下，再按住就回来' : '按住 F，撕开这一层\n到了底下，再按住就回来',
   read: t ? '点一下往下读　长按可以疾读\n下面有自动播放；读过的可以跳过' : '空格往下读　按住 Ctrl 疾读　A 自动播放\n读过的段落按 S 跳过　字嫌小，去设置里调大',
   word: t ? '带朱线的词藏着典故，点开看看' : '带朱线的词藏着典故，点它，或按 C',
   codex: t ? '已收入行卷·典故，点这里翻看' : '已收入行卷·典故，按 B 可看',
   map: t ? '去过的地方，随时可以从舆图回去' : '去过的地方，按 M 打开舆图就能回去',
 });
+/** 头一回能走动、头一回能揭：站着不动一会儿才说，一动手就收起来 */
+let still = 0, went = 0;
+export function firstMoves(ui, dt, pl) {
+  if (!seen.walk || cur?.id === 'walk') { if (pl?.moving) { if ((went += dt) > .35) { if (cur) seenTip('walk'); else { seen.walk = 1; put('eot_tips', seen); } still = 0; } } else if (!cur && (still += dt) > 1.3) tip(ui, 'walk'); return; }
+  if (!seen.peel && ui.peelEl?.classList.contains('in') && !cur && (still += dt) > 1.6) tip(ui, 'peel', ui.peelEl);
+}
 export function tip(ui, id, anchor) {
   if (!id) { hide(); return; } if (seen[id] || cur) return; seenTip(id); if (id === 'read' && ui.game?.fast) return;
   const el = h('div.tip.tip-' + id, { role: 'status' }, TEXT(ui.input.touch)[id].split('\n').map(t => h('p', { text: t }))); ui.topEl.append(el); cur = { id, el };

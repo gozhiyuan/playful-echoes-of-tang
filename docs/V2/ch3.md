@@ -60,3 +60,7 @@
 - 画还没有出（清单 `tools/art/ch3.py`，26 张）。溪声、竹声、琴声 V2 声音库里没有专门的，暂用 V1 的。
 - 玩法只在软件渲染里看过，没有真机试。
 - 老夫人和小和尚没有模型，拿 `granny`、`child` 顶着。
+
+## 改稿（2026-12-28）
+- `c3_qin`（told / hid）+ `memo.c3_qin_told`、`memo.c3_qin_hid`：听老夫人说过那个“亲”字的（`memo.c3_jiu`），告别时问一回说不说。758 年老松底下的茱萸跟着变（`scenes/wangchuan_eras.js`）。给第六到第八章用。
+- `c3_side`（left / right / none / hush）、`c3_lq`：告别时裴迪各有一句。

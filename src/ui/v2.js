@@ -1,9 +1,10 @@
 // V2 界面层：长卷章节里的揭、时辰、“他记得”、年代题签、大像。挂在 UI 上，不动 V1 的章节。
 import './ui3.css';
-import { h, btn, enter, leave, sleep, CN, seal } from './dom.js'; import { setPic } from '../engine/asset.js';
+import { h, btn, enter, leave, sleep, CN, seal } from './dom.js'; import { firstMoves } from './tips.js'; import { setPic } from '../engine/asset.js';
 
 export function install(UI) {
   const P = UI.prototype;
+  P.firstMoves = function (dt, pl) { firstMoves(this, dt, pl); };
   P.v2 = function (on) { this.el.classList.toggle('v2', !!on); if (!on) { this.peelEl?.classList.remove('in'); this.hourEl?.classList.remove('in'); this.eraEl?.classList.remove('in'); } };
   // ---------- 揭：按住撕开一角，按到底就过去；松手就落回 ----------
   P.peelBtn = function (on, names) {

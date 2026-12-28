@@ -20,7 +20,7 @@
 ## ch0_desk
 @if flag.c0_signed
   : 纸上那行字还在。
-@elif flag.c0_phone && flag.c0_book
+@elif flag.c0_phone || flag.c0_book
   -> ch0_lift
 @elif !flag.c0_soak
   @goto me desk_me
@@ -31,14 +31,12 @@
   @sfx brush
   : 我蘸了温水，一刷一刷，把它润透。
   @set c0_soak
-  : 得闷上一会儿。这段时间最难熬，手闲着，眼睛也不能走远。
+  : 得闷上一会儿。
   @cam free
   @sfx phone
   : 手机震了。
-@elif !flag.c0_phone
-  : 水还没吃透。手机在另一头嗡嗡地震，镊子都跟着响。
 @else
-  : 还差几分钟。外婆那本书拱着，该拿镇纸压一压。
+  : 水还没吃透。手机在另一头嗡嗡地震，镊子都跟着响。
 @end
 
 ## ch0_phone
@@ -140,23 +138,18 @@
 @cam free
 
 ## ch0_lift
-@if !image.gudeng
-  @image gudeng
-@end
-@set c0_ready
 @music none
 @goto me desk_me
-@cg c0_lift push 7000
-: 我用镊子挑起命纸的一角，屏住气。一寸。两寸。
-@sfx paper
-: 纸和纸分开的时候，有一声很轻的响。底下有字。
-> 不该有字的。命纸和画心之间，一千三百年没进过别的东西。
-@wait 500
-: “别信诗里写的。去见他们。”
-@wait 1500
-> 简体字。
-@cg none
 @cam desk near
+: 我用镊子挑起命纸的一角，屏住气。
+@mode jiezhi
+@set c0_ready
+@if result=='frayed'
+  @set c0_fray
+@end
+: “别信诗里写的。去见他们。”
+> 命纸和画心之间，一千三百年没进过别的东西。
+> 简体字。
 ? 先查墨色。
   @heart jing 1
   > 我把灯压低。墨已经吃进纸里，边上起了细细的裂纹。
@@ -171,6 +164,9 @@
   @road c0_more
   : 揭不动了。底下的纸贴得很牢，像有人从那一面按着。
   > 不急。我心里冒出来的是这两个字，说不上为什么。
+@if !image.gudeng
+  @image gudeng
+@end
 @set c0_lifted
 : 遇到怪事，先记录。我翻开修复日志，填到最后一栏：修复人。
 @nameentry

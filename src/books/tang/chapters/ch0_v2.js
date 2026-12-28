@@ -13,8 +13,8 @@ export default {
   gazes: [],
   goals: [
     { if: '!flag.c0_soak', text: '看看桌上那卷空白的手卷', at: 'desk' }, { if: '!flag.c0_phone', text: '命纸要闷一会儿。手机在震', at: 'phone' },
-    { if: '!flag.c0_book', text: '外婆的书摊在一边，去压平它', at: 'book' }, { if: '!flag.c0_lifted', text: '时候到了。揭开命纸', at: 'desk' }, { if: '', text: '跟上那只猫', at: 'desk' },
+    { if: '!flag.c0_lifted', text: '时候到了。揭开命纸', at: 'desk' }, { if: '', text: '跟上那只猫', at: 'desk' },
   ],
   sides: [],
-  needs: { points: ['start', 'window', 'lamp', 'desk', 'desk_me', 'phone', 'book', 'shelf', 'door', 'cat'], panels: ['desk', 'shelf'], cg: ['c0_lift', 'c0_cat'], items: ['phone'] },
+  needs: { points: ['start', 'window', 'lamp', 'desk', 'desk_me', 'phone', 'book', 'shelf', 'door', 'cat'], panels: ['desk', 'shelf'], cg: ['c0_cat'], items: ['phone'] },
 };

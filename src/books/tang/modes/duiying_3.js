@@ -2,7 +2,7 @@
 // 月亮在东，影子往西；月亮挪了，影子也挪了。待在影子里，人就黑下去。镜头朝南，月亮一直在画里。
 // 手法：方向键／拖着走；只有一只手，就按 E 或空格，绕着他走，再按掉头。
 const clamp = (a, b, x) => Math.max(a, Math.min(b, x)), mix = (a, b, k) => a + (b - a) * k, ease = (x) => x * x * (3 - 2 * x);
-const T = 52, C = [43.4, 38.6], R = 3.5;
+const T = 32, C = [43.4, 38.6], R = 3.5;
 export default async function duiying3(ctx) {
   const g = ctx.game, w = ctx.world, lb = w.actors.get('libai'), me = ctx.player.actor; if (g.fast || !lb || !me) return 'win';
   const LN = (g.chapter?.lines?.duiying || []).filter((l) => g.has(l.if)), touch = g.ui.input.touch, V = (x, y, z) => new w.THREE.Vector3(x, y, z), el = document.createElement('div'); el.className = 'v2mode duiying d3';
@@ -25,8 +25,8 @@ export default async function duiying3(ctx) {
     // 月亮：从东边屋角起来，走到当头，往西落。影子长短跟着它
     const th = mix(1, -1, ease(p)), L = V(th * .78, .5 + .16 * (1 - th * th), .8).normalize(); G.uSunDir.value.copy(L); G.uSunCol.value.set(.78, .83, 1); G.uMoon.value.set(L.x, L.y, L.z, .062); for (const [l, o] of dim) l.on = o * mix(1, .22, clamp(0, 1, t / 3)); const sh = [-L.x / L.y, -L.z / L.y], sl = Math.hypot(...sh);
     // 他跳：头一段慢慢晃，末一段脚底下没准
-    const ax = C[0] + Math.sin(t * .42) * 1.5 * wild + Math.sin(t * 1.07 + 1.3) * .6 * wild + (seg === 3 ? Math.sin(t * 1.9) * .5 : 0), az = C[1] + .7 + Math.cos(t * .33) * .8 * wild + Math.sin(t * .9) * .35 * wild, k = Math.min(1, dt * 3), lim = 2.2 * dt; let dx = (ax - lb.pos.x) * k, dz = (az - lb.pos.z) * k; const dl = Math.hypot(dx, dz); if (dl > lim) { dx *= lim / dl; dz *= lim / dl; } if (!w.blocked(lb.pos.x + dx, lb.pos.z + dz, .25)) { lb.pos.x += dx; lb.pos.z += dz; } lb.pos.y = w.heightAt(lb.pos.x, lb.pos.z);
-    if (t > S.dance) { S.dance = t + mix(3.4, 1.7, p); lb.play(POSE[S.di = ((S.di ?? -1) + 1) % POSE.length]); } if (dl / dt > .3) lb.targetYaw = Math.atan2(dx, dz) + Math.sin(t * 1.3) * .7 * wild; else lb.targetYaw = Math.PI + Math.sin(t * .7) * 1.2; lb.g.rotation.z = Math.sin(t * 1.6) * .07 * wild;
+    const ax = C[0] + Math.sin(t * .42) * 1.5 * wild + Math.sin(t * 1.07 + 1.3) * .6 * wild + (seg === 3 ? Math.sin(t * 1.9) * .5 : 0), az = C[1] + .7 + Math.cos(t * .33) * .8 * wild + Math.sin(t * .9) * .35 * wild, k = Math.min(1, dt * 3), lim = 2.2 * dt, halt = p > .84; let dx = halt ? 0 : (ax - lb.pos.x) * k, dz = halt ? 0 : (az - lb.pos.z) * k; const dl = Math.hypot(dx, dz); if (dl > lim) { dx *= lim / dl; dz *= lim / dl; } if (!w.blocked(lb.pos.x + dx, lb.pos.z + dz, .25)) { lb.pos.x += dx; lb.pos.z += dz; } lb.pos.y = w.heightAt(lb.pos.x, lb.pos.z);
+    if (halt && !S.halt) { S.halt = 1; lb.play('idle'); say(S.ink > .5 ? '他站住了。我也站住了。' : '他站住了。地上那个，还晃了一下。'); } if (!halt && t > S.dance) { S.dance = t + mix(3.4, 1.7, p); lb.play(POSE[S.di = ((S.di ?? -1) + 1) % POSE.length]); } if (dl / dt > .3) lb.targetYaw = Math.atan2(dx, dz) + Math.sin(t * 1.3) * .7 * wild; else lb.targetYaw = Math.PI + Math.sin(t * .7) * 1.2; lb.g.rotation.z = halt ? lb.g.rotation.z * (1 - Math.min(1, dt * 4)) : Math.sin(t * 1.6) * .07 * wild;
     // 我：影子是他脚底到头顶那一条
     const fx = Math.sin(S.yaw ?? 0), fz = Math.cos(S.yaw ?? 0); let mx = 0, mz = 0; for (const c of keys) { const [a, b] = DIR[c]; mx += -fz * a + fx * b; mz += fx * a + fz * b; }
     const hx = lb.pos.x, hz = lb.pos.z, top = clamp(1, 2.6, 1.55 * sl), ux = sh[0] / sl, uz = sh[1] / sl; if (!mx && !mz && S.aim) { mx = S.aim[0] - me.pos.x; mz = S.aim[1] - me.pos.z; const l = Math.hypot(mx, mz); if (l < .12) { mx = mz = 0; if (!down) S.aim = null; } else { mx *= Math.min(1, l * 2) / l; mz *= Math.min(1, l * 2) / l; } }
@@ -39,7 +39,7 @@ export default async function duiying3(ctx) {
     const port = w.port, ex = (hx + me.pos.x) / 2, ez = (hz + me.pos.z) / 2, wp = V(mix(C[0], ex, .4) - th * .9, gy + (port ? 2 : 1.55), Math.max(28.6, mix(C[1], ez, .3) - (port ? 9 : 7.4))), wl = V(mix(C[0], ex, .6) + th * 1.1, gy + (port ? 2.2 : 1.95), ez + 2); cp.lerp(wp, ini ? Math.min(1, dt * 1.6) : 1); cl.lerp(wl, ini ? Math.min(1, dt * 1.6) : 1); ini = 1; S.yaw = Math.atan2(cl.x - cp.x, cl.z - cp.z); w.cam.pos.copy(cp); w.cam.look.copy(cl); w.cam.fov = port ? 58 : 54;
     if (t > 8) hint.style.opacity = 0; if (seg !== S.seg) { S.seg = seg; S.q = LN.filter((l) => +l.when === seg); S.cue = t + 2.4; if (seg === 2) { say('月亮挪了。影子也挪了。'); ctx.audio.sfx('echo', .3); } }
     if (S.q?.length && t > S.cue) { const l = S.q.shift(); g.bark(l.who, l.t, 2800); S.cue = t + 4.8; }
-    if (!S.said && S.inT > 5) { S.said = 1; say('待住了。我低头看自己的手，是黑的。'); } if (S.said === 1 && p > .8) { S.said = 2; say(S.inT / S.all > .55 ? '他抬左手，我也抬左手。没有人教我。' : '他抬左手，我抬了右手。'); }
+    if (!S.said && S.inT > 5) { S.said = 1; say('待住了。我低头看自己的手，是黑的。'); } if (S.said === 1 && p > .62) { S.said = 2; say(S.inT / S.all > .55 ? '他抬左手，我也抬左手。没有人教我。' : '他抬左手，我抬了右手。'); }
     if (p >= 1 && !S.end) { S.end = 1; subs.push(setTimeout(done, 1200)); }
   });
   try { await over; } finally {
