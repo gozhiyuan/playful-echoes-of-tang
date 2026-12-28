@@ -6,7 +6,7 @@
 const D = '!flag.c3_poem';
 export default {
   id: 'ch3', no: '第三章', title: '空山', sub: '天宝三载 · 秋 · 辋川',
-  scroll: 'wangchuan', scene: 'wangchuan', variant: null, spawn: 'start', time: 'day', weather: 'fog', music: 'none', battery: 24,
+  scroll: 'wangchuan', scene: 'wangchuan', world: '3d', variant: null, spawn: 'start', time: 'day', weather: 'fog', music: 'none', battery: 24,
   start: 'ch3_start', paint: 'full', hours: 4, composePoet: 'wangwei', letters: ['wangwei', 'peidi'], juan: { to: 72 },
   actors: [
     { id: 'wangwei', name: '王维', model: 'wangwei', at: 'ww', pose: 'back', era: 744, if: '!flag.c3_met_wang', talk: 'ch3_wangwei', wander: 0 },
@@ -18,6 +18,8 @@ export default {
     // 758
     { id: 'monk_boy', name: '小和尚', model: 'monk_boy', at: 'monk', pose: 'idle', era: 758, talk: 'ch3_o_monk', wander: 0 },
     { id: 'deer2', name: '鹿', model: 'deer', at: 'gate3', pose: 'idle', era: 758, if: "flag.leave_gap=='open' && !flag.c3_poem", talk: 'ch3_o_fence', wander: 0 },
+    { id: 'deer3', name: '鹿', model: 'deer', at: 'deer_b', pose: 'idle', era: 758, if: "flag.leave_gap=='open' && !flag.c3_poem", talk: 'ch3_o_fence', wander: 0 },
+    { id: 'deer4', name: '鹿', model: 'deer', at: 'deer_c', pose: 'idle', era: 758, if: "flag.leave_gap=='open' && !flag.c3_poem", talk: 'ch3_o_fence', wander: 0 },
   ],
   hotspots: [
     { id: 'bridge', at: 'bridge', r: 1.8, era: 744, label: '木板桥', node: 'ch3_h_bridge', if: D },
@@ -50,7 +52,7 @@ export default {
     { id: 's3_pine', title: '一百文', if: "flag.c3_pine=='asked' || flag.c3_pine=='known'", done: "flag.c3_pine=='done'", text: '樵夫收了三年钱，不砍一棵不想砍的树。去问问为什么。', at: 'pine' },
   ],
   needs: {
-    points: ['start', 'stream', 'bridge', 'pine', 'pine_m', 'pine_seat', 'path', 'zhuli', 'cup', 'ww', 'hut', 'window', 'listen', 'qin', 'monk', 'fence', 'gate3', 'woodcutter', 'tracks', 'peidi', 'peidi_n', 'deer', 'seat_l', 'stone', 'seat_r', 'notch'],
+    points: ['deer_b', 'deer_c', 'start', 'stream', 'bridge', 'pine', 'pine_m', 'pine_seat', 'path', 'zhuli', 'cup', 'ww', 'hut', 'window', 'listen', 'qin', 'monk', 'fence', 'gate3', 'woodcutter', 'tracks', 'peidi', 'peidi_n', 'deer', 'seat_l', 'stone', 'seat_r', 'notch'],
     panels: ['valley', 'zhuli', 'luzhai', 'moss'],
     cg: ['c3_cup', 'c3_zhuyu', 'c3_deer', 'c3_moss', 'c3_zhuli', 'c3_seat'],
     items: [],
@@ -70,7 +72,9 @@ export default {
       { who: 'wangwei', when: 'end', t: '……来了。' },
     ],
   },
+  models: ['prop_qin', 'granny', 'child'],
   add: {
+    models: { cui: { file: 'granny' }, monk_boy: { file: 'child' } },   // 还没有这两位的模型，先请人顶着
     cards: {
       zhuying: { name: '竹影', cat: 'mu', mood: 'jing', ch: 3, hidden: false, desc: '一竿一竿绿起来，绿到他袖子边上，停住。' },
       renyu: { name: '人语', cat: 'ren', mood: 'qi', ch: 3, hidden: false, desc: '山把吵架声还了回来，丢了几个字。' },

@@ -155,6 +155,7 @@
   @heart qi 1
   王维|smile: 那就好。省得我认错了地方。
   : 他在右边坐下了。坐下以后，左右看了看，像头一回来。
+@goto wangwei seat_r
 @pose wangwei sit
 @wait 1500
 王维: 去年上元一别，贾君走路慢了。
@@ -216,10 +217,12 @@
 
 ## ch3_peidi_found
 @set c3_peidi
+@show woodcutter
 @goto me peidi d=1.2
 @pose peidi crouch
 @cam peidi~me near
 : 树后头伸出一只手，把我拽了下去。
+@pose me crouch
 裴迪|serious: 嘘！趴下！
 裴迪: ……你谁啊？
 我: 贾淳。王维让我来——
@@ -234,6 +237,8 @@
 裴迪: 你看见鹿没有？这么高，角这么长，今天早上就在这儿——
 @cam woodcutter near
 樵夫: 是羊。
+@pose me idle
+@pose peidi idle
 @cam peidi~woodcutter mid
 裴迪|sad: 辛伯，你见过长角的羊？
 樵夫: ……你没见过？
@@ -1007,8 +1012,8 @@
 -> ch3_after_poem
 
 ## ch3_after_poem
-@goto peidi stone+2.6,0,0 now
-@goto woodcutter stone+4,0,0 now
+@goto peidi seat_l+-1.5,0,.5 now
+@goto woodcutter stone+2.7,0,-.6 now
 @pose peidi read
 @pose me idle
 @pose wangwei idle
@@ -1161,7 +1166,7 @@
 @time morning
 @weather mist
 @warp player bridge
-@goto peidi bridge+1.6,0,0 now
+@goto peidi bridge+.55,0,2 now
 @pose me idle
 @pose peidi idle
 @fade clear 1200
@@ -1172,7 +1177,7 @@
 @end
 
 ## ch3_farewell
-@goto wangwei bridge+-1.4,0,0 now
+@goto wangwei bridge+-.6,0,2.4 now
 @pose wangwei idle
 @cam wangwei~me near
 : 他送到桥头。衣裳换过了，是见客的那一身。

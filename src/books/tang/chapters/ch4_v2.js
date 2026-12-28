@@ -4,7 +4,7 @@
 const DAY2 = 'flag.one_more_day && !flag.c4_extra_done', E = 745, N = 2026, L = 'libai_mid';
 export default {
   id: 'ch4', no: '第四章', title: '将进酒', sub: '天宝四载 · 秋 · 嵩山颍阳山居',
-  scroll: 'songshan', scene: 'songshan', variant: null, spawn: 'start', time: 'day', weather: 'none', music: 'none', battery: 15,
+  scroll: 'songshan', scene: 'songshan', world: '3d', variant: null, spawn: 'start', time: 'day', weather: 'none', music: 'none', battery: 15,
   start: 'ch4_start', paint: 'full', hours: 3, composePoet: 'dufu', letters: ['libai', 'dufu'], juan: { to: 54 }, cover: 'cg/c4_river',
   // 同一 id 从上到下取第一条满足者
   actors: [
@@ -22,9 +22,11 @@ export default {
     { id: 'cenxun', name: '岑勋', model: 'cenxun', at: 'sc', pose: 'sit', era: E, if: 'flag.c4_met_dufu && !flag.c4_morning', talk: 'ch4_cenxun', wander: 0 },
     { id: 'yuandanqiu', name: '元丹丘', model: 'yuandanqiu', at: 'sy', pose: 'lie', era: E, if: 'flag.c4_met_dufu && !flag.c4_morning', talk: 'ch4_danqiu', wander: 0 },
     { id: 'wineboy', name: '沽酒童子', model: 'wineboy', at: 'boy', pose: 'idle', era: E, if: 'flag.c4_met_dufu && !flag.c4_feast', talk: 'ch4_boy', wander: 0 },
+    { id: 'horse', name: '五花马', model: 'horse', at: 'horse_b', pose: 'idle', era: E, if: 'flag.c4_met_dufu && !flag.c4_wine', talk: 'ch4_boy', wander: 0 },
     // 2026
     { id: 'corn', name: '卖玉米的', model: 'cornseller', at: 'corn', pose: 'idle', era: N, talk: 'ch4_o_corn', wander: 0 },
     { id: 'kid', name: '小孩', model: 'kid_now', at: 'kid', pose: 'idle', era: N, talk: 'ch4_o_kid', wander: 0 },
+    { id: 'tour1', name: '游客', model: 'tourist_m', at: 'tour1', pose: 'sit', era: N, talk: 'ch4_o_stele', wander: 0 }, { id: 'tour2', name: '游客', model: 'tourist_f', at: 'tour2', pose: 'idle', era: N, talk: 'ch4_o_tai', wander: 0 },
   ],
   hotspots: [
     { id: 'gate', at: 'shimen', r: 1.6, era: E, label: '石门', node: 'ch4_shimen_look', if: 'flag.c4_met_dufu && !flag.c4_morning' },
@@ -45,7 +47,7 @@ export default {
     { id: 'o_tai', at: 'ter_me', r: 2.2, era: N, label: '观景台', node: 'ch4_o_tai' },
   ],
   gazes: [
-    { image: 'huanghe', at: 'river', y: 0, r: 1, era: E, if: 'flag.c4_met_dufu && !flag.c4_feast', range: 9, node: 'ch4_got_huanghe' },
+    { image: 'huanghe', at: 'river', y: 0, r: 1, era: E, if: 'flag.c4_met_dufu && !flag.c4_feast', range: 62, node: 'ch4_got_huanghe' },
     { image: 'qiufeng', at: 'grass1', y: 1.6, r: .9, era: E, if: 'flag.c4_met_dufu && !flag.c4_feast', range: 7, node: 'ch4_got_qiufeng' },
   ],
   onEra: [{ era: N, if: "flag.c4_fresh=='corner'", node: 'ch4_see' }],
@@ -68,7 +70,7 @@ export default {
     { id: 's4_sword', title: '待我来取', if: 'flag.c4_h_sword && !flag.c4_feast', done: 'flag.c4_sword', text: '歪松上钉着李白的剑。跟他提一句。', at: 'pine' },
   ],
   needs: {
-    points: ['west', 'start', 'sm_l', 'shimen', 'crack', 'sm_r', 'desk_me', 'desk', 'dufu', 'corn', 'kid', 'boy', 'horse', 'seat_me', 'sl', 'table', 'stele', 'sd', 'sc', 'sy', 'furnace', 'grass1', 'grass2', 'grass3', 'pine', 'corner', 'ter_me', 'terrace', 'river'],
+    points: ['horse_b', 'tour1', 'tour2', 'west', 'start', 'sm_l', 'shimen', 'crack', 'sm_r', 'desk_me', 'desk', 'dufu', 'corn', 'kid', 'boy', 'horse', 'seat_me', 'sl', 'table', 'stele', 'sd', 'sc', 'sy', 'furnace', 'grass1', 'grass2', 'grass3', 'pine', 'corner', 'ter_me', 'terrace', 'river'],
     panels: ['shimen', 'tang', 'lutai'], cg: ['c4_river', 'c4_cup', 'c4_hair', 'c4_night', 'c4_part', 'c4_crack', 'c4_kong'], items: [],
   },
   // 传杯：when 见 modes/beimoting_s.js。pass 传得顺，spill 洒了，slow 停在你手里，out_* 有人睡着，last 只剩两个人
@@ -84,6 +86,7 @@ export default {
     ],
   },
   add: {
+    models: { libai_coat: { file: 'libai_mid' }, wineboy: { file: 'child' }, cornseller: { file: 'villager_f' }, kid_now: { file: 'xiaoman_child' }, tourist_m: { file: 'player_m' }, tourist_f: { file: 'xiaoman_adult' } },   // 还没有这几位的模型，先请人顶着
     cards: {
       luoyu: { name: '落羽', cat: 'ren', mood: 'qi', ch: 4, hidden: false, desc: '他一转身就飘出两根。他说是鹤。' },
       chuanbei: { name: '传杯', cat: 'ren', mood: 'hao', ch: 4, hidden: false, desc: '一只杯子绕着桌子走，走到后来，只剩两个人。' },

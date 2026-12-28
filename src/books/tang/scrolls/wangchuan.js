@@ -16,6 +16,7 @@ export default {
     path: { x: 20, z: .2 }, cup: { x: 23, z: .2, deg: 90 }, zhuli: { x: 24.6 }, ww: { x: 24.8, z: .1, deg: -90 }, hut: { x: 28.6, z: -.2 }, window: { x: 31, z: -.1 }, monk: { x: 27, z: .1, deg: -90 }, listen: { x: 29.4, z: .2, deg: 90 }, qin: { x: 33.8, z: 0, deg: -90 },
     fence: { x: 40.6 }, gate3: { x: 42.4, z: -.2, deg: -90 }, woodcutter: { x: 45.4, z: .1, deg: 90 }, tracks: { x: 47.8, z: .3 }, peidi: { x: 50.4, z: .1, deg: -90 }, peidi_n: { x: 27, z: -.1, deg: -90 },
     deer: { x: 66.6, z: -.3, deg: -90 }, seat_l: { x: 61.6, z: .1, deg: 90 }, stone: { x: 62.6, z: 0 }, seat_r: { x: 63.6, z: .1, deg: -90 }, notch: { x: 68.4 },
+    deer_b: { x: -60 }, deer_c: { x: -60 },   // 只有三维版用得上，长卷里放到画外
   },
   shots: { 'start wide': [5, 4.4, 8.8, .85], 'zhuli wide': [25.5, 3.9, 7.4, .9], 'window wide': [30.5, 3.6, 6.6, .9], 'path wide': [21, 3.6, 7, .9], 'fence wide': [42, 3.6, 7, .9], 'stone wide': [63.4, 3.9, 7.4, .9], 'peidi wide': [48, 4.6, 9, .85], 'cup hands': [23.8, 1.9, 1.7, 1] },
   props: [

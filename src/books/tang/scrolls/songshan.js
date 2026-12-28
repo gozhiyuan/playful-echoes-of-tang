@@ -15,6 +15,7 @@ export default {
     desk_me: { x: 10, z: .3, deg: 90 }, desk: { x: 11.4 }, dufu: { x: 11.9, z: -.1, deg: -90 }, corn: { x: 11.9, z: -.1, deg: -90 }, kid: { x: 8.7, z: .1, deg: 90 }, boy: { x: 14.6, z: .1, deg: -90 }, horse: { x: 15.8, z: -.3 },
     seat_me: { x: 22.6, z: .2, deg: 90 }, sl: { x: 24.2, z: -.1, deg: -90 }, table: { x: 25.4, z: .1 }, stele: { x: 25.4, z: -.3 }, sd: { x: 26.8, z: 0, deg: -90 }, sc: { x: 28.2, z: .1, deg: -90 }, sy: { x: 29.8, z: 0, deg: -90 }, furnace: { x: 33.2, z: -.3 },
     grass1: { x: 38.2, z: .3 }, grass2: { x: 40.2, z: .1, deg: 90 }, grass3: { x: 42.2, z: .4 }, pine: { x: 44.4, z: -.2 }, corner: { x: 47, z: .2 }, ter_me: { x: 48.6, z: .2, deg: 90 }, terrace: { x: 50, z: .1, deg: -90 }, river: { x: 51.6, y: 4.6 },
+    horse_b: { x: -60 }, tour1: { x: -60 }, tour2: { x: -60 },   // 只有三维版用得上，长卷里放到画外
   },
   shots: { 'start wide': [5.6, 4.3, 8.6, .9], 'shimen wide': [6, 3.8, 7.2, .9], 'shimen mid': [6, 2.4, 4, 1], 'crack mid': [7.3, 2.2, 2.8, 1], 'desk mid': [11, 2.1, 3, 1], 'table wide': [26, 3, 5.6, 1.15], 'table mid': [25.4, 2, 3, 1], 'stele wide': [25.8, 4, 7.6, .9], 'furnace mid': [33, 2.3, 3.8, 1], 'pine mid': [44.4, 2.7, 4.4, 1], 'pine wide': [44.6, 3.6, 6.6, .9], 'corner mid': [47.2, 2.2, 3.8, 1], 'terrace wide': [49.6, 4.2, 8, .9] },
   props: [
