@@ -52,7 +52,7 @@
    "amb_birds": 0.2
   },
   "fog": {
-   "amb_fog": 0.8
+   "amb_fog": 1.0
   },
   "haul": {
    "amb_haul": 0.75,
@@ -76,8 +76,7 @@
   "night": {
    "amb_boat": 0.55,
    "amb_river_mid": 0.4,
-   "amb_night": 0.45,
-   "amb_fire": 0.0
+   "amb_night": 0.7
   }
  },
  "engine": {
@@ -825,7 +824,7 @@
    ]
   },
   {
-   "id": "breath",
+   "id": "sfx_breath",
    "files": [
     "audio/v2/sfx_breath_1.mp3",
     "audio/v2/sfx_breath_2.mp3",
@@ -845,7 +844,7 @@
    "vol": 0.5
   },
   {
-   "id": "bury",
+   "id": "sfx_bury",
    "files": [
     "audio/v2/sfx_bury_1.mp3",
     "audio/v2/sfx_bury_2.mp3"
@@ -859,7 +858,7 @@
    "vol": 0.65
   },
   {
-   "id": "chisel",
+   "id": "sfx_chisel",
    "files": [
     "audio/v2/sfx_chisel_1.mp3",
     "audio/v2/sfx_chisel_2.mp3",
@@ -881,7 +880,7 @@
    "vol": 0.65
   },
   {
-   "id": "creak",
+   "id": "sfx_creak",
    "files": [
     "audio/v2/sfx_creak_1.mp3",
     "audio/v2/sfx_creak_2.mp3",
@@ -903,7 +902,7 @@
    "vol": 0.5
   },
   {
-   "id": "dig",
+   "id": "sfx_dig",
    "files": [
     "audio/v2/sfx_dig_1.mp3",
     "audio/v2/sfx_dig_2.mp3",
@@ -921,7 +920,7 @@
    "vol": 0.65
   },
   {
-   "id": "gibbon",
+   "id": "sfx_gibbon",
    "files": [
     "audio/v2/sfx_gibbon_1.mp3",
     "audio/v2/sfx_gibbon_2.mp3",
@@ -937,7 +936,7 @@
    "vol": 0.6
   },
   {
-   "id": "gibbon_reply",
+   "id": "sfx_gibbon_reply",
    "files": [
     "audio/v2/sfx_gibbon_reply_1.mp3",
     "audio/v2/sfx_gibbon_reply_2.mp3",
@@ -953,7 +952,7 @@
    "vol": 0.55
   },
   {
-   "id": "haul",
+   "id": "sfx_haul",
    "files": [
     "audio/v2/sfx_haul_1.mp3",
     "audio/v2/sfx_haul_2.mp3",
@@ -971,7 +970,7 @@
    "vol": 0.75
   },
   {
-   "id": "jar",
+   "id": "sfx_jar",
    "files": [
     "audio/v2/sfx_jar_1.mp3",
     "audio/v2/sfx_jar_2.mp3"
@@ -985,7 +984,7 @@
    "vol": 0.6
   },
   {
-   "id": "oar",
+   "id": "sfx_oar",
    "files": [
     "audio/v2/sfx_oar_1.mp3",
     "audio/v2/sfx_oar_2.mp3",
@@ -1003,7 +1002,7 @@
    "vol": 0.7
   },
   {
-   "id": "paper_unfold",
+   "id": "sfx_paper_unfold",
    "files": [
     "audio/v2/sfx_paper_unfold_1.mp3",
     "audio/v2/sfx_paper_unfold_2.mp3",
@@ -1021,7 +1020,7 @@
    "vol": 0.6
   },
   {
-   "id": "peel",
+   "id": "sfx_peel",
    "files": [
     "audio/v2/sfx_peel_1.mp3",
     "audio/v2/sfx_peel_2.mp3",
@@ -1041,7 +1040,7 @@
    "vol": 0.75
   },
   {
-   "id": "peel_back",
+   "id": "sfx_peel_back",
    "files": [
     "audio/v2/sfx_peel_back_1.mp3",
     "audio/v2/sfx_peel_back_2.mp3",
@@ -1059,7 +1058,7 @@
    "vol": 0.65
   },
   {
-   "id": "peel_tick",
+   "id": "sfx_peel_tick",
    "files": [
     "audio/v2/sfx_peel_tick_1.mp3",
     "audio/v2/sfx_peel_tick_2.mp3",
@@ -1081,7 +1080,7 @@
    "vol": 0.35
   },
   {
-   "id": "plant",
+   "id": "sfx_plant",
    "files": [
     "audio/v2/sfx_plant.mp3"
    ],
@@ -1093,7 +1092,7 @@
    "vol": 0.65
   },
   {
-   "id": "pour",
+   "id": "sfx_pour",
    "files": [
     "audio/v2/sfx_pour_1.mp3",
     "audio/v2/sfx_pour_2.mp3",
@@ -1109,7 +1108,7 @@
    "vol": 0.6
   },
   {
-   "id": "rock_scrape",
+   "id": "sfx_rock_scrape",
    "files": [
     "audio/v2/sfx_rock_scrape_1.mp3",
     "audio/v2/sfx_rock_scrape_2.mp3",
@@ -1125,7 +1124,7 @@
    "vol": 0.8
   },
   {
-   "id": "rope",
+   "id": "sfx_rope",
    "files": [
     "audio/v2/sfx_rope_1.mp3",
     "audio/v2/sfx_rope_2.mp3",
@@ -1141,7 +1140,7 @@
    "vol": 0.6
   },
   {
-   "id": "splash",
+   "id": "sfx_splash",
    "files": [
     "audio/v2/sfx_splash_1.mp3",
     "audio/v2/sfx_splash_2.mp3",
@@ -1157,7 +1156,7 @@
    "vol": 0.7
   },
   {
-   "id": "step_pebble",
+   "id": "sfx_step_pebble",
    "files": [
     "audio/v2/sfx_step_pebble_1.mp3",
     "audio/v2/sfx_step_pebble_2.mp3",
@@ -1179,7 +1178,7 @@
    "vol": 0.6
   },
   {
-   "id": "swish",
+   "id": "sfx_swish",
    "files": [
     "audio/v2/sfx_swish_1.mp3",
     "audio/v2/sfx_swish_2.mp3",
@@ -1199,7 +1198,7 @@
    "vol": 0.7
   },
   {
-   "id": "unseal",
+   "id": "sfx_unseal",
    "files": [
     "audio/v2/sfx_unseal.mp3"
    ],

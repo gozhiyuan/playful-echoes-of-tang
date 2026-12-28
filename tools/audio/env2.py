@@ -379,7 +379,7 @@ def build(id):
         f,k,vol,use,p,br=SFX[id];fs=[]
         for i in range(k):
             x=np.asarray(f(seed(id,i),i));x=x*(p/abs(x).max());e=np.nonzero((abs(x) if x.ndim<2 else abs(x).max(1))>.0012)[0];x=fade(x[max(0,e[0]-200):e[-1]+1],.001,min(.06,len(x)/SR*.2));nm=f'{id}_{i+1}' if k>1 else id;save(x,nm,br);fs.append((nm,round(len(x)/SR,2)))
-        M.append(dict(id=id[4:],files=[f'audio/v2/{a}.mp3' for a,_ in fs],dur=[d for _,d in fs],use=use,loop=False,vol=vol));print(id,fs,flush=True)
+        M.append(dict(id=id,files=[f'audio/v2/{a}.mp3' for a,_ in fs],dur=[d for _,d in fs],use=use,loop=False,vol=vol));print(id,fs,flush=True)
     os.makedirs(OUT+'/meta2',exist_ok=True);json.dump(M[0],open(f'{OUT}/meta2/{id}.json','w'),ensure_ascii=False)
 def irs():
     for k,use in(('near','江边、码头、船上：人声、凿石、橹声都过一点（wet 0.06–0.15）'),('far','声源在对岸高处或城头：猿、喊话、鸟（wet 0.3–0.6）'),('fog','雾里：把直达声低通到 1.2k 再过这个（wet 0.4–0.7）')):
@@ -391,7 +391,7 @@ MIX=dict(beach=dict(amb_river_near=.6,amb_river_mid=.6,amb_rapids_far=.4,amb_win
  boat_calm=dict(amb_boat=.6,amb_oar=.6,amb_river_mid=.5,amb_gibbon=.4),boat_rapids=dict(amb_rapids_near=.85,amb_river_mid=.6,amb_boat=.4,amb_gibbon=.55),night=dict(amb_boat=.55,amb_river_mid=.4,amb_night=.7))
 def engine_block(L):
     """与 public/assets/audio/manifest.json 同形的三块，可直接 Object.assign 进 audio.man；files 有多条时随机取一条"""
-    f=lambda x:dict(file=x['file'],loopStart=x['loopStart'],loopEnd=x['loopEnd'],vol=x['vol']);return dict(sfx={x['id']:dict(file=x['files'][0],files=x['files'],vol=x['vol']) for x in L if 'files' in x},amb={x['id']:f(x) for x in L if x['id'].startswith('amb_')},ir={x['id']:x['file'] for x in L if x.get('ir')},stems={x['id']:{k:v for k,v in x.items() if k in('stems','loop','loopStart','loopEnd','sections','loops','vol','dur')} for x in L if 'stems' in x})
+    f=lambda x:dict(file=x['file'],loopStart=x['loopStart'],loopEnd=x['loopEnd'],vol=x['vol']);return dict(sfx={x['id'][4:]:dict(file=x['files'][0],files=x['files'],vol=x['vol']) for x in L if 'files' in x},amb={x['id']:f(x) for x in L if x['id'].startswith('amb_')},ir={x['id']:x['file'] for x in L if x.get('ir')},stems={x['id']:{k:v for k,v in x.items() if k in('stems','loop','loopStart','loopEnd','sections','loops','vol','dur')} for x in L if 'stems' in x})
 def manifest():
     L=[json.load(open(f)) for f in sorted(glob.glob(f'{OUT}/meta2/*.json'))];L=[x for x in L if all(os.path.exists(f'{PUB[:-5]}{y}') for y in x.get('files') or x.get('stems_files') or [x['file']])]
     for x in L:x.pop('stems_files',None);o=dict(note='由 tools/audio/env2.py 与 score2.py 生成，不要手改。循环文件用 loopStart/loopEnd（避开 mp3 首尾填充）；files 是随机变体；vol 是建议音量；mix 是各处底噪配方',mix=MIX,engine=engine_block(L),items=L)
