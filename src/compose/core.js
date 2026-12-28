@@ -44,7 +44,7 @@ export function fits(prev, L) {
 export class Poem {
   /** occ=场合（c6/index.js），images=圈中的意象，heart=心意，env=玩家经历（决定个别句子出不出现） */
   constructor(occ, images, heart, env = {}) {
-    this.occ = occ; this.images = images; this.heart = heart; this.env = env; this.lines = []; this.swaps = [{}, {}, {}, {}].map(() => null); this.need = Math.min(2, images.length);
+    this.occ = occ; this.images = images; this.heart = heart; this.env = env; this.lines = []; this.swaps = [null, null, null, null]; this.need = Math.min(2, images.length);
     this.kernels = occ.kernels.filter((k) => k.heart === heart); this.memo = new Map();
   }
   usable(L) { return L.img.every((i) => this.images.includes(i)) && !(L.cond && this.env[L.cond] === false); }

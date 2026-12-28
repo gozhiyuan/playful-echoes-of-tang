@@ -80,6 +80,433 @@
    "amb_fire": 0.0
   }
  },
+ "engine": {
+  "sfx": {
+   "breath": {
+    "file": "audio/v2/sfx_breath_1.mp3",
+    "files": [
+     "audio/v2/sfx_breath_1.mp3",
+     "audio/v2/sfx_breath_2.mp3",
+     "audio/v2/sfx_breath_3.mp3",
+     "audio/v2/sfx_breath_4.mp3",
+     "audio/v2/sfx_breath_5.mp3"
+    ],
+    "vol": 0.5
+   },
+   "bury": {
+    "file": "audio/v2/sfx_bury_1.mp3",
+    "files": [
+     "audio/v2/sfx_bury_1.mp3",
+     "audio/v2/sfx_bury_2.mp3"
+    ],
+    "vol": 0.65
+   },
+   "chisel": {
+    "file": "audio/v2/sfx_chisel_1.mp3",
+    "files": [
+     "audio/v2/sfx_chisel_1.mp3",
+     "audio/v2/sfx_chisel_2.mp3",
+     "audio/v2/sfx_chisel_3.mp3",
+     "audio/v2/sfx_chisel_4.mp3",
+     "audio/v2/sfx_chisel_5.mp3",
+     "audio/v2/sfx_chisel_6.mp3"
+    ],
+    "vol": 0.65
+   },
+   "creak": {
+    "file": "audio/v2/sfx_creak_1.mp3",
+    "files": [
+     "audio/v2/sfx_creak_1.mp3",
+     "audio/v2/sfx_creak_2.mp3",
+     "audio/v2/sfx_creak_3.mp3",
+     "audio/v2/sfx_creak_4.mp3",
+     "audio/v2/sfx_creak_5.mp3",
+     "audio/v2/sfx_creak_6.mp3"
+    ],
+    "vol": 0.5
+   },
+   "dig": {
+    "file": "audio/v2/sfx_dig_1.mp3",
+    "files": [
+     "audio/v2/sfx_dig_1.mp3",
+     "audio/v2/sfx_dig_2.mp3",
+     "audio/v2/sfx_dig_3.mp3",
+     "audio/v2/sfx_dig_4.mp3"
+    ],
+    "vol": 0.65
+   },
+   "gibbon": {
+    "file": "audio/v2/sfx_gibbon_1.mp3",
+    "files": [
+     "audio/v2/sfx_gibbon_1.mp3",
+     "audio/v2/sfx_gibbon_2.mp3",
+     "audio/v2/sfx_gibbon_3.mp3"
+    ],
+    "vol": 0.6
+   },
+   "gibbon_reply": {
+    "file": "audio/v2/sfx_gibbon_reply_1.mp3",
+    "files": [
+     "audio/v2/sfx_gibbon_reply_1.mp3",
+     "audio/v2/sfx_gibbon_reply_2.mp3",
+     "audio/v2/sfx_gibbon_reply_3.mp3"
+    ],
+    "vol": 0.55
+   },
+   "haul": {
+    "file": "audio/v2/sfx_haul_1.mp3",
+    "files": [
+     "audio/v2/sfx_haul_1.mp3",
+     "audio/v2/sfx_haul_2.mp3",
+     "audio/v2/sfx_haul_3.mp3",
+     "audio/v2/sfx_haul_4.mp3"
+    ],
+    "vol": 0.75
+   },
+   "jar": {
+    "file": "audio/v2/sfx_jar_1.mp3",
+    "files": [
+     "audio/v2/sfx_jar_1.mp3",
+     "audio/v2/sfx_jar_2.mp3"
+    ],
+    "vol": 0.6
+   },
+   "oar": {
+    "file": "audio/v2/sfx_oar_1.mp3",
+    "files": [
+     "audio/v2/sfx_oar_1.mp3",
+     "audio/v2/sfx_oar_2.mp3",
+     "audio/v2/sfx_oar_3.mp3",
+     "audio/v2/sfx_oar_4.mp3"
+    ],
+    "vol": 0.7
+   },
+   "paper_unfold": {
+    "file": "audio/v2/sfx_paper_unfold_1.mp3",
+    "files": [
+     "audio/v2/sfx_paper_unfold_1.mp3",
+     "audio/v2/sfx_paper_unfold_2.mp3",
+     "audio/v2/sfx_paper_unfold_3.mp3",
+     "audio/v2/sfx_paper_unfold_4.mp3"
+    ],
+    "vol": 0.6
+   },
+   "peel": {
+    "file": "audio/v2/sfx_peel_1.mp3",
+    "files": [
+     "audio/v2/sfx_peel_1.mp3",
+     "audio/v2/sfx_peel_2.mp3",
+     "audio/v2/sfx_peel_3.mp3",
+     "audio/v2/sfx_peel_4.mp3",
+     "audio/v2/sfx_peel_5.mp3"
+    ],
+    "vol": 0.75
+   },
+   "peel_back": {
+    "file": "audio/v2/sfx_peel_back_1.mp3",
+    "files": [
+     "audio/v2/sfx_peel_back_1.mp3",
+     "audio/v2/sfx_peel_back_2.mp3",
+     "audio/v2/sfx_peel_back_3.mp3",
+     "audio/v2/sfx_peel_back_4.mp3"
+    ],
+    "vol": 0.65
+   },
+   "peel_tick": {
+    "file": "audio/v2/sfx_peel_tick_1.mp3",
+    "files": [
+     "audio/v2/sfx_peel_tick_1.mp3",
+     "audio/v2/sfx_peel_tick_2.mp3",
+     "audio/v2/sfx_peel_tick_3.mp3",
+     "audio/v2/sfx_peel_tick_4.mp3",
+     "audio/v2/sfx_peel_tick_5.mp3",
+     "audio/v2/sfx_peel_tick_6.mp3"
+    ],
+    "vol": 0.35
+   },
+   "plant": {
+    "file": "audio/v2/sfx_plant.mp3",
+    "files": [
+     "audio/v2/sfx_plant.mp3"
+    ],
+    "vol": 0.65
+   },
+   "pour": {
+    "file": "audio/v2/sfx_pour_1.mp3",
+    "files": [
+     "audio/v2/sfx_pour_1.mp3",
+     "audio/v2/sfx_pour_2.mp3",
+     "audio/v2/sfx_pour_3.mp3"
+    ],
+    "vol": 0.6
+   },
+   "rock_scrape": {
+    "file": "audio/v2/sfx_rock_scrape_1.mp3",
+    "files": [
+     "audio/v2/sfx_rock_scrape_1.mp3",
+     "audio/v2/sfx_rock_scrape_2.mp3",
+     "audio/v2/sfx_rock_scrape_3.mp3"
+    ],
+    "vol": 0.8
+   },
+   "rope": {
+    "file": "audio/v2/sfx_rope_1.mp3",
+    "files": [
+     "audio/v2/sfx_rope_1.mp3",
+     "audio/v2/sfx_rope_2.mp3",
+     "audio/v2/sfx_rope_3.mp3"
+    ],
+    "vol": 0.6
+   },
+   "splash": {
+    "file": "audio/v2/sfx_splash_1.mp3",
+    "files": [
+     "audio/v2/sfx_splash_1.mp3",
+     "audio/v2/sfx_splash_2.mp3",
+     "audio/v2/sfx_splash_3.mp3"
+    ],
+    "vol": 0.7
+   },
+   "step_pebble": {
+    "file": "audio/v2/sfx_step_pebble_1.mp3",
+    "files": [
+     "audio/v2/sfx_step_pebble_1.mp3",
+     "audio/v2/sfx_step_pebble_2.mp3",
+     "audio/v2/sfx_step_pebble_3.mp3",
+     "audio/v2/sfx_step_pebble_4.mp3",
+     "audio/v2/sfx_step_pebble_5.mp3",
+     "audio/v2/sfx_step_pebble_6.mp3"
+    ],
+    "vol": 0.6
+   },
+   "swish": {
+    "file": "audio/v2/sfx_swish_1.mp3",
+    "files": [
+     "audio/v2/sfx_swish_1.mp3",
+     "audio/v2/sfx_swish_2.mp3",
+     "audio/v2/sfx_swish_3.mp3",
+     "audio/v2/sfx_swish_4.mp3",
+     "audio/v2/sfx_swish_5.mp3"
+    ],
+    "vol": 0.7
+   },
+   "unseal": {
+    "file": "audio/v2/sfx_unseal.mp3",
+    "files": [
+     "audio/v2/sfx_unseal.mp3"
+    ],
+    "vol": 0.6
+   }
+  },
+  "amb": {
+   "amb_birds": {
+    "file": "audio/v2/amb_birds.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 49.25,
+    "vol": 0.45
+   },
+   "amb_boat": {
+    "file": "audio/v2/amb_boat.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 43.25,
+    "vol": 0.6
+   },
+   "amb_fire": {
+    "file": "audio/v2/amb_fire.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 37.25,
+    "vol": 0.55
+   },
+   "amb_fog": {
+    "file": "audio/v2/amb_fog.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 43.25,
+    "vol": 0.7
+   },
+   "amb_gibbon": {
+    "file": "audio/v2/amb_gibbon.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 58.25,
+    "vol": 0.6
+   },
+   "amb_haul": {
+    "file": "audio/v2/amb_haul.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 32.25,
+    "vol": 0.75
+   },
+   "amb_night": {
+    "file": "audio/v2/amb_night.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 53.25,
+    "vol": 0.45
+   },
+   "amb_oar": {
+    "file": "audio/v2/amb_oar.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 32.65,
+    "vol": 0.7
+   },
+   "amb_peel_hold": {
+    "file": "audio/v2/amb_peel_hold.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 9.25,
+    "vol": 0.4
+   },
+   "amb_pines": {
+    "file": "audio/v2/amb_pines.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 41.25,
+    "vol": 0.5
+   },
+   "amb_rapids_far": {
+    "file": "audio/v2/amb_rapids_far.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 53.25,
+    "vol": 0.5
+   },
+   "amb_rapids_near": {
+    "file": "audio/v2/amb_rapids_near.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 37.25,
+    "vol": 0.8
+   },
+   "amb_river_mid": {
+    "file": "audio/v2/amb_river_mid.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 47.25,
+    "vol": 0.6
+   },
+   "amb_river_near": {
+    "file": "audio/v2/amb_river_near.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 41.25,
+    "vol": 0.55
+   },
+   "amb_wind_cloth": {
+    "file": "audio/v2/amb_wind_cloth.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 29.25,
+    "vol": 0.5
+   },
+   "amb_wind_gorge": {
+    "file": "audio/v2/amb_wind_gorge.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 47.25,
+    "vol": 0.5
+   }
+  },
+  "ir": {
+   "ir_far": "audio/v2/ir_far.mp3",
+   "ir_fog": "audio/v2/ir_fog.mp3",
+   "ir_near": "audio/v2/ir_near.mp3"
+  },
+  "stems": {
+   "mus_nishui": {
+    "loop": true,
+    "dur": 64,
+    "stems": {
+     "base": "audio/v2/mus_nishui_base.mp3",
+     "drum": "audio/v2/mus_nishui_drum.mp3",
+     "qin": "audio/v2/mus_nishui_qin.mp3",
+     "xiao": "audio/v2/mus_nishui_xiao.mp3",
+     "rope": "audio/v2/mus_nishui_rope.mp3"
+    },
+    "vol": 0.8,
+    "loopStart": 0.25,
+    "loopEnd": 64.25
+   },
+   "mus_qing": {
+    "loop": true,
+    "dur": 72,
+    "stems": {
+     "base": "audio/v2/mus_qing_base.mp3",
+     "now": "audio/v2/mus_qing_now.mp3",
+     "then": "audio/v2/mus_qing_then.mp3"
+    },
+    "vol": 0.8,
+    "loopStart": 0.25,
+    "loopEnd": 72.25
+   },
+   "mus_shunshui": {
+    "loop": false,
+    "dur": 102.49,
+    "stems": {
+     "qin": "audio/v2/mus_shunshui_qin.mp3",
+     "zheng": "audio/v2/mus_shunshui_zheng.mp3",
+     "pad": "audio/v2/mus_shunshui_pad.mp3",
+     "ruan": "audio/v2/mus_shunshui_ruan.mp3",
+     "drum": "audio/v2/mus_shunshui_drum.mp3",
+     "lead": "audio/v2/mus_shunshui_lead.mp3",
+     "solo": "audio/v2/mus_shunshui_solo.mp3"
+    },
+    "vol": 0.8,
+    "sections": [
+     {
+      "name": "推开",
+      "start": 0.0,
+      "bpm": 56,
+      "bars": 4
+     },
+     {
+      "name": "一",
+      "start": 8.571,
+      "bpm": 66,
+      "bars": 8
+     },
+     {
+      "name": "二",
+      "start": 23.117,
+      "bpm": 76,
+      "bars": 8
+     },
+     {
+      "name": "三",
+      "start": 35.748,
+      "bpm": 88,
+      "bars": 8
+     },
+     {
+      "name": "三又",
+      "start": 46.658,
+      "bpm": 92,
+      "bars": 8
+     },
+     {
+      "name": "四",
+      "start": 57.092,
+      "bpm": 102,
+      "bars": 8
+     },
+     {
+      "name": "四又",
+      "start": 66.504,
+      "bpm": 108,
+      "bars": 8
+     },
+     {
+      "name": "撤",
+      "start": 75.393,
+      "bpm": 112,
+      "bars": 8
+     },
+     {
+      "name": "一根弦",
+      "start": 81.822,
+      "bpm": 112,
+      "bars": 0
+     }
+    ],
+    "loops": [
+     "二",
+     "三",
+     "三又",
+     "四",
+     "四又"
+    ]
+   }
+  }
+ },
  "items": [
   {
    "id": "amb_birds",
@@ -398,7 +825,7 @@
    ]
   },
   {
-   "id": "sfx_breath",
+   "id": "breath",
    "files": [
     "audio/v2/sfx_breath_1.mp3",
     "audio/v2/sfx_breath_2.mp3",
@@ -418,7 +845,7 @@
    "vol": 0.5
   },
   {
-   "id": "sfx_bury",
+   "id": "bury",
    "files": [
     "audio/v2/sfx_bury_1.mp3",
     "audio/v2/sfx_bury_2.mp3"
@@ -432,7 +859,7 @@
    "vol": 0.65
   },
   {
-   "id": "sfx_chisel",
+   "id": "chisel",
    "files": [
     "audio/v2/sfx_chisel_1.mp3",
     "audio/v2/sfx_chisel_2.mp3",
@@ -454,7 +881,7 @@
    "vol": 0.65
   },
   {
-   "id": "sfx_creak",
+   "id": "creak",
    "files": [
     "audio/v2/sfx_creak_1.mp3",
     "audio/v2/sfx_creak_2.mp3",
@@ -476,7 +903,7 @@
    "vol": 0.5
   },
   {
-   "id": "sfx_dig",
+   "id": "dig",
    "files": [
     "audio/v2/sfx_dig_1.mp3",
     "audio/v2/sfx_dig_2.mp3",
@@ -494,7 +921,7 @@
    "vol": 0.65
   },
   {
-   "id": "sfx_gibbon",
+   "id": "gibbon",
    "files": [
     "audio/v2/sfx_gibbon_1.mp3",
     "audio/v2/sfx_gibbon_2.mp3",
@@ -510,7 +937,7 @@
    "vol": 0.6
   },
   {
-   "id": "sfx_gibbon_reply",
+   "id": "gibbon_reply",
    "files": [
     "audio/v2/sfx_gibbon_reply_1.mp3",
     "audio/v2/sfx_gibbon_reply_2.mp3",
@@ -526,7 +953,25 @@
    "vol": 0.55
   },
   {
-   "id": "sfx_jar",
+   "id": "haul",
+   "files": [
+    "audio/v2/sfx_haul_1.mp3",
+    "audio/v2/sfx_haul_2.mp3",
+    "audio/v2/sfx_haul_3.mp3",
+    "audio/v2/sfx_haul_4.mp3"
+   ],
+   "dur": [
+    2.44,
+    2.01,
+    2.03,
+    2.19
+   ],
+   "use": "拉纤一声：绳子吃劲、一群人脚陷进卵石、呼出一口气。约 2 秒，一步一放",
+   "loop": false,
+   "vol": 0.75
+  },
+  {
+   "id": "jar",
    "files": [
     "audio/v2/sfx_jar_1.mp3",
     "audio/v2/sfx_jar_2.mp3"
@@ -540,7 +985,7 @@
    "vol": 0.6
   },
   {
-   "id": "sfx_oar",
+   "id": "oar",
    "files": [
     "audio/v2/sfx_oar_1.mp3",
     "audio/v2/sfx_oar_2.mp3",
@@ -558,7 +1003,7 @@
    "vol": 0.7
   },
   {
-   "id": "sfx_paper_unfold",
+   "id": "paper_unfold",
    "files": [
     "audio/v2/sfx_paper_unfold_1.mp3",
     "audio/v2/sfx_paper_unfold_2.mp3",
@@ -576,7 +1021,7 @@
    "vol": 0.6
   },
   {
-   "id": "sfx_peel",
+   "id": "peel",
    "files": [
     "audio/v2/sfx_peel_1.mp3",
     "audio/v2/sfx_peel_2.mp3",
@@ -596,7 +1041,7 @@
    "vol": 0.75
   },
   {
-   "id": "sfx_peel_back",
+   "id": "peel_back",
    "files": [
     "audio/v2/sfx_peel_back_1.mp3",
     "audio/v2/sfx_peel_back_2.mp3",
@@ -614,7 +1059,29 @@
    "vol": 0.65
   },
   {
-   "id": "sfx_plant",
+   "id": "peel_tick",
+   "files": [
+    "audio/v2/sfx_peel_tick_1.mp3",
+    "audio/v2/sfx_peel_tick_2.mp3",
+    "audio/v2/sfx_peel_tick_3.mp3",
+    "audio/v2/sfx_peel_tick_4.mp3",
+    "audio/v2/sfx_peel_tick_5.mp3",
+    "audio/v2/sfx_peel_tick_6.mp3"
+   ],
+   "dur": [
+    0.06,
+    0.08,
+    0.1,
+    0.12,
+    0.15,
+    0.18
+   ],
+   "use": "按住揭时，指尖跟着动，纤维轻响一小下（60–180 毫秒）；拖得越快放得越密",
+   "loop": false,
+   "vol": 0.35
+  },
+  {
+   "id": "plant",
    "files": [
     "audio/v2/sfx_plant.mp3"
    ],
@@ -626,7 +1093,7 @@
    "vol": 0.65
   },
   {
-   "id": "sfx_pour",
+   "id": "pour",
    "files": [
     "audio/v2/sfx_pour_1.mp3",
     "audio/v2/sfx_pour_2.mp3",
@@ -642,7 +1109,7 @@
    "vol": 0.6
   },
   {
-   "id": "sfx_rock_scrape",
+   "id": "rock_scrape",
    "files": [
     "audio/v2/sfx_rock_scrape_1.mp3",
     "audio/v2/sfx_rock_scrape_2.mp3",
@@ -653,12 +1120,12 @@
     2.2,
     1.5
    ],
-   "use": "船底擦过礁石：木头闷响，一路刮过去",
+   "use": "撞上、刮过礁石：木头闷响，一路刮过去",
    "loop": false,
    "vol": 0.8
   },
   {
-   "id": "sfx_rope",
+   "id": "rope",
    "files": [
     "audio/v2/sfx_rope_1.mp3",
     "audio/v2/sfx_rope_2.mp3",
@@ -674,7 +1141,7 @@
    "vol": 0.6
   },
   {
-   "id": "sfx_splash",
+   "id": "splash",
    "files": [
     "audio/v2/sfx_splash_1.mp3",
     "audio/v2/sfx_splash_2.mp3",
@@ -690,7 +1157,7 @@
    "vol": 0.7
   },
   {
-   "id": "sfx_step_pebble",
+   "id": "step_pebble",
    "files": [
     "audio/v2/sfx_step_pebble_1.mp3",
     "audio/v2/sfx_step_pebble_2.mp3",
@@ -712,7 +1179,27 @@
    "vol": 0.6
   },
   {
-   "id": "sfx_unseal",
+   "id": "swish",
+   "files": [
+    "audio/v2/sfx_swish_1.mp3",
+    "audio/v2/sfx_swish_2.mp3",
+    "audio/v2/sfx_swish_3.mp3",
+    "audio/v2/sfx_swish_4.mp3",
+    "audio/v2/sfx_swish_5.mp3"
+   ],
+   "dur": [
+    1.22,
+    1.13,
+    1.03,
+    1.1,
+    1.16
+   ],
+   "use": "擦过礁石（没撞上）：水从石头上翻过去，呼地一声从前到后",
+   "loop": false,
+   "vol": 0.7
+  },
+  {
+   "id": "unseal",
    "files": [
     "audio/v2/sfx_unseal.mp3"
    ],

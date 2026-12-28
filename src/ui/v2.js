@@ -22,6 +22,7 @@ export function install(UI) {
   P.eraTag = function (name, era) { const w = this.game?.world, back = era !== w?.eras?.[0]; this.el.classList.toggle('under', back); if (this.peelEl) this.peelEl.querySelector('b').textContent = back ? '落' : '揭'; this.eraEl?.remove(); const e = this.eraEl = h('div.eratag', { role: 'status' }, [...name].map((c, i) => h('b', { text: c, style: { '--i': i } }))); this.hudEl.append(e); enter(e); };
   // ---------- 时辰：一炷香一格 ----------
   P.hours = function (n, max = 6) { if (!this.hourEl) { this.hourEl = h('div.hours', { role: 'status' }, h('span'), h('em')); this.hudEl.append(this.hourEl); } const e = this.hourEl; e.classList.toggle('in', n > 0 || max > 0); e.classList.toggle('low', n <= 1); e.setAttribute('aria-label', `还剩${CN(n)}个时辰`); e.firstChild.replaceChildren(...Array.from({ length: max || 0 }, (_, i) => h('i' + (i < n ? '' : '.x')))); e.lastChild.textContent = n > 0 ? `天黑前还有${CN(n)}个时辰` : '天要黑了'; };
+  P.juanwei = async function (g, ch, s) { this.endTalk(); this.hud(false); this.interact(null); return (await import('./juan.js')).juanwei(this, g, ch, s); };
   // ---------- 他会记得 ----------
   P.memo = function (who, m) { const e = h('div.memo', { role: 'status' }, h('i'), h('span', { text: `${who}会记得` }), m.short && h('em', { text: m.short })); this.unlockEl.append(e); enter(e); setTimeout(() => leave(e, 900), 3600); return true; };
   // ---------- 大像：长卷章节用插画，没有就退回 V1 的 ----------
