@@ -151,7 +151,7 @@ export class Post {
     this.r = renderer; this.u = { tC: { value: null }, tD: { value: null }, uNF: { value: new THREE.Vector2(.2, 900) }, uPx: { value: new THREE.Vector2() }, uLine: { value: 1 }, uGrain: { value: 1 }, uVig: { value: 1 }, uFade: { value: new THREE.Vector4(.94, .9, .82, 0) }, uWarp: { value: 0 }, uSat: { value: 1.06 }, uCon: { value: 1.0 }, uDrunk: { value: 0 }, tB: { value: null }, uBloom: { value: .35 }, uAsp: { value: 1.7 }, ...uni() };
     this.scene = new THREE.Scene(); this.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
     this.mat = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: this.u, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: /* glsl */`
-      varying vec2 u;uniform sampler2D tC,tD,tB,uNoise;uniform float uBloom;uniform vec2 uNF,uPx;uniform float uLine,uGrain,uVig,uSat,uCon,uTime,uDrunk,uAsp;uniform vec4 uFade;uniform vec3 uPaper,uInk,uMist;uniform float uPaint;
+      varying vec2 u;uniform sampler2D tC,tD,tB,uNoise;uniform float uBloom;uniform vec2 uNF,uPx;uniform float uLine,uGrain,uVig,uSat,uCon,uTime,uDrunk,uAsp;uniform vec4 uFade,uFog;uniform vec3 uPaper,uInk,uMist;uniform float uPaint;
       float L(vec2 p){float z=texture2D(tD,p).r*2.-1.;return 2.*uNF.x*uNF.y/(uNF.y+uNF.x-z*(uNF.y-uNF.x));}
       void main(){vec2 au=vec2(u.x*uAsp,u.y);vec4 n=texture2D(uNoise,au*1.6);
         vec2 p=u+(n.rg-.5)*uPx*1.6;
@@ -165,7 +165,7 @@ export class Post {
         float ne=smoothstep(.13,.4,abs(na-nb)+abs(ns-nt))*(1.-smoothstep(25.,70.,d));
         float ln=max(le,ne*.62)*uLine*(1.-smoothstep(60.,260.,d)*.92)*(.72+.5*n.r);
         {float m=d,k=c0.a;if(a<m){m=a;k=na;}if(b<m){m=b;k=nb;}if(s<m){m=s;k=ns;}if(t<m)k=nt;ln*=1.-.9*step(abs(k-.5),.035)*(1.-smoothstep(12.,40.,d));}   // 近处的草叶不勾线：最靠前那一点是叶子（alpha 恰为 .5）就淡下去
-        float isMist=1.-smoothstep(.02,.22,distance(c,uMist));ln*=1.-isMist*.75*uPaint;
+        float isMist=1.-smoothstep(.02,.22,distance(c,uMist));ln*=1.-isMist*.75*uPaint;if(uFog.y<30.)ln*=1.-smoothstep(uFog.y*.45,uFog.y*1.02,d);   // 大雪白茫（雾尽头不到三十米）里，墨线也一起没掉
         c=mix(c,uInk*.6+c*.22,clamp(ln,0.,1.)*.82);
         if(uBloom>0.){vec3 b=texture2D(tB,p).rgb;c+=b*uBloom*(1.-c*.55);}
         float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,uSat);c=(c-.5)*uCon+.5;
