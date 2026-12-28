@@ -1,0 +1,16 @@
+"""只取某章的几张活儿，写成 one/<id>.json：python job1.py 章 组 去处目录 [id,id…]
+定妆图没画（三维版不需要）时，参照图改用三维转身图 out/t3_<人>.png；都没有就不带参照。打印写下的 id。在出图目录里跑。"""
+import sys,os,io,json,contextlib,subprocess
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+mod,grp,dst,*ids=sys.argv[1:];ids=ids[0].split(',') if ids else None
+sys.argv=['x']
+with contextlib.redirect_stdout(io.StringIO()):import cast3d
+T={'out/'+i+'.png':'out/t3_'+k+'.png' for k,(m,i) in cast3d.ART.items()}
+T.update({'out/pj_m.png':'out/t3_player_m.png','out/pj_f.png':'out/t3_player_f.png','out/c0_pm.png':'out/t3_player_m.png','out/c0_pf.png':'out/t3_player_f.png'})
+H=os.path.dirname(os.path.abspath(__file__))
+for o in json.loads(subprocess.run([sys.executable,f'{H}/{mod}.py',grp],capture_output=True,text=True,check=True).stdout):
+    if ids and o['id'] not in ids:continue
+    r=[x if os.path.exists(x) else T.get(x) for x in (o.get('ref') or [])];r=[x for x in r if x and os.path.exists(x)]
+    o['ref']=r or None
+    if not r:o.pop('ref')
+    json.dump([o],open(f"{dst}/{o['id']}.json",'w'),ensure_ascii=False);print(o['id'])
