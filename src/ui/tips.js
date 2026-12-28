@@ -21,7 +21,7 @@ export function firstMoves(ui, dt, pl) {
 export function tip(ui, id, anchor) {
   if (!id) { hide(); return; } if (seen[id] || cur) return; seenTip(id); if (id === 'read' && ui.game?.fast) return;
   const el = h('div.tip.tip-' + id, { role: 'status' }, TEXT(ui.input.touch)[id].split('\n').map(t => h('p', { text: t }))); ui.topEl.append(el); cur = { id, el };
-  if (anchor?.isConnected) { const r = anchor.getBoundingClientRect(), w = el.offsetWidth, H = el.offsetHeight, up = r.top > innerHeight / 2; const x = Math.max(10, Math.min(innerWidth - w - 10, r.left + r.width / 2 - w / 2)); el.style.left = x + 'px'; el.style.top = (up ? r.top - H - 14 : r.bottom + 12) + 'px'; el.style.setProperty('--ax', r.left + r.width / 2 - x + 'px'); el.classList.add(up ? 'up' : 'dn'); } else el.classList.add('mid');
+  if (anchor?.isConnected) { const r0 = anchor.getBoundingClientRect(), tx = anchor.closest('.txt')?.getBoundingClientRect(), r = { left: r0.left, width: r0.width, bottom: r0.bottom, top: tx ? Math.min(r0.top, tx.top) : r0.top } /* 词在第几行都一样：让到整段台词上头 */, w = el.offsetWidth, H = el.offsetHeight, up = r.top > innerHeight / 2; const x = Math.max(10, Math.min(innerWidth - w - 10, r.left + r.width / 2 - w / 2)); el.style.left = x + 'px'; el.style.top = (up ? r.top - H - 14 : r.bottom + 12) + 'px'; el.style.setProperty('--ax', r.left + r.width / 2 - x + 'px'); el.classList.add(up ? 'up' : 'dn'); } else el.classList.add('mid');
   enter(el); tm = setTimeout(hide, 9000);
 }
 // ---- 读过的句子 ----
