@@ -1666,7 +1666,7 @@
 小满: 师父！{word}字，我一天也没写错过！
 @fade paper 1600
 : 白色漫过矶石，漫过雪上的脚印，漫到我脚边。
-@if flag.one_more_day && flag.silence=='mediated' && !flag.burned && count.images>=24 && (flag.ww_friend=='friend' || bond.wangwei>=50)
+@if flag.one_more_day && flag.silence=='mediated' && !flag.burned && count.images>=48 && (flag.ww_friend=='friend' || bond.wangwei>=50)
   -> ch7_to_banquet
 @end
 @chapter ch8
