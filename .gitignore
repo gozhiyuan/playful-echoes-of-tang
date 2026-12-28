@@ -4,4 +4,5 @@ out
 tools/audio/out
 __pycache__
 dist-artifact
+dist-demo
 .wrangler

@@ -7,6 +7,7 @@
   "dev": "vite",
   "build": "vite build",
   "build:artifact": "vite build --mode artifact",
+    "build:demo": "vite build --mode demo",
   "serve": "node tools/serve_cf.mjs dist 8788",
   "audit": "node tools/audit_build.mjs dist"
  },
