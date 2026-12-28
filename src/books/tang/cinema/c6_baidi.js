@@ -17,8 +17,8 @@ export default { id: 'c6_baidi', async create(S) {
     { a: wild + (blur - wild) * .5, b: blur + .3, art: 'cg/f6_prow', from: [.62, .5, 1.16], to: [.5, .52, 1.04], par: -.04, inn: .5, v: { from: [.62, .5, 1.06], to: [.52, .5, 1] } },
     // 轻舟已过万重山：山甩成颜色
     { a: blur, b: open + .9, run: true, ...run2, cam: (u, d, p) => [0, p ? 4.7 : 3.75, (p ? 10.6 : 8.4) - .9 * ss(0, d, u)], layers: LY({ off: .4, boat: { x: v ? 0 : -.3, y: v ? .6 : 1.05 } }) },
-    // 已过
-    { a: open, b: D + 1, art: 'cg/c6_wide', from: [.5, .5, 1.26], to: [.5, .52, 1.0], par: .022, inn: 1.5, flow: 1, v: { from: [.5, .5, 1.12], to: [.5, .5, 1] } },
+    // 已过：从船上一口气退出去，江越退越宽
+    { a: open, b: D + 1, art: 'cg/c6_wide', from: [.5, .32, 2.15], to: [.5, .52, 1.0], par: .022, inn: 1.5, flow: 1, v: { from: [.5, .34, 1.7], to: [.5, .5, 1] } },
   ]);
   const U = S.post.u; return { update(t) { P.at(t); const F = U.uFade.value; F.set(.95, .92, .85, 0); if (t < .9) F.w = 1 - ss(0, .9, t); if (t > D - 1.8) F.w = ss(D - 1.8, D - .1, t); }, dispose: P.dispose };
 } };
