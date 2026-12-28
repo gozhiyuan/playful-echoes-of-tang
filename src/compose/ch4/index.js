@@ -1,5 +1,6 @@
 // 场合 ch4：嵩山，灯油快没了，三个人睡着。评语由杜甫说
 import { parse } from '../core.js';
+import voice from './voice.js';
 import xi from './xi.js'; import gui from './gui.js'; import yuan from './yuan.js';
 export const images = {
   huanghe:   { name: '黄河', mark: '河', seen: '从天边直接掉下来，不带一点商量。', fx: { wave: .7 } },
@@ -29,7 +30,9 @@ const REL = {
   'chuanbei+zhangben': '传了多少圈，我数到三十一，睡着了。', 'candeng+chuanbei': '杯子空了，灯也快空了。', 'candeng+zhangben': '就着这一点亮，记这一点事。',
 };
 export default {
-  id: 'ch4', where: '嵩山颍阳山居', when: '天宝四载秋', poet: 'dufu', images, hearts, rel: REL, pick: [3, 4],
+  always: ['candeng', 'zhangben', 'chuanbei'], // 见得太少时补上
+  words: { images: ['一天一夜，你看见了这些。', '圈三四样，趁灯还亮着。'], heart: ['油不多了。哪一件，你想说？', '他们睡着了，说吧。'], skip: '今晚不写', look: '换一个，看看桌上那点亮。' },
+   id: 'ch4', where: '嵩山颍阳山居', when: '天宝四载秋', voice, poet: 'dufu', images, hearts, rel: REL, pick: [3, 4],
   kernels: [[xi, 'xi'], [gui, 'gui'], [yuan, 'yuan']].flatMap(([t, h]) => parse(t, h)),
   marks: Object.fromEntries(Object.entries(images).flatMap(([id, o]) => [...o.mark].map((c) => [c, id]))),
   titles: (heart, used) => [...titles[heart], ...(used[0] ? [byImg[used[0]]] : [])],

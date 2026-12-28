@@ -1,46 +1,30 @@
 // 评语：指着这一首说。近似，不是权威；不给总分。
 // 台词里的 {l}=那一句，{c}=那个字，{d}=建议换的字，{w}=换了会怎样，{a}/{b}=改前改后的字
 import { metre, rhyme } from './yun.js'; import { REPEAT_OK } from './core.js';
-const pick = (a, n) => a[Math.abs(n) % a.length], fill = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k] ?? ''), hash = (s) => [...s].reduce((h, c) => (h * 31 + c.codePointAt(0)) | 0, 7);
+const fill = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k] ?? ''), hash = (s) => [...s].reduce((h, c) => (h * 31 + c.codePointAt(0)) | 0, 7);
 
+// 没有场合自己的口气（chN/voice.js）时的底子：不带年纪、地方、船和酒。like 是偏好，跟着人走，不跟着场合走
 const VOICE = {
-  // 李白：跳、短、爱奇想；老了，轻
   libai: {
-    like: 'qj', best: { q: ['“{l}”……这句是你想的？你走路那么小心，想得倒野。'], j: ['“{l}”！哈！再念一遍，我要记住。'], h: ['“{l}”。……话没说完就不说了。这个本事，我没有。'], s: ['“{l}”。实在。我写到这儿，就要飞起来了，你没飞。也好。'], z: ['“{l}”，直着就出来了。直着好，江也是直着下来的。'], '': ['“{l}”，这句有风。'] },
-    out: ['“{c}”字跑出韵去了。……追它干什么。跑得好看就行。', '“{c}”不押韵。先生要打手心的。我没当过好学生，我不管。'],
-    near: ['“{c}”借了隔壁的韵。借就借，喝酒还有借杯子的。'],
-    twice: ['两个“{c}”。你数过没有？……我也不数，我就是说一声。'],
-    weak: ['“{l}”，这个“{c}”字，太听话了。换成“{d}”试试？我就随口一说。', '“{c}”……不是不好。就是坐得太正。“{d}”歪一点，你看看。', '“{l}”，我要写，用“{d}”。你别听我的，我写错过一辈子。'],
-    fine: ['没什么可挑的。……骗你的。“{c}”字，我还在想。', '挑毛病？我晕船，挑不动。就留着“{c}”。'],
-    end: { qing: ['轻不轻，船知道。它方才没再晃了。', '写完了？肩膀是不是松了一点？我看你的松了。'], gui: ['归。……你有地方归么？没有的话，江陵我认得个酒家。', '一路念着这个字，倒把家念近了。'], xi: ['过去了就过去了。可你写下来，它就得在这儿待着了。', '别惜。惜也是要力气的，留着看明天。……我说的，我也做不到。'], yi: ['疑什么。冷是真的，酒是真的，你坐在这儿也是真的。……是吧？', '我也不信。咱们俩，明早起来再信。'], xie: ['谢来谢去，也没写出名字。……没名字好，没名字就都是。', '你替我谢了，我就不用开口了。我这人，不会说谢。'], yuan: ['远。……你是不是要走了？别说，先让我把酒喝了。', '写这么远干什么。人就坐在跟前。'] },
-    again: ['换了？“{a}”换成“{b}”。……江面跟着动了一下，你看见没有？', '“{b}”！这个字从哪儿捡来的？比“{a}”腿长。', '“{a}”走了，“{b}”来了。我还有点舍不得“{a}”。'],
-    same: ['一个字没动？好。改诗的人多，不改的人胆子大。', '还是原样？那就是这样了。落子无悔，你比我强。'],
+    like: 'qj', best: { q: ['“{l}”……这句是你想的？想得真野。'], j: ['“{l}”！哈！再念一遍。'], h: ['“{l}”。……话没说完就不说了。这个本事，我没有。'], s: ['“{l}”。实在。也好。'], z: ['“{l}”，直着就出来了。'], '': ['“{l}”，这句有风。'] },
+    out: ['“{c}”字跑出韵去了。跑得好看就行。'], near: ['“{c}”借了隔壁的韵。借就借。'], twice: ['两个“{c}”。我就是说一声。'], weak: ['“{l}”，这个“{c}”字，太听话了。换成“{d}”试试？'], fine: ['没什么可挑的。“{c}”字，我还在想。'],
+    end: { '': ['好。收着吧。', '再念一遍给我听。', '这一首，我记住了。'] }, again: ['“{b}”！比“{a}”腿长。'], same: ['一个字没动？好。'],
   },
-  // 杜甫：重沉实、结构；会算账，看得细
   dufu: {
-    like: 'sh', best: { s: ['“{l}”，这一句站得住。一个字也推不动。'], h: ['“{l}”，忍着没说。我看出来了，你忍得很辛苦。'], q: ['“{l}”，太白兄看见，要拍桌子的。我也想拍，怕吵醒人。'], j: ['“{l}”，好笑。笑完了，心里有点沉，是不是？'], z: ['“{l}”，说得直。直的话要站在稳的地方，你放对了位置。'], '': ['“{l}”，我抄下来了。抄在账本背面，丢不了。'] },
-    out: ['“{c}”字出韵了。我不敢放它过去。你再想想，不急，灯还有油。'],
-    near: ['“{c}”借了邻韵，古人也借过。只是借了，要记得还。'],
-    twice: ['“{c}”字用了两回。二十八个字，一个都不宽裕，省下一个是一个。'],
-    weak: ['“{l}”，“{c}”字我想了很久。换“{d}”呢？……我也说不准，两个都写下来，睡一觉再看。', '第{i}句的“{c}”，轻了一两分。“{d}”会重一点。你掂掂。'],
-    fine: ['都妥当。非要说，就是“{c}”。可我也想不出更好的。'],
-    end: { qing: ['能写得这样轻，前头一定背过很重的东西。', '松快就好。我替你把这一首收在干的地方。'], gui: ['家里人要是看见，会先看第四句。', '归字最难写。写到了，就像真到了门口。'], xi: ['你舍不得的，我都数了，四样。', '可惜的事记下来，就不算全丢了。'], yi: ['不敢信，是因为从前信过。这一层，你写到了。', '信三分也够走路了。我就是这么走过来的。'], xie: ['没有名字，也该记一笔。你这一首，就是那一笔。', '受过的恩，写小了才是真的。'], yuan: ['路远，鞋要多带一双。我说的是真鞋。', '写的是远，我读着，觉得人还在。'] },
-    again: ['“{a}”改成“{b}”。……是。这回四句的分量匀了。', '改了“{b}”字，前后都要跟着听一遍。我听过了，稳的。'],
-    same: ['没改？也是。改到不能改，和一个字不改，看着是一样的。'],
+    like: 'sh', best: { s: ['“{l}”，这一句站得住。'], h: ['“{l}”，忍着没说。我看出来了。'], q: ['“{l}”，想得奇，落得稳。'], j: ['“{l}”，好笑。笑完了，心里有点沉。'], z: ['“{l}”，说得直。直的话要站在稳的地方。'], '': ['“{l}”，我抄下来了。'] },
+    out: ['“{c}”字出韵了。你再想想，不急。'], near: ['“{c}”借了邻韵，古人也借过。'], twice: ['“{c}”字用了两回。二十八个字，省下一个是一个。'], weak: ['“{l}”，“{c}”字换“{d}”呢？两个都写下来，睡一觉再看。'], fine: ['都妥当。我也想不出更好的。'],
+    end: { '': ['我抄一份，留着。', '四句都站住了。', '记下来，就不算丢。'] }, again: ['“{a}”改成“{b}”。是。这回匀了。'], same: ['没改？也是。'],
   },
-  // 王维：留白，话说一半
   wangwei: {
-    like: 'h', best: { h: ['“{l}”。……嗯。', '“{l}”。停在这儿，很好。'], s: ['“{l}”，看见了。看见就够了。'], q: ['“{l}”，有点吵。……吵得还算好听。'], j: ['“{l}”。裴迪会笑出声的。我就不出声了。'], z: ['“{l}”，说出来了。……说出来也好。'], '': ['“{l}”，听得见水。'] },
-    out: ['“{c}”字，弦外头的音。弹错了，也有人故意这么弹。'],
-    near: ['“{c}”，隔壁屋里的声音。听得见，不碍事。'],
-    twice: ['有两个“{c}”。……山里鸟叫，一声就够了。'],
-    weak: ['“{c}”字还在响。“{d}”会静一些。', '“{l}”。……再轻一点呢？比如“{d}”。'],
-    fine: ['不用动了。……“{c}”字旁边，再空一点就好。可惜没地方空。'],
-    end: { qing: ['轻了，就不必说轻。你差一点没忍住。', '水平了。'], gui: ['到了，和没到，其实是一条路。', '门在那儿。不急着推。'], xi: ['过去的，就让它在诗里过去。', '……我也有一首，没写完。'], yi: ['疑，是还醒着。', '真的假的，灯底下看，差不多。'], xie: ['谢字写不写，他都不会知道。这样就好。', '无名最好。'], yuan: ['远处不必写满。你留了，我看见了。', '走的时候，不用告诉我。'] },
-    again: ['“{b}”。……是比“{a}”静。', '“{a}”去了。屋子里空了一点。好。'],
-    same: ['没动。……也好。'],
+    like: 'h', best: { '': ['“{l}”。……嗯。'] }, out: ['“{c}”字，弦外头的音。'], near: ['“{c}”，隔壁屋里的声音。'], twice: ['有两个“{c}”。'], weak: ['“{d}”会静一些。'], fine: ['不用动了。'],
+    end: { '': ['好。', '听见了。', '……就这样。'] }, again: ['“{b}”。……也好。'], same: ['没动。……也好。'], brief: true,
   },
 };
+/** 这个人在这个场合怎么说话：底子上面盖一层场合自己的 */
+export function voiceOf(occ, poet) {
+  const base = VOICE[poet] || VOICE.libai, v = poet === (occ.poet || 'libai') ? occ.voice : null;
+  return v ? { ...base, ...v, best: { ...base.best, ...v.best }, end: { ...base.end, ...v.end } } : base;
+}
 
 /** 平实的说明，七个维度。v 是 0..5 的约数，不是分数 */
 function notes(P) {
@@ -61,15 +45,17 @@ function notes(P) {
   ] };
 }
 
-/** critique(poem, poet, prev?)：poem 是 Poem；prev 是上一回给他看时的四句（第二次看时传）
+/** critique(poem, poet, prev?, turn?)：poem 是 Poem；prev 是上一回给他看时的四句（第二次看时传）
+ *  turn(键, 几句) → 这回轮到第几句。界面传进来的那个会记住说到哪儿了，一轮说完才从头；不传就按诗算一个
  *  → {say:[台词], notes:[{k,w,v,t}], best:行号, doubt:{line,char,to,text}} */
-export function critique(P, poet = 'libai', prev) {
-  const V = VOICE[poet] || VOICE.libai, L = P.lines, T = P.texts(), N = notes(P), h = hash(T.join('')) >>> 3, own = poet === (P.occ.poet || 'libai');
+export function critique(P, poet = 'libai', prev, turn) {
+  const V = voiceOf(P.occ, poet), L = P.lines, T = P.texts(), N = notes(P), h = hash(T.join('')) >>> 3, own = poet === (P.occ.poet || 'libai'), who = own ? P.occ.id : poet;
+  const say1 = (key, a) => a[turn ? turn(who + '.' + key, a.length) : (h >> key.length) % a.length];
   // 最好的一句：句子本身的分量 + 这个人的偏好 + 有没有话专门为它说
   const w = (l, i) => l.v + l.n * (poet === 'libai' ? 1.3 : .7) + (l.mood && [...l.mood].some((m) => V.like.includes(m)) ? 1.2 : 0) + (own && l.say ? 1.5 : 0) + (i > 1 ? .4 : 0) + (N.sw.some((s) => s.i === i) ? .3 : 0) + ((h >> i) & 1) * .5;
   const best = L.reduce((b, l, i) => w(l, i) > w(L[b], b) ? i : b, 0), mood = [...(L[best].mood || '')].sort((a, b) => V.like.includes(b) - V.like.includes(a))[0] || '';
   const moved = P.swaps[best] && L[best].say.includes([...L[best].text][L[best].at]); // 他那句话说的是原来那个字，字换了就不能再这么说
-  const said = own && L[best].say && !moved ? L[best].say : fill(pick(V.best[mood], h), { l: T[best] });
+  const bm = V.best[mood] ? mood : '', said = own && L[best].say && !moved ? L[best].say : best === 3 && V.grab ? fill(say1('grab', V.grab), { l: T[3] }) : fill(say1('best' + bm, V.best[bm]), { l: T[best] });
   // 可再推敲之处
   let i = N.rh.indexOf('out'), kind = 'out'; if (i < 0) { i = N.rh.indexOf('near'); kind = 'near'; }
   if (i < 0 && own) { i = L.findIndex((l, j) => l.ask && j !== best); kind = 'ask'; }
@@ -77,10 +63,11 @@ export function critique(P, poet = 'libai', prev) {
   if (i < 0) { kind = 'weak'; i = L.reduce((b, l, j) => j !== best && (b < 0 || l.v + l.n + (N.sw.some((s) => s.i === j) ? 1.5 : 0) < L[b].v + L[b].n + (N.sw.some((s) => s.i === b) ? 1.5 : 0)) ? j : b, -1); if (L[i].v + L[i].n > 4 && h % 2) kind = 'fine'; }
   const c = kind === 'out' || kind === 'near' ? [...T[i]].at(-1) : kind === 'twice' ? N.twice[0] : P.char(i), alt = P.options(i).filter((o) => !o.on && !o.off), to = kind !== 'twice' && alt.length ? alt[poet === 'libai' ? alt.length - 1 : 0] : null;
   if (kind === 'weak' && !to) kind = 'fine';
-  const doubt = { line: i, char: c, to: to?.c || null, text: kind === 'ask' ? L[i].ask : fill(pick(V[kind], h >> 2), { l: T[i], c, d: to?.c, i: '一二三四'[i] }) };
-  const end = pick(V.end[P.heart] || V.end.qing, h >> 4);
+  const doubt = { line: i, char: c, to: to?.c || null, text: kind === 'ask' ? L[i].ask : fill(say1(kind, V[kind]), { l: T[i], c, d: to?.c, i: '一二三四'[i], e: to && kind === 'weak' ? [...T[i]].map((x, j) => j === L[i].at ? to.c : x).join('') : '' }), mark: !!V.hand && kind === 'weak' };
+  const ek = V.end[P.heart] ? P.heart : '', end = say1('end' + ek, V.end[ek]), quiet = V.brief && (kind === 'fine' || kind === 'weak' && h % 3 > 0); // 话少的人，多半只说两句
   let say;
-  if (prev) { const j = T.findIndex((t, k) => t !== prev[k]); if (j < 0) say = [pick(V.same, h), end]; else { const A = [...prev[j]], B = [...T[j]], k = B.findIndex((x, n) => x !== A[n]), many = T.filter((t, k) => t !== prev[k]).length > 1; const bad = N.rh.includes('out') || N.rh.includes('near'); say = [many && [...prev[j]].filter((x, n) => x !== B[n]).length > 1 ? said : fill(pick(V.again, h >> 1), { a: A[k], b: B[k] }), ...(bad ? [doubt.text] : j !== best ? [said] : []), end]; } }
-  else say = [said, doubt.text, end];
+  if (prev) { const j = T.findIndex((t, k) => t !== prev[k]); if (j < 0) say = [say1('same', V.same), end]; else { const A = [...prev[j]], B = [...T[j]], k = B.findIndex((x, n) => x !== A[n]), many = T.filter((t, k) => t !== prev[k]).length > 1; const bad = N.rh.includes('out') || N.rh.includes('near'); say = [many && [...prev[j]].filter((x, n) => x !== B[n]).length > 1 ? said : fill(say1('again', V.again), { a: A[k], b: B[k] }), ...(bad ? [doubt.text] : []), end]; } }
+  else say = quiet ? [said, end] : [said, doubt.text, end];
+  if (quiet) doubt.to = null;
   return { say, notes: N.list, best, doubt, poet, about: '以上是照着规矩和常识估的，不算定论。写诗的人自己说了算。' };
 }

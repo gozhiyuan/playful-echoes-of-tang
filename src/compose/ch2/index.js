@@ -1,5 +1,6 @@
 // 场合 ch2：长安上元夜，李白的院子。结构同 c6
 import { parse } from '../core.js';
+import voice from './voice.js';
 import yi from './yi.js'; import yuan from './yuan.js'; import xi from './xi.js';
 import { REL } from './rel.js';
 export const images = {
@@ -23,7 +24,9 @@ const kernels = [[yi, 'yi'], [yuan, 'yuan'], [xi, 'xi']].flatMap(([t, h]) => par
 const marks = Object.fromEntries(Object.entries(images).flatMap(([id, o]) => [...o.mark].map((c) => [c, id])));
 const T = { denghuo: '五万灯', mingyue: '月下', yingzi: '影子作', huxuan: '看胡旋', jingui: '金龟酒', jiubang: '看旧榜', qiangqin: '隔墙听琴', mudan: '早牡丹', gusheng: '街鼓' };
 export default {
-  id: 'ch2', where: '长安，李白院中', when: '天宝二年上元夜', poet: 'libai', images, hearts, kernels, marks, rel: REL, pick: [3, 4],
+  always: ['mingyue', 'denghuo', 'yingzi'], // 见得太少时补上
+  words: { images: ['满街走了一夜，你看见了这些。', '圈三四样，写进今晚这一首。'], heart: ['热闹里头，哪一件还在心里？', '就从那儿写。'], skip: '今晚不写', look: '换一个，抬头看看月亮。' },
+   id: 'ch2', where: '长安，李白院中', when: '天宝二年上元夜', voice, poet: 'libai', images, hearts, kernels, marks, rel: REL, pick: [3, 4],
   titles: (heart, used) => [...titles[heart], ...(used[0] ? [T[used[0]]] : [])], wordNote: {},
   env: () => ({ word: null }),
 };

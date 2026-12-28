@@ -1,5 +1,6 @@
 // 场合 c6：轻舟，夜泊。意象、心意的问法、诗题、诗核
 import { parse } from '../core.js';
+import voice from './voice.js';
 import qing from './qing.js'; import gui from './gui.js'; import xi from './xi.js'; import yi from './yi.js'; import xie from './xie.js'; import yuan from './yuan.js';
 import { REL } from './rel.js';
 /** name 题签上的字；mark 句中出现这些字就算用了它；seen 收进来那一刻；fx 画面底色 */
@@ -35,7 +36,9 @@ const titles = { qing: ['下滩', '过夔门后作', '卸'], gui: ['还', '江�
 const kernels = [[qing, 'qing'], [gui, 'gui'], [xi, 'xi'], [yi, 'yi'], [xie, 'xie'], [yuan, 'yuan']].flatMap(([t, h]) => parse(t, h));
 const marks = Object.fromEntries(Object.entries(images).flatMap(([id, o]) => [...o.mark].map((c) => [c, id])));
 export default {
-  id: 'c6', where: '夜泊三峡外', when: '乾元二年春', poet: 'libai', images, hearts, kernels, marks, rel: REL, pick: [3, 4],
+  always: ['qingzhou', 'jiangyue', 'wanshan'], // 见得太少时补上
+  words: { images: ['这一路，你看见了这些。', '圈三四样，写进今晚这一首。'], skip: '今晚不写', look: '换一个，抬头看看江面。' },
+   id: 'c6', where: '夜泊三峡外', when: '乾元二年春', voice, poet: 'libai', images, hearts, kernels, marks, rel: REL, pick: [3, 4],
   /** 诗题候选：两个跟着心意走，一个跟着意象走 */
   titles: (heart, used) => [...titles[heart], ...(used[0] ? [{ caiyun: '彩云下城', qingzhou: '轻舟', yuansheng: '听猿', wanshan: '山退', jiangyue: '江月', shezhi: '一纸', jiulu: '旧橹', kongtan: '空坛', huangniu: '黄牛', zitai: '苔字', dashu: '树下', bailang: '白浪', kongbei: '空杯', shouyin: '桩上手印', qianhen: '石上绳痕', yuancheng: '回头看城', qiantiao: '旧酒债' }[used[0]]] : [])],
   wordNote: { 等: '就是你刻的那个“等”。船工认了它三十四年。', 归: '就是你刻的那个“归”。刻的时候，还没有人要归。', 轻: '就是你刻的那个“轻”。摸的人多了，边上亮了一圈。' },

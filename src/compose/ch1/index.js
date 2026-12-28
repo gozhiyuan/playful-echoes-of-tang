@@ -1,5 +1,6 @@
 // 场合 ch1：庐山石台，银河落下来之前。玩家第一次作诗：意象少、心意三样、随便怎么圈都走得通
 import { parse } from '../core.js';
+import voice from './voice.js';
 import yi from './yi.js'; import xie from './xie.js'; import yuan from './yuan.js';
 export const images = {
   gusong:   { name: '古松', mark: '', seen: '根从石头里爬出来，伸到涧上，等着给人当桥。', fx: { tone: 'green' } },
@@ -26,16 +27,11 @@ const REL = {
   'feiliu+shixie': '水太急，鞋是它的第一件行李。', 'feiliu+toushang': '一个砸下来，一个落下来，轻重都有了。', 'bingpu+feiliu': '同一挂水，一首里装了两个冬天和一个秋天。', 'shixie+toushang': '脚上湿，头上白，中间那个人还站着。', 'bingpu+shixie': '走路的停了，流水的也停了。', 'bingpu+toushang': '都是冬天。你从哪儿带回来的，没写。',
 };
 export default {
-  id: 'ch1', where: '庐山石台', when: '开元十三年秋', poet: 'libai', images, hearts, rel: REL, pick: [3, 4],
+  always: ['feiliu', 'gusong', 'ziyan'], // 见得太少时补上
+  words: { images: ['这一天，你看见了这些。', '圈三四样，往外扔就是。'], heart: ['哪一件，你还没跟人说过？', '山听见了，不往外说。'], skip: '今晚不写', look: '换一个，抬头看看那挂水。' },
+   id: 'ch1', where: '庐山石台', when: '开元十三年秋', voice, poet: 'libai', images, hearts, rel: REL, pick: [3, 4],
   kernels: [[yi, 'yi'], [xie, 'xie'], [yuan, 'yuan']].flatMap(([t, h]) => parse(t, h)),
   marks: Object.fromEntries(Object.entries(images).flatMap(([id, o]) => [...o.mark].map((c) => [c, id]))),
   titles: (heart, used) => [...titles[heart], ...(used[0] ? [byImg[used[0]]] : [])],
   wordNote: {}, env: () => ({ word: null }),
-  // 评语用的是二十五岁的他。critique.js 若支持场合自带的口气（voice），用下面这几句顶掉“我晕船”“老了”那几句
-  voice: {
-    fine: ['挑不出来。……我再挑挑。没有，真没有。', '“{c}”字站得住。你看，山都没说什么。'],
-    weak: ['“{l}”，这个“{c}”字坐得太端正了。换“{d}”试试，叫它站起来。', '“{c}”……不是不好。它走路，“{d}”会跑。'],
-    out: ['“{c}”字跑出韵了。跑得好！……先生要是问，就说是我教的。'],
-    end: { yi: ['说不准就对了。说准了，咱俩今晚就该回去睡觉了。'], xie: ['名字没问着，诗倒有了。下回他要是看见，自己会认的。'], yuan: ['你站得真远。……从那儿看，看得见我么？'] },
-  },
 };

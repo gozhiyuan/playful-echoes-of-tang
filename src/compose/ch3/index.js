@@ -1,5 +1,6 @@
 // 场合 ch3：辋川，竹里馆，灯底下。评语由王维说
 import { parse } from '../core.js';
+import voice from './voice.js';
 import xi from './xi.js'; import yuan from './yuan.js'; import yi from './yi.js';
 export const images = {
   fanjing:  { name: '返景', mark: '', seen: '从山缺口折回来，贴着地走，走到脚边。', fx: { tone: 'gold' } },
@@ -28,7 +29,9 @@ const REL = {
   'luji+qinsheng': '琴一响，它就走了。', 'qinsheng+songzi': '一个是弹的，一个是掉的，响得一样短。', 'luji+songzi': '地上的两样小东西，要低头才看得见。',
 };
 export default {
-  id: 'ch3', where: '辋川竹里馆', when: '天宝三载秋', poet: 'wangwei', images, hearts, rel: REL, pick: [3, 4],
+  always: ['kongshan', 'zhuying', 'qingtai'], // 见得太少时补上
+  words: { images: ['在山里，你看见了这些。', '圈三四样。不用多。'], heart: ['坐了这么久，哪一件还在？', '写它就好。'], skip: '不写了', look: '换一个，听听外头。' },
+   id: 'ch3', where: '辋川竹里馆', when: '天宝三载秋', voice, poet: 'wangwei', images, hearts, rel: REL, pick: [3, 4],
   kernels: [[xi, 'xi'], [yuan, 'yuan'], [yi, 'yi']].flatMap(([t, h]) => parse(t, h)),
   marks: Object.fromEntries(Object.entries(images).flatMap(([id, o]) => [...o.mark].map((c) => [c, id]))),
   titles: (heart, used) => [...titles[heart], ...(used[0] ? [byImg[used[0]]] : [])],

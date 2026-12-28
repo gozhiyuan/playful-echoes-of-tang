@@ -1,5 +1,6 @@
 // 场合 ch5：长安陷落的春天，断墙底下，杜甫剩的一点墨。结构同 c6
 import { parse } from '../core.js';
+import voice from './voice.js';
 import gui from './gui.js'; import xi from './xi.js'; import xie from './xie.js';
 import { REL } from './rel.js';
 export const images = {
@@ -23,7 +24,9 @@ const kernels = [[gui, 'gui'], [xi, 'xi'], [xie, 'xie']].flatMap(([t, h]) => par
 const marks = Object.fromEntries(Object.entries(images).flatMap(([id, o]) => [...o.mark].map((c) => [c, id])));
 const T = { chuncao: '草深', hanya: '鸦', jiashu: '一袋信', fenghuo: '远山有火', luohua: '断墙花', mingce: '四十七户', chunxue: '三月雪', zanzi: '拾簪', dengjia: '灯楼' };
 export default {
-  id: 'ch5', where: '长安，断墙下', when: '至德二载春', poet: 'dufu', images, hearts, kernels, marks, rel: REL, pick: [3, 4],
+  always: ['chuncao', 'dengjia', 'luohua'], // 见得太少时补上
+  words: { images: ['这座城里，还剩下这些。', '圈三四样，写到墙上去。'], heart: ['哪一件，不写就没有人知道了？', '就写它。'], skip: '先空着', look: '换一个，抬头看看这座城。' },
+   id: 'ch5', where: '长安，断墙下', when: '至德二载春', voice, poet: 'dufu', images, hearts, kernels, marks, rel: REL, pick: [3, 4],
   titles: (heart, used) => [...titles[heart], ...(used[0] ? [T[used[0]]] : [])], wordNote: {},
   env: () => ({ word: null }),
 };

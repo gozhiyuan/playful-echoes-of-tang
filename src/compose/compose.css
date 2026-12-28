@@ -60,6 +60,7 @@
 .cmp .c-seal{writing-mode:horizontal-tb;display:grid;grid-template-columns:auto;padding:.22em .2em;background:var(--cin);color:#f3e8d0;font:400 calc(var(--c)*.46)/1.05 var(--brush);border-radius:3px 4px 3px 5px;letter-spacing:0;box-shadow:inset 0 0 0 1px rgba(243,232,208,.0),inset 0 0 5px rgba(80,14,6,.5)}.cmp .c-seal i{font-style:normal;display:block;text-align:center}
 .cmp .c-tail .c-seal{animation:cmp-stamp .45s .9s both}@keyframes cmp-stamp{from{opacity:0;transform:scale(1.5)}60%{opacity:1;transform:scale(.95)}}
 .cmp .c-verse.c-still .c-tail .c-seal,.cmp .c-verse.c-still .c-best .c-ch::after{animation-delay:0s}
+.cmp .c-zhu{position:absolute;left:calc(100% - .32em);top:.2em;font-size:.44em;line-height:1;color:var(--cin);opacity:0;animation:cmp-show .8s 3.2s forwards;pointer-events:none}
 /* 左手边：候选、推敲、评语 */
 .cmp .c-side{grid-area:1/1;justify-self:end;display:flex;flex-direction:row-reverse;gap:clamp(18px,2.6vw,40px);align-items:flex-start}
 .cmp .c-lead{writing-mode:vertical-rl;color:var(--ink2);letter-spacing:.16em;padding-top:.3em;font-size:18px}

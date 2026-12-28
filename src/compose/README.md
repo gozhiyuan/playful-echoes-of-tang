@@ -13,7 +13,7 @@ const r = await compose(root, { occasion: 'c6', images: state.images, poet: 'lib
 |---|---|
 | `root` | 要铺满的容器（有定位、有尺寸） |
 | `occasion` | 场合，见 `occasions.js` |
-| `images` | 玩家见过的意象 id。本场合没有写过诗句的会略过；不足三样时补上轻舟、江月、万山 |
+| `images` | 玩家见过的意象 id。本场合没有写过诗句的会略过；不足三样时补上这个场合 `always` 里写的 |
 | `heart` | 可省。给了就跳过“哪一件还在心里” |
 | `poet` | `libai` `dufu` `wangwei`，只影响评语的口气和偏好 |
 | `game` | 可省。读玩家名字、`book.cards` 的意象名、`flags`（决定个别句子出不出现）、`audio` |
@@ -24,18 +24,34 @@ const r = await compose(root, { occasion: 'c6', images: state.images, poet: 'lib
 返回 `{ lines, title, heart, images, swaps, critique, sign, when, occasion, by: 'player', draft }`；玩家选“今晚不写”时返回 `null`。
 `images` 是真正写进诗里的那几样。`by: 'player'` 用来和历史原诗分开存放、分开显示。
 
-单独用评语：`critique(poem, 'dufu', 上一稿四句?)` → `{ say, notes, best, doubt, about }`。
+单独用评语：`critique(poem, 'dufu', 上一稿四句?, turn?)` → `{ say, notes, best, doubt, about }`。
 
 样式全在 `compose.css`，选择器都在 `.cmp` 里，内部类名一律 `c-` 开头（游戏全局有 `.bar .act .opt .slip`，不加前缀会互相打架）。
 
-试写：起开发服务器，打开 `/tools/compose_demo.html`，可加 `?poet=dufu&images=caiyun,shezhi,dashu&word=等`。
+试写：起开发服务器，打开 `/tools/compose_demo.html`，可加 `?occ=ch4可加 `?poet=dufupoet=dufu&images=caiyun,shezhi,dashu&word=等`。
 
 ## 给别的章节加内容
 
-1. 照 `c6/` 建一个文件夹：`index.js`（意象、心意的问法、诗题、`env`）、`rel.js`（两样意象放在一起的一句话，键按字母序）、每种心意一个文件。
+1. 照 `c6/` 建一个文件夹：`index.js`（意象、心意的问法、诗题、`always`、`words`、`env`）、`voice.js`（这时候他怎么说话）、`rel.js`（两样意象放在一起的一句话，键按字母序）、每种心意一个文件。
 2. 在 `occasions.js` 里登记。
-3. `node tools/compose_check.mjs 20`，改到 0 错，再把印出来的二十首读一遍。读比查要紧。
+3. `node tools/compose_check.mjs 20 --occ ch4`（一次查一个场合），改到 0 错，再把印出来的二十首读一遍。读比查要紧。
 4. 有新字就跑 `tools/fonts.py`。输出里“源字体缺”的字手写体没有，诗句里别用。
+
+### 场合自己的字和口气
+
+引擎里不写任何一处地方的话。界面字放在场合的 `words` 里，缺的用底子：`images`（两句）、`heart`（两句）、`skip`、`look`、`lead`（四句）。
+
+`voice.js` 盖在 `critique.js` 的底子上，只在评诗的人就是本场合的 `poet` 时才用。同一个人，年纪、处境不同，写成不同的文件：李白有四个（二十五、四十三、五十九、六十二岁），杜甫有两个。
+
+- `best`：夸最好的一句，按口气分 `q` 奇 `j` 谐 `h` 含蓄 `s` 实 `z` 直，`''` 兜底
+- `weak` `fine` `out` `near` `twice`：可再推敲、没有可改、出韵、借邻韵、字用了两回
+- `again` `same`：第二次给他看，改了、没改
+- `end`：收尾，按心意分，每种至少六句
+- `grab`：李白抢末句；`hand: true`：杜甫动笔，在那个字旁边写个小字；`brief: true`：王维多半只说两句
+- 可用的记号：`{l}` 那一句，`{c}` 那个字，`{d}` 建议换的字，`{e}` 换完的整句，`{a}` `{b}` 改前改后的字，`{i}` 第几句
+
+每一类话都按次序轮着说，说完一轮才重来，记在浏览器的 `eot_verse_turns` 里，不进存档。
+玩家不一定经历过的事，别写进评语。
 
 ### 诗核的写法
 

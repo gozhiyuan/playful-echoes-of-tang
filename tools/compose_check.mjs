@@ -1,4 +1,4 @@
-// 作诗内容校验：node tools/compose_check.mjs [随机打印几首=20] [--heart qing] [--kernel qing1] [--seed 7]
+// 作诗内容校验：node tools/compose_check.mjs [随机打印几首=20] [--occ c6] [--heart qing] [--kernel qing1] [--seed 7]
 // 查：字数、缺字、平仄、韵脚、重字、意象标注、标签衔接、推敲候选、与名句雷同、每种意象组合的出路；最后随机打印供人读。
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { Poem, fits, REPEAT_OK } from '../src/compose/core.js'; import { metre, rhyme, tone, YUN } from '../src/compose/yun.js'; import { OCCASIONS } from '../src/compose/occasions.js';
@@ -17,6 +17,7 @@ const grams = new Map(); for (const k of KNOWN) for (let i = 0; i + 4 <= k.lengt
 
 const MISS = new Set(); let stat = { 诗核: 0, 句: 0, 推敲候选: 0 };
 for (const occ of Object.values(OCCASIONS)) {
+  if (arg('occ') && occ.id !== arg('occ')) continue;
   const seen = new Map();
   for (const k of occ.kernels) {
     stat.诗核++; if (!YUN[k.yun]) E(k.id, '没有这个韵部', k.yun);
