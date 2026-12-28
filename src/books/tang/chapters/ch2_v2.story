@@ -1248,6 +1248,14 @@
   小满: 这个字念什么？
   我: 明年教你。
   小满: ……那我先不洗手。
+? 长大以后，别住长安。 {if flag.c2_seen}
+  @set c2_promise unsure
+  @set c2_warn_xm
+  @memo xiaoman c2_warn_xm
+  小满: 那我住哪儿？
+  我: 南边。哪儿都行。
+  : 她把手里的灯一盏一盏看过去，数了一遍。
+  小满: 灯会也搬去南边吗？
 @if flag.cellar!='deep'
   @set cellar none
 @end
@@ -1255,7 +1263,7 @@
 @cam xiaoman wide
 : 她提着灯往西走，走几步，回头看一眼灯，又看一眼我。
 @goto xiaoman gd_gate &
-@if flag.buried_lamp || flag.cellar=='deep' || flag.c2_warn || flag.c2_hung
+@if flag.buried_lamp || flag.cellar=='deep' || flag.c2_warn || flag.c2_warn_xm || flag.c2_hung
 @else
   @road c2_empty
 @end

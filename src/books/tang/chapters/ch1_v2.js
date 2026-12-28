@@ -52,6 +52,9 @@ export default {
     { id: 'shoe', at: 'shoe_near', r: 2, era: 725, label: '捞鞋', node: 'ch1_shoe', if: 'flag.c1_met && !flag.c1_shoe' },
     { id: 'sit', at: 'sit_me', r: 1.4, era: 725, label: '潭边平石', node: 'ch1_sit', if: `${FREE} && ${DAY}` },
     { id: 'spot', at: 'spot', r: 1.8, era: 725, label: '空地', node: 'ch1_spot', if: `${FREE} && ${DAY}` },
+    // 夜里下来打水（ch1_thirst）：从石台底下走到潭边，再走回来
+    { id: 'fill', at: 'shoe_near', r: 2, era: 725, label: '打水', node: 'ch1_fill', if: "flag.c1_water=='go'" },
+    { id: 'up', at: 'spot', r: 1.6, era: 725, label: '上石台', node: 'ch1_up', if: "flag.c1_water=='go' || flag.c1_water=='full'" },
     // 756
     { id: 'tea7', at: 'door', r: 2, era: 756, label: '茶寮', node: 'ch1_tea7', if: FREE },
     { id: 'iou7', at: 'iou_f', r: 1.5, era: 756, label: '墙上的欠条', node: 'ch1_iou7', if: FREE },
@@ -85,6 +88,8 @@ export default {
     { if: '!flag.c1_dusk && hour>0 && !flag.leave_ch1', text: '天黑前还有事可做。瀑布边那块地还空着', at: 'spot', era: 725 },
     { if: '!flag.c1_dusk && hour>0', text: '两层都去看看。阿婆那儿，草堂那儿', at: 'libai', actor: 'libai' },
     { if: '!flag.c1_dusk', text: '天要黑了。去找李白', at: 'libai', actor: 'libai', era: 725 },
+    { if: "flag.c1_water=='go'", text: '去潭边打一壶水。不急，他跑不了', at: 'shoe_near', era: 725 },
+    { if: "flag.c1_water=='full'", text: '壶满了。回瀑布边，上石台', at: 'spot', era: 725 },
     { if: '!flag.c1_dawn', text: '到石台上去', at: 'ledge_b', actor: 'libai' },
   ],
   sides: [

@@ -32,7 +32,8 @@ export default {
     { id: 'gate', at: 'shimen', r: 1.6, era: E, label: '石门', node: 'ch4_shimen_look', if: 'flag.c4_met_dufu && !flag.c4_morning' },
     { id: 'gate2', at: 'shimen', r: 2, era: E, label: '石门', node: 'ch4_shimen', if: 'flag.c4_morning' },
     { id: 'desk', at: 'desk', r: 1.8, era: E, label: '小桌', node: 'ch4_exit', if: 'flag.c4_parted' },
-    { id: 'table', at: 'table', r: 1.6, era: E, label: '席', node: 'ch4_hall', if: 'flag.c4_met_libai && !flag.c4_parted' },
+    { id: 'table', at: 'table', r: 1.6, era: E, label: '席', node: 'ch4_hall', if: 'flag.c4_met_libai && !flag.c4_parted && !flag.c4_morning' },
+    { id: 'table2', at: 'table', r: 2.2, era: E, label: '扣着的碗', node: 'ch4_hall', if: 'flag.c4_morning && !flag.c4_parted' },
     { id: 'furnace', at: 'furnace', r: 1.8, era: E, label: '丹炉', node: 'ch4_furnace', if: 'flag.c4_met_dufu' },
     { id: 'grass1', at: 'grass1', r: 1.2, era: E, label: '草丛', node: 'ch4_grass_a', if: 'flag.c4_met_dufu && !flag.c4_feast' },
     { id: 'grass2', at: 'grass2', r: 1.1, era: E, label: '草坡', node: 'ch4_grass_b', if: 'flag.c4_met_dufu && !flag.c4_feast' },
@@ -68,6 +69,7 @@ export default {
   sides: [
     { id: 's4_draft', title: '长短一样的句子', if: 'flag.c4_draft_ask && !flag.c4_feast', done: 'flag.dufu_draft', text: '杜甫有三张纸被风吹到了草坡上。他说是账。', at: 'grass1' },
     { id: 's4_sword', title: '待我来取', if: 'flag.c4_h_sword && !flag.c4_feast', done: 'flag.c4_sword', text: '歪松上钉着李白的剑。跟他提一句。', at: 'pine' },
+    { id: 's4_leg', title: '防猫', if: 'flag.c4_dufu_night && !flag.one_more_day && !flag.c4_parted', done: 'flag.c4_leg', text: '堂上扣着一只碗，猫守着不走。底下是什么？', at: 'table' },
   ],
   needs: {
     points: ['horse_b', 'tour1', 'tour2', 'west', 'start', 'sm_l', 'shimen', 'crack', 'sm_r', 'desk_me', 'desk', 'dufu', 'corn', 'kid', 'boy', 'horse', 'seat_me', 'sl', 'table', 'stele', 'sd', 'sc', 'sy', 'furnace', 'grass1', 'grass2', 'grass3', 'pine', 'corner', 'ter_me', 'terrace', 'river'],
@@ -99,6 +101,7 @@ export default {
     },
     codex: {
       c4_zenglibai: { title: '赠李白', type: '史', text: '杜甫：“秋来相顾尚飘蓬，未就丹砂愧葛洪。痛饮狂歌空度日，飞扬跋扈为谁雄。”一般认为作于天宝四载秋，两人同游齐鲁时。它被风吹走、又被人捡回来，是本作演绎。', src: '杜甫《赠李白》；仇兆鳌《杜诗详注》' },
+      c4_gumu: { title: '杜甫的姑母', type: '史', text: '杜甫生母崔氏早逝，他小时候寄养在洛阳的姑母家。姑母天宝元年去世，他守丧、写墓志，说自己小时候和姑母的儿子一同病倒，巫者说床放在东南角的能活，姑母就把两个孩子的床换了过来。他活了，表兄弟没有。', src: '杜甫《唐故万年县君京兆杜氏墓志》。费簪子那句是本作虚构' },
       c4_baxian: { title: '饮中八仙', type: '疑', text: '“知章骑马似乘船，眼花落井水底眠。”“李白斗酒诗百篇，长安市上酒家眠。”杜甫写了八个爱喝酒的人，成诗在天宝五载到长安以后，哪一年说法不一。说他在嵩山就记下了头几行，是本作演绎。', src: '杜甫《饮中八仙歌》；历代注家诸说' },
       c4_huanghelou: { title: '孟夫子下扬州', type: '疑', text: '孟浩然比李白大十二岁。李白在黄鹤楼送他，通行系在开元十八年前后。孟浩然卒于开元二十八年（740），《新唐书》说他背疽将愈，因为招待王昌龄吃了鲜鱼，疽发而死。石门分手以后李白又走回来，是本作虚构。', src: '李白《黄鹤楼送孟浩然之广陵》；王士源《孟浩然集序》；《新唐书·孟浩然传》' },
     },

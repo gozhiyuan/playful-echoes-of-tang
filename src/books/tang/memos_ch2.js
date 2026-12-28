@@ -3,6 +3,7 @@ const memos = {
   c2_word: { who: 'xiaoman', short: '你教的那个字', line: '师父，那个字我写了一晚上。', letter: '你教的字，我天天写。灯卖不掉的时候写得多些，所以下雨天，我的字最好。' },
   c2_lamp: { who: 'xiaoman', short: '竹竿底下有一盏灯', line: '三颗石子，我天天数。', letter: '竹竿底下那三颗石子，有人踢掉了一颗，我又找了一颗差不多的。底下那盏我没动过。你说留着，我就留着。' },
   c2_dig: { who: 'xiaoman', short: '站直了，碰不着头', line: '那窖深了三尺，我长了一尺，还够。', letter: '我在里头站得直。七娘说我再长也不要紧，师父你挖得有富余。米没有生虫，我每个月看一回。' },
+  c2_warn_xm: { who: 'xiaoman', short: '长大了，别住长安', line: '师父叫我长大了别住长安，没说为什么。', letter: '你叫我长大了往南边住。我问了卖橘子的，南边也有灯会，灯小一点，不要钱。' },
   c2_warn: { who: 'huji', short: '你叫她往西', line: '有个欠账的叫我冬天以前走。我听了。', letter: '往西的路，我认得。' },
   c2_liang: { who: 'huji', short: '我们那儿有春天', line: '全长安就你一个，听完没有可怜我。', letter: '我们那儿有春天。' },
   c2_gui: { who: 'dufu', short: '李龟年，上元，半句', line: '那晚过去了半句歌。我从那一回开始数的。', letter: '李龟年那半句，我记下了。前头那些回，怎么补也补不上。' },
@@ -28,7 +29,7 @@ export function letter(who, state, ch) {
   if (who === 'libai') return fit('贾兄：\n我醒来，脸上印着半句诗，是反的，洗了三天才掉。你又没有叫我。', [memos.c2_shadow.letter, has('c2_jug') && memos.c2_jug.letter, has('c2_heard') && memos.c2_heard.letter, has('c2_step') && memos.c2_step.letter, has('c2_age') && memos.c2_age.letter, f.silence === 'mediated' && '墙那边的琴，后来没有再响过。我也没有去问。'], '说好的，下回别隔十八年。\n白', '宫里还是那样，今天写花，明天写鸟。我走路的时候低头看看影子，它倒是一天也没有落下。');
   if (who === 'xiaoman') {
     const w = { 人: '“人”字我会站稳了。先写撑着的那一笔，再写倒的那一笔。', 月: '“月”字我会了。月亮不圆的时候，我就对着它写。', 家: '“家”字我会了。底下那头猪，我每回都写得胖一点。' }[f.xiaoman_word] || '';
-    return fit('师父：\n这封信是我自己写的，不会的字我画圈。', [w, has('c2_lamp') && memos.c2_lamp.letter, has('c2_dig') && memos.c2_dig.letter, memos.c2_word.letter, f.c2_hung && '灯楼拆了，我那盏我要回来了。钩子他们没舍得拔。', f.c2_promise === 'write' && '你写在我手心的那个字，我没洗手，它自己没了。我记得样子，画在这儿：○。'], f.c2_promise === 'yes' ? '你说明年来。摊子在老地方。\n小满' : '摊子在老地方。你说得准了，就来。\n小满', '灯还是八文，不还价。老儒来过两回，教了我三个字，要我别说是他教的。');
+    return fit('师父：\n这封信是我自己写的，不会的字我画圈。', [w, has('c2_warn_xm') && memos.c2_warn_xm.letter, has('c2_lamp') && memos.c2_lamp.letter, has('c2_dig') && memos.c2_dig.letter, memos.c2_word.letter, f.c2_hung && '灯楼拆了，我那盏我要回来了。钩子他们没舍得拔。', f.c2_promise === 'write' && '你写在我手心的那个字，我没洗手，它自己没了。我记得样子，画在这儿：○。'], f.c2_promise === 'yes' ? '你说明年来。摊子在老地方。\n小满' : '摊子在老地方。你说得准了，就来。\n小满', '灯还是八文，不还价。老儒来过两回，教了我三个字，要我别说是他教的。');
   }
   return '';
 }

@@ -1197,7 +1197,11 @@
 @call ch3_rumour
 @call ch3_empty_talk
 王维: 我送贾君一程。
-: 他真的送了一程。送到柳树底下，他停住，作了个揖。揖得很深，很标准。
+: 他真的送了一程，送到柳树底下。
+@if memo.c3_jiu
+  @call ch3_qin
+@end
+: 他作了个揖。揖得很深，很标准。
 > 他也这样送过别人。那一回，他多倒了一杯酒。
 @cine x_weicheng
 @poem weicheng
@@ -1216,6 +1220,9 @@
   @wait 900
   王维: 水给你倒上了。
   > 他没有问我几时回来。他倒好了。
+  @if memo.c3_jiu
+    @call ch3_qin
+  @end
 ? 就这么走
   @heart jing 1
   : 我把鞋带系好，没有出声。水声停了一下，又接着倒。
@@ -1266,9 +1273,42 @@
 @fade clear 1200
 : 手机亮了，在喊我回去。我又揭了一次。
 : 乾元元年，也是傍晚。林子里没有人。
-@cam stone wide
+@if flag.c3_qin
+  @cam pine near cut
+  @if flag.c3_qin=='told'
+    : 老松底下那座小坟前，插着一枝新茱萸。
+    : 旁边是干的，再旁边更干。一年一枝，数得出来。
+  @else
+    : 老松底下那座小坟前，摆着五枝茱萸。四枝并排。
+    : 还有一枝，搁在一拃开外，没有并过去。
+    > 他是照她的样子摆的。
+  @end
+  @wait 900
+@end
+@cam stone wide cut
 @wait 1200
 -> ch3_last
+
+// 老夫人找着的那个“亲”字：告诉他，还是替她瞒着（九章里只问这一回）
+## ch3_qin
+? 告诉他，令堂找到了哪个字。
+  @set c3_qin told
+  我: 那首诗里，令堂找着一个字，说是写她的。
+  我: “亲”。
+  @if flag.ww_friend=='friend'
+    : 壶嘴没有停。水满了，溢出来一点。他没有去擦。
+  @else
+    : 他正折一枝柳，折到一半，手停了。柳枝弹了回去。
+  @end
+  @wait 900
+  王维: 她……几时找着的？
+  我: 早就找着了。没好意思问你。
+  @memo wangwei c3_qin_told
+? 不说。她说过，问了，他要脸红的。
+  @set c3_qin hid
+  王维: 贾君还有话？
+  我: 没有。山里的水好喝。
+  @memo wangwei c3_qin_hid
 
 ## ch3_last
 @set c3_last_on
