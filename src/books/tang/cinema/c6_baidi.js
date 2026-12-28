@@ -3,20 +3,20 @@ import { painted } from '../../../engine/painted.js';
 const cl = (x) => Math.max(0, Math.min(1, x)), ss = (a, b, x) => { const k = cl((x - a) / (b - a)); return k * k * (3 - 2 * k); };
 export default { id: 'c6_baidi', async create(S) {
   const [L1, L2, L3, L4] = S.lines.map((l) => l.start), D = S.dur, go = S.cue('launch') || 3.4, open = S.cue('open') || 24.6, v = S.aspect < 1; S.titleColor = '#2b2320'; S.titleEnd = go + 1.6; S.titleCard?.(); S.subtitles.color = '#2a2320';
-  const near = L2 - 1.1, wild = L3 - .9, blur = L4 - .8, boat = (o = {}) => ({ art: 'run/boat', sprite: 1, h: 2.9, cut: .02, order: 20, tilt: (t) => Math.sin(t * 2.3) * .02 + Math.sin(t * 5.1) * .008, ...o });
-  const acc = (v0, a) => ({ D: (u) => v0 * u + a * u * u / 2, V: (u) => v0 + a * u }), run1 = acc(1.6, 2.6), run2 = acc(17, 5.5);
+  const near = L2 - 1.1, wild = L3 - .9, blur = L4 - .8, boat = (o = {}) => ({ art: 'run/boat_l', sprite: 1, h: 2.9, cut: .02, order: 20, tilt: (t) => Math.sin(t * 2.3) * .02 + Math.sin(t * 5.1) * .008, ...o });
+  const acc = (v0, a) => ({ D: (u) => -(v0 * u + a * u * u / 2), V: (u) => v0 + a * u }), run1 = acc(1.6, 2.6), run2 = acc(17, 5.5);
   const LY = (o = {}) => [{ art: 'run/sky', y: 0, h: 9.6, k: .015, order: 0, blur: 0 }, { art: 'run/far', y: 1.6, h: 5.6, k: .1, order: 2, haze: .28, off: .1 }, { art: 'run/mid', y: 1.5, h: 7.4, k: .34, order: 4, haze: .05, off: o.off || 0 }, { art: 'run/water', y: -1.4, h: 4.1, k: .85, order: 8, water: 1 }, boat(o.boat), { art: 'run/fg', y: -1.5, h: 3.2, k: 1.9, order: 60, blur: 1.4, off: .3, a: o.fg }];
   const P = await painted(S, [
     // 朝辞白帝彩云间：先在云上，再往下找到那条船
     { a: 0, b: go + 1.2, art: 'baidi/gate_759', from: [.5, .62, 1.12], to: [.5, .5, 1.02], par: .03, mist: .25, v: { from: [.5, .6, 1.1], to: [.52, .5, 1] } },
     { a: go, b: near + .5, art: 'cg/f6_dawn', from: [.5, .7, 1.25], to: [.46, .4, 1.06], par: .035, inn: 1.3, flow: 1, v: { from: [.62, .6, 1.1], to: [.44, .5, 1] } },
-    // 千里江陵一日还：长卷越流越快
-    { a: near, b: wild + .6, run: true, ...run1, cam: (u, d, p) => [0, p ? 4.7 : 4.1 + .3 * ss(0, d, u), (p ? 10.6 : 7.2) + (p ? .4 : 1.6) * ss(0, d, u)], layers: LY({ boat: { x: v ? 0 : -1.2, y: .55, dx: (u, d) => .8 * ss(0, d, u) }, fg: (u) => ss(0, 2, u) }) },
+    // 千里江陵一日还：长卷越流越快。船往左走，和李白特写的朝向一致（人不能镜像，衣襟会反）
+    { a: near, b: wild + .6, run: true, ...run1, cam: (u, d, p) => [0, p ? 4.7 : 4.1 + .3 * ss(0, d, u), (p ? 10.6 : 7.2) + (p ? .4 : 1.6) * ss(0, d, u)], layers: LY({ boat: { x: v ? 0 : 1.2, y: .55, dx: (u, d) => -.8 * ss(0, d, u) }, fg: (u) => ss(0, 2, u) }) },
     // 两岸猿声啼不住：仰头，崖上一串影子
     { a: wild, b: wild + (blur - wild) * .56, art: 'cg/f6_gibbon', from: [.36, .62, 1.3], to: [.7, .5, 1.12], par: .05, inn: .55, lin: 1, v: { from: [.35, .6, 1.12], to: [.66, .5, 1.02] } },
     { a: wild + (blur - wild) * .5, b: blur + .3, art: 'cg/f6_prow', from: [.62, .5, 1.16], to: [.5, .52, 1.04], par: -.04, inn: .5, v: { from: [.62, .5, 1.06], to: [.52, .5, 1] } },
     // 轻舟已过万重山：山甩成颜色
-    { a: blur, b: open + .9, run: true, ...run2, cam: (u, d, p) => [0, p ? 4.7 : 4.2, (p ? 10.6 : 8.4) - .9 * ss(0, d, u)], layers: LY({ off: .4, boat: { x: v ? 0 : .3, y: .6 } }) },
+    { a: blur, b: open + .9, run: true, ...run2, cam: (u, d, p) => [0, p ? 4.7 : 4.2, (p ? 10.6 : 8.4) - .9 * ss(0, d, u)], layers: LY({ off: .4, boat: { x: v ? 0 : -.3, y: .6 } }) },
     // 已过
     { a: open, b: D + 1, art: 'cg/c6_wide', from: [.5, .5, 1.26], to: [.5, .52, 1.0], par: .022, inn: 1.5, flow: 1, v: { from: [.5, .5, 1.12], to: [.5, .5, 1] } },
   ]);

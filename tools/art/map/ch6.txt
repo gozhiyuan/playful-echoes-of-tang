@@ -48,6 +48,7 @@ o_plant things baidi f_reeds,f_branch,p_child_saplings,- --h 640
 o_bigtree cut baidi/p_bigtree --h 1500
 o_boats things baidi p_boat759,p_boat725 --cols 2 --h 640
 r_boat cut run/boat --h 900
+r_boatl cut run/boat_l --h 900
 r_boatup cut run/boat_up --h 600
 r_empty cut run/boat_empty --h 640
 r_rocks things run rock1,rock2,rock3 --cols 3 --h 560
