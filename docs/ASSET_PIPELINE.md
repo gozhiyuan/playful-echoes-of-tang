@@ -22,7 +22,7 @@
 
 **上色**：游戏自己上色（墨线、罩染、水彩边），只取模型的底色贴图，不认金属度、法线贴图。想要某人线条更细，在表里写 `material: { line: .2, wash: .3, soft: .5 }`。
 
-**不同画质的版本**：同名文件加后缀，`libai_old@hi.glb`（桌面高清）、`libai_old@lo.glb`（手机）。没有就用原样。高清版不要放进 `public/`，放在网页包之外，由桌面外壳提供（见 DESKTOP_ROADMAP）。
+**不同画质的版本**：同名文件加后缀，`libai_old@hi.glb`（桌面高清）、`libai_old@lo.glb`（手机）。没有就用原样。高清版不要放进 `public/`，放在网页包之外，由桌面外壳提供（见 DESKTOP_ROADMAP）。这个口子用 `tools/v2_hipack.cjs` 验证过：外壳给出 `libai_old@hi.glb`，游戏里换成 32000 面、2048 贴图，网页包不变。
 
 同一份立体数据换两个参数就能出三档，十来秒一个：`rig.py … --tris 6000 --tex 512`（@lo，约 370 KB）、默认 15000 面 1024 贴图（约 850 KB）、`--tris 32000 --tex 2048`（@hi，约 1.9 MB，放 `assets-hi/models/`）。
 
