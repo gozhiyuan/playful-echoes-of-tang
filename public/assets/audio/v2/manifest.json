@@ -92,6 +92,16 @@
     ],
     "vol": 0.5
    },
+   "brush_write": {
+    "file": "audio/v2/sfx_brush_write_1.mp3",
+    "files": [
+     "audio/v2/sfx_brush_write_1.mp3",
+     "audio/v2/sfx_brush_write_2.mp3",
+     "audio/v2/sfx_brush_write_3.mp3",
+     "audio/v2/sfx_brush_write_4.mp3"
+    ],
+    "vol": 0.45
+   },
    "bury": {
     "file": "audio/v2/sfx_bury_1.mp3",
     "files": [
@@ -112,6 +122,32 @@
     ],
     "vol": 0.65
    },
+   "chop": {
+    "file": "audio/v2/sfx_chop_1.mp3",
+    "files": [
+     "audio/v2/sfx_chop_1.mp3",
+     "audio/v2/sfx_chop_2.mp3",
+     "audio/v2/sfx_chop_3.mp3"
+    ],
+    "vol": 0.5
+   },
+   "cicada": {
+    "file": "audio/v2/sfx_cicada.mp3",
+    "files": [
+     "audio/v2/sfx_cicada.mp3"
+    ],
+    "vol": 0.4
+   },
+   "clink": {
+    "file": "audio/v2/sfx_clink_1.mp3",
+    "files": [
+     "audio/v2/sfx_clink_1.mp3",
+     "audio/v2/sfx_clink_2.mp3",
+     "audio/v2/sfx_clink_3.mp3",
+     "audio/v2/sfx_clink_4.mp3"
+    ],
+    "vol": 0.5
+   },
    "creak": {
     "file": "audio/v2/sfx_creak_1.mp3",
     "files": [
@@ -123,6 +159,48 @@
      "audio/v2/sfx_creak_6.mp3"
     ],
     "vol": 0.5
+   },
+   "creak_gate": {
+    "file": "audio/v2/sfx_creak_gate_1.mp3",
+    "files": [
+     "audio/v2/sfx_creak_gate_1.mp3",
+     "audio/v2/sfx_creak_gate_2.mp3"
+    ],
+    "vol": 0.65
+   },
+   "cricket": {
+    "file": "audio/v2/sfx_cricket_1.mp3",
+    "files": [
+     "audio/v2/sfx_cricket_1.mp3",
+     "audio/v2/sfx_cricket_2.mp3"
+    ],
+    "vol": 0.4
+   },
+   "crow": {
+    "file": "audio/v2/sfx_crow_1.mp3",
+    "files": [
+     "audio/v2/sfx_crow_1.mp3",
+     "audio/v2/sfx_crow_2.mp3",
+     "audio/v2/sfx_crow_3.mp3"
+    ],
+    "vol": 0.5
+   },
+   "crowd_lantern": {
+    "file": "audio/v2/sfx_crowd_lantern_1.mp3",
+    "files": [
+     "audio/v2/sfx_crowd_lantern_1.mp3",
+     "audio/v2/sfx_crowd_lantern_2.mp3"
+    ],
+    "vol": 0.5
+   },
+   "cut_chives": {
+    "file": "audio/v2/sfx_cut_chives_1.mp3",
+    "files": [
+     "audio/v2/sfx_cut_chives_1.mp3",
+     "audio/v2/sfx_cut_chives_2.mp3",
+     "audio/v2/sfx_cut_chives_3.mp3"
+    ],
+    "vol": 0.45
    },
    "dig": {
     "file": "audio/v2/sfx_dig_1.mp3",
@@ -169,6 +247,23 @@
      "audio/v2/sfx_jar_2.mp3"
     ],
     "vol": 0.6
+   },
+   "kettle": {
+    "file": "audio/v2/sfx_kettle_1.mp3",
+    "files": [
+     "audio/v2/sfx_kettle_1.mp3",
+     "audio/v2/sfx_kettle_2.mp3"
+    ],
+    "vol": 0.5
+   },
+   "knock": {
+    "file": "audio/v2/sfx_knock_1.mp3",
+    "files": [
+     "audio/v2/sfx_knock_1.mp3",
+     "audio/v2/sfx_knock_2.mp3",
+     "audio/v2/sfx_knock_3.mp3"
+    ],
+    "vol": 0.65
    },
    "oar": {
     "file": "audio/v2/sfx_oar_1.mp3",
@@ -248,6 +343,15 @@
     ],
     "vol": 0.8
    },
+   "rooster": {
+    "file": "audio/v2/sfx_rooster_1.mp3",
+    "files": [
+     "audio/v2/sfx_rooster_1.mp3",
+     "audio/v2/sfx_rooster_2.mp3",
+     "audio/v2/sfx_rooster_3.mp3"
+    ],
+    "vol": 0.5
+   },
    "rope": {
     "file": "audio/v2/sfx_rope_1.mp3",
     "files": [
@@ -289,6 +393,15 @@
     ],
     "vol": 0.7
    },
+   "thunder": {
+    "file": "audio/v2/sfx_thunder_1.mp3",
+    "files": [
+     "audio/v2/sfx_thunder_1.mp3",
+     "audio/v2/sfx_thunder_2.mp3",
+     "audio/v2/sfx_thunder_3.mp3"
+    ],
+    "vol": 0.6
+   },
    "unseal": {
     "file": "audio/v2/sfx_unseal.mp3",
     "files": [
@@ -298,6 +411,12 @@
    }
   },
   "amb": {
+   "amb_bamboo": {
+    "file": "audio/v2/amb_bamboo.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 47.25,
+    "vol": 0.5
+   },
    "amb_birds": {
     "file": "audio/v2/amb_birds.mp3",
     "loopStart": 0.25,
@@ -309,6 +428,24 @@
     "loopStart": 0.25,
     "loopEnd": 43.25,
     "vol": 0.6
+   },
+   "amb_cicada": {
+    "file": "audio/v2/amb_cicada.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 37.25,
+    "vol": 0.4
+   },
+   "amb_cricket": {
+    "file": "audio/v2/amb_cricket.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 43.25,
+    "vol": 0.45
+   },
+   "amb_crowd_lantern": {
+    "file": "audio/v2/amb_crowd_lantern.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 53.25,
+    "vol": 0.5
    },
    "amb_fire": {
     "file": "audio/v2/amb_fire.mp3",
@@ -334,6 +471,12 @@
     "loopEnd": 32.25,
     "vol": 0.75
    },
+   "amb_kettle": {
+    "file": "audio/v2/amb_kettle.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 23.25,
+    "vol": 0.5
+   },
    "amb_night": {
     "file": "audio/v2/amb_night.mp3",
     "loopStart": 0.25,
@@ -357,6 +500,12 @@
     "loopStart": 0.25,
     "loopEnd": 41.25,
     "vol": 0.5
+   },
+   "amb_rain_eave": {
+    "file": "audio/v2/amb_rain_eave.mp3",
+    "loopStart": 0.25,
+    "loopEnd": 41.25,
+    "vol": 0.55
    },
    "amb_rapids_far": {
     "file": "audio/v2/amb_rapids_far.mp3",
@@ -508,6 +657,17 @@
  },
  "items": [
   {
+   "id": "amb_bamboo",
+   "file": "audio/v2/amb_bamboo.mp3",
+   "use": "竹林风：叶子细碎地响，竿子互相蹭着“吱——”，偶尔空空一碰",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 47.25,
+   "dur": 47.0,
+   "vol": 0.5,
+   "lufs": -30.0
+  },
+  {
    "id": "amb_birds",
    "file": "audio/v2/amb_birds.mp3",
    "use": "黎明的鸟：近的在崖上灌木里，远的隔着江，叫声落进峡谷才慢慢散掉",
@@ -528,6 +688,39 @@
    "dur": 43.0,
    "vol": 0.6,
    "lufs": -27.9
+  },
+  {
+   "id": "amb_cicada",
+   "file": "audio/v2/amb_cicada.mp3",
+   "use": "蝉：日头底下，近的一只起头，远处的跟上，一阵一阵",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 37.25,
+   "dur": 37.0,
+   "vol": 0.4,
+   "lufs": -31.9
+  },
+  {
+   "id": "amb_cricket",
+   "file": "audio/v2/amb_cricket.mp3",
+   "use": "秋虫：天凉了，叫得慢，稀，隔一阵才接上。秋夜屋外、问月",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 43.25,
+   "dur": 43.0,
+   "vol": 0.45,
+   "lufs": -34.0
+  },
+  {
+   "id": "amb_crowd_lantern",
+   "file": "audio/v2/amb_crowd_lantern.mp3",
+   "use": "灯市人声：几十个人各说各的，听不清一个字；有人笑，远处有鼓，脚步拖着地过去",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 53.25,
+   "dur": 53.0,
+   "vol": 0.5,
+   "lufs": -28.0
   },
   {
    "id": "amb_fire",
@@ -574,6 +767,17 @@
    "lufs": -24.0
   },
   {
+   "id": "amb_kettle",
+   "file": "audio/v2/amb_kettle.mp3",
+   "use": "药罐在小炉上滚：咕嘟，盖子被顶得轻轻一跳。病榻、茶炉旁",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 23.25,
+   "dur": 23.0,
+   "vol": 0.5,
+   "lufs": -31.1
+  },
+  {
    "id": "amb_night",
    "file": "audio/v2/amb_night.mp3",
    "use": "夜虫：近处两三只有名有姓，远处一片。夜泊用",
@@ -616,6 +820,17 @@
    "dur": 41.0,
    "vol": 0.5,
    "lufs": -28.9
+  },
+  {
+   "id": "amb_rain_eave",
+   "file": "audio/v2/amb_rain_eave.mp3",
+   "use": "檐雨：雨不大，落在瓦上；檐口一滴接一滴，各有各的节拍，打在石阶和小水洼里",
+   "loop": true,
+   "loopStart": 0.25,
+   "loopEnd": 41.25,
+   "dur": 41.0,
+   "vol": 0.55,
+   "lufs": -29.0
   },
   {
    "id": "amb_rapids_far",
@@ -844,6 +1059,24 @@
    "vol": 0.5
   },
   {
+   "id": "sfx_brush_write",
+   "files": [
+    "audio/v2/sfx_brush_write_1.mp3",
+    "audio/v2/sfx_brush_write_2.mp3",
+    "audio/v2/sfx_brush_write_3.mp3",
+    "audio/v2/sfx_brush_write_4.mp3"
+   ],
+   "dur": [
+    0.99,
+    1.95,
+    2.54,
+    1.95
+   ],
+   "use": "毛笔写字：湿毫在纸上走，按下去闷，提起来轻，一个字几笔",
+   "loop": false,
+   "vol": 0.45
+  },
+  {
    "id": "sfx_bury",
    "files": [
     "audio/v2/sfx_bury_1.mp3",
@@ -880,6 +1113,52 @@
    "vol": 0.65
   },
   {
+   "id": "sfx_chop",
+   "files": [
+    "audio/v2/sfx_chop_1.mp3",
+    "audio/v2/sfx_chop_2.mp3",
+    "audio/v2/sfx_chop_3.mp3"
+   ],
+   "dur": [
+    1.2,
+    0.93,
+    1.32
+   ],
+   "use": "切菜：一小把韭菜在砧板上，五六刀，不匀",
+   "loop": false,
+   "vol": 0.5
+  },
+  {
+   "id": "sfx_cicada",
+   "files": [
+    "audio/v2/sfx_cicada.mp3"
+   ],
+   "dur": [
+    5.18
+   ],
+   "use": "一声蝉，起落 5 秒",
+   "loop": false,
+   "vol": 0.4
+  },
+  {
+   "id": "sfx_clink",
+   "files": [
+    "audio/v2/sfx_clink_1.mp3",
+    "audio/v2/sfx_clink_2.mp3",
+    "audio/v2/sfx_clink_3.mp3",
+    "audio/v2/sfx_clink_4.mp3"
+   ],
+   "dur": [
+    0.41,
+    0.39,
+    0.42,
+    0.41
+   ],
+   "use": "碰杯：两只粗瓷杯，口沿一碰，酒晃一下",
+   "loop": false,
+   "vol": 0.5
+  },
+  {
    "id": "sfx_creak",
    "files": [
     "audio/v2/sfx_creak_1.mp3",
@@ -900,6 +1179,80 @@
    "use": "旧木头吱呀：船身、栈桥、茶棚都能用",
    "loop": false,
    "vol": 0.5
+  },
+  {
+   "id": "sfx_creak_gate",
+   "files": [
+    "audio/v2/sfx_creak_gate_1.mp3",
+    "audio/v2/sfx_creak_gate_2.mp3"
+   ],
+   "dur": [
+    5.31,
+    4.8
+   ],
+   "use": "重木门推开：门闩一响，门轴慢慢磨，停住时轻轻一顿",
+   "loop": false,
+   "vol": 0.65
+  },
+  {
+   "id": "sfx_cricket",
+   "files": [
+    "audio/v2/sfx_cricket_1.mp3",
+    "audio/v2/sfx_cricket_2.mp3"
+   ],
+   "dur": [
+    3.58,
+    3.24
+   ],
+   "use": "一只秋虫叫两三声",
+   "loop": false,
+   "vol": 0.4
+  },
+  {
+   "id": "sfx_crow",
+   "files": [
+    "audio/v2/sfx_crow_1.mp3",
+    "audio/v2/sfx_crow_2.mp3",
+    "audio/v2/sfx_crow_3.mp3"
+   ],
+   "dur": [
+    1.86,
+    2.66,
+    1.8
+   ],
+   "use": "乌鸦：枯枝上，三两声",
+   "loop": false,
+   "vol": 0.5
+  },
+  {
+   "id": "sfx_crowd_lantern",
+   "files": [
+    "audio/v2/sfx_crowd_lantern_1.mp3",
+    "audio/v2/sfx_crowd_lantern_2.mp3"
+   ],
+   "dur": [
+    5.92,
+    5.92
+   ],
+   "use": "灯市人声一阵（6 秒，单发用）",
+   "loop": false,
+   "vol": 0.5
+  },
+  {
+   "id": "sfx_cut_chives",
+   "files": [
+    "audio/v2/sfx_cut_chives_1.mp3",
+    "audio/v2/sfx_cut_chives_2.mp3",
+    "audio/v2/sfx_cut_chives_3.mp3"
+   ],
+   "dur": [
+    0.75,
+    0.63,
+    0.73
+   ],
+   "use": "剪韭：雨里弯腰割一把，刀贴着根过去，叶子湿的",
+   "loop": false,
+   "vol": 0.45
   },
   {
    "id": "sfx_dig",
@@ -982,6 +1335,36 @@
    "use": "酒坛：坛底落地，酒在里面晃",
    "loop": false,
    "vol": 0.6
+  },
+  {
+   "id": "sfx_kettle",
+   "files": [
+    "audio/v2/sfx_kettle_1.mp3",
+    "audio/v2/sfx_kettle_2.mp3"
+   ],
+   "dur": [
+    4.15,
+    4.14
+   ],
+   "use": "药罐滚了一会儿（4 秒，单发用）",
+   "loop": false,
+   "vol": 0.5
+  },
+  {
+   "id": "sfx_knock",
+   "files": [
+    "audio/v2/sfx_knock_1.mp3",
+    "audio/v2/sfx_knock_2.mp3",
+    "audio/v2/sfx_knock_3.mp3"
+   ],
+   "dur": [
+    1.1,
+    1.01,
+    1.33
+   ],
+   "use": "敲木门三下",
+   "loop": false,
+   "vol": 0.65
   },
   {
    "id": "sfx_oar",
@@ -1124,6 +1507,22 @@
    "vol": 0.8
   },
   {
+   "id": "sfx_rooster",
+   "files": [
+    "audio/v2/sfx_rooster_1.mp3",
+    "audio/v2/sfx_rooster_2.mp3",
+    "audio/v2/sfx_rooster_3.mp3"
+   ],
+   "dur": [
+    2.19,
+    2.23,
+    1.96
+   ],
+   "use": "鸡叫：村口、茶棚的早晨，隔着几户人家",
+   "loop": false,
+   "vol": 0.5
+  },
+  {
    "id": "sfx_rope",
    "files": [
     "audio/v2/sfx_rope_1.mp3",
@@ -1196,6 +1595,22 @@
    "use": "擦过礁石（没撞上）：水从石头上翻过去，呼地一声从前到后",
    "loop": false,
    "vol": 0.7
+  },
+  {
+   "id": "sfx_thunder",
+   "files": [
+    "audio/v2/sfx_thunder_1.mp3",
+    "audio/v2/sfx_thunder_2.mp3",
+    "audio/v2/sfx_thunder_3.mp3"
+   ],
+   "dur": [
+    7.77,
+    8.98,
+    8.02
+   ],
+   "use": "远雷：先闷一下，再从天这边滚到那边。6–9 秒",
+   "loop": false,
+   "vol": 0.6
   },
   {
    "id": "sfx_unseal",

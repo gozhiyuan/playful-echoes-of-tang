@@ -8,7 +8,7 @@
   tts.py voices
 稿子.json: {"id":"ch6_narr","lang":"zh","clips":[{"id":"open","voice":"narr","text":"屏幕上的字","say":"念法（可省）","style":"语气（可省）","gap":0.35}]}
 输出 <out>/<id>_<lang>.mp3 与 .json：{dur,clips:{id:{at,dur,s:[[a,b],…]}}}，与 V1 studio 的格式相同"""
-import sys,os,json,re,hashlib,subprocess,time,argparse,glob
+import sys,os,math,json,re,hashlib,subprocess,time,argparse,glob
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 HERE=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.dirname(os.path.dirname(HERE));PUB=ROOT+'/public/assets/audio'
 CACHE=os.environ.get('EOT_TTS_CACHE',HERE+'/out/tts');SCR='/tmp/claude-0/s/473412459574/scratchpad/v2'
@@ -23,7 +23,7 @@ def secs(t):return len(t.split())/2.55 if is_en(t) else len(re.findall('[\u4e00-
 # ================================================================ 引擎
 class Provider:
     """一个引擎要会三件事：key(任务) 决定缓存；run(任务表) 把每条写成 job['out'] 的 wav；cost(字数) 估价（美元）"""
-    id='';paid=False;rtf=1.;env=None
+    id='';batches=0;paid=False;rtf=1.;env=None
     def params(s,j):return {}
     def cost(s,chars):return 0.
     def run(s,jobs):raise NotImplementedError
@@ -35,8 +35,8 @@ class Worker(Provider):
         cmd=[py,HERE+'/tts_worker.py',f];cmd=['flock',lock]+cmd if os.path.isdir(os.path.dirname(lock)) else cmd
         for r in range(200):         # 一批不超过 8 分钟，批间放开锁，让别的模型插进来
             left=sum(not os.path.exists(j['out']) for j in jobs)
-            if not left:break
-            if r:time.sleep(10)
+            if not left or(s.batches and r>=s.batches):break
+            if r:time.sleep(30)
             with open(f'{CACHE}/{s.id}.log','a') as lg:
                 p=subprocess.Popen(cmd,stdout=subprocess.PIPE,stderr=lg,text=True)
                 for l in p.stdout:
@@ -44,7 +44,7 @@ class Worker(Provider):
                 if p.wait() or sum(not os.path.exists(j['out']) for j in jobs)==left:raise SystemExit(f'{s.id} 没有进展（退出码 {p.returncode}），看 {CACHE}/{s.id}.log')
         os.remove(f)
 class Vox(Worker):
-    id='voxcpm2';rtf=4.9
+    id='voxcpm2';rtf=5.5
     def params(s,j):
         v=j['v'];r=(v.get('ref') or {}).get(j['lang']) or (v.get('ref') or {}).get('zh');c=CFG['engines'][s.id];o=dict(cfg=v.get('cfg',c.get('cfg',2.)),steps=v.get('steps',c.get('steps',10)))
         if r:o.update(ref=HERE+'/'+r['file'],style=j['style'] or None,ref_text=r['text'] if not j['style'] and r.get('lang',j['lang'])==j['lang'] else None)
@@ -160,7 +160,7 @@ def build(S,P,a,outdir,name=None):
         CL[c['id']]=dict(at=round(at,3),dur=tm[-1][1],s=tm);T=at+max(T-at,tm[-1][1])+c.get('gap',S.get('gap',.35))
     sr=Y[0][2];y=np.zeros(int((T+.4)*sr))
     for t0,x,_ in Y:i=int(t0*sr);y[i:i+len(x)]+=x
-    y=resample_poly(y,*((147,160) if sr==48000 else (147,80)));y=master(polish(y) if P.id!='external' else y,-18.);L=S.get('lang') or 'zh';os.makedirs(outdir,exist_ok=True);f=f"{outdir}/{name or S['id']+'_'+L}"
+    y=y if sr==44100 else resample_poly(y,44100//math.gcd(sr,44100),sr//math.gcd(sr,44100));y=master(polish(y) if P.id!='external' else y,-18.);L=S.get('lang') or 'zh';os.makedirs(outdir,exist_ok=True);f=f"{outdir}/{name or S['id']+'_'+L}"
     mp3(y,f+'.mp3','64k',True,44100);json.dump(dict(dur=round(T,2),clips=CL),open(f+'.json','w'));print(f+'.mp3','%.1f 秒 LUFS %.1f'%(T,lufs(y)),'听岔' if bad else '都听对了',bad or '',flush=True)
 def nodejs(f,e):return json.loads(subprocess.check_output(['node','--input-type=module','-e',f"import p from '{ROOT}/{f}';console.log(JSON.stringify({e}))"]))
 def make_ref(a):

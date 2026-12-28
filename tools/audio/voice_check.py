@@ -40,8 +40,9 @@ def check(p,text,sub=None):
         for a,b in seg:
             g=w[int(a*100):int(b*100)+1];g=g[~np.isnan(g)]
             if len(g)>25:t=g[-22:];Q.append(np.median(g));T.append([np.median(t[-6:])-np.median(g),np.median(t[-6:])-np.median(t[:6])])
-        T=np.array(T);pc=[len(align.units(s,en))/(b-a) for s,(a,b) in zip(S,seg)]
-        R.update(end_level=[round(float(z),1) for z in T[:,0]],end_slope=[round(float(z),1) for z in T[:,1]],end_var=round(float(np.sqrt(T.var(0).mean())),2),sent_rate_cv=round(float(np.std(pc)/np.mean(pc)),2),sent_pitch_sd=round(float(np.std(Q)),2),seg=seg)
+        T=np.array(T if T else [[0,0]]);pc=[len(align.units(s,en))/(b-a) for s,(a,b) in zip(S,seg)]
+        R.update(end_level=[round(float(z),1) for z in T[:,0]],end_slope=[round(float(z),1) for z in T[:,1]],end_var=round(float(np.sqrt(T.var(0).mean())),2),sent_rate_cv=round(float(np.std(pc)/np.mean(pc)),2),sent_pitch_sd=round(float(np.std(Q)),2) if Q else None,seg=seg)
+        if len(Q)<2:R['end_var']=None          # 太沙哑，量不出音高
         V=[emb(align.to16(x[int(a*sr):int(b*sr)],sr)) for a,b in seg if b-a>.8]
         if len(V)>1:C=np.array(V)@np.array(V).T;R['spk_self']=round(float(C[np.triu_indices(len(V),1)].mean()),3)
     from scipy.signal import lfilter

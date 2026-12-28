@@ -1,5 +1,5 @@
 """大模型合成工人。只由 tts.py 用子进程拉起（或手动：<ai python> tts_worker.py jobs.json）。
-一次装载连续做，超过 budget 秒（默认 400，连装载约 8 分钟内）就退出让锁；已有的输出跳过，重跑即续上。
+一次装载连续做，估计下一条做完会超过 budget 秒（默认 430，含装载）就退出让锁，一批落在 8 分钟内；已有的输出跳过，重跑即续上。
 jobs.json: {"engine":"voxcpm2|qwen3","model":"模型目录","threads":3,
             "jobs":[{"out":"x.wav","text":"…","style":"声音描述/语气","ref":"参考.wav","ref_text":"参考稿","seed":1,"cfg":2.0,"steps":10,"speaker":"","lang":"Chinese"}]}
 每条写 <out>（48k/24k 浮点 WAV），标准输出一行 json：{out,dur,sec}"""
@@ -26,13 +26,14 @@ def qwen3(path):
     def go(j):
         w,sr=m.generate_custom_voice(text=j['text'],language=j.get('lang','Chinese'),speaker=j['speaker'],instruct=j.get('style') or None,max_new_tokens=int(j.get('max',1200)));return w[0],sr
     return go
-T0=t0=time.time();BUD=float(J.get('budget',400));go=dict(voxcpm2=voxcpm2,qwen3=qwen3)[J['engine']](J['model']);print(json.dumps(dict(load=round(time.time()-t0,1))),flush=True)
+done=0;T0=t0=time.time();BUD=float(J.get('budget',430));go=dict(voxcpm2=voxcpm2,qwen3=qwen3)[J['engine']](J['model']);print(json.dumps(dict(load=round(time.time()-t0,1))),flush=True)
 for j in J['jobs']:
     if os.path.exists(j['out']):continue
-    if time.time()-T0>BUD:print(json.dumps(dict(more=1)),flush=True);break      # 到点让出锁，剩下的下一批再做
+    est=(sum('\u4e00'<=c<='\u9fff' for c in j['text'])/4+len(j['text'])*.02+1)*5.5
+    if time.time()-T0+est>BUD and done:print(json.dumps(dict(more=1)),flush=True);break      # 到点让出锁，剩下的下一批再做
     try:
         seed(j.get('seed',1));t0=time.time()
         with torch.inference_mode():x,sr=go(j)
-        x=np.asarray(x,np.float32).ravel();os.makedirs(os.path.dirname(j['out']) or '.',exist_ok=True);tmp=j['out']+'.part.wav';sf.write(tmp,x,sr,subtype='FLOAT');os.replace(tmp,j['out'])
+        x=np.asarray(x,np.float32).ravel();os.makedirs(os.path.dirname(j['out']) or '.',exist_ok=True);tmp=j['out']+'.part.wav';sf.write(tmp,x,sr,subtype='FLOAT');os.replace(tmp,j['out']);done+=1
         print(json.dumps(dict(out=j['out'],dur=round(len(x)/sr,2),sec=round(time.time()-t0,1),rss=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss>>20)),flush=True)
     except Exception as e:print(json.dumps(dict(out=j['out'],error=repr(e)[:300])),flush=True)

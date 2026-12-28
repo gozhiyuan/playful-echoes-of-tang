@@ -364,6 +364,142 @@ def sfx_swish(rng,i):
 @sfx(3,.8,'撞上、刮过礁石：木头闷响，一路刮过去')
 def sfx_rock_scrape(rng,i):
     D=(1.1,1.5,.8)[i];n=N(D);u=np.linspace(0,1,n);s=S('3-103401-D');r=.42;a=rng.integers(0,len(s)//3);g=nz(sp(s[a:a+int(n*r)+8],r)[:n]);x=filt(g,90,1700,1)*np.sin(np.pi*u**.6)**1.2*1.4;return seqm(D+.7,(0,thud(58,.10,.5,rng),1.3),(.02,x,1.),(D*.55,thud(70,.07,.4,rng),.7),(0,creak(rng,.5),.7),(D*.5,creak(rng,.6),.5))
+# ================================================================ 村、市、屋里（第一至四、七章也用得上）
+def hits(k,gap=.12,ln=.5):return [pk(x,.6) for x in onsets(filt(S(k),60),gap,10,.004,ln)]
+def near_air(x,m,wet,D=.7):
+    """平地上的远近：空气吸收 + 一点树和墙的散射，不带峡谷回声"""
+    x=air(np.asarray(x),m);y=np.concatenate([x,np.zeros(N(D))]);return np.stack([y,y],1)*(1-wet)+oaconvolve(y[:,None],woods(),axes=0)[:len(y)]*wet
+@sfx(3,.5,'鸡叫：村口、茶棚的早晨，隔着几户人家')
+def sfx_rooster(rng,i):
+    k,a,d=(('5-200339-A',1.25,1.95),('5-200334-A',0.,1.95),('5-233160-A',.0,1.85))[i];x=nr(filt(S(k),300));e=np.nonzero(abs(x)>.08*abs(x).max())[0][0];return near_air(fade(x[max(0,e-N(.03)):e+N(d)],.01,.15),(70,110,160)[i],(.3,.4,.5)[i])
+@sfx(3,.65,'敲木门三下')
+def sfx_knock(rng,i):
+    H=hits(('2-118624-A','4-261068-A','5-251426-A')[i])[:3+i];H=[H[j%len(H)] for j in rng.permutation(max(3,len(H)))[:3]];T=((0,.40,.76),(0,.36,.74),(0,.55,.93))[i]
+    x=seqm(1.9,*[(t,peak(sp(h,rng.uniform(.80,.86)),210,5,1.2),g) for t,h,g in zip(T,H,(.8,.9,1.))]);return near_air(x,28,.14,.3)
+@sfx(3,.6,'远雷：先闷一下，再从天这边滚到那边。6–9 秒',br='80k')
+def sfx_thunder(rng,i):
+    k,a,r=(('3-144891-A',.6,.8),('4-156993-A',.55,.7),('4-161519-A',1.4,.75))[i];x=filt(sp(S(k)[N(a):],r),None,(420,300,340)[i],1);D=(6.5,8.,7.);n=N(D[i]+1.5);t=np.arange(N(5))/SR;h=rng.standard_normal((len(t),2))*(np.exp(-t/1.1)*(.25+.75*np.clip(lpnoise(len(t),3,rng)*.5+.5,0,1)))[:,None];h[0]=9      # 滚：一声散成一片忽强忽弱的尾
+    y=oaconvolve(x[:,None],filt(h,None,260,1),axes=0)[:n];y=filt(y,26);u=np.arange(len(y))/SR;p=np.clip(-.7+u/D[i]*1.3,-.8,.8)*(1 if i%2 else -1);y=y*np.stack([np.sqrt((1-p)/2),np.sqrt((1+p)/2)],1);return fade(y*np.clip(u/.25,0,1)[:,None],0,2.2)
+@sfx(2,.65,'重木门推开：门闩一响，门轴慢慢磨，停住时轻轻一顿')
+def sfx_creak_gate(rng,i):
+    k,a,d,r=(('1-51805-G',.35,2.3,.62),('4-107120-A',.02,1.9,.58))[i];g=fade(sp(filt(S(k),70)[N(a):N(a+d)],r),.12,.35);g=peak(peak(g,190,5,1.),3200,-7,.8);L=len(g)/SR
+    return near_air(seqm(L+1.6,(0,sp(hits('4-261068-A')[1],.7),.55),(.16,sp(hits('5-251426-A')[2],.8),.3),(.5,nz(g,.12),1.),(.6+L,thud(74,.07,.5,rng),.6),(.62+L,creak(rng,.5),.12)),30,.18,.5)
+@sfx(3,.5,'乌鸦：枯枝上，三两声')
+def sfx_crow(rng,i):
+    k,a,d=(('4-188287-A',.0,1.75),('4-138344-A',.0,2.3),('1-75162-A',1.0,1.55))[i];x=fade(nr(filt(S(k),350))[N(a):N(a+d)],.01,.12);return near_air(sp(x,(.92,.96,.9)[i]),(60,120,90)[i],(.35,.5,.45)[i])
+def cut(rng,v=1.):
+    """一刀：先是菜梗断开的脆，紧跟刀落在砧板上"""
+    b=sp(hits('4-186518-A')[rng.integers(5)],rng.uniform(1.05,1.25));b=b[:N(.11)]*np.exp(-np.arange(len(b[:N(.11)]))/SR/.028);c=fibre(rng,.05,lambda u:900,lambda u:1-u*.6,.9,1.8);return seqm(.2,(0,filt(c,900),.8*v),(.022,b,.8*v),(.022,thud(170,.018,.12,rng),.25*v))
+@sfx(3,.5,'切菜：一小把韭菜在砧板上，五六刀，不匀')
+def sfx_chop(rng,i):
+    t=0;L=[]
+    for j in range((6,5,7)[i]):L.append((t,cut(rng,rng.uniform(.75,1.)),1.));t+=rng.uniform(.15,.21)+(.12 if j==2 else 0)
+    return seqm(t+.3,*L)
+@sfx(3,.45,'剪韭：雨里弯腰割一把，刀贴着根过去，叶子湿的')
+def sfx_cut_chives(rng,i):
+    D=.34;x=fibre(rng,D,lambda u:120+1500*np.exp(-((u-.45)/.2)**2),lambda u:.3+np.exp(-((u-.5)/.22)**2),.8,1.7);w=filt(fibre(rng,.5,lambda u:160,lambda u:(1-u)**1.5,.5,1.1),700,None);return seqm(1.3,(0,sheet(filt(x,500),.4),1.),(.30,w,.7),(.36,sp(drops()[rng.integers(len(drops()))],.8),.10),(.52,sp(drops()[rng.integers(len(drops()))],1.1),.07))
+def boil(n,rng):
+    """药罐：气泡破开的声音是有音高的（越大越低，破时往上一滑），再过一层陶罐的肚子；盖子偶尔被顶一下"""
+    b=np.zeros((n,2));act=.45+.55*pmod(n,9,rng)
+    for _ in range(int(n/SR*46)):
+        i=rng.integers(n);a=act[i]
+        if rng.random()>a:continue
+        f=np.exp(rng.normal(np.log(520),.42));d=.004+5/f*rng.uniform(.5,1.4);m=N(min(.09,d*6));t=np.arange(m)/SR;cadd(b,np.sin(2*np.pi*(f*t+f*.05*t*t/d*.5)+rng.uniform(0,6))*np.exp(-t/d)*np.clip(t/.0015,0,1),i,.09*(520/f)**.5*rng.pareto(3)*a+.01,rng.uniform(-.3,.3))
+    G_=onsets(nr(filt(S('2-122763-A'),150)),.1,9,.005,.25)+onsets(nr(filt(S('2-122763-B'),150)),.1,9,.005,.25)+drops()      # 真的咕嘟与水滴，压低，填在气泡之间
+    for _ in range(int(n/SR*7)):
+        i=rng.integers(n);cadd(b,filt(pk(sp(G_[rng.integers(len(G_))],rng.uniform(.5,.9)),.5),120,2600),i,.16*act[i]*rng.uniform(.2,1),rng.uniform(-.3,.3))
+    b=ceq(b,(330,6,2.),(760,4,2.5),(1500,2,2.));st=pnoise(n,lambda f:np.exp(-(np.log(f/4200)/.6)**2)+.25*np.exp(-(np.log(f/500)/.7)**2),rng,.8);b+=nz(st,.006)*(.5+.8*act)[:,None];t=0
+    while t<n:
+        for q in range(rng.integers(1,5)):cadd(b,clay(rng,rng.uniform(.8,.95),.4)[:N(.12)],t+q*rng.uniform(.05,.09)*SR,.05*rng.uniform(.4,1),.1)
+        t+=rng.exponential(3.)*SR+.5*SR
+    return b
+def clay(rng,r=1.,soft=1.):
+    """粗瓷/陶：几个不成倍数的振动模式，几十毫秒就没了"""
+    n=N(.35);t=np.arange(n)/SR;x=sum(a*np.sin(2*np.pi*f*r*rng.uniform(.99,1.01)*t+rng.uniform(0,6))*np.exp(-t/d/soft) for f,a,d in((1310,.5,.050),(2240,1.,.075),(2275,.6,.070),(3690,.7,.045),(5480,.45,.028),(7900,.3,.016),(10400,.15,.010)));return x*.3+filt(rng.standard_normal(n),2500,12000)*np.exp(-t/.0016)*.35
+@sfx(4,.5,'碰杯：两只粗瓷杯，口沿一碰，酒晃一下')
+def sfx_clink(rng,i):
+    a,b=((1.,.88),(.93,1.06),(.82,.95),(1.1,.97))[i];w=filt(sp(S('5-208810-A')[3000:3000+N(.5)],1.),250,1400)*np.exp(-np.arange(N(.5)-10 if 0 else len(sp(S('5-208810-A')[3000:3000+N(.5)],1.)))/SR/.14);x=seqm(1.,(0,clay(rng,a),1.),(.001,clay(rng,b),.8),(rng.uniform(.018,.034),clay(rng,a),.28),(.06,w,.18));return near_air(x,20,.12,.25)
+@amb(23,-31,.5,'药罐在小炉上滚：咕嘟，盖子被顶得轻轻一跳。病榻、茶炉旁')
+def amb_kettle(n,rng):return boil(n,rng)
+@sfx(2,.5,'药罐滚了一会儿（4 秒，单发用）')
+def sfx_kettle(rng,i):return fade(boil(N(4.2),rng),.5,.9)
+@sfx(4,.45,'毛笔写字：湿毫在纸上走，按下去闷，提起来轻，一个字几笔')
+def sfx_brush_write(rng,i):
+    t=.02;L=[]
+    for j in range((3,4,5,4)[i]):
+        D=rng.choice([.14,.22,.36,.5],p=[.3,.3,.25,.15])*rng.uniform(.85,1.15);n=N(D);u=np.linspace(0,1,n);v=np.sin(np.pi*u**.75)**.7*(1+.25*lpnoise(n,14,rng))
+        y=filt(rng.standard_normal(n+400),700,3000)[400:]*v*.5+filt(rng.standard_normal(n+400),2600,5600,1)[400:]*v**2*.22;y=sheet(y,.5);y+=filt(fibre(rng,D,lambda q:320,lambda q:np.sin(np.pi*q),1.,2.),1200)[:n]*.35;L+=[(t,y*np.clip(u*n/N(.012),0,1)*np.clip((1-u)*n/N(.03),0,1),rng.uniform(.7,1.)),(t,thud(140,.012,.08,rng),.05)];t+=D+rng.uniform(.10,.26)
+    return seqm(t+.3,*L)
+@amb(47,-30,.5,'竹林风：叶子细碎地响，竿子互相蹭着“吱——”，偶尔空空一碰')
+def amb_bamboo(n,rng):
+    b=np.zeros((n,2));gs=np.random.default_rng(71);G=gusts(n,gs,11)
+    for j in range(6):
+        g=np.roll(G,int(j*.7*SR));f0=rng.uniform(3000,6200);y=nz(pnoise(n,lambda f:np.exp(-(np.log(f/f0)/.42)**2)+.12*np.exp(-(np.log(f/900)/.6)**2),rng,.5));p=rng.uniform(-.9,.9);b+=y*(.03+g**1.6*(.35+1.1*pmod(n,420,rng)**2))[:,None]*np.array([1-p,1+p])*.4      # 比松风亮，也比松风碎
+    lf=cfilt(texture(n,[S('5-117773-A')],rng,(.3,.9),4,(1.2,1.7),1.),1500,9000)*(.04+.8*G)[:,None];b+=lf*.35;C=hits('5-251426-A')
+    for _ in range(9):
+        i=rng.integers(n)
+        if G[i]>.12:cadd(b,air(creak(rng,rng.uniform(.8,1.2)),70),i,.10*G[i]**.5,rng.uniform(-.8,.8))
+    for _ in range(12):
+        i=rng.integers(n)
+        if G[i]>.1:
+            f=rng.uniform(300,520);t=np.arange(N(.16))/SR;k=(np.sin(2*np.pi*f*t)*np.exp(-t/.022)+.4*np.sin(2*np.pi*f*2.76*t)*np.exp(-t/.010))
+            for q in range(rng.integers(1,4)):cadd(b,air(k,60),i+q*rng.uniform(.09,.2)*SR,.09*rng.uniform(.4,1),rng.uniform(-.7,.7))
+    return b+cconv(b,woods())*.12
+@amb(43,-34,.45,'秋虫：天凉了，叫得慢，稀，隔一阵才接上。秋夜屋外、问月')
+def amb_cricket(n,rng):
+    b=cfilt(texture(n,[S('4-202749-A')],rng,(1.5,3.5),4,(.62,.7),1.),1800,6000)*.12*(.4+.6*pmod(n,8,rng))[:,None]
+    for k,p,r,g,per in(('3-146033-A',-.5,.72,.30,6),('3-134802-A',.6,.66,.20,12),('4-163697-A',.15,.7,.10,15)):
+        x=nz(filt(filt(nr(S(k)),2400),2400));t=rng.uniform(0,3)*SR
+        while t<n-2*SR:m=min(len(x)-1,N(rng.uniform(1.,2.6)));a=rng.integers(0,len(x)-m);cadd(b,oaconvolve(air(sp(fade(x[a:a+m],.1,.3),r*rng.uniform(.99,1.01)),45)[:,None],woods()*.6,axes=0),t,g*rng.uniform(.4,1),p);t+=m/r+rng.exponential(per*.5)*SR
+    return b
+@sfx(2,.4,'一只秋虫叫两三声')
+def sfx_cricket(rng,i):x=nz(filt(nr(S(('3-146033-A','3-134802-A')[i])),2400));x=filt(x,2400);m=N((2.6,2.2)[i]);return near_air(sp(fade(x[N(.3):N(.3)+m],.08,.4),(.76,.7)[i]),40,.3)
+def cicada(rng,D,f=4300.,r=125.):
+    """蝉（建模，没有找到可用的 CC0 录音）：鼓膜一秒一百多次地弹，每次激一下腹腔；起音爬上去，末了一截一截掉下来"""
+    n=N(D);t=np.arange(n)/SR;u=t/D;rr=r*(1-.35*np.clip((u-.82)/.18,0,1));ph=np.cumsum(rr)/SR;fr=ph%1;pu=np.exp(-fr/rr/.0022)*(.75+.25*(ph.astype(int)%2));z=rng.standard_normal(n);c=filt(z*.5,f*.86,f*1.16)*2+filt(z,f*1.5,f*2.1)*.35;e=np.clip(u/.22,0,1)**1.5*np.clip((1-u)/.12,0,1)*(.8+.2*np.sin(2*np.pi*(2.1*t+1.2*u)));return c*pu*e
+@amb(37,-32,.4,'蝉：日头底下，近的一只起头，远处的跟上，一阵一阵')
+def amb_cicada(n,rng):
+    b=np.zeros((n,2))
+    for m,p,f,r,g,k in((35,-.5,4350,128,.6,3),(60,.6,4050,117,.5,3),(120,.1,4600,135,.5,4),(180,-.8,3900,122,.5,4),(200,.8,4450,131,.45,4)):
+        for q in range(k):D=rng.uniform(5,8.5);x=nz(cicada(rng,D,f*rng.uniform(.985,1.015),r*rng.uniform(.97,1.03)));cadd(b,oaconvolve(air(x,m)[:,None],woods(),axes=0),(q+rng.uniform(-.2,.2))*n/k+rng.uniform(0,2)*SR,g*(35/m)**.5,p)
+    return b
+@sfx(1,.4,'一声蝉，起落 5 秒')
+def sfx_cicada(rng,i):return near_air(cicada(rng,5.),45,.4)
+@amb(41,-29,.55,'檐雨：雨不大，落在瓦上；檐口一滴接一滴，各有各的节拍，打在石阶和小水洼里')
+def amb_rain_eave(n,rng):
+    b=cfilt(texture(n,[S('3-157149-A'),S('5-202898-A')],rng,(1.5,3.),4,(.85,1.),1.),350,9000)*.30*(.7+.35*pmod(n,8,rng))[:,None];b+=cfilt(texture(n,[S('2-117625-A')],rng,(1.5,3.),4,(.7,.85),1.),120,1200)*.16
+    E_=[pk(x,.5) for x in onsets(nr(filt(S('2-81731-A'),500)),.1,9,.004,.18)];W=drops()
+    for p,per,g,wet in((-.8,.61,.34,0),(-.45,.93,.5,1),(-.1,.74,.3,0),(.25,1.27,.55,1),(.55,.52,.26,0),(.85,1.05,.38,1)):
+        k=int(round(n/SR/per));J=(W if wet else E_);J=[J[j] for j in rng.permutation(len(J))[:4]]
+        for j in range(k):
+            if rng.random()<.1:continue
+            cadd(b,sp(J[rng.integers(4)],(.72 if wet else .85)*rng.uniform(.95,1.05)),(j+rng.normal(0,.05))*n/k,g*rng.uniform(.4,1)*.55,p)
+            if wet:cadd(b,thud(230,.008,.06,rng),(j+rng.normal(0,.05))*n/k,.05*g,p)
+    return b
+@functools.lru_cache(1)
+def voices():
+    """灯市里的人：拿本项目自己合成的配音当素材（三女三男的参考音，加旧讲解稿），变调变速切成半句，叠几十层就听不出在说什么"""
+    import subprocess;o=[];R=os.path.dirname(os.path.abspath(__file__));P=os.path.dirname(os.path.dirname(R))+'/public/assets/audio/'
+    for f in sorted(glob.glob(R+'/voices/*.flac'))+sorted(glob.glob(P+'studio/*_zh.mp3'))[:5]:
+        x=np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-t','40','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).astype(np.float64);o.append((filt(x/rms(x)*.1,120),4 if 'flac' in f else 1))
+    return o
+def walla(n,rng,dens=52):
+    b=np.zeros((n,2));X=voices();w=np.array([k for _,k in X],float);w/=w.sum()
+    for _ in range(int(n/SR*dens)):
+        x=X[rng.choice(len(X),p=w)][0];r=np.exp(rng.uniform(np.log(.8),np.log(1.32)));m=N(rng.uniform(.3,.8));a=rng.integers(0,len(x)-int(m*r)-9);d=np.exp(rng.uniform(np.log(24),np.log(110)));y=sp(x[a:a+int(m*r)+8],r)[:m];cadd(b,air(y*np.hanning(len(y))**.5,d*3),rng.integers(n),(14/d)**.75,rng.uniform(-1,1))
+    return b+cconv(b,woods())*.35
+@amb(53,-28,.5,'灯市人声：几十个人各说各的，听不清一个字；有人笑，远处有鼓，脚步拖着地过去')
+def amb_crowd_lantern(n,rng):
+    b=walla(n,rng)*.8;st=[y for k in('3-94342-A','4-117630-A') for y in onsets(nr(filt(S(k),150)),.2,9,.01,.4)]
+    for _ in range(int(n/SR*3.2)):cadd(b,air(pk(st[rng.integers(len(st))],.5),120),rng.integers(n),.05*rng.uniform(.3,1),rng.uniform(-1,1))
+    for k,p,m in(('1-36164-A',-.6,120),('4-164243-A',.7,200),('1-33658-A',.2,170),('4-181599-A',-.2,220)):
+        x=nr(filt(S(k),200));x=nz(x[:N(2.2)]);cadd(b,oaconvolve(air(fade(x,.1,.6),m)[:,None],woods(),axes=0),rng.integers(n),.42*(120/m)**.8,p)
+    beat=n/round(n/SR/1.06)
+    for j in range(int(round(n/beat))):       # 隔着两条街的鼓：咚、咚咚
+        for q,g in((0,1.),(.5,.45),(.75,.6)) if j%2 else ((0,1.),):cadd(b,air(thud(78,.12,.6,rng),260),(j+q)*beat,.10*g,.45)
+    return b
+@sfx(2,.5,'灯市人声一阵（6 秒，单发用）')
+def sfx_crowd_lantern(rng,i):return fade(walla(N(6.),rng),1.2,1.8)
 # ================================================================ 输出
 def save(x,id,br,sr=44100):
     os.makedirs(V2,exist_ok=True);mp3(x,f'{V2}/{id}.mp3',br,x.ndim<2,sr)

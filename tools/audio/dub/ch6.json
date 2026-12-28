@@ -1,0 +1,6092 @@
+{
+"chapter": "ch6",
+"lang": "zh",
+"source": "src/books/tang/chapters/ch6.story",
+"variable_lines_skipped": 0,
+"lines": [
+{
+"id": "6e791d9463",
+"node": "ch6_start",
+"who": "旁白",
+"voice": "narr",
+"text": "修复台上，这卷画我揭过。揭到白帝城，镊子停了。",
+"say": "",
+"style": ""
+},
+{
+"id": "d9e8a2fcd9",
+"node": "ch6_start",
+"who": "旁白",
+"voice": "narr",
+"text": "这一段的绢有两层。底下也是白帝城，同一座山，同一个码头。",
+"say": "",
+"style": ""
+},
+{
+"id": "ca3f7467e0",
+"node": "ch6_start",
+"who": "心里话",
+"voice": "narr",
+"text": "我在日志上写：疑为画了两遍。存疑，不动。",
+"say": "",
+"style": ""
+},
+{
+"id": "173de8621b",
+"node": "ch6_start",
+"who": "心里话",
+"voice": "narr",
+"text": "手没有写日志。手想知道，底下那层画的是哪一天。",
+"say": "",
+"style": ""
+},
+{
+"id": "0724027c33",
+"node": "ch6_start",
+"who": "旁白",
+"voice": "narr",
+"text": "脚下是一截城墙。城墙下面是云，云下面听得见江。",
+"say": "",
+"style": ""
+},
+{
+"id": "bc737bae29",
+"node": "ch6_start",
+"who": "旁白",
+"voice": "narr",
+"text": "太阳还没出来，云先红了，从底下一层一层烧透上来。",
+"say": "",
+"style": ""
+},
+{
+"id": "6309a8a6e9",
+"node": "ch6_start",
+"who": "心里话",
+"voice": "narr",
+"text": "乾元二年，春。离长安那个地窖，两年。离黄河边那场酒，十四年。",
+"say": "",
+"style": ""
+},
+{
+"id": "21ccbd0355",
+"node": "ch6_start",
+"who": "心里话",
+"voice": "narr",
+"text": "手机还剩百分之四。屏幕暗得像在省话。",
+"say": "",
+"style": ""
+},
+{
+"id": "2244aa6184",
+"node": "ch6_start",
+"who": "旁白",
+"voice": "narr",
+"text": "墨团蹲在墙根底下，尾巴绕着脚，往江边看。",
+"say": "",
+"style": ""
+},
+{
+"id": "17a1f27369",
+"node": "ch6_start",
+"who": "旁白",
+"voice": "narr",
+"text": "码头上有人吵架。准确地说，是一个人在骂，另一个人在笑。",
+"say": "",
+"style": ""
+},
+{
+"id": "a425e9e222",
+"node": "ch6_start",
+"who": "心里话",
+"voice": "narr",
+"text": "那笑声我认得。",
+"say": "",
+"style": ""
+},
+{
+"id": "c5b013adad",
+"node": "ch6_got_caiyun",
+"who": "旁白",
+"voice": "narr",
+"text": "云从江面一直堆到城门口。有一朵停在台阶上，得绕着走。",
+"say": "",
+"style": ""
+},
+{
+"id": "35c1a0ed2e",
+"node": "ch6_got_caiyun",
+"who": "心里话",
+"voice": "narr",
+"text": "他后来只用了三个字。我站在这儿，觉得三个字够了。",
+"say": "",
+"style": ""
+},
+{
+"id": "3df2412aca",
+"node": "ch6_meet",
+"who": "我",
+"voice": "narr",
+"text": "你头都没抬，怎么知道是我？",
+"say": "",
+"style": ""
+},
+{
+"id": "ed5bdaa697",
+"node": "ch6_meet",
+"who": "旁白",
+"voice": "narr",
+"text": "五十九岁，头发全白了，脸让江风吹得发红。",
+"say": "",
+"style": ""
+},
+{
+"id": "ab86c993c3",
+"node": "ch6_meet",
+"who": "旁白",
+"voice": "narr",
+"text": "眼睛没变。还是二十五岁那年，瞪着瀑布吵架的那一双。",
+"say": "",
+"style": ""
+},
+{
+"id": "75b0806ce5",
+"node": "ch6_meet",
+"who": "李白",
+"voice": "libai59",
+"text": "看什么？那年叫你拔了一根。它回去叫人了。",
+"say": "",
+"style": ""
+},
+{
+"id": "ca40c8b817",
+"node": "ch6_meet",
+"who": "李白",
+"voice": "libai59",
+"text": "看什么？那年你说，就一根，留着吧。你看，它成家了。",
+"say": "",
+"style": ""
+},
+{
+"id": "acac0a130d",
+"node": "ch6_meet",
+"who": "李白",
+"voice": "libai59",
+"text": "看什么？白了。那年在黄河边说着玩的，老天当真了。",
+"say": "",
+"style": ""
+},
+{
+"id": "ef3181d59d",
+"node": "ch6_meet",
+"who": "李白",
+"voice": "libai59",
+"text": "是在去夜郎的路上。走到这儿，路没了。",
+"say": "",
+"style": ""
+},
+{
+"id": "a3cc3599ca",
+"node": "ch6_meet",
+"who": "旁白",
+"voice": "narr",
+"text": "他从怀里摸出一张纸。折痕已经磨毛了，对着光能透过来。",
+"say": "",
+"style": ""
+},
+{
+"id": "3ac01c30d2",
+"node": "ch6_meet",
+"who": "李白",
+"voice": "libai59",
+"text": "我念了四十几遍。我念的不作数。我念什么都像诗。",
+"say": "",
+"style": ""
+},
+{
+"id": "9114e0df64",
+"node": "ch6_pardon",
+"who": "旁白",
+"voice": "narr",
+"text": "起头几行是官话，绕了三个弯。要紧的在末尾。",
+"say": "",
+"style": ""
+},
+{
+"id": "08d7cf099f",
+"node": "ch6_pardon",
+"who": "我",
+"voice": "narr",
+"text": "“天下见禁囚徒——”",
+"say": "",
+"style": ""
+},
+{
+"id": "2858b3eb53",
+"node": "ch6_pardon",
+"who": "我",
+"voice": "narr",
+"text": "我眼神好。",
+"say": "",
+"style": ""
+},
+{
+"id": "b2955efbb4",
+"node": "ch6_pardon",
+"who": "李白",
+"voice": "libai59",
+"text": "你眼睛闭着呢。",
+"say": "",
+"style": ""
+},
+{
+"id": "a53db3d56c",
+"node": "ch6_pardon",
+"who": "旁白",
+"voice": "narr",
+"text": "他把脸转开了，去看江。耳朵没有转开。",
+"say": "",
+"style": ""
+},
+{
+"id": "d7fbbd3969",
+"node": "ch6_pardon",
+"who": "旁白",
+"voice": "narr",
+"text": "他闭着眼。嘴唇在动，比我快两个字。",
+"say": "",
+"style": ""
+},
+{
+"id": "c07e42000d",
+"node": "ch6_pardon",
+"who": "我",
+"voice": "narr",
+"text": "“死罪从流——”",
+"say": "",
+"style": ""
+},
+{
+"id": "3093e27b08",
+"node": "ch6_pardon",
+"who": "旁白",
+"voice": "narr",
+"text": "江水响了一阵。他的嘴唇自己把下一句说完了，没有声音。",
+"say": "",
+"style": ""
+},
+{
+"id": "68e8b109fa",
+"node": "ch6_pardon",
+"who": "李白",
+"voice": "libai59",
+"text": "这句不是我。底下。",
+"say": "",
+"style": ""
+},
+{
+"id": "f8aac378ab",
+"node": "ch6_pardon",
+"who": "我",
+"voice": "narr",
+"text": "“流罪以下——”",
+"say": "",
+"style": ""
+},
+{
+"id": "28abf35038",
+"node": "ch6_pardon",
+"who": "我",
+"voice": "narr",
+"text": "“一切放免。”",
+"say": "",
+"style": ""
+},
+{
+"id": "434a07162f",
+"node": "ch6_pardon",
+"who": "李白",
+"voice": "libai59",
+"text": "……你存心的。",
+"say": "",
+"style": ""
+},
+{
+"id": "b9a172ac65",
+"node": "ch6_pardon",
+"who": "李白",
+"voice": "libai59",
+"text": "四十几遍，每回念到这儿，我都怕底下那句改了。",
+"say": "",
+"style": ""
+},
+{
+"id": "a30bc03e93",
+"node": "ch6_pardon",
+"who": "我",
+"voice": "narr",
+"text": "没改。“一切放免。”",
+"say": "",
+"style": ""
+},
+{
+"id": "ec83cdfed4",
+"node": "ch6_pardon",
+"who": "李白",
+"voice": "libai59",
+"text": "末了那四个字。再来一遍。",
+"say": "",
+"style": ""
+},
+{
+"id": "9a55a75f52",
+"node": "ch6_pardon",
+"who": "我",
+"voice": "narr",
+"text": "一切放免。",
+"say": "",
+"style": ""
+},
+{
+"id": "239e6951af",
+"node": "ch6_pardon",
+"who": "李白",
+"voice": "libai59",
+"text": "印我也有。刻得比这个好。",
+"say": "",
+"style": ""
+},
+{
+"id": "ee1113411e",
+"node": "ch6_pardon",
+"who": "李白",
+"voice": "libai59",
+"text": "上回也说没事了。我出了牢门，还没住热一张床，又判了长流。",
+"say": "",
+"style": ""
+},
+{
+"id": "e3c2a67278",
+"node": "ch6_pardon",
+"who": "旁白",
+"voice": "narr",
+"text": "沿着旧折痕折的。他低头看了看，没找到新的印子。",
+"say": "",
+"style": ""
+},
+{
+"id": "2ab9a90934",
+"node": "ch6_pardon",
+"who": "李白",
+"voice": "libai59",
+"text": "你手真轻。它再折两回，就该断了。",
+"say": "",
+"style": ""
+},
+{
+"id": "3ccb71fa09",
+"node": "ch6_pardon",
+"who": "我",
+"voice": "narr",
+"text": "为什么忽然放人？",
+"say": "",
+"style": ""
+},
+{
+"id": "2f95cf1048",
+"node": "ch6_pardon",
+"who": "李白",
+"voice": "libai59",
+"text": "关中大旱。皇帝着急，把犯人放了，跟老天赔个不是。",
+"say": "",
+"style": ""
+},
+{
+"id": "a84837a8c5",
+"node": "ch6_pardon",
+"who": "李白",
+"voice": "libai59",
+"text": "我后来天天等你说错。等了十年。",
+"say": "",
+"style": ""
+},
+{
+"id": "bc8c042ea8",
+"node": "ch6_pardon",
+"who": "我",
+"voice": "narr",
+"text": "……对不起。",
+"say": "",
+"style": ""
+},
+{
+"id": "311ee63fa8",
+"node": "ch6_pardon",
+"who": "我",
+"voice": "narr",
+"text": "……嗯。",
+"say": "",
+"style": ""
+},
+{
+"id": "6f3cee4bcc",
+"node": "ch6_pardon",
+"who": "心里话",
+"voice": "narr",
+"text": "我把手从袖子里拿出来，又不知道该往哪儿放。",
+"say": "",
+"style": ""
+},
+{
+"id": "b836427443",
+"node": "ch6_pardon",
+"who": "李白",
+"voice": "libai59",
+"text": "好了，走。趁他们没反悔。",
+"say": "",
+"style": ""
+},
+{
+"id": "752e7a5480",
+"node": "ch6_boatman",
+"who": "老艄公",
+"voice": "boatman",
+"text": "靠边站，靠边站！这儿有个白毛神仙，还没跟我把账算清呢。",
+"say": "",
+"style": ""
+},
+{
+"id": "a690b24d09",
+"node": "ch6_boatman",
+"who": "老艄公",
+"voice": "boatman",
+"text": "睡去。明儿再吐，朝下风头吐，给你留个体面。",
+"say": "",
+"style": ""
+},
+{
+"id": "b10a89895a",
+"node": "ch6_boatman",
+"who": "老艄公",
+"voice": "boatman",
+"text": "你从茶棚下来的？她赶集回来没有？",
+"say": "",
+"style": ""
+},
+{
+"id": "7097e47b39",
+"node": "ch6_boatman",
+"who": "我",
+"voice": "narr",
+"text": "没看见。",
+"say": "",
+"style": ""
+},
+{
+"id": "8cab8a9112",
+"node": "ch6_boatman",
+"who": "老艄公",
+"voice": "boatman",
+"text": "没回来好。……没回来，这一上午都没人骂我。",
+"say": "",
+"style": ""
+},
+{
+"id": "ac07fd33d8",
+"node": "ch6_boatman",
+"who": "旁白",
+"voice": "narr",
+"text": "他往坡上看了三回。",
+"say": "",
+"style": ""
+},
+{
+"id": "9ba40455f5",
+"node": "ch6_boatman",
+"who": "老艄公",
+"voice": "boatman",
+"text": "还磨蹭！雾散水就急，你当江是你家炕头，几时躺都行？",
+"say": "",
+"style": ""
+},
+{
+"id": "6ef94c0ab6",
+"node": "ch6_boatman",
+"who": "老艄公",
+"voice": "boatman",
+"text": "看我作甚？看橹！看它能自己长好不能！",
+"say": "",
+"style": ""
+},
+{
+"id": "c967700ede",
+"node": "ch6_fare",
+"who": "老艄公",
+"voice": "boatman",
+"text": "你跟他一道的？那你说说，天底下有没有这种客人。",
+"say": "",
+"style": ""
+},
+{
+"id": "6f58caf315",
+"node": "ch6_fare",
+"who": "老艄公",
+"voice": "boatman",
+"text": "我说船钱三百。他说，他能把我写进诗里。",
+"say": "",
+"style": ""
+},
+{
+"id": "36e280115b",
+"node": "ch6_fare",
+"who": "老艄公",
+"voice": "boatman",
+"text": "诗能压舱不能？能堵漏不能？风来了，拿它当帆？",
+"say": "",
+"style": ""
+},
+{
+"id": "31ab38a228",
+"node": "ch6_fare",
+"who": "旁白",
+"voice": "narr",
+"text": "我掏出一张地铁卡，一枚一元硬币，半包纸巾。",
+"say": "",
+"style": ""
+},
+{
+"id": "28ad0e79f0",
+"node": "ch6_fare",
+"who": "老艄公",
+"voice": "boatman",
+"text": "这个亮。啥钱？……菊花刻得倒细。",
+"say": "",
+"style": ""
+},
+{
+"id": "f3f98c8720",
+"node": "ch6_fare",
+"who": "心里话",
+"voice": "narr",
+"text": "他收下了那枚硬币。我不敢想以后哪位考古的同行会挖到它。",
+"say": "",
+"style": ""
+},
+{
+"id": "8f0f5cf01e",
+"node": "ch6_fare",
+"who": "老艄公",
+"voice": "boatman",
+"text": "算了。看你这把白胡子，放回来的吧？",
+"say": "",
+"style": ""
+},
+{
+"id": "6b16fad7fc",
+"node": "ch6_fare",
+"who": "旁白",
+"voice": "narr",
+"text": "李白没说话。那张纸在他手里又折了一折。",
+"say": "",
+"style": ""
+},
+{
+"id": "c0271b497e",
+"node": "ch6_fare",
+"who": "老艄公",
+"voice": "boatman",
+"text": "下水的，你头一个。",
+"say": "",
+"style": ""
+},
+{
+"id": "e2c7bcf8da",
+"node": "ch6_fare",
+"who": "老艄公",
+"voice": "boatman",
+"text": "不要钱。上来。那位白毛的，坐中间！你要敢站，我拿你当桅杆使。",
+"say": "",
+"style": ""
+},
+{
+"id": "8efa1549b4",
+"node": "ch6_fare",
+"who": "旁白",
+"voice": "narr",
+"text": "他把橹往水里一送。橹断了。",
+"say": "",
+"style": ""
+},
+{
+"id": "e6b4aaa04f",
+"node": "ch6_fare",
+"who": "老艄公",
+"voice": "boatman",
+"text": "断！你再断！你祖宗是柴火，你也是柴火！",
+"say": "",
+"style": ""
+},
+{
+"id": "72fa479640",
+"node": "ch6_fare",
+"who": "老艄公",
+"voice": "boatman",
+"text": "没橹，走不了！雾没散，有橹也走不了！等着！",
+"say": "",
+"style": ""
+},
+{
+"id": "32f3b88f2d",
+"node": "ch6_edge",
+"who": "旁白",
+"voice": "narr",
+"text": "我扶了一把码头的木桩。指甲底下，有什么翘起来一线。",
+"say": "",
+"style": ""
+},
+{
+"id": "38c6ee10e7",
+"node": "ch6_edge",
+"who": "心里话",
+"voice": "narr",
+"text": "起翘。裱过的画，两层没贴实，就是这个手感。",
+"say": "",
+"style": ""
+},
+{
+"id": "7b5e69b14e",
+"node": "ch6_edge",
+"who": "旁白",
+"voice": "narr",
+"text": "按平了。一松手，又翘起来。",
+"say": "",
+"style": ""
+},
+{
+"id": "8efe9d1bcc",
+"node": "ch6_edge",
+"who": "心里话",
+"voice": "narr",
+"text": "我干这行的。看见起翘，没法当没看见。",
+"say": "",
+"style": ""
+},
+{
+"id": "9e67f5ae78",
+"node": "ch6_edge",
+"who": "心里话",
+"voice": "narr",
+"text": "本来只想看一眼。这话我跟主任说过很多次。",
+"say": "",
+"style": ""
+},
+{
+"id": "e7c4adb254",
+"node": "ch6_peel1",
+"who": "旁白",
+"voice": "narr",
+"text": "木桩还在我手底下。是新的。",
+"say": "",
+"style": ""
+},
+{
+"id": "ec8a81b42b",
+"node": "ch6_peel1",
+"who": "船工",
+"voice": "boatman",
+"text": "断！你再断！你祖宗是柴火，你也是柴火！",
+"say": "",
+"style": ""
+},
+{
+"id": "c75fe39029",
+"node": "ch6_peel1",
+"who": "旁白",
+"voice": "narr",
+"text": "同一个码头，同一根桩，同一句骂。骂人的这个二十出头，牙是齐的。",
+"say": "",
+"style": ""
+},
+{
+"id": "ec460c179b",
+"node": "ch6_peel1",
+"who": "旁白",
+"voice": "narr",
+"text": "岸边拴着条新船。船头漆着一行字：开元十三年造。",
+"say": "",
+"style": ""
+},
+{
+"id": "5fa565b03c",
+"node": "ch6_peel1",
+"who": "心里话",
+"voice": "narr",
+"text": "日志写错了。不是画了两遍，是两天。中间隔着三十四年。",
+"say": "",
+"style": ""
+},
+{
+"id": "82637d15c8",
+"node": "ch6_peel1",
+"who": "旁白",
+"voice": "narr",
+"text": "我抬起手。桩子上一个手印，五个指头，清清楚楚。",
+"say": "",
+"style": ""
+},
+{
+"id": "bb134d153e",
+"node": "ch6_peel1",
+"who": "我",
+"voice": "narr",
+"text": "……对不住。",
+"say": "",
+"style": ""
+},
+{
+"id": "b4b2437322",
+"node": "ch6_peel1",
+"who": "船工",
+"voice": "boatman",
+"text": "算了，印都印了。你别再摸别的。",
+"say": "",
+"style": ""
+},
+{
+"id": "a41d742197",
+"node": "ch6_peel1",
+"who": "心里话",
+"voice": "narr",
+"text": "手一离开木桩，那层绢自己落了下来。",
+"say": "",
+"style": ""
+},
+{
+"id": "d6f2fbf631",
+"node": "ch6_peel1",
+"who": "旁白",
+"voice": "narr",
+"text": "木桩旧了，裂了三道口子。手印还在，让人摸得发亮。",
+"say": "",
+"style": ""
+},
+{
+"id": "056633304a",
+"node": "ch6_peel1",
+"who": "旁白",
+"voice": "narr",
+"text": "李白正把自己的手往上按。",
+"say": "",
+"style": ""
+},
+{
+"id": "fe73db7b26",
+"node": "ch6_peel1",
+"who": "我",
+"voice": "narr",
+"text": "你干什么？",
+"say": "",
+"style": ""
+},
+{
+"id": "2b47183b11",
+"node": "ch6_peel1",
+"who": "李白",
+"voice": "libai59",
+"text": "老丈说，上船前摸一摸，不晕。",
+"say": "",
+"style": ""
+},
+{
+"id": "55fdaa2265",
+"node": "ch6_peel1",
+"who": "老艄公",
+"voice": "boatman",
+"text": "灵得很！三十多年了，多少人摸过！河神按的！",
+"say": "",
+"style": ""
+},
+{
+"id": "dffc1de823",
+"node": "ch6_peel1",
+"who": "心里话",
+"voice": "narr",
+"text": "我把那只手揣进了袖子里。",
+"say": "",
+"style": ""
+},
+{
+"id": "78c2acc7d1",
+"node": "ch6_peel1",
+"who": "李白",
+"voice": "libai59",
+"text": "你身上怎么一股桐油味？",
+"say": "",
+"style": ""
+},
+{
+"id": "60d53c2207",
+"node": "ch6_peel1",
+"who": "心里话",
+"voice": "narr",
+"text": "底下动一笔，上头就老三十四年。",
+"say": "",
+"style": ""
+},
+{
+"id": "a486bcfadc",
+"node": "ch6_peel1",
+"who": "心里话",
+"voice": "narr",
+"text": "天亮到起雾，约莫三个时辰。两只手，顶多留两样东西。",
+"say": "",
+"style": ""
+},
+{
+"id": "b5f3101b54",
+"node": "ch6_old_post",
+"who": "旁白",
+"voice": "narr",
+"text": "新木桩。手印还湿着，像刚跟谁打过招呼。",
+"say": "",
+"style": ""
+},
+{
+"id": "dd5ed8611c",
+"node": "ch6_y_boatman",
+"who": "船工",
+"voice": "boatman",
+"text": "橹？什么橹？你让让，我得去扶柱子。",
+"say": "",
+"style": ""
+},
+{
+"id": "79fa0e22ea",
+"node": "ch6_y_boatman",
+"who": "船工",
+"voice": "boatman",
+"text": "你那个扣，我又打了一遍。这回拽不开了，把我自己也系进去了。",
+"say": "",
+"style": ""
+},
+{
+"id": "be02bdda1c",
+"node": "ch6_y_boatman",
+"who": "船工",
+"voice": "boatman",
+"text": "您老人家还有什么吩咐？……我每天一碗饭，成不成？",
+"say": "",
+"style": ""
+},
+{
+"id": "e68adcc2dc",
+"node": "ch6_y_boatman",
+"who": "船工",
+"voice": "boatman",
+"text": "新橹！上个月才打的！断在这儿，第三根了。",
+"say": "",
+"style": ""
+},
+{
+"id": "5d784a6bb0",
+"node": "ch6_y_boatman",
+"who": "我",
+"voice": "narr",
+"text": "三根都断在这儿？",
+"say": "",
+"style": ""
+},
+{
+"id": "4f13242476",
+"node": "ch6_y_boatman",
+"who": "船工",
+"voice": "boatman",
+"text": "都断在这儿。你说邪门不邪门。",
+"say": "",
+"style": ""
+},
+{
+"id": "0cf182f1eb",
+"node": "ch6_y_boatman",
+"who": "旁白",
+"voice": "narr",
+"text": "他说这话的时候没看橹。看的是坡上的茶棚。",
+"say": "",
+"style": ""
+},
+{
+"id": "4c40e0ac1e",
+"node": "ch6_y_boatman",
+"who": "船工",
+"voice": "boatman",
+"text": "急！不过我闭着眼都能过。",
+"say": "",
+"style": ""
+},
+{
+"id": "082e630e87",
+"node": "ch6_y_boatman",
+"who": "我",
+"voice": "narr",
+"text": "那你还是睁着。",
+"say": "",
+"style": ""
+},
+{
+"id": "a2dc4b525c",
+"node": "ch6_y_boatman",
+"who": "船工",
+"voice": "boatman",
+"text": "……我是睁着的。我就那么一说。",
+"say": "",
+"style": ""
+},
+{
+"id": "dc103740b6",
+"node": "ch6_y_boatman",
+"who": "船工",
+"voice": "boatman",
+"text": "你祖宗十八代都是柴火！",
+"say": "",
+"style": ""
+},
+{
+"id": "a9125bc22e",
+"node": "ch6_y_help",
+"who": "旁白",
+"voice": "narr",
+"text": "断口对断口，麻绳绕七圈。打结我在行。",
+"say": "",
+"style": ""
+},
+{
+"id": "6286b5a343",
+"node": "ch6_y_help",
+"who": "船工",
+"voice": "boatman",
+"text": "你这扣怪。越拽越紧。",
+"say": "",
+"style": ""
+},
+{
+"id": "52f04ad145",
+"node": "ch6_y_help",
+"who": "我",
+"voice": "narr",
+"text": "捆书的。",
+"say": "",
+"style": ""
+},
+{
+"id": "e14b6c7f2d",
+"node": "ch6_y_help",
+"who": "船工",
+"voice": "boatman",
+"text": "书还会跑？教我。",
+"say": "",
+"style": ""
+},
+{
+"id": "0fe0de9caa",
+"node": "ch6_y_help",
+"who": "旁白",
+"voice": "narr",
+"text": "他学了三遍。第三遍把自己的手指头捆进去了。",
+"say": "",
+"style": ""
+},
+{
+"id": "416e3bacaf",
+"node": "ch6_y_help",
+"who": "船工",
+"voice": "boatman",
+"text": "我跟你说个事，你别往外说。",
+"say": "",
+"style": ""
+},
+{
+"id": "d1a215f4e2",
+"node": "ch6_y_help",
+"who": "我",
+"voice": "narr",
+"text": "……你是撑船的。",
+"say": "",
+"style": ""
+},
+{
+"id": "af9a382a00",
+"node": "ch6_y_help",
+"who": "船工",
+"voice": "boatman",
+"text": "所以我撑得好啊！会水的才敢翻船。",
+"say": "",
+"style": ""
+},
+{
+"id": "8e25f77c47",
+"node": "ch6_y_help",
+"who": "旁白",
+"voice": "narr",
+"text": "坡上，茶棚的娘子一个人扶着根柱子。柱子往左倒，她往右拽。",
+"say": "",
+"style": ""
+},
+{
+"id": "394d80a521",
+"node": "ch6_y_help",
+"who": "旁白",
+"voice": "narr",
+"text": "他也看见了。他把绳子绕了第八圈，第九圈。",
+"say": "",
+"style": ""
+},
+{
+"id": "49378c0780",
+"node": "ch6_y_help",
+"who": "旁白",
+"voice": "narr",
+"text": "他橹也不要了，跑得比江水快。",
+"say": "",
+"style": ""
+},
+{
+"id": "66de48288f",
+"node": "ch6_y_help",
+"who": "旁白",
+"voice": "narr",
+"text": "柱子没有倒。他还是扶住了。",
+"say": "",
+"style": ""
+},
+{
+"id": "616b2819fe",
+"node": "ch6_y_help",
+"who": "心里话",
+"voice": "narr",
+"text": "以后的事，不归我管。",
+"say": "",
+"style": ""
+},
+{
+"id": "19a2c58d4c",
+"node": "ch6_y_help",
+"who": "旁白",
+"voice": "narr",
+"text": "第十圈。第十一圈。柱子她自己扶稳了。",
+"say": "",
+"style": ""
+},
+{
+"id": "b8d4eb0f79",
+"node": "ch6_y_help",
+"who": "船工",
+"voice": "boatman",
+"text": "……绑得真结实。",
+"say": "",
+"style": ""
+},
+{
+"id": "d8cd02f593",
+"node": "ch6_y_help",
+"who": "我",
+"voice": "narr",
+"text": "嗯。",
+"say": "",
+"style": ""
+},
+{
+"id": "8fb5dc2190",
+"node": "ch6_y_god",
+"who": "旁白",
+"voice": "narr",
+"text": "他的脸一下子白了。",
+"say": "",
+"style": ""
+},
+{
+"id": "560a4ff4d1",
+"node": "ch6_y_god",
+"who": "我",
+"voice": "narr",
+"text": "你自己。",
+"say": "",
+"style": ""
+},
+{
+"id": "f7157ec146",
+"node": "ch6_y_god",
+"who": "船工",
+"voice": "boatman",
+"text": "我没跟人说过！我娘都不知道！",
+"say": "",
+"style": ""
+},
+{
+"id": "ff61f47e0e",
+"node": "ch6_y_god",
+"who": "旁白",
+"voice": "narr",
+"text": "他看看木桩上那个湿手印，又看看我，慢慢往后退。",
+"say": "",
+"style": ""
+},
+{
+"id": "a2d5669149",
+"node": "ch6_y_god",
+"who": "船工",
+"voice": "boatman",
+"text": "您……您是江里那位？",
+"say": "",
+"style": ""
+},
+{
+"id": "e8c01ea8cb",
+"node": "ch6_y_god",
+"who": "船工",
+"voice": "boatman",
+"text": "对对对，修书的。……江里也有书。",
+"say": "",
+"style": ""
+},
+{
+"id": "84ff833f0f",
+"node": "ch6_y_god",
+"who": "船工",
+"voice": "boatman",
+"text": "明白了！往后我慢慢撑！客人全坐中间！",
+"say": "",
+"style": ""
+},
+{
+"id": "159b36ff58",
+"node": "ch6_y_tea",
+"who": "茶棚娘子",
+"voice": null,
+"text": "喝茶坐，不喝茶也坐。棚子没支好，站着的要挨砸。",
+"say": "",
+"style": ""
+},
+{
+"id": "c31984c292",
+"node": "ch6_y_tea",
+"who": "我",
+"voice": "narr",
+"text": "就你一个人？",
+"say": "",
+"style": ""
+},
+{
+"id": "c526f332f8",
+"node": "ch6_y_tea",
+"who": "茶棚娘子",
+"voice": null,
+"text": "我男人下江去了，说十月回来。",
+"say": "",
+"style": ""
+},
+{
+"id": "979017cf70",
+"node": "ch6_y_tea",
+"who": "我",
+"voice": "narr",
+"text": "哪年十月？",
+"say": "",
+"style": ""
+},
+{
+"id": "073b9ea58c",
+"node": "ch6_y_tea",
+"who": "茶棚娘子",
+"voice": null,
+"text": "旁人叫我寡妇。我说，没见着人，不算。",
+"say": "",
+"style": ""
+},
+{
+"id": "ec1caff87e",
+"node": "ch6_y_tea",
+"who": "茶棚娘子",
+"voice": null,
+"text": "底下那个撑船的，扶着我的柱子，扶了半天了。",
+"say": "",
+"style": ""
+},
+{
+"id": "0f7ffbe8b0",
+"node": "ch6_y_tea",
+"who": "茶棚娘子",
+"voice": null,
+"text": "你又来了。这回可没什么好听的。",
+"say": "",
+"style": ""
+},
+{
+"id": "e7bc5a2b1a",
+"node": "ch6_y_tea",
+"who": "茶棚娘子",
+"voice": null,
+"text": "坐。柱子今天比昨天直些。",
+"say": "",
+"style": ""
+},
+{
+"id": "f480da3e2e",
+"node": "ch6_y_tea",
+"who": "旁白",
+"voice": "narr",
+"text": "十二坛。搬到第九坛，我想起来自己是修书的。",
+"say": "",
+"style": ""
+},
+{
+"id": "65258e03b3",
+"node": "ch6_y_tea",
+"who": "茶棚娘子",
+"voice": null,
+"text": "给，工钱。新酿的，别急着喝。",
+"say": "",
+"style": ""
+},
+{
+"id": "9fd59fe852",
+"node": "ch6_y_tea",
+"who": "我",
+"voice": "narr",
+"text": "放多久好？",
+"say": "",
+"style": ""
+},
+{
+"id": "b7920da468",
+"node": "ch6_y_tea",
+"who": "茶棚娘子",
+"voice": null,
+"text": "越久越好。放到你忘了，最好。",
+"say": "",
+"style": ""
+},
+{
+"id": "9f85c38646",
+"node": "ch6_y_tea",
+"who": "心里话",
+"voice": "narr",
+"text": "一坛酒，抱着。总得找个地方忘了它。",
+"say": "",
+"style": ""
+},
+{
+"id": "068557b788",
+"node": "ch6_y_tea",
+"who": "茶棚娘子",
+"voice": null,
+"text": "葱多还是葱少？",
+"say": "",
+"style": ""
+},
+{
+"id": "e873117448",
+"node": "ch6_y_tea",
+"who": "我",
+"voice": "narr",
+"text": "有不放葱的吗？",
+"say": "",
+"style": ""
+},
+{
+"id": "c99fb30eee",
+"node": "ch6_y_tea",
+"who": "茶棚娘子",
+"voice": null,
+"text": "那叫热水。",
+"say": "",
+"style": ""
+},
+{
+"id": "5d499fabdd",
+"node": "ch6_y_tea",
+"who": "茶棚娘子",
+"voice": null,
+"text": "慢走。看着灰浆。",
+"say": "",
+"style": ""
+},
+{
+"id": "d7c6722b22",
+"node": "ch6_y_song",
+"who": "旁白",
+"voice": "narr",
+"text": "我坐下。她看我一眼，接着洗碗。",
+"say": "",
+"style": ""
+},
+{
+"id": "ed4a26e5f4",
+"node": "ch6_y_song",
+"who": "旁白",
+"voice": "narr",
+"text": "第七只碗。第八只碗。底下骂橹的声音，慢慢远了。",
+"say": "",
+"style": ""
+},
+{
+"id": "de8169a9e5",
+"node": "ch6_y_song",
+"who": "旁白",
+"voice": "narr",
+"text": "太阳挪过一根柱子。她忘了我在这儿。",
+"say": "",
+"style": ""
+},
+{
+"id": "46c907d587",
+"node": "ch6_y_song",
+"who": "茶棚娘子",
+"voice": null,
+"text": "“巴水急如箭，巴船去若飞。”",
+"say": "",
+"style": ""
+},
+{
+"id": "eff03bcc34",
+"node": "ch6_y_song",
+"who": "旁白",
+"voice": "narr",
+"text": "说不上调子，跟说话差不多轻。碗一只一只扣过来。",
+"say": "",
+"style": ""
+},
+{
+"id": "822c22fc69",
+"node": "ch6_y_song",
+"who": "茶棚娘子",
+"voice": null,
+"text": "“十月三千里，郎行几岁归。”",
+"say": "",
+"style": ""
+},
+{
+"id": "b286d08a63",
+"node": "ch6_y_song",
+"who": "心里话",
+"voice": "narr",
+"text": "这首我修过。集子上写着：李白，《巴女词》。",
+"say": "",
+"style": ""
+},
+{
+"id": "57aebe09b1",
+"node": "ch6_y_song",
+"who": "心里话",
+"voice": "narr",
+"text": "集子上没写，是谁先唱的。",
+"say": "",
+"style": ""
+},
+{
+"id": "39b31c1104",
+"node": "ch6_y_song",
+"who": "我",
+"voice": "narr",
+"text": "在。",
+"say": "",
+"style": ""
+},
+{
+"id": "6c4ca310a7",
+"node": "ch6_y_song",
+"who": "茶棚娘子",
+"voice": null,
+"text": "那你刚才什么也没听见。",
+"say": "",
+"style": ""
+},
+{
+"id": "f27afec7e3",
+"node": "ch6_y_song",
+"who": "我",
+"voice": "narr",
+"text": "没听见。",
+"say": "",
+"style": ""
+},
+{
+"id": "b51e9fda2a",
+"node": "ch6_y_songmiss",
+"who": "茶棚娘子",
+"voice": null,
+"text": "碗也洗完了。",
+"say": "",
+"style": ""
+},
+{
+"id": "cbb0cd4613",
+"node": "ch6_y_songmiss",
+"who": "旁白",
+"voice": "narr",
+"text": "她把水泼在地上。这个时辰就这么过去了。",
+"say": "",
+"style": ""
+},
+{
+"id": "d4513d2a80",
+"node": "ch6_bury_tea",
+"who": "旁白",
+"voice": "narr",
+"text": "棚子后头，第三根柱子底下。",
+"say": "",
+"style": ""
+},
+{
+"id": "79c32b7bef",
+"node": "ch6_bury_tea",
+"who": "茶棚娘子",
+"voice": null,
+"text": "埋那儿啊？上岸歇脚的客人，鼻子都灵。",
+"say": "",
+"style": ""
+},
+{
+"id": "60e5fa744e",
+"node": "ch6_bury_tea",
+"who": "我",
+"voice": "narr",
+"text": "不要紧。",
+"say": "",
+"style": ""
+},
+{
+"id": "a1e67a4b83",
+"node": "ch6_bury_tea",
+"who": "心里话",
+"voice": "narr",
+"text": "我那时候是这么想的。",
+"say": "",
+"style": ""
+},
+{
+"id": "b9ff2c2de2",
+"node": "ch6_y_child",
+"who": "卖苗的孩子",
+"voice": null,
+"text": "栽了？浇水没有？……算了，江边的，它自己会喝。",
+"say": "",
+"style": ""
+},
+{
+"id": "9537ce5c8b",
+"node": "ch6_y_child",
+"who": "卖苗的孩子",
+"voice": null,
+"text": "怎么还抱着？它又不是猫。",
+"say": "",
+"style": ""
+},
+{
+"id": "d9f97cbf27",
+"node": "ch6_y_child",
+"who": "卖苗的孩子",
+"voice": null,
+"text": "你手上没地方了。明年再来买。",
+"say": "",
+"style": ""
+},
+{
+"id": "edcd1c70b2",
+"node": "ch6_y_child",
+"who": "卖苗的孩子",
+"voice": null,
+"text": "黄葛！好活！插根筷子都活！",
+"say": "",
+"style": ""
+},
+{
+"id": "e359de3520",
+"node": "ch6_y_child",
+"who": "我",
+"voice": "narr",
+"text": "筷子也活？",
+"say": "",
+"style": ""
+},
+{
+"id": "bdb02542ba",
+"node": "ch6_y_child",
+"who": "卖苗的孩子",
+"voice": null,
+"text": "我家的筷子，长过叶子。",
+"say": "",
+"style": ""
+},
+{
+"id": "6a98652229",
+"node": "ch6_y_child",
+"who": "卖苗的孩子",
+"voice": null,
+"text": "这是啥？",
+"say": "",
+"style": ""
+},
+{
+"id": "de73568671",
+"node": "ch6_y_child",
+"who": "我",
+"voice": "narr",
+"text": "抽一张，还有一张。",
+"say": "",
+"style": ""
+},
+{
+"id": "6e7e15b787",
+"node": "ch6_y_child",
+"who": "旁白",
+"voice": "narr",
+"text": "他抽了一张。又抽一张。一直抽到没有了。",
+"say": "",
+"style": ""
+},
+{
+"id": "e7525acad7",
+"node": "ch6_y_child",
+"who": "卖苗的孩子",
+"voice": null,
+"text": "……没了。",
+"say": "",
+"style": ""
+},
+{
+"id": "dfbe1e6d01",
+"node": "ch6_y_child",
+"who": "我",
+"voice": "narr",
+"text": "嗯。都这样。",
+"say": "",
+"style": ""
+},
+{
+"id": "08752850e6",
+"node": "ch6_y_child",
+"who": "卖苗的孩子",
+"voice": null,
+"text": "给。我爷说，哪个季节栽它，它就哪个季节落叶。",
+"say": "",
+"style": ""
+},
+{
+"id": "927424ace8",
+"node": "ch6_y_child",
+"who": "卖苗的孩子",
+"voice": null,
+"text": "你今天栽，它往后年年春天掉叶子。别人笑它，你别管。",
+"say": "",
+"style": ""
+},
+{
+"id": "c205043ffa",
+"node": "ch6_y_child",
+"who": "卖苗的孩子",
+"voice": null,
+"text": "那你看着它点儿。它想跟你走。",
+"say": "",
+"style": ""
+},
+{
+"id": "b47d82cbcd",
+"node": "ch6_y_mason",
+"who": "石匠",
+"voice": null,
+"text": "绕着走！灰浆没干！",
+"say": "",
+"style": ""
+},
+{
+"id": "6d1a129a1f",
+"node": "ch6_y_mason",
+"who": "旁白",
+"voice": "narr",
+"text": "石阶是新凿的，棱角能割手。",
+"say": "",
+"style": ""
+},
+{
+"id": "c9dbb842b0",
+"node": "ch6_y_mason",
+"who": "石匠",
+"voice": null,
+"text": "凿子还我。……刃都叫你啃豁了。",
+"say": "",
+"style": ""
+},
+{
+"id": "70cf0740c5",
+"node": "ch6_y_mason",
+"who": "石匠",
+"voice": null,
+"text": "看着脚底下。",
+"say": "",
+"style": ""
+},
+{
+"id": "5bcea4634e",
+"node": "ch6_y_mason",
+"who": "石匠",
+"voice": null,
+"text": "刻什么？",
+"say": "",
+"style": ""
+},
+{
+"id": "670e61e40e",
+"node": "ch6_y_mason",
+"who": "我",
+"voice": "narr",
+"text": "刻个字。",
+"say": "",
+"style": ""
+},
+{
+"id": "debbb6c646",
+"node": "ch6_y_mason",
+"who": "石匠",
+"voice": null,
+"text": "刻深点。浅的，三十年就没了。",
+"say": "",
+"style": ""
+},
+{
+"id": "710493d79b",
+"node": "ch6_y_mason",
+"who": "我",
+"voice": "narr",
+"text": "三十四年呢？",
+"say": "",
+"style": ""
+},
+{
+"id": "36916ecc50",
+"node": "ch6_y_mason",
+"who": "石匠",
+"voice": null,
+"text": "……那再深点。",
+"say": "",
+"style": ""
+},
+{
+"id": "88bce86473",
+"node": "ch6_y_mason",
+"who": "旁白",
+"voice": "narr",
+"text": "墨团在湿灰浆上走了四步，回头看了看自己的字。",
+"say": "",
+"style": ""
+},
+{
+"id": "0f7255c4f9",
+"node": "ch6_y_mason",
+"who": "石匠",
+"voice": null,
+"text": "算了。就当是花样。",
+"say": "",
+"style": ""
+},
+{
+"id": "d5fa8e08fb",
+"node": "ch6_y_mason",
+"who": "石匠",
+"voice": null,
+"text": "直有什么用。人走路，都往中间踩。",
+"say": "",
+"style": ""
+},
+{
+"id": "a319ca196a",
+"node": "ch6_y_mason",
+"who": "石匠",
+"voice": null,
+"text": "等中间踩凹了，这台阶才算成了。",
+"say": "",
+"style": ""
+},
+{
+"id": "5776ae606f",
+"node": "ch6_y_mason",
+"who": "旁白",
+"voice": "narr",
+"text": "我贴着边走了过去。",
+"say": "",
+"style": ""
+},
+{
+"id": "e1e82b86bd",
+"node": "ch6_y_rock",
+"who": "旁白",
+"voice": "narr",
+"text": "刚刻的那个字，石粉还是白的。水上来舔了一下，又回去了。",
+"say": "",
+"style": ""
+},
+{
+"id": "ba73209ffe",
+"node": "ch6_y_rock",
+"who": "旁白",
+"voice": "narr",
+"text": "水边一块大石头，光的。雨走过，猴子走过，字还没有来过。",
+"say": "",
+"style": ""
+},
+{
+"id": "11f49a13c5",
+"node": "ch6_y_rock",
+"who": "旁白",
+"voice": "narr",
+"text": "雾从江心起来了。",
+"say": "",
+"style": ""
+},
+{
+"id": "f511d8dddb",
+"node": "ch6_y_rock",
+"who": "心里话",
+"voice": "narr",
+"text": "剩下的时辰，就这么给了江水。",
+"say": "",
+"style": ""
+},
+{
+"id": "57126a3d84",
+"node": "ch6_y_rock",
+"who": "旁白",
+"voice": "narr",
+"text": "石头不着急。",
+"say": "",
+"style": ""
+},
+{
+"id": "40694a25ba",
+"node": "ch6_carve",
+"who": "心里话",
+"voice": "narr",
+"text": "刻什么？这一层的人都要看它三十四年。",
+"say": "",
+"style": ""
+},
+{
+"id": "fe8cd2735e",
+"node": "ch6_carve",
+"who": "旁白",
+"voice": "narr",
+"text": "我把凿子又揣了回去。",
+"say": "",
+"style": ""
+},
+{
+"id": "a219a0d053",
+"node": "ch6_carve",
+"who": "旁白",
+"voice": "narr",
+"text": "头两笔凿滑了。竹字头，看着像草字头。",
+"say": "",
+"style": ""
+},
+{
+"id": "63b78ef92a",
+"node": "ch6_carve",
+"who": "心里话",
+"voice": "narr",
+"text": "就这样吧。草也是要等的。",
+"say": "",
+"style": ""
+},
+{
+"id": "9a0e09622c",
+"node": "ch6_carve",
+"who": "旁白",
+"voice": "narr",
+"text": "石匠路过，看了半天。",
+"say": "",
+"style": ""
+},
+{
+"id": "9f6d4f4eb8",
+"node": "ch6_carve",
+"who": "石匠",
+"voice": null,
+"text": "你这字，缺胳膊。",
+"say": "",
+"style": ""
+},
+{
+"id": "ef1a68463d",
+"node": "ch6_carve",
+"who": "我",
+"voice": "narr",
+"text": "我们那儿就这么写。",
+"say": "",
+"style": ""
+},
+{
+"id": "ef8342dd5d",
+"node": "ch6_carve",
+"who": "石匠",
+"voice": null,
+"text": "你们那儿，日子挺紧。",
+"say": "",
+"style": ""
+},
+{
+"id": "d18510515e",
+"node": "ch6_carve",
+"who": "石匠",
+"voice": null,
+"text": "你这个字，偷工。",
+"say": "",
+"style": ""
+},
+{
+"id": "97c6eb36bc",
+"node": "ch6_carve",
+"who": "我",
+"voice": "narr",
+"text": "它是个“轻”。",
+"say": "",
+"style": ""
+},
+{
+"id": "c9c04b6c87",
+"node": "ch6_carve",
+"who": "石匠",
+"voice": null,
+"text": "……那倒是有理。",
+"say": "",
+"style": ""
+},
+{
+"id": "5e83ed196f",
+"node": "ch6_y_beach",
+"who": "旁白",
+"voice": "narr",
+"text": "江滩上晒着网。一条新船倒扣着，船底画了头牛，黄颜料还没干。",
+"say": "",
+"style": ""
+},
+{
+"id": "2a9bc8e3c9",
+"node": "ch6_y_beach",
+"who": "心里话",
+"voice": "narr",
+"text": "画的是下游那块石头。上水的船都怕它，先画下来，坐在上头。",
+"say": "",
+"style": ""
+},
+{
+"id": "8c203ba884",
+"node": "ch6_y_beach",
+"who": "旁白",
+"voice": "narr",
+"text": "沙子好挖。坛子放下去，水就从底下渗上来，像有人在接。",
+"say": "",
+"style": ""
+},
+{
+"id": "59aad51cb3",
+"node": "ch6_y_beach",
+"who": "旁白",
+"voice": "narr",
+"text": "抱着坛子走沙地，一步一个坑。",
+"say": "",
+"style": ""
+},
+{
+"id": "75894eac1b",
+"node": "ch6_y_tree",
+"who": "旁白",
+"voice": "narr",
+"text": "一根筷子粗的苗，两片叶子。风一来，它先站稳，再晃。",
+"say": "",
+"style": ""
+},
+{
+"id": "00f4031043",
+"node": "ch6_y_tree",
+"who": "旁白",
+"voice": "narr",
+"text": "半山腰一块平地。什么也没有，所以什么都看得见。整条江都在脚底下。",
+"say": "",
+"style": ""
+},
+{
+"id": "20ffb906b6",
+"node": "ch6_y_tree",
+"who": "旁白",
+"voice": "narr",
+"text": "坑挖得不深。我把它扶正，它自己又歪了一点。",
+"say": "",
+"style": ""
+},
+{
+"id": "1d4dafed34",
+"node": "ch6_y_tree",
+"who": "旁白",
+"voice": "narr",
+"text": "就埋在苗底下。树要是渴了，兴许会尝一口。",
+"say": "",
+"style": ""
+},
+{
+"id": "9df0937b6d",
+"node": "ch6_y_tree",
+"who": "旁白",
+"voice": "narr",
+"text": "离江远，离人也远。我数了步子，从石阶过来，三十四步。",
+"say": "",
+"style": ""
+},
+{
+"id": "75e5b997f9",
+"node": "ch6_y_tree",
+"who": "旁白",
+"voice": "narr",
+"text": "风把平地扫了一遍，像在留座。",
+"say": "",
+"style": ""
+},
+{
+"id": "cd2dc0102a",
+"node": "ch6_y_pier",
+"who": "旁白",
+"voice": "narr",
+"text": "新木头，踩上去还会叫。码头边有一小块泥地，没铺板。",
+"say": "",
+"style": ""
+},
+{
+"id": "375d63b51d",
+"node": "ch6_y_pier",
+"who": "船工",
+"voice": "boatman",
+"text": "种那儿？来往的船都拿它拴绳子。",
+"say": "",
+"style": ""
+},
+{
+"id": "2fcfb3c042",
+"node": "ch6_y_pier",
+"who": "我",
+"voice": "narr",
+"text": "那它就长结实点。",
+"say": "",
+"style": ""
+},
+{
+"id": "0f41a7b332",
+"node": "ch6_y_pier",
+"who": "旁白",
+"voice": "narr",
+"text": "苗在我怀里抖了抖叶子。",
+"say": "",
+"style": ""
+},
+{
+"id": "40f46dac6b",
+"node": "ch6_left",
+"who": "心里话",
+"voice": "narr",
+"text": "两样了。手里空出来，倒有点不习惯。",
+"say": "",
+"style": ""
+},
+{
+"id": "eb04b7922f",
+"node": "ch6_left",
+"who": "心里话",
+"voice": "narr",
+"text": "上头那一层，这会儿已经过了三十四年。",
+"say": "",
+"style": ""
+},
+{
+"id": "a39484f849",
+"node": "ch6_left",
+"who": "旁白",
+"voice": "narr",
+"text": "江心起了一线白。雾要来了。",
+"say": "",
+"style": ""
+},
+{
+"id": "f4bca9d76d",
+"node": "ch6_y_gate",
+"who": "旁白",
+"voice": "narr",
+"text": "云海铺到墙根。城是空的，门开着，没人进，也没人出。",
+"say": "",
+"style": ""
+},
+{
+"id": "4550c5ef41",
+"node": "ch6_y_gate",
+"who": "旁白",
+"voice": "narr",
+"text": "墙土里夹着碎瓦。公孙述在这儿称过帝，说井里冒白气，是白龙。",
+"say": "",
+"style": ""
+},
+{
+"id": "53dabbc0df",
+"node": "ch6_y_gate",
+"who": "心里话",
+"voice": "narr",
+"text": "于是叫白帝城。一口井冒气，管了两千年。",
+"say": "",
+"style": ""
+},
+{
+"id": "498c6c1fce",
+"node": "ch6_y_gate",
+"who": "旁白",
+"voice": "narr",
+"text": "我来回揭了几趟，墙根这一块，绢起了毛。",
+"say": "",
+"style": ""
+},
+{
+"id": "4af267bb05",
+"node": "ch6_y_gate",
+"who": "旁白",
+"voice": "narr",
+"text": "毛边底下，又翘起来一线。",
+"say": "",
+"style": ""
+},
+{
+"id": "123636f5d7",
+"node": "ch6_y_gate",
+"who": "心里话",
+"voice": "narr",
+"text": "这一层底下，还有。",
+"say": "",
+"style": ""
+},
+{
+"id": "eca90e73a4",
+"node": "ch6_y_gate",
+"who": "旁白",
+"voice": "narr",
+"text": "我按了按。它不肯平。",
+"say": "",
+"style": ""
+},
+{
+"id": "740615da56",
+"node": "ch6_y_gate",
+"who": "旁白",
+"voice": "narr",
+"text": "墙根那一线，贴得很平。不知道的人看不出来。",
+"say": "",
+"style": ""
+},
+{
+"id": "634d7833b7",
+"node": "ch6_y_gate",
+"who": "旁白",
+"voice": "narr",
+"text": "云海还在。空城还空着。",
+"say": "",
+"style": ""
+},
+{
+"id": "a48750c3a1",
+"node": "ch6_third",
+"who": "旁白",
+"voice": "narr",
+"text": "没有颜色，只有墨线。一间屋，一盏灯。",
+"say": "",
+"style": ""
+},
+{
+"id": "daa13f7419",
+"node": "ch6_third",
+"who": "旁白",
+"voice": "narr",
+"text": "一个人躺着，一个人跪着。边上站着个孩子，不知道该看谁。",
+"say": "",
+"style": ""
+},
+{
+"id": "e20e73162c",
+"node": "ch6_third",
+"who": "心里话",
+"voice": "narr",
+"text": "永安宫。章武三年。",
+"say": "",
+"style": ""
+},
+{
+"id": "c73a8ad403",
+"node": "ch6_third",
+"who": "心里话",
+"voice": "narr",
+"text": "墨比上头两层都重。画的人，一笔都没有改过。",
+"say": "",
+"style": ""
+},
+{
+"id": "7d64881830",
+"node": "ch6_third",
+"who": "旁白",
+"voice": "narr",
+"text": "躺着的那个人伸着手，不知道是要拉谁，还是要推谁。",
+"say": "",
+"style": ""
+},
+{
+"id": "a752c1b465",
+"node": "ch6_third",
+"who": "心里话",
+"voice": "narr",
+"text": "这一层，不是我的活儿。",
+"say": "",
+"style": ""
+},
+{
+"id": "478044410c",
+"node": "ch6_third",
+"who": "心里话",
+"voice": "narr",
+"text": "有的画，揭到这儿就行了。",
+"say": "",
+"style": ""
+},
+{
+"id": "5009ab18b4",
+"node": "ch6_third",
+"who": "旁白",
+"voice": "narr",
+"text": "我把它按回去，按了很久，才按平。",
+"say": "",
+"style": ""
+},
+{
+"id": "74b909dbdf",
+"node": "ch6_see",
+"who": "旁白",
+"voice": "narr",
+"text": "半坡上那块空地，没有了。",
+"say": "",
+"style": ""
+},
+{
+"id": "dc88a6f402",
+"node": "ch6_see",
+"who": "旁白",
+"voice": "narr",
+"text": "站着一棵树。它落下一片叶子，像是才看见我。",
+"say": "",
+"style": ""
+},
+{
+"id": "ddd52ccf2a",
+"node": "ch6_see",
+"who": "旁白",
+"voice": "narr",
+"text": "码头边多了个树桩，坐得下两个人。",
+"say": "",
+"style": ""
+},
+{
+"id": "eb429285b9",
+"node": "ch6_see",
+"who": "心里话",
+"voice": "narr",
+"text": "树呢？……老艄公在擦一根黑亮的橹。",
+"say": "",
+"style": ""
+},
+{
+"id": "94c30a4846",
+"node": "ch6_see",
+"who": "旁白",
+"voice": "narr",
+"text": "茶棚墙上多了张纸，熏得漆黑。",
+"say": "",
+"style": ""
+},
+{
+"id": "a42e323cb6",
+"node": "ch6_see",
+"who": "旁白",
+"voice": "narr",
+"text": "江滩上多了一汪水，方方正正，正好一只坛子大。",
+"say": "",
+"style": ""
+},
+{
+"id": "9bf0ec6137",
+"node": "ch6_see",
+"who": "旁白",
+"voice": "narr",
+"text": "半坡上，风里有一点酒味。只有一点。",
+"say": "",
+"style": ""
+},
+{
+"id": "9dfb261994",
+"node": "ch6_see",
+"who": "旁白",
+"voice": "narr",
+"text": "大石头长了青苔。青苔底下，是我的字。",
+"say": "",
+"style": ""
+},
+{
+"id": "32eeb1dd12",
+"node": "ch6_see",
+"who": "旁白",
+"voice": "narr",
+"text": "坡上有人喊：“爷！吃饭！”",
+"say": "",
+"style": ""
+},
+{
+"id": "391aa87770",
+"node": "ch6_see",
+"who": "旁白",
+"voice": "narr",
+"text": "码头上的骂声停了一下。",
+"say": "",
+"style": ""
+},
+{
+"id": "8c17cebf7b",
+"node": "ch6_see",
+"who": "心里话",
+"voice": "narr",
+"text": "早上他还是一个人。",
+"say": "",
+"style": ""
+},
+{
+"id": "74444d1175",
+"node": "ch6_n_post",
+"who": "旁白",
+"voice": "narr",
+"text": "手印的五个指头，磨得比桩子别处都亮。",
+"say": "",
+"style": ""
+},
+{
+"id": "9bb6e304db",
+"node": "ch6_n_post",
+"who": "旁白",
+"voice": "narr",
+"text": "桩子底下摆着一碗米饭，还冒着气。",
+"say": "",
+"style": ""
+},
+{
+"id": "1203db471c",
+"node": "ch6_n_post",
+"who": "老艄公",
+"voice": "boatman",
+"text": "别动！供河神的！一天一碗，三十四年没断过！",
+"say": "",
+"style": ""
+},
+{
+"id": "2d4a485d33",
+"node": "ch6_n_post",
+"who": "李白",
+"voice": "libai59",
+"text": "……今天那碗不是给客人的？",
+"say": "",
+"style": ""
+},
+{
+"id": "907bf59ca9",
+"node": "ch6_n_post",
+"who": "旁白",
+"voice": "narr",
+"text": "他把嘴角的饭粒抹掉了。",
+"say": "",
+"style": ""
+},
+{
+"id": "d01ce62bc8",
+"node": "ch6_n_post",
+"who": "旁白",
+"voice": "narr",
+"text": "我把手放上去。一点不差。",
+"say": "",
+"style": ""
+},
+{
+"id": "4315e0c631",
+"node": "ch6_n_pier",
+"who": "旁白",
+"voice": "narr",
+"text": "码头边一个树桩，两个人都抱不过来。桩面让人坐得溜光。",
+"say": "",
+"style": ""
+},
+{
+"id": "1dc4bad7b2",
+"node": "ch6_n_pier",
+"who": "心里话",
+"voice": "narr",
+"text": "我种的时候，它有两片叶子。",
+"say": "",
+"style": ""
+},
+{
+"id": "3bced9bbe6",
+"node": "ch6_n_pier",
+"who": "老艄公",
+"voice": "boatman",
+"text": "坐你的。那是客座。",
+"say": "",
+"style": ""
+},
+{
+"id": "83105b9f0e",
+"node": "ch6_n_pier",
+"who": "旁白",
+"voice": "narr",
+"text": "旧木头，不叫了。踩上去只是沉一沉，像认得你。",
+"say": "",
+"style": ""
+},
+{
+"id": "5b368f14d0",
+"node": "ch6_n_oar",
+"who": "旁白",
+"voice": "narr",
+"text": "他从舱底抽出另一根橹。黑亮黑亮的，柄上磨出两只手的窝。",
+"say": "",
+"style": ""
+},
+{
+"id": "fcdf5beefa",
+"node": "ch6_n_oar",
+"who": "老艄公",
+"voice": "boatman",
+"text": "断的那根是杉木。这根是黄葛。",
+"say": "",
+"style": ""
+},
+{
+"id": "830f6c3af2",
+"node": "ch6_n_oar",
+"who": "我",
+"voice": "narr",
+"text": "黄葛木软，不是做橹的料。",
+"say": "",
+"style": ""
+},
+{
+"id": "9a1c9318d2",
+"node": "ch6_n_oar",
+"who": "老艄公",
+"voice": "boatman",
+"text": "三十多年前，不知哪个闲人在这儿插了根棍子。",
+"say": "",
+"style": ""
+},
+{
+"id": "33c001b48d",
+"node": "ch6_n_oar",
+"who": "老艄公",
+"voice": "boatman",
+"text": "它长起来，拴船，勒得一身是疤。前些年大水，把它推倒了。",
+"say": "",
+"style": ""
+},
+{
+"id": "fd49787a92",
+"node": "ch6_n_oar",
+"who": "老艄公",
+"voice": "boatman",
+"text": "我没舍得烧，做了根橹。这根木头不认命，下水从不断。",
+"say": "",
+"style": ""
+},
+{
+"id": "b073ccaf18",
+"node": "ch6_n_oar",
+"who": "心里话",
+"voice": "narr",
+"text": "我看了看它的疤。绳子勒的，一道一道，都长好了。",
+"say": "",
+"style": ""
+},
+{
+"id": "dbac6f2a82",
+"node": "ch6_n_oar",
+"who": "我",
+"voice": "narr",
+"text": "那你刚才怎么用杉木？",
+"say": "",
+"style": ""
+},
+{
+"id": "81c4dad270",
+"node": "ch6_n_oar",
+"who": "老艄公",
+"voice": "boatman",
+"text": "好东西，能随便使吗？……今天使。",
+"say": "",
+"style": ""
+},
+{
+"id": "2ebe88e987",
+"node": "ch6_n_swim",
+"who": "旁白",
+"voice": "narr",
+"text": "他手里的麻绳，绕七圈，越拽越紧。",
+"say": "",
+"style": ""
+},
+{
+"id": "bf2eeb7845",
+"node": "ch6_n_swim",
+"who": "老艄公",
+"voice": "boatman",
+"text": "年轻时候一个外乡人教的。脸记不得了，手白，不像干活的。",
+"say": "",
+"style": ""
+},
+{
+"id": "fe9273c206",
+"node": "ch6_n_swim",
+"who": "旁白",
+"voice": "narr",
+"text": "他看了一眼我的手。我又把它揣了回去。",
+"say": "",
+"style": ""
+},
+{
+"id": "4f827ef421",
+"node": "ch6_n_swim",
+"who": "老艄公",
+"voice": "boatman",
+"text": "……小点声。",
+"say": "",
+"style": ""
+},
+{
+"id": "1aa1acc72f",
+"node": "ch6_n_swim",
+"who": "老艄公",
+"voice": "boatman",
+"text": "那我也跟你说一句。我不会水。",
+"say": "",
+"style": ""
+},
+{
+"id": "cc62472196",
+"node": "ch6_n_swim",
+"who": "老艄公",
+"voice": "boatman",
+"text": "所以谁上我的船，都得坐中间。掉下去一个，我救不了。",
+"say": "",
+"style": ""
+},
+{
+"id": "704394af44",
+"node": "ch6_n_swim",
+"who": "心里话",
+"voice": "narr",
+"text": "原来他骂人，是这个意思。",
+"say": "",
+"style": ""
+},
+{
+"id": "1fc3117b1f",
+"node": "ch6_n_rock",
+"who": "旁白",
+"voice": "narr",
+"text": "石头腰上一圈一圈的槽，手指能放进去。",
+"say": "",
+"style": ""
+},
+{
+"id": "e6366dec26",
+"node": "ch6_n_rock",
+"who": "心里话",
+"voice": "narr",
+"text": "是纤绳勒的。绳子换过几百根，石头就这一块。",
+"say": "",
+"style": ""
+},
+{
+"id": "66dad3b919",
+"node": "ch6_n_rock",
+"who": "旁白",
+"voice": "narr",
+"text": "“等”字长满青苔，竹字头还是像草字头。水正好齐着底下那个“寸”。",
+"say": "",
+"style": ""
+},
+{
+"id": "11219b81df",
+"node": "ch6_n_rock",
+"who": "老艄公",
+"voice": "boatman",
+"text": "等字石！水淹到草头，谁也别走。退到寸字底下，走！",
+"say": "",
+"style": ""
+},
+{
+"id": "583588b1cc",
+"node": "ch6_n_rock",
+"who": "老艄公",
+"voice": "boatman",
+"text": "三十多年，这码头上就它说话算数。",
+"say": "",
+"style": ""
+},
+{
+"id": "fd524803e4",
+"node": "ch6_n_rock",
+"who": "心里话",
+"voice": "narr",
+"text": "水再退一指，就到“寸”底下了。",
+"say": "",
+"style": ""
+},
+{
+"id": "9bbface24a",
+"node": "ch6_n_rock",
+"who": "旁白",
+"voice": "narr",
+"text": "“归”字长了青苔。旁边多出几行小字，都刻得比我好。",
+"say": "",
+"style": ""
+},
+{
+"id": "5c082dcf5b",
+"node": "ch6_n_rock",
+"who": "旁白",
+"voice": "narr",
+"text": "“此字何意？”底下一行：“不识。”",
+"say": "",
+"style": ""
+},
+{
+"id": "9630145bb3",
+"node": "ch6_n_rock",
+"who": "旁白",
+"voice": "narr",
+"text": "再底下：“想是歸字。刻的人急着走。”",
+"say": "",
+"style": ""
+},
+{
+"id": "a8f73cb757",
+"node": "ch6_n_rock",
+"who": "心里话",
+"voice": "narr",
+"text": "三十四年，三个人，替我开了个会。",
+"say": "",
+"style": ""
+},
+{
+"id": "2bd363ac38",
+"node": "ch6_n_rock",
+"who": "旁白",
+"voice": "narr",
+"text": "“轻”字长了青苔，周围一圈摸得发亮。",
+"say": "",
+"style": ""
+},
+{
+"id": "14b3e26e8b",
+"node": "ch6_n_rock",
+"who": "老艄公",
+"voice": "boatman",
+"text": "没人认得！老辈传下来的，水齐着它，船最好走。",
+"say": "",
+"style": ""
+},
+{
+"id": "4adee78c7b",
+"node": "ch6_n_rock",
+"who": "老艄公",
+"voice": "boatman",
+"text": "新嫁娘的船，都来摸一把。你别笑。",
+"say": "",
+"style": ""
+},
+{
+"id": "d6d969b9cf",
+"node": "ch6_n_rock",
+"who": "心里话",
+"voice": "narr",
+"text": "没人认得，可是都用对了。",
+"say": "",
+"style": ""
+},
+{
+"id": "227b2544e9",
+"node": "ch6_n_rock",
+"who": "旁白",
+"voice": "narr",
+"text": "石头光着。水在底下，一遍一遍地看它。",
+"say": "",
+"style": ""
+},
+{
+"id": "1651c552bb",
+"node": "ch6_n_steps",
+"who": "旁白",
+"voice": "narr",
+"text": "台阶磨圆了，中间凹下去一条，积着昨夜的雨。",
+"say": "",
+"style": ""
+},
+{
+"id": "3bacba7158",
+"node": "ch6_n_steps",
+"who": "心里话",
+"voice": "narr",
+"text": "都往中间踩了。石匠说，这才算成了。",
+"say": "",
+"style": ""
+},
+{
+"id": "08a24be84a",
+"node": "ch6_n_steps",
+"who": "心里话",
+"voice": "narr",
+"text": "不知道刚凿出来的时候，是什么样子。",
+"say": "",
+"style": ""
+},
+{
+"id": "85058438b2",
+"node": "ch6_n_steps",
+"who": "旁白",
+"voice": "narr",
+"text": "第六级上有四个梅花印，汪着水，像四只小茶盅。",
+"say": "",
+"style": ""
+},
+{
+"id": "a77c15f83c",
+"node": "ch6_n_steps",
+"who": "旁白",
+"voice": "narr",
+"text": "墨团把前脚放进去试了试。正好。",
+"say": "",
+"style": ""
+},
+{
+"id": "c591b1b4a7",
+"node": "ch6_n_beach",
+"who": "旁白",
+"voice": "narr",
+"text": "船烂在滩上，剩几根肋骨。船底那头牛还在，只剩一只眼。",
+"say": "",
+"style": ""
+},
+{
+"id": "4d73c0e36b",
+"node": "ch6_n_beach",
+"who": "旁白",
+"voice": "narr",
+"text": "埋酒的地方是一汪水。坛子没了。",
+"say": "",
+"style": ""
+},
+{
+"id": "59eeb7f3fb",
+"node": "ch6_n_beach",
+"who": "心里话",
+"voice": "narr",
+"text": "江拿走的。江不写欠条。",
+"say": "",
+"style": ""
+},
+{
+"id": "2b5a969712",
+"node": "ch6_n_beach",
+"who": "旁白",
+"voice": "narr",
+"text": "一排拴船石立在水边，像在等点名。",
+"say": "",
+"style": ""
+},
+{
+"id": "690284b804",
+"node": "ch6_n_tree",
+"who": "旁白",
+"voice": "narr",
+"text": "一棵大黄葛，根把半个坡都抱住了。大春天的，它在落叶子。",
+"say": "",
+"style": ""
+},
+{
+"id": "4cb06be941",
+"node": "ch6_n_tree",
+"who": "旁白",
+"voice": "narr",
+"text": "金黄的，一片，隔一会儿，又一片。",
+"say": "",
+"style": ""
+},
+{
+"id": "44d594424c",
+"node": "ch6_n_tree",
+"who": "心里话",
+"voice": "narr",
+"text": "我种的时候，两片叶子。它一片一片，还了三十四年。",
+"say": "",
+"style": ""
+},
+{
+"id": "219407dd28",
+"node": "ch6_n_tree",
+"who": "旁白",
+"voice": "narr",
+"text": "树根中间露出一截坛子口。它把那坛酒抱在怀里了。",
+"say": "",
+"style": ""
+},
+{
+"id": "165a7a0cdb",
+"node": "ch6_n_tree",
+"who": "旁白",
+"voice": "narr",
+"text": "平地上长满了草。从石阶过来，三十四步，那儿的草比别处绿。",
+"say": "",
+"style": ""
+},
+{
+"id": "25eab10e44",
+"node": "ch6_n_tree",
+"who": "旁白",
+"voice": "narr",
+"text": "平地还是平地，草换过三十几茬了。这儿看得见整条江。",
+"say": "",
+"style": ""
+},
+{
+"id": "29f162173c",
+"node": "ch6_n_gate",
+"who": "旁白",
+"voice": "narr",
+"text": "云海没变。城头多了面旗，破得只剩一条边，还在动。",
+"say": "",
+"style": ""
+},
+{
+"id": "7c734e2a95",
+"node": "ch6_n_gate",
+"who": "旁白",
+"voice": "narr",
+"text": "墙根这一块，绢有点起毛。大概是我揭得太勤。",
+"say": "",
+"style": ""
+},
+{
+"id": "920f37f285",
+"node": "ch6_n_gate",
+"who": "守城的汉子",
+"voice": null,
+"text": "我小时候卖出去过一棵黄葛苗。就在底下。",
+"say": "",
+"style": ""
+},
+{
+"id": "4973d5bfea",
+"node": "ch6_n_gate",
+"who": "守城的汉子",
+"voice": null,
+"text": "买主给了我一沓白纸，抽一张，还有一张。",
+"say": "",
+"style": ""
+},
+{
+"id": "58945657a6",
+"node": "ch6_n_gate",
+"who": "我",
+"voice": "narr",
+"text": "后来呢？",
+"say": "",
+"style": ""
+},
+{
+"id": "02b05e101c",
+"node": "ch6_n_gate",
+"who": "守城的汉子",
+"voice": null,
+"text": "后来没有了。可我跟人讲了三十多年，没一个信。",
+"say": "",
+"style": ""
+},
+{
+"id": "d36123cfd2",
+"node": "ch6_n_gate",
+"who": "我",
+"voice": "narr",
+"text": "我信。",
+"say": "",
+"style": ""
+},
+{
+"id": "9c33fe9e33",
+"node": "ch6_n_gate",
+"who": "守城的汉子",
+"voice": null,
+"text": "没人来攻，也没人叫我守。我看云。",
+"say": "",
+"style": ""
+},
+{
+"id": "4ac009765e",
+"node": "ch6_n_tea",
+"who": "茶棚丫头",
+"voice": null,
+"text": "茶一文，钱搁碗底下。我爷在底下骂人呢，听见没有？",
+"say": "",
+"style": ""
+},
+{
+"id": "c4cef5d14b",
+"node": "ch6_n_tea",
+"who": "我",
+"voice": "narr",
+"text": "听见了。",
+"say": "",
+"style": ""
+},
+{
+"id": "d888d853bf",
+"node": "ch6_n_tea",
+"who": "茶棚丫头",
+"voice": null,
+"text": "那就好。哪天没听见，我奶奶就得下去看看。",
+"say": "",
+"style": ""
+},
+{
+"id": "6681e81d25",
+"node": "ch6_n_tea",
+"who": "我",
+"voice": "narr",
+"text": "你奶奶呢？",
+"say": "",
+"style": ""
+},
+{
+"id": "6e367d9a9a",
+"node": "ch6_n_tea",
+"who": "茶棚丫头",
+"voice": null,
+"text": "赶集去了。她嫌我爷在家，碎碗。",
+"say": "",
+"style": ""
+},
+{
+"id": "0cab6263a6",
+"node": "ch6_n_tea",
+"who": "旁白",
+"voice": "narr",
+"text": "第三根柱子上，有一块让手扶出来的亮。",
+"say": "",
+"style": ""
+},
+{
+"id": "846ee0bafb",
+"node": "ch6_n_tea",
+"who": "心里话",
+"voice": "narr",
+"text": "橹不断了。他也没走远。",
+"say": "",
+"style": ""
+},
+{
+"id": "ee02010b84",
+"node": "ch6_n_tea",
+"who": "茶棚丫头",
+"voice": null,
+"text": "茶一文，钱搁碗底下。",
+"say": "",
+"style": ""
+},
+{
+"id": "b2cde9a8f0",
+"node": "ch6_n_tea",
+"who": "我",
+"voice": "narr",
+"text": "从前这儿有位娘子。",
+"say": "",
+"style": ""
+},
+{
+"id": "af6ce36b92",
+"node": "ch6_n_tea",
+"who": "茶棚丫头",
+"voice": null,
+"text": "我娘盘下来的。那位娘子收了棚子，下江找人去了。",
+"say": "",
+"style": ""
+},
+{
+"id": "0a6d744b3c",
+"node": "ch6_n_tea",
+"who": "我",
+"voice": "narr",
+"text": "找着没有？",
+"say": "",
+"style": ""
+},
+{
+"id": "147a9c34e0",
+"node": "ch6_n_tea",
+"who": "茶棚丫头",
+"voice": null,
+"text": "不知道。没回来，兴许就是找着了。",
+"say": "",
+"style": ""
+},
+{
+"id": "3cfa6a1070",
+"node": "ch6_n_tea",
+"who": "心里话",
+"voice": "narr",
+"text": "没见着人，不算。",
+"say": "",
+"style": ""
+},
+{
+"id": "1528ce85f6",
+"node": "ch6_n_tea",
+"who": "茶棚丫头",
+"voice": null,
+"text": "又是你。茶钱还在碗底下呢，没跑。",
+"say": "",
+"style": ""
+},
+{
+"id": "3adb8ca771",
+"node": "ch6_n_teanew",
+"who": "旁白",
+"voice": "narr",
+"text": "还是那件围裙。眉毛换了一双，像在哪儿见过。",
+"say": "",
+"style": ""
+},
+{
+"id": "249b3e30e6",
+"node": "ch6_n_teanew",
+"who": "茶棚丫头",
+"voice": null,
+"text": "看什么？我爷说，盯着人看的，都是想赊账的。",
+"say": "",
+"style": ""
+},
+{
+"id": "7d58471f11",
+"node": "ch6_n_teanew",
+"who": "我",
+"voice": "narr",
+"text": "你爷是——",
+"say": "",
+"style": ""
+},
+{
+"id": "395c3e7f0b",
+"node": "ch6_n_teanew",
+"who": "旁白",
+"voice": "narr",
+"text": "底下，老艄公正在骂一根橹。",
+"say": "",
+"style": ""
+},
+{
+"id": "a2bb7c0b5a",
+"node": "ch6_n_teanew",
+"who": "茶棚丫头",
+"voice": null,
+"text": "喏。骂人那个。",
+"say": "",
+"style": ""
+},
+{
+"id": "84de2d1a73",
+"node": "ch6_n_teanew",
+"who": "心里话",
+"voice": "narr",
+"text": "刚才还没有他的。",
+"say": "",
+"style": ""
+},
+{
+"id": "e493696b17",
+"node": "ch6_n_iou",
+"who": "旁白",
+"voice": "narr",
+"text": "墙上钉着张纸，让灶烟熏得漆黑。",
+"say": "",
+"style": ""
+},
+{
+"id": "a8478d498b",
+"node": "ch6_n_iou",
+"who": "茶棚丫头",
+"voice": null,
+"text": "早年有人偷挖了一坛酒，还留了条子。三十多年，没人来认。",
+"say": "",
+"style": ""
+},
+{
+"id": "85f19d45ba",
+"node": "ch6_n_iou",
+"who": "茶棚丫头",
+"voice": null,
+"text": "老话说了，谁来认，先白吃一顿。敢回来认账的，准是没钱了。",
+"say": "",
+"style": ""
+},
+{
+"id": "02f5068467",
+"node": "ch6_n_iou",
+"who": "旁白",
+"voice": "narr",
+"text": "墨从灰底下露出来。字很大，很得意。",
+"say": "",
+"style": ""
+},
+{
+"id": "09dc9eb6ba",
+"node": "ch6_n_iou",
+"who": "旁白",
+"voice": "narr",
+"text": "“借酒一坛，来日十倍还。蜀人李白。”",
+"say": "",
+"style": ""
+},
+{
+"id": "9acf72ee1a",
+"node": "ch6_n_iou",
+"who": "心里话",
+"voice": "narr",
+"text": "他的欠条，我不是头一回见。",
+"say": "",
+"style": ""
+},
+{
+"id": "7b290a5722",
+"node": "ch6_n_iou",
+"who": "旁白",
+"voice": "narr",
+"text": "纸脆成这样，一碰就掉渣。我把手收了回来。",
+"say": "",
+"style": ""
+},
+{
+"id": "c08b42e2fd",
+"node": "ch6_roam",
+"who": "李白",
+"voice": "libai59",
+"text": "台阶上有虎脚印。小的。",
+"say": "",
+"style": ""
+},
+{
+"id": "adda879000",
+"node": "ch6_roam",
+"who": "李白",
+"voice": "libai59",
+"text": "老丈说，三十多年前来过一只虎崽子。",
+"say": "",
+"style": ""
+},
+{
+"id": "b5428ef75b",
+"node": "ch6_roam",
+"who": "旁白",
+"voice": "narr",
+"text": "墨团在舔脚。",
+"say": "",
+"style": ""
+},
+{
+"id": "23ffc3668b",
+"node": "ch6_roam",
+"who": "李白",
+"voice": "libai59",
+"text": "你去哪儿了？刚说一句话，你就没影了。",
+"say": "",
+"style": ""
+},
+{
+"id": "014a664283",
+"node": "ch6_roam",
+"who": "我",
+"voice": "narr",
+"text": "就在这儿。",
+"say": "",
+"style": ""
+},
+{
+"id": "0578a01efa",
+"node": "ch6_roam",
+"who": "李白",
+"voice": "libai59",
+"text": "身上一股新木头味儿。这码头上哪有新木头。",
+"say": "",
+"style": ""
+},
+{
+"id": "cd7ebdab5c",
+"node": "ch6_roam",
+"who": "旁白",
+"voice": "narr",
+"text": "他又把那张纸掏出来，看了一眼，放回去。",
+"say": "",
+"style": ""
+},
+{
+"id": "1b16bef49f",
+"node": "ch6_roam",
+"who": "李白",
+"voice": "libai59",
+"text": "看看还在不在。",
+"say": "",
+"style": ""
+},
+{
+"id": "120d9c52b7",
+"node": "ch6_roam",
+"who": "李白",
+"voice": "libai59",
+"text": "雾还没散。你再转转。",
+"say": "",
+"style": ""
+},
+{
+"id": "fa694233f1",
+"node": "ch6_shade",
+"who": "旁白",
+"voice": "narr",
+"text": "他坐在树根上。叶子落在他头上，他不掸。",
+"say": "",
+"style": ""
+},
+{
+"id": "84dc9c0ae1",
+"node": "ch6_shade",
+"who": "李白",
+"voice": "libai59",
+"text": "这棵树怪。春天掉叶子。",
+"say": "",
+"style": ""
+},
+{
+"id": "17bfb42e28",
+"node": "ch6_shade",
+"who": "我",
+"voice": "narr",
+"text": "兴许种它的人是春天来的。",
+"say": "",
+"style": ""
+},
+{
+"id": "7efdfaf8d9",
+"node": "ch6_shade",
+"who": "李白",
+"voice": "libai59",
+"text": "那人够急的，不肯等到秋天。",
+"say": "",
+"style": ""
+},
+{
+"id": "1055eac30b",
+"node": "ch6_shade",
+"who": "李白",
+"voice": "libai59",
+"text": "贾兄，我跟你说句实话。",
+"say": "",
+"style": ""
+},
+{
+"id": "3db73ac30f",
+"node": "ch6_shade",
+"who": "李白",
+"voice": "libai59",
+"text": "笑，是后来补的。",
+"say": "",
+"style": ""
+},
+{
+"id": "04d5de157b",
+"node": "ch6_shade",
+"who": "旁白",
+"voice": "narr",
+"text": "他就不笑了。坐了一会儿，脸上空空的，倒年轻了几岁。",
+"say": "",
+"style": ""
+},
+{
+"id": "3f13e21476",
+"node": "ch6_shade",
+"who": "李白",
+"voice": "libai59",
+"text": "……这么着，还挺省力气。",
+"say": "",
+"style": ""
+},
+{
+"id": "3b51a9dde4",
+"node": "ch6_shade",
+"who": "李白",
+"voice": "libai59",
+"text": "有人吗？",
+"say": "",
+"style": ""
+},
+{
+"id": "7b6640f359",
+"node": "ch6_shade",
+"who": "我",
+"voice": "narr",
+"text": "没有。就一只猫。",
+"say": "",
+"style": ""
+},
+{
+"id": "c4e9b4281c",
+"node": "ch6_shade",
+"who": "李白",
+"voice": "libai59",
+"text": "那行。",
+"say": "",
+"style": ""
+},
+{
+"id": "fe24a1c64c",
+"node": "ch6_iou_pay",
+"who": "我",
+"voice": "narr",
+"text": "你在这儿欠过一坛酒。",
+"say": "",
+"style": ""
+},
+{
+"id": "daec16ab74",
+"node": "ch6_iou_pay",
+"who": "李白",
+"voice": "libai59",
+"text": "胡说。……什么酒？",
+"say": "",
+"style": ""
+},
+{
+"id": "13cdd892f6",
+"node": "ch6_iou_pay",
+"who": "我",
+"voice": "narr",
+"text": "埋在茶棚后头的。",
+"say": "",
+"style": ""
+},
+{
+"id": "dc8a941fd9",
+"node": "ch6_iou_pay",
+"who": "我",
+"voice": "narr",
+"text": "地里不长酒。",
+"say": "",
+"style": ""
+},
+{
+"id": "755b72ad68",
+"node": "ch6_iou_pay",
+"who": "李白",
+"voice": "libai59",
+"text": "那年我船在这儿歇脚，闻着味儿刨出来的。我高兴了一路！",
+"say": "",
+"style": ""
+},
+{
+"id": "5528c202d3",
+"node": "ch6_iou_pay",
+"who": "李白",
+"voice": "libai59",
+"text": "我逢人就说，夔门的土里长酒！",
+"say": "",
+"style": ""
+},
+{
+"id": "a132ebba94",
+"node": "ch6_iou_pay",
+"who": "茶棚丫头",
+"voice": null,
+"text": "十坛。",
+"say": "",
+"style": ""
+},
+{
+"id": "82b478c59f",
+"node": "ch6_iou_pay",
+"who": "李白",
+"voice": "libai59",
+"text": "十倍？谁写的？",
+"say": "",
+"style": ""
+},
+{
+"id": "3c8cf5a779",
+"node": "ch6_iou_pay",
+"who": "茶棚丫头",
+"voice": null,
+"text": "你写的。",
+"say": "",
+"style": ""
+},
+{
+"id": "d9e4ec4278",
+"node": "ch6_iou_pay",
+"who": "茶棚丫头",
+"voice": null,
+"text": "坐下吃饭。条子上没写利息，算你走运。",
+"say": "",
+"style": ""
+},
+{
+"id": "fdb94defe4",
+"node": "ch6_iou_pay",
+"who": "旁白",
+"voice": "narr",
+"text": "一碗汤饼，卧了两个蛋。他吃得很慢。",
+"say": "",
+"style": ""
+},
+{
+"id": "9b9d396ddf",
+"node": "ch6_iou_pay",
+"who": "李白",
+"voice": "libai59",
+"text": "人家欠账，挨打。我欠账，挨了一顿饭。",
+"say": "",
+"style": ""
+},
+{
+"id": "44f51174d9",
+"node": "ch6_iou_pay",
+"who": "李白",
+"voice": "libai59",
+"text": "这地方，难怪我出门的时候那么高兴。",
+"say": "",
+"style": ""
+},
+{
+"id": "628af0ad5f",
+"node": "ch6_wordtalk",
+"who": "李白",
+"voice": "libai59",
+"text": "水边那块石头，你看见没有？上头有个字。",
+"say": "",
+"style": ""
+},
+{
+"id": "da0367b1e2",
+"node": "ch6_wordtalk",
+"who": "李白",
+"voice": "libai59",
+"text": "我那天就停在它旁边。",
+"say": "",
+"style": ""
+},
+{
+"id": "753e1296be",
+"node": "ch6_wordtalk",
+"who": "李白",
+"voice": "libai59",
+"text": "差人拿着赦书跑下来，喊我的名字。我正看着那个“等”。",
+"say": "",
+"style": ""
+},
+{
+"id": "75806366a7",
+"node": "ch6_wordtalk",
+"who": "李白",
+"voice": "libai59",
+"text": "我心想，还等什么？……就等着了。",
+"say": "",
+"style": ""
+},
+{
+"id": "de4e531572",
+"node": "ch6_wordtalk",
+"who": "李白",
+"voice": "libai59",
+"text": "我那天就停在它旁边。看了一夜，没认出来。",
+"say": "",
+"style": ""
+},
+{
+"id": "c50bfaa435",
+"node": "ch6_wordtalk",
+"who": "李白",
+"voice": "libai59",
+"text": "天亮差人来了，念完，我回头再看它，忽然就认得了。",
+"say": "",
+"style": ""
+},
+{
+"id": "92dee3fb2c",
+"node": "ch6_wordtalk",
+"who": "李白",
+"voice": "libai59",
+"text": "归。少了一多半，还是个归。",
+"say": "",
+"style": ""
+},
+{
+"id": "4db3092977",
+"node": "ch6_wordtalk",
+"who": "李白",
+"voice": "libai59",
+"text": "我那天就停在它旁边。上水，船沉得要命。",
+"say": "",
+"style": ""
+},
+{
+"id": "7bde6b6769",
+"node": "ch6_wordtalk",
+"who": "李白",
+"voice": "libai59",
+"text": "差人念完，我一回头，水正好齐着它。",
+"say": "",
+"style": ""
+},
+{
+"id": "73f2dc7f98",
+"node": "ch6_wordtalk",
+"who": "李白",
+"voice": "libai59",
+"text": "老丈说这叫“好走石”。我说，早说啊。",
+"say": "",
+"style": ""
+},
+{
+"id": "587f130ed6",
+"node": "ch6_wordtalk",
+"who": "李白",
+"voice": "libai59",
+"text": "刻的人是个急性子。该有的笔画，没给够。",
+"say": "",
+"style": ""
+},
+{
+"id": "1ca2cb1b5b",
+"node": "ch6_wordtalk",
+"who": "李白",
+"voice": "libai59",
+"text": "跟你写字，一个毛病。",
+"say": "",
+"style": ""
+},
+{
+"id": "cbaefec577",
+"node": "ch6_wordtalk",
+"who": "旁白",
+"voice": "narr",
+"text": "我看水。水没有要帮我的意思。",
+"say": "",
+"style": ""
+},
+{
+"id": "c97a579f20",
+"node": "ch6_early",
+"who": "旁白",
+"voice": "narr",
+"text": "剩下的时辰，我都坐在石头上。上一回我来晚了，只赶上他过去。",
+"say": "",
+"style": ""
+},
+{
+"id": "f4ce28eb24",
+"node": "ch6_early",
+"who": "旁白",
+"voice": "narr",
+"text": "雾起来的时候，上游有条船在歇着。船上有个人在跟江水说话。",
+"say": "",
+"style": ""
+},
+{
+"id": "14ea262bde",
+"node": "ch6_early",
+"who": "雾里的人",
+"voice": null,
+"text": "在下李白——不好，矮了。",
+"say": "",
+"style": ""
+},
+{
+"id": "7c8ae135d7",
+"node": "ch6_early",
+"who": "雾里的人",
+"voice": null,
+"text": "蜀人李白！——硬了。",
+"say": "",
+"style": ""
+},
+{
+"id": "e6446601eb",
+"node": "ch6_early",
+"who": "雾里的人",
+"voice": null,
+"text": "李白。蜀中来的，要去天下。",
+"say": "",
+"style": ""
+},
+{
+"id": "e9c180f7df",
+"node": "ch6_early",
+"who": "雾里的人",
+"voice": null,
+"text": "这个好！",
+"say": "",
+"style": ""
+},
+{
+"id": "8c6fbf6d42",
+"node": "ch6_early",
+"who": "旁白",
+"voice": "narr",
+"text": "他又练了好几遍。要练得像随口说的。",
+"say": "",
+"style": ""
+},
+{
+"id": "fae78cf379",
+"node": "ch6_early",
+"who": "心里话",
+"voice": "narr",
+"text": "庐山底下，他就是这么跟我说的。说完，还偷偷看了我一眼。",
+"say": "",
+"style": ""
+},
+{
+"id": "ef5da8a058",
+"node": "ch6_early",
+"who": "心里话",
+"voice": "narr",
+"text": "我那时候只“哦”了一声。",
+"say": "",
+"style": ""
+},
+{
+"id": "5afa787064",
+"node": "ch6_fog",
+"who": "旁白",
+"voice": "narr",
+"text": "雾从江心爬上来，先没了对岸，再没了船，再没了我的脚。",
+"say": "",
+"style": ""
+},
+{
+"id": "ad694f3852",
+"node": "ch6_fogboat",
+"who": "旁白",
+"voice": "narr",
+"text": "坡上有人在念那四句，念给碗听。雾把它送得很远。",
+"say": "",
+"style": ""
+},
+{
+"id": "6b3af57972",
+"node": "ch6_fogboat",
+"who": "旁白",
+"voice": "narr",
+"text": "上游有人念诗，念得很响，像怕江听不见。",
+"say": "",
+"style": ""
+},
+{
+"id": "16471af044",
+"node": "ch6_fogboat",
+"who": "雾里的人",
+"voice": null,
+"text": "“夜发清溪向三峡，思君不见下渝州！”",
+"say": "",
+"style": ""
+},
+{
+"id": "b42cec7bf0",
+"node": "ch6_fogboat",
+"who": "旁白",
+"voice": "narr",
+"text": "一条船从白里出来。船头站着个人，看不清脸，腰上横着一把剑。",
+"say": "",
+"style": ""
+},
+{
+"id": "f787f130f5",
+"node": "ch6_fogboat",
+"who": "心里话",
+"voice": "narr",
+"text": "剑是新的。后来他说，切过一回瓜。",
+"say": "",
+"style": ""
+},
+{
+"id": "0499021885",
+"node": "ch6_fogboat",
+"who": "心里话",
+"voice": "narr",
+"text": "二十五岁。他还不认识我。庐山，要等到秋天。",
+"say": "",
+"style": ""
+},
+{
+"id": "4dd05b877a",
+"node": "ch6_fogboat",
+"who": "雾里的人",
+"voice": null,
+"text": "岸上那位！你们这儿的土里长酒，你知不知道！",
+"say": "",
+"style": ""
+},
+{
+"id": "2caf6b89b9",
+"node": "ch6_fogboat",
+"who": "心里话",
+"voice": "narr",
+"text": "……原来是他。",
+"say": "",
+"style": ""
+},
+{
+"id": "a9c3ba2e58",
+"node": "ch6_fogboat",
+"who": "雾里的人",
+"voice": null,
+"text": "谁在唱？先别停！",
+"say": "",
+"style": ""
+},
+{
+"id": "b3418d36ad",
+"node": "ch6_fogboat",
+"who": "雾里的人",
+"voice": null,
+"text": "岸上那位！前头是什么地方？",
+"say": "",
+"style": ""
+},
+{
+"id": "fd5949b580",
+"node": "ch6_fogboat",
+"who": "我",
+"voice": "narr",
+"text": "江陵！一千二百里！",
+"say": "",
+"style": ""
+},
+{
+"id": "8c12f64a61",
+"node": "ch6_fogboat",
+"who": "旁白",
+"voice": "narr",
+"text": "船上静了一下，然后大笑。",
+"say": "",
+"style": ""
+},
+{
+"id": "0290cc97f0",
+"node": "ch6_fogboat",
+"who": "雾里的人",
+"voice": null,
+"text": "才一千二百里？那不是睡一觉就到！",
+"say": "",
+"style": ""
+},
+{
+"id": "eb67c5f3a9",
+"node": "ch6_fogboat",
+"who": "我",
+"voice": "narr",
+"text": "是你会回来的地方。",
+"say": "",
+"style": ""
+},
+{
+"id": "7e3ddbaf66",
+"node": "ch6_fogboat",
+"who": "旁白",
+"voice": "narr",
+"text": "笑声停了。只剩下水。",
+"say": "",
+"style": ""
+},
+{
+"id": "55138c9251",
+"node": "ch6_fogboat",
+"who": "雾里的人",
+"voice": null,
+"text": "……我才出门啊！",
+"say": "",
+"style": ""
+},
+{
+"id": "7e8e2f1106",
+"node": "ch6_fogboat",
+"who": "我",
+"voice": "narr",
+"text": "水急！坐中间！",
+"say": "",
+"style": ""
+},
+{
+"id": "2c5f9dd785",
+"node": "ch6_fogboat",
+"who": "雾里的人",
+"voice": null,
+"text": "中间能看见什么！",
+"say": "",
+"style": ""
+},
+{
+"id": "5a93179195",
+"node": "ch6_fogboat",
+"who": "旁白",
+"voice": "narr",
+"text": "他又往船头走了一步。",
+"say": "",
+"style": ""
+},
+{
+"id": "19b382bddb",
+"node": "ch6_fogboat",
+"who": "我",
+"voice": "narr",
+"text": "天下。",
+"say": "",
+"style": ""
+},
+{
+"id": "407f1d3551",
+"node": "ch6_fogboat",
+"who": "雾里的人",
+"voice": null,
+"text": "好！就去那儿！",
+"say": "",
+"style": ""
+},
+{
+"id": "444c60f453",
+"node": "ch6_fogboat",
+"who": "旁白",
+"voice": "narr",
+"text": "说得像隔壁。",
+"say": "",
+"style": ""
+},
+{
+"id": "16f471a5fd",
+"node": "ch6_fogboat",
+"who": "我",
+"voice": "narr",
+"text": "李白！",
+"say": "",
+"style": ""
+},
+{
+"id": "c0dc303009",
+"node": "ch6_fogboat",
+"who": "旁白",
+"voice": "narr",
+"text": "船头的人一下子站直了。",
+"say": "",
+"style": ""
+},
+{
+"id": "cf51e089e0",
+"node": "ch6_fogboat",
+"who": "雾里的人",
+"voice": null,
+"text": "你认得我？",
+"say": "",
+"style": ""
+},
+{
+"id": "3279b1eaee",
+"node": "ch6_fogboat",
+"who": "雾里的人",
+"voice": null,
+"text": "……有人认得我！",
+"say": "",
+"style": ""
+},
+{
+"id": "4b45a14ceb",
+"node": "ch6_fogboat",
+"who": "我",
+"voice": "narr",
+"text": "前头有块石头像黄牛！下回上水，别看它！",
+"say": "",
+"style": ""
+},
+{
+"id": "c3c7bb4488",
+"node": "ch6_fogboat",
+"who": "雾里的人",
+"voice": null,
+"text": "下回？谁还上水啊！",
+"say": "",
+"style": ""
+},
+{
+"id": "59012e6bc0",
+"node": "ch6_fog_silent",
+"who": "旁白",
+"voice": "narr",
+"text": "我张了张嘴。前头是什么地方，我都知道。",
+"say": "",
+"style": ""
+},
+{
+"id": "a195130fdd",
+"node": "ch6_fog_silent",
+"who": "雾里的人",
+"voice": null,
+"text": "没有人？",
+"say": "",
+"style": ""
+},
+{
+"id": "cbe64ef099",
+"node": "ch6_fog_silent",
+"who": "旁白",
+"voice": "narr",
+"text": "他等了一会儿。我听见自己喘气。",
+"say": "",
+"style": ""
+},
+{
+"id": "30b62ff387",
+"node": "ch6_fog_silent",
+"who": "雾里的人",
+"voice": null,
+"text": "那我自己看！",
+"say": "",
+"style": ""
+},
+{
+"id": "bcc574bfab",
+"node": "ch6_fogpass",
+"who": "旁白",
+"voice": "narr",
+"text": "船过去了。先没了人，再没了剑，最后没了声音。",
+"say": "",
+"style": ""
+},
+{
+"id": "cd8fdabd1d",
+"node": "ch6_fogpass",
+"who": "心里话",
+"voice": "narr",
+"text": "我站在原地，把后头的话咽了回去。",
+"say": "",
+"style": ""
+},
+{
+"id": "4d09c87248",
+"node": "ch6_fogpass",
+"who": "心里话",
+"voice": "narr",
+"text": "秋天见。",
+"say": "",
+"style": ""
+},
+{
+"id": "04d888f10e",
+"node": "ch6_fogpass",
+"who": "旁白",
+"voice": "narr",
+"text": "雾合上了。这一层的绢，自己贴了回去。",
+"say": "",
+"style": ""
+},
+{
+"id": "28038fbc30",
+"node": "ch6_back",
+"who": "旁白",
+"voice": "narr",
+"text": "雾散了。江面亮得睁不开眼。",
+"say": "",
+"style": ""
+},
+{
+"id": "5f69ebacb1",
+"node": "ch6_back",
+"who": "老艄公",
+"voice": "boatman",
+"text": "水退到寸字底下了！走不走？再不走我收钱了！",
+"say": "",
+"style": ""
+},
+{
+"id": "5b4ab47ca8",
+"node": "ch6_back",
+"who": "老艄公",
+"voice": "boatman",
+"text": "雾散了！走不走？再不走我收钱了！",
+"say": "",
+"style": ""
+},
+{
+"id": "2c1f649cf1",
+"node": "ch6_back",
+"who": "旁白",
+"voice": "narr",
+"text": "他把那根黑亮的旧橹架上了船。",
+"say": "",
+"style": ""
+},
+{
+"id": "afef30276b",
+"node": "ch6_back",
+"who": "旁白",
+"voice": "narr",
+"text": "断橹绑好了。绕七圈，越拽越紧。",
+"say": "",
+"style": ""
+},
+{
+"id": "7c7eec0a7c",
+"node": "ch6_back",
+"who": "旁白",
+"voice": "narr",
+"text": "断橹绑好了。绑得很难看，绑的时候骂得也很难听。",
+"say": "",
+"style": ""
+},
+{
+"id": "d01726c425",
+"node": "ch6_ready",
+"who": "李白",
+"voice": "libai59",
+"text": "半坡上有股酒味。你闻见没有？……坐一会儿再走？",
+"say": "",
+"style": ""
+},
+{
+"id": "020ad34ceb",
+"node": "ch6_ready",
+"who": "李白",
+"voice": "libai59",
+"text": "这地方我闻着熟。鼻子比我记得清楚。",
+"say": "",
+"style": ""
+},
+{
+"id": "730a3e12df",
+"node": "ch6_ready",
+"who": "李白",
+"voice": "libai59",
+"text": "你转了一早上，手里什么也没有。",
+"say": "",
+"style": ""
+},
+{
+"id": "bef2dad82d",
+"node": "ch6_ready",
+"who": "我",
+"voice": "narr",
+"text": "嗯。没落下什么。",
+"say": "",
+"style": ""
+},
+{
+"id": "a0e5c3e0c4",
+"node": "ch6_ready",
+"who": "李白",
+"voice": "libai59",
+"text": "……你手上那股桐油味，洗洗。",
+"say": "",
+"style": ""
+},
+{
+"id": "0d4855ab1f",
+"node": "ch6_ready",
+"who": "李白",
+"voice": "libai59",
+"text": "走？",
+"say": "",
+"style": ""
+},
+{
+"id": "2ada252889",
+"node": "ch6_ready",
+"who": "旁白",
+"voice": "narr",
+"text": "从底下看，城小得能拿手盖住。云正从门口往外走。",
+"say": "",
+"style": ""
+},
+{
+"id": "37b7e9c2b6",
+"node": "ch6_ready",
+"who": "李白",
+"voice": "libai59",
+"text": "看完就不许回头了。",
+"say": "",
+"style": ""
+},
+{
+"id": "f1d2201eb5",
+"node": "ch6_ready",
+"who": "李白",
+"voice": "libai59",
+"text": "去。我看着船。",
+"say": "",
+"style": ""
+},
+{
+"id": "fb1b8bf8bc",
+"node": "ch6_sit",
+"who": "李白",
+"voice": "libai59",
+"text": "你说，我要是走慢了，会不会有人追上来，说念错了？",
+"say": "",
+"style": ""
+},
+{
+"id": "85e56caa91",
+"node": "ch6_sit",
+"who": "李白",
+"voice": "libai59",
+"text": "对。快到他们喊不着。",
+"say": "",
+"style": ""
+},
+{
+"id": "4fe13da9a7",
+"node": "ch6_sit",
+"who": "旁白",
+"voice": "narr",
+"text": "江水从左边来，往右边去。看久了，像是我们在动。",
+"say": "",
+"style": ""
+},
+{
+"id": "ef7524d0b3",
+"node": "ch6_sit",
+"who": "李白",
+"voice": "libai59",
+"text": "昨夜我没睡。睡着了，怕醒。",
+"say": "",
+"style": ""
+},
+{
+"id": "467e7024b1",
+"node": "ch6_sniff",
+"who": "李白",
+"voice": "libai59",
+"text": "这地方我来过。",
+"say": "",
+"style": ""
+},
+{
+"id": "4f660d6712",
+"node": "ch6_sniff",
+"who": "李白",
+"voice": "libai59",
+"text": "年轻时候，船在这儿歇过脚。我在茶棚后头，从地里刨出一坛酒。",
+"say": "",
+"style": ""
+},
+{
+"id": "a6f7e6d2cd",
+"node": "ch6_sniff",
+"who": "李白",
+"voice": "libai59",
+"text": "你埋的。你那年在哪儿呢？咱们秋天才认得。",
+"say": "",
+"style": ""
+},
+{
+"id": "a84688b1cb",
+"node": "ch6_sniff",
+"who": "旁白",
+"voice": "narr",
+"text": "他笑着笑着，不笑了，看了我一眼。",
+"say": "",
+"style": ""
+},
+{
+"id": "3739728115",
+"node": "ch6_sniff",
+"who": "李白",
+"voice": "libai59",
+"text": "可不是。我给人留了条子的。……留了吧？",
+"say": "",
+"style": ""
+},
+{
+"id": "3064af6c0a",
+"node": "ch6_drink",
+"who": "旁白",
+"voice": "narr",
+"text": "坛子让树根抱死了，拔不出来。",
+"say": "",
+"style": ""
+},
+{
+"id": "a6f59ad345",
+"node": "ch6_drink",
+"who": "旁白",
+"voice": "narr",
+"text": "老艄公扔过来两根芦管。敲开泥封，插进去，趴着喝。",
+"say": "",
+"style": ""
+},
+{
+"id": "2b73811b9c",
+"node": "ch6_drink",
+"who": "旁白",
+"voice": "narr",
+"text": "从石阶过来，三十四步。一锄头下去，当的一声。",
+"say": "",
+"style": ""
+},
+{
+"id": "119e7dd5bb",
+"node": "ch6_drink",
+"who": "旁白",
+"voice": "narr",
+"text": "泥封敲开，酒只剩半坛，稠得挂碗。",
+"say": "",
+"style": ""
+},
+{
+"id": "506ad79371",
+"node": "ch6_drink",
+"who": "旁白",
+"voice": "narr",
+"text": "他含了很久，没咽。",
+"say": "",
+"style": ""
+},
+{
+"id": "82cdd3738d",
+"node": "ch6_drink",
+"who": "李白",
+"voice": "libai59",
+"text": "开元的。",
+"say": "",
+"style": ""
+},
+{
+"id": "e5f6867b8c",
+"node": "ch6_drink",
+"who": "我",
+"voice": "narr",
+"text": "你喝得出年份？",
+"say": "",
+"style": ""
+},
+{
+"id": "29d17dab87",
+"node": "ch6_drink",
+"who": "李白",
+"voice": "libai59",
+"text": "那几年雨水匀，米是甜的。后来的米，都有点苦。",
+"say": "",
+"style": ""
+},
+{
+"id": "9641ec8671",
+"node": "ch6_drink",
+"who": "李白",
+"voice": "libai59",
+"text": "开元十三年。春天。",
+"say": "",
+"style": ""
+},
+{
+"id": "171680bd79",
+"node": "ch6_drink",
+"who": "李白",
+"voice": "libai59",
+"text": "你说巧不巧。那年春天，我就从这底下过去。",
+"say": "",
+"style": ""
+},
+{
+"id": "e5412b77fb",
+"node": "ch6_drink",
+"who": "李白",
+"voice": "libai59",
+"text": "……嗯。巧。",
+"say": "",
+"style": ""
+},
+{
+"id": "5e4628afaf",
+"node": "ch6_drink",
+"who": "旁白",
+"voice": "narr",
+"text": "他又喝了一口，没再问。",
+"say": "",
+"style": ""
+},
+{
+"id": "2d58f97b93",
+"node": "ch6_drink",
+"who": "李白",
+"voice": "libai59",
+"text": "谁会存给我？那时候没人认得我。",
+"say": "",
+"style": ""
+},
+{
+"id": "c5a1a8bfdd",
+"node": "ch6_drink",
+"who": "李白",
+"voice": "libai59",
+"text": "那我替他喝了。",
+"say": "",
+"style": ""
+},
+{
+"id": "e4d2ca8629",
+"node": "ch6_drink",
+"who": "李白",
+"voice": "libai59",
+"text": "三十四年都没醒的酒，你叫我少喝点。",
+"say": "",
+"style": ""
+},
+{
+"id": "57b57730bb",
+"node": "ch6_drink",
+"who": "旁白",
+"voice": "narr",
+"text": "剩下的，他浇在地上了。浇得很匀，像给谁分。",
+"say": "",
+"style": ""
+},
+{
+"id": "b6b09508d9",
+"node": "ch6_board",
+"who": "旁白",
+"voice": "narr",
+"text": "下坡的时候，他肩上还带着一片叶子。谁也没告诉他。",
+"say": "",
+"style": ""
+},
+{
+"id": "54ee28a8de",
+"node": "ch6_board",
+"who": "旁白",
+"voice": "narr",
+"text": "云在头顶散得只剩一道红边。李白仰着头，绊了一跤。",
+"say": "",
+"style": ""
+},
+{
+"id": "a5b03fe9f5",
+"node": "ch6_board",
+"who": "老艄公",
+"voice": "boatman",
+"text": "坐中间！",
+"say": "",
+"style": ""
+},
+{
+"id": "a59ce5026a",
+"node": "ch6_board",
+"who": "旁白",
+"voice": "narr",
+"text": "李白的脚停在半空。",
+"say": "",
+"style": ""
+},
+{
+"id": "d0226eb036",
+"node": "ch6_board",
+"who": "李白",
+"voice": "libai59",
+"text": "……这句，我听过。",
+"say": "",
+"style": ""
+},
+{
+"id": "97b482dc6f",
+"node": "ch6_board",
+"who": "心里话",
+"voice": "narr",
+"text": "这回我听着，不像骂人。",
+"say": "",
+"style": ""
+},
+{
+"id": "214923daba",
+"node": "ch6_board",
+"who": "旁白",
+"voice": "narr",
+"text": "一块老姜。",
+"say": "",
+"style": ""
+},
+{
+"id": "d3693417b6",
+"node": "ch6_board",
+"who": "老艄公",
+"voice": "boatman",
+"text": "给他含着。止吐。还有一样好处，含着就说不了话。",
+"say": "",
+"style": ""
+},
+{
+"id": "99dccda5de",
+"node": "ch6_board",
+"who": "心里话",
+"voice": "narr",
+"text": "那坛酒还在半坡上。没人知道，也就没人喝得完。",
+"say": "",
+"style": ""
+},
+{
+"id": "3611ab2e5a",
+"node": "ch6_board",
+"who": "旁白",
+"voice": "narr",
+"text": "老艄公拿旧橹在石头的字上点了一下，船才离岸。他说每回都这样。",
+"say": "",
+"style": ""
+},
+{
+"id": "7bd8ee8f4a",
+"node": "ch6_board",
+"who": "旁白",
+"voice": "narr",
+"text": "船一离岸，码头就没了。不是远了，是没了，叫云收走了。",
+"say": "",
+"style": ""
+},
+{
+"id": "d05dccd28b",
+"node": "ch6_board",
+"who": "李白",
+"voice": "libai59",
+"text": "你说，江陵离这儿多远？",
+"say": "",
+"style": ""
+},
+{
+"id": "958d25ad94",
+"node": "ch6_board",
+"who": "我",
+"voice": "narr",
+"text": "书上说，一千二百里。",
+"say": "",
+"style": ""
+},
+{
+"id": "fa3d6384f2",
+"node": "ch6_board",
+"who": "旁白",
+"voice": "narr",
+"text": "他把姜拿出来，看了我一会儿，又放回去。",
+"say": "",
+"style": ""
+},
+{
+"id": "81f04deefa",
+"node": "ch6_board",
+"who": "李白",
+"voice": "libai59",
+"text": "来的时候，上水。有块石头像头黄牛。有人嘱咐过我，别看它。",
+"say": "",
+"style": ""
+},
+{
+"id": "dafdb43d23",
+"node": "ch6_board",
+"who": "李白",
+"voice": "libai59",
+"text": "我就闭着眼过。三天。闭着眼，更慢。",
+"say": "",
+"style": ""
+},
+{
+"id": "9b785c28be",
+"node": "ch6_board",
+"who": "李白",
+"voice": "libai59",
+"text": "来的时候，上水。有块石头像头黄牛，我看了它三天三夜。",
+"say": "",
+"style": ""
+},
+{
+"id": "bad65fb642",
+"node": "ch6_board",
+"who": "李白",
+"voice": "libai59",
+"text": "早上开船，它在那儿。晚上靠岸，它还在那儿。头发就是那几天白的。",
+"say": "",
+"style": ""
+},
+{
+"id": "a7d1674cce",
+"node": "ch6_board",
+"who": "旁白",
+"voice": "narr",
+"text": "船舱里盘着一条旧纤绳，黑的，叫肩膀磨的。他把绳头递给我。",
+"say": "",
+"style": ""
+},
+{
+"id": "3733d63423",
+"node": "ch6_board",
+"who": "李白",
+"voice": "libai59",
+"text": "你拉一把。不拉，你不知道今天有多快。",
+"say": "",
+"style": ""
+},
+{
+"id": "2899481287",
+"node": "ch6_haul",
+"who": "旁白",
+"voice": "narr",
+"text": "绳子一松，我往前跌了两步。手心里两道红的。",
+"say": "",
+"style": ""
+},
+{
+"id": "dfcb38f4e8",
+"node": "ch6_haul",
+"who": "李白",
+"voice": "libai59",
+"text": "你看见没有？第三天傍晚，它才往后挪了那么一点。",
+"say": "",
+"style": ""
+},
+{
+"id": "b50510775b",
+"node": "ch6_haul",
+"who": "李白",
+"voice": "libai59",
+"text": "我坐在船上，一步没走。拉的是他们，白的是我。",
+"say": "",
+"style": ""
+},
+{
+"id": "f4a7688d9c",
+"node": "ch6_haul",
+"who": "李白",
+"voice": "libai59",
+"text": "“三朝又三暮，不觉鬓成丝。”",
+"say": "",
+"style": ""
+},
+{
+"id": "bcf82b7482",
+"node": "ch6_haul",
+"who": "李白",
+"voice": "libai59",
+"text": "写完了，看看水里，还真是。",
+"say": "",
+"style": ""
+},
+{
+"id": "edf233c5d6",
+"node": "ch6_haul",
+"who": "老艄公",
+"voice": "boatman",
+"text": "抓稳喽！要念经的趁现在！",
+"say": "",
+"style": ""
+},
+{
+"id": "1c3ff506bc",
+"node": "ch6_rapids",
+"who": "老艄公",
+"voice": "boatman",
+"text": "好嘛，三峡的石头，你挨个儿去问了好！船帮都叫你攥出印子了！",
+"say": "",
+"style": ""
+},
+{
+"id": "37e2aa1ea4",
+"node": "ch6_rapids",
+"who": "心里话",
+"voice": "narr",
+"text": "真的有。很小。我把它放了回去。",
+"say": "",
+"style": ""
+},
+{
+"id": "18db55533b",
+"node": "ch6_jar",
+"who": "旁白",
+"voice": "narr",
+"text": "回水湾里漂着个坛子，口朝天，慢慢地转。",
+"say": "",
+"style": ""
+},
+{
+"id": "35bb21aae4",
+"node": "ch6_jar",
+"who": "李白",
+"voice": "libai59",
+"text": "捞它！",
+"say": "",
+"style": ""
+},
+{
+"id": "885621d803",
+"node": "ch6_jar",
+"who": "旁白",
+"voice": "narr",
+"text": "他探出半个身子。我拽着他的腰带。老艄公已经骂不出新的了。",
+"say": "",
+"style": ""
+},
+{
+"id": "7cf4e8dea1",
+"node": "ch6_jar",
+"who": "旁白",
+"voice": "narr",
+"text": "空的。里头有几片竹片，每片一行字，笔迹都不一样。",
+"say": "",
+"style": ""
+},
+{
+"id": "aed22672b0",
+"node": "ch6_jar",
+"who": "李白",
+"voice": "libai59",
+"text": "“酒好。谢了。”",
+"say": "",
+"style": ""
+},
+{
+"id": "439893afa3",
+"node": "ch6_jar",
+"who": "李白",
+"voice": "libai59",
+"text": "“来晚了，没喝着。谢什么。”",
+"say": "",
+"style": ""
+},
+{
+"id": "01cb9a775b",
+"node": "ch6_jar",
+"who": "李白",
+"voice": "libai59",
+"text": "“水大，别下船。家里的。”",
+"say": "",
+"style": ""
+},
+{
+"id": "6ad0ed3d59",
+"node": "ch6_jar",
+"who": "李白",
+"voice": "libai59",
+"text": "“字石底下捡的。字不认得，酒认得。”",
+"say": "",
+"style": ""
+},
+{
+"id": "0af49d88e0",
+"node": "ch6_jar",
+"who": "心里话",
+"voice": "narr",
+"text": "埋在江滩上的那坛。江转着它，走了三十四年，还没走出三峡。",
+"say": "",
+"style": ""
+},
+{
+"id": "ddf16da74d",
+"node": "ch6_jar",
+"who": "旁白",
+"voice": "narr",
+"text": "最后一片是空的。",
+"say": "",
+"style": ""
+},
+{
+"id": "bffb2c6590",
+"node": "ch6_jar",
+"who": "旁白",
+"voice": "narr",
+"text": "他写：“李白到此。空的。”",
+"say": "",
+"style": ""
+},
+{
+"id": "1811a1247f",
+"node": "ch6_jar",
+"who": "李白",
+"voice": "libai59",
+"text": "对。后头还有人呢。",
+"say": "",
+"style": ""
+},
+{
+"id": "6d17af368a",
+"node": "ch6_jar",
+"who": "旁白",
+"voice": "narr",
+"text": "坛子转了个身，接着走它的。",
+"say": "",
+"style": ""
+},
+{
+"id": "ec23d456d3",
+"node": "ch6_upstream",
+"who": "旁白",
+"voice": "narr",
+"text": "有条上水的船，贴着岸，跟我们擦过去。七个人拉着，背弯得快碰着地。",
+"say": "",
+"style": ""
+},
+{
+"id": "2d382cd0b3",
+"node": "ch6_upstream",
+"who": "旁白",
+"voice": "narr",
+"text": "舱口坐着个人，手上有链子。他抬头看我们。",
+"say": "",
+"style": ""
+},
+{
+"id": "8a4c0ca0d6",
+"node": "ch6_upstream",
+"who": "旁白",
+"voice": "narr",
+"text": "李白站起来了。老艄公没有骂他。",
+"say": "",
+"style": ""
+},
+{
+"id": "39394cf511",
+"node": "ch6_upstream",
+"who": "旁白",
+"voice": "narr",
+"text": "两条船错开，也就一眨眼。",
+"say": "",
+"style": ""
+},
+{
+"id": "52aa3cc1d9",
+"node": "ch6_upstream",
+"who": "李白",
+"voice": "libai59",
+"text": "……他到黄牛滩，还有三天。",
+"say": "",
+"style": ""
+},
+{
+"id": "bbf8e6c8da",
+"node": "ch6_wide",
+"who": "旁白",
+"voice": "narr",
+"text": "两岸忽然退开了。江面宽得没有边，水声也没了。",
+"say": "",
+"style": ""
+},
+{
+"id": "a40d2ece78",
+"node": "ch6_wide",
+"who": "旁白",
+"voice": "narr",
+"text": "谁也不说话。耳朵里还在响。",
+"say": "",
+"style": ""
+},
+{
+"id": "06add92b89",
+"node": "ch6_wide",
+"who": "李白",
+"voice": "libai59",
+"text": "刚才那块黄牛石头，你看见没有？",
+"say": "",
+"style": ""
+},
+{
+"id": "d855228129",
+"node": "ch6_wide",
+"who": "我",
+"voice": "narr",
+"text": "没有。太快了。",
+"say": "",
+"style": ""
+},
+{
+"id": "85f56b9642",
+"node": "ch6_wide",
+"who": "旁白",
+"voice": "narr",
+"text": "他把姜从嘴里拿出来，握在手里。",
+"say": "",
+"style": ""
+},
+{
+"id": "19d0dfbcb8",
+"node": "ch6_wide",
+"who": "李白",
+"voice": "libai59",
+"text": "听。",
+"say": "",
+"style": ""
+},
+{
+"id": "96a873cf91",
+"node": "ch6_wide",
+"who": "旁白",
+"voice": "narr",
+"text": "猿还在叫。可是已经在后头了，一声比一声薄。",
+"say": "",
+"style": ""
+},
+{
+"id": "d0c83c4dba",
+"node": "ch6_wide",
+"who": "李白",
+"voice": "libai59",
+"text": "朝辞——",
+"say": "",
+"style": ""
+},
+{
+"id": "334cfa8fe8",
+"node": "ch6_wide",
+"who": "旁白",
+"voice": "narr",
+"text": "他停住了。",
+"say": "",
+"style": ""
+},
+{
+"id": "4fa6abb986",
+"node": "ch6_wide",
+"who": "李白",
+"voice": "libai59",
+"text": "不急。",
+"say": "",
+"style": ""
+},
+{
+"id": "3d5605f34d",
+"node": "ch6_night",
+"who": "旁白",
+"voice": "narr",
+"text": "天黑以后，船靠在一片石滩上。老艄公生了火，去船尾补漏。",
+"say": "",
+"style": ""
+},
+{
+"id": "e2bc93ad02",
+"node": "ch6_night",
+"who": "老艄公",
+"voice": "boatman",
+"text": "江陵？早着呢！顺风也得两天！",
+"say": "",
+"style": ""
+},
+{
+"id": "c0da6707ba",
+"node": "ch6_night",
+"who": "心里话",
+"voice": "narr",
+"text": "按那首诗的说法，这会儿我们该在江陵城里了。",
+"say": "",
+"style": ""
+},
+{
+"id": "f1cff654aa",
+"node": "ch6_night",
+"who": "旁白",
+"voice": "narr",
+"text": "李白咳了两声，拿袖子掩着，掩得太快了。",
+"say": "",
+"style": ""
+},
+{
+"id": "6109aa33aa",
+"node": "ch6_night",
+"who": "旁白",
+"voice": "narr",
+"text": "柴捡得不多。火边只剩两根。",
+"say": "",
+"style": ""
+},
+{
+"id": "07075a4388",
+"node": "ch6_night",
+"who": "心里话",
+"voice": "narr",
+"text": "两根柴，够说两件事。",
+"say": "",
+"style": ""
+},
+{
+"id": "aa763712a3",
+"node": "ch6_boatman_night",
+"who": "老艄公",
+"voice": "boatman",
+"text": "看什么，补船呢。你们那位先生，一天吐了我三舱。",
+"say": "",
+"style": ""
+},
+{
+"id": "2a4e9df999",
+"node": "ch6_boatman_night",
+"who": "我",
+"voice": "narr",
+"text": "到江陵，真要两天？",
+"say": "",
+"style": ""
+},
+{
+"id": "7c7d5095b4",
+"node": "ch6_boatman_night",
+"who": "老艄公",
+"voice": "boatman",
+"text": "他要再吐，三天。",
+"say": "",
+"style": ""
+},
+{
+"id": "4b2f2a116b",
+"node": "ch6_boatman_night",
+"who": "老艄公",
+"voice": "boatman",
+"text": "你那个亮钱，我给孙女留着。她属菊花的。",
+"say": "",
+"style": ""
+},
+{
+"id": "b574825b92",
+"node": "ch6_boatman_night",
+"who": "心里话",
+"voice": "narr",
+"text": "没有这个属相。我没敢问。",
+"say": "",
+"style": ""
+},
+{
+"id": "cded7590a1",
+"node": "ch6_boatman_night",
+"who": "老艄公",
+"voice": "boatman",
+"text": "你那个亮钱，我钉在船头了。夜里它自己会亮。",
+"say": "",
+"style": ""
+},
+{
+"id": "6fb8792f5e",
+"node": "ch6_boatman_night",
+"who": "旁白",
+"voice": "narr",
+"text": "旧橹靠在他膝盖上。他补一会儿船，摸一下橹。",
+"say": "",
+"style": ""
+},
+{
+"id": "eacb46c903",
+"node": "ch6_boatman_joke",
+"who": "老艄公",
+"voice": "boatman",
+"text": "他在那边比划什么呢？",
+"say": "",
+"style": ""
+},
+{
+"id": "b6a2ac39b9",
+"node": "ch6_boatman_joke",
+"who": "我",
+"voice": "narr",
+"text": "写诗。说从白帝到江陵，一日就到了。",
+"say": "",
+"style": ""
+},
+{
+"id": "6cf0450bcf",
+"node": "ch6_boatman_joke",
+"who": "老艄公",
+"voice": "boatman",
+"text": "……算了，叫他写。写快些好。路上那些事，记它作甚。",
+"say": "",
+"style": ""
+},
+{
+"id": "0f25b9114d",
+"node": "ch6_boatman_joke",
+"who": "我",
+"voice": "narr",
+"text": "诗里没写你。",
+"say": "",
+"style": ""
+},
+{
+"id": "f788e82fdf",
+"node": "ch6_fire",
+"who": "旁白",
+"voice": "narr",
+"text": "他等着我开口。像是知道我袖子里有东西。",
+"say": "",
+"style": ""
+},
+{
+"id": "971a321510",
+"node": "ch6_fire",
+"who": "旁白",
+"voice": "narr",
+"text": "他没有说。江替他说了半天。",
+"say": "",
+"style": ""
+},
+{
+"id": "33a9c419a5",
+"node": "ch6_fire",
+"who": "李白",
+"voice": "libai59",
+"text": "你比牢头有耐性。他等到第三句，就要拍桌子。",
+"say": "",
+"style": ""
+},
+{
+"id": "9dd4e03965",
+"node": "ch6_fire",
+"who": "李白",
+"voice": "libai59",
+"text": "在里头我学会一件事。没人说话的时候，听得出谁是在等你。",
+"say": "",
+"style": ""
+},
+{
+"id": "3fcb2eac51",
+"node": "ch6_fire",
+"who": "旁白",
+"voice": "narr",
+"text": "这一回，是江先不说了。",
+"say": "",
+"style": ""
+},
+{
+"id": "15f9e7ca67",
+"node": "ch6_fire",
+"who": "旁白",
+"voice": "narr",
+"text": "两个人看着同一团火。过了很久，他把脚往火边挪了挪。",
+"say": "",
+"style": ""
+},
+{
+"id": "de3886e85d",
+"node": "ch6_log",
+"who": "旁白",
+"voice": "narr",
+"text": "最后一根柴添进去了。",
+"say": "",
+"style": ""
+},
+{
+"id": "35b0d5e7e6",
+"node": "ch6_log",
+"who": "旁白",
+"voice": "narr",
+"text": "烧掉一根。还剩一根。",
+"say": "",
+"style": ""
+},
+{
+"id": "c6b2e70b89",
+"node": "ch6_t_dufu",
+"who": "我",
+"voice": "narr",
+"text": "长安。困在城里，后来走出来了，穿着一双破麻鞋，去了凤翔。",
+"say": "",
+"style": ""
+},
+{
+"id": "18b1486d27",
+"node": "ch6_t_dufu",
+"who": "李白",
+"voice": "libai59",
+"text": "他托你说什么？",
+"say": "",
+"style": ""
+},
+{
+"id": "97838c530a",
+"node": "ch6_t_dufu",
+"who": "我",
+"voice": "narr",
+"text": "他说，石门那天你没有回头，他知道的。",
+"say": "",
+"style": ""
+},
+{
+"id": "171f0eb53e",
+"node": "ch6_t_dufu",
+"who": "我",
+"voice": "narr",
+"text": "他说，你背挺得那么直，一看就是忍着。",
+"say": "",
+"style": ""
+},
+{
+"id": "513d3c83e5",
+"node": "ch6_t_dufu",
+"who": "旁白",
+"voice": "narr",
+"text": "江水响了好一会儿。李白的背慢慢弯下去一点。",
+"say": "",
+"style": ""
+},
+{
+"id": "666d510451",
+"node": "ch6_t_dufu",
+"who": "李白",
+"voice": "libai59",
+"text": "……他那个人。",
+"say": "",
+"style": ""
+},
+{
+"id": "9dd1ec9589",
+"node": "ch6_t_dufu",
+"who": "我",
+"voice": "narr",
+"text": "多出来的那天，他听你的，没有记。所以他天天想一遍，怕忘了。",
+"say": "",
+"style": ""
+},
+{
+"id": "baa47cd5b6",
+"node": "ch6_t_dufu",
+"who": "我",
+"voice": "narr",
+"text": "还有张纸。他说，哪天你不热闹了，再给你看。",
+"say": "",
+"style": ""
+},
+{
+"id": "b5b2aa9051",
+"node": "ch6_t_dufu",
+"who": "旁白",
+"voice": "narr",
+"text": "那张纸在嵩山的草里滚过，叫我折了十四年。他凑近火，一个字一个字地看。",
+"say": "",
+"style": ""
+},
+{
+"id": "2ab4519f89",
+"node": "ch6_t_dufu",
+"who": "李白",
+"voice": "libai59",
+"text": "“痛饮狂歌空度日，飞扬跋扈为谁雄。”",
+"say": "",
+"style": ""
+},
+{
+"id": "85975be112",
+"node": "ch6_t_dufu",
+"who": "李白",
+"voice": "libai59",
+"text": "他骂我呢。",
+"say": "",
+"style": ""
+},
+{
+"id": "95aa37eb86",
+"node": "ch6_t_dufu",
+"who": "我",
+"voice": "narr",
+"text": "他不敢给你看。",
+"say": "",
+"style": ""
+},
+{
+"id": "6baac6d7bb",
+"node": "ch6_t_dufu",
+"who": "李白",
+"voice": "libai59",
+"text": "……为谁雄。这个人，那会儿就看出来了，也不说一声。",
+"say": "",
+"style": ""
+},
+{
+"id": "aed389ba58",
+"node": "ch6_t_dufu",
+"who": "旁白",
+"voice": "narr",
+"text": "他把纸折好，没有还给我。",
+"say": "",
+"style": ""
+},
+{
+"id": "b180f5d393",
+"node": "ch6_t_dufu",
+"who": "我",
+"voice": "narr",
+"text": "他还写过，“何时一樽酒，重与细论文”。",
+"say": "",
+"style": ""
+},
+{
+"id": "bc8900e7c1",
+"node": "ch6_t_dufu",
+"who": "李白",
+"voice": "libai59",
+"text": "明年吧。我那会儿是这么说的，明年又不是见不着。",
+"say": "",
+"style": ""
+},
+{
+"id": "616d70b218",
+"node": "ch6_t_dufu",
+"who": "心里话",
+"voice": "narr",
+"text": "我知道他们没有再见。我把手伸到火上去烤，好让它有点事做。",
+"say": "",
+"style": ""
+},
+{
+"id": "b3ff1f37ab",
+"node": "ch6_t_dufu",
+"who": "李白",
+"voice": "libai59",
+"text": "那就好。苦归苦，别停。",
+"say": "",
+"style": ""
+},
+{
+"id": "c880ab5f3b",
+"node": "ch6_t_dufu",
+"who": "李白",
+"voice": "libai59",
+"text": "停下来，苦就真是苦了。",
+"say": "",
+"style": ""
+},
+{
+"id": "32c78d28d0",
+"node": "ch6_t_girl",
+"who": "我",
+"voice": "narr",
+"text": "你有些诗，抄好了收在长安。整整一箱。",
+"say": "",
+"style": ""
+},
+{
+"id": "c7194c2f36",
+"node": "ch6_t_girl",
+"who": "我",
+"voice": "narr",
+"text": "我烧了。",
+"say": "",
+"style": ""
+},
+{
+"id": "94103877c3",
+"node": "ch6_t_girl",
+"who": "我",
+"voice": "narr",
+"text": "倒春寒。地窖里有十三个孩子，没有炭。",
+"say": "",
+"style": ""
+},
+{
+"id": "8d542e8315",
+"node": "ch6_t_girl",
+"who": "旁白",
+"voice": "narr",
+"text": "他看着我。江水在黑地里响。",
+"say": "",
+"style": ""
+},
+{
+"id": "9e6bdebcbc",
+"node": "ch6_t_girl",
+"who": "李白",
+"voice": "libai59",
+"text": "暖不暖？",
+"say": "",
+"style": ""
+},
+{
+"id": "18eee03a43",
+"node": "ch6_t_girl",
+"who": "我",
+"voice": "narr",
+"text": "……暖。",
+"say": "",
+"style": ""
+},
+{
+"id": "0a99c55fee",
+"node": "ch6_t_girl",
+"who": "我",
+"voice": "narr",
+"text": "烧之前，一张一张念给他们听了。骑驴撞县官轿子那首，他们都笑了。",
+"say": "",
+"style": ""
+},
+{
+"id": "47ff039675",
+"node": "ch6_t_girl",
+"who": "我",
+"voice": "narr",
+"text": "我想背下来的。一首也没背全。",
+"say": "",
+"style": ""
+},
+{
+"id": "42d1092b05",
+"node": "ch6_t_girl",
+"who": "李白",
+"voice": "libai59",
+"text": "背它做什么。我再写就是了。",
+"say": "",
+"style": ""
+},
+{
+"id": "bc5ba65ebd",
+"node": "ch6_t_girl",
+"who": "我",
+"voice": "narr",
+"text": "抄诗的姑娘自己放进去的。她抄了好些年。",
+"say": "",
+"style": ""
+},
+{
+"id": "8808214670",
+"node": "ch6_t_girl",
+"who": "李白",
+"voice": "libai59",
+"text": "你见着她，替我赔个不是。叫她白费了笔墨。",
+"say": "",
+"style": ""
+},
+{
+"id": "6c633afa64",
+"node": "ch6_t_girl",
+"who": "我",
+"voice": "narr",
+"text": "长安有个姑娘替你守着，跟别人的一起，六口箱子。最冷那夜也没有动。",
+"say": "",
+"style": ""
+},
+{
+"id": "4ec2f9d0b6",
+"node": "ch6_t_girl",
+"who": "我",
+"voice": "narr",
+"text": "就是那年上元夜，卖灯的小孩。",
+"say": "",
+"style": ""
+},
+{
+"id": "38aa9e6a95",
+"node": "ch6_t_girl",
+"who": "李白",
+"voice": "libai59",
+"text": "那就放心了。她手里的东西，丢不了。",
+"say": "",
+"style": ""
+},
+{
+"id": "47b4d0c561",
+"node": "ch6_t_yong",
+"who": "李白",
+"voice": "libai59",
+"text": "他派人上庐山，请了我三回。三回！",
+"say": "",
+"style": ""
+},
+{
+"id": "b0e401393b",
+"node": "ch6_t_yong",
+"who": "李白",
+"voice": "libai59",
+"text": "我想，总算有件事，非我不可了。",
+"say": "",
+"style": ""
+},
+{
+"id": "1bab0e868d",
+"node": "ch6_t_yong",
+"who": "我",
+"voice": "narr",
+"text": "后悔吗？",
+"say": "",
+"style": ""
+},
+{
+"id": "073d96481a",
+"node": "ch6_t_yong",
+"who": "李白",
+"voice": "libai59",
+"text": "坐牢的时候后悔。出来又忘了。",
+"say": "",
+"style": ""
+},
+{
+"id": "85d9e3b214",
+"node": "ch6_verse",
+"who": "李白",
+"voice": "libai59",
+"text": "江上我起了个头，“朝辞”，你听见了吧。",
+"say": "",
+"style": ""
+},
+{
+"id": "ae086ad148",
+"node": "ch6_verse",
+"who": "李白",
+"voice": "libai59",
+"text": "别告诉我底下。我看见你嘴动了。",
+"say": "",
+"style": ""
+},
+{
+"id": "825f14d3b6",
+"node": "ch6_verse",
+"who": "我",
+"voice": "narr",
+"text": "……没有。",
+"say": "",
+"style": ""
+},
+{
+"id": "e103391d4b",
+"node": "ch6_verse",
+"who": "旁白",
+"voice": "narr",
+"text": "他把我那四句又念了一遍，念得比我写的好。",
+"say": "",
+"style": ""
+},
+{
+"id": "a85f0e78ed",
+"node": "ch6_verse",
+"who": "李白",
+"voice": "libai59",
+"text": "行。你的归你，我的归我。江不收两份钱。",
+"say": "",
+"style": ""
+},
+{
+"id": "2a6b48f0af",
+"node": "ch6_verse",
+"who": "李白",
+"voice": "libai59",
+"text": "写不出来？对了。今天太快，手跟不上。",
+"say": "",
+"style": ""
+},
+{
+"id": "5e63023401",
+"node": "ch6_poem",
+"who": "旁白",
+"voice": "narr",
+"text": "他站起来，走到水边。",
+"say": "",
+"style": ""
+},
+{
+"id": "718b959ff0",
+"node": "ch6_poem",
+"who": "李白",
+"voice": "libai59",
+"text": "朝辞白帝——",
+"say": "",
+"style": ""
+},
+{
+"id": "9f0f66b6a2",
+"node": "ch6_poem",
+"who": "我",
+"voice": "narr",
+"text": "一日还？",
+"say": "",
+"style": ""
+},
+{
+"id": "d3dfe1efe4",
+"node": "ch6_poem",
+"who": "李白",
+"voice": "libai59",
+"text": "嗯。",
+"say": "",
+"style": ""
+},
+{
+"id": "43bd98cb44",
+"node": "ch6_poem",
+"who": "我",
+"voice": "narr",
+"text": "老丈说还得两天。",
+"say": "",
+"style": ""
+},
+{
+"id": "ba0744fc47",
+"node": "ch6_poem",
+"who": "李白",
+"voice": "libai59",
+"text": "来的时候，每一里我都认得。回去，一里也不想认得了。",
+"say": "",
+"style": ""
+},
+{
+"id": "93cf00169e",
+"node": "ch6_poem",
+"who": "旁白",
+"voice": "narr",
+"text": "沙滩上有他拿树枝划的二十八个字。水上来，先拿走了“轻舟”。",
+"say": "",
+"style": ""
+},
+{
+"id": "c65f577e28",
+"node": "ch6_poem",
+"who": "旁白",
+"voice": "narr",
+"text": "船尾还在叮叮当当。他坐回火边，没有要睡的意思。",
+"say": "",
+"style": ""
+},
+{
+"id": "1e847278ec",
+"node": "ch6_echo",
+"who": "旁白",
+"voice": "narr",
+"text": "火只剩一点红。",
+"say": "",
+"style": ""
+},
+{
+"id": "09120eec47",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "有件事，我没跟人说过。",
+"say": "",
+"style": ""
+},
+{
+"id": "637cca9178",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "二十五岁那年，出蜀，也从那个码头过。雾大，什么都看不见。",
+"say": "",
+"style": ""
+},
+{
+"id": "4c1b2ca1c1",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "我就喊了一嗓子：前头是什么地方？",
+"say": "",
+"style": ""
+},
+{
+"id": "3c2820d741",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "有个人应我：江陵，一千二百里。",
+"say": "",
+"style": ""
+},
+{
+"id": "c9a2126978",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "我后来到哪儿都想问他，还有多少里。再没有人告诉过我。",
+"say": "",
+"style": ""
+},
+{
+"id": "260ca01dc8",
+"node": "ch6_echo",
+"who": "我",
+"voice": "narr",
+"text": "他不心疼。",
+"say": "",
+"style": ""
+},
+{
+"id": "3a141b17ad",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "有个人应我：是你会回来的地方。",
+"say": "",
+"style": ""
+},
+{
+"id": "73f56f14d3",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "我气了好几年。我才出门，他说我会回来。",
+"say": "",
+"style": ""
+},
+{
+"id": "e381263ccc",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "后来在牢里，我把这句话想起来了。",
+"say": "",
+"style": ""
+},
+{
+"id": "b821488ba4",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "我想，他说会回来。那就是说，还出得去。",
+"say": "",
+"style": ""
+},
+{
+"id": "7224ef9538",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "有个人应我：水急，坐中间。",
+"say": "",
+"style": ""
+},
+{
+"id": "c35e6dd390",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "我偏坐船头。坐了三十四年船头。",
+"say": "",
+"style": ""
+},
+{
+"id": "1245cf71b7",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "今天头一回坐中间。原来中间，两边都看得见。",
+"say": "",
+"style": ""
+},
+{
+"id": "9f837a8c49",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "有个人应我：天下。就两个字。",
+"say": "",
+"style": ""
+},
+{
+"id": "0b3686f61b",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "我就信了，去了。逢人问我去哪儿，我都这么说。",
+"say": "",
+"style": ""
+},
+{
+"id": "14198d3975",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "有个人喊我：李白。",
+"say": "",
+"style": ""
+},
+{
+"id": "656059043b",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "那时候，天底下还没有人认得我。",
+"say": "",
+"style": ""
+},
+{
+"id": "50671d8052",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "我后来不想写了，就想想那一声。总不能叫他喊错了人。",
+"say": "",
+"style": ""
+},
+{
+"id": "abadfbd206",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "有个人应我：前头有块石头像黄牛，下回上水，别看它。",
+"say": "",
+"style": ""
+},
+{
+"id": "b53d73f365",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "我笑了一路。谁还上水啊。",
+"say": "",
+"style": ""
+},
+{
+"id": "daca473948",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "去年冬天，差人押着我，过黄牛滩。我想起来了。",
+"say": "",
+"style": ""
+},
+{
+"id": "51a18794e5",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "没有人应我。",
+"say": "",
+"style": ""
+},
+{
+"id": "9f7c1639fc",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "可我听见他喘气了。",
+"say": "",
+"style": ""
+},
+{
+"id": "7c7778ca32",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "有个人在那儿，不肯告诉我。我想，那准是不好说。",
+"say": "",
+"style": ""
+},
+{
+"id": "0d830b365f",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "后来每回遇上难处，我就想：哦，这就是他不肯说的那个。",
+"say": "",
+"style": ""
+},
+{
+"id": "934703ba1f",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "这么一想，就好像有人陪着。",
+"say": "",
+"style": ""
+},
+{
+"id": "aaca1631a5",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "三十四年了，我一直想，那是谁。",
+"say": "",
+"style": ""
+},
+{
+"id": "7de7858d4c",
+"node": "ch6_echo",
+"who": "旁白",
+"voice": "narr",
+"text": "他拉过我的手，翻过来，就着火光看。",
+"say": "",
+"style": ""
+},
+{
+"id": "8a794cdddb",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "早上那根桩子上的手印，比我的小一圈。",
+"say": "",
+"style": ""
+},
+{
+"id": "78c42f55e1",
+"node": "ch6_echo",
+"who": "旁白",
+"voice": "narr",
+"text": "他把自己的手按上来，又拿开。",
+"say": "",
+"style": ""
+},
+{
+"id": "b999dab6ac",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "跟你的，一般大。",
+"say": "",
+"style": ""
+},
+{
+"id": "fa33fb0f3e",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "石头上那个字，也缺胳膊。",
+"say": "",
+"style": ""
+},
+{
+"id": "9329edd8bd",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "开元十三年的酒，也只有你知道在哪儿。",
+"say": "",
+"style": ""
+},
+{
+"id": "15a5e7ab59",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "……我就知道。",
+"say": "",
+"style": ""
+},
+{
+"id": "9d5c3e38aa",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "不对。我不知道。我是盼着它是。",
+"say": "",
+"style": ""
+},
+{
+"id": "234b8dfd30",
+"node": "ch6_echo",
+"who": "旁白",
+"voice": "narr",
+"text": "我说这话的时候，看的是自己的手。",
+"say": "",
+"style": ""
+},
+{
+"id": "032a9f40ed",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "不做什么。就想告诉他一声，我过来了。",
+"say": "",
+"style": ""
+},
+{
+"id": "5fe06fe069",
+"node": "ch6_echo",
+"who": "我",
+"voice": "narr",
+"text": "……他听见了。",
+"say": "",
+"style": ""
+},
+{
+"id": "60e948db5d",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "庐山底下，你爬上来，先喘了半天。我就觉得耳熟。",
+"say": "",
+"style": ""
+},
+{
+"id": "f02a0d0c8d",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "庐山底下你一开口，我就觉得耳熟。",
+"say": "",
+"style": ""
+},
+{
+"id": "98519e4eb6",
+"node": "ch6_echo",
+"who": "李白",
+"voice": "libai59",
+"text": "没敢问。怕你说不是。",
+"say": "",
+"style": ""
+},
+{
+"id": "0c6269c992",
+"node": "ch6_lastask",
+"who": "李白",
+"voice": "libai59",
+"text": "那个“等”，你是等谁？",
+"say": "",
+"style": ""
+},
+{
+"id": "a279026b48",
+"node": "ch6_lastask",
+"who": "李白",
+"voice": "libai59",
+"text": "……等着了。",
+"say": "",
+"style": ""
+},
+{
+"id": "d8626a24ec",
+"node": "ch6_lastask",
+"who": "李白",
+"voice": "libai59",
+"text": "你叫我归。你自己呢？归哪儿？",
+"say": "",
+"style": ""
+},
+{
+"id": "9c639c3401",
+"node": "ch6_lastask",
+"who": "李白",
+"voice": "libai59",
+"text": "有人等你？",
+"say": "",
+"style": ""
+},
+{
+"id": "273e180961",
+"node": "ch6_lastask",
+"who": "我",
+"voice": "narr",
+"text": "有只猫。",
+"say": "",
+"style": ""
+},
+{
+"id": "20987e7550",
+"node": "ch6_lastask",
+"who": "旁白",
+"voice": "narr",
+"text": "墨团抬了抬头。",
+"say": "",
+"style": ""
+},
+{
+"id": "7663df7ddc",
+"node": "ch6_lastask",
+"who": "李白",
+"voice": "libai59",
+"text": "那就先不归。来日方长。",
+"say": "",
+"style": ""
+},
+{
+"id": "983ea9723e",
+"node": "ch6_lastask",
+"who": "心里话",
+"voice": "narr",
+"text": "他说这四个字的时候，咳了一声。",
+"say": "",
+"style": ""
+},
+{
+"id": "c213c21a68",
+"node": "ch6_lastask",
+"who": "李白",
+"voice": "libai59",
+"text": "你刻个“轻”。你一个人走这么远，轻不轻？",
+"say": "",
+"style": ""
+},
+{
+"id": "229a477f2f",
+"node": "ch6_lastask",
+"who": "李白",
+"voice": "libai59",
+"text": "那你还刻。",
+"say": "",
+"style": ""
+},
+{
+"id": "8c3bafe6de",
+"node": "ch6_lastask",
+"who": "我",
+"voice": "narr",
+"text": "刻给你的。",
+"say": "",
+"style": ""
+},
+{
+"id": "9998deaf43",
+"node": "ch6_lastask",
+"who": "李白",
+"voice": "libai59",
+"text": "不许习惯。这个我有经验。",
+"say": "",
+"style": ""
+},
+{
+"id": "423af239cc",
+"node": "ch6_days",
+"who": "旁白",
+"voice": "narr",
+"text": "他又咳了两声。这回没来得及掩。",
+"say": "",
+"style": ""
+},
+{
+"id": "aa140881e3",
+"node": "ch6_days",
+"who": "我",
+"voice": "narr",
+"text": "多久了？",
+"say": "",
+"style": ""
+},
+{
+"id": "f83921a6ed",
+"node": "ch6_days",
+"who": "李白",
+"voice": "libai59",
+"text": "姜呛的。",
+"say": "",
+"style": ""
+},
+{
+"id": "1d9ef96b1b",
+"node": "ch6_days",
+"who": "心里话",
+"voice": "narr",
+"text": "那块姜，天没黑他就偷偷扔进江里了。我看见的。",
+"say": "",
+"style": ""
+},
+{
+"id": "e3b0fe7110",
+"node": "ch6_days",
+"who": "李白",
+"voice": "libai59",
+"text": "你看人的时候，有时候像在算日子。别算。",
+"say": "",
+"style": ""
+},
+{
+"id": "985f5d4d8b",
+"node": "ch6_days",
+"who": "李白",
+"voice": "libai59",
+"text": "洞庭。宣城。敬亭山还没看够。",
+"say": "",
+"style": ""
+},
+{
+"id": "682a32a0cd",
+"node": "ch6_days",
+"who": "旁白",
+"voice": "narr",
+"text": "是在长安换的旧袍子，补过两回。他摸了摸料子。",
+"say": "",
+"style": ""
+},
+{
+"id": "32a95955c7",
+"node": "ch6_days",
+"who": "李白",
+"voice": "libai59",
+"text": "不如你头一件。那件轻得像没有。",
+"say": "",
+"style": ""
+},
+{
+"id": "f233c69c06",
+"node": "ch6_days",
+"who": "旁白",
+"voice": "narr",
+"text": "火低下去了。墨团在他脚边盘成一团。",
+"say": "",
+"style": ""
+},
+{
+"id": "333cbbc6a1",
+"node": "ch6_days",
+"who": "心里话",
+"voice": "narr",
+"text": "该走了。纸边已经从江面上漫过来了。",
+"say": "",
+"style": ""
+},
+{
+"id": "b6ef4e72c7",
+"node": "ch6_days",
+"who": "旁白",
+"voice": "narr",
+"text": "袖子里那句子美的话，还在袖子里。",
+"say": "",
+"style": ""
+},
+{
+"id": "89adedfda7",
+"node": "ch6_last",
+"who": "我",
+"voice": "narr",
+"text": "太白，我走了。",
+"say": "",
+"style": ""
+},
+{
+"id": "9e2abdc5ee",
+"node": "ch6_last",
+"who": "旁白",
+"voice": "narr",
+"text": "他没睁眼，举起一只手晃了晃。",
+"say": "",
+"style": ""
+},
+{
+"id": "e0f15586ef",
+"node": "ch6_last",
+"who": "李白",
+"voice": "libai59",
+"text": "……你也没有更早的了。",
+"say": "",
+"style": ""
+},
+{
+"id": "a25cd81ba1",
+"node": "ch6_last",
+"who": "旁白",
+"voice": "narr",
+"text": "没有柴了。两个人就着江上那点亮，又坐了一会儿。",
+"say": "",
+"style": ""
+},
+{
+"id": "a34df699b7",
+"node": "ch6_last",
+"who": "旁白",
+"voice": "narr",
+"text": "我站起来的时候，他说了句梦话。听着像在问路。",
+"say": "",
+"style": ""
+}
+]
+}

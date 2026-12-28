@@ -1,7 +1,7 @@
 // 长卷的声音：分层配乐随“揭”与玩法淡入淡出；声景按站的地方、年代、雾、时辰混。清单 assets/audio/v2/manifest.json。
 import { json } from '../asset.js';
 let MAN; const man = () => MAN ||= json('audio/v2/manifest.json').then((m) => Object.fromEntries((m?.items || []).map((x) => [x.id, x]))).catch(() => ({}));
-const ALIAS = { haul: 'sfx_breath', swish: 'sfx_rock_scrape', peel_tick: 'sfx_paper_unfold', oar: 'sfx_oar', dig: 'sfx_dig', splash: 'sfx_splash', hit_wood: 'sfx_creak', step_stone: 'sfx_step_pebble', paper: 'sfx_paper_unfold' };
+const ALIAS = { hit_wood: 'sfx_creak', step_stone: 'sfx_step_pebble', paper: 'sfx_paper_unfold', door: 'sfx_creak', gate: 'sfx_creak_gate', knock_wood: 'sfx_knock', cut: 'sfx_chop', brush: 'sfx_brush_write', write: 'sfx_brush_write', cicada: 'sfx_cicada', cricket: 'sfx_cricket', crowd: 'sfx_crowd_lantern', kettle: 'sfx_kettle', rooster: 'sfx_rooster', knock: 'sfx_knock', thunder: 'sfx_thunder', crow: 'sfx_crow', chop: 'sfx_chop', clink: 'sfx_clink', chives: 'sfx_cut_chives' };
 export class ScrollSound {
   constructor(g) { this.g = g; this.au = g.audio; this.L = new Map(); this.on = true; this.tm = 0; this.m = {}; man().then((m) => this.m = m); this.mode = null; this.gain = {}; }
   /** 随机变体的一声；没有登记的退回 V1 */
