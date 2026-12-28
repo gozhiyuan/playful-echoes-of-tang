@@ -5,8 +5,8 @@ const HT = 900, INK = '#2b2622', PALE = 'rgba(43,38,34,.36)', RED = '#a8322a';
 const pic = async (p) => { try { return await createImageBitmap(await (await grab(`art/${p}.webp`)).blob()); } catch { return null; } };
 const SIDE = '，。、；：！？', TURN = '—…（）《》“”「」〈〉-';
 /** 竖排：标点靠右上，横划的转过来。返回占了几列 */
-function cols(text, max) { const out = []; for (const para of text.split('\n')) { let c = []; for (const ch of [...para]) { if (c.length >= max && !SIDE.includes(ch) && !'”」》）'.includes(ch)) { out.push(c); c = []; } c.push(ch); } if (c.length) out.push(c); } return out; }
-function column(x, chars, cx, y, z, gap = 1.12) { for (const ch of chars) { if (SIDE.includes(ch)) x.fillText(ch, cx + z * .55, y - z * .52); else if (TURN.includes(ch)) { x.save(); x.translate(cx, y); x.rotate(Math.PI / 2); x.fillText(ch, 0, 0); x.restore(); } else x.fillText(ch, cx, y); y += z * (SIDE.includes(ch) ? .62 : gap); } return y; }
+export function cols(text, max) { const out = []; for (const para of text.split('\n')) { let c = []; for (const ch of [...para]) { if (c.length >= max && !SIDE.includes(ch) && !'”」》）'.includes(ch)) { out.push(c); c = []; } c.push(ch); } if (c.length) out.push(c); } return out; }
+export function column(x, chars, cx, y, z, gap = 1.12) { for (const ch of chars) { if (SIDE.includes(ch)) x.fillText(ch, cx + z * .55, y - z * .52); else if (TURN.includes(ch)) { x.save(); x.translate(cx, y); x.rotate(Math.PI / 2); x.fillText(ch, 0, 0); x.restore(); } else x.fillText(ch, cx, y); y += z * (SIDE.includes(ch) ? .62 : gap); } return y; }
 export async function drawJuan(g, ch, s) {
   const has = (e) => g.has(e), D = g.world.def, R = g.book.roads || {}, f = s.flags, era = D.eras[0]; await Promise.all(['44px "EOT Kai"', '90px "EOT Brush"'].map((k) => document.fonts.load(k, ch.title + '贾兄太白').catch(() => { })));
   const land = D.panels.filter((p) => p.x[1] <= (ch.juan?.to ?? 1e9)), ims = await Promise.all(land.map((p) => pic(p.art[era])));
@@ -27,7 +27,7 @@ export async function drawJuan(g, ch, s) {
   for (const y of [0, HT - 46]) { x.fillStyle = '#4d5f58'; x.fillRect(0, y, W, 46); x.fillStyle = 'rgba(224,206,158,.35)'; for (let i = 0; i < W; i += 46) { x.beginPath(); x.arc(i + 23, y + 23, 9, 0, 7); x.fill(); } } x.fillStyle = '#b89b5e'; x.fillRect(0, 46, W, 3); x.fillRect(0, HT - 49, W, 3);
   x.textAlign = 'center'; x.textBaseline = 'middle'; let X = W - 60; for (const b of blocks) { x.save(); b.draw(x, X); x.restore(); X -= b.w; } for (const im of [...ims, ...pi]) im?.close?.(); return c;
 }
-function stamp(x, name, cx, y) { const L = [...name].slice(0, 4), z = 30, H = L.length * z + 14; x.save(); x.fillStyle = RED; x.fillRect(cx - 24, y, 48, H); x.fillStyle = '#f4ead4'; x.font = '28px "EOT Brush"'; L.forEach((c, i) => x.fillText(c, cx, y + 22 + i * z)); x.restore(); }
+export function stamp(x, name, cx, y) { const L = [...name].slice(0, 4), z = 30, H = L.length * z + 14; x.save(); x.fillStyle = RED; x.fillRect(cx - 24, y, 48, H); x.fillStyle = '#f4ead4'; x.font = '28px "EOT Brush"'; L.forEach((c, i) => x.fillText(c, cx, y + 22 + i * z)); x.restore(); }
 export async function juanwei(ui, g, ch, s) {
   const c = await ui.loading(drawJuan(g, ch, s)); s.keeps ||= {}; s.keeps[ch.id] = 1; const url = await new Promise((r) => c.toBlob((b) => r(URL.createObjectURL(b)), 'image/webp', .9)); await new Promise((done) => {
     const im = h('img', { src: url, alt: `${ch.title}：这一章的手卷`, draggable: 'false' }), v = h('div.juan-v', { tabindex: '0' }, im), end = async () => { removeEventListener('keydown', key, true); await leave(el, 700); URL.revokeObjectURL(url); done(); };

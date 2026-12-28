@@ -37,11 +37,12 @@ export async function chapterCard(ui, { no = '', title = '', sub = '', battery, 
 
 const endStats = (ui, s) => { const B = ui.book_, n = Object.keys(B.cards || {}).length, m = s.playtime / 60 | 0, best = Object.entries(s.bond || {}).filter(([, v]) => v >= 40).sort((a, b) => b[1] - a[1]).map(([k]) => B.cast?.[k]?.name).filter(Boolean); return [['同行', (m >= 60 ? CN(m / 60 | 0) + '时' : '') + CN(m % 60) + '分'], ['意象', `${CN(s.images || 0)} · 共${CN(n)}`], s.poems ? ['席间得诗', CN(s.poems) + '首'] : null, best.length ? ['知己', best.join('、')] : null, s.cats ? ['摸过墨团', CN(s.cats) + '次'] : null].filter(Boolean).map(([label, value]) => ({ label, value })); };
 
+const againLine = (ui) => { const n = Object.values(ui.book_.roads || {}).length, m = new Set(ui.game?.meta?.roads || []).size; return n && m < n ? `你走过${CN(m)}条路。还有人在别的路上等` : '有些话，这回知道该怎么说了'; };
 export function endingPage(ui, { id, title = '', text = '', stats } = {}) {
   return new Promise(res => {
     const paras = (Array.isArray(text) ? text : String(text).split(/\n+/)).filter(Boolean), st = stats && typeof stats.playtime === 'number' ? endStats(ui, stats) : Array.isArray(stats) ? stats.map(s => Array.isArray(s) ? { label: s[0], value: s[1] } : s) : Object.entries(stats || {}).map(([label, value]) => ({ label, value })); let done = false;
     const go = async v => { if (done) return; done = true; if (v === 'sequel') { ui.wantSequel = true; v = 'novel'; } pop(); await leave(el, 700); res(v); }; const it = (k, t, s) => btn('tm', [h('i.st'), h('b', { text: t }), h('small', { text: s })], () => go(k));
-    const menu = h('nav.t-menu', { 'aria-label': '结局' }, it('novel', '读你的书', '这一路，都记下来了'), it('sequel', '续写下一回', '故事还能往下走'), it('studio', '剪成电影', '你这一路，拍成一部片子'), it('title', '合卷', '回到标题'));
+    const menu = h('nav.t-menu', { 'aria-label': '结局' }, it('novel', '重温我的大唐', '这一路，都写成了书'), it('keep', '带走我的故事', '电影、小说、诗、他们的信'), it('again', '再入长安', againLine(ui)), it('title', '合卷', '回到标题'));
     const el = h('div.endpg', { role: 'dialog', 'aria-label': '结局：' + title }, h('i.ch-paper'), h('div.en-l', null, h('h1', null, [...title].map((t, i) => h('b', { text: t, style: { '--i': i } }))), seal('终卷')), h('div.en-r.eot-scroll', null, h('div.en-x', null, paras.map((p, i) => h('p', { text: p, style: { '--i': i } }))), st.length ? h('dl', null, st.map(s => h('div', null, h('dt', { text: s.label }), h('dd', { text: s.value })))) : null, menu));
     const pop = ui.open('ending', menuKeys(() => [...menu.querySelectorAll('button')])); ui.layer.append(el); trapFocus(el); enter(el);
   });
