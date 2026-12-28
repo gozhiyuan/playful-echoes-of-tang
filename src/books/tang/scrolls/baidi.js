@@ -19,7 +19,7 @@ export default {
   shots: { 'start wide': [62, 4.7, 9.2, .8], 'river wide': [88, 4.6, 9, .8], 'gate_sky wide': [60, 5.6, 7, .8], 'tree wide': [41, 4.6, 8.8, 1] },
   // 随条件变的景物
   props: [
-    { id: 'boat_here', art: 'baidi/p_boat759', x: 8.4, z: -.95, dy: -.75, h: 2.7, era: 759, if: '!flag.c6_boarded', fade: 3 }, { id: 'boat_hull', art: 'baidi/p_boat725', x: 7.2, z: -.95, dy: -.75, h: 2.5, era: 725 },
+    { id: 'boat_here', art: 'baidi/p_boat759', x: 8.4, z: -.95, dy: -.75, h: 2.7, era: 759, if: '!flag.c6_boarded', fade: 3 },
     { id: 'post7', art: 'baidi/p_post_old', at: 'post', h: 1.35, era: 759 }, { id: 'post2', art: 'baidi/p_post_new', at: 'post', h: 1.35, era: 725 },
     { id: 'hand2', art: 'baidi/p_hand', at: 'post', dy: .78, h: .2, z: 0, era: 725, if: 'flag.c6_free' }, { id: 'hand7', art: 'baidi/p_hand_gold', at: 'post', dy: .78, h: .2, z: 0, era: 759, if: 'flag.c6_free' }, { id: 'rice', art: 'baidi/p_rice', at: 'post', dx: .45, z: .3, h: .3, era: 759, if: 'flag.c6_god' },
     { id: 'sap_t', art: 'baidi/p_sapling', at: 'tree', h: .5, sway: 1.6, era: 725, if: T }, { id: 'sap_p', art: 'baidi/p_sapling', at: 'pier', h: .5, sway: 1.6, era: 725, if: TP }, { id: 'big', art: 'baidi/p_bigtree', x: 40.6, z: -.8, dy: -.25, h: 7.9, sway: .12, era: 759, if: T, fade: .5 }, { id: 'jarroot', art: 'baidi/p_jar', x: 41.9, z: -.3, h: .5, era: 759, if: `${T} && ${W('tree')}` }, { id: 'stump', art: 'baidi/p_stump', at: 'pier', z: -.4, h: .85, era: 759, if: TP, fade: .7 },
