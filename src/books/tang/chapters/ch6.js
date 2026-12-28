@@ -97,7 +97,7 @@ export default {
     { id: 'n_pier', at: 'pier', r: 1.6, era: 759, label: '码头', node: 'ch6_n_pier', if: 'flag.c6_free && ' + F },
     { id: 'n_post', at: 'post', r: 1.6, era: 759, label: '木桩上的手印', node: 'ch6_n_post', if: 'flag.c6_free && ' + F },
     { id: 'n_beach', at: 'beach', r: 3, era: 759, label: '朽船', node: 'ch6_n_beach', if: F },
-    { id: 'n_water', at: 'night_w', r: 1.8, era: 759, label: '水边', node: 'ch6_shui', if: 'flag.c6_night && !flag.c6_shui && !flag.c6_fire && !flag.c6_poem_done && !flag.c6_parting' },
+    { id: 'n_water', at: 'night_w', r: 1.8, era: 759, label: '水边', node: 'ch6_shui', if: 'flag.c6_night && !flag.c6_shui && !flag.c6_log3 && !flag.c6_poem_done && !flag.c6_parting' },
     // 725
     { id: 'y_gate', at: 'gate', r: 3, era: 725, label: '空城', node: 'ch6_y_gate' },
     { id: 'y_tree', at: 'tree', r: 2.6, era: 725, label: '空地', node: 'ch6_y_tree' },
@@ -148,6 +148,19 @@ export default {
       { who: 'libai', when: 'dusk3', t: '……动了。它往后退了一点。' },
       { who: 'libai', when: 'dusk3', t: '也可能是我往前老了一点。' },
     ],
+    // 他记的今天。{} 里的字留在纸上，连起来是二十八个；其余的扔下水。say 是扔的时候他说的
+    overboard: [
+      { t: '今{朝}一碗姜汤，{辞}不掉。', say: '辣的。扔！' },
+      { t: '{白}胡子老丈，骂完天，骂皇{帝}。' },
+      { t: '吐了三回，{彩}的。看{云}才好，仰在舱{间}。', say: '这句写得最细，可惜了。' },
+      { t: '{千}恩万谢。这{里}到{江}{陵}，还得两天。' },
+      { t: '那块黄牛石，看了{一}{日}又一日，它{还}在。', say: '这个最沉。……你听，咚的一声。' },
+      { t: '七个拉纤的，{两}条腿在水里，背贴着{岸}。' },
+      { t: '上水的人戴着链子。{猿}在叫，他没出{声}。', say: '这个……轻些放。' },
+      { t: '过滩时我{啼}了一会儿。{不}响。没忍{住}。', say: '谁写的？我没写过。扔了。' },
+      { t: '赦书越折越{轻}。搁在{舟}里，{已}经要断了。' },
+      { t: '{过}了今天，{万}一有人追来呢。{重}得像{山}。', say: '……扔远些。' },
+    ],
     rapids: [
       { who: 'libai', when: 'huangniu', t: '黄牛呢？……过了？过了！' },
       { who: 'boatman', when: 'huangniu', t: '过了八百里了！你坐下！' },
@@ -191,10 +204,10 @@ export default {
       c6_jingmen: { title: '渡荆门送别', author: '李白', year: '开元十二、十三年（724、725），出蜀时', en_title: 'Crossing Beyond Jingmen, a Farewell',
         lines: ['渡远荆门外', '来从楚国游', '山随平野尽', '江入大荒流', '月下飞天镜', '云生结海楼', '仍怜故乡水', '万里送行舟'],
         en: ['I have crossed far, out beyond Jingmen,', 'to travel in the land of Chu.', 'The mountains end where the level plain begins;', 'the river runs on into the great waste.', 'The moon comes down, a mirror flown from the sky;', 'the clouds pile up, towers over a sea.', 'Still I love these waters of my home:', 'ten thousand li they see my boat along.'],
-        fact: '荆门山在今湖北宜都，出了三峡，山到这里为止。“仍怜”《全唐诗》作“仍连”。题目叫“送别”，送他的是水。', lie: '水送了他一万里。他一回也没有回去看过它。' },
+        fact: '荆门山在今湖北宜都，出了三峡，山到这里为止。“仍怜”《全唐诗》作“仍连”。题目叫“送别”，送他的是水。', lie: '水送了他一万里。三十四年后的一个晚上，有人舀了一碗还给他。' },
     },
     codex: {
-      c6_jingmen: { title: '他没有回去过', type: '疑', text: '李白在蜀中长大，二十四五岁出蜀，此后的诗文里看不出他回去过。长流夜郎的路要逆水上三峡，乾元二年春遇赦，通行的说法是在白帝城一带。那是他出蜀以后，离家最近的一次。这一夜的话是本作虚构。', src: '李白《渡荆门送别》《早发白帝城》；系年据通行说法' },
+      c6_jingmen: { title: '他没有回去过', type: '疑', text: '李白在蜀中长大，二十四五岁出蜀，此后的诗文里看不出他回去过。长流夜郎的路要逆水上三峡，乾元二年春遇赦，通行的说法是在白帝城一带。从白帝到他长大的昌隆，还有上千里水路。妻子宗氏那时在豫章，在东边，《南流夜郎寄内》说“南来不得豫章书”。往东，也是回家。这一夜的话是本作虚构。', src: '李白《渡荆门送别》《早发白帝城》《南流夜郎寄内》；系年据通行说法' },
       c6_zhe: { title: '流罪以下', type: '疑', text: '乾元二年春，因旱下制，死罪减为流放，流罪以下放免。“天下见禁囚徒”几句，今人讲李白遇赦时常引，说出自《唐大诏令集》。他在哪里接到这张纸，有白帝城、巫山等说法。念赦书的情景是本作演绎。', src: '《新唐书·肃宗纪》；《唐大诏令集》（据年谱转引）' },
       c6_banu: { title: '巴女词', type: '疑', text: '“巴水急如箭，巴船去若飞。十月三千里，郎行几岁归。”收在李白集中，像民歌。有人认为是早年出蜀时在江上写的，没有定论。茶棚娘子先念，是本作演绎。', src: '李白《巴女词》' },
       c6_emei: { title: '峨眉山月歌', type: '史', text: '“峨眉山月半轮秋，影入平羌江水流。夜发清溪向三峡，思君不见下渝州。”一般认为是李白初离蜀地时所作。二十八个字里有五个地名，像一个人急着把路走完。', src: '李白《峨眉山月歌》；系年据通行说法' },

@@ -64,7 +64,7 @@ export default {
     },
     cast: {
       weiba: { name: '卫八', model: 'weiba', portrait: 'weiba', alive: '生卒不详', bio: '杜甫的老朋友，姓卫，排行第八，没有做官。叫什么名字，后人猜过几个，都没有凭据。史书上没有他。他请杜甫吃过一顿饭，有韭菜，有掺了黄米的饭。' },
-      w8_v1: { name: '女人的声音', portrait: null, codex: false }, w8_v2: { name: '男人的声音', portrait: null, codex: false }, w8_v3: { name: '杜甫的声音', portrait: null, codex: false },
+      w8_v4: { name: '帘子那头', portrait: null, codex: false }, w8_v1: { name: '女人的声音', portrait: null, codex: false }, w8_v2: { name: '男人的声音', portrait: null, codex: false }, w8_v3: { name: '杜甫的声音', portrait: null, codex: false },
       weiba_y: { name: '少年卫八', model: 'weiba_young', portrait: 'weiba_young', codex: false },
       dufu_y: { name: '年轻的杜甫', model: 'dufu', portrait: 'dufu', codex: false },
       dalang: { name: '大郎', model: 'w8_dalang', portrait: 'w8_dalang', alive: '虚构', fict: true, codex: false, bio: '虚构。诗里只说“儿女忽成行”。' },
