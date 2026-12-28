@@ -33,4 +33,13 @@ export default {
   words: ['等', '归', '轻'].map((t) => ({ text: t, at: 'rock', dx: .15, z: -.5, dy: .75, h: .62, if: C(t) })),
   items: { phone: { art: 'item/phone', h: .2 }, coin: { art: 'item/coin', h: .14 }, ginger: { art: 'item/ginger', h: .16 }, draft: { art: 'item/draft', h: .34 }, stick: { art: 'item/stick', h: .5 }, tissue: { art: 'item/tissue', h: .22 }, oar_broken: { art: 'item/oar_broken', h: 1.7 }, oar_old: { art: 'item/oar_old', h: 2.1 }, palm_wet: { art: 'baidi/p_hand', h: .2 }, wjug: { art: 'baidi/p_jar', h: .5 }, iou_clean: { art: 'item/iou_clean', h: .4 }, boat_up: { art: 'run/boat_up', h: 3.4 } },
   cg: { c6_layers: { focus: [.5, .55] }, c6_pardon: { focus: [.55, .4] }, c6_tree: { focus: [.5, .5] }, c6_song: { focus: [.5, .5] }, c6_third: { focus: [.5, .5], how: 'pull' }, c6_fog: { focus: [.4, .4] }, c6_fogpass: { focus: [.6, .4] }, c6_wide: { focus: [.5, .55], how: 'pull' }, c6_palm: { focus: [.5, .5] } },
+  // 声音：那时/此时随“揭”互淡；拉纤、行船各有一套分轨
+  sound({ w, x, k, panel: p, fog, mode: M, quiet }) {
+    if (M?.id === 'haul') return { amb: { haul: .8, river_near: .5, wind_gorge: .5 }, mus: ['nishui', { base: .9, drum: .55, rope: M.pull || 0, qin: M.day > 0 ? .75 : 0, xiao: M.day > 1 ? .7 : 0 }] };
+    if (M?.id === 'drift') return { amb: { rapids_near: .25 + .55 * M.sp, river_mid: .5, gibbon: M.p > .25 && M.p < .8 ? .85 : 0, boat: .35 }, mus: ['shunshui', { qin: 1, zheng: 1, ruan: 1, pad: 1, drum: 1 - .85 * M.grip, lead: 1 - .8 * M.grip, solo: 1 }, true] };
+    const then = w.era === 759 ? k : 1 - k, A = {};
+    if (p === 'pier' || p === 'rock') Object.assign(A, { river_near: 1, river_mid: .6, birds: then > .5 ? 1 : .6, rapids_far: .5 }); else if (p === 'hill') Object.assign(A, { pines: .9, birds: .8, river_mid: .35 }); else if (p === 'gate') Object.assign(A, { wind_cloth: .8, wind_gorge: .8, river_mid: .3 }); else if (p === 'river') Object.assign(A, { boat: 1, oar: .8, river_mid: .7 }); else if (p === 'night') Object.assign(A, { night: 1, fire: Math.max(.15, 1 - Math.abs(x - 110.5) / 8), river_near: .6, boat: .2 });
+    if (fog > .02) { for (const i in A) A[i] *= 1 - fog * .72; A.fog = fog; } const q = Math.min(1, Math.max(0, then));
+    return { amb: A, mus: quiet ? null : ['qing', { base: 1, now: Math.cos(q * Math.PI / 2) * (1 - fog) * (p === 'night' ? .4 : 1), then: Math.sin(q * Math.PI / 2) * (1 - fog) }] };
+  },
 };

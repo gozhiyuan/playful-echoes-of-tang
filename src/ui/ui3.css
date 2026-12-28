@@ -57,3 +57,4 @@
 .juan-v{overflow-x:auto;overflow-y:hidden;height:min(72vh,900px);cursor:grab;scrollbar-width:none;touch-action:pan-x;box-shadow:0 18px 60px #0009;clip-path:inset(0 0 0 100%);transition:clip-path 1.8s cubic-bezier(.3,.7,.2,1)}.juan.in .juan-v{clip-path:inset(0)}.juan-v:active{cursor:grabbing}.juan-v img{height:100%;width:auto;max-width:none;display:block;user-select:none}
 .juan-f{display:flex;align-items:center;justify-content:center;gap:22px;color:#d9ccae}.juan-f small{opacity:.6}.juan-f .eot-plain{color:#e8dcc0}
 .eot-ui:has(.juan) :is(.toast,.toasts,.tips){display:none}
+.eot-ui:has(.juan) .tip{display:none}
