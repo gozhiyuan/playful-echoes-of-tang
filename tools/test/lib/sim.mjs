@@ -31,18 +31,18 @@ export async function makeSim(book) {
       return Object.setPrototypeOf(Object.assign({}, { R: rng(seed), o }), Sim.prototype).init();
     }
     init() { const o = this.o; this.book = book; this.settings = { way: o.way || 'poet' }; this.meta = { images: [], cines: [], endings: [], codex: [], runs: o.again ? 1 : 0, knows: [...(o.knows || [])], roads: [] }; this.state = o.state ? structuredClone(o.state) : newState(); this.state.player = { name: '贾淳', body: this.R() < .5 ? 'f' : 'm' }; this.ui = noop; this.audio = noop; this.bus = noop; this.trail = []; this.hitSet = new Set(); this.goalBias = o.bias ?? .15 + this.R() * .75; this.curious = o.curious ?? this.R() < .4; this.times = new Map(); /* 四成的人爱翻：先看没看过的，再管目标 */
-      this.runner = new Runner({ say: async () => { this.lines++; }, choose: async (l) => this.pick(l), cmd: (c, a, r) => this.cmd(c, a, r), get: (k) => this.get(k), enter: (n) => { this.node = n; } }); this.lines = 0; return this; }
+      this.runner = new Runner({ say: async (x) => { this.lines++; this.lastLine = x; }, choose: async (l) => this.pick(l), cmd: (c, a, r) => this.cmd(c, a, r), get: (k) => this.get(k), enter: (n) => { this.node = n; } }); this.lines = 0; return this; }
     emit() { } save() { } saveMeta() { } markMeta(k, id) { (this.meta[k] ||= []).includes(id) || this.meta[k].push(id); }
-    pick(l) { const ok = l.map((c, i) => c.locked ? -1 : i).filter((i) => i >= 0); if (!ok.length) throw new Error('选项全锁着：' + this.node); return ok[Math.floor(this.R() * ok.length)]; }
+    pick(l) { const ok = l.map((c, i) => c.locked ? -1 : i).filter((i) => i >= 0); if (!ok.length) throw new Error('选项全锁着：' + this.node); const k = ok[Math.floor(this.R() * ok.length)]; this.state.log.push({ t: 'choice', prompt: this.lastLine?.text, text: this.interp(l[k].text), node: this.node }); return k; }
     hit(k) { const c = COV.get(this.state.chapter + '|' + k); if (!c) return; c.n++; if (!this.hitSet.has(c)) { this.hitSet.add(c); c.runs++; } }
     async cmd(c, a, rest) {
       const s = this.state, w = this.world; if (c === '__hit') return this.hit(a[0]); if (LOGIC.has(c)) { const r = SC.cmds[c] ? await SC.cmds[c](this, a.filter((x) => x !== '&'), rest) : await super.cmd(c, a, rest); return r; }
       switch (c) {
-        case 'chapter': this.next = this.book.detour(s.chapter, a[0]); return 'halt'; case 'ending': this.end = a[0]; return 'halt'; case 'leave': this.next = '_left'; return 'halt';
+        case 'chapter': this.next = this.book.detour(s.chapter, a[0]); return 'halt'; case 'ending': this.end = a[0]; s.log.push({ t: 'ending', id: a[0] }); return 'halt'; case 'leave': this.next = '_left'; return 'halt';
         case 'era': w.era = +a[0]; return; case 'hide': w.hidden.add(a[0]); return; case 'show': w.hidden.delete(a[0]); return;
         case 'mode': { const L = results(book, a[0], this.chapter.story); this.result = L[Math.floor(this.R() * L.length)]; SIDE[a[0]]?.(s, this); return; }
-        case 'duel': this.result = this.R() < .6 ? 'win' : 'lose'; return; case 'cine': if (!s.cines.includes(a[0])) s.cines.push(a[0]); return;
-        case 'compose': if (this.R() < .85) { s.flags['verse_' + a[0]] = ['一', '二', '三', '四']; s.flags['verse_' + a[0] + '_t'] = '题'; s.myPoems.push({ ch: s.chapter, v2: 1 }); this.result = 'win'; } else this.result = 'skip'; return;
+        case 'duel': this.result = this.R() < .6 ? 'win' : 'lose'; return; case 'cine': if (!s.cines.includes(a[0])) s.cines.push(a[0]); s.log.push({ t: 'cine', id: a[0] }); return;
+        case 'compose': if (this.R() < .85) { s.flags['verse_' + a[0]] = ['一', '二', '三', '四']; s.flags['verse_' + a[0] + '_t'] = '题'; s.myPoems.push({ ch: s.chapter, v2: 1 }); s.log.push({ t: 'verse', title: '题', lines: ['一', '二', '三', '四'], ch: s.chapter }); this.result = 'win'; } else this.result = 'skip'; return;
         case 'ask': return this.ask(a[0]); case 'fill': s.flags[a[0]] = s.images[Math.floor(this.R() * s.images.length)] || 'gudeng'; s.env.fills[a[0]] = s.flags[a[0]]; return; case 'nameentry': return;
       }
     }
@@ -59,7 +59,7 @@ export async function makeSim(book) {
     async peel() { const w = this.world, E = w.eras; w.era = E[(E.indexOf(w.era) + 1) % E.length]; this.trail.push('揭' + w.era); const n = this.chapter.onEra?.find?.((x) => (x.era == null || x.era === w.era) && this.has(x.if)); if (n) await this.runner.run(n.node); }
     /** 走一章，返回 {next|end|stuck} */
     async chapterRun(id, max = 500) {
-      const s = this.state, ch = this.chapter = this.chapterDef(id), D = scr[ch.scroll], eras = ch.eras || D?.eras || [0]; this.world = { v2: !!ch.scroll, scroll: false, eras, era: eras[0], hidden: new Set(), def: D || {}, api: null, actors: new Map() }; s.chapter = id; delete s.hour; s.flags._peel = false; this.next = this.end = null; if (ch.hours) s.hour = ch.hours + (this.settings.way === 'wander' ? 2 : 0); this.runner.nodes = NODES.get(id); this._x0 = this.trail.length; this.lines = 0;
+      const s = this.state, ch = this.chapter = this.chapterDef(id), D = scr[ch.scroll], eras = ch.eras || D?.eras || [0]; this.world = { v2: !!ch.scroll, scroll: false, eras, era: eras[0], hidden: new Set(), def: D || {}, api: null, actors: new Map() }; s.chapter = id; s.log.push({ t: 'chapter', id, no: ch.no, title: ch.title, sub: ch.sub }); delete s.hour; s.flags._peel = false; this.next = this.end = null; if (ch.hours) s.hour = ch.hours + (this.settings.way === 'wander' ? 2 : 0); this.runner.nodes = NODES.get(id); this._x0 = this.trail.length; this.lines = 0;
       for (const [k, c] of COV) if (c.ch === id) c.seen++; await this.runner.run(ch.start); s.flags['_st_' + id] = true; const auto = new Set(); let idle = 0, steps = 0, sig = '';
       while (!this.next && !this.end) {
         if (++steps > max) return { stuck: 1, ...this.where(steps) }; const w = this.world, C = this.spots(), g = this.goalOf(), peel = !!s.flags._peel && w.eras.length > 1;

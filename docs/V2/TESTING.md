@@ -45,11 +45,13 @@ BASE=http://localhost:5203 npm run test:play    用已经开着的开发服务�
 
 看哪些地方写在 `tools/test/views.json`，加一行就多看一处。拼图 `out/look/sheet.jpg`，和上次比变得多的在 `out/look/diff.jpg`；`-- --save` 把这次存成“上次”。`out/` 不进仓库，“上次”只在你自己这里。
 
+`-- --self` 是查检查：故意给它一张黑的、一块粉的、一个被挡住的主角、一个推出屏幕的按钮，每一样都得抓到。`npm run test:play -- --self` 同理：堵住出口、抛一个错。
+
 “主角在不在”是真比出来的：藏起主角再拍一张，两张一样就是没看见他。
 
 ## 上限
 
-包的大小、每处的绘制调用、三角形、贴图数，全写在 `tools/test/budget.json`。某一章要放宽：`look.chapters.ch2 = { "tris": 1600 }`。
+包的大小、每处的绘制调用、三角形、贴图数，全写在 `tools/test/budget.json`。看图那一步超了只提醒，不算错（`STRICT=1` 才算）；比上次多出四分之一也会提一句。某一章要放宽：`look.chapters.ch2 = { "tris": 1600 }`。
 
 ## 云上自动跑
 

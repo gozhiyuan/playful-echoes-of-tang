@@ -5,8 +5,8 @@ import { spawn } from 'node:child_process'; import fs from 'node:fs'; import pat
 const ids = (await import('node:fs')).readdirSync(path.join(ROOT, 'src/books/tang/chapters')).filter((f) => /_v2\.story$|^ch\db\.story$|^ch6\.story$/.test(f)).map((f) => f.slice(0, -6));
 const JOBS = [
   ['剧情走法（模拟）', ['--test', 'tools/test/unit/walk.test.mjs']], ['作诗', ['--test', 'tools/test/unit/compose.test.mjs']], ['内容与文字', ['--test', 'tools/test/unit/content.test.mjs']], ['素材引用', ['--test', 'tools/test/unit/assets.test.mjs']],
-  ['存档', ['--test', 'tools/test/unit/save.test.mjs']], ['剧本语法', ['--test', 'tools/test/unit/story.test.mjs']], ['平台与分包', ['--test', 'tools/test/unit/platform.test.mjs']],
-  ...fs.readdirSync(path.join(ROOT, 'tools/test/unit')).filter((f) => f.endsWith('.test.mjs') && !/^(walk|compose|content|assets|save|story|platform)\./.test(f)).map((f) => [f.replace('.test.mjs', ''), ['--test', 'tools/test/unit/' + f]]),
+  ['小说与影片', ['--test', 'tools/test/unit/novel.test.mjs']], ['存档', ['--test', 'tools/test/unit/save.test.mjs']], ['剧本语法', ['--test', 'tools/test/unit/story.test.mjs']], ['平台与分包', ['--test', 'tools/test/unit/platform.test.mjs']],
+  ...fs.readdirSync(path.join(ROOT, 'tools/test/unit')).filter((f) => f.endsWith('.test.mjs') && !/^(walk|compose|content|assets|save|story|platform|novel)\./.test(f)).map((f) => [f.replace('.test.mjs', ''), ['--test', 'tools/test/unit/' + f]]),
   ['V2 剧本检查', ['tools/v2_story_check.mjs', ...ids]], ['主线静态检查', ['tools/lint_story.mjs']], ['外传检查', ['tools/check_pack.mjs']],
 ];
 const want = process.argv.slice(2), L = JOBS.filter(([n]) => !want.length || want.some((w) => n.includes(w))), t0 = Date.now(), out = []; fs.rmSync(path.join(ROOT, 'out/test/提醒'), { recursive: true, force: true }); if (!L.length) { console.error('没有这样的检查。有：' + JOBS.map((j) => j[0]).join('、')); process.exit(2); }
