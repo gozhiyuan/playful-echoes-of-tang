@@ -5,7 +5,7 @@ import { evalExpr } from './expr.js';
 import { stars, fmtScore, pagesAt, sideState, tally, chOfCodex, lineOfCodex } from './quest.js';
 
 const NOVEL = import.meta.glob('../novel/index.js');
-const TABS = [['images', '意象'], ['poems', '诗卷'], ['people', '知己'], ['codex', '典故'], ['mine', '吾诗'], ['novel', '小说'], ['quests', '行迹'], ['settings', '设置']];
+const TABS = [['images', '意象'], ['poems', '诗卷'], ['people', '知己'], ['codex', '典故'], ['mine', '吾诗'], ['novel', '小说'], ['quests', '行迹'], ['roads', '岔路'], ['settings', '设置']];
 const S_ = { 史: ['#a8321f', '史有其事'], 演: ['#2f5f80', '本作演绎'], 疑: ['#a06a12', '史有争议'] };
 const chName = (B, id) => B.chapters?.find(c => c.id === id || c.id === 'ch' + id);
 const bondWord = v => v >= 80 ? '生死之交' : v >= 60 ? '知己' : v >= 40 ? '故人' : v >= 20 ? '相熟' : v > 0 ? '初识' : '未识';
@@ -94,6 +94,16 @@ export class Book {
       h('div.q-two', null, h('div.q-list', null, h('h3', null, '这一章', h('small', { text: ` ${CN(past.length)} / ${CN(G.length)}` })), past.map(g => h('p.gq.ok', null, seal('成', { cls: 'tiny' }), h('span', { text: g.text }))), G[gi] && h('p.gq.now', null, h('i'), h('span', { text: G[gi].text })), left ? h('p.gq.un', null, h('i'), h('span', { text: `往后还有${CN(left)}件，走到了才知道` })) : null, T?.sides.some(q => !q.on) ? h('p.gq.un', null, h('i'), h('span', { text: `这附近还有${CN(T.sides.filter(q => !q.on).length)}桩闲事没有碰上` })) : null),
         h('div.q-side', null, h('h3', null, '闲笔', sides.length ? h('small', { text: ` ${CN(sides.filter(q => q.ok).length)} / ${CN(sides.length)}` }) : null), sides.length ? sides.map(sq) : h('p.gq.un', null, h('i'), h('span', { text: '跟人多说两句，就会有事找上来' })), trials.length ? [h('h3', null, '关卡', h('small', { text: ' 可从舆图重闯' })), trials.map(([q, r]) => h('p.tl', null, h('span', { text: q.title }), stars(r.stars, 'sm'), h('small', { text: fmtScore(q, r.best) })))] : null)),
       h('div.q-stat', null, [['同行', CN(t / 3600 | 0) + '时' + CN((t / 60 | 0) % 60) + '分'], ['意象', CN((s.images || []).length)], ['诗', CN((s.poems || []).length)], ['典故', CN((s.codex || []).length)], pg.n ? ['残页', `${CN(pg.n)} / ${CN(pg.all)}`] : null, s.cats ? ['遇墨团', CN(s.cats) + '次'] : null].filter(Boolean).map(([a, b]) => h('span', null, h('em', { text: a }), h('b', { text: b }))), btn('eot-plain', '展开舆图', async () => { await this.close(); ui.map(); }))));
+  }
+
+  // ------------------------------------------------ 岔路：走过的、上回走过的、还没走的
+  roads(P) {
+    const G = this.ui.game, B = this.B, R = Object.entries(B.roads || {}), cur = new Set(this.S.roads || []), all = new Set(G.meta.roads || []), sn = G.snaps(), again = (G.meta.runs || 0) + (G.meta.turns || 0) > 0, done = R.filter(([id]) => all.has(id)).length, pv = G.prevSave(), can = !this.S._x && !G.runner.busy;
+    const ask = (b, t, y, go) => { const n = h('div.rd-ask', null, h('span', { text: t }), btn('eot-ink', y, async () => { await this.close(); go(); }), btn('eot-plain', '不了', () => { n.replaceWith(b); })); b.replaceWith(n); n.querySelector('button').focus(); };
+    const chs = (B.chapters || []).map((c) => [c, R.filter(([, r]) => r.ch === c.id)]).filter(([c, L]) => L.length && ((G.meta.chs || []).includes(c.id) || c.id === this.S.chapter));
+    P.append(h('header', null, h('h2', { text: '岔路' }), h('p', { text: done ? `走过 ${CN(done)} 条，不止这些` : '还没有走出岔路来' })), chs.length ? h('div.rds.eot-scroll', null, chs.map(([c, L]) => { const hid = L.filter(([id, r]) => !all.has(id) && (r.hidden || (r.again && !again))).length, back = sn[c.id] && can && c.id !== 'ch0' ? btn('eot-plain', '从这一章开头，另走一条', () => ask(back, '眼下这一卷会先收好，随时换得回来。', '走', () => G.rewind(c.id)), { class: 'eot-plain rd-b' }) : null;
+      return h('section.rd', null, h('h3', null, c.title, h('small', { text: c.no || '' })), L.filter(([id, r]) => all.has(id) || !(r.hidden || (r.again && !again))).map(([id, r]) => h('p' + (cur.has(id) ? '.on' : all.has(id) ? '.was' : '.un'), null, h('i'), h('span', { text: all.has(id) ? r.text : r.hint }), !cur.has(id) && all.has(id) ? h('em', { text: '另一回' }) : null)), hid ? h('p.un.hid', null, h('i'), h('span', { text: `还有${CN(hid)}条，连影子也没有。` })) : null, back); })) : this.empty('还没有走出岔路来', '有些事只能选一样。没选的那样，会在这里留个影子'));
+    if (pv && can) { const b = btn('eot-plain', `换回先前那一卷（${chName(B, pv.chapter)?.title || ''}）`, () => ask(b, '眼下这一卷也会收好。', '换', () => G.swapBack()), { class: 'eot-plain rd-b' }); P.querySelector('header').append(b); }
   }
 
   // ------------------------------------------------ 设置
