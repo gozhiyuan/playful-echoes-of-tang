@@ -1,0 +1,5 @@
+fq_zj_f face face zhangji_normal,zhangji_laugh,zhangji_sad --cols 3
+fq_by_f face face fq_boy_normal,fq_boy_laugh,fq_boy_sad --cols 3
+fq_ms_f face face fq_master_normal,fq_master_laugh,fq_master_sad --cols 3
+x_fq_boat cg cg/x_fq_boat
+x_fq_bell cg cg/x_fq_bell
