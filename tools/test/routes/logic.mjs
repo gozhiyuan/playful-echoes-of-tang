@@ -19,3 +19,5 @@ export function account(X, R) {
   const rank = (id) => (main.has(id) ? 0 : 1e3) + chain(R.W, id).length; for (const L of by.values()) L.sort((a, b) => rank(a) - rank(b));
   return X.I.entries.map((e) => { const M = e.marks.map((m) => ({ m, segs: by.get(m) || [] })); return { e, M, ok: M.every((x) => x.segs.length), some: M.some((x) => x.segs.length), seg: M.find((x) => x.segs.length)?.segs[0] }; });
 }
+
+export const saveLedger = (L) => { const lines = (o) => '{' + Object.entries(o || {}).map(([k, v]) => '\n' + JSON.stringify(k) + ':' + JSON.stringify(v)).join(',') + '\n}'; fs.writeFileSync(path.join(DIR, 'played.json'), `{"segs":${lines(L.segs)},"entries":${lines(L.entries)},"books":${lines(L.books)}}\n`); };

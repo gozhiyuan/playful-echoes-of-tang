@@ -30,9 +30,9 @@ export function writeRoutes({ X, R, A, P, K, F, L, commit, chapterHash, walkHash
 
 ## 八条整本书
 
-| 走法 | 章 | 意象 | 情分（李 杜 王 小满） | 对账 | 真走 | 小说与影片 |
-|---|---|---|---|---|---|---|
-${P.map((p) => { const C = chain(R.W, p.id), r = R.out.get(p.id), n = C.filter((c) => segs[c]?.ok).length; return `| ${p.id} | ${C.length} | ${r.state.images.length} | ${['libai', 'dufu', 'wangwei', 'xiaoman'].map((k) => r.state.bond[k]).join(' ')} | 过 → ${I.B.endings[r.end].title} | ${n === C.length ? '过' : n ? `走了 ${n}/${C.length} 段` : '没走过'} | ${p.bad.length ? '写错 ' + p.bad.length + ' 处' : `对得上（${p.paras} 段，${p.beats} 句旁白）`} |`; }).join('\n')}
+| 走法 | 章 | 意象 | 情分（李 杜 王 小满） | 对账 | 真走 | 小说与影片（清单） | 小说与影片（真走出来的存档） |
+|---|---|---|---|---|---|---|---|
+${P.map((p) => { const C = chain(R.W, p.id), r = R.out.get(p.id), n = C.filter((c) => segs[c]?.ok).length; return `| ${p.id} | ${C.length} | ${r.state.images.length} | ${['libai', 'dufu', 'wangwei', 'xiaoman'].map((k) => r.state.bond[k]).join(' ')} | 过 → ${I.B.endings[r.end].title} | ${n === C.length ? '过' : n ? `走了 ${n}/${C.length} 段` : '没走过'} | ${p.bad.length ? '写错 ' + p.bad.length + ' 处' : `对得上（${p.paras} 段，${p.beats} 句旁白）`} | ${((b) => !b ? '没对过' : b.bad.length ? '写错 ' + b.bad.length + ' 处' : `对得上（${b.paras} 段，${b.beats} 句，${b.commit}${b.drift ? `；路上有 ${b.drift} 处跟清单不一样` : ''}）`)(L.books?.[p.id])} |`; }).join('\n')}
 
 ${Object.keys(K).length ? `## 到不了的，和为什么\n\n${Object.entries(K).map(([k, v]) => `- \`${esc(k)}\`：${v}`).join('\n')}\n\n` : ''}${Object.keys(luck).length ? `## 世界里有没有线索\n\n| 条目 | 线索 | 判断 |\n|---|---|---|\n${Object.entries(luck).map(([k, [c, j]]) => `| ${k} | ${esc(c)} | ${j} |`).join('\n')}\n` : ''}
 ${T('四个结局', by('ending'))}
