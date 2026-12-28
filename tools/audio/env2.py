@@ -387,8 +387,8 @@ def irs():
 # 各处的底噪配方（id: 音量）。层与层长短互质，叠起来几分钟内不重样；两处之间 1.2 秒等功率过渡
 MIX=dict(beach=dict(amb_river_near=.6,amb_river_mid=.6,amb_rapids_far=.4,amb_wind_gorge=.25,amb_birds=.35),pier=dict(amb_river_near=.45,amb_river_mid=.6,amb_boat=.4,amb_rapids_far=.35,amb_birds=.25),rock=dict(amb_river_near=.75,amb_river_mid=.6,amb_rapids_far=.4),
  steps=dict(amb_river_near=.15,amb_river_mid=.45,amb_wind_gorge=.4,amb_pines=.25,amb_birds=.4),tree=dict(amb_pines=.6,amb_wind_gorge=.25,amb_river_mid=.3,amb_birds=.45),tree_none=dict(amb_wind_gorge=.5,amb_river_mid=.3,amb_birds=.3),tea=dict(amb_fire=.35,amb_wind_cloth=.25,amb_river_mid=.3,amb_birds=.3),
- gate=dict(amb_wind_gorge=.6,amb_wind_cloth=.5,amb_river_mid=.2,amb_rapids_far=.25,amb_birds=.2),fog=dict(amb_fog=.8),haul=dict(amb_haul=.75,amb_river_near=.4,amb_river_mid=.6,amb_rapids_near=.25,amb_wind_gorge=.3),
- boat_calm=dict(amb_boat=.6,amb_oar=.6,amb_river_mid=.5,amb_gibbon=.4),boat_rapids=dict(amb_rapids_near=.85,amb_river_mid=.6,amb_boat=.4,amb_gibbon=.55),night=dict(amb_boat=.55,amb_river_mid=.4,amb_night=.45,amb_fire=.0))
+ gate=dict(amb_wind_gorge=.6,amb_wind_cloth=.5,amb_river_mid=.2,amb_rapids_far=.25,amb_birds=.2),fog=dict(amb_fog=1.),haul=dict(amb_haul=.75,amb_river_near=.4,amb_river_mid=.6,amb_rapids_near=.25,amb_wind_gorge=.3),
+ boat_calm=dict(amb_boat=.6,amb_oar=.6,amb_river_mid=.5,amb_gibbon=.4),boat_rapids=dict(amb_rapids_near=.85,amb_river_mid=.6,amb_boat=.4,amb_gibbon=.55),night=dict(amb_boat=.55,amb_river_mid=.4,amb_night=.7))
 def engine_block(L):
     """与 public/assets/audio/manifest.json 同形的三块，可直接 Object.assign 进 audio.man；files 有多条时随机取一条"""
     f=lambda x:dict(file=x['file'],loopStart=x['loopStart'],loopEnd=x['loopEnd'],vol=x['vol']);return dict(sfx={x['id']:dict(file=x['files'][0],files=x['files'],vol=x['vol']) for x in L if 'files' in x},amb={x['id']:f(x) for x in L if x['id'].startswith('amb_')},ir={x['id']:x['file'] for x in L if x.get('ir')},stems={x['id']:{k:v for k,v in x.items() if k in('stems','loop','loopStart','loopEnd','sections','loops','vol','dur')} for x in L if 'stems' in x})

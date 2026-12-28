@@ -21,8 +21,9 @@ def emb(x16):
 def pitch(x,sr,lo=55,hi=520):
     import librosa
     y=librosa.resample(x.astype(np.float32),orig_sr=sr,target_sr=16000);f,v,_=librosa.pyin(y,fmin=lo,fmax=hi,sr=16000,frame_length=1024,hop_length=160);f=np.where(v,f,np.nan);z=12*np.log2(f/np.nanmedian(f));return np.where(abs(z)<11.5,f,np.nan)     # 气声处常误判八度，剔掉
-def check(p,text):
-    x,sr=sf.read(p);x=x if x.ndim<2 else x.mean(1);S=sents(text);en=not any('\u4e00'<=c<='\u9fff' for c in text);seg,err,txt=align.segment(x,sr,S);R=dict(file=os.path.basename(p),dur=round(len(x)/sr,2),err=round(err,3),heard=txt)
+def check(p,text,sub=None):
+    alt=align.units(sub,False) if sub else None
+    x,sr=sf.read(p);x=x if x.ndim<2 else x.mean(1);S=sents(text);en=not any('\u4e00'<=c<='\u9fff' for c in text);seg,err,txt=align.segment(x,sr,S,alt);R=dict(file=os.path.basename(p),dur=round(len(x)/sr,2),err=round(err,3),heard=txt)
     n=len(align.units(text,en));q,d=align.quiet(x,sr);v=np.nonzero(~q)[0];q=q[v[0]:v[-1]+1];R['lead'],R['tail']=round(v[0]*.01,2),round(len(x)/sr-v[-1]*.01,2)
     P=[];j=0
     while j<len(q):
@@ -55,6 +56,6 @@ if __name__=='__main__':
         if not os.path.exists(j['file']):continue
         mt=int(os.path.getmtime(j['file']))
         if (os.path.basename(j['file']),mt) in done:continue
-        try:r=check(j['file'],j['text']);r['mt']=mt;O=[o for o in O if o['file']!=r['file']]+[r];print({k:v for k,v in r.items() if k not in('_emb','mt')},flush=True)
+        try:r=check(j['file'],j['text'],j.get('sub'));r['mt']=mt;O=[o for o in O if o['file']!=r['file']]+[r];print({k:v for k,v in r.items() if k not in('_emb','mt')},flush=True)
         except Exception as e:print(j['file'],'失败',repr(e))
         json.dump(O,open(sys.argv[2],'w'),ensure_ascii=False)
