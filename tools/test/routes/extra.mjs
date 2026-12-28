@@ -8,5 +8,5 @@ export function touches() {
   return out;
 }
 /** 外传当成一章来走：id 前面加 x_，跟引擎里一样 */
-export const sides = (B) => (B.encounters || []).filter((p) => p.def?.story).map((p) => ({ no: '漫游', ...p.def, id: 'x_' + p.id, unlock: p.unlock }));
+export const sides = (B) => (B.encounters || []).filter((p) => p.def?.story).map((p) => ({ no: '漫游', eras: p.def.v2?.eras, ...p.def, id: 'x_' + p.id, unlock: p.unlock }));
 export const isSide = (id) => id.startsWith('x_');

@@ -358,4 +358,12 @@
 "上手:c1_mei":"1d77658",
 "上手:c1_lampup":"1d77658",
 "上手:ch1/ch1_roam/flag.t_c1_shi && !flag.c1_shi_give":"1d77658",
-"上手:ch6/ch6_fogboat/flag.t_c6_watch_sail":"1d77658"}
+"上手:ch6/ch6_fogboat/flag.t_c6_watch_sail":"1d77658",
+"路:x_fengqiao_107":"d49d92a",
+"路:x_fengqiao_108":"d49d92a",
+"路:x_fengqiao_109":"d49d92a",
+"路:x_fengqiao_snore":"d49d92a",
+"路:x_fengqiao_master":"d49d92a",
+"路:x_fengqiao_stay":"d49d92a",
+"诗:x_fengqiao":"d49d92a",
+"重走:x_fengqiao/fq_silent/branch/again":"d49d92a"}
