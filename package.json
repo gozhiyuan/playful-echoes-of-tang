@@ -16,7 +16,9 @@
   "test:play": "node tools/test/play.mjs",
   "test:look": "node tools/test/look.mjs",
   "test:build": "node tools/test/build.mjs",
-  "coverage": "node tools/test/coverage.mjs"
+  "coverage": "node tools/test/coverage.mjs",
+  "test:routes": "node tools/test/routes/run.mjs",
+  "routes:find": "node tools/test/routes/find.mjs"
  },
  "keywords": [],
  "author": "",
