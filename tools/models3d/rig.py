@@ -78,6 +78,11 @@ A=np.stack([R[n] for n in names]);p0=np.stack([P0[n] for n in names]);p1=np.stac
 tv1=pose(tv);tn1=nrm(np.einsum('vb,bij,vj->vi',TW,A,tn));TM1=[pose(tv+q)-tv1 for q in TM]
 # 四肢、躯干的粗细先对上：按高度分段把模板横向缩放到新身体的宽窄（只为就近找点，不改骨架）
 key=lambda q,nn:np.c_[q,nn*.07];dist,ix=cKDTree(key(tv1,tn1)).query(key(V,N),10);w=1/(dist+.012)**3;w/=w.sum(1,keepdims=True);W=np.einsum('vk,vkb->vb',w,TW[ix]);bi={n:i for i,n in enumerate(names)}
+# 身子、鞋、下摆不许借到胳膊和袖子的权重（旧模型袖子垂得低，容易认错）
+ab=[bi[n] for n in names if n.startswith(('upperarm','forearm','hand','sleeve'))]
+def seg(q,a_,b_):u=b_-a_;t_=np.clip((q-a_)@u/(u@u),0,1);return np.linalg.norm(q-a_-t_[:,None]*u,axis=1)
+da=np.min([np.minimum(seg(V,P[f'upperarm_{s_}'],P[f'forearm_{s_}']),seg(V,P[f'forearm_{s_}'],P[f'hand_{s_}']+(P[f'hand_{s_}']-P[f'forearm_{s_}'])*.7)) for s_ in S],0);no=(da>FIT.get('armr',.105)*H)|((np.abs(V[:,0])<.13*H)&(V[:,1]<.62*H))
+kp=np.where(TW[:,ab].sum(1)<.25)[0];d2,i2=cKDTree(key(tv1[kp],tn1[kp])).query(key(V[no],N[no]),10);w2=1/(d2+.012)**3;w2/=w2.sum(1,keepdims=True);Wn=np.einsum('vk,vkb->vb',w2,TW[kp][i2]);Wn[:,ab]=0;W[no]=Wn;ix[no]=kp[i2];w[no]=w2
 # 头以上全跟头；眼皮不动网格
 up=np.clip((V[:,1]-P['head'][1]-.01*H)/(.035*H),0,1)*(np.abs(V[:,0])<.12*H);W*=(1-up)[:,None];hb=np.c_[[0]*len(V)];W[:,bi['head']]+=up+W[:,bi['lids']];W[:,bi['lids']]=0
 E_=np.array(sm.edges_unique);import scipy.sparse as sp
@@ -115,6 +120,12 @@ for sgn,pth in((1,a.front),(-1,a.back)):
     src+=cs*q[:,None];wt+=q
 if wt.sum():
     s_=wt>.6;g_=(src[s_]/wt[s_][:,None]).mean(0)/np.maximum(col[s_].mean(0),.02);col=(col*g_).clip(0,1);kk=np.clip(wt,0,1)[:,None];col=col*(1-kk)+src/np.maximum(wt,1e-6)[:,None]*kk
+# 手比脸红、比脸暗的，往脸色上靠
+face=(np.linalg.norm(tp-(P['head']+[0,.055*H,.05*H]),axis=1)<.035*H)&(tn_[:,2]>.6);fc=np.median(col[face],0) if face.sum()>200 else np.array([.88,.7,.57])
+for s_ in S:
+    c_=P[f'hand_{s_}'];e_=P[f'forearm_{s_}'];u=(c_-e_)/L(c_-e_);t_=(tp-c_)@u;hd=(t_>-.02*H)&(np.linalg.norm(tp-c_-np.outer(t_,u),axis=1)<.06*H);r_,g_,b_=col.T;sk_=hd&(r_>g_*1.12)&(g_>b_*1.02)&(r_>.18)
+    if sk_.sum()>50:lum=col[sk_].mean(1,keepdims=True);md=np.median(lum);col[sk_]=(fc*(lum/md)**.6*.6+col[sk_]*(fc.mean()/md)*.4).clip(0,1)
+col=(col*FIT.get('gain',1)).clip(0,1)   # 在场景里显暗的衣料提一提
 tex=np.zeros((T,T,3));tex[got]=col
 from scipy.ndimage import distance_transform_edt
 i_=distance_transform_edt(~got,return_distances=False,return_indices=True);tex=tex[i_[0],i_[1]]

@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import * as N from './nature.js';
 import { G, NLAMP, NSPOT, applyTime, makeSky, TIMES, paintMat, rawMat } from './paint.js';
-import { Actor } from './actors.js';
+import { Actor, hasModel, loadModel } from './actors.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), clamp = (a, b, x) => Math.max(a, Math.min(b, x));
 export class World {
   constructor(app) {
@@ -46,6 +46,8 @@ export class World {
   next(x, z, tx, tz) { const r = this.route(x, z, tx, tz); if (!r) return null; let t = r.find((e) => Math.hypot(e[0] - x, e[1] - z) > .3) || r[r.length - 1]; for (let i = 0; i < Math.min(r.length, 14); i++) if (this.clear(x, z, ...r[i])) t = r[i]; return t; }
   dist(x, z, tx, tz) { const D = this.field(tx, tz), { R, n, c: S } = this.nav; const v = D[clamp(0, n - 1, Math.floor((z + R) / S)) * n + clamp(0, n - 1, Math.floor((x + R) / S))]; return v > 1e8 ? Math.hypot(x - tx, z - tz) : v * S; }
   // ---------- 角色 ----------
+  /** 场景道具：有 models/prop_<id>.glb 就用它（底边中心为原点、朝 +z），没有就用代码搭的 fallback。换文件即换东西 */
+  prop(id, fallback, { pos, yaw = 0, scale = 1 } = {}) { const g = new THREE.Group(), n = 'prop_' + id; g.name = n; if (fallback) g.add(fallback); if (hasModel(n)) loadModel(n).then((m) => { if (m.missing) return; g.clear(); m.root.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; }); m.root.scale.multiplyScalar(scale); m.root.rotation.y += yaw; g.add(m.root); }); if (pos) g.position.set(...pos); return g; }
   async spawn(id, model, at, pose = 'idle') { let a = this.actors.get(id); if (a && a.model !== model) { this.remove(id); a = null; } if (!a) { a = new Actor(id, model); this.actors.set(id, a); await a.load(); this.scene.add(a.g); } this.place(a, at); a.setPose(pose); a.g.visible = true; return a; }
   place(a, at) { const p = this.P(at); a.pos.set(p.x, p.y ?? this.heightAt(p.x, p.z), p.z); a.yaw = a.targetYaw = p.yaw || 0; a.path = null; }
   /** 有年代之分的世界另有判断（eras.js） */
