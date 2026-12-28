@@ -37,6 +37,8 @@ export class CG {
   update(dt) { const u = this.u; u.uK.value = clamp(0, 1, u.uK.value + (this.to > u.uK.value ? dt / 1.1 : -dt / .9) * (this.to === u.uK.value ? 0 : 1)); if (!this.on) return; this.t += dt * 1000; const k = 1 - Math.exp(-this.t / this.ms * 1.7), s = Math.sin(this.t / 5200); const H = { push: [1.03 + k * .16, 0], pull: [1.2 - k * .16, 0], pan: [1.14, (k - .5) * .16], panl: [1.14, (.5 - k) * .16], still: [1.03 + k * .03, 0] }[this.how] || [1.05, 0]; u.uZ.value = H[0]; u.uF.value.set(this.f[0] + H[1], 1 - this.f[1]); u.uP.value.set(.010 * s + (H[1] || 0) * .12, .004 * Math.cos(this.t / 6100) + (this.how === 'push' ? (k - .5) * .01 : 0)); }
   draw(r, asp) { this.u.uAsp.value = asp; const ac = r.autoClear; r.autoClear = false; r.setRenderTarget(null); r.render(this.sc, this.view.cam); r.autoClear = ac; }
 }
+/** 三维章节也用长卷定义里的 sound()；没有就退回 V1 的声音 */
+export function sound(g, def) { if (def?.sound) { g.audio.v2 ||= new ScrollSound(g); g.audio.v2.def = def; g.audio.music(g.state.env.music); } else if (g.audio.v2) leave(g); }
 export function leave(g) { g.audio.v2?.stop(); g.audio.v2 = null; }
 export function render(g, dt = .016) { g.audio.v2?.update(dt); const w = g.world, v = g.view ||= new ScrollView(g.renderer), f = g.post.u.uFade.value; v.u.uFade.value = 1 - f.w; if (f.w > 0) v.u.uPaper.value.setRGB(f.x, f.y, f.z); else v.u.uPaper.value.setRGB(.915, .875, .79); g.cg?.update(Math.min(.05, dt)); const full = g.cg?.u.uK.value >= .999 && g.cg.to; if (w.run) w.run.update(Math.min(.05, dt)); if (!full) v.render(w.run || w, { samples: Math.min(4, g.q.samples || 0) }); if (g.cg?.on) { g.cg.u.uK.value *= 1; g.cg.draw(g.renderer, g.w / g.h); } }
 // ---------- 新增剧情命令 ----------
