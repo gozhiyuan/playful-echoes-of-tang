@@ -18,7 +18,9 @@ def add(g,id,prompt,w,h,seed=1,ref=None,refw=640):
     # 唐代圆领袍没有立领；模型一听 round collar 就画成清末立领
     q=re.sub(r'\bround-collar\b((?: [a-z-]+){0,3}) robe\b',r'\1 robe with a flat collarless round neckline lying low at the base of the bare throat, closed at the right shoulder,',q).replace('  ',' ')
     if g in ('cast','cast2') and 'present-day' not in q and 'today' not in q and not ref and 'animal' not in q and id!='cat' and 'bare-chested' not in q and 'caftan' not in q:q=q.replace(PLAIN,(TANG(q) if 'the same person drawn' in q else TANG(q).split('.',1)[1]).strip()+' '+PLAIN)
-    if g in('scene','scene2','cg','title') and re.search('thatch|cottage|straw hut|reed hut|tea stall|cellar|dugout|No houses|no houses',q.split('Everything belongs')[0]):q=q.replace('any buildings are plain Tang timber halls with vermilion columns, white plaster walls, very wide calm grey tiled roofs and big wooden brackets','any buildings are humble huts of rough unpainted timber, bamboo and thick straw thatch')
+    head,sep,_=q.partition('Everything belongs');HOUSE='any buildings are plain Tang timber halls with vermilion columns, white plaster walls, very wide calm grey tiled roofs and big wooden brackets'
+    if sep and re.search(r'thatch|cottage|straw hut|reed hut|tea stall|cellar|dugout|No houses|no houses',head):q=q.replace(HOUSE,'any buildings are humble huts of rough unpainted timber, bamboo and thick straw thatch')
+    elif sep and not re.search(r'\b(hall|house|houses|tower|gate|roof|roofs|temple|city|street|tavern|inn|pavilion|palace|courtyard|room|window|building|buildings|wall|walls|door|doorway|village|farm|eaves|lane|study|shop)\b',head,re.I):q=q.replace(HOUSE,'wild country, no buildings anywhere')
     prompt=q
     if len(sys.argv)<2 or g in sys.argv[1:]:J.append(dict(id=id,prompt=prompt,w=w,h=h,seed=seed,**({'ref':ref,'refw':refw} if ref else {})))
 def sheet(g,id,who,poses,seed=1,ref=None,w=1344,h=768):
