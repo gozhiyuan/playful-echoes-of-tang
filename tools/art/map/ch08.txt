@@ -1,0 +1,13 @@
+# 序章和尾声。源图 方式 去处 名字… 选项（说明见 ch6.txt）
+c0_desk_night scene studio/desk_night
+c0_desk_dawn scene studio/desk_dawn
+c0_shelf_night scene studio/shelf_night
+c0_shelf_dawn scene studio/shelf_dawn
+c0_pm sheet char/player_m idle,walk1,walk2,talk --m 1.74
+c0_pf sheet char/player_f idle,walk1,walk2,talk --m 1.66
+c8_xz sheet char/xiaozhou idle,talk,walk1,sad --m 1.64
+c0_lift cg cg/c0_lift
+c0_cat cg cg/c0_cat
+c8_full cg cg/c8_full
+c8_moon cg cg/c8_moon
+c0_p1 things studio p_lamp,p_blank,p_full,p_book,p_keeps,p_note,p_cups,p_mug --rows 2 --h 480
