@@ -35,7 +35,7 @@ export class Game {
     this.ticks = new Set(); this.stage = new Stage(this); this.locks = 0; this.playing = false; this.resize(); addEventListener('resize', () => this.resize()); addEventListener('orientationchange', () => setTimeout(() => this.resize(), 300));
     for (const e of ['pointerdown', 'keydown', 'touchend']) addEventListener(e, () => this.audio.unlock(), { capture: true, passive: true }); document.addEventListener('visibilitychange', () => { if (document.hidden) { this.audio.ctx?.suspend(); this.save(); } else this.audio.ctx?.resume(); });
     const i = this.ui.input; i.on('interact', () => this.interact()); i.on('gaze', () => this.toggleGaze()); i.on('book', () => { if (this.playing && !this.runner.busy && !this.modeOn && !this.gazing) this.ui.book(); }); i.on('esc', () => { if (this.gazing) this.toggleGaze(false); });
-    let last = performance.now(); const loop = (now) => { requestAnimationFrame(loop); const dt = Math.min(.05, (now - last) / 1000); this.perf(now - last); last = now; if (!this.errd) try { this.frame(dt); } catch (e) { console.error(e); this.errd = (this.errd || 0) + 0; } }; requestAnimationFrame(loop);
+    let last = performance.now(); const loop = (now) => { requestAnimationFrame(loop); const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); /* 时钟偶尔会往回跳 */ this.perf(now - last); last = now; if (!this.errd) try { this.frame(dt); } catch (e) { console.error(e); this.errd = (this.errd || 0) + 0; } }; requestAnimationFrame(loop);
   }
   get game() { return this; }
   // ---------- 画质 ----------
