@@ -53,10 +53,10 @@
 // 【光】759 黎明赭红；725 清早偏青、颜色最足；雾是 dusk；回来后 morning；夜泊 night 只有火和月。
 //
 // ═════ 给玩法作者 ═════
-//   @mode haul   李白递过绳头，玩家替他“拉一把”：三天（三次天亮天黑），黄牛石几乎不动，画面里他的头发一天比一天白。
-//                约 40 秒。result：'win' 拉到底 ｜ 'slip' 中途松手（剧本两种都接得住，不许失败重来）。台词见 lines.haul。
-//   @mode rapids result：'win' ｜ 'wet'。flag.leave_tree=='pier' 时船更稳（少晃、多一次容错）。黄牛石要在头 15 秒内嗖地过去。
-//                擦肩的上水船放在剧本里（ch6_upstream），玩法里不必做。台词见 lines.rapids。
+//   @mode haul   （modes/haul_s.js）李白递过绳头，玩家替他“拉一把”：三天，黄牛石几乎不动。只有一种结局，剧本不看结果。
+//   @mode rapids （modes/rapids_s.js）result：'win' 肯松手 ｜ 'wet' 攥太紧。flag.leave_tree=='pier' 时船该更稳一点（多一次容错）。
+//                黄牛石要在头 15 秒内嗖地过去。擦肩的上水船放在剧本里（ch6_upstream），玩法里不必做。
+//                lines 里是可以替换进去的台词（带 if 的按条件出），用不用由玩法作者定。
 //   @compose c6  结果写 flag.verse_c6；可空（玩家放弃），剧本接得住。刻过的字 flag.leave_word 请放进字池。
 //   意象从哪来：shezhi 念赦书｜caiyun 入神看云（或上船时抬头）｜shouyin 第一次揭｜qianhen 看大石头/拉纤｜huangniu 拉纤
 //     jiulu 老艄公的橹｜dashu 树种在半山｜zitai 刻过字｜bage 安静听歌（隐）｜qiantiao 酒埋茶棚并擦净欠条
@@ -64,7 +64,7 @@
 //     yongdeng 第三层（隐，不必进作诗）｜jiangyue 夜泊
 //
 // add 里是本章新增的意象卡 / 人物 / 史料，格式与 cards.js cast.js codex_*.js 一样，由汇总的人并进去
-// （写在默认导出里面，不另开 export，是因为 tools/lint_story.mjs 按“export default → return”读这个文件）。
+// （写在默认导出里面，不另开 export，tools/lint_story.mjs 只认一个默认导出）。
 const F = '!flag.c6_boarded';
 export default {
   id: 'ch6', no: '第六章', title: '轻舟', sub: '乾元二年 · 春 · 白帝城',
@@ -125,6 +125,13 @@ export default {
     { id: 's_boatman', title: '一日还', if: 'flag.c6_poem_done', done: 'flag.c6_joke', text: '船尾还在叮叮当当。跟老艄公说说，诗里走了几天。', at: 'night_c' },
     { id: 's_layers', title: '两层绢', if: 'flag.c6_free && !flag.c6_fog', done: 'flag.c6_swim_talk', text: '旧层里听来的话，到新层再问一遍。', at: 'boatman' },
   ],
+  // 机器可读的清单：长卷必须有的点、插画、临时道具（tools/v2_story_check.mjs 会核对）
+  needs: {
+    points: ['beach', 'boat_new', 'boatman', 'post', 'pier', 'libai', 'rock', 'steps', 'steps_wet', 'tree', 'tree_seat', 'tree_sit', 'tea', 'tea_seat', 'tea_jars', 'tea_back', 'tea_post', 'iou', 'child', 'gate', 'gate_sky', 'guard', 'start', 'boat', 'boat_b', 'boat_c', 'night', 'night_b', 'night_c', 'fire'],
+    panels: ['river', 'night'],
+    cg: ['c6_layers', 'c6_pardon', 'c6_tree', 'c6_song', 'c6_third', 'c6_fog', 'c6_fogpass', 'c6_wide', 'c6_palm'],
+    items: ['phone', 'coin', 'ginger', 'draft', 'stick', 'tissue', 'oar_broken', 'oar_old', 'palm_wet', 'wjug', 'iou_clean', 'boat_up'],
+  },
   // 玩法里的随口话（一句一行，按次序或随机出）。when 由玩法决定
   lines: {
     haul: [
@@ -137,7 +144,6 @@ export default {
       { who: 'libai', when: 'day3', t: '拉纤的说，过了它，前头还有。' },
       { who: 'libai', when: 'dusk3', t: '……动了。它往后退了一点。' },
       { who: 'libai', when: 'dusk3', t: '也可能是我往前老了一点。' },
-      { who: 'libai', when: 'slip', t: '不怪你。江那头也有人在拉。' },
     ],
     rapids: [
       { who: 'libai', when: 'huangniu', t: '黄牛呢？……过了？过了！' },

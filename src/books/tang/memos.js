@@ -15,7 +15,7 @@ const memos = {
   c6_shade: { who: 'libai', short: '树底下，他没有笑', line: '那棵春天落叶的树底下，我歇了一会儿脸。', letter: '那棵春天落叶的树，底下凉快。我在那儿有一会儿没有笑，你也没有问。好些年没这么歇过了。' },
   c6_rootwine: { who: 'libai', short: '开元十三年的酒', line: '开元的米是甜的。你不信，去问那坛酒。', letter: '半坡上那坛酒，是开元十三年的。我一口就尝出来了，没好意思说，尝出来的还有别的。' },
   c6_iou: { who: 'libai', short: '土里长酒', line: '夔门的土里长酒。我跟人说了三十多年。', letter: '我跟人讲了三十多年，说夔门的土里长酒。原来是有人种的。早知道，条子上该写你的名字。' },
-  c6_jar: { who: 'libai', short: '漂了三十四年的坛子', line: '那坛子里的人，我一个也不认得，可都像熟人。', letter: '江里捞起来的那只坛子，我还常想起来。四个不认得的人，在里头说了三十四年话。这才叫喝酒。' },
+  c6_jar: { who: 'libai', short: '漂了三十四年的坛子', line: '那坛子里的人，我一个也不认得，可都像熟人。', letter: '江里捞起来的那只坛子，我还常想起来。几个不认得的人，在里头说了三十四年话。这才叫喝酒。' },
   c6_word: { who: 'libai', short: '石头上的字', line: '那个字缺胳膊少腿，站得倒稳。', letter: '水边石头上那个字，少了几笔，站得倒稳。差人来喊我的那天，我的船就拴在它旁边。' },
   // ── 老艄公
   c6_oar: { who: 'boatman', short: '那根不认命的木头', line: '这根木头不认命，下水从不断。', letter: '码头边那棵黄葛，不知是哪个闲人插的。我拿它拴了三十年船，又拿它做了橹。软木头，不断。人也是，太硬的我见得多了。' },
@@ -34,7 +34,7 @@ export function letter(who, state) {
     const got = ['c6_match', 'c6_oar', 'c6_swim'].filter(has);
     if (!got.length) return '修书的：\n这信是请茶棚的人代笔，她嫌我骂得太长，删了一半。\n你坐过我的船，没掉下去，这就算有交情了。那位白毛的吐了我三舱，我刷了两天。橹又断了一根，还是那句话，祖宗是柴火。\n江还是老样子，春天瘦，夏天胖。你要再来，早半个时辰到，雾里别乱走。\n船钱不要。坐中间。';
     const a = ['修书的：\n这信是请茶棚的人代笔，她嫌我骂得太长，删了一半。', got.slice(0, 2).map((id) => memos[id].letter).join('\n')];
-    if (got.length < 2) a.push('那位白毛的吐了我三舱，我刷了两天，越刷越想笑。');
+    if (got.length < 2) a.push('那位白毛的吐了我三舱，我刷了两天，越刷越想笑。他说把我写进诗里，写了没有？');
     a.push(got.length > 2 ? '你还晓得我一件丢人的事，烂在肚里。\n船钱不要。坐中间。' : '你要再来，船钱不要。坐中间。'); return a.join('\n');
   }
   if (who !== 'libai') return '';
@@ -46,7 +46,7 @@ export function letter(who, state) {
   const turn = f.c6_confess === 'yes' ? '你说“是我”。我高兴得没睡着，装睡装到天亮。' : f.c6_confess === 'no' ? '你说我认错了人，说的时候看着自己的手。好，那就算我认错了。' : f.c6_confess === 'ask' ? '你问我找那个人做什么。我想了几天，还是那句：告诉他，我过来了。' : '';
   const plain = !f.leave_tree && !f.leave_wine && !f.leave_word ? '你在白帝城转了一早上，空着手上的船。我倒觉得，你是把什么落下了，没好意思说。' : '';
   const extra = f.c6_t_dufu ? '子美那句话，我收着了。你再见他，说我回头了。' : f.c6_told_burn ? '烧掉的那箱，不必再想。暖和过人的，不算丢。' : f.c6_song ? '雾里还有个女人在唱歌，我抄下来了，忘了写是谁唱的。' : f.c6_coat ? '袍子还你一半：里子我拆了补鞋，面子还是你的。' : '';
-  const end = f.c6_coat && !extra.startsWith('袍子') ? '袍子我还穿着，不还了。下回，早点来。\n白' : f.c6_slow ? '往后有好消息，还请你来念。慢些念。\n白' : '你走，还是没有叫醒我。下回，早点来。\n白';
+  const end = f.c6_coat && !extra.startsWith('袍子') ? '袍子我还穿着，不还了。下回，早点来。\n白' : f.c6_slow ? '往后有好消息，还请你来念。慢些念。\n白' : f.c6_called ? '你总算叫了我一声。我没睁眼，怕你不走了。下回，早点来。\n白' : '你走，还是没有叫我。沙子上那个坑，我替你占着。\n白';
   const must = [open, fog ? memos[fog].letter : '', ...mid.map((id) => memos[id].letter)], opt = [plain, turn, W || '', extra]; let out = must.filter(Boolean), len = n(out.join('') + end);
   const keep = opt.map((t) => { if (!t || len + n(t) > 248) return ''; len += n(t); return t; });   // 装得下才写，信只有一页
   if (len < 120) keep.push('这几天我什么也没写，光看水。水比我写得好。');
