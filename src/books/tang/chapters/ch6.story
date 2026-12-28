@@ -240,11 +240,10 @@
   李白|laugh: 你看，说实话就是这个下场。
 ? 我来付。（摸遍了口袋）
   @heart qing 1
+  @hand me me/B 700
   @prop co at me/R model=coin
-  @act me give 1.4 at=boatman &
-  @wait 700
-  @prop co to boatman/R 260 arc=.05
   : 我掏出一张地铁卡，一枚一元硬币，半包纸巾。
+  @pass co me boatman
   @cam boatman near
   老艄公: 这个亮。啥钱？……菊花刻得倒细。
   > 他收下了那枚硬币。我不敢想以后哪位考古的同行会挖到它。
@@ -258,8 +257,12 @@
   @act boatman laugh 1.8 &
   老艄公|laugh: 哈！晕船？早说！晕船的我最爱拉，不敢乱跑。
 老艄公: 算了。看你这把白胡子，放回来的吧？
+@prop sh at libai/R model=pardon
+@hand libai libai/R L
 @cam libai hands
 : 李白没说话。那张纸在他手里又折了一折。
+@prop sh off
+@hand libai none
 @cam boatman near
 老艄公|normal: 上水的时候，我拉过好些个你这样的。
 老艄公: 下水的，你头一个。
@@ -282,6 +285,7 @@
 
 ## ch6_edge
 @goto me post
+@hand me post_w r=.17
 @cam me hands
 : 我扶了一把码头的木桩。指甲底下，有什么翘起来一线。
 @if flag.told_yong
@@ -311,8 +315,9 @@
 @face boatman_y me
 @cam boatman_y~me near
 船工|surprise: 你哪儿冒出来的？……手！桐油没干！
-@prop palm_wet at post
-@cam me hands
+@prop palm_wet at post_w+-.14,0,-.14,y
+@hand me none
+@cam post_w near
 : 我抬起手。桩子上一个手印，五个指头，清清楚楚。
 我: ……对不住。
 船工: 算了，印都印了。你别再摸别的。
@@ -320,15 +325,18 @@
 @prop palm_wet off
 @era 759
 @time dawn
-@goto libai post+.6,0,0 now face=post
-@cam post near
+@hand me none
+@goto libai post_w+-.3,0,.48 now face=post_w
+@cam post_w near
 : 木桩旧了，裂了三道口子。手印还在，让人摸得发亮。
-@act libai hold 3 &
+@hand libai post_w r=.17 stay
 : 李白正把自己的手往上按。
 我: 你干什么？
 李白: 老丈说，上船前摸一摸，不晕。
 @cam boatman mid
 老艄公: 灵得很！三十多年了，多少人摸过！河神按的！
+@hand libai none
+@hand me me/L 900 &
 @cam me near
 > 我把那只手揣进了袖子里。
 @image shouyin
@@ -381,6 +389,9 @@
 @goto me boatman_y d=.9
 @pose me sit
 @pose boatman_y sit
+@prop ob at me~boatman_y model=oar_broken
+@hand me me~boatman_y LR h=.3 &
+@hand boatman_y me~boatman_y LR h=.3
 @cam me hands
 : 断口对断口，麻绳绕七圈。打结我在行。
 @cam boatman_y~me near
@@ -395,7 +406,12 @@
 @set c6_swim
 @know c6_swim
 @set c6_y_helped
-@cam tea mid
+@hand me none
+@hand boatman_y none
+@prop ob off
+@goto tealady tea_pole+-.45,0,-.05 now face=tea_pole
+@hand tealady tea_pole LR h=1.25 r=.1 stay &
+@cam tealady mid
 : 坡上，茶棚的娘子一个人扶着根柱子。柱子往左倒，她往右拽。
 @cam boatman_y near
 : 他也看见了。他把绳子绕了第八圈，第九圈。
@@ -408,6 +424,8 @@
   @goto boatman_y tea_post run &
   @cam boatman_y wide
   : 他橹也不要了，跑得比江水快。
+  @wait 900
+  @hand boatman_y tea_pole LR h=1.4 r=.1
   : 柱子没有倒。他还是扶住了。
   > 以后的事，不归我管。
 ? 装作没看见。让他自己想。
@@ -555,20 +573,21 @@
   我: 筷子也活？
   卖苗的孩子: 我家的筷子，长过叶子。
   ? 拿半包纸巾跟他换。
-    @prop ts at me/R model=tissue
-    @act me give 1.4 at=child &
-    @wait 600
-    @prop ts to child/R 260 arc=.03
+    @pass ts me child model=tissue
     卖苗的孩子: 这是啥？
     我: 抽一张，还有一张。
+    @hand child child/R L &
     @cam child near
     : 他抽了一张。又抽一张。一直抽到没有了。
+    @hand child none
     卖苗的孩子: ……没了。
     我: 嗯。都这样。
     @prop ts off
     @cam child~me near
     卖苗的孩子: 给。我爷说，哪个季节栽它，它就哪个季节落叶。
+    @pass sp child me model=sapling
     卖苗的孩子: 你今天栽，它往后年年春天掉叶子。别人笑它，你别管。
+    @prop sp off
     @set c6_has_tree
   ? 先不要。
     卖苗的孩子: 那你看着它点儿。它想跟你走。
@@ -593,9 +612,11 @@
   石匠: 刻深点。浅的，三十年就没了。
   我: 三十四年呢？
   石匠: ……那再深点。
-  @act mason give 1.4 at=me &
+  @pass cz mason me model=chisel
+  @prop cz off
   @set c6_has_chisel
 ? 把墨团往前推一推。 {if !flag.c6_paw}
+  @hand me cat 700
   @goto cat steps_wet
   @cam cat near
   : 墨团在湿灰浆上走了四步，回头看了看自己的字。
@@ -637,7 +658,8 @@
 @cam free
 
 ## ch6_carve
-@pose me sit
+@goto me rock_w d=.62
+@hand me rock_w L r=.04
 @cam me hands
 > 刻什么？这一层的人都要看它三十四年。
 ? 等
@@ -647,14 +669,16 @@
 ? 轻
   @set leave_word 轻
 ? 还没想好。
-  @pose me idle
+  @hand me none
   : 我把凿子又揣了回去。
   @cam free
   -> ch6_y_rock
+@prop cz at me/L model=chisel
 @act me knock 2.4 &
-@fx dust rock 1
+@fx dust rock_w 1
 @mode stroke
-@pose me sit
+@prop cz off
+@hand me rock_w r=.04
 @cam me hands
 @if flag.leave_word=='等'
   : 头两笔凿滑了。竹字头，看着像草字头。
@@ -675,7 +699,7 @@
   石匠: ……那倒是有理。
 @end
 @set c6_has_chisel false
-@pose me idle
+@hand me none
 @road c6_word
 -> ch6_left
 
@@ -784,7 +808,10 @@
   ? 揭。
     -> ch6_third
   ? 按回去。
+    @hand me me+0,.12,.5
+    @cam me hands
     : 我按了按。它不肯平。
+    @hand me none
 @elif flag.c6_third
   : 墙根那一线，贴得很平。不知道的人看不出来。
 @else
@@ -869,15 +896,20 @@
 @cam free
 
 ## ch6_n_post
-@cam post near
+@cam post_w near
 : 手印的五个指头，磨得比桩子别处都亮。
 @if flag.c6_god
   : 桩子底下摆着一碗米饭，还冒着气。
   老艄公: 别动！供河神的！一天一碗，三十四年没断过！
   李白: ……今天那碗不是给客人的？
+  @act libai wipe 1.6 &
+  @cam libai near
   : 他把嘴角的饭粒抹掉了。
 @else
+  @hand me post_w r=.17
+  @cam me hands
   : 我把手放上去。一点不差。
+  @hand me none
 @end
 @cam free
 
@@ -894,8 +926,9 @@
 
 ## ch6_n_oar
 @set c6_oar_talk
-@pose boatman hold
+@act boatman pickup 1.2
 @prop oar_new at boatman/R model=oar_old
+@hand boatman boatman/R L &
 @cam boatman mid
 : 他从舱底抽出另一根橹。黑亮黑亮的，柄上磨出两只手的窝。
 老艄公: 断的那根是杉木。这根是黄葛。
@@ -918,10 +951,18 @@
 @set c6_swim_talk
 @cam boatman~me near
 ? 你那个扣，打得怪。
+  @prop rp at boatman/R model=rope
+  @hand boatman boatman/R L
   @cam boatman hands
   : 他手里的麻绳，绕七圈，越拽越紧。
   老艄公: 年轻时候一个外乡人教的。脸记不得了，手白，不像干活的。
+  @look boatman me/R
+  @hand me me/L 1200 &
+  @cam me hands
   : 他看了一眼我的手。我又把它揣了回去。
+  @look boatman none
+  @prop rp off
+  @hand boatman none
 ? （压低声音）你还是不会水。
   @cam boatman near
   老艄公|surprise: 谁说的！
@@ -1101,8 +1142,11 @@
 茶棚丫头: 早年有人偷挖了一坛酒，还留了条子。三十多年，没人来认。
 茶棚丫头: 老话说了，谁来认，先白吃一顿。敢回来认账的，准是没钱了。
 ? 呵一口气，把浮灰揉掉。
-  @act me read 2.4
+  @hand me iou r=.05
+  @cam me hands
+  @wait 700
   @prop iou_clean at iou
+  @hand me none
   : 墨从灰底下露出来。字很大，很得意。
   : “借酒一坛，来日十倍还。蜀人李白。”
   > 他的欠条，我不是头一回见。
@@ -1138,8 +1182,14 @@
   李白|smile: 去吧去吧。我看着船。它不走，我也不走。
 @elif !flag.c6_roam2
   @set c6_roam2
+  @hand libai libai/B 600
+  @prop sh at libai/R model=pardon
+  @pose libai read
   @cam libai hands
   : 他又把那张纸掏出来，看了一眼，放回去。
+  @pose libai idle
+  @prop sh off
+  @hand libai libai/B 600 &
   李白: 看看还在不在。
 @else
   李白: 雾还没散。你再转转。
@@ -1174,7 +1224,9 @@
 ? （不说话，替他看着后头）
   @heart jing 1
   @bond libai 3
-  @act me back 2.4
+  @look me gate
+  @face me gate
+  @wait 600
   李白: 有人吗？
   我: 没有。就一只猫。
   李白: 那行。
@@ -1495,6 +1547,7 @@
   @set c6_own
   @heart qi 1
   李白: 你埋的。你那年在哪儿呢？咱们秋天才认得。
+  @look libai me
   : 他笑着笑着，不笑了，看了我一眼。
 ? 真是好地方。
   @heart hao 1
@@ -1521,6 +1574,7 @@
   @sfx dig
   : 从石阶过来，三十四步。一锄头下去，当的一声。
   @prop jar_old at tree_seat+.4,0,.2 model=wjug
+  @hand me jar_old LR h=.2 r=.12 900
   @pose libai sit
   @pose me sit
   @cam libai near
@@ -1538,6 +1592,7 @@
 ? 是巧。
   @heart jing 1
   李白: ……嗯。巧。
+  @act libai drink 2.2 &
   : 他又喝了一口，没再问。
 ? 有人替你存的。
   @heart qing 1
@@ -1583,6 +1638,7 @@
 @prop gg at boatman/R model=ginger
 @act boatman throw 1.3 at=me &
 @wait 550
+@hand me me+.05,1.15,.42 stay 900 &
 @prop gg to me/R 420 arc=.6
 : 一块老姜。
 老艄公: 给他含着。止吐。还有一样好处，含着就说不了话。
@@ -1592,7 +1648,11 @@
   > 那坛酒还在半坡上。没人知道，也就没人喝得完。
 @end
 @if flag.leave_tree=='pier' && flag.leave_word
-  : 老艄公拿旧橹在石头的字上点了一下，船才离岸。他说每回都这样。
+  @prop oar_new at boatman/R model=oar_old
+  @act boatman point 1.8 at=rock &
+  @cam boatman mid
+  : 老艄公拿旧橹朝石头上的字点了一下，船才离岸。他说每回都这样。
+  @prop oar_new off
 @end
 @fade paper 500
 @set c6_boarded
@@ -1609,6 +1669,8 @@
 李白: 你说，江陵离这儿多远？
 我: 书上说，一千二百里。
 @if flag.fog_line=='jiangling'
+  @hand libai libai/H 700
+  @look libai me
   : 他把姜拿出来，看了我一会儿，又放回去。
 @end
 @if flag.fog_line=='huangniu'
@@ -1618,7 +1680,8 @@
   李白: 来的时候，上水。有块石头像头[[黄牛|z_huangniu]]，我看了它三天三夜。
   李白: 早上开船，它在那儿。晚上靠岸，它还在那儿。头发就是那几天白的。
 @end
-@cam libai hands
+@pass rp libai me model=rope
+@cam me~libai hands
 : 船舱里盘着一条旧纤绳，黑的，叫肩膀磨的。他把绳头递给我。
 李白: 你拉一把。不拉，你不知道今天有多快。
 -> ch6_haul
@@ -1631,7 +1694,10 @@
 @image huangniu
 @image qianhen
 @codex c6_shangxia
+@prop rp off
 @fade clear 500
+@act me stumble 1.2
+@hand me me+0,1.02,.36 LR stay
 @cam me hands
 : 绳子一松，我往前跌了两步。手心里两道红的。
 李白: 你看见没有？第三天傍晚，它才往后挪了那么一点。
@@ -1690,10 +1756,14 @@
 @cam jar_float near
 : 回水湾里漂着个坛子，口朝天，慢慢地转。
 李白: 捞它！
+@goto me libai+-.1,0,-.55 now face=libai
+@pose libai idle
 @act libai reach 2.4 at=jar_float &
-@act me hold 2.4 &
+@hand me libai/B LR stay
 : 他探出半个身子。我拽着他的腰带。老艄公已经骂不出新的了。
 @prop jar_float to libai/R 400 arc=.2
+@pose libai sit
+@hand me none
 @cam libai near
 : 空的。里头有几片竹片，每片一行字，笔迹都不一样。
 李白: “酒好。谢了。”
@@ -1750,8 +1820,10 @@
 李白: 刚才那块黄牛石头，你看见没有？
 我: 没有。太快了。
 李白|smile: 我也没有。
-@act libai hold 2 &
+@hand libai libai/H 700
+@prop gg at libai/R model=ginger
 : 他把姜从嘴里拿出来，握在手里。
+@prop gg off
 李白: 听。
 @cam libai close
 : 猿还在叫。可是已经在后头了，一声比一声薄。
@@ -1824,22 +1896,28 @@
 @end
 ? 放回水里。
   @set c6_leaf_go
+  @act me pickup 1.6
   : 我把它从石头中间拿出来，放平，松手。
   @sfx splash
   : 它转了一圈，走了。还是头也不回。
 ? 收进袖子。
   @set c6_leaf_keep
+  @act me pickup 1.6
+  @hand me me/B 800 &
   : 我把它夹进书里。它总算到了一个地方。
 @novel 夜里我在水边捡到一只竹叶船，干透了，叶脉一根一根还在。是我自己折的，折它的时候李白二十五岁，还没有路过那片江滩。我们一天走完的一千二百里，它走了三十四年。我后来想，走得慢也有慢的好处：它把每一块石头都碰过了。
 
 ## ch6_shui_go
 @set c6_shui
-@act me crouch 1.6 &
 @sfx water
+@act me pickup 1.6
+@prop bw at me/R model=bowl
 : 水凉得扎手。碗里有一小块天。
-@goto me libai d=1.2
+@goto me libai d=.95
 @pose player sit
+@pass bw me libai
 @cam libai~me near
+@hand libai libai/H 1100 &
 : 他接过去喝了一口，没有咽，含了一会儿。
 李白: 家里的。
 我: 什么？
@@ -1856,18 +1934,24 @@
   @heart qing 1
   @wait 900
   李白: 是啊。
+  @look libai libai+-3,0,1
+  @wait 700
+  @look libai libai+3,0,1
   : 他端着碗，看看西边，又看看东边。
+  @look libai none
   李白: 写信的人在东边。骂我的人也在东边。
   李白|smile: 她说，回来的时候，鞋朝里放。
   @memo libai c6_home
 ? （没有说）
   @set c6_home kept
   @heart jing 1
+  @hand libai me/R 1400 stay &
   : 他把碗底亮给我看，一滴也没剩。
   李白|smile: 好水。
   @memo libai c6_water
 : 走开这一会儿，火里少了一根柴。
 @set c6_log1
+@prop bw off
 @poem c6_jingmen
 @codex c6_jingmen
 @road c6_shui
@@ -1897,7 +1981,10 @@
   @end
 @end
 @if flag.leave_tree=='pier'
-  : 旧橹靠在他膝盖上。他补一会儿船，摸一下橹。
+  @prop oar_new at boatman/R model=oar_old
+  @hand boatman boatman/R L 1500 &
+  : 他补一会儿船，摸一下那根旧橹。
+  @prop oar_new off
 @end
 @prop co off
 @cam free
@@ -1943,7 +2030,10 @@
   -> ch6_t_wait
 ? 不说了。看火。
   @heart jing 1
-  : 两个人看着同一团火。他把脚往火边挪了挪。
+  @look libai fire
+  @look me fire
+  @act libai warm 3 &
+  : 两个人看着同一团火。他把手往火边挪了挪。
   -> ch6_verse
 
 ## ch6_log
@@ -2012,11 +2102,9 @@
   我: 还有张纸。他说，哪天你不热闹了，再给你看。
   李白|smile: 我看着像不热闹了？
   @act libai cough 1.6
-  @prop dp at me/R model=draft
-  @act me give 1.6 at=libai &
-  @wait 600
-  @prop dp to libai/R 300 arc=.02
-  @pose libai read
+  @hand me me/B 700
+  @pass dp me libai model=draft
+  @hand libai libai/R L &
   @cam libai near
   : 那张纸在嵩山的草里滚过，叫我折了十四年。他凑近火，一个字一个字地看。
   李白: “痛饮狂歌空度日，飞扬跋扈[[为谁雄|d_feiyang]]。”
@@ -2025,6 +2113,7 @@
   我: 他不敢给你看。
   李白|smile: 有什么不敢。骂得好。
   李白: ……为谁雄。这个人，那会儿就看出来了，也不说一声。
+  @hand libai libai/B 800
   @prop dp off
   : 他把纸折好，没有还给我。
   @item dufu_poem -1
@@ -2036,7 +2125,10 @@
   李白: 明年吧。我那会儿是这么说的，明年又不是见不着。
 @end
 @pose libai sit
+@act me warm 3 &
+@cam me hands
 > 我把手伸到火上去烤，好让它有点事做。
+@cam libai~me near
 ? 他过得苦，可是每天都在写。
   @set c6_ku
   @heart qing 1
@@ -2167,8 +2259,9 @@
 
 // 他把今天全记在一张纸上。扔到最后，剩二十八个字
 ## ch6_poem
+@hand libai libai+0,.35,-.2 stay 700
 @prop dp at libai/R model=draft
-@act libai give 1.4 at=me &
+@act libai give 1.6 at=me &
 @cam libai~me near
 : 他从背后摸出一张纸，密密麻麻，写得纸都翘起来了。
 李白: 我也写了。今天的事，一样没落。
@@ -2327,9 +2420,12 @@
   李白: 然后洞庭，宣城。[[敬亭山|d_jingting]]还没看够。
 ? （把外衣披在他肩上）
   @heart qing 1
-  @goto me libai+.1,0,-.5 face=libai
-  @act me give 1.5 at=libai &
+  @goto me libai+.1,0,-.42 face=libai
+  @prop jk at me/R model=jacket
+  @hand me libai/B LR stay
+  @prop jk to libai/B 300 arc=.03
   @set c6_coat
+  @hand libai libai/B 1200 &
   : 是在长安换的旧袍子，补过两回。他摸了摸料子。
   李白: 不如你头一件。那件轻得像没有。
 @bond libai 2
@@ -2358,6 +2454,7 @@
   @set c6_called
   我: 太白，我走了。
   @act libai wave 2.4 &
+  @cam libai near
   : 他没睁眼，举起一只手晃了晃。
   李白|smile: 下回，早点来。
   @if flag.c6_confess
@@ -2375,6 +2472,8 @@
     李白|smile: 下回，早点来。
     -> ch6_leave
   ? 不叫了，让他睡。
+    @pose player idle
+    @act me standup 1.2
     : 我站起来的时候，他说了句梦话。好像在问路。
     @novel 我没有叫他。他说过走之前叫一声，我走到水边，又走回来，他睡得正沉，嘴里含含糊糊，在问谁前头是什么地方。我站着听了一会儿，没有人应。我就小声应了一句。
     -> ch6_leave

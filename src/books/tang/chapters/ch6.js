@@ -128,10 +128,10 @@ export default {
   ],
   // 机器可读的清单：长卷必须有的点、插画、临时道具（tools/v2_story_check.mjs 会核对）
   needs: {
-    points: ['beach', 'boat_new', 'boatman', 'post', 'pier', 'libai', 'rock', 'steps', 'steps_wet', 'tree', 'tree_seat', 'tree_sit', 'tea', 'tea_seat', 'tea_jars', 'tea_back', 'tea_post', 'iou', 'child', 'gate', 'gate_sky', 'guard', 'start', 'boat', 'boat_b', 'boat_c', 'night', 'night_b', 'night_c', 'fire'],
+    points: ['beach', 'boat_new', 'boatman', 'post', 'post_w', 'rock_w', 'tea_pole', 'pier', 'libai', 'rock', 'steps', 'steps_wet', 'tree', 'tree_seat', 'tree_sit', 'tea', 'tea_seat', 'tea_jars', 'tea_back', 'tea_post', 'iou', 'child', 'gate', 'gate_sky', 'guard', 'start', 'boat', 'boat_b', 'boat_c', 'night', 'night_b', 'night_c', 'fire'],
     panels: ['river', 'night'],
     cg: ['c6_layers', 'c6_pardon', 'c6_tree', 'c6_song', 'c6_third', 'c6_fog', 'c6_fogpass', 'c6_wide', 'c6_palm'],
-    items: ['phone', 'coin', 'ginger', 'draft', 'stick', 'tissue', 'oar_broken', 'oar_old', 'palm_wet', 'wjug', 'iou_clean', 'boat_up'],
+    items: ['phone', 'coin', 'ginger', 'draft', 'stick', 'tissue', 'oar_broken', 'oar_old', 'palm_wet', 'wjug', 'iou_clean', 'boat_up', 'pardon', 'chisel', 'sapling', 'rope', 'bowl', 'jacket'],
   },
   // 玩法里的随口话（一句一行，按次序或随机出）。when 由玩法决定
   lines: {

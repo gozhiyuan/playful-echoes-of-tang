@@ -44,6 +44,7 @@
 杜甫: 这一趟出来，我敲过六扇门。开了三扇。
 > 他说的不是门。
 @set w8_asked
+@act dufu wipe 2.2 &
 : 他抬手抹了一把脸上的雨，还是没有动。
 > 那扇门旧得发黑。不知道二十年前是什么样子。
 : （按住“揭”，看看二十年前）
@@ -57,14 +58,23 @@
 @goto me door_me
 @cam door wide
 ? 我来敲。
+  @goto me door d=.62
+  @act me knock 1.8 &
+  @sfx knock
   : 我敲了三下。
 ? 你来敲。你敲，他才认得。
+  @hand dufu dufu+0,.92,.16 LR 900
+  @goto dufu door d=.62
+  @act dufu knock 1.8 &
+  @sfx knock
   : 他把手在衣裳上擦干，敲了三下。衣裳是湿的，白擦了。
 ? 问他：推，还是敲？ {if flag.x_tuiqiao_done}
   杜甫: 敲。半夜推门进来的，都是官差。
   > 有个和尚为这个字，撞过京兆尹。他没问过屋里的人。
+  @goto dufu door d=.62
+  @act dufu knock 1.8 &
+  @sfx knock
   : 他敲了三下。
-@sfx knock
 @wait 900
 : 屋里的灯，灭了。
 : 墙那边扑通一声，像有人翻了出去。
@@ -98,12 +108,15 @@
 : 墙头上露出半张脸，全是泥。
 大郎: 阿爷，走了没有？
 卫八: 下来！是客！
-: 一个十八九岁的后生滑下来。杜甫看着他，往前走了一步。
+@look dufu dalang
 @cam dufu near
+@goto dufu dufu+0,0,.7 speed=1.2 &
+: 一个十八九岁的后生滑下来。杜甫看着他，往前走了一步。
 杜甫: 卫八……
 卫八: 那是我大郎。
 @wait 900
 @cam dalang~dufu near
+@look dufu weiba
 : 杜甫看看小的，又看看老的，像看一页书的正面和背面。
 @memo weiba w8_dalang
 @road w8_door
@@ -168,8 +181,13 @@
 ? 我去剪。
 ? （已经在找剪刀了）
 @cam ajiu near
+@prop lp at ajiu/R model=lantern
+@hand ajiu ajiu+-.12,1.15,.3 stay &
+@look ajiu me
 : 姑娘摘了墙上的灯，看了我一眼。
 阿韭: 你会剪么？别给我剪秃了。
+@prop lp off
+@look ajiu none
 @cam free
 @quote 杜甫: 你也是。
 
@@ -188,6 +206,7 @@
 
 ## w8_cut_go
 @goto me bed_me
+@prop lp at ajiu/R model=lantern
 @cam bed wide
 @if flag.leave_jiu=='jiu'
   阿韭: 这一畦是阿爷没成家的时候种的。剪了二十年，没断过。
@@ -198,8 +217,11 @@
   阿韭: 阿娘种的。她嫁过来头一天就种，说这个人靠不住，韭菜靠得住。
 @end
 阿韭: 我就叫阿韭。她说好养。
+@hand ajiu ajiu+-.12,1.62,.26 stay
 : 她把灯举高了。窗纸上有两个人影，头凑着头。
 杜甫的声音: 张十二呢？
+@prop lp off
+@hand ajiu none
 @mode jiu
 @set w8_cut
 @image chunjiu
@@ -230,25 +252,42 @@
 @cg none
 @cam table wide
 豆子: 阿伯吃三碗了。
-: 阿韭在桌子底下踢了他一脚。大郎的碗早空了，不好意思添。
+@goto ajiu douzi d=.55
+@hand ajiu douzi/B 1200 &
+: 阿韭在后头拽了他一把。大郎的碗早空了，不好意思添。
 > 锅里还剩一碗。每个人都看见了，每个人都说饱了。
 ? 盛给杜甫。
   @set w8_bowl du
-  : 他推给豆子。豆子看他阿娘。碗转了一圈，又回到他跟前。
+  @goto me dufu d=.9
+  @pass wb me dufu model=bowl
+  @goto douzi dufu d=.8
+  @pass wb dufu douzi
+  @pass wb douzi dufu
+  : 他推给豆子。豆子又推回来。碗转了一圈，还在他跟前。
   杜甫: ……那我吃。
+  @hand dufu dufu/H 2000 &
   : 他吃得很慢，一粒也没有剩。
 ? 盛给大郎。
   @set w8_bowl dalang
   大郎: 我不饿。
   阿韭: 你翻墙的时候肚子叫，我在屋里都听见了。
+  @goto me dalang d=.9
+  @pass wb me dalang model=bowl
+  @face dalang dalang+0,0,-1
+  @hand dalang dalang/H 2000 &
   : 他端过去，背过身吃。
 ? 盛给还在灶上的人。
   @set w8_bowl niang
   @heart qing 1
+  @prop wb at me/R model=bowl
+  @hand me me/R L &
+  @goto me stove d=.9
   : 灶房里安静了一下。
   女人的声音: ……放那儿吧。
-  : 她端着碗靠在门边吃。一晚上，头一回看见她坐下来，坐的是门槛。
+  @act me give 1.6 at=stove &
+  : 帘子后头，她坐在门槛上吃。一晚上，那边头一回没有脚步声。
   @memo weiba w8_niang
+@prop wb off
 卫八: 今天谁也不许先睡。
 杜甫: 明天——
 卫八: 没有说明天。
@@ -281,13 +320,22 @@
   -> w8_idle
 @set w8_drink
 @goto me t_me
+@pose player sit
+@prop b1 at weiba/R model=cup
+@prop b2 at dufu/R model=cup
+@prop b3 at me/R model=cup
 @cam weiba~dufu near
+@act weiba toast 2 at=dufu &
 卫八: 头一杯，是你欠我的。
 杜甫: 那顿饭是你欠我的。
 卫八: 你在外头喊的，全村都听见了。这也算一杯。
+@act weiba drink 3 &
+@act dufu drink 3 &
 : 两个人为谁欠谁，喝了四杯。
 @if flag.w8_word=='told'
   卫八: 走之前那天，有个人说，再见面要二十年。我说不可能，赌一顿饭。
+  @look weiba me
+  @wait 600
   : 他转过头，把我看了好一会儿。
   卫八: 那个人，跟你有点像。
   我: 那今天这顿……
@@ -297,25 +345,57 @@
 @elif flag.w8_word=='kept'
   卫八: 那年说好了，过两年再聚。边上还站着个人，嘴张了两回，没出声。
   杜甫: 我也看见了。
+  @look weiba me
+  @look dufu me
+  @act me drink 3 &
+  @cam me near
   : 两个人一起看我。我低头喝酒。
   @memo weiba w8_mouth
 @else
   杜甫: 那年说好的，过两年再聚。
   卫八: 两年。
+  @act weiba drink 3 &
   : 他把这两个字放在嘴里嚼了一下，跟酒一块儿咽了。
 @end
+@look weiba none
+@look dufu none
+@prop b2 off
+@pose dufu idle
+@goto dufu post d=.5
+@hand dufu post LR h=1.25 r=.1
+@cam dufu near
 : 第六杯，杜甫站起来念诗，抱住了门框。
 杜甫: 我没有醉。
 我: 你跟门框说。
 杜甫: 它比你们讲道理。
 ? 替他喝第七杯。
+  @cam me near
+  @act me drink 3 &
   @heart hao 1
   卫八: 行，算他的。你们俩，一个喝，一个赖。
 ? 给他拿件干衣裳。
   @heart jing 1
+  @pose player idle
+  @goto me dufu d=.9
+  @hand dufu none
+  @pass gw me dufu model=cape
+  @hand dufu dufu/R L &
+  @cam dufu hands
   : 他拉着袖子看，是卫八的旧衣裳，肘上补过两层。他摸了摸那块补丁。
   杜甫: ……你也不容易。
+@prop gw off
+@hand dufu none
+@goto dufu t_du face=weiba
+@pose dufu sit
+@prop b2 at dufu/R model=cup
+@cam weiba~dufu near
+@act weiba toast 2.4 at=dufu &
+@act dufu toast 2.4 at=weiba &
 : 第十杯是空的。坛子见底了，两个人还是碰了一下。
+@prop b1 off
+@prop b2 off
+@prop b3 off
+@pose player idle
 @bond dufu 3
 @cam free
 
@@ -331,6 +411,9 @@
 @end
 
 ## w8_post
+@goto dalang post d=.32
+@face dalang post_me
+@hand dalang dalang+0,1.72,.05 stay
 @cam post mid
 : 大郎背靠着门框站直了，拿手比自己的头顶。门框上一道一道，全是刀刻的。
 ? 来，我替你刻。（一个时辰）
@@ -340,6 +423,7 @@
   -> w8_idle
 @set w8_post
 @goto me post_me
+@hand dalang none
 @if flag.leave_mark
   : 最旧的三道挨在一起。两道旧得发黑，边上有一道，歪一点。
   大郎: 这一道，阿爷不许人刨。说是个姓贾的，要回来比的。
@@ -354,7 +438,13 @@
   大郎: 阿爷跟杜阿伯。两个人比谁高，差一点打起来。
   > 一粒米。二十年了，刻痕没有动。人都矮了一点。
 @end
+@prop kn at me/R model=knife
+@hand me post h=1.55 r=.1
+@cam me hands
 : 我替他刻了新的一道。刀尖划过去，木头里头还是白的。
+@hand me none
+@prop kn off
+@cam me~dalang near
 大郎: 阿叔，外头真的见人就抓么？
 > 杜甫说，新安县里，[[十八岁的也开始点名了|w8_xinan]]。
 ? 你今年十六。
@@ -380,6 +470,9 @@
   @cam free
   -> w8_idle
 @set w8_ash
+@goto me bed_me
+@act me throw 1.6 &
+@act ajiu throw 1.8 &
 : 灶灰还是温的。一把一把撒下去，雨点砸出一个一个的小坑。
 阿韭: 你们大人分开了，怎么不写信？
 ? 写过。不晓得往哪儿寄。
@@ -388,6 +481,7 @@
   阿韭: 韭菜才有下一回。
 ? 忘了。
   阿韭: 你这个人倒老实。
+  @act ajiu pickup 1.6 &
   : 她又抓了一把灰。
   阿韭: 阿爷没忘。他一喝多，就讲有个人天天写诗，写得很难懂。
 > 我手机里那个“改天”，还在最上面一行。
@@ -409,6 +503,7 @@
 ## w8_doze
 @cam mat mid
 豆子: 我不困。
+@act douzi nod 1.8 &
 : 他的头已经点了三下了。
 ? 给他讲个故事，哄他睡。（一个时辰）
   @hour 1
@@ -424,14 +519,21 @@
 ? 讲一条船，一天走一千里。
   豆子: 骗人。
   我: 船上的人自己也不信。
-: 他靠着杜甫的胳膊睡着了，睡得一下子很沉。
+@fade black 300
+@goto douzi dufu+.42,0,.02 now face=dufu+.42,0,2
+@pose douzi sit
+@look douzi dufu+.3,.1,.5
+@fade clear 500
 @cam dufu near
+: 他靠着杜甫的胳膊睡着了，睡得一下子很沉。
 : 杜甫没有动。胳膊麻了，也没有动。
 杜甫: 五岁？
 我: 他说五岁半。
 @wait 1000
 杜甫: ……我那个小的，[[要是还在|w8_youzi]]，也这么重了。
+@hand dufu douzi+0,1.02,.2 L stay
 : 他拿袖子替那孩子挡着灯。
+@hand dufu none
 @heart qing 1
 @bond dufu 3
 @memo dufu w8_doze
@@ -443,14 +545,17 @@
   : 檐下的水滴成一条线。纸上那几行字，已经干了。
   -> w8_idle
 @end
+@warp dufu eaves
+@pose dufu write
+@cam eaves mid
 : 杜甫从屋里出来，蹲在檐下，拿膝盖当桌子，在写什么。
 ? 过去，陪他蹲一会儿。（一个时辰）
   @hour 1
 ? 不打搅他。
   -> w8_idle
 @set w8_eaves
-@warp dufu eaves
 @goto me eaves_me
+@pose player crouch
 @cam eaves mid
 > “暮投[[石壕村|w8_shihao]]，有吏夜捉人。”
 杜甫: 老头子翻墙走了。他们把老太太带走了。
@@ -465,6 +570,7 @@
   杜甫: 我晓得。可是那天晚上，我连试都没有试。
 ? （不说话，替他挡着风）
   @heart jing 1
+  @hand me me~dufu:.6 LR h=.5 stay &
   : 灯芯晃了一下，又站直了。他接着写。
 @wait 900
 : 他把末两句也写上了：“天明登前途，独与老翁别。”
@@ -476,6 +582,8 @@
 杜甫: 他的，我没敢问。问了，怕有人答。
 > 他三月里就遇赦了。这会儿多半在哪条船上晕着。
 > 话到嘴边，屋里喊添酒，他就起身了。
+@pose dufu idle
+@pose player idle
 @set w8_libai
 @bond dufu 2
 @cam free
@@ -506,14 +614,22 @@
 年轻的杜甫: 那你脸红什么？
 ? 种韭菜。
   @set leave_jiu jiu
+  @act me pickup 1.6
+  @pass jg me weiba_y model=chives
   : 墙根下有一把别人扔的韭菜根。我捡起来递给他。
   我: 花她看一眼。韭菜，她年年要来剪。
   少年卫八: ……年年？
-  : 他把那把根接过去，手上的泥都没有擦。
+  @hand weiba_y weiba_y/R L 1600 &
+  : 他捧着那把根，手上的泥都没有擦。
+  @prop jg off
 ? 种花。
   @set leave_jiu hua
   我: 她要是不看，你自己看。
+  @act weiba_y pickup 2.6 &
+  @pose dufu_y crouch
+  @cam bed mid
   : 他挖得很深。杜甫蹲在边上念了四句，没有一句跟花有关系。
+  @pose dufu_y idle
 @road w8_plant
 @memo weiba w8_plant
 @cam free
@@ -530,6 +646,10 @@
 > 他们说“两年”的口气，跟我那个老同学说“改天”，一模一样。
 ? 要二十年。
   @set w8_word told
+  @look weiba_y me
+  @look dufu_y me
+  @act dufu_y laugh 2 &
+  @act weiba_y laugh 2 &
   : 两个人一齐看我，然后一齐笑了。
   少年卫八|laugh: 二十年！那我都老了！赌一顿饭！
   我: 赌。
@@ -550,11 +670,23 @@
 少年卫八: 他垫脚了！你看见没有，他垫脚了！
 ? 靠上去，也刻一道。
   @set leave_mark me
+  @goto me post d=.34
+  @face me post_me
+  @prop kn at weiba_y/R model=knife
+  @goto weiba_y post_me
+  @hand weiba_y post h=1.68 r=.1
+  @cam me near
   : 我站直了。刀在头顶上轻轻一响。
+  @hand weiba_y none
+  @prop kn off
   年轻的杜甫: 贾兄比我们都……歪一点。
   少年卫八: 留着！回来再比！
 ? 不刻了。
-  : 我把小刀合上，放回窗台。
+  @goto me post d=.6
+  @prop kn at me/R model=knife
+  @act me pickup 1.6 &
+  : 我把小刀搁回门边。
+  @prop kn off
   > 门是他家的。留两个人的就好。
   @set w8_nomark
 
@@ -572,7 +704,13 @@
 @warp weiba door_in
 @cam door wide
 : 雨停了。山露出来，一层一层的，洗得很干净。
+@pose weiba idle
+@prop lp at weiba/L model=lantern
+@hand weiba weiba+.14,1.12,.28 L stay &
 : 卫八提着灯送到门口。天早就亮了，他忘了吹。
+@goto dufu weiba d=.95
+@cam weiba~dufu near
+@pass jc weiba dufu model=chives
 卫八: 拿着，路上吃。
 : 一把韭菜，扎了根草绳。
 杜甫: 到华州就蔫了。
@@ -595,6 +733,7 @@
   @set w8_bye bet
   @heart qi 1
   卫八|laugh: 你别说！你上回一说，就是二十年！
+  @act dufu laugh 1.8 &
   : 杜甫也笑了。笑着笑着，两个人都去看那座山。
 @cg w8_door pull 6000
 : 杜甫走出去二十来步，回头。又走，又回头。
@@ -647,6 +786,7 @@
   : 我把手往袖子里缩了缩。
 ? 窗台上那三封信，怎么没写地方？
   @call w8_dixiong
+@hand dufu dufu+-.1,.3,.5 1400 &
 : 他往火里添了一根柴，添得很小心，像在添钱。
 杜甫: 贾兄，他来过了。
 我: 谁？
@@ -657,7 +797,12 @@
 杜甫: 死了的，哭一场，也就过去了。活不见人的，天天要从头想一遍。
 杜甫: 今夜你别走。他要是再来，你替我看看，是人，是梦。
 ? 我不走。
-  : 他点点头，把鞋摆正了，才躺下。像要出门。
+  @act dufu nod 1
+  @prop xz at cot+0,.01,.62 model=shoes
+  @hand dufu xz LR stay
+  @cam dufu mid
+  : 他点点头，把鞋摆正了。像要出门。
+  @hand dufu none
 ? 你想他是人，还是梦？
   杜甫: 我想他鞋是干的。
 -> w8_dreaming
@@ -673,6 +818,9 @@
   杜甫: 洛阳那个家？如今谁也不在了。信送到门口，喊谁出来接？
 ? 写他们去年住的地方。
   杜甫: 去年在山东。山东今年又在打仗。
+@hand dufu dufu+-.2,.2,.4 stay 700
+@prop pp at dufu/R model=sheet
+@act dufu give 1.6 at=me &
 : 他从底下抽出一张纸，压在灯跟前。
 杜甫: [[白露|w8_shedi]]那天写的。
 杜甫: “戍鼓断人行，边秋一雁声。露从今夜白，月是故乡明。”
@@ -687,7 +835,10 @@
 杜甫: “有弟皆分散，无家问死生。寄书长不达，况乃未休兵。”
 我: 送不到，还封上做什么？
 杜甫: 先写好了。哪天有人问着路找来，就省得现写。
+@prop pp off
+@hand dufu dufu+0,.45,.42 LR stay
 : 他把三封信码齐，拿锅盖压上，怕夜里风大。
+@hand dufu none
 @poem w8_shedi
 @codex w8_shedi
 @road w8_di
@@ -723,7 +874,9 @@
   李白: 贾兄，我是他梦里的。
   李白: 他不知道的，我也不知道。你倒是知道。
   : 他看着我，等着。
-: 他走到门口，拿手挠了挠头发，全白了。
+@goto libai libai+0,0,.9 speed=1.2
+@hand libai libai/H 2200 &
+: 他走了两步，拿手挠了挠头发，全白了。
 杜甫: 再坐一会儿。
 李白: 每回都是你留，我走。换一回吧。
 : 他没有走成。是梦先走了。
@@ -767,6 +920,8 @@
 @else
   杜甫: 吐了？
   我: 吐了三回。
+  @emote dufu laugh
+  @hand dufu dufu/H 2600 &
   : 他笑了，拿袖子挡着脸，肩膀一抖一抖的。
   杜甫: 那是他。梦里那个，太稳当了。
 @end
@@ -794,9 +949,17 @@
 
 ## w8_li_kept
 @set c6b_li kept
+@hand me me+0,1.02,.32 LR stay
+@look me me+0,.9,.4
+@cam me hands
 : 我看着自己的手。
 杜甫: 你手怎么了？
 我: 冷。
+@look me none
+@hand me none
+@goto me dufu d=.9
+@cam dufu~me near
+@pass qt dufu me model=quilt
 : 他把自己那床被子分了一半过来，没有再问。
 @if flag.parting=='kept'
   杜甫: 石门那天，你也冷。
@@ -812,12 +975,18 @@
 // ───────── 写下来 ─────────
 
 ## w8_write
+@prop qt off
+@goto dufu paper d=.55
+@pose dufu write
 @cam paper near
 : 他爬起来，把灯芯剪短了一点，省油。然后写。
 杜甫: “落月满屋梁，犹疑照颜色。”
+@look dufu dufu+0,2.6,.5
 : 写到这一句，他抬头，看了看那根屋梁。
+@look dufu none
 @poem w8_meng1
 @codex w8_meng
+@hand dufu dufu+.2,.36,.45 L 1600 &
 : 帘子那头咳了一声。他把灯往那边挪了挪。
 杜甫: 还有一首。
 : 他写得慢，写一句，听一听，像有人在边上说，他在记。
@@ -840,12 +1009,16 @@
 ? 问他几句。
   @ask w8_meng2
 ? 不问了，火快灭了。
+  @act me pickup 1.6 &
   : 我把最后一根柴添上。他没有拦。
 -> w8_letter
 
 ## w8_letter
+@pose dufu sit
+@goto me dufu d=.9
 @cam dufu~me near
 @prop lt at dufu/R model=letter
+@hand dufu dufu/R L &
 : 他把两首抄在一张纸上，折好，封口抹了三遍，抹得很平。
 @if flag.c6b_li=='told'
   杜甫: 江那么长，不晓得他在哪一段。
@@ -855,20 +1028,22 @@
 ? 给我。我见着他，就交给他。
   @set c6b_letter carry
   @road w8_letter
-  @act dufu give 1.5 at=me &
-  @prop lt to me/R 400 arc=.04
+  @pass lt dufu me
   杜甫: 路上别折。
   杜甫: ……折了也不要紧。你替我跟他说，鞋湿了，要拿火烤，别放在太阳底下晒。
   @memo dufu w8_letter
 ? 你留着。等他来，自己给他。
   @set c6b_letter keep
+  @hand dufu cot+.2,.12,0,y stay
   @prop lt off
   : 他想了想，把信压在枕头底下。
   杜甫: 也好。他要是今夜还来，我就念给他听。
   @memo dufu w8_keep
+@hand dufu dufu+.15,.2,.5 LR 1500 &
 : 天快亮了。他把锅挪开，给我腾出一块能坐直的地方。
 > 纸边已经卷过来了。外头不是秦州的山，是一片白。
 @if flag.c6b_letter=='carry'
+  @hand me me/L 1300 &
   > 我摸了摸袖子。信在。
 @end
 @prop lt off

@@ -8,6 +8,7 @@ import { host } from '../platform/index.js';
 import { normalize, fitClips, ownClips } from './retarget.js';
 import { legsOf, measureGait, pace, settle, lift, mendHem, robeOf, drape } from './gait.js';
 import { grips } from './hands.js';
+import { arms } from './arms.js';
 const loader = new GLTFLoader(), cache = new Map();
 export const ANIMALS = ['cat', 'deer', 'horse', 'monkey', 'crow', 'crane', 'donkey'];
 // ---------- 人物表与画质档：名字 → 文件 ----------
@@ -128,7 +129,7 @@ export class Actor {
     for (const t of this.tw || []) { t.b.quaternion.copy(t.q); if (t.p) t.b.position.copy(t.p); } /* 先还原：动作里没有的轨不会重写骨骼，叠加的部分会逐帧累积 */ this.weigh(dt); this.mixer?.update(dt); for (const t of this.tw || []) { t.q.copy(t.b.quaternion); if (t.p) t.p.copy(t.b.position); }
     if (!world || !this.root) return this.cups(dt); const cam = world.camera?.position, near = film || !cam || (cam.x - p.x) ** 2 + (cam.z - p.z) ** 2 < 260;
     if (this.legs && near && !world.scroll && this.g.parent === world.scene && !this.fly && !this.mount && dt > 0) { this._ik = 1; const stand = !G && STILL.test(this.clip) && !this.clip.endsWith('_sit'); if (going > .02 || stand) { const L = this.legs, still = this.vel < .3 && !jump; L.idleT = stand && still && Math.abs(om) < .2 ? (L.idleT || 0) + dt : 0; if (going > .02 || L.idleT < 1.6 || L.busy || (this._lt = (this._lt || 0) + 1) % 4 === 0) { this.g.updateMatrixWorld(true); const f = this.vel > .1; L.busy = settle(L, { g: this.g, dt, S, v: this.vel, loco: going, ux: f ? this.ux : Math.sin(this.yaw), uz: f ? this.uz : Math.cos(this.yaw), world, low: low * going, stand, still, ground: Math.abs(world.heightAt(p.x, p.z) - p.y) < .3, onStep: (i, k) => world.app.footfall?.(this, i, k, world) }); } } else lift(this.legs); } else if (this._ik) { this._ik = 0; lift(this.legs); }
-    if (near && this.robe && !FLAT.test(this.pose) && (G || this.robe.B.a > .004) && !SEAT.has(this.basePose)) { this.g.updateMatrixWorld(true); drape(this.robe, this.legs, this.yaw, dt); } if (near) this.alive(dt, world, om, film); if (this.grip) grips(this, dt); this.cups(dt);
+    if (near && this.robe && !FLAT.test(this.pose) && (G || this.robe.B.a > .004) && !SEAT.has(this.basePose)) { this.g.updateMatrixWorld(true); drape(this.robe, this.legs, this.yaw, dt); } if (near) this.alive(dt, world, om, film); if (this.grip) grips(this, dt); if (this._arm) arms(this, dt); this.cups(dt);
   }
   /** 叠加层：呼吸、转弯时身子的倾侧、转头看人（胸颈头分着转，有限度） */
   alive(dt, world, om, film) {

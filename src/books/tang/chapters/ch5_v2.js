@@ -18,6 +18,7 @@ export default {
     { id: 'peidi', name: '裴迪', model: 'peidi', at: 'peidi', pose: 'crouch', era: 757, if: DAY, talk: 'ch5_peidi', wander: 0 },
     { id: 'soldier', name: '守街的兵', model: 'soldier_rebel', at: 'gate_x', pose: 'idle', era: 757, if: 'flag.c5_song && flag.c5_soldier && !flag.c5_dufu_gone', talk: 'ch5_soldier', wander: 0 },
     { id: 'soldier', name: '守街的兵', model: 'soldier_rebel', at: 'soldier', pose: 'idle', era: 757, if: DAY, talk: 'ch5_soldier', wander: 0 },
+    { id: 'guard', name: '军士', model: 'soldier_rebel', at: 'gate_x', pose: 'idle', era: 757, if: 'false', wander: 0 }, // 只由剧本 @show 出来：搜信、搜门的那个
     // 743 正月十六
     { id: 'xm_c', name: '十岁的小满', model: 'xiaoman_child', at: 'stall', pose: 'sleep', era: 743, talk: 'ch5_wait', wander: 0 },
     { id: 'huji', name: '胡姬', model: 'huji', at: 'huji', pose: 'idle', era: 743, talk: 'ch5_o_huji', wander: 0 },
@@ -64,7 +65,7 @@ export default {
     points: ['start', 'pole', 'slab', 'slab_x', 'lantern', 'stall', 'stall_me', 'toys', 'huji', 'stove', 'wallb', 'dufu', 'wall_me', 'soldier', 'letter', 'peidi', 'garden', 'gate', 'gate_s', 'gate_me', 'gate_k', 'gate_x', 'cl_in', 'cl_up', 'cl_x', 'cl_go', 'go_dufu', 'cl_box', 'cl_d', 'cl_k1', 'cl_k2', 'cl_k3'],
     panels: ['cellar'],
     cg: ['c5_street', 'c5_knife', 'c5_read', 'c5_wait', 'c5_burn', 'c5_pin', 'c5_spring', 'c5_gate', 'c5_liu'],
-    items: ['phone', 'lamp', 'whistle', 'hook'],
+    items: ['phone', 'lamp', 'whistle', 'hook', 'book', 'letterbag', 'letter', 'coin', 'basket', 'sheet', 'inkstick', 'draft', 'babe', 'charcoal', 'timber', 'bundle', 'lantern', 'hairpin'],
   },
   // 惊鸟：when = start 开头｜near 头一只抬头｜flush 惊起一回｜torch 火把转过来｜last 快到了
   lines: {

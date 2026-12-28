@@ -41,7 +41,10 @@
   @cam liyangbing near
   李阳冰: 老夫的扫帚呢？
   我: 在树底下。它在扶树。
-  : 他走过去看了看，绕着树走了一圈。
+  @look liyangbing pine
+  @wait 900
+  : 他朝树底下看了好一会儿。
+  @look liyangbing none
   李阳冰: ……笔画是对的。撇长了些。
 @elif item.xuejiu
   李阳冰: 他是不是跟你说松树的事了？
@@ -74,9 +77,17 @@
   李阳冰: 嗯。知道让字。
   @memo liyangbing c7_bing
 ? 哪一竖？
+  @look me me+0,.05,.3
+  @wait 500
   : 我低头看。已经踩了。
+  @look me none
   李阳冰: ……就是这一竖。
+  @prop br at liyangbing/R model=broom
+  @hand liyangbing liyangbing/R L 1800 &
+  @cam liyangbing hands
   : 他拿扫帚补了两笔。补得比原来还好，他自己也看出来了。
+  @prop br off
+  @cam liyangbing mid
 李阳冰: 你找谁？
 我: 李太白。我姓……贾。
 @cam liyangbing near
@@ -158,8 +169,11 @@
 ? （在榻边坐下）
   @heart jing 1
   @bond libai 2
-  : 他往里挪了挪，给我腾出一块地方。
+  @hand libai libai+.2,.12,.4 L 1600 &
+  @pose player sit
+  : 他把被子往里拢了拢，给我腾出一块地方。
   李白: 坐稳。这回别急着走。
+@pose player idle
 李白: [[伯禽|z_sunnv]]让我支去江对岸抓药了。阳冰在外头扫字。
 @cam libai close
 李白|serious: 门外往东，有棵大松树。树底下，雪里，我埋了一壶。
@@ -183,12 +197,18 @@
   李白: 我跟人说是我种的。你别拆我的台。
 @elif flag.leave_ch1=='cup'
   李白: 盏子带着没有？枕头底下，把我那只也拿出来。
+  @hand me me/B 700
   @prop cp at me/R model=cup
+  @prop c2 at libai/R model=cup
+  @hand libai me/R stay &
+  @act me give 2.6 at=libai &
   @cam me hands
   : 我从怀里摸出我的，两只搁在一块儿。
   @cam libai near
   李白: 你那只，我这只，口子对口子。
   李白|smile: 对上了，不漏。
+  @hand libai none
+  @prop c2 off
 @else
   @prop cp at me/R model=cup
   李白: 盏子没丢吧？
@@ -538,7 +558,10 @@
   @set c7_heng kept
   小满: 那这一首，收不收？
   我: 收。哭是真的。
+  @pose xiaoman write
+  @cam xiaoman hands
   : 她提笔写上题目：哭晁卿衡。
+  @cam xiaoman near
   小满: 晁大人要是自己看见这一首，该怎么办？
   我: 该高兴吧。没有几个人看得见别人是怎么哭他的。
   -> ch7_heng_end
@@ -552,10 +575,14 @@
 李白: 哪个晁衡？
 我: 你写“明月不归沉碧海”的那个。船漂到南边去了。他又走回了长安。
 @wait 1800
-: 他躺着，看着屋顶，看了好一会儿。
+@look libai libai+0,2.6,.6
+: 他靠着，看着屋顶，看了好一会儿。
+@look libai none
 李白: 那我白哭了？
 ? 白哭了。
   李白|laugh: 好！
+  @act libai laugh 1.5
+  @act libai cough 2.4 &
   : 他笑得咳起来，咳完了还在笑。
 ? 也不算白哭。
   李白: 白哭了好。你别安慰我。
@@ -615,7 +642,10 @@
 李白: 岸上忽然就响了。咚，咚，咚。
 李白: 一村子的人，手拉着手，跺着脚唱。没有一个人喊我，也没有一个人哭。
 李白|smile: 他晓得我要溜。他给我留着脸呢。
+@hand libai libai+-.1,.16,.42 stay
+@cam libai hands
 : 他拿手指头在被面上敲，敲的就是那个点子。
+@cam libai near
 李白: “李白乘舟将欲行，忽闻岸上踏歌声。”
 李白: “桃花潭水深千尺，不及汪伦送我情。”
 > “忽闻”。课本上说，这是意外的惊喜。
@@ -658,6 +688,7 @@
 我: ……写在命纸底下。画心跟命纸中间。没人看得见，就没人动它。
 小满: 那他怎么看得见？
 我: 总有一天要坏的。坏了就要修。修的人，会揭开。
+@pose xiaoman write
 : 她低下头接着抄。没再问。
 @memo xiaoman c7_mingzhi
 @novel 我们理了一下午的稿子。小满抄，阳冰校，我补，榻上那个人负责不承认。阳冰骂她丢笔画，骂着骂着，把她写的那张单独放在一边，压平了。我知道这里头大半以后还是会散。我一张一张看过去，恨不得多长几个脑子。
@@ -673,6 +704,7 @@
   @item dapeng_gao 1
   -> ch7_dapeng
 ? 照原样压好。
+  @hand me desk h=.5 1400 &
   : 我把它放回去。墨团跳上来，趴在砚台上，不走了。
   @cam free
 
@@ -735,9 +767,9 @@
 @goto me bedside
 @prop rb at me/R model=ricebowl
 @cam me~libai near
-@act me give 1.6 at=libai &
+@hand me me/R L &
 : 没有白盘子。我找了只白瓷药碟，扣了半碗在里头。
-@prop rb off
+@pass rb me libai
 @cg c7_xun push 6500
 @image diaohu
 李白: 那天借住在她家。七十来岁，姓荀。家里什么也没有。
@@ -756,7 +788,10 @@
   李白: 香。我是怕一吃下去，就得写诗。那天我一个字也不想写。
 我: 后来吃了没有？
 李白|smile: 诗里说没吃。……一粒没剩，盘子我都舔了。
+@hand libai libai/H 1500
+@act libai give 1.8 at=me &
 : 他吃得很慢。吃到第三口，把碟子往我这边推了推。
+@prop rb off
 李白: 我写过那么多好酒好菜。临了想的，是这个。
 @set c7_rice
 @bond libai 3
@@ -792,10 +827,10 @@
 ## ch7_reply_carry
 @cam libai~me near
 我: 子美在秦州写的。他叫我见着你就给你。
-@act me give 1.5 at=libai &
+@pass lt me libai
+@hand libai libai/R L &
 : 他接过去，没有拆，先看封口。
 李白: 你看看这封口。抹得比我的字都齐。
-@prop lt off
 : 拆开，两首。他看得很慢，念出声来的只有两句。
 李白: “三夜频梦君，情亲见君意。”
 李白: ……三夜。那三夜我在江上，有一夜在吐。
@@ -805,8 +840,12 @@
   李白: 我知道。他写得那么小心，一个“死”字，绕着走了两首。
 @cam libai near
 李白: 我什么时候说过“来一趟不容易”？我去他那儿，从来都容易。
+@hand libai libai+.25,.12,.05 L 900
+@hand libai libai/R L
 : 他把信折好，放进枕头底下，又拿出来，看了看最后一行。
 李白: “千秋万岁名，寂寞身后事。”他把后头的都替我写了。
+@prop lt off
+@hand libai none
 @set c7_got_letter
 @codex c7_huixin
 -> ch7_reply_write
@@ -830,6 +869,7 @@
 -> ch7_reply_write
 
 ## ch7_reply_write
+@pose player write
 李白: 拿笔。我说，你写。
 李白: 子美。头白了。没回匡山。
 : 我写完，等着。
@@ -860,7 +900,13 @@
 ? 就写“不急”。
 ? 写“慢慢来”。
   李白|smile: 慢慢来。这个好。像你说的话。
+@pose player idle
+@prop lt at xiaoman/R model=letter
+@cam xiaoman near
+@hand xiaoman xiaoman/H 900
+@hand xiaoman xiaoman+.25,.2,.35 1500 &
 : 小满把信吹干，收进箱子最底下那一层。
+@prop lt off
 小满: 蜀中远。我一站一站托人。
 @memo libai c7_reply
 @road r7_reply
@@ -918,9 +964,13 @@
 @elif flag.leave_cup7=='stay' && !flag.c7_26cup
   @set c7_26cup
   @cam laogu near
+  @prop cg at laogu/R model=cup
+  @hand laogu laogu+-.08,1.12,.3 stay
   : 他手里端着一只旧盏，喝的是茶。
   我: 这个哪儿来的？
   老谷: 家里传下来的。不值钱，有个口子。
+  @hand laogu none
+  @act laogu drink 3 &
   : 他喝的时候，把缺口转到外头去了。
   老谷: 我爷爷说的，这么拿，就看不出来。
 @elif flag.leave_rice && !flag.c7_26rice
@@ -963,10 +1013,16 @@
   送货的: 小学三年级，背不出来，罚站。站了一节课，就看墙上他那张像。
   送货的|laugh: 我当时恨死他了。
 ? （帮他把酒倒上）
+  @prop wj at me/R model=wjug
+  @hand me offer h=.35 2200 &
   : 他自己没倒。他说开车。
 送货的: 去年我爸走。半夜往家开，四百多公里，脑子里什么也没有。
 送货的: 就剩这个。床前明月光。一遍，一遍。
 送货的: 小时候背了有什么用？我就是来跟他说一声，有用。
+@prop wj off
+@pose driver idle
+@look driver me
+@act driver dust 1.8 &
 : 他站起来，拍了拍裤子，看看我。
 送货的: 你在这儿上班？衣裳挺像。
 ? 算是吧。
@@ -1079,13 +1135,20 @@
 @era 762
 @warp player bedside
 @cam libai~me mid
+@goto xiaoman bedside+.95,0,.1 now face=bed
+@prop ld at bed~bedside:.75 model=lamp
+@act xiaoman pickup 2 &
+@cam xiaoman~libai near
 : 天黑得很快。
 @if flag.buried_lamp
   : 小满点了灯，放在榻边。灯座的缝里还有长安的土。
   小满: 在地底下待了十几年，一点就着。
 @else
+  @hand xiaoman ld LR h=.32 1800 &
   : 小满点了灯，放在榻边，拿手拢了拢。
 @end
+@cam libai~me mid
+// 不演：已经坐着了
 : 他坐起来了，背后垫着三个枕头，还披了件袍子。
 李白: 贾兄。再来一首。
 我: 你该歇着。
@@ -1149,13 +1212,21 @@
 李白: 大夫没加黄连吧？
 伯禽: 加了。我叫他加的。
 @cam boqin_b~me near
+@prop yg at boqin_b/R model=bundle
+@act boqin_b pickup 1.6 &
+@wait 700
+@prop yg to boqin_b+.4,.02,.3 300 arc=.02
+@look boqin_b me
 @if flag.tm_bear
   : 他把药放下，盯着我看，忽然压低了嗓子。
   伯禽: 您吼一声，我听听。
   我: ……嗷。
   伯禽|laugh: 是您！还是像牛！
 @elif flag.tm_owe
+  @hand boqin_b boqin_b+-.08,1.12,.42 stay
+  @cam boqin_b hands
   : 他把药放下，看看我，伸出一根小指头。
+  @cam boqin_b~me near
   伯禽: 月亮还没还我。
   李白: 在缸里。一直在缸里。
 @elif flag.tm_done
@@ -1190,14 +1261,27 @@
 ? （把榻边的位子让给他）
   @heart qing 1
   @memo libai c7_bei
+  @goto me bedside+1,0,-.3 face=bed
+  @goto boqin_b bed~bedside:.75
+  @face boqin_b bedside
+  @pose boqin_b sit
+  @cam libai~boqin_b near
   : 他坐下来，坐得很直，像坐在什么盖子上头。
+  @hand libai boqin_b/B stay
   : 李白伸出手，在他背上拍了两下。
   李白: 有雪。
+  @hand libai none
   : 雪早就化了。
 ? 药给我，我来煎。
   @heart jing 1
   伯禽: 您不会。他说您煮什么都糊。
   > 这话也传下来了。
+@prop yg off
+@pose boqin_b idle
+@goto boqin_b stove
+@face boqin_b boqin_b+0,0,1
+@act boqin_b pickup 2 &
+@cam boqin_b mid
 : 他端着药罐去了灶边，把背对着我们。水开得很慢。
 @codex c7_boqin
 -> ch7_zhang
@@ -1216,6 +1300,7 @@
 @cam libai near
 李白: 贾兄，我躺着没事，替你算了一笔账。
 李白: 你在我这儿存了些什么，我都记着呢。
+@hand libai libai+-.02,.42,.36 LR 2600 &
 : 他从被子里伸出手，掰手指头。
 @if flag.told_yong=='yes'
   李白: 头一笔，庐山。你说往后有个[[永王|c7_pishu]]来请，请三回。
@@ -1549,13 +1634,23 @@
 -> ch7_askmoon
 
 ## ch7_askmoon
+@goto me bedside
 @cam libai~me near
+@hand me libai+-.05,.38,.5 L stay &
+@wait 300
+@hand libai me/L stay
+@cam me~libai hands
 : 灯芯跳了一下。他忽然攥住我的手腕，攥得很疼。
+@cam libai~me near
 李白: 贾兄，我怕。
 @wait 1600
+// 不演：他没有说
 : 我等着他说下半句，等他把它说成笑话。
 李白: ……没有了。就这一句。你别记。
 @wait 1400
+@hand libai none
+@wait 300
+@hand me none
 : 他把手松开了。
 @cam libai near
 李白: 外头有月亮没有？
@@ -1617,9 +1712,11 @@
   李白: 怎么样？
   @prop cp at me/R model=cup
   : 我把盏子递过去。一进门，它就没了。盏里只有江水。
-  @act libai take 1.4 &
-  @prop cp off
+  @pass cp me libai
+  @hand libai libai/R L
+  @look libai libai+0,.2,.4
   : 他两只手捧着，低头看。
+  @look libai none
   李白: 嗯。来过。
   李白|smile: 你摸，水还是凉的。
   @memo libai c7_moon
@@ -1672,17 +1769,27 @@
 李白|smile: 你早说呀。我鞋都穿好了。
 : 左右穿反了。
 @if item.xiaoman_lamp || flag.buried_lamp
+  @prop ld at me/R model=lantern
+  @hand me me+-.16,1.12,.26 stay
+  @cam me near
   : 我提着小满那盏灯。灯上的“{word}”字在雪地上晃。
 @end
 @cam yangbing mid
 : 我们从阳冰窗下过去。他屋里的灯灭了。
 : 灭得太快。是听见我们开门，才吹的。
+@prop ld off
 @set c7_atriver
 @warp player rock_b
 @warp libai rock
 @cam moon wide
 : 他靠在我肩上走完了那段雪路，轻得像没有。
+@prop cp at me/R model=cup
+@prop wj at me/L model=wjug
+@hand me me/R L stay
+@cam me near
 : 矶石上没有风。我倒了一盏，月亮就在盏子里。
+@prop wj off
+@hand me none
 @cam libai~me near
 李白: 你别说话。它好不容易来一趟。
 ? 后来有人说，你是[[下水捞月亮|z_zhuoyue]]去的。
@@ -1714,6 +1821,7 @@
 : 石头上搁着那只盏子。缺了口的那一边，转在外头。
 : 盏子空了。月光照在里头。
 : 墨团蹲在旁边，看着水。
+// 不演：大图盖着
 : 我倒了一盏，洒在江里。又倒了一盏。
 @cg none
 @image kongbei
@@ -1740,10 +1848,14 @@
   我: 多。
   李白|smile: 吵就好。别太安静了。
 李白: 盏子给我。我拿着，不喝。
+@pass cp me libai model=cup
+@hand libai libai/R L
 : 他两只手捧着，像捧着个会飞的东西。
 李白: 贾兄，你先睡。我替你看着它。
 我: 说好了是我守着你。
 李白: 那就一块儿守。看谁先困。
+@prop cp off
+@hand libai none
 : 灯油还剩一指深。他小声在念什么。我听着听着，头低下去了。
 @fade black 1200
 @set c7_gone
@@ -1772,7 +1884,13 @@
 @cam libai~me near
 李白: 它自己来？
 我: 来。得等一等。
-: 我把榻挪到窗子跟前，支开一道缝。然后俯下身，把灯吹了。
+@goto me window d=.6
+@hand me window h=1.35 900
+@goto me bedside
+@act me bow 1.4 &
+@cam me near
+: 我把窗子支开一道缝，正对着榻。然后俯下身，把灯吹了。
+@cam libai~me near
 @set c7_lampout
 李白: 哎。黑灯瞎火的，你做什么。
 我: 你别说话。它好不容易来一趟。
@@ -1826,8 +1944,13 @@
   > 他没有跺脚。
 @end
 : 天亮了。雪地上多了一行脚印，从屋里到江边，是小满的。她在洗砚。
+@prop yw at boqin_b/R model=bowl
+@hand boqin_b boqin_b/R L
+@cam boqin_b mid
 : 伯禽站在灶前。药煎好了，他端着，没有地方端去。
+@cam liyangbing mid
 : 李阳冰坐在案前写字，没有抬头。
+@prop yw off
 @peel on
 @cam free
 
@@ -1850,7 +1973,8 @@
   @if flag.c7_keep
     李阳冰: 那壶酒。他……尝出来没有？
     ? 没有。他说是好酒。
-      : 他点了点头。扫帚就在手边，他拿起来，又放下了。
+      @act liyangbing nod 1.2 &
+      : 他点了点头。
       李阳冰: 那就好。
       @memo liyangbing c7_shui
     ? 他说您半夜趴在雪里，多不容易。
@@ -1874,15 +1998,32 @@
 : 盏子还在那儿。
 ? 放在原处。
   @set leave_cup7 stay
-  : 我拿袖子把石头上的雪抹开一圈，把它搁稳了。
+  @if flag.last_night=='moon'
+    @act me pickup 1.6 &
+    : 我拿袖子把石头上的雪抹开一圈，把它搁稳了。
+  @else
+    @hand me window h=1 1800 &
+    : 我拿袖子把窗台上的雪抹开一圈，把它搁稳了。
+  @end
 ? 拿去给小满。
   @set leave_cup7 xiaoman
+  @fade paper 400
+  @player wash_b
+  @pose xiaoman idle
+  @fade clear 500
+  @cam xiaoman~me near
+  @hand xiaoman xiaoman+0,.86,.16 LR 900
+  @pass cp me xiaoman model=cup
   : 她在围裙上擦干了手才接。
   小满: 我拿它喝水，行不行？
   我: 行。缺口朝外。
 ? 揣进怀里带走。
   @set leave_cup7 take
+  @prop cp at me/R model=cup
+  @hand me me/B 1500 &
+  @cam me near
   : 凉的。揣了一会儿，还是凉的。
+@prop cp off
 @road r7_cup
 @cam free
 
@@ -1891,13 +2032,16 @@
 @goto me wash_b
 @image canmo
 @cam xiaoman near
+@prop ys at xiaoman/R model=inkstone
+@hand xiaoman xiaoman+-.05,.1,.42 LR stay
 : 小满蹲在水边洗砚台。墨化进江里，一缕一缕，走得很慢。
 小满: 师父。
 : 她没有哭。眼睛是肿的，已经洗过脸了。
 @if !flag.c7_mingzhi
   小满: 师父，要是想给很远的人留句话，写在哪儿丢不了？
   我: ……写在命纸底下。等它坏了，修的人会揭开。
-  : 她点点头，像是记下了一味药。
+  小满: 嗯。
+  : 像是记下了一味药。
   @memo xiaoman c7_mingzhi
   @set c7_mingzhi
 @end
@@ -1931,7 +2075,7 @@
 
 ## ch7_stay
 @cam xiaoman~me near
-@act me take 1.4 at=xiaoman &
+@pass ys xiaoman me model=inkstone
 我: 砚台给我。你洗得不干净。
 小满: ……哪儿不干净？
 我: 池子边上。宿墨不去掉，过几天就臭。
@@ -1961,6 +2105,11 @@
 : 她走出去几步，又回过头来，很大声地说：
 小满: 师父！{word}字，我一天也没写错过！
 @if flag.c7_lun
+  @cam me near
+  @act me startle .8
+  @sfx tap
+  @act me startle .8 &
+  @sfx tap
   : 我在纸边上站住，跺了两脚。雪厚，没有多大声音。
   > 听见了就行。
 @end
@@ -2038,13 +2187,22 @@
   李白: 贾兄，你又来了。三十七年，见面还是这一句。
   王维: 纸上没有写不是。
 ? （倒满自己的杯子）
+  @prop wj at me/L model=wjug
+  @hand me me/R L 1600
+  @prop wj off
   杜甫: 慢些喝。今晚长。
 ? （数一数，人齐了没有）
   : 一个，两个，三个。都在。连猫也在，占了一张凳子。
 : 月光铺在桌上，每只杯子里都有一个。
+@hand dufu dufu/B 700
+@prop nb at dufu/L model=book
+@hand dufu dufu/H 1100 &
+@cam dufu near
 : 杜甫摸出本子，舔了舔笔。
 杜甫: ……又是白来的？
 李白|smile: 白来的。
+@hand dufu dufu+0,.1,.5 L stay 700
+@prop nb to dufu+0,.02,.55 260 arc=.02
 : 他把本子垫在了那条晃的桌腿底下。
 @quote 王维: 那晚的笛子，第三段快了半拍。
 @quote 李白: 听出来了。你的琴等了我。

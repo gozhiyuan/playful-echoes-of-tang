@@ -49,7 +49,7 @@ export default {
   ],
   needs: {
     points: ['start', 'tree', 'door', 'door_me', 'door_du', 'door_in', 'wall', 'eaves', 'eaves_me', 'bed', 'bed_me', 'bed_kid', 'bed_du', 'post', 'post_me', 't_wei', 't_du', 't_me', 'mat', 'cot', 'inn_me', 'paper', 'maple', 'dream_me'],
-    panels: ['inn', 'dream'], cg: ['w8_lamp', 'w8_table', 'w8_door', 'w8_dream'], items: ['letter'],
+    panels: ['inn', 'dream'], cg: ['w8_lamp', 'w8_table', 'w8_door', 'w8_dream'], items: ['letter', 'lantern', 'bowl', 'cup', 'cape', 'knife', 'chives', 'shoes', 'sheet', 'quilt'],
   },
   lines: { jiu: [
     { when: 'first', t: '留一寸。剪到根，它就不长了。' }, { when: 'good', t: '这一把齐。' }, { when: 'high', t: '剪高了。阿娘要说你手松。' },

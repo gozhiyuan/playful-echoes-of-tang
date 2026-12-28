@@ -130,6 +130,14 @@ const P = {
   phone_on: (T, N) => { const g = new T.Group(); g.add(mesh(T, N, [[new T.BoxGeometry(.082, .012, .165), '#22252b']])); const s = new T.Mesh(new T.PlaneGeometry(.072, .15).rotateX(-Math.PI / 2).translate(0, .0068, 0), new T.MeshBasicMaterial({ color: '#dfeaf6' })); g.add(s); return g; },
   phone_off: (T, N) => mesh(T, N, [[new T.BoxGeometry(.082, .012, .165), '#22252b'], [new T.BoxGeometry(.072, .002, .15).translate(0, .006, 0), '#0c0d10']]),
   bookbox: (T, N) => mesh(T, N, [[bx(T, .36, .44, .22).translate(0, -.14, -.12), '#7a583c'], [bx(T, .4, .03, .26).translate(0, .1, -.12), '#8c6747'], [bx(T, .4, .03, .26).translate(0, -.37, -.12), '#5d4230'], ...[-.12, .12].map((x) => [bx(T, .035, .5, .235).translate(x, -.13, -.12), '#3f4d63']), [bx(T, .1, .14, .01).translate(0, -.12, -.235), '#efe4c8']]),
+  // 树苗：一根筷子，两片叶子；根上裹着湿草
+  sapling: (T, N) => mesh(T, N, [[cy(T, .005, .008, .46, 6).translate(0, .16, 0), '#7a6247'], [ball(T, .045, 1, .9, 1).translate(0, -.07, 0), '#8f7f55'], ...[[1, .36, .5], [-1, .3, -.7]].map(([s, y, r]) => [new T.SphereGeometry(1, 8, 5).scale(.028, .005, .055).translate(0, 0, .055).rotateX(-.4).rotateY(s * 1.4 + r).translate(0, y, 0), '#7fa04c'])]),
+  // 一把韭菜，草绳扎着
+  chives: (T, N) => mesh(T, N, [...Array.from({ length: 16 }, (_, i) => { const a = i * 2.4, r = .004 + (i % 4) * .004; return [new T.BoxGeometry(.006, .24 + (i % 5) * .02, .002).translate(0, .13, 0).rotateZ(Math.cos(a) * .16).rotateX(Math.sin(a) * .16).translate(Math.cos(a) * r, 0, Math.sin(a) * r), i % 3 ? '#4f8a3c' : '#6aa24b']; }), [cy(T, .018, .02, .05, 8).translate(0, -.005, 0), '#eef0dc'], [new T.TorusGeometry(.02, .004, 5, 10).rotateX(Math.PI / 2).translate(0, .05, 0), '#c2a35c']]),
+  // 石匠的凿子：铁杆、砸开花的顶
+  chisel: (T, N) => mesh(T, N, [[cy(T, .011, .011, .2, 7), '#6d7276'], [new T.BoxGeometry(.03, .05, .007).translate(0, -.12, 0), '#9aa2a4'], [cy(T, .018, .013, .018, 8).translate(0, .105, 0), '#565b5e']]),
+  // 一段绳：绕两圈，垂一截
+  rope: (T, N) => mesh(T, N, [[new T.TorusGeometry(.07, .011, 6, 16).rotateX(1.3), '#4d4034'], [new T.TorusGeometry(.062, .011, 6, 16).rotateX(1.8).rotateY(.4), '#5a4b3c'], [cy(T, .011, .011, .5, 6).translate(.06, -.26, .02), '#4d4034']]),
   note_up: (T, N) => mesh(T, N, [[bx(T, .1, .085, .003), '#f2dc8a'], ...[-.018, .002, .022].map((y, i) => [bx(T, i ? .07 : .045, .005, .001).translate(i ? 0 : -.012, y, .002), '#3b3a40'])]),
 };
 export default P;
