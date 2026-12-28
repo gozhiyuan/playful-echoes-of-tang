@@ -44,6 +44,12 @@ def matte(rgb):
     x=cv2.resize(rgb,(sz,sz),interpolation=cv2.INTER_AREA).astype('float32')/255;x=(x-[.485,.456,.406])/[.229,.224,.225]
     o=s.run(None,{s.get_inputs()[0].name:x.transpose(2,0,1)[None].astype('float32')})[0][0,0];o=1/(1+np.exp(-o))
     o=(o-o.min())/(o.max()-o.min()+1e-6);return cv2.resize(o.astype('float32'),(w,h),interpolation=cv2.INTER_CUBIC).clip(0,1)
+def flat(rgb,a):
+    """定妆表的底是平涂的：跟底色差得明显、又连着人的东西（凳子、桩子）补回来"""
+    lab=cv2.cvtColor(rgb,cv2.COLOR_RGB2LAB).astype('float32');b=a<.03
+    if b.mean()<.1:return a
+    d=np.linalg.norm((lab-np.median(lab[b],0))*np.array([.8,1.3,1.3],'float32'),axis=2);d=cv2.GaussianBlur(d,(0,0),.8);k=cv2.erode(((d-13)/14).clip(0,1).astype('float32'),np.ones((3,3),'uint8'));u=np.maximum(a,k)
+    n,L,st,_=cv2.connectedComponentsWithStats((u>.35).astype('uint8'));keep=set(np.unique(L[a>.6]))-{0};near=cv2.dilate(np.isin(L,list(keep)).astype('uint8'),np.ones((5,5),'uint8'));return np.where(near>0,u,a)
 def refine(rgb,a):
     """引导滤波把边缘贴回线条，再把边上的底色去掉（反混合）"""
     g=cv2.cvtColor(rgb,cv2.COLOR_RGB2GRAY).astype('float32')/255;r,e=max(2,rgb.shape[0]//400),1e-4
@@ -74,25 +80,27 @@ def boxes(a,cols,rows):
                 if ar<H*W*.0015:continue
                 if int(ce[i][0]*cols/W)==c and int(ce[i][1]*rows/H)==r and (best is None or ar>st[best][4]):best=i
             if best is None:out.append(None);continue
-            x,y,w,h,_=st[best]
+            x,y,w,h,_=st[best];own={best}
             for i in range(1,n):  # 同格里的碎块（飘带、手里的东西）并进来
                 X,Y,ww,hh,ar=st[i]
-                if i!=best and ar>60 and int(ce[i][0]*cols/W)==c and int(ce[i][1]*rows/H)==r and X<x+w+14 and X+ww>x-14 and Y<y+h+14 and Y+hh>y-14:x2=max(x+w,X+ww);y2=max(y+h,Y+hh);x=min(x,X);y=min(y,Y);w=x2-x;h=y2-y
-            out.append((x,y,w,h,set([best])))
+                if i!=best and ar>60 and int(ce[i][0]*cols/W)==c and int(ce[i][1]*rows/H)==r and X<x+w+14 and X+ww>x-14 and Y<y+h+14 and Y+hh>y-14:own.add(i);x2=max(x+w,X+ww);y2=max(y+h,Y+hh);x=min(x,X);y=min(y,Y);w=x2-x;h=y2-y
+            out.append((x,y,w,h,own))
     return out,lab
 def cutone(rgb,face=False,H=900):
-    a=matte(rgb);im=upscale(rgb);a=cv2.resize(a,(im.shape[1],im.shape[0]),interpolation=cv2.INTER_CUBIC).clip(0,1);soft=cv2.resize(rgb,(im.shape[1],im.shape[0]),interpolation=cv2.INTER_CUBIC);im=(im*.7+soft*.3).astype('uint8')  # 掺三成原图：全用放大网络会有塑料感
+    a=matte(rgb);a=a if face else flat(rgb,a);im=upscale(rgb);a=cv2.resize(a,(im.shape[1],im.shape[0]),interpolation=cv2.INTER_CUBIC).clip(0,1);soft=cv2.resize(rgb,(im.shape[1],im.shape[0]),interpolation=cv2.INTER_CUBIC);im=(im*.7+soft*.3).astype('uint8')  # 掺三成原图：全用放大网络会有塑料感
     o=refine(im,a);ys,xs=np.where(o[...,3]>40);x0,x1,y0,y1=xs.min(),xs.max()+1,ys.min(),ys.max()+1
     if face:y1=o.shape[0]
     o=o[y0:y1,x0:x1];o=fit(o,h=min(H,o.shape[0]));ft=o[-max(4,o.shape[0]//12):,:,3];fx=np.where(ft.max(0)>60)[0];return o,round(float((fx.min()+fx.max())/2/o.shape[1]),3)
 if __name__=='__main__' and sys.argv[1]=='sheet':
-    src,dst,names=sys.argv[2:5];names=names.split(',');cols,rows,H=arg('--cols',4),arg('--rows',1),arg('--h',900);face=arg('--mode','cut')=='face';rgb=np.array(Image.open(src).convert('RGB'));a=matte(rgb);B,lab=boxes(a,cols,rows);mp=dst+'/meta.json';meta=json.load(open(mp)) if os.path.exists(mp) else {'poses':{}};hs=[b[3] for b in B if b];ppm=arg('--ppm',0.) or max(hs)/arg('--m',1.72)
+    src,dst,names=sys.argv[2:5];names=names.split(',');cols,rows,H=arg('--cols',4),arg('--rows',1),arg('--h',900);face=arg('--mode','cut')=='face';rgb=np.array(Image.open(src).convert('RGB'));a=matte(rgb);a=a if face else flat(rgb,a);B,lab=boxes(a,cols,rows);BG=np.median(rgb[a<.02],0);mp=dst+'/meta.json';meta=json.load(open(mp)) if os.path.exists(mp) else {'poses':{}};hs=[b[3] for b in B if b];ppm=arg('--ppm',0.) or max(hs)/arg('--m',1.72)
     for nm,b in zip(names,B):
         if nm=='-' or not b:
             if nm!='-':print('缺',nm)
             continue
         x,y,w,h,_=b;p=max(8,w//10);x0,y0,x1,y1=max(0,x-p),max(0,y-p),min(rgb.shape[1],x+w+p),min(rgb.shape[0],y+h+(0 if face else p));t=rgb[y0:y1,x0:x1].copy()
-        # 盖掉伸进框里的邻居
+        l=lab[y0:y1,x0:x1];oth=[i for c,B2 in enumerate(B) if B2 and B2 is not b for i in B2[4]]  # 盖掉伸进框里的邻居
+        if oth and not face:
+            g=cv2.dilate(np.isin(l,oth).astype('uint8'),np.ones((9,9),'uint8'))*(~np.isin(l,list(b[4]))).astype('uint8');t=np.where(g[...,None]>0,BG,t).astype('uint8')
         o,ax=cutone(t,face,H);save(o,f'{dst}/{nm}.webp',arg('--q',86))
         if not face:meta['poses'][nm]={'w':round(w/ppm,3),'h':round(h/ppm,3),'ax':ax,'face':1}
         print(nm,o.shape[1],o.shape[0],os.path.getsize(f'{dst}/{nm}.webp')//1024,'KB')
