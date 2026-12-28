@@ -1,0 +1,22 @@
+"""出图清单的公用写法：sheet 定妆表（一张四姿势）、faces 表情表、things 物件表、scene 一幅景（含另一个年代）、cg 特写。各章脚本 from sheets import *，最后 dump()。
+命令行：python chN.py [组名…] > jobs.json；组名：cast cast2 face scene scene2 cg prop run title。cast2/face/scene2 里的参照图依赖前面的组先出完。"""
+import json,sys
+from lib import *
+REF='m/'  # 母本所在（相对出图目录的上级）
+J=[]
+def add(g,id,prompt,w,h,seed=1,ref=None,refw=640):
+    if len(sys.argv)<2 or g in sys.argv[1:]:J.append(dict(id=id,prompt=prompt,w=w,h=h,seed=seed,**({'ref':ref,'refw':refw} if ref else {})))
+def sheet(g,id,who,poses,seed=1,ref=None,w=1344,h=768):
+    n=len(poses);L=['left','second','third','right'] if n==4 else ['left','middle','right'] if n==3 else ['left','right']
+    add(g,id,f"Character pose sheet: the same person drawn {n} times side by side in {n} equal columns with wide empty gaps between them, never touching or overlapping, all the same size, every figure complete from the top of the head to the feet, every figure turned three-quarters towards the left edge of the picture. The person: {who}. "+' '.join(f"In the {a} column: {p}." for a,p in zip(L,poses))+f" {PLAIN} {STYLE}",w,h,seed,ref)
+def faces(g,id,who,ex,seed=1,ref=None):
+    add(g,id,f"Expression sheet: the same person drawn three times side by side in three equal columns with empty gaps between them, each a waist-up half-length portrait turned three-quarters towards the left, same size. The person: {who}. In the left column: {ex[0]}. In the middle column: {ex[1]}. In the right column: {ex[2]}. {PLAIN} {STYLE}",1344,640,seed,ref)
+def things(id,L,seed=1,w=1280,h=448,g='prop'):
+    add(g,id,f"Object sheet: {len(L)} separate objects drawn side by side in {len(L)} equal columns with wide empty gaps, each complete and centred in its column, seen from the side at eye level, no shadows on the ground, no people. "+' '.join(f"Column {i+1}: {t}." for i,t in enumerate(L))+f" {PLAIN} "+STYLE.replace('figure painting','painting of objects'),w,h,seed)
+PATH="Eye-level side view like a stage. A flat level path runs straight across the bottom of the picture from the left edge to the right edge, wide and empty of people. "
+def scene(id,desc,era='',other=None,seed=6):
+    """id 例 lushan/gully；other=(后缀, 同一处在另一年代的不同之处) 会用第一张做参照，构图不变"""
+    add('scene',id.replace('/','_'),PATH+desc+' '+era+' '+LAND,1344,768,seed)
+    if other:add('scene2',id.replace('/','_')+'_'+other[0],'The same place, exactly the same viewpoint and the same composition, '+other[1]+' No people, no text.',1344,768,seed,[f"out/{id.replace('/','_')}.png"],896)
+def cg(id,desc,seed=7,ref=None):add('cg',id,desc+' '+LAND,1344,768,seed,ref)
+def dump():json.dump(J,sys.stdout,ensure_ascii=False)

@@ -1,15 +1,5 @@
 """白帝城章的全部出图任务。python ch6.py > jobs.json [组名…]；组：cast cast2 face scene scene2 cg prop run"""
-import json,sys
-from lib import *
-REF='m/'  # 母本所在（相对出图目录的上级）
-J=[]
-def add(g,id,prompt,w,h,seed=1,ref=None,refw=640):
-    if len(sys.argv)<2 or g in sys.argv[1:]:J.append(dict(id=id,prompt=prompt,w=w,h=h,seed=seed,**({'ref':ref,'refw':refw} if ref else {})))
-def sheet(g,id,who,poses,seed=1,ref=None,w=1344,h=768):
-    n=len(poses);L=['left','second','third','right'] if n==4 else ['left','middle','right'] if n==3 else ['left','right']
-    add(g,id,f"Character pose sheet: the same person drawn {n} times side by side in {n} equal columns with wide empty gaps between them, never touching or overlapping, all the same size, every figure complete from the top of the head to the feet, every figure turned three-quarters towards the left edge of the picture. The person: {who}. "+' '.join(f"In the {a} column: {p}." for a,p in zip(L,poses))+f" {PLAIN} {STYLE}",w,h,seed,ref)
-def faces(g,id,who,ex,seed=1,ref=None):
-    add(g,id,f"Expression sheet: the same person drawn three times side by side in three equal columns with empty gaps between them, each a waist-up half-length portrait turned three-quarters towards the left, same size. The person: {who}. In the left column: {ex[0]}. In the middle column: {ex[1]}. In the right column: {ex[2]}. {PLAIN} {STYLE}",1344,640,seed,ref)
+from sheets import *
 O=WHO['libai_old']+'; wearing a '+WEAR['libai_old'];Y=WHO['libai_young']+'; wearing a '+WEAR['libai_young']
 sheet('cast','lo_a',O,['standing relaxed, hands clasped behind his back','talking, one open hand raised in a lively gesture','laughing heartily with his head thrown back and beard lifted, hands on his belly','reading a worn folded sheet of yellow paper held open in both hands, eyes lowered'],2,[REF+'libai_old.png'])
 sheet('cast','lo_b',O,['walking, left foot forward, sleeves swinging','walking, right foot forward, sleeves swinging','pointing far ahead with an outstretched arm','standing with head bowed and shoulders lowered, sad and quiet, arms hanging'],3,[REF+'libai_old.png'])
@@ -42,7 +32,6 @@ faces('face','tg_f',"the tea-stall girl",['curious','laughing','surprised, mouth
 # ---------- 景 ----------
 OLD="Spring dawn, rose and apricot clouds, warm golden light, everything a little faded and weathered like an old painting."
 NEW="The same place, exactly the same viewpoint and the same composition, thirty-four years earlier on a clear spring morning: fresh vivid azurite and malachite greens, cool clean light, "
-PATH="Eye-level side view like a stage. A flat level path runs straight across the bottom of the picture from the left edge to the right edge, wide and empty of people. "
 SC={
 'pier':(PATH+"A river landing at the foot of the cliffs in the Three Gorges of the Yangtze: at the left a pebble beach with the rotten ribs of a wrecked wooden boat half buried in the sand and a row of mooring stones; in the middle and right an old timber pier of worn grey planks along the water; behind it the wide pale jade river with mist, towering cliffs on the far bank. No boats on the water.","a brand new upturned wooden boat and a fishing net on the beach instead of the wreck, the pier planks new pale timber."),
 'rock':(PATH+"The foot of a cliff by the Yangtze: at the left third a big smooth waist-high boulder at the water's edge covered in green moss and worn rope grooves; at the right half very old, worn, hollowed stone steps climbing from the path up the cliff to the right with puddles in them; pale jade river and misty cliffs behind.","the boulder is clean and bare without moss or grooves, the stone steps are freshly cut with sharp edges and pale."),
@@ -68,8 +57,6 @@ add('cg','f6_gibbon',"Looking up from the river at a sheer malachite and azurite
 add('cg','f6_prow',"Side view medium close shot: "+WHO['libai_old']+" stands at the prow of a rushing wooden boat facing left into the wind, wearing a "+WEAR['libai_old']+", white hair, beard and sleeves streaming back to the right, eyes bright and wet, laughing silently like a boy; behind him the cliffs are horizontal streaks of blue and green colour, spray in golden light. "+LAND,1344,768,7,[REF+'libai_old.png'])
 for k,p in CG.items():add('cg',k,p+' '+(LAND if k not in('c6_third',) else 'Full-bleed picture, no text, no seal.'),1344,768,7,[REF+'libai_old.png'] if k=='c6_pardon' else None)
 # ---------- 物件：一张四件，格子切 ----------
-def things(id,L,seed=1,w=1280,h=448,g='prop'):
-    add(g,id,f"Object sheet: {len(L)} separate objects drawn side by side in {len(L)} equal columns with wide empty gaps, each complete and centred in its column, seen from the side at eye level, no shadows on the ground, no people. "+' '.join(f"Column {i+1}: {t}." for i,t in enumerate(L))+f" {PLAIN} "+STYLE.replace('figure painting','painting of objects'),w,h,seed)
 things('o_post',["a thick old weathered grey wooden mooring post, chest high, with rope grooves and a frayed rope","a thick brand new pale wooden mooring post, chest high, glossy with fresh tung oil","a wide old tree stump cut flat, polished smooth on top, deep rope scars around it","a small mound of freshly dug dark earth"],2)
 things('o_jar',["a small sealed brown pottery wine jar with a red cloth over its mouth","a pile of five brown pottery wine jars with cloth covers","a small bowl of steaming white rice","a campfire of driftwood burning with lively orange flames"],2)
 things('o_oar',["a long old black shiny wooden Chinese sculling oar standing upright, handle worn into two hollows","a broken old wooden sculling oar standing upright, its middle bound with hemp rope","a slim wooden walking stick standing upright","a tiny green tree seedling with two leaves in a small clump of soil"],2)
@@ -92,4 +79,4 @@ add('run','r_haulpath',RL+"A narrow rocky tow path along the river's edge, bould
 add('run','r_fg',RL+"Dark out-of-focus foreground band of river reeds, fern leaves and pine twigs growing up from the bottom edge, uneven top edge with gaps. Above it plain flat pale grey. "+LAND,1344,448,4)
 add('title','home',"Monumental view of the Three Gorges of the Yangtze at first light: tall azurite and malachite cliffs on the left and far right, a very high thin waterfall, layers of peaks fading into rose and gold mist, the wide pale jade river winding away; in the lower left third a single small wooden boat, at its prow a slim young swordsman poet in a white robe with a pale blue hair ribbon stands with his back to us, looking up at everything; the right upper half is quiet open sky and mist. "+LAND,1344,768,5)
 add('title','home_p',"Tall vertical monumental view of the Three Gorges of the Yangtze at first light: towering azurite and malachite cliffs on both sides, a very high thin waterfall, layers of peaks fading into rose and gold mist above, the pale jade river winding away; near the bottom centre a single small wooden boat, at its prow a slim young swordsman poet in a white robe with a pale blue hair ribbon stands with his back to us, looking up; the upper middle is quiet open sky and mist. "+LAND,768,1344,5)
-if __name__=='__main__':json.dump(J,sys.stdout,ensure_ascii=False)
+if __name__=='__main__':dump()

@@ -49,14 +49,18 @@ export class Poem {
   /** occ=场合（c6/index.js），images=圈中的意象，heart=心意，env=玩家经历（决定个别句子出不出现） */
   constructor(occ, images, heart, env = {}) {
     this.occ = occ; this.images = images; this.heart = heart; this.env = env; this.lines = []; this.swaps = [null, null, null, null]; this.words = [0, 0, 0, 0]; // words：把“一字／旧字”换成玩家亲手刻的那个字
-    this.need = Math.min(2, images.length);
+    this.need = Math.min(2, images.length); // 一首至少两样意象，至少一样是圈过的
+    this.seen = new Set([...images, ...(env.seen || [])]); // 见过、但这回没圈的，候选不够时可以“又想起”
+   
     this.kernels = occ.kernels.filter((k) => k.heart === heart); this.memo = new Map();
   }
-  usable(L) { return L.img.every((i) => this.images.includes(i)) && !(L.cond && this.env[L.cond] === false); }
+  usable(L) { return L.img.every((i) => this.seen.has(i)) && !(L.cond && this.env[L.cond] === false); }
   used(ls = this.lines) { return [...new Set(ls.flatMap((l) => l.img))]; }
+  /** 这一句带进来的、玩家没圈过的意象 */
+  extra(L) { return L.img.filter((i) => !this.images.includes(i)); }
   /** 从 prev 往下，一共能写成几首 */
   ways(k, prev) {
-    if (prev.length === 4) return this.used(prev).length >= this.need ? 1 : 0;
+    if (prev.length === 4) { const u = this.used(prev); return u.length >= this.need && u.some((i) => this.images.includes(i)) ? 1 : 0; }
     const key = prev.map((l) => l.id).join() || k.id; if (this.memo.has(key)) return this.memo.get(key);
     let n = 0; for (const L of k.pos[prev.length]) if (this.usable(L) && fits(prev, L)) n += this.ways(k, [...prev, L]);
     this.memo.set(key, n); return n;
@@ -69,7 +73,8 @@ export class Poem {
     const w = new Map(all.map((L) => [L, L.img.filter((i) => !done.includes(i)).length * 2 + (L.v + L.n) * .25 + rand()])); all.sort((a, b) => w.get(b) - w.get(a));
     const out = [], left = [...all], seenI = {}, seenK = {};
     while (left.length) { let bi = 0, bs = -1e9; left.forEach((L, i) => { const s = w.get(L) - (seenI[L.img.join()] || 0) * 1.6 - (p ? 0 : (seenK[L.k] || 0) * .9); if (s > bs) { bs = s; bi = i; } }); const [L] = left.splice(bi, 1); out.push(L); seenI[L.img.join()] = (seenI[L.img.join()] || 0) + 1; seenK[L.k] = (seenK[L.k] || 0) + 1; }
-    return out;
+    // 圈过的在前；不够三句，才拿“又想起”的来补
+    const own = out.filter((L) => !this.extra(L).length); return own.length >= 3 ? own : [...own, ...out.filter((L) => this.extra(L).length).slice(0, 4 - own.length)];
   }
   write(L) { this.lines.push(L); return this; }
   undo() { this.swaps[this.lines.length - 1] = null; this.words[this.lines.length - 1] = 0; return this.lines.pop(); }

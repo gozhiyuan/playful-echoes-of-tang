@@ -11,7 +11,7 @@ export async function drawJuan(g, ch, s) {
   const has = (e) => g.has(e), D = g.world.def, R = g.book.roads || {}, f = s.flags, era = D.eras[0]; await Promise.all(['44px "EOT Kai"', '90px "EOT Brush"'].map((k) => document.fonts.load(k, ch.title + '贾兄太白').catch(() => { })));
   const land = D.panels.filter((p) => p.x[1] <= (ch.juan?.to ?? 1e9)), ims = await Promise.all(land.map((p) => pic(p.art[era])));
   const left = (D.props || []).filter((p) => p.if && /leave_/.test(p.if) && p.era === era && !p.text && has(p.if)), pi = await Promise.all(left.map((p) => pic(p.art)));
-  const mine = s.myPoems.filter((p) => p.ch === ch.id && p.v2).pop(), L = [g.book.letter?.('libai', s), f.c6_match || f.c6_boarded ? g.book.letter?.('boatman', s) : null].filter(Boolean);
+  const mine = s.myPoems.filter((p) => p.ch === ch.id && p.v2).pop(), L = (ch.letters || ['libai', 'boatman']).map((w) => g.book.letter?.(w, s, ch.id)).filter(Boolean);
   const mark = (id) => (s.roads || []).includes(id), mineR = Object.entries(R).filter(([id, r]) => r.ch === ch.id && mark(id)), not = Object.entries(R).filter(([id, r]) => r.ch === ch.id && !mark(id) && (!r.again || (g.meta.runs || 0) > 0));
   const picH = 620, ov = 90, wOf = (i) => (ims[i] ? ims[i].width / ims[i].height : 1.75) * picH, picW = land.reduce((a, _, i) => a + wOf(i) - (i ? ov : 0), 0);
   const zL = 30, blocks = []; const block = (w, draw) => blocks.push({ w, draw });

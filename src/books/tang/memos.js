@@ -28,7 +28,8 @@ const S = (state) => { const m = state?.memos || state?.memo || [], f = state?.f
 const n = (s) => [...s.replace(/\s/g, '')].length;
 const MID = ['c6_pardon', 'c6_iou', 'c6_rootwine', 'c6_shade', 'c6_jar', 'c6_word'];   // 事情发生的先后
 /** 一页信。who: 'libai' | 'boatman'；state 是存档状态（用到 memos 和 flags）。返回纯文本，段落用 \n 分开 */
-export function letter(who, state) {
+export function letter(who, state, ch = 'ch6') {
+  if (ch !== 'ch6') return '';
   const { has, f } = S(state);
   if (who === 'boatman') {
     const got = ['c6_match', 'c6_oar', 'c6_swim'].filter(has);
