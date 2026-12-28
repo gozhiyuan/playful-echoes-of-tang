@@ -7,14 +7,22 @@ export const MODES_EN = { poem: 'Cinematic', story: 'Story', explain: 'Line by l
 export const slug = (id) => id.replace(/^[a-z]\d?_/, '');
 /** 句子切分（tools/audio/explain.py 里有同样的一份，改要一起改） */
 export const sents = (s, en) => en ? s.match(/[^.!?]+[.!?]+["”’]?\s*/g)?.map((x) => x.trim()) || [s] : s.match(/[^。！？；]+[。！？；]+[”’]?/g) || [s];
-/** 把一段旁白排成字幕：同语言按句对齐，另一种语言按字数摊开 */
-function spread(clip, at, zh, en, lang) {
-  const out = [], own = lang === 'en' ? 'en' : 'zh';
-  const group = (arr, times, max, isEn) => { const g = []; arr.forEach((t, i) => { const l = g.at(-1), [a, b] = times[i]; if (l && (l.t + t).length <= max && l.t.length < max * .55) { l.t += (isEn ? ' ' : '') + t; l.b = b; } else g.push({ t, a, b }); }); return g; };
-  const prop = (arr, d) => { const L = arr.map((x) => x.length + 3), T = L.reduce((a, b) => a + b, 0); let c = 0; return L.map((l) => { const a = c / T * d; c += l; return [a, c / T * d]; }); };
-  const mk = (txt, isEn) => { const a = sents(txt, isEn), same = (isEn ? 'en' : 'zh') === own && clip.s?.length === a.length; return group(a, same ? clip.s : prop(a, clip.dur), isEn ? 66 : 24, isEn); };
-  for (const [k, txt] of [['zh', zh], ['en', en]]) { const g = mk(txt, k === 'en'); g.forEach((q, i) => out.push({ a: at + q.a, b: i < g.length - 1 ? at + g[i + 1].a - .04 : at + q.b + .5, [k]: q.t, kind: 'say', row: k })); }
-  return out;
+/** 中英逐句配对：允许一句对两三句，按长度找总代价最小的一种（Gale–Church 的简化） */
+export function pair(zs, es) {
+  const r = es.join(' ').length / Math.max(1, zs.join('').length), n = zs.length, m = es.length, C = Array.from({ length: n + 1 }, () => Array(m + 1).fill(1e9)), B = C.map((x) => x.map(() => null)); C[0][0] = 0; const len = (a, i, j) => { let t = 0; for (let k = i; k < j; k++) t += a[k].length; return t; };
+  for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) { if (C[i][j] > 1e8) continue; for (const [a, b, pen] of [[1, 1, 0], [1, 2, .5], [2, 1, .5], [2, 2, 1.1], [1, 3, 1.1], [3, 1, 1.1], [2, 3, 1.8], [3, 2, 1.8], [1, 4, 1.8], [4, 1, 1.8]]) { if (i + a > n || j + b > m) continue; const x = len(zs, i, i + a) * r, y = len(es, j, j + b), c = C[i][j] + pen + Math.abs(x - y) / Math.sqrt((x + y) / 2 + 6) / 2.2; if (c < C[i + a][j + b]) { C[i + a][j + b] = c; B[i + a][j + b] = [a, b]; } } }
+  if (!B[n][m]) return [{ z: [0, n], e: [0, m] }]; const out = []; for (let i = n, j = m; i || j;) { const [a, b] = B[i][j]; out.unshift({ z: [i - a, i], e: [j - b, j] }); i -= a; j -= b; } return out;
+}
+const marks = (t, m) => { const o = []; for (let i = 1; i < t.length - 2; i++) if (m[t[i]] && !/\d/.test(t[i + 1])) o.push([i + 1, m[t[i]]]); return o; };
+/** 一句太长要断开：两种语言的断点一起挑，两边断在差不多的地方，才不会各说各的 */
+const halve = (z, e) => { let best = null, d = .42; for (const [a, p] of marks(z, { '。': 0.01, '！': .01, '？': .01, '；': .02, '：': .1, '，': .1, '、': .3 })) for (const [b, q] of marks(e, { '.': .01, '!': .01, '?': .01, ';': .02, ':': .1, ',': .1 })) { const x = a / z.length, y = b / e.length, c = Math.abs(x - y) * 2 + Math.abs(x - .5) * .3 + (Math.abs(p - q) > .05 ? .12 : 0) + (p + q) * .2; if (c < d) { d = c; best = [[z.slice(0, a), z.slice(a)], [e.slice(0, b).trim(), e.slice(b).trim()]]; } } return best; };
+/** 把一段旁白排成字幕：先中英配对，再放到旁白那门语言的真实时间上；两行永远同进同出 */
+export function spread(clip, at, zh, en, lang) {
+  const zs = sents(zh, false), es = sents(en, true), isE = lang === 'en', own = isE ? es : zs; let c = 0; const T0 = own.reduce((a, x) => a + x.length + 3, 0), tm = clip.s?.length === own.length ? clip.s : own.map((x) => { const a = c / T0 * clip.dur; c += x.length + 3; return [a, c / T0 * clip.dur]; });
+  let G = pair(zs, es).map((p) => { const o = isE ? p.e : p.z; return { zh: zs.slice(...p.z).join(''), en: es.slice(...p.e).join(' '), a: tm[o[0]][0], b: tm[o[1] - 1][1] }; });
+  const cut = (g) => { if (g.zh.length <= 26 && g.en.length <= 84) return [g]; const h = halve(g.zh, g.en); if (!h) return [g]; const [z, e] = h, k = isE ? e[0].length / g.en.length : z[0].length / g.zh.length, q = g.a + (g.b - g.a) * k; return [...cut({ zh: z[0], en: e[0], a: g.a, b: q }), ...cut({ zh: z[1], en: e[1], a: q, b: g.b })]; }; G = G.flatMap(cut);
+  const M = []; for (const g of G) { const l = M.at(-1); if (l && l.zh.length + g.zh.length <= 20 && l.en.length + g.en.length <= 62 && Math.min(l.zh.length, g.zh.length) <= 9) { l.zh += g.zh; l.en += ' ' + g.en; l.b = g.b; } else M.push({ ...g }); }
+  return M.map((q, i) => ({ a: at + q.a, b: i < M.length - 1 ? at + M[i + 1].a - .04 : at + q.b + .5, zh: q.zh, en: q.en, kind: 'say' }));
 }
 /** lang: 'zh'|'en'|'none' 旁白语言 */
 export function plan({ id, mode, lang, rec = lang, stems, level = 'full', tl, poem, script, narr, py, music }) {
