@@ -1,0 +1,28 @@
+# 将进酒（嵩山）。源图 方式 去处 名字… 选项。李白站姿与表情在 ch4b.txt，杜甫 idle/talk/bow/read 与三种表情在 changan.txt
+c4_coat sheet char/libai_coat idle,talk,laugh,hold --m 1.78
+c4_lb_a sheet char/libai_mid sit,sit_talk,drink,sit_laugh --m 1.02
+c4_lb_b sheet char/libai_mid recite,point,hold,back --m 2.15
+c4_dy sheet char/dufu write,sit,walk1,back --m 1.7
+c4_cx sheet char/cenxun idle,sit,sit_talk,sleep --m 1.76
+c4_yd sheet char/yuandanqiu idle,talk,sit,sleep --m 1.7
+c4_boy sheet char/wineboy idle,talk,hold --cols 3 --m 1.42
+c4_now sheet char/cornseller idle,talk,-,- --m 1.62
+c4_now sheet char/kid_now -,-,idle,recite --m 1.62
+c4_f_a face face cenxun_normal,yuandanqiu_normal,wineboy_normal --cols 3
+c4_f_b face face cornseller_normal,kid_now_normal,dufu_serious --cols 3
+songshan_shimen scene songshan/shimen_745
+songshan_shimen_2026 scene songshan/shimen_2026
+songshan_tang scene songshan/tang_745
+songshan_tang_2026 scene songshan/tang_2026
+songshan_lutai scene songshan/lutai_745
+songshan_lutai_2026 scene songshan/lutai_2026
+c4_river cg cg/c4_river
+c4_cup cg cg/c4_cup
+c4_hair cg cg/c4_hair
+c4_night cg cg/c4_night
+c4_part cg cg/c4_part
+c4_crack cg cg/c4_crack
+c4_p1 things songshan p_desk,p_horse,p_cart,p_table --h 640
+c4_p2 things songshan p_jars,p_furnace,p_sheet,p_sword --h 480
+c4_p3 things songshan p_rope,p_board,p_stones,p_chain --h 420
+c4_p4 things songshan p_corncart,p_stele,p_bigcups,p_glass --h 760

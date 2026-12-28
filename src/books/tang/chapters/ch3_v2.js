@@ -71,6 +71,12 @@ export default {
     ],
   },
   add: {
+    cards: {
+      zhuying: { name: '竹影', cat: 'mu', mood: 'jing', ch: 3, hidden: false, desc: '一竿一竿绿起来，绿到他袖子边上，停住。' },
+      renyu: { name: '人语', cat: 'ren', mood: 'qi', ch: 3, hidden: false, desc: '山把吵架声还了回来，丢了几个字。' },
+      luji: { name: '鹿迹', cat: 'mu', mood: 'jing', ch: 3, hidden: true, desc: '两瓣两瓣的，在这儿站了很久，看人走来走去。' },
+      songzi: { name: '松子', cat: 'mu', mood: 'qing', ch: 3, hidden: true, desc: '三颗，搁在手心里，还是温的。' },
+    },
     cast: {
       cui: { name: '老夫人', model: 'cui', portrait: 'cui', alive: '生卒不详', codex: false, bio: '王维的母亲，崔氏。信佛三十多年，穿粗布，吃素，爱山林清静。史书没有留下她的名字。' },
       monk_boy: { name: '小和尚', model: 'monk_boy', portrait: 'monk_boy', alive: '虚构', fict: true, codex: false, bio: '虚构。庄子舍作寺院以后来的，扫地，不爱背经。' },

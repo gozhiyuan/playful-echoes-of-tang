@@ -1,0 +1,102 @@
+// 第四章 将进酒（V2 长卷 'songshan'）。剧本 ch4_v2.story。开发时地址加 ?v2=ch4。
+// 745 秋是默认层；揭开是 2026 年秋：景区。河只在 745 有。
+// 玩法 @mode beimoting（modes/beimoting_s.js）：一只杯子传着走，谁手里也不许停。result 'flow' 顺 ｜ 'spill' 洒了一地。都接得上。
+const DAY2 = 'flag.one_more_day && !flag.c4_extra_done', E = 745, N = 2026, L = 'libai_mid';
+export default {
+  id: 'ch4', no: '第四章', title: '将进酒', sub: '天宝四载 · 秋 · 嵩山颍阳山居',
+  scroll: 'songshan', scene: 'songshan', variant: null, spawn: 'start', time: 'day', weather: 'none', music: 'none', battery: 15,
+  start: 'ch4_start', paint: 'full', hours: 3, composePoet: 'dufu', letters: ['libai', 'dufu'], juan: { to: 54 }, cover: 'cg/c4_river',
+  // 同一 id 从上到下取第一条满足者
+  actors: [
+    { id: 'libai', name: '李白', model: L, at: 'terrace', pose: 'sit', era: E, if: DAY2, talk: 'ch4_libai', wander: 0 },
+    { id: 'libai', name: '李白', model: L, at: 'sm_r', pose: 'idle', era: E, if: 'flag.c4_morning && !flag.c4_parted', talk: 'ch4_libai', wander: 0 },
+    { id: 'libai', name: '李白', model: L, at: 'sl', pose: 'sleep', era: E, if: 'flag.c4_song && !flag.c4_parted', talk: 'ch4_libai', wander: 0 },
+    { id: 'libai', name: '李白', model: L, at: 'terrace', pose: 'sit', era: E, if: 'flag.c4_feast && !flag.c4_parted', talk: 'ch4_libai', wander: 0 },
+    { id: 'libai', name: '李白', model: L, at: 'sl', pose: 'idle', era: E, if: 'flag.c4_wine && !flag.c4_parted', talk: 'ch4_libai', wander: 0 },
+    { id: 'libai', name: '李白', model: 'libai_coat', at: 'sl', pose: 'idle', era: E, if: 'flag.c4_met_dufu && !flag.c4_parted', talk: 'ch4_libai', wander: 0 },
+    { id: 'dufu', name: '杜甫', model: 'dufu', at: 'grass2', pose: 'sit', era: E, if: DAY2, talk: 'ch4_dufu', wander: 0 },
+    { id: 'dufu', name: '杜甫', model: 'dufu', at: 'sm_l', pose: 'idle', era: E, if: 'flag.c4_morning && !flag.c4_parted', talk: 'ch4_dufu', wander: 0 },
+    { id: 'dufu', name: '杜甫', model: 'dufu', at: 'sd', pose: 'write', era: E, if: 'flag.c4_met_dufu && !flag.c4_parted', talk: 'ch4_dufu', wander: 0 },
+    { id: 'dufu', name: '杜甫', model: 'dufu', at: 'dufu', pose: 'write', era: E, if: '!flag.c4_met_dufu', talk: 'ch4_meet', wander: 0 },
+    { id: 'cenxun', name: '岑勋', model: 'cenxun', at: 'sc', pose: 'sit', era: E, if: DAY2, talk: 'ch4_day_cen', wander: 0 },
+    { id: 'cenxun', name: '岑勋', model: 'cenxun', at: 'sc', pose: 'sit', era: E, if: 'flag.c4_met_dufu && !flag.c4_morning', talk: 'ch4_cenxun', wander: 0 },
+    { id: 'yuandanqiu', name: '元丹丘', model: 'yuandanqiu', at: 'sy', pose: 'lie', era: E, if: 'flag.c4_met_dufu && !flag.c4_morning', talk: 'ch4_danqiu', wander: 0 },
+    { id: 'wineboy', name: '沽酒童子', model: 'wineboy', at: 'boy', pose: 'idle', era: E, if: 'flag.c4_met_dufu && !flag.c4_feast', talk: 'ch4_boy', wander: 0 },
+    // 2026
+    { id: 'corn', name: '卖玉米的', model: 'cornseller', at: 'corn', pose: 'idle', era: N, talk: 'ch4_o_corn', wander: 0 },
+    { id: 'kid', name: '小孩', model: 'kid_now', at: 'kid', pose: 'idle', era: N, talk: 'ch4_o_kid', wander: 0 },
+  ],
+  hotspots: [
+    { id: 'gate', at: 'shimen', r: 1.6, era: E, label: '石门', node: 'ch4_shimen_look', if: 'flag.c4_met_dufu && !flag.c4_morning' },
+    { id: 'gate2', at: 'shimen', r: 2, era: E, label: '石门', node: 'ch4_shimen', if: 'flag.c4_morning' },
+    { id: 'desk', at: 'desk', r: 1.8, era: E, label: '小桌', node: 'ch4_exit', if: 'flag.c4_parted' },
+    { id: 'table', at: 'table', r: 1.6, era: E, label: '席', node: 'ch4_hall', if: 'flag.c4_met_libai && !flag.c4_parted' },
+    { id: 'furnace', at: 'furnace', r: 1.8, era: E, label: '丹炉', node: 'ch4_furnace', if: 'flag.c4_met_dufu' },
+    { id: 'grass1', at: 'grass1', r: 1.2, era: E, label: '草丛', node: 'ch4_grass_a', if: 'flag.c4_met_dufu && !flag.c4_feast' },
+    { id: 'grass2', at: 'grass2', r: 1.1, era: E, label: '草坡', node: 'ch4_grass_b', if: 'flag.c4_met_dufu && !flag.c4_feast' },
+    { id: 'grass3', at: 'grass3', r: 1.1, era: E, label: '崖边', node: 'ch4_grass_c', if: 'flag.c4_met_dufu && !flag.c4_feast' },
+    { id: 'pine', at: 'pine', r: 1.3, era: E, label: '歪松', node: 'ch4_h_sword', if: 'flag.c4_met_dufu' },
+    { id: 'corner', at: 'corner', r: 1.3, era: E, label: '塌角', node: 'ch4_corner', if: 'flag.c4_met_libai && !flag.c4_morning' },
+    // 2026
+    { id: 'o_gate', at: 'shimen', r: 1.6, era: N, label: '石门', node: 'ch4_o_shimen' },
+    { id: 'o_stele', at: 'stele', r: 2.2, era: N, label: '诗碑', node: 'ch4_o_stele' },
+    { id: 'o_furnace', at: 'furnace', r: 1.8, era: N, label: '玻璃罩子', node: 'ch4_o_furnace' },
+    { id: 'o_pine', at: 'pine', r: 1.8, era: N, label: '老松', node: 'ch4_o_pine' },
+    { id: 'o_tai', at: 'ter_me', r: 2.2, era: N, label: '观景台', node: 'ch4_o_tai' },
+  ],
+  gazes: [
+    { image: 'huanghe', at: 'river', y: 0, r: 1, era: E, if: 'flag.c4_met_dufu && !flag.c4_feast', range: 9, node: 'ch4_got_huanghe' },
+    { image: 'qiufeng', at: 'grass1', y: 1.6, r: .9, era: E, if: 'flag.c4_met_dufu && !flag.c4_feast', range: 7, node: 'ch4_got_qiufeng' },
+  ],
+  onEra: [{ era: N, if: "flag.c4_fresh=='corner'", node: 'ch4_see' }],
+  goals: [
+    { if: '!flag.c4_met_dufu', text: '石门里有个记账的人', at: 'dufu', actor: 'dufu', era: E },
+    { if: '!flag.c4_met_libai', text: '进堂上去。有人在里头倒空酒壶', at: 'sl', actor: 'libai', era: E },
+    { if: '!flag.c4_lamb && !flag.c4_wine', text: '没有酒，没有肉。丹炉那边看看，再找沽酒的孩子', at: 'furnace', era: E },
+    { if: '!flag.c4_lamb', text: '丹丘的丹炉，闻着不像在炼丹', at: 'furnace', era: E },
+    { if: '!flag.c4_wine', text: '找沽酒的孩子换酒', at: 'boy', actor: 'wineboy', era: E },
+    { if: 'hour>0 && !flag.c4_feast', text: '酒肉齐了。天还没黑，想逛就逛；想开席，找李白', at: 'sl', actor: 'libai', era: E },
+    { if: '!flag.c4_feast', text: '天黑了。开席', at: 'sl', actor: 'libai', era: E },
+    { if: '!flag.c4_song', text: '李白一个人去了露台', at: 'terrace', actor: 'libai', era: E },
+    { if: '!flag.c4_morning', text: '别人都睡了，杜甫还在抄', at: 'sd', actor: 'dufu', era: E },
+    { if: DAY2, text: '今天没有什么事要做。羊腿在桌上，不急', at: 'table', era: E },
+    { if: '!flag.c4_parted', text: '石门', at: 'shimen', era: E },
+    { if: '!flag.c4_last_on', text: '回去看看那张小桌', at: 'desk', era: E },
+  ],
+  sides: [
+    { id: 's4_draft', title: '长短一样的句子', if: 'flag.c4_draft_ask && !flag.c4_feast', done: 'flag.dufu_draft', text: '杜甫有三张纸被风吹到了草坡上。他说是账。', at: 'grass1' },
+    { id: 's4_sword', title: '待我来取', if: 'flag.c4_h_sword && !flag.c4_feast', done: 'flag.c4_sword', text: '歪松上钉着李白的剑。跟他提一句。', at: 'pine' },
+  ],
+  needs: {
+    points: ['west', 'start', 'sm_l', 'shimen', 'crack', 'sm_r', 'desk_me', 'desk', 'dufu', 'corn', 'kid', 'boy', 'horse', 'seat_me', 'sl', 'table', 'stele', 'sd', 'sc', 'sy', 'furnace', 'grass1', 'grass2', 'grass3', 'pine', 'corner', 'ter_me', 'terrace', 'river'],
+    panels: ['shimen', 'tang', 'lutai'], cg: ['c4_river', 'c4_cup', 'c4_hair', 'c4_night', 'c4_part', 'c4_crack'], items: [],
+  },
+  // 传杯：when 见 modes/beimoting_s.js。pass 传得顺，spill 洒了，slow 停在你手里，out_* 有人睡着，last 只剩两个人
+  lines: {
+    beimoting: [
+      { who: 'libai', when: 'open', t: '岑夫子起头！' },
+      { who: 'cenxun', when: 'pass', t: '那我就先说两——' }, { who: 'yuandanqiu', when: 'pass', t: '我躺着接。算不算？' }, { who: 'libai', when: 'pass', t: '快些！月亮都看着呢！' },
+      { who: 'dufu', when: 'pass', t: '第三十一圈。' }, { who: 'libai', when: 'pass', t: '丹丘生，坐起来！' }, { who: 'dufu', when: 'pass', t: '我一只手记，一只手接。' }, { who: 'libai', when: 'pass', t: '再快！' },
+      { who: 'dufu', when: 'spill', t: '洒半杯。记上了。' }, { who: 'libai', when: 'spill', t: '洒给山喝！' }, { who: 'cenxun', when: 'spill', t: '无妨，无妨，我替贾兄舔——不是。' },
+      { who: 'libai', when: 'slow', t: '贾淳！停了！' }, { who: 'yuandanqiu', when: 'slow', t: '他在给杯子把脉。' },
+      { who: 'yuandanqiu', when: 'out_y', t: '我……炼一会儿。' }, { who: 'cenxun', when: 'out_c', t: '诸位，在下先……' }, { who: 'dufu', when: 'out_d', t: '第……六……' },
+      { who: 'libai', when: 'last', t: '就剩咱们俩了。' },
+    ],
+  },
+  add: {
+    cards: {
+      luoyu: { name: '落羽', cat: 'ren', mood: 'qi', ch: 4, hidden: false, desc: '他一转身就飘出两根。他说是鹤。' },
+      chuanbei: { name: '传杯', cat: 'ren', mood: 'hao', ch: 4, hidden: false, desc: '一只杯子绕着桌子走，走到后来，只剩两个人。' },
+      zhangben: { name: '账本', cat: 'ren', mood: 'qing', ch: 4, hidden: false, desc: '一栏是“散”，一栏是“还来”。两边都是真的。' },
+      candeng: { name: '残灯', cat: 'ren', mood: 'jing', ch: 4, hidden: false, desc: '睡着三个，醒着两个。油还够说两件事。' },
+    },
+    cast: {
+      corn: { name: '卖玉米的', model: 'cornseller', portrait: 'cornseller', alive: '现代人', fict: true, codex: false, bio: '虚构。在景区门口卖了十一年玉米，每天记账。' },
+      kid: { name: '小孩', model: 'kid_now', portrait: 'kid_now', alive: '现代人', fict: true, codex: false, bio: '虚构。背出《将进酒》可以省六十块。' },
+    },
+    codex: {
+      c4_zenglibai: { title: '赠李白', type: '史', text: '杜甫：“秋来相顾尚飘蓬，未就丹砂愧葛洪。痛饮狂歌空度日，飞扬跋扈为谁雄。”一般认为作于天宝四载秋，两人同游齐鲁时。它被风吹走、又被人捡回来，是本作演绎。', src: '杜甫《赠李白》；仇兆鳌《杜诗详注》' },
+      c4_baxian: { title: '饮中八仙', type: '疑', text: '“知章骑马似乘船，眼花落井水底眠。”“李白斗酒诗百篇，长安市上酒家眠。”杜甫写了八个爱喝酒的人，成诗在天宝五载到长安以后，哪一年说法不一。说他在嵩山就记下了头几行，是本作演绎。', src: '杜甫《饮中八仙歌》；历代注家诸说' },
+    },
+  },
+};

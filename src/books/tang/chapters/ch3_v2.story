@@ -91,6 +91,7 @@
 @wait 1600
 : 他说这话的口气，跟说今天的菜淡了差不多。
 : 我没敢动。竹子一竿一竿地绿起来，绿到他袖子边上，停住。
+@image zhuying
 我: ……你看得见？
 王维: 看得见什么？
 @set c3_met_wang
@@ -274,6 +275,7 @@
 裴迪: 对了，这圈栅栏你要是有空，帮我看看。门关不上，鹿都是从那儿跑的！
 @pose me idle
 @cam free
+@image renyu
 @novel 裴迪是我在唐朝见过话最多的人。他趴在草里找一头鹿，一个砍柴的老人坚持说那是羊，为此他们从早上吵到下午。他们让我评理。我评完了，发现这件事跟理没有关系。山谷把吵架声还回来，还的时候丢了几个字，听上去倒有点像诗。
 
 ## ch3_tracks
@@ -293,6 +295,7 @@
 
 ## ch3_tracks_tell
 @set c3_tracks_told
+@image luji
 @road c3_tracks
 @cam peidi~me near
 我: 你要找的东西，我找到一半。
@@ -550,6 +553,7 @@
 : 她睁开眼，看看山雀，看看我。
 @act cui give 1.6 at=me &
 : 从袖子里摸出三颗松子，放在我手心。
+@image songzi
 老夫人: 摩诘小时候，坐不满半炷香。
 @wait 1500
 : 就这一句。她扶着树站起来，慢慢往山上去了。
@@ -915,6 +919,7 @@
 -> ch3_light
 
 ## ch3_light
+@image qingtai
 @cam stone wide
 : 这时候，光来了。
 @image fanjing
