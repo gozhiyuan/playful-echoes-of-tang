@@ -135,6 +135,7 @@ export function wangchuanEras(w, { height, st, path, path2, path3, wy }) {
   light(w, { height, N, T, smooth, top });
   // ---------- 机位 ----------
   const s = w.shots ||= {}, h = (x, z, u) => [x, height(x, z) + u, z], sh = (n, a, b, f) => { s[n] = [h(...a), h(...b), f]; }, near = (a, n, d = 4) => { const o = a === 'me' ? w.app.pl : w.actors.get(a), p = w.points[n]; return o && Math.hypot(o.pos.x - p.x, o.pos.z - p.z) < d; };
+  sh('pine hands', [39.35, -33.9, .95], [38.3, -36.1, .16], 34);   // 坟前那几枝茱萸
   shots(w, { s, h, sh, near, onStone, hut, fy, top });
   w.def.panels = { valley: 'start', zhuli: 'path', luzhai: 'fence', moss: 'stone' };
 }

@@ -1216,7 +1216,7 @@
 ? 过去跟他说一声
   @warp wangwei ww
   @pose wangwei sit
-  @goto me cup+.5,0,.9 now
+  @goto me ww+-1.9,0,.5 now
   @face me wangwei
   @cam wangwei~me mid cut
   @sfx pour
@@ -1293,7 +1293,7 @@
 : 手机亮了，在喊我回去。我又揭了一次。
 : 乾元元年，也是傍晚。林子里没有人。
 @if flag.c3_qin
-  @cam pine near cut
+  @cam pine hands cut
   @if flag.c3_qin=='told'
     : 老松底下那座小坟前，插着一枝新茱萸。
     : 旁边是干的，再旁边更干。一年一枝，数得出来。

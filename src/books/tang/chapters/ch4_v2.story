@@ -922,8 +922,9 @@
 @elif flag.c4_morning && !flag.c4_leg
   @set c4_leg
   @know c4_leg
+  @goto cat sl+1.2,0,3.3 now
   @cam table mid
-  : 五只杯子扣成一排。旁边还扣着一只大碗，猫坐在碗跟前。
+  : 杯盘都没有收。当中扣着一只大碗，猫坐在碗跟前。
   : 我掀开一条缝。一条羊腿。碗底压着张条子：“余一腿。防猫。”
   @cam free
 @elif flag.c4_morning
