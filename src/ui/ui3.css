@@ -23,6 +23,7 @@
 .peel.hold b{color:color-mix(in srgb,#f8efdb calc((1 - var(--k))*100%),var(--ink))}.peel.busy{opacity:.35}
 .peel kbd{position:absolute;right:-4px;bottom:-2px}.touch .peel kbd{display:none}
 .touch .peel{right:calc(30px + var(--sar));bottom:calc(158px + var(--sab));width:78px;height:78px}.touch .peel b{font-size:38px}
+@media (max-aspect-ratio:4/5){.touch:has(.peel.in) .hb-gaze{right:39px;bottom:calc(250px + var(--sab))}} /* 竖屏：揭在摇杆上头，入神再往上让一格，不然整个被揭盖住 */
 .modal-talk .peel,.modal-choose .peel,.gazing .peel,.acting .peel{opacity:0!important;pointer-events:none!important}
 /* 年代题签 */
 .eratag{position:absolute;left:50%;top:calc(8vh + var(--sat));display:flex;gap:.12em;font-family:var(--brush);font-size:clamp(38px,6.4vh,64px);line-height:1;transform:translateX(-50%);color:var(--ink);pointer-events:none;animation:erago 4.6s both}
