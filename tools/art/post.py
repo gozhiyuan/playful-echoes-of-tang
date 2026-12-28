@@ -105,7 +105,7 @@ elif __name__=='__main__' and sys.argv[1]=='key':
 elif __name__=='__main__':
     how,src,dst=sys.argv[1:4];rgb=np.array(Image.open(src).convert('RGB'))
     if how in('scene','cg'):
-        c=arg('--crop',0)
+        c=arg('--crop',14)  # 出图常带一圈纸边
         if c:rgb=rgb[c:-c,c:-c]
         save((depth(rgb)*255).astype('uint8'),dst+'.d.webp',80);save(fit(upscale(rgb),w=arg('--w',2688 if how=='scene' else 1920)),dst+'.webp',arg('--q',80));print(dst,os.path.getsize(dst+'.webp')//1024,'KB')
     else:
