@@ -24,5 +24,5 @@ tm_gate cg cg/tm_gate
 tm_xian cg cg/tm_xian
 tm_wake cg cg/tm_wake
 tm_p1 things tianmu p_moon,p_lid,p_clogs,p_rooster --h 420
-tm_p2 things tianmu p_pot,p_peach,p_lamps,p_qin --h 480
+tm_p2 things tianmu p_pot,p_peach,p_lamps,- --h 480
 tm_p3 things tianmu p_boat,p_rung,p_cloudstep --cols 3 --h 420
