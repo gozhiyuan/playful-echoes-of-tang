@@ -10,6 +10,9 @@ export const FACTS = [
   ['扶他去江边', (h) => h('路:r7_river'), null, /我扶他去江边看月亮/], ['守了他一夜', (h) => h('路:r7_bed') || h('路:r7_deng') /* 吹了灯也是守着 */, null, /我们没有出门。我守着他/],
   ['留下', (h) => h('结局:end_liubai'), null, /这一次，我没有回去/], ['回来', (h) => !h('结局:end_liubai'), null, /我照旧上班/],
   ['跟他说子美过得苦', (h) => h('ch6|choice|ch6_t_dufu||他过得苦，可是每天都在写。'), null, /我说，他过得苦，可是每天都在写/], ['当涂见到小满', (h) => h('ch7|node|ch7_xm_meet'), null, /小满也来了，二十九岁/], ['托他问月亮', (h, F) => !!F.c4_remember, null, /你替我问问月亮吧/],
+  ['天姥：掀开叫他看底下', (h) => h('ch4b|choice|tm_xian||掀开一角，让他看底下。'), null, /那头熊，是他啊/], ['天姥：陪他站着', (h) => h('ch4b|choice|tm_xian||（不说话，陪他站着）'), null, /你怎么不劝我/],
+  ['在镜湖见过贺知章', (h, F) => !!F.tm_he, null, /水边有个老头在钓月亮/], ['一家人种桃树', (h, F) => F.leave_peach === 'all', null, /他们在楼东头种了一棵桃树/],
+  ['告诉杜甫他遇赦了', (h) => h('路:w8_told'), null, /他遇赦了，坐船往回走/], ['什么也没告诉杜甫', (h) => h('ch6b|node|w8_li_kept'), null, /分了一半给我/], ['替杜甫把信带走', (h) => h('路:w8_letter'), null, /我见着他，就交给他/],
   ['月下长桌', (h) => h('路:r7_banquet'), /白纸中间有一张长桌，坐满了人/, null],
 ];
 export async function makePerson(X) {
@@ -19,7 +22,7 @@ export async function makePerson(X) {
   const fmt = (s, st) => String(s).replace(/\{name\}/g, st.player.name).replace(/\{word\}/g, st.flags.xiaoman_word || '月').replace(/[「『]/g, '“').replace(/[」』]/g, '”').replace(/\[\[([^\]|]+)(?:\|[^\]]*)?\]\]/g, '$1');
   const bare = (t) => String(t).replace(/\{(if|need)[^}]*\}/g, '').replace(/[^\p{L}\p{N}]/gu, ''); // 书里认选项时不看标点
   const text = (st) => { const n = N.compile(st, B); return { n, paras: n.chapters.flatMap((c) => c.blocks.map((b) => ({ ch: c.id, ...b }))), all: JSON.stringify([n.title, n.subtitle, n.author, n.colophon, n.chapters, n.appendix]) }; };
-  const film = async (st) => { const s = F.stateOf(st), out = []; for (const id of F.movie(s)) { const J = await F.journey(id, s); for (const b of J.beats) { if (b.cap) out.push({ id: '', film: id, zh: b.cap[0], en: b.cap[1] }); if (b.say) { const say = b.pick ? PL.part({ dur: 9, at: 0 }, b, false)[1].say : b.say; out.push({ id: b.id, film: id, zh: say[0], en: say[1] }); } for (const q of b.shots || []) if (q.verse) out.push({ id: b.id || '', film: id, zh: q.verse.lines.join(''), by: q.verse.by, verse: 1 }); else if (q.words) out.push({ id: b.id, film: id, zh: JSON.stringify(q.words), word: 1 }); } } return out; };
+  const film = async (st) => { const s = F.stateOf(st), out = []; for (const id of F.movie(s)) { const J = await F.journey(id, s); for (const b of J.beats) { if (b.cap) out.push({ id: '', film: id, zh: b.cap[0], en: b.cap[1] }); if (b.say) { const say = b.pick ? PL.part({ dur: 9, at: 0 }, b, false)[1].say : b.say; out.push({ id: b.id, film: id, zh: say[0], en: say[1] }); } for (const q of b.shots || []) if (q.verse) out.push({ id: b.id || '', film: id, zh: q.verse.lines.join(''), by: q.verse.by, verse: 1 }); else if (q.words) out.push({ id: b.id, film: id, zh: JSON.stringify(q.words).replace(/\[\[/g, '['), word: 1 }); } } return out; };
   /** 一整本：st 末状态，seen 整条路上走过的记号 */
   async function check(st, seen) {
     const bad = [], h = (k) => seen.has(k), T = text(st), M = await film(st), L = st.log.flatMap((l) => l.t === 'side' ? l.log : [l]), said = new Set(L.filter((l) => l.t === 'novel').map((l) => l.text)), chosen = new Set(L.filter((l) => l.t === 'choice').map((l) => l.node + '|' + l.text)); const plain = T.paras.filter((b) => b.t === 'p');

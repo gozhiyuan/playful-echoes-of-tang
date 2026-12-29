@@ -1,5 +1,5 @@
 <!doctype html><meta charset=utf8><base href="/"><style>body{margin:0;background:#000}canvas{display:block}</style><canvas id=c></canvas><script type=module>
-import * as THREE from 'three';import {openEdit} from '/src/studio/edit.js';import {mix} from '/src/studio/mix.js';import tang from '/src/books/tang/index.js';
+import * as THREE from 'three';import {openEdit} from '/src/studio/edit.js';import {mix} from '/src/studio/mix.js';import tang from '/src/books/tang/index.js';import {setCast} from '/src/engine/actors.js';setCast(tang.models,tang.dye);
 const q=new URLSearchParams(location.search+'&'+location.hash.slice(1)),id=q.get('id'),W=+(q.get('w')||innerWidth),H=+(q.get('h')||innerHeight);
 const c=document.getElementById('c'),r=new THREE.WebGLRenderer({canvas:c,antialias:false,preserveDrawingBuffer:true});r.outputColorSpace=THREE.LinearSRGBColorSpace;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.info.autoReset=false;r.setSize(W,H,false);
 const book=tang,st=q.get('st')?JSON.parse(q.get('st')):undefined;

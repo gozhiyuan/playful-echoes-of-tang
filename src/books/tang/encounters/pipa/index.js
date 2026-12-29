@@ -33,7 +33,7 @@ export default {
     ],
     gazes: [],
     goals: [
-      { if: '!flag.pp_met', text: '黑' }, { if: alone, text: '她在篷里算账', at: 'her_in', actor: 'ppnu' }, { if: '!flag.pp_heard', text: '到船头去站一站', at: 'bow' }, { if: '!flag.pp_near', text: '水上有琵琶' }, { if: 'flag.pp_feast && !flag.pp_lamp', text: '把灯点上', at: 'lampA' }, { if: 'flag.pp_feast && !flag.pp_wine', text: '把酒热上', at: 'stove' }, { if: '!flag.pp_jing', text: '坐下，听', at: 'me_sit' },
+      { if: '!flag.pp_met', text: '黑' }, { if: alone, text: '她在篷里算账', at: 'her_in', actor: 'ppnu' }, { if: '!flag.pp_heard', text: '到船头去站一站', at: 'bow' }, { if: '!flag.pp_near', text: '水上有琵琶' }, { if: 'flag.pp_feast && !flag.pp_lamp', text: '把灯点上', at: 'lampA' }, { if: 'flag.pp_feast && !flag.pp_wine', text: '把酒热上', at: 'stove_go' /* 跟 stove 同一个地方。不写 stove：指着的东西伸手长一截、又压人一头，客人就坐在边上，会点不到他 */ }, { if: '!flag.pp_jing', text: '坐下，听', at: 'me_sit' },
       { if: 'flag.pp_qu && !flag.pp_girl', text: '台上那个小姑娘', at: 'girl_me' }, { if: 'flag.pp_qu && !flag.pp_slip', text: '岸上，柳树后头有个没坐下的人', at: 'young_me' }, { if: 'flag.pp_qu && !flag.pp_gave', text: '把纸递到台上去', at: 'girl_me' }, { if: '!flag.pp_morning', text: '夜很深了' },
       { if: '!flag.pp_counted', text: '他写了一夜', at: 'shore_b', actor: 'bai' }, { if: '!flag.pp_named', text: '她来买盐', at: 'home', actor: 'ppnu' }, { if: '', text: '该走了', at: 'plank' },
     ],

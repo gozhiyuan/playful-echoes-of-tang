@@ -67,8 +67,8 @@ export function makeDecals({ w, T }) {
       al*=smoothstep(uFog.y*1.05,uFog.x*.8,vD);c=mistMix(c,vWP,vD);if(al<.012)discard;gl_FragColor=vec4(c,al*paintAt(vWP));}` }), 3); m.name = 'prints';
   let i = 0, cnt = 0; const api = {
     u, m, list: [], add(x, z, yaw, kind = 0, { hold = 0, life = 1 } = {}) { const y = w.heightAt(x, z), e = .3, dx = (w.heightAt(x + e, z) - w.heightAt(x - e, z)) / (2 * e), dz = (w.heightAt(x, z + e) - w.heightAt(x, z - e)) / (2 * e), l = Math.hypot(dx, 1, dz), k = i++ % CAP; a.set([x, y, z, yaw], k * 4); b.set([kind, u.uNow.value, hold ? -1 : 1, life * (.8 + .4 * Math.random())], k * 4); nn.set([-dx / l, 1 / l, -dz / l], k * 3); cnt = Math.min(CAP, cnt + 1); g.instanceCount = cnt; for (const q of ['aO', 'aS', 'aN']) g.attributes[q].needsUpdate = true; return k; },
-    /** 印子还剩几成 */ left(k) { const q = b[k * 4 + 2] < 0 ? 0 : (u.uNow.value - b[k * 4 + 1]) / (u.uLife.value * b[k * 4 + 3]); return Math.max(0, 1 - q); },
-    clear() { i = cnt = 0; g.instanceCount = 0; }, release() { for (let k = 0; k < cnt; k++) if (b[k * 4 + 2] < 0) { b[k * 4 + 2] = 1; b[k * 4 + 1] = u.uNow.value; } g.attributes.aS.needsUpdate = true; },
+    /** 印子还剩几成 */ left(k) { const q = b[k * 4 + 2] < 0 ? 0 : (u.uNow.value - b[k * 4 + 1]) / (u.uLife.value * b[k * 4 + 3]); return Math.min(1, Math.max(0, 1 - q)); },
+    clear() { i = cnt = 0; g.instanceCount = 0; }, /** 停住的印子开始往下填。f(x,z,kind)→[隔几秒, 几秒填平]，不写就一起慢慢没 */ release(f) { for (let k = 0; k < cnt; k++) if (b[k * 4 + 2] < 0) { b[k * 4 + 2] = 1; b[k * 4 + 1] = u.uNow.value; if (f) { const [d, l] = f(a[k * 4], a[k * 4 + 2], b[k * 4]); b[k * 4 + 1] += d; b[k * 4 + 3] = l / u.uLife.value; } } g.attributes.aS.needsUpdate = true; },
   }; w.onUpdate((t) => { u.uNow.value = t; }); return api;
 }
 

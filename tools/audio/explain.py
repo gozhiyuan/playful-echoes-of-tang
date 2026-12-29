@@ -1,6 +1,7 @@
 """讲解旁白（中/英）与英文诗句朗诵。
 usage: explain.py [cine ids…]           -> public/assets/audio/studio/<id>_<zh|en>.mp3 + .json
        explain.py --beats <文件> [段…]    -> 节拍式影片（故事/深度讲解/我的故事）：读 default 导出里每段的 say；文件名_段_<zh|en>
+       explain.py --caps <文件> [段…]     -> 后来补的句子（有 id 的 cap）：<文件名_段>_b_<zh|en>.mp3，时间并进原来那份 json（记 f:'b'），原来的录音不动
        explain.py --verse [ids…]        -> public/assets/audio/cine/<id>_ve.mp3，并把 en:[[起,长]…] 写进时间轴 json"""
 import sys,json,os,re,subprocess
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -29,7 +30,7 @@ def synth(t,en,last,first):
         if best is None or e<best[0]:best=(e,x)
         if best[0]<=(.12 if en else .08):break
     e,x=best;x=x/np.sqrt((x[abs(x)>.01]**2).mean())*.1;return x*(.88 if last else 1.04 if first else .97),e
-def story(id,sc,beats=None):
+def story(id,sc,beats=None,sfx=''):
     os.makedirs(PUB+'/studio',exist_ok=True)
     for en in((1,) if '--en' in sys.argv else (0,1)):
         P=[];t=.05;C={};bad=[]
@@ -43,7 +44,10 @@ def story(id,sc,beats=None):
         y=np.zeros(int((t+.3)*24000))
         for a,x in P:i=int(a*24000);y[i:i+len(x)]+=x
         y=polish(resample_poly(y,147,80));y=master(y,-18.);L=['zh','en'][en]
-        mp3(y,f'{PUB}/studio/{id}_{L}.mp3','48k',True,24000);json.dump(dict(dur=round(t,2),clips=C),open(f'{PUB}/studio/{id}_{L}.json','w'))
+        mp3(y,f'{PUB}/studio/{id}{sfx}_{L}.mp3','48k',True,24000);f=f'{PUB}/studio/{id}_{L}.json'
+        if sfx:o=json.load(open(f));o['clips']={**{k:v for k,v in o['clips'].items() if v.get('f')!=sfx[1:]},**{k:{**v,'f':sfx[1:]} for k,v in C.items()}}
+        else:o=dict(dur=round(t,2),clips=C)
+        json.dump(o,open(f,'w'))
         print(id,L,'%.1fs'%t,'lufs %.1f'%lufs(y),'听岔',bad,flush=True)
 def verse(id,poem):
     J=json.load(open(f'{PUB}/cine/{id}.json'));LN=J['lines'];y=np.zeros(int(J['duration']*24000)+48000);T=[];w=[]
@@ -61,10 +65,11 @@ if __name__=='__main__':
     if '--verse' in sys.argv:
         for k,p in js('books/tang/poems.js','p').items():
             if (not A or p['cine'] in A) and os.path.exists(f"{PUB}/cine/{p['cine']}.json"):verse(p['cine'],p)
-    elif '--beats' in sys.argv:
-        id=os.path.basename(A[0])[:-3].lstrip('_');d=js(os.path.relpath(A[0],ROOT+'/src'),"Object.fromEntries(Object.entries(p).map(([k,v])=>[k,{narr:v.narr,b:(v.beats||[]).filter((b)=>b.say).map((b)=>[b.id,b.say])}]))")
+    elif '--beats' in sys.argv or '--caps' in sys.argv:
+        cp='--caps' in sys.argv;id=os.path.basename(A[0])[:-3].lstrip('_');d=js(os.path.relpath(A[0],ROOT+'/src'),"Object.fromEntries(Object.entries(p).map(([k,v])=>[k,{narr:v.narr,b:(v.beats||[]).filter((b)=>b.say).map((b)=>[b.id,b.say]),c:(v.beats||[]).filter((b)=>b.cap&&b.id).map((b)=>[b.id,b.cap])}]))")
         for k,v in d.items():
-            if v['b'] and (len(A)<2 or k in A[1:]):story(v.get('narr') or f'{id}_{k}',None,[(a,b) for a,b in v['b']])
+            q=v['c' if cp else 'b']
+            if q and (len(A)<2 or k in A[1:]):story(v.get('narr') or f'{id}_{k}',None,[(a,b) for a,b in q],'_b' if cp else '')
     else:
         for k,s in js('studio/scripts.js','p').items():
             if not A or k in A:story(k,s)

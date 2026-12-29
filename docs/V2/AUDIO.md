@@ -156,3 +156,6 @@ $PY tools/audio/dub.py pack ch6            # → public/assets/audio/v2/voice/ch
 
 ## 三维版里的声音
 三维章节与长卷章节共用 `scrolls/*.js` 里的 `sound()`。三维里没有长卷的 x，就用离玩家最近的同名地点在长卷上的 x 代替（`sound.js` 的 `scrollX`），所以两边的地点名要对得上。没有写 `sound()` 的（影阁）退回 V1 的声音。2026-12-28 之前三维版一直误用 V1 的声音，已修；第一、五、六、六之二、七章都核过在响哪几层，没有人听过。
+
+### 我的电影里后来补的句子
+`tools/audio/explain.py --caps src/books/tang/films/_journey.js [段…]`：给有 `id` 的 `cap` 配音，用 Kokoro（小模型，不用排大模型的锁），听写复核跟旁白一样。声音写进 `journey_<段>_b_<zh|en>.mp3`，时间并进原来的 json。英文里词典没有的词会被跳过不念，日志里有 `OOV word skipped`，看见了就在 `narr.py` 的 `EXTRA` 里补音标再录。
