@@ -1,5 +1,6 @@
-// npm test：不开浏览器的全部检查，目标一分钟以内。
+// npm test：不开浏览器的全部检查，机器空着两分钟上下，挤的时候十来分钟。
 //   npm test                 全跑      npm test -- 存档 剧情      只跑名字里带这些字的
+//   npm test -- 快          跳过最慢的三组（镜头、手机档、剧情走法），改字改图时用
 //   STRICT=1 npm test        “还在路上”的提醒也算失败（发行前用）      WALKS=2000 npm test -- 剧情      走得更多，覆盖报告更准
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path'; import { ROOT, read } from './lib/load.mjs';
 const ids = (await import('node:fs')).readdirSync(path.join(ROOT, 'src/books/tang/chapters')).filter((f) => /_v2\.story$|^ch\db\.story$|^ch6\.story$/.test(f)).map((f) => f.slice(0, -6));
@@ -9,7 +10,8 @@ const JOBS = [
   ...fs.readdirSync(path.join(ROOT, 'tools/test/unit')).filter((f) => f.endsWith('.test.mjs') && !/^(walk|compose|content|assets|save|story|platform|novel|scroll)\./.test(f)).map((f) => [f.replace('.test.mjs', ''), ['--test', 'tools/test/unit/' + f]]),
   ['V2 剧本检查', ['tools/v2_story_check.mjs', ...ids]], ['主线静态检查', ['tools/lint_story.mjs']], ['外传检查', ['tools/check_pack.mjs']],
 ];
-const want = process.argv.slice(2), L = JOBS.filter(([n]) => !want.length || want.some((w) => n.includes(w))), t0 = Date.now(), out = []; fs.rmSync(path.join(ROOT, 'out/test/提醒'), { recursive: true, force: true }); if (!L.length) { console.error('没有这样的检查。有：' + JOBS.map((j) => j[0]).join('、')); process.exit(2); }
+const SLOW = ['shots', 'phone', '剧情走法（模拟）']; JOBS.sort((a, b) => SLOW.includes(b[0]) - SLOW.includes(a[0])); // 慢的先开，不留到最后一个人磨
+const want = process.argv.slice(2), L = JOBS.filter(([n]) => !want.length || (want[0] === '快' ? !SLOW.includes(n) : want.some((w) => n.includes(w)))), t0 = Date.now(), out = []; fs.rmSync(path.join(ROOT, 'out/test/提醒'), { recursive: true, force: true }); if (!L.length) { console.error('没有这样的检查。有：' + JOBS.map((j) => j[0]).join('、')); process.exit(2); }
 const one = ([name, args]) => new Promise((res) => { const t = Date.now(), p = spawn(process.execPath, args, { cwd: ROOT, env: { ...process.env, NODE_NO_WARNINGS: '1' } }); let s = ''; p.stdout.on('data', (d) => s += d); p.stderr.on('data', (d) => s += d); p.on('close', (code) => { const r = { name, code, s, ms: Date.now() - t, tap: args[0] === '--test' }; out.push(r); show(r); res(); }); });
 /** TAP 太啰嗦：只留失败的名字和原因 */
 function brief(s) { const o = []; let on = 0; for (const l of s.split('\n')) { if (/^\s*not ok /.test(l)) { o.push('  ✗ ' + l.replace(/^\s*not ok \d+ - /, '')); on = 0; continue; } if (/^\s*error: /.test(l)) { on = 1; const m = l.replace(/^\s*error: ('|\|-)?/, '').replace(/'$/, ''); if (m) o.push('      ' + m); continue; } if (on) { if (/^\s*(code|name|stack|expected|actual|operator):|^\s*\.\.\./.test(l) || /^\s+(at |\w.*\(file:|\w+ \(node:|process\.|new Promise)/.test(l) || /!==|strictly/.test(l)) { on = /^\s*(code|name|stack|expected|actual|operator):|^\s*\.\.\./.test(l) ? 0 : on; continue; } if (l.trim()) o.push('      ' + l.trim()); } } return o.slice(0, 60).join('\n'); }
