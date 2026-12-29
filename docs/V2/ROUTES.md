@@ -1,6 +1,6 @@
 # 藏着的路：走不走得到
 
-自动生成：`npm run test:routes -- --write`（4a3b45e）。别手改；想说的话写进 `HIDDEN.md`。
+自动生成：`npm run test:routes -- --write`（8a10113）。别手改；想说的话写进 `HIDDEN.md`。
 
 - **对账**：不开浏览器，用游戏自己的剧本执行器和条件，照一张明写的清单（`tools/test/routes/walks.json`：去哪个热点、揭到哪一年、答哪句话）从序章一步一步走过来，前一章的存档接后一章。不掷骰子。清单和剧本对不上就算没过。
 - **真走**：同一张清单，在浏览器里真按键（方向键走、拖鼠标转头、E、F、Q、数字键、空格），不瞬移、不改旗标；章与章之间接的是上一段真走出来的存档。画面不渲染、诗影跳过。**没走过就写没走过**；走过以后剧本又改了，也注明。
@@ -14,7 +14,7 @@
 - 其余写进卷末的路：106 条，对账过 106，真走过 90，走过一部分 0，没走过 12，没走通 4，还没有走法 0
 - 主线里听得见的外传引子：8 条，对账过 8，真走过 0，走过一部分 0，没走过 8，没走通 0，还没有走法 0
 - 走近了能上手的：28 条，对账过 28，真走过 12，走过一部分 0，没走过 16，没走通 0，还没有走法 0
-- 走法 208 段，真走通 167 段，其中 167 段走过以后走法或剧本又改了
+- 走法 208 段，真走通 166 段，其中 166 段走过以后走法或剧本又改了
 
 ## 整本书（头四条、它们的重走，和带着外传的）
 
@@ -172,7 +172,7 @@
 | `w8_liasked` | 你在别人的梦里，问了李白一句话。 | 去“李白”（759）；w8_dream；重走；答“你说句准话。你好不好？” | guren2.ch6b | 过 | 过（a6587cc，之后内容改过） | 787a67a |
 | `w8_di` | 三封信都封好了，没有写地方。 |  | guren.ch6b | 过 | 过（a6587cc，之后内容改过） | 787a67a |
 | `c8_rec` | 最后一点电，录下四秒。没有诗。 | 去“手机”（2026）；c8_scroll 且 没有 c8_phone 且 没有 c8_book；c7_pct=='rec' | guren.ch8 | 过 | 过（705f914，之后内容改过） | 787a67a |
-| `r7_dapeng` | 看见了大鹏的尾巴。风还在刮。 | 去“砚台底下”（762）；c7_copy 且 没有 c7_dapeng_got 且 没有 c7_dapeng 且 没有 c7_night 且 没有 c7_dawn；答“拿去问他。” | 岔35.ch7 | 过 | 没走过 | 787a67a |
+| `r7_dapeng` | 看见了大鹏的尾巴。风还在刮。 | 去“砚台底下”（762）；c7_copy 且 没有 c7_dapeng_got 且 没有 c7_dapeng 且 没有 c7_night 且 没有 c7_dawn；答“拿去问他。” | 岔39.ch7 | 过 | 没走过 | 787a67a |
 | `r7_sat` | 三个时辰都没用，陪他坐到天黑。 | 去“李白”（762）；没有 c7_gone；没有 (没有 c7_yb) 且 没有 (没有 c7_libai) 且 没有 (没有 c7_xm) 且 没有 (c7_night) 且 没有 (item.xuejiu 且 时辰>0) 且 没有 (c7_ricewarm 且 没有 c7_rice) 且 没有 (时辰<=0)；答“不忙了。今天剩下的时候，就在这儿坐” | liubai.ch7 | 过 | 过（f4576d2，之后内容改过） | 787a67a |
 | `r7_deng` | 把灯吹了。这一回，他也看见了。 | 去“李白”（762）；没有 c7_gone；c7_night；没有 c7_phone；答“放给他听。”；重走 且 上一遍知道 deng；答“你先等等。让它自己来。” | guren2.ch7 | 过 | 过（a6587cc，之后内容改过） | 787a67a |
 | `r7_banquet` | 白纸中间有一张长桌，人都到齐了。 | 去“李白”（762）；banquet；没有 (gongyue) | gongyue.ch7 | 过 | 过（a6587cc，之后内容改过） | 787a67a |
@@ -548,17 +548,17 @@
 | 条目 | 是什么 | 要什么 | 走法 | 对账 | 真走 | 头一回走通 |
 |---|---|---|---|---|---|---|
 | `c7_ice7` | 走近了自己有动静 | t_c7_ice>4 | 岔34.ch7 | 过 | 过（8e19a56，之后内容改过） | e6cfc2b |
-| `c7_shi` | 袖子里那块石头 | t_c3_ring 且 c7_libai 且 没有 c7_shi 且 没有 c7_night 且 没有 c7_dawn | 岔35.ch7 | 过 | 没走过 | e6cfc2b |
-| `c7_seal` | 窗台上的干泥 | t_c4_seal 且 c7_libai 且 没有 c7_night 且 没有 c7_dawn | 岔35.ch7 | 过 | 没走过 | e6cfc2b |
-| `c7_ball` | 瘪了的球 | t_c5_ballc 且 c7_xm 且 没有 c7_night 且 没有 c7_dawn | 岔35.ch7 | 过 | 没走过 | e6cfc2b |
-| `c2_dogwait` | 走近了自己有动静 | t_c2_dog>2 | 岔35.ch2 | 过 | 没走过 | 9d9ebff |
-| `c2_dog7` | c2_dog7 | t_c2_dog | 岔35.ch2 | 过 | 没走过 | 9d9ebff |
-| `c5_pup` | 看看脚边那团 | t_c2_dog | 岔35.ch5 | 过 | 没走过 | 9d9ebff |
-| `c5_dog` | 蹲下，拍拍手 | t_c2_dog 且 没有 (c5_night 且 没有 c5_dawn) 且 没有 c5_song | 岔35.ch5 | 过 | 没走过 | 9d9ebff |
-| `c5_doggate` | 挨着它蹲下 | t_c2_dog 且 c5_dufu_gone | 岔35.ch5 | 过 | 没走过 | 9d9ebff |
-| `c2_ring7` | 一个人踏一圈 | t_c2_ring | 岔35.ch2 | 过 | 没走过 | 9d9ebff |
-| `c5_ball7` | 摇摇这棵树 | t_c5_ball>3 且 没有 (c5_night 且 没有 c5_dawn) | 岔35.ch5 | 过 | 没走过 | 9d9ebff |
-| `c5_ballc` | c5_ballc | t_c5_ball7_got 且 c5_met_xiaoman 且 没有 c5_dufu_gone | 岔35.ch5 | 过 | 没走过 | 9d9ebff |
+| `c7_shi` | 袖子里那块石头 | t_c3_ring 且 c7_libai 且 没有 c7_shi 且 没有 c7_night 且 没有 c7_dawn | 岔39.ch7 | 过 | 没走过 | e6cfc2b |
+| `c7_seal` | 窗台上的干泥 | t_c4_seal 且 c7_libai 且 没有 c7_night 且 没有 c7_dawn | 岔39.ch7 | 过 | 没走过 | e6cfc2b |
+| `c7_ball` | 瘪了的球 | t_c5_ballc 且 c7_xm 且 没有 c7_night 且 没有 c7_dawn | 岔39.ch7 | 过 | 没走过 | e6cfc2b |
+| `c2_dogwait` | 走近了自己有动静 | t_c2_dog>2 | 岔39.ch2 | 过 | 没走过 | 9d9ebff |
+| `c2_dog7` | c2_dog7 | t_c2_dog | 岔39.ch2 | 过 | 没走过 | 9d9ebff |
+| `c5_pup` | 看看脚边那团 | t_c2_dog | 岔39.ch5 | 过 | 没走过 | 9d9ebff |
+| `c5_dog` | 蹲下，拍拍手 | t_c2_dog 且 没有 (c5_night 且 没有 c5_dawn) 且 没有 c5_song | 岔39.ch5 | 过 | 没走过 | 9d9ebff |
+| `c5_doggate` | 挨着它蹲下 | t_c2_dog 且 c5_dufu_gone | 岔39.ch5 | 过 | 没走过 | 9d9ebff |
+| `c2_ring7` | 一个人踏一圈 | t_c2_ring | 岔39.ch2 | 过 | 没走过 | 9d9ebff |
+| `c5_ball7` | 摇摇这棵树 | t_c5_ball>3 且 没有 (c5_night 且 没有 c5_dawn) | 岔39.ch5 | 过 | 没走过 | 9d9ebff |
+| `c5_ballc` | c5_ballc | t_c5_ball7_got 且 c5_met_xiaoman 且 没有 c5_dufu_gone | 岔39.ch5 | 过 | 没走过 | 9d9ebff |
 | `c6_wellup` | 走近了自己有动静 | t_c6_well | 岔22.ch6 | 过 | 过（8e19a56，之后内容改过） | 1d77658 |
 | `c6_well9` | 往井里扔颗石子 | 没有 t_c6_well 或 t_c6_wellup | 岔22.ch6 | 过 | 过（8e19a56，之后内容改过） | 1d77658 |
 | `c6_climb` | 拽着草爬回城头 | t_c6_slide 且 没有 c6_boarded | 岔22.ch6 | 过 | 过（8e19a56，之后内容改过） | 1d77658 |
@@ -568,10 +568,10 @@
 | `c6_leaf9` | 水边有个东西 | t_c6_leaf 且 c6_night 且 没有 c6_parting | 岔22.ch6 | 过 | 过（8e19a56，之后内容改过） | 1d77658 |
 | `c1_mei` | 闻一闻 | t_c1_stone | 岔23.ch1 | 过 | 过（9d9ebff，之后内容改过） | 1d77658 |
 | `c1_lampup` | 走近了自己有动静 | t_c1_lamp 且 c1_free 且 没有 c1_dusk | 岔23.ch1 | 过 | 过（9d9ebff，之后内容改过） | 1d77658 |
-| `c4_rock7` | 摸一摸 | t_c4_rock_gone | 岔35.ch4 | 过 | 没走过 | 613a894 |
-| `c3_crab7` | 翻石头 | t_c3_crab | 岔35.ch3 | 过 | 没走过 | 613a894 |
-| `c3_zhu7` | 坐一坐 | t_c3_zhu | 岔35.ch3 | 过 | 没走过 | 613a894 |
-| `c3_ring7` | 走近了自己有动静 | t_c3_ring | 岔35.ch3 | 过 | 没走过 | 613a894 |
+| `c4_rock7` | 摸一摸 | t_c4_rock_gone | 岔39.ch4 | 过 | 没走过 | 613a894 |
+| `c3_crab7` | 翻石头 | t_c3_crab | 岔39.ch3 | 过 | 没走过 | 613a894 |
+| `c3_zhu7` | 坐一坐 | t_c3_zhu | 岔39.ch3 | 过 | 没走过 | 613a894 |
+| `c3_ring7` | 走近了自己有动静 | t_c3_ring | 岔39.ch3 | 过 | 没走过 | 613a894 |
 | `ch1/ch1_roam/flag.t_c1_shi && !flag.c1_shi_give` | → ch1_shi | 去“李白”（725）；没有 c1_dusk；t_c1_shi 且 没有 c1_shi_give | 岔23.ch1 | 过 | 过（9d9ebff，之后内容改过） | 1d77658 |
 | `ch6/ch6_fogboat/flag.t_c6_watch_sail` | 望台上看见的那一点白，到了。他还在见谁都挥手。 | 去“光石头”（725）；重走 且 上一遍知道 c6_fog 且 时辰>0；答“坐下来。我知道雾里会来一条船。”；t_c6_watch_sail | 岔26.ch6 | 过 | 过（7a545ee，之后内容改过） | 1d77658 |
 | `x_xuetao/xt_ye/flag.t_xt_hua` | 墙脚那匹马，是您画的？ | 去“染缸”；xt_boy 且 没有 xt_ran0；没有 (xt_seen)；t_xt_hua | 外2.x_xuetao | 过 | 没走过 | 4a3b45e |
