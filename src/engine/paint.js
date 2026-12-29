@@ -180,8 +180,8 @@ export class Post {
     this.bm = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: this.bu, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: 'varying vec2 u;uniform sampler2D t;uniform vec2 d;uniform float th;void main(){vec3 c=vec3(0.);float w[5];w[0]=.227;w[1]=.195;w[2]=.122;w[3]=.054;w[4]=.016;for(int i=-4;i<5;i++){vec3 s=texture2D(t,u+d*float(i)).rgb;if(th>0.){float m=max(s.r,max(s.g,s.b));s*=smoothstep(th,1.05,m)*(.35+1.3*(m-min(s.r,min(s.g,s.b))));}c+=s*w[i<0?-i:i];}gl_FragColor=vec4(c,1.);}' });
   }
   resize(w, h, samples = 4) {
-    this.rt?.dispose(); const dt = new THREE.DepthTexture(w, h, THREE.UnsignedIntType);
-    this.rt = new THREE.WebGLRenderTarget(w, h, { depthTexture: dt, samples, type: THREE.UnsignedByteType }); const bw = Math.max(2, w >> 2), bh = Math.max(2, h >> 2); this.b1?.dispose(); this.b2?.dispose(); this.b1 = new THREE.WebGLRenderTarget(bw, bh, { depthBuffer: false }); this.b2 = new THREE.WebGLRenderTarget(bw, bh, { depthBuffer: false }); this.u.tB.value = this.b1.texture; this.u.tC.value = this.rt.texture; this.u.tD.value = dt; this.w = w; this.h = h;
+    this.rt?.dispose(); const dt = new THREE.DepthTexture(w, h, THREE.UnsignedInt248Type); dt.format = THREE.DepthStencilFormat; /* 模板：靴子藏在袍子底下（boots.js） */
+    this.rt = new THREE.WebGLRenderTarget(w, h, { depthTexture: dt, stencilBuffer: true, resolveStencilBuffer: false, samples, type: THREE.UnsignedByteType }); const bw = Math.max(2, w >> 2), bh = Math.max(2, h >> 2); this.b1?.dispose(); this.b2?.dispose(); this.b1 = new THREE.WebGLRenderTarget(bw, bh, { depthBuffer: false }); this.b2 = new THREE.WebGLRenderTarget(bw, bh, { depthBuffer: false }); this.u.tB.value = this.b1.texture; this.u.tC.value = this.rt.texture; this.u.tD.value = dt; this.w = w; this.h = h;
     const k = Math.max(1, h / 800); this.u.uPx.value.set(k / w, k / h); this.u.uAsp.value = w / h; G.uRes.value.set(w, h);
   }
   render(scene, cam, target = null) {
