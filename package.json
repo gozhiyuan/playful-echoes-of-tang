@@ -16,6 +16,9 @@
   "test:play": "node tools/test/play.mjs",
   "test:look": "node tools/test/look.mjs",
   "test:build": "node tools/test/build.mjs",
+  "release:check": "node tools/test/release.mjs",
+  "test:phone": "node tools/test/phone.mjs",
+  "cost": "node tools/test/cost.mjs",
   "coverage": "node tools/test/coverage.mjs",
   "test:routes": "node tools/test/routes/run.mjs",
   "routes:find": "node tools/test/routes/find.mjs"

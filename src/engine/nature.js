@@ -23,7 +23,7 @@ export function part(geo, { color = '#ffffff', pos = [0, 0, 0], rot = [0, 0, 0],
   const u = g.attributes.uv; if (u) { for (let i = 0; i < n; i++) { if (uv) u.setXY(i, uv[0] + u.getX(i) * uv[2], uv[1] + u.getY(i) * uv[3]); else u.setXY(i, .06, .06); } } else g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n * 2).fill(.06), 2));
   for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv', 'color'].includes(k)) g.deleteAttribute(k); g.morphAttributes = {}; return g;
 }
-export const merge = (parts) => { const g = mergeGeometries(parts.flat(Infinity).filter(Boolean), false); g.computeBoundingSphere(); return g; };
+export const merge = (parts) => { const L = parts.flat(Infinity).filter(Boolean), g = mergeGeometries(L, false); g.computeBoundingSphere(); /* 每个零件几个三角形：手机档按零件挑着画（slim.js） */ g.userData.parts = L.flatMap((q) => q.userData?.parts || [(q.index ? q.index.count : q.attributes.position.count) / 3]); return g; };
 export const box = (w, h, d, o) => part(new THREE.BoxGeometry(w, h, d), o);
 export const cyl = (r1, r2, h, o, seg = 10) => part(new THREE.CylinderGeometry(r1, r2, h, seg, 1), o);
 export const ball = (r, o, d = 1) => part(new THREE.IcosahedronGeometry(r, d), o);
