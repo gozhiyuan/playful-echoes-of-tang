@@ -168,9 +168,11 @@
 "岔16.ch3":{"ok":true,"commit":"29044bb","walk":"0d7d88dc41","content":"d253414e57","secs":222},
 "岔6.ch6":{"ok":true,"commit":"29044bb","walk":"bb2b3596d1","content":"7d42ec3fa8","secs":235},
 "岔6.ch6b":{"ok":true,"commit":"29044bb","walk":"24170362e6","content":"87e6bc0a45","secs":116},
-"岔6.ch7":{"ok":false,"commit":"29044bb","walk":"b57160cd50","content":"2d14cc289f","secs":4,"err":"keyboard.up: Target crashed "},
-"岔17.ch5":{"ok":false,"commit":"e6cfc2b","walk":"b0fd9de99e","content":"cd69dece1c","secs":99,"err":"page.waitForFunction: Timeout 90000ms exceeded."},
-"岔22.ch6":{"ok":false,"commit":"e6cfc2b","walk":"441bac05c6","content":"7d42ec3fa8","secs":31,"err":"page.goto: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://localhost:5210/?v2=all#dbg\", waiting until \"load\"\u001b[22m\n"}
+"岔13.ch6":{"ok":true,"commit":"e6cfc2b","walk":"f92a3a5ef8","content":"7d42ec3fa8","secs":1048},
+"岔25.ch6":{"ok":true,"commit":"e6cfc2b","walk":"eaa29563a6","content":"7d42ec3fa8","secs":1428},
+"岔26.ch6":{"ok":true,"commit":"7a545ee","walk":"7475d26e1f","content":"7d42ec3fa8","secs":458},
+"岔6.ch7":{"ok":true,"commit":"7a545ee","walk":"b57160cd50","content":"2ba5d6d416","secs":165},
+"岔17.ch5":{"ok":false,"commit":"7a545ee","walk":"b0fd9de99e","content":"cd69dece1c","secs":68,"err":"page.waitForFunction: Target crashed "}
 },"entries":{
 "路:c0_sign":{"seg":"guren.ch0","commit":"f4576d2","n":[0]},
 "路:c1_cup":{"seg":"gongyue.ch1","commit":"c723e08","n":[0]},
@@ -512,7 +514,15 @@
 "照应:ch8/flag.c7_pct=keep":{"seg":"岔15.ch8","commit":"29044bb","n":[0]},
 "照应:ch3/flag.silence=asked":{"seg":"岔16.ch3","commit":"29044bb","n":[0]},
 "照应:ch6/flag.c5_fourteen":{"seg":"岔6.ch6","commit":"29044bb","n":[0]},
-"照应:ch6/flag.c5_burn_how=memorize":{"seg":"岔6.ch6","commit":"29044bb","n":[0]}
+"照应:ch6/flag.c5_burn_how=memorize":{"seg":"岔6.ch6","commit":"29044bb","n":[0]},
+"路:c6_wine_tree":{"seg":"岔13.ch6","commit":"e6cfc2b","n":[0]},
+"路:c6_god":{"seg":"岔13.ch6","commit":"e6cfc2b","n":[0]},
+"重走:ch6/ch6_y_boatman/choice/again && knows.c6_swim/“你不会水。”":{"seg":"岔13.ch6","commit":"e6cfc2b","n":[0]},
+"上手:c6_cairn9":{"seg":"岔25.ch6","commit":"e6cfc2b","n":[0]},
+"上手:c6_recairn":{"seg":"岔25.ch6","commit":"e6cfc2b","n":[0]},
+"上手:c6_regrown":{"seg":"岔25.ch6","commit":"e6cfc2b","n":[0]},
+"上手:ch6/ch6_fogboat/flag.t_c6_watch_sail":{"seg":"岔26.ch6","commit":"7a545ee","n":[0]},
+"照应:ch7/flag.ask_yao=self":{"seg":"岔6.ch7","commit":"7a545ee","n":[0]}
 },"books":{
 "mengxing2.ch8":{"end":"end_mengxing","want":"end_mengxing","commit":"705f914","paras":87,"beats":50,"drift":3,"bad":[]},
 "guren2.ch8":{"end":"end_guren","want":"end_guren","commit":"36eafd8","paras":87,"beats":55,"drift":3,"bad":[]}

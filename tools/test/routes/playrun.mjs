@@ -8,7 +8,7 @@ export function book1(X, id, res) {
   saveLedger(L);
 }
 /** 开新浏览器前看一眼可用内存，不到 2.5 GB 先等（真走不出画面，不占画面槽，但别把机器挤爆） */
-const roomy = async () => { for (let i = 0; i < 240; i++) { const m = /MemAvailable:\s+(\d+)/.exec(rd0('/proc/meminfo')); if (!m || +m[1] >= 2.5 * 1048576) return; if (!i) console.log('内存不够，先等'); await new Promise((r) => setTimeout(r, 5000)); } }, rd0 = (f) => { try { return fs.readFileSync(f, 'utf8'); } catch { return ''; } };
+const roomy = async () => { for (let i = 0; ; i++) { const m = /MemAvailable:\s+(\d+)/.exec(rd0('/proc/meminfo')); if (!m || +m[1] >= 2.5 * 1048576) return; if (!i) console.log('内存不够，先等'); await new Promise((r) => setTimeout(r, 5000)); } }, rd0 = (f) => { try { return fs.readFileSync(f, 'utf8'); } catch { return ''; } };
 export async function play(X, { only, shard, url, secs }) {
   fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(OUT + '/watch.json', JSON.stringify([...X.I.watch].flatMap(([ch, M]) => [...M].map(([k, c]) => [ch, k, c.cond, c.era ?? null])))); const W = walks(), t0 = Date.now(), [si, sn] = String(shard || '1/1').split('/').map(Number), root = PLANS.map((p) => p.after || p.id), fam = [...new Set(root)]; let bad = 0; const tried = new Set(); for (const id in W) { const q = rd(`${OUT}/played/${id}.json`); if (q?.ok && !ledger().segs?.[id]?.ok) book1(X, id, q); } /* 上一回走完了没来得及记的 */
   const famOf = (id) => { const c = chain(W, id)[0].split('.')[0].replace(/2$/, ''), i = fam.indexOf(c); return i < 0 ? 0 : i; }, fresh = (id) => { const r = ledger().segs?.[id]; return r?.ok && r.walk === walkHash(W[id]) && fs.existsSync(`${OUT}/saves/${id}.json`); };
