@@ -2061,6 +2061,7 @@
 @hand xiaoman xiaoman+-.05,.1,.42 LR stay
 : 小满蹲在水边洗砚台。墨化进江里，一缕一缕，走得很慢。
 小满: 师父。
+@cam xiaoman close
 : 她没有哭。眼睛是肿的，已经洗过脸了。
 @if !flag.c7_mingzhi
   小满: 师父，要是想给很远的人留句话，写在哪儿丢不了？
@@ -2070,19 +2071,29 @@
   @memo xiaoman c7_mingzhi
   @set c7_mingzhi
 @end
+@cam xiaoman~me near
 小满: 我问过先生，你诗里写了那么多人。写汪伦送你，写岑夫子、丹丘生。
+@cam xiaoman near
 小满: 怎么没有我师父？
+@cam me near
 我: 他怎么说？
+@cam xiaoman near
 小满: 他笑。他说，“别信诗里写的。”
+@cam xiaoman side
 小满: 收回来的诗，拢共还不到一成。
 小满: 余下的，在谁家墙上，在哪个和尚的柜子里，在谁肚子里。
+@cam xiaoman near
 小满: 我打算一处一处去问。
+@cam me~xiaoman mid
 ? 要走多少年？
   小满: 走不动了，就不走了。
 ? 路上不太平。
   小满: 哪年太平过。
+@cam xiaoman near
 小满: 师父，我算过。两个人问，能快一半。
+@cam xiaoman side hold
 小满: ……我就是说说。
+@cam me near
 > 我修了十年别人剩下的东西。每回都晚到一千年。
 > 这一回，我来得及。哪几首会丢，天底下只有我知道。
 @cam rock wide
@@ -2183,29 +2194,42 @@
 @if flag.ww_friend=='friend'
   李白: 你托贾兄带话，说我吹得太快。
   王维: 我说的是第三段。
+  @cam me near
   : 两个人一起转过头来看我。
 @end
+@cam hezhizhang near
 贺知章|surprise: 你们两个认得？
+@cam libai~wangwei near
 李白: 不认得。
 王维: 今日初见。
+@cam libai near
 李白|laugh: 你先！
+@cam wangwei near
 王维|smile: ……年长者先。
+@cam libai~wangwei near
 李白: 我们俩同岁！
 王维: 所以我说了，等于没说。
 @cam libai~dufu near
 杜甫: 太白兄。
+@cam dufu hands
 : 杜甫手里的酒太满，不敢动。
+@cam libai near
 李白: 石门那回，我——
+@cam dufu near
 杜甫: 我知道。
 李白: 你知道什么？
 杜甫: 背挺得那么直。
+@cam libai near
 李白|laugh: ……瘦了，你。
+@cam dufu close
 杜甫: 是。
+@cam libai~dufu near
 李白|smile: 又是写诗写的。
 杜甫|laugh: ……是。
 @if flag.c7_reply
   杜甫: 信我收到了。走了三年。上头写着，不急。
 @end
+@cam libai near
 李白: 坐过来。坐近点。说好的，一樽酒，细论文。
 @cam table wide
 贺知章: 今晚谁会账？老夫出来得急……
@@ -2224,9 +2248,11 @@
 @hand dufu dufu/B 700
 @prop nb at dufu/L model=book
 @hand dufu dufu/H 1100 &
-@cam dufu near
+@cam dufu hands
 : 杜甫摸出本子，舔了舔笔。
+@cam dufu near
 杜甫: ……又是白来的？
+@cam libai~dufu mid
 李白|smile: 白来的。
 @hand dufu dufu+0,.1,.5 L stay 700
 @prop nb to dufu+0,.02,.55 260 arc=.02

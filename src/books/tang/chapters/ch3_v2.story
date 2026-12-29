@@ -425,26 +425,35 @@
 @cam wangwei~me near
 : 他膝上横着一张琴。看样子放了一阵子，没有弹。
 @wait 1200
+@cam wangwei side
 王维: 十九岁，还是二十岁，有人带我去见一位贵人。
 王维: 他们叫我换身衣裳，扮成乐工，抱着琵琶进去。
+@cam wangwei hands
 王维: 我弹了[[一支曲子|c_yulunpao]]。
+@cam me near
 我: 弹得好吗？
+@cam wangwei side
 王维: 好。
 王维: 好到弹完了，才有人想起来问，你还会不会写诗。
-@cam wangwei near
+@cam wangwei close hold
 王维: 后来我常想。他们取的是那几卷诗呢，还是那身衣裳。
+@cam wangwei hands
 : 竹叶落在琴上。他没有拂。
 ? 听着，等他说下去
   @set wang_confide listen
   @heart qing 1
+  @cam wangwei~me mid
   王维: 后来做了太乐丞。管乐工的。你看，又回去了。
   王维: 手下人舞了一场[[黄狮子|c_huangshizi]]。那是只许圣人看的。
+  @cam wangwei near
   王维|smile: 所以如今弹琴，[[只弹给竹子听|d_zhuli]]。它们不取我。
 ? “你后悔吗？”
   @set wang_confide ask
   @heart hao 1
   : 弦停了。
+  @cam me near
   > 我问得太快了。跟走路一样。
+  @cam wangwei side
   王维: 后悔要力气。
   王维: 我把力气拿来种竹子了。
 ? 不说话，给他的杯子添上水
@@ -453,7 +462,9 @@
   @sfx pour
   : 水声很小，在这里显得很大。
   @wait 1500
+  @cam wangwei side
   王维: ……内人从前也这样。
+  @cam me near
   王维: 不问。添水。
   > [[她走了十几年了|c_wangqi]]。他一直一个人。
 @road c3_confide

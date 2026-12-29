@@ -327,6 +327,7 @@
 : 瀑布又说了一遍。
 李白: 听见没有？说来说去，就这一句！
 @goto me libai d=1.3
+@cam libai~me mid
 我: ……我刚到。
 @emote libai ！
 @face libai me
@@ -338,19 +339,26 @@
   @heart qi 1
 李白: 那正好，来评评理。我在这儿坐了三天，四句诗，它就是不肯给全。
 : 他二十来岁，瘦高，眼睛亮得不讲道理。
+@cam libai close
 > 课本上那张画像，画的是个喝多了的中年人。没人告诉我他年轻过。
 @prop jug at me/R model=gourd
 我: 阿婆让我带壶酒给你。
+@cam me~libai hands
 @prop jug to libai/R 300 arc=.04
 @item wine -1
+@cam libai near
 @act libai laugh 1.8 &
 李白|laugh: 好人！
+@cam me near
 我: 她还说，再不给钱，就上来拿你的剑。
+@cam libai near
 @act libai drink 1.8 &
 李白: 上回就拿过了。切了一回瓜，嫌沉。
+@cam libai~me near
 李白: 你从涧上来的？那桥好走不好走？
 我: 刚长出来的。
 李白|surprise: ……那我来的时候，走的是什么？
+@cam libai side
 李白: 那天我喝了多少？
 @prop jug off
 @bond libai 1

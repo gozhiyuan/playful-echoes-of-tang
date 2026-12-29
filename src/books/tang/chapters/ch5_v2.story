@@ -1674,12 +1674,15 @@
 : 小满领着孩子们站在墙后头。她给杜甫包了四个饼。
 @cam dufu near
 杜甫: 石头。双儿。阿九。大头。小豆……
+@cam xiaoman wide
 : 他一个一个看过去，一个没漏。
 @if flag.c5_fourteen
+  @cam dufu~xiaoman near
   杜甫: 我到了凤翔，就跟他们说，城里还有十四个。
   小满: 十五个。
   杜甫|smile: 十五个。
 @else
+  @cam dufu~xiaoman near
   杜甫: 我到了凤翔，就跟他们说，城里还有十三个。
   小满: 十四个。
   杜甫|smile: 十四个。
@@ -1692,13 +1695,14 @@
   : 有人扯了扯他的衣角。
   阿九: 先生。
   @hand xiaoman xiaoman+-.05,1.1,.4 stay 900 &
+  @cam xiaoman near
   : 小满的手停在半空。
   阿九: 鞋。
   @hand ajiu none
   @look dufu dufu+0,.05,.3
   @pose dufu crouch
   @hand dufu dufu/F LR &
-  @cam dufu near
+  @cam dufu full
   : 杜甫低头。左脚的草绳松了。他蹲下去系，系好了，又拆开，重系。
   @hand dufu none
   @look dufu none
@@ -1707,34 +1711,45 @@
 @end
 ? 路上别记账，看路。
   @heart qing 1
+  @cam dufu near
   杜甫: 好。……那我记在心里。
   @memo dufu c5_lu
 ? 你的诗，会比城长久。
   @heart hao 1
+  @cam dufu near
   @act dufu shake 1.6 &
   : 他想了想，摇头。
   杜甫: 我倒愿意换。
   @memo dufu c5_huan
+@cam dufu~me near
 杜甫: 见着太白兄，替我说一声。
+@cam dufu side
 杜甫: 那天他没有回头，我知道的。背挺得那么直，一看就是忍着。
 @if flag.c4_look
   ? 他后来看了。等你走远以后。
+    @cam dufu hands
     @prop bd at dufu/R model=bundle
     @hand dufu dufu/R L
     : 他正在系包袱，手停住了。
+    @cam dufu near
     杜甫: 看见什么了？
+    @cam me near
     我: 一条路。
     @wait 900
+    @cam dufu close
     杜甫: ……“唯见长江天际流”。
+    @cam dufu mid
     @hand dufu dufu/R L &
     : 他把包袱系好，系得比刚才慢。
     @prop bd off
     @hand dufu none
     杜甫: 这一句，我从前读错了。
   ? （没有说。他叫我别说）
+    @cam me near
     > 我答应过他。
 @end
 @goto dufu gate_s
+@cam dufu back
 : 轮到他了。
 @if flag.c5_soldier
   @goto soldier gate_s d=.85

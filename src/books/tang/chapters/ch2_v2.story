@@ -985,14 +985,17 @@
 : 他坐在石桌边上，锦袍，玉带，帽子歪着。四十三岁。
 @if flag.c2_leaving
 @else
+  @cam libai side
   李白: 放那儿吧。跟陛下说，我病了。
 @end
+@cam me near
 我: 我不是宫里的。
 @wait 900
 @face libai me
 @cam libai close
 : 他抬起头，看我的脸，又看我的头发。
 李白|surprise: ……贾兄？
+@cam me near
 李白: 你怎么一点儿也没老？
 ? 我们那儿的人，晒得少。
   @set c2_sun
@@ -1000,19 +1003,24 @@
   李白|laugh: 哪儿？我搬去！
 ? 是你走得太快了。
   @heart hao 1
+  @cam libai near
   李白: 十八年！我是走得快，那也不能把你落下这么远。
 ? 对我来说，昨天你刚下山。
   @heart qing 1
   @memo libai c2_age
   @wait 700
+  @cam libai near
   李白: ……那你昨天，过得好长。
 @if flag.told_line
+  @cam libai~me near
   李白: 他们问我，“疑是银河落九天”怎么想的。我说一个姓贾的背给我听的。都说我谦虚。
   李白|laugh: 我！谦虚！
 @else
+  @cam libai~me near
   李白: 他们问我瀑布那首怎么来的。我说贾兄能作证。他们问，贾兄是谁。
 @end
 @if flag.verse_ch1_mis
+  @cam libai near
   李白: 你那首，我也还背得。“{f:verse_ch1_mis}”。
   @if flag.verse_ch1_fate=='borrow'
     李白: 我拿它在酒楼上吹过牛。人家问谁写的，我说，一个怕出名的。
@@ -1025,6 +1033,7 @@
     ? 一个字没错。
       @set verse_ch1_let
       @bond libai 1
+      @cam libai mid
       : 他得意得很，又背了一遍。还是错在那个字上。
       > 替你记了十八年，那个字就归他了。
   @else
@@ -1035,6 +1044,7 @@
 @if flag.c2_jug
   @prop gj at me/R model=gourd
   @act me give 1.4 at=libai &
+  @cam me~libai hands
   @prop gj to libai/R 300 arc=.04
   我: 贺监给你的。拿乌龟换的，叫你喝慢点。
   @cam libai near
@@ -1045,6 +1055,7 @@
 @else
   李白: 等着！我藏了一坛。藏在米缸里，他们以为我不做饭，就不会开米缸。
 @end
+@cam libai~me mid
 李白: 坐。喝酒这个事，跟你欠了十八年了。
 ? 坐下，喝。 {if hour<1}
   -> ch2_drink

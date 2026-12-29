@@ -46,6 +46,8 @@
 .dr-hint{animation:erago 9s both}.dr-n{position:absolute;right:7vw;top:8vh;writing-mode:vertical-rl;font-family:var(--brush);font-size:clamp(30px,5vh,46px);opacity:0;transition:opacity 1.4s;line-height:1.1}.many .dr-n{opacity:.9}.dr-n b{color:var(--cin);font-size:1.5em}
 .dr-line{position:absolute;left:8vw;top:12vh;writing-mode:vertical-rl;font-family:var(--brush);font-size:clamp(32px,5.6vh,54px);letter-spacing:.1em;animation:hday 4.2s both}
 .dr-grip{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 160px 40px rgba(40,30,20,calc(var(--g,0)*.5))}
+.haul .hm-cue,.haul .hm-hint{color:var(--ink);text-shadow:none}.haul .hm-cue::before{content:'';position:absolute;inset:-30%;background:rgba(240,231,209,.86);mask:var(--tex-wash) center/100% 100% no-repeat}.haul .hm-cue i{opacity:calc(.55 + var(--t,0)*.45)}.haul .hm-cue b{position:relative;opacity:calc(.6 + var(--t,0)*.4)} /* 江面亮，圆圈和字底下垫一团纸色 */
+.haul .hm-hint{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:94vw;padding:7px 34px;isolation:isolate}.haul .hm-hint::before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(240,231,209,.92);mask:var(--tex-strip) center/100% 100% no-repeat}
 @media (max-width:700px){.hm-hint,.dr-hint{font-size:16px}.hm-cue{bottom:calc(15vh + var(--sab))}.dr-line{left:6vw}}
 /* 问诗 */
 .v2-layer{position:absolute;inset:0;z-index:40;pointer-events:auto}

@@ -422,56 +422,77 @@
   @heart hao 1
   沽酒童子: 认识。所以不赊。
 @sfx horse
+@cam horse mid
 : 棚里那匹马打了个响鼻。青白相间，鬃毛剪成五瓣，每瓣扎了绳。
 沽酒童子: 那匹[[五花马|c_wuhuama]]倒是行。
 @goto libai horse+1.8,0,0 now
 @look libai me
 李白: 牵走！
+@cam libai mid
 : 李白不知什么时候站在后头，手里还拎着那只空壶。
+@cam libai near
 李白: 马是天子赐的。天子都不要我了，我还留着他的马？
+@cam libai~horse near
 : 那马伸过头来，把他的袖子含在嘴里嚼。他让它嚼了一会儿。
+@cam wineboy near
 沽酒童子: 马，换九坛。
+@cam libai mid
 李白: 不够。故人二十年来一回。
 : 他低头看了看自己身上。
+@cam me near
 李白: ……这件，换多少？
 ? “别。这个你留着。”
   @set c4_coat keep
   @heart qing 1
   @bond libai 6
+  @cam libai near
   李白: 本来就是你的。我替你穿了二十年。
   李白: 我拿你的衣裳，请你喝酒。你说这账，杜二怎么记？
 ? “当吧。冬天还早。”
   @set c4_coat sell
   @heart hao 1
   @bond libai 4
+  @cam libai near
   李白|laugh: 听听！这才是它的主人！
 ? “你问问他，识不识货。”
   @set c4_coat boast
   @heart qi 1
   @bond libai 4
+  @cam libai near
   李白: 对！小子，你摸摸，这是什么？
+@cam wineboy~libai hands
 : 童子上手捏了捏，又凑近闻了闻。
 沽酒童子: 鸭毛。
+@cam libai~wineboy near
 李白|surprise: 鹤！
 沽酒童子: 鸭。我家养鸭。
 李白: 天上的鸭！
 沽酒童子: 两坛。
+@cam libai low
 李白|serious: 小子，你听着。这领裘，值千金。
+@cam wineboy near
 沽酒童子: 三坛。
+@cam libai near
 李白: 成交。
 > 反季清仓，三百九十九，包邮。换算下来，他亏得不算厉害。
 @set c4_wine
 @codex c_qiu
 @item newwine 12
+@cam libai mid
 @act wineboy think 2 &
 : 他脱得很慢。脱下来抖了抖，飘出一根毛，他伸手接住了。
+@cam libai near
 李白: 对了，里头有你一样东西。
+@cam libai hands
 @act wineboy give 1.6 &
 : 他从内兜里摸出一张纸片，巴掌长，两指宽，叠得四四方方。折痕都快断了。
 @item receipt 1
+@cam libai near
 李白: 起先上头有字，小得很，横着的。一年比一年淡。
 李白: 等我想着该抄下来，已经没有了。
+@cam me near
 : 是张超市小票。热敏纸，放久了就会褪成白的。
+@cam libai~me near
 李白: 写的什么？要紧吗？
 ? “牛奶，面包，一包猫粮。”
   @set c4_slip milk
@@ -488,8 +509,10 @@
   @bond libai 3
   : 他把那根鸭毛别在了自己衣带上。
 @novel 李白拿那匹五花马换了九坛酒，又拿我的羽绒服换了三坛。他坚持说那是千金裘，卖酒的孩子坚持说那是鸭。脱下来之前，他从内兜里掏出一张纸还给我，二十年，叠得方方正正。那是一张超市小票，字早就褪光了，他一直以为上头写着什么要紧的话。
+@cam wineboy~libai near
 沽酒童子: 十二坛。这匹马叫什么？
 李白: 你问它。
+@cam horse mid
 : 他说完就往堂上走。那匹马跟了两步，让缰绳拽住了。
 @move libai sl
 @if flag.c4_lamb
@@ -1763,46 +1786,61 @@
 @wait 1200
 @cg none
 @goto libai sm_r
-@cam libai~me near
+@cam libai back
 李白: 他回头没有？
+@cam me near
 我: 回了三次。
+@cam libai back hold
 李白: 我就知道。
 @if flag.parting=='told' && !flag.c4_told_du
   : 他脸朝着石头，一直没有转过来。
   我: 你怎么不看？最后一眼了。
   @wait 1200
+  @cam libai side
   李白: 我看了，他就走不成了。
   李白: 他走不成，就不是最后一回了，是不是？
+  @cam me near
   我: ……
+  @cam libai near
   李白: 我想过。刚才捆包袱的时候，想了三遍。
   李白: 他家里等着他呢。
 @else
   我: 你怎么不看？
+  @cam libai side
   李白: 我看了，他就走不成了。
+  @cam libai near
   李白|smile: 明年又不是见不着。
   ? “嗯。明年。”
     @heart qing 1
     @bond libai 3
+    @cam me near
     : 我说得很快，很轻。他看了看我，没有说破。
   ? 什么也不说，把他的包袱带子系紧
     @heart jing 1
     @bond libai 4
+    @cam me~libai hands
     : 带子上系着一根鸭毛。我绕过它，打了个死结。
   ? “你喊他一声。”
     @heart hao 1
     @bond libai 3
+    @cam libai near
     李白: 杜二——！
     @sfx echo
+    @cam shimen wide
     : 山把那两个字送出去很远，又送回来。没有人答。
+    @cam libai back
     李白: ……饼有六个，他一个也没给自己留。
 @end
 @if flag.truth=='told'
+  @cam libai~me mid
   李白: 十年是吧。
   李白: 那还能喝不少。
 @elif flag.truth=='half'
+  @cam libai~me mid
   李白: 诗都在。你说的。
   我: 我说的。
 @else
+  @cam libai~me mid
   李白: 贾淳，你下回来，早一点。
   李白: 别老是等我又老了一截才来。
 @end

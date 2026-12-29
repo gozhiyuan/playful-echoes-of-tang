@@ -1713,19 +1713,22 @@
 ## ch6_haul
 @fade paper 500
 @mode haul
+@prop rp off
+@act me stumble 1.2
+@hand me me+0,1.02,.36 LR stay
+@cam me hands cut
+@fade clear 700
 @image huangniu
 @image qianhen
 @codex c6_shangxia
-@prop rp off
-@fade clear 500
-@act me stumble 1.2
-@hand me me+0,1.02,.36 LR stay
-@cam me hands
 : 绳子一松，我往前跌了两步。手心里两道红的。
+@cam libai~me near
 李白: 你看见没有？第三天傍晚，它才往后挪了那么一点。
+@cam libai side
 李白: 我坐在船上，一步没走。拉的是他们，白的是我。
 @cam libai near
 李白: “[[三朝又三暮|c6_shangxia]]，不觉鬓成丝。”
+@cam libai close
 李白: 写完了，看看水里，还真是。
 @cam boatman mid
 @act boatman scold 1.4 &
@@ -2354,45 +2357,59 @@
 @music none
 @cam fire near
 : 火只剩一点红。
-@cam libai near
+@cam libai side
 李白: 有件事，我没跟人说过。
 李白: 二十五岁那年，出蜀，也从那个码头过。雾大，什么都看不见。
+@cam libai near
 李白: 我就喊了一嗓子：前头是什么地方？
 @wait 1000
+@cam me near
 @if flag.fog_line=='jiangling'
   李白: 有个人应我：江陵，一千二百里。
+  @cam libai near
   李白: 我后来到哪儿都想问他，还有多少里。再没有人告诉过我。
   李白|smile: 今天写“千里”，把他那二百抹了。他要是知道，得心疼。
+  @cam me near
   我: 他不心疼。
 @elif flag.fog_line=='huilai'
   李白: 有个人应我：是你会回来的地方。
+  @cam libai near
   李白: 我气了好几年。我才出门，他说我会回来。
+  @cam libai side
   李白: 后来在牢里，我把这句话想起来了。
   李白: 我想，他说会回来。那就是说，还出得去。
 @elif flag.fog_line=='zhongjian'
   李白: 有个人应我：水急，坐中间。
+  @cam libai near
   李白: 我偏坐船头。坐了三十四年船头。
   李白: 今天头一回坐中间。原来中间，两边都看得见。
 @elif flag.fog_line=='tianxia'
   李白: 有个人应我：天下。就两个字。
+  @cam libai near
   李白: 我就信了，去了。逢人问我去哪儿，我都这么说。
   李白|smile: 他少说了两个字。很远。
 @elif flag.fog_line=='name'
   李白: 有个人喊我：李白。
+  @cam libai near
   李白: 那时候，天底下还没有人认得我。
   李白: 我后来不想写了，就想想那一声。总不能叫他喊错了人。
 @elif flag.fog_line=='huangniu'
   李白: 有个人应我：前头有块石头像黄牛，下回上水，别看它。
+  @cam libai near
   李白: 我笑了一路。谁还上水啊。
   李白: 去年冬天，差人押着我，过黄牛滩。我想起来了。
+  @cam libai close
   李白|smile: 我把眼睛闭上了。心里说，听你的。
 @else
   李白: 没有人应我。
   李白: 可我听见他喘气了。
+  @cam libai near
   李白: 有个人在那儿，不肯告诉我。我想，那准是不好说。
+  @cam libai side
   李白: 后来每回遇上难处，我就想：哦，这就是他不肯说的那个。
   李白: 这么一想，就好像有人陪着。
 @end
+@cam libai~me mid
 李白: 三十四年了，我一直想，那是谁。
 @cg c6_palm push 9000
 : 他拉过我的手，翻过来，就着火光看。
@@ -2430,6 +2447,7 @@
 @else
   李白: 庐山底下你一开口，我就觉得耳熟。
 @end
+@cam libai close hold
 李白: 没敢问。怕你说不是。
 @quote 李白: 三十四年了，我一直想，那是谁。
 @if flag.fog_line=='silent'
