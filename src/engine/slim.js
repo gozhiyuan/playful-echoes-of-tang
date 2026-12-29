@@ -2,7 +2,7 @@
 //   大网格：按 8 米格子分堆，堆里按零件大小排好；镜头动了才重挑一次索引，一件仍是一次绘制。影子单挑一份（只要照得到的、够大的）。
 //   成批的小件：看不见的那些实例不画。  人物：不在镜头里不画；远处和影子用并点并出来的粗索引，骨骼、表情、衣摆照旧。
 import * as THREE from 'three';
-const CELL = 8, MAIN = .0105, SHADOW = .3, WIDE = .86, INF = 1e9, CAP = 455e3; let K = 1; // K：这一眼太重时整体放粗的倍数，轻下来就还原
+const CELL = 8, MAIN = .0105, SHADOW = .3, WIDE = .86, INF = 1e9, CAP = 442e3; let K = 1; // K：这一眼太重时整体放粗的倍数，轻下来就还原
 // // 主画面里张角小于 MAIN 弧度（约五个像素）的零件不画；影子里小于 30 厘米的不画
 const _m = new THREE.Matrix4(), _p = new THREE.Matrix4(), _i = new THREE.Matrix4(), _v = new THREE.Vector3(), _fr = new THREE.Frustum(), _fs = new THREE.Frustum(), _b = new THREE.Box3(), _s = new THREE.Sphere(), _l = new THREE.Vector3();
 const triN = (g) => (g.index ? g.index.count : g.attributes.position?.count || 0) / 3;
@@ -29,7 +29,7 @@ class Big { // 一张大网格
   pick(cam, pv, sh) {
     const m = this.m, A = this.g.index.array, ord = this.ord; _p.multiplyMatrices(pv, m.matrixWorld); _fr.setFromProjectionMatrix(_p); _i.copy(m.matrixWorld).invert(); _l.setFromMatrixPosition(cam.matrixWorld).applyMatrix4(_i); let o = 0; _b.makeEmpty(); const lost = [];
     for (const c of this.cells) { if (_fr.intersectsBox(c.box)) { const e = this.cut(c, c.box.distanceToPoint(_l) * MAIN * K); if (e > c.s0) { A.set(ord.subarray(c.s0, e), o); o += e - c.s0; _b.union(c.box); } } }
-    const mn = o; if (this.cast) { _p.multiplyMatrices(sh, m.matrixWorld); _fs.setFromProjectionMatrix(_p); let lim = SHADOW * K; const V = this.cells.filter((c) => _fs.intersectsBox(c.box)); for (let k = 0; k < 6; k++, lim *= 1.8) { let n = 0; for (const c of V) n += this.cut(c, lim) - c.s0; if (mn + n <= this.cap) break; if (k === 5) V.length = 0; } for (const c of V) { const e = this.cut(c, lim); if (e > c.s0) { A.set(ord.subarray(c.s0, e), o); o += e - c.s0; _b.union(c.box); } } }
+    const mn = o; if (this.cast) { _p.multiplyMatrices(sh, m.matrixWorld); _fs.setFromProjectionMatrix(_p); let lim = Math.max(.02, SHADOW * K); const V = this.cells.filter((c) => _fs.intersectsBox(c.box)); for (let k = 0; k < 6; k++, lim *= 1.8) { let n = 0; for (const c of V) n += this.cut(c, lim) - c.s0; if (mn + n <= this.cap) break; if (k === 5) V.length = 0; } for (const c of V) { const e = this.cut(c, lim); if (e > c.s0) { A.set(ord.subarray(c.s0, e), o); o += e - c.s0; _b.union(c.box); } } }
     this.tris = o / 3; this.main = [0, mn]; this.sh = [mn, o - mn]; this.g.setDrawRange(0, mn); m.castShadow = this.cast && o > mn; if (o) _b.getBoundingSphere(m.boundingSphere); else m.boundingSphere.set(_v.set(0, 0, 0), -INF); const I = this.g.index; I.clearUpdateRanges(); I.addUpdateRange(0, Math.max(3, o)); I.needsUpdate = true;
   }
 }
@@ -70,8 +70,9 @@ export function slim(w) {
     cam.matrixWorld.decompose(e, q, _v); c.copy(w.sun.target.position); const moved = force || e.distanceToSquared(f.e) > .2 || q.angleTo(f.q) > .055 || c.distanceToSquared(f.c) > 1 || Math.abs(cam.projectionMatrix.elements[0] - f.a) > .03 || w.sun.position.distanceToSquared(f.s || c) > 4; if (moved) { f.e.copy(e); f.q.copy(q); f.c.copy(c); f.a = cam.projectionMatrix.elements[0]; (f.s ||= new THREE.Vector3()).copy(w.sun.position); }
     if (moved) { W.copy(cam.projectionMatrix); if (cam.isPerspectiveCamera) { W.elements[0] *= WIDE; W.elements[5] *= WIDE; } pv.copy(cam.matrixWorld).invert().premultiply(W); const sc = w.sun.shadow.camera, R = w.shadowR + 1.5; sm.lookAt(w.sun.position, w.sun.target.position, sc.up).setPosition(w.sun.position).invert().premultiply(W.makeOrthographic(-R, R, R, -R, sc.near, sc.far, sc.coordinateSystem)); S.n++; }
     for (const x of L) { const mw = x.m.matrixWorld.elements, k = x.k ||= new Float64Array(16); let d = moved; for (let i = 0; !d && i < 16; i++) if (Math.abs(mw[i] - k[i]) > .02) d = 1; if (!d) continue; for (let i = 0; i < 16; i++) k[i] = mw[i]; x.pick(cam, pv, sm); }
-    if (moved) { const sum = () => L.reduce((a, x) => a + (x.off || !on(x.m) ? 0 : x.tris || 0), 0) + other(cam), was = K; let T = sum(); if (T < CAP * .7 && K > 1) K = Math.max(1, K / 1.12); for (let i = 0; T > CAP && K < 2.4 && i < 4; i++) { K *= Math.min(1.45, Math.max(1.12, (T / CAP) ** 1.4)); for (const x of L) x.pick(cam, pv, sm); T = sum(); } S.k = K; S.tris = T; if (K < was) f.e.x = INF; /* 下一帧按新的倍数重挑 */ }
+    if (moved && !S.whole) { const sum = () => L.reduce((a, x) => a + (x.off || !on(x.m) ? 0 : x.tris || 0), 0) + other(cam), was = K; let T = sum(); if (T < CAP * .7 && K > 1) K = Math.max(1, K / 1.12); for (let i = 0; T > CAP && K < 2.4 && i < 4; i++) { K *= Math.min(1.45, Math.max(1.12, (T / CAP) ** 1.4)); for (const x of L) x.pick(cam, pv, sm); T = sum(); } S.k = K; S.tris = T; if (K < was) f.e.x = INF; /* 下一帧按新的倍数重挑 */ }
     if (moved || w.actors.size !== S.an) { S.an = w.actors.size; for (const a of w.actors.values()) a.g?.traverse((o) => { if (!o.isSkinnedMesh || o._slim) return; body(o); if (!o._slim) return; const g = o.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); const s = g.boundingSphere.clone(); s.radius *= 1.9; o.boundingSphere = s; /* 抬手、躺倒、下蹲都在里头 */ o.frustumCulled = true; }); }
   };
+  const R0 = w.shadowR / .72; /** 玩家中途把画质调高：不等下一章，这一眼就画全 */ S.full = (on) => { if (S.whole === on) return; S.whole = on; K = on ? 1e-6 : 1; w.shadowR = on ? R0 : R0 * .72; f.e.x = INF; };
   w.scene.onBeforeRender = function (r, s, cam, ...a) { old.call(this, r, s, cam, ...a); if (cam.isPerspectiveCamera) S.look(cam); }; return w._slim = S;
 }
