@@ -107,6 +107,9 @@ export default { id: 'c5_chunwang', async create(S) {
   // —— 时间
   const br_ = s[0] + .9, tG = s[1] - .3, tP = s[2] - .7, hit = s[2] + 2.35, tB = s[3] - .55, tX = s[4] - 1.15, tL = (S.cues.letter || s[5]) - .7, land = s[5] + (S.lines[5].end - s[5]) * .8, tH = Math.max(land + 1.6, s[6] - .5), tN = s[7] + 1.1, tf = 2.9, tFloor = tN + tf;
   S.titleEnd = s[0] - .1;
+  // 诗以前的八秒：昨夜烧的是什么，听玩家的；山，他自己数过
+  { const F = S.F, q = F.burned ? ['昨夜，我们烧了诗。', 'Last night we burned poems.'] : { lantern: ['昨夜烧的，是灯楼的木头。', 'Last night we burned the great lantern tower.'], charcoal: ['昨夜烧的，是有人藏了十四年的炭。', 'Last night we burned charcoal someone had hidden for fourteen years.'], lamp: ['昨夜点的，是埋了十四年的那盏灯。', 'Last night we lit the lamp that had been buried for fourteen years.'] }[F.c5_fire];
+    if (q) S.say(.5, 2.9, ...q, { ink: 1 }); if (F.c5_dawn) { S.say(3.1, 4.8, '杜甫：贾兄。山还在。', 'Du Fu: Brother Jia. The hills are still there.', { ink: 1 }); S.say(5, 7.7, '杜甫：我方才数的。南边那几座，都在。', 'Du Fu: I counted just now. The ones to the south. All there.', { ink: 1 }); } }
   return { update(t) {
     const e = S.ease; bg.set(...(t < tX + .8 ? ['#e3dfd2', '#cdc7b7'] : t < land ? ['#a8a292', '#b7b1a1'] : ['#e6e2d7', '#d9d4c7'])); if (t > tX && t < tX + 2) { const k = ss(tX, tX + 2, t); bg.set(K.mixc('#e3dfd2', '#aaa494', k), K.mixc('#cdc7b7', '#b9b3a3', k)); }
     // 镜一二

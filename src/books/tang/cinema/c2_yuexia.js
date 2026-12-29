@@ -81,6 +81,9 @@ export default { id: 'c2_yuexia', async create(S) {
   const P9 = S.path([[c9, 0, 5.4, .5, 0, .4, 0, 40], [D - 3.4, .0, 1.95, .14, 0, .45, .05, port ? 34 : 30], [D, 0, 1.75, .12, 0, .45, .05, port ? 34 : 30]]);
   let PK = 1, RL = 0; if (port) { const c0 = S.cam.bind(S); S.cam = (x, y, z, tx, ty, tz, f) => c0(tx + (x - tx) * PK, ty + (y - ty) * PK, tz + (z - tz) * PK, tx, ty, tz, f, RL); }
   const moonSky = V3(5.4, 15.2, -34); const yaw0 = Math.PI / 2; const PI = Math.PI;
+  // 酒是谁的、墙那边有没有人应，看这个人做过什么
+  if (S.F.c2_danced || S.F.c2_jug) S.say(.7, 3.9, S.F.c2_jug ? '李白：贺监的酒。拿乌龟换的，叫我喝慢点。' : '李白：这一坛，我藏在米缸里。', S.F.c2_jug ? 'Li Bai: Old He’s wine. He paid with his gold turtle, and says drink slowly.' : 'Li Bai: This jar I hid in the rice bin.');
+  if (S.short) S.say(pr + .4, prE - .2, '李白：来，来，都别客气。', 'Li Bai: Come, come, no ceremony, any of you.'); if (S.F.silence === 'mediated') S.say(e[13] + 2.6, D - 3, '墙那边的琴，等过他半拍。', 'Over the wall, the qin had waited half a beat for him.');
   return { dispose: () => fx.dispose(), update(t) {
     const onB = t >= c6 && t < c7; A.visible = !onB; B.visible = onB; S.time(onB ? NB : NG); S.shadowR = 9; U.uBloom.value = onB ? .22 : .42; U.uLine.value = .75; U.uVig.value = .85; U.uSat.value = 1.05; U.uFade.value.set(.03, .035, .055, 0); { const lit = t > s[3] - .2 && t < c6 - .2; S.subtitles.color = lit && !port ? '#14171f' : '#f1ecdc'; S.subtitles.halo = lit && !port ? '#d9dcd4' : '#070a12'; } S.lamp(3, 0, 2.6, -3.1, 9, '#b9c8d6', onB ? 0 : .3);
     pet.visible = t > c1; pet.u.uD.value = t < c4 ? .18 : t < c7 ? .4 + .6 * io(t, c4, c4 + 3) : .3; pet.u.uW.value = 0; pet.u.uO.value.set(0, 0, onB ? 2 : 0);

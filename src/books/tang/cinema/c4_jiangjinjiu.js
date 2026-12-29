@@ -3,6 +3,7 @@
 // 四 钟鼓馔玉不足贵：颜色从他脚下退走，客人化掉，站到席间来的是一排排不说话的古人。
 // 五 他又把热闹喊回来，喊到“呼儿”，没有人应。天快亮，三百只空杯子，一个人。万古愁落在这里。
 // 声音在 99.1 秒切断，此后只有风和四滴酒（tools/audio/cine.py c4_jiangjinjiu，滴落时刻与画面对齐）。
+import { painted, duo } from '../../../engine/painted.js';
 import * as THREE from 'three'; import * as N from '../../../engine/nature.js'; import { mulberry, rawMat, paintMat } from '../../../engine/paint.js'; import { FX, C, boulder } from '../../../engine/cinefx.js';
 const PI = Math.PI;
 // 一件二十一世纪的羽绒服，敞着袖子，像一只风筝
@@ -147,7 +148,18 @@ export default { id: 'c4_jiangjinjiu', async create(S) {
   const GR = { drain: 'table', sober: 'table', sages: 'table', names: 'table', open: 'table', rise: 'table', coin: 'table', cups: 'table', cen: 'table', dan: 'table', clink: 'table', song: 'table', host: 'table', pour: 'table', drip: 'table', call: 'table', dawn: 'table', last: 'table', moon: 'cup' }, GN = ['river', 'sea', 'mirror', 'cup', 'feast', 'table', 'mural', 'horse', 'coat', 'still'];
   // 从壶口到落点的一滴：t1 落地
   const dropAt = (t, t1, x, y0, y1, z, swell = .9) => { const T = Math.sqrt((y0 - y1) / 4.9), f = t - (t1 - T); if (t < t1 - T - swell || t > t1) { g.dp.visible = false; return; } g.dp.visible = true; if (f < 0) { const k = E.out(1 + f / swell); g.dp.position.set(x, y0 - .012 * k, z); g.dp.scale.set(.75 * k, .55 * k + .5 * k * k, .75 * k); } else { g.dp.position.set(x, y0 - 4.9 * f * f, z); g.dp.scale.set(.72, 1.15 + f, .72); } };
-  return { dispose: () => fx.dispose(), update(t) {
+  // 短版的片头：唱歌以前，露台上他问过一句话。怎么答的，玩家自己知道
+  const F = S.F, pme = `player_${S.body === 'f' ? 'f' : 'm'}`; const ANS = { children: ['我：会。小孩子都会背。', 'Me: Yes. Children know you by heart.', '李白：亏了！我长的写得好！', 'Li Bai: Then I am cheated! My long ones are better!', 'laugh'], kings: ['我：会。比记得皇帝的人多。', 'Me: Yes. More than remember the emperor.', '李白：小声点！……再说一遍。', 'Li Bai: Not so loud! ...Say it again.', 'surprise'], me: ['我：我记得。', 'Me: I will.', '李白：就你一个？……够凑一桌了。', 'Li Bai: Just you? ...Enough for a table.', 'smile'] }[F.c4_remember];
+  if (S.short) { if (ANS) { S.say(-6.2, -3.9, '李白：会有人记得我吗？', 'Li Bai: Will anyone remember me?'); S.say(-3.6, -1.9, ANS[0], ANS[1]); S.say(-1.8, -.1, ANS[2], ANS[3]); }
+    if (F.c4_hair) S.say(cut.open - 1.35, cut.open - .6, F.c4_hair === 'pulled' ? '（拔下来的那根，早上还是黑的。）' : '（那根白头发，我没有拔。）', F.c4_hair === 'pulled' ? '(The one I pulled had been black that morning.)' : '(That white hair, I left it where it was.)'); }
+  if (F.c4_coat) S.say(s[22] + 2.25, s[23] - .1, '（就是我那件羽绒服。）', '(That was my down jacket.)');
+  if (F.c4_remember) { S.say(cut.still + 2, cut.still + 4.4, '我：你替我问问月亮吧。', 'Me: Ask the moon for me.', { ink: 1 }); S.say(cut.still + 4.6, D - 2, '李白：行。', 'Li Bai: All right.', { ink: 1 }); }
+  const DK = { bg: 'cg/c4_river', H: 1.9, x0: -.12, y0: .04, tint: '#c98f78', sat: .8 }, tn = '#f0d6c4', P = S.short ? await painted(S, [
+    duo({ a: -6.6, b: -3.7, ...DK, z: [1.05, .84], pan: [-.05, 0], who: [{ m: 'libai_mid_sad', x: .3, h: 1.16, y: -.78, tint: tn }] }),
+    duo({ a: -3.7, b: 0, ...DK, z: [1, .9], who: [{ m: pme + '_tang_' + (F.c4_remember === 'me' ? 'normal' : 'smile'), x: -.42, tint: tn }, { m: 'libai_mid_' + (ANS?.[4] || 'normal'), x: .4, tint: tn }] }),
+  ], { mix: true }) : null;
+  return { dispose: () => { fx.dispose(); P?.dispose(); }, update(t) {
+    P?.at(t); t = Math.max(0, t);
     let k = 'river'; for (const n of order) if (n !== 'end' && t >= cut[n]) k = n; const i = order.indexOf(k), t0 = cut[k], t1 = cut[order[i + 1]] ?? D, u = sg(t, t0, t1), dt = t - t0;
     const G0 = GR[k] || k; for (const n of GN) g[n].visible = n === G0;
     // 夜色：黄昏开席，唱到天黑，喊到半夜，天将明

@@ -1,4 +1,5 @@
 // 望庐山瀑布 —— 母题：一根竖线。烟（向上）→ 水（向下）→ 静默的一滴 → 星河（两者皆是）→ 画上的一道留白。
+import { painted, duo } from '../../../engine/painted.js';
 import * as THREE from 'three'; import * as N from '../../../engine/nature.js'; import { G, mulberry } from '../../../engine/paint.js'; import { FX, C, boulder, splineGLSL, vec4s } from '../../../engine/cinefx.js';
 const PAPER = '#efe6d2', INDIGO = '#0b1226';
 export default { id: 'c1_lushan', async create(S) {
@@ -116,9 +117,18 @@ export default { id: 'c1_lushan', async create(S) {
   const seal = S.text('诗影', { vertical: true, font: 'brush', size: .042, color: '#a5321f' });
   const NIGHT = { sun: [-.25, .75, -.6], sunCol: '#b9cdf0', shade: '#2c3854', mist: '#1a2440', top: '#0b1226', low: '#1a2440', fog: [60, 500, 0, 0], stars: 0, moon: 0, disc: 0, cloud: 0, ink: '#05070e', paper: PAPER };
   S.shadowR = 9;
+  // 末句是说破的，还是等出来的：静默那三秒里、星河开了以后，各有一句
+  const F = S.F, pme = `player_${S.body === 'f' ? 'f' : 'm'}`; if (F.told_line) { S.say(sil - 2.1, sil + .7, '我：……疑是银河落九天。', 'Me: ...as if the River of Stars had fallen from the ninth heaven.', { ink: 1 }); S.say(burst + 2.9, burst + 5.8, '李白：这句子不是你想的。是我的。', 'Li Bai: You did not think of that line. It is mine.'); }
+  else if (F.c1_waited) { S.say(sil - 2.1, sil + .7, '（我把那句话咽了下去。）', '(I swallowed the line.)', { ink: 1 }); S.say(burst + 2.9, burst + 5.4, '李白：贾兄！你听见没有？', 'Li Bai: Brother Jia! Did you hear that?'); }
+  if (S.short) { S.say(-6.1, -2.8, '李白：我在这儿坐了三天。四句诗，它就是不肯给全。', 'Li Bai: Three days I have sat here. Four lines, and it will not give me the last.'); S.say(-2.3, -.2, F.c1_shoe ? '他的鞋是我捞上来的。' : '那天他二十五岁。', F.c1_shoe ? 'I was the one who fished out his shoe.' : 'He was twenty-five.'); }
+  const P = S.short ? await painted(S, [
+    { a: -6.6, b: -2.5, art: 'cg/f1_falls', from: [.8, .42, 2.3], to: [.6, .5, 1.1], par: .04, flow: 0, v: { from: [.8, .42, 1.5], to: [.66, .5, 1.02] } },
+    duo({ a: -2.5, b: .1, bg: 'cg/f1_falls', H: 1.7, x0: .1, z: [1, .9], tint: '#e8e4e0', who: [{ m: pme + '_smile', x: -.4 }, { m: 'libai_young_laugh', x: .38 }] }),
+  ], { mix: true }) : null;
   return {
     dispose: () => fx.dispose(),
     update(t) {
+      P?.at(t); t = Math.max(0, t);
       const inA = t < tA + .35, inB = (t >= tA - .2 && t < tDive + 1.25) || t >= tEp, inV = t >= tDive + 1.1 && t < sil + .5, inZ = t >= sil && t < tEp + .9; const dropOn = t >= sil - .25 && t < burst + 1.4;
       A.visible = inA && !(t >= tA && inB); B.visible = inB; V.visible = inV && t < sil + .4; Z.visible = inZ && t > sil + .3; drop.visible = dropOn; if (t >= tEp) Z.visible = false;
       U.uLine.value = Z.visible ? (dropOn && t < burst + .8 ? .62 * io(t, sil + .8, sil + 2.4) : .7) : 0; U.uBloom.value = Z.visible && t > burst ? .42 : 0; U.uGrain.value = 1; U.uVig.value = dropOn && t < burst ? .25 : .8; U.uSat.value = 1.08; U.uFade.value.set(.937, .902, .824, 0); seal.set({ alpha: 0 });

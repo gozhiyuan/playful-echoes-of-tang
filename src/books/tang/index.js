@@ -1,4 +1,5 @@
 // 《梦回大唐》= Playful Books 第一部。新的一本书 = 复制这个目录结构，提供同名导出即可（见 docs/NEW_BOOK.md）。
+import cuts from './cinema/cuts.json';
 import cast from './cast.js'; import cards from './cards.js'; import poems from './poems.js'; import endings from './endings.js';
 import ca from './codex_a.js'; import cb from './codex_b.js'; import cc from './codex_c.js'; import cd from './codex_d.js'; import ia from './items_a.js'; import ib from './items_b.js'; import ic from './items_c.js';
 import ch0 from './chapters/ch0.js'; import ch1 from './chapters/ch1.js'; import ch2 from './chapters/ch2.js'; import ch3 from './chapters/ch3.js'; import ch4 from './chapters/ch4.js'; import ch5 from './chapters/ch5.js'; import ch6 from './chapters/ch6.js'; import ch7 from './chapters/ch7.js'; import ch8 from './chapters/ch8.js';
@@ -25,7 +26,8 @@ export default {
   detour: (from, to) => LIST.find((c) => c.id === from + 'b' && to !== c.id && LIST.findIndex((x) => x.id === to) > LIST.indexOf(c))?.id || to,
   id: 'tang', title: '梦回大唐', en: 'Echoes of Tang', cast: all('cast', cast), models: all('models', models), dye, achievements: [...achievements, ...LIST.flatMap((c) => c.add?.achievements || [])], cards: all('cards', cards), poems: all('poems', poems), ask: all('ask', ask), endings, codex: all('codex', { ...ca, ...cb, ...cc, ...cd, ...cp }), items: all('items', { ...ia, ...ib, ...ic }), props: all('props', props), trials: all('trials', trials), places, films, pages, scrolls: strip(import.meta.glob('./scrolls/*.js')), memos, roads, askpoem: all('askpoem', v2('askpoem')), compose: all('compose', {}), letter: (who, st, ch) => { for (const f of letters) { const t = f(who, st, ch); if (t) return t; } return ''; }, tick, encounters: packs, chapters: CH, story, stories: () => Promise.all(CH.map(story)), storiesReady: () => CH.every((c) => c.story),
   cinema: { c0_open: { title: '入画' }, ...Object.fromEntries(Object.entries(poems).map(([k, p]) => [p.cine || k, { title: p.title, poem: k }])), ...all('cinema', {}) },
-  cinemaModules: { ...strip(import.meta.glob('./cinema/*.js')), ...all('films', {}) }, scenes: { ...strip(import.meta.glob('./scenes/*.js')), ...all('scenes', {}) }, modes: { ...strip(import.meta.glob(['./modes/*.js', '!./modes/*_barks.js', '!./modes/_*.js'])), ...all('modes', {}) },
+  /** 剧情里放短版的诗影（V2 的章才有；影阁里仍是全片） */
+  cuts: Object.fromEntries(Object.entries(cuts).filter(([, c]) => LIST.some((x) => x.id === c.ch && x.file))), cinemaModules: { ...strip(import.meta.glob('./cinema/*.js')), ...all('films', {}) }, scenes: { ...strip(import.meta.glob('./scenes/*.js')), ...all('scenes', {}) }, modes: { ...strip(import.meta.glob(['./modes/*.js', '!./modes/*_barks.js', '!./modes/_*.js'])), ...all('modes', {}) },
   facts: () => import('./facts.js'),
   titlePaint: { art: 'title/home' },
   title3d: { scene: 'lushan', time: 'dusk', cam: [-3, 9.5, 9, 1, 15, -50], fov: 44, actors: [['libai', 'libai_young', 'ledge', 'sit']] },

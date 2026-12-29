@@ -4,6 +4,7 @@ import * as THREE from 'three'; import * as N from '../../../engine/nature.js'; 
 export default { id: 'x_huixiang', async create(S) {
   const fx = new FX(S), E = S.ease, L = S.lines, U = S.post.u, port = S.aspect < 1, D = S.dur, cl = (x) => Math.max(0, Math.min(1, x)), sg = (t, a, b) => cl((t - a) / (b - a)), io = (t, a, b) => E.inOut(sg(t, a, b)), mix = (a, b, k) => a + (b - a) * k;
   const s = L.map((l) => l.start), e = L.map((l) => l.end), meet = S.cues.meet, laugh = S.cues.laugh, still = S.cues.still; S.subtitles.color = '#f6efdd'; S.subtitles.halo = '#1c2624'; S.titleColor = '#26302c'; S.titleEnd = s[0] - .2;
+  if (S.F.c2_hz_home) { S.say(still + 1.6, still + 3.9, '贺知章：不认得才好。', 'He Zhizhang: Better that he does not know me.'); S.say(still + 4.1, still + 7.6, '贺知章：我就能从头，再给他讲一遍。', 'He Zhizhang: I can tell him all of it, from the start.'); }
   const c1 = e[0] + .9, c2 = s[1] - .5, c3 = meet - .3, c4 = s[3] - .7, c5 = still - .1, cF = s[3] + 2.5;
   // ---------- 岸上的一切（之后整份翻到水下） ----------
   const env = new THREE.Group(), fm = N.foliageMat(); const put = (p, x, z, deg = 0, y = 0, k = 1) => { const q = A.pc(); A.put(q, p, x, y, z, deg, k); if (q.s.length + q.g.length) env.add(N.mesh(A.geo(q))); if (q.f.length) env.add(N.mesh(N.merge(q.f), fm)); };

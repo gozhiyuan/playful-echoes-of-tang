@@ -1,4 +1,5 @@
 // 把酒问月 · 终章。唯一的规矩：月亮在画面里一动不动。所有推拉以月为灭点，所有转场以月为轴；动的只有人间。
+import { painted, duo } from '../../../engine/painted.js';
 import * as THREE from 'three';
 import * as K from '../cinelib/ink.js';
 import * as F from '../cinelib/figures.js';
@@ -94,7 +95,15 @@ export default { id: 'c7_wenyue', async create(S) {
   // —— 时间
   const tB = s[2] - 1.1, tC = s[3] - 1.2, tDq = s[4] - 1.5, tE = s[5] - 1.6, tF = s[6] - 1.6, tG = s[7] - 1.7, tH = s[8] - 1.9, tI = s[9] - .9, tJ = q.anc - 4.4, tK = s[11] - .7, tL = q.str - .8, tM = s[13] - 1.2, tN = s[14] - 1.6, tCup = s[15] - .9;
   const mixSky = (t, ks) => { for (let i = 1; i < ks.length; i++) if (t < ks[i][0] || i === ks.length - 1) { const a = ks[i - 1], b = ks[i], k = ss(a[0], b[0], t); sky.u.uTop.value.set(K.mixc(a[1], b[1], k)); sky.u.uLow.value.set(K.mixc(a[2], b[2], k)); return; } };
-  return { update(t) {
+  // 短版的片头：题注里那句话，是在哪儿托的，又是在哪儿应的。梦醒那一路，读诗的人不记得，就不替他想起来
+  const ST = S.F, pme = `player_${S.body === 'f' ? 'f' : 'm'}`; const N7 = S.short && !ST.c8_dream; if (S.short) { if (N7) { S.say(-11.2, -9, '我：你替我问问月亮吧。', 'Me: Ask the moon for me.'); S.say(-8.8, -7.4, '李白：行。', 'Li Bai: All right.'); S.say(-6.9, -4.6, '李白：你托我的事，我办了。', 'Li Bai: What you asked of me, I did.'); S.say(-4.4, -2.7, '李白：忘啦？……忘了就算了。', 'Li Bai: Forgotten? ...Never mind, then.'); if (ST.last_night) S.say(-2.5, -.2, ST.last_night === 'moon' ? '他靠在我肩上，走完了雪路。' : '李白：你先睡。我替你看着它。', ST.last_night === 'moon' ? 'He leaned on my shoulder all the way down the snow road.' : 'Li Bai: You sleep. I will watch it for you.'); } else S.say(-6.6, -3.4, '贾淳。是谁呢。', 'Jia Chun. Who was that?'); }
+  const nt = '#aeb9d6', P = S.short ? await painted(S, [
+    duo({ a: -11.6, b: -7.2, bg: 'cg/c4_river', H: 1.9, x0: -.1, y0: .04, tint: '#7f86b4', sat: .55, ex: .82, z: [1.04, .9], who: N7 ? [{ m: pme + '_tang_smile', x: -.42, tint: nt }, { m: 'libai_mid_drunk', x: .4, tint: nt }] : [{ m: 'libai_mid_normal', x: .36, tint: nt }] }),
+    duo({ a: -7.2, b: -2.6, bg: 'baidi/night', H: 1.5, z: [1.02, .9], who: N7 ? [{ m: pme + '_tang_normal', x: -.44, tint: nt }, { m: 'libai_old_smile', x: .38, tint: nt }] : [{ m: 'libai_old_smile', x: .36, tint: nt }] }),
+    { a: -2.6, b: 0, art: 'baidi/night', from: [.5, .5, 1.25], to: [.5, .62, 1.6], par: .03, flow: 1, inn: .5, v: { from: [.5, .5, 1], to: [.5, .6, 1.2] } },
+  ], { mix: true }) : null;
+  return { dispose: () => P?.dispose(), update(t) {
+    P?.at(t); t = Math.max(0, t);
     const e = S.ease, tt = t; S.cam(0, 0, 10, 0, 0, 0, 40); mixSky(t, [[0, '#0b101d', '#1c273c'], [3, '#0f1626', '#33435b'], [tB, '#0f1626', '#3b4b63'], [tDq, '#10182a', '#40506a'], [tE, '#1a1a2c', '#54424c'], [tE + 2.5, '#0e211f', '#2c4a44'], [tF + 1.5, '#0d182a', '#3c5670'], [tG, '#13233a', '#567087'], [tG + 3.2, '#8ea2b8', '#e9cdbd'], [tH + 1, '#8ea2b8', '#e9cdbd'], [tH + 2.4, '#101829', '#1e2a40'], [tJ, '#0f1626', '#3a475c'], [tK + .5, '#121b30', '#4c4a62'], [tL + 1, '#0c1322', '#2c3a54'], [D, '#0b101c', '#2a3750']]);
     sky.u.uSt.value = ss(1, 4, t) * (1 - ss(tG, tG + 2, t)) + ss(tH + 1.5, tH + 3, t) * (1 - .6 * ss(tK, tK + 1, t)); const mA = ss(.3, 2.6, t); sky.u.uHk.value = mA * (1 - .45 * ss(tG, tG + 3, t) * (1 - ss(tH, tH + 2, t))) * (1 + .5 * ss(tE + 2.6, tE + 4, t) * (1 - ss(tF, tF + 2, t))); sky.u.uRay.value = ss(s[5] + 1.2, s[5] + 2.2, t) * (1 - ss(tF - .9, tF + .3, t)) * 1.1;
     // 月（仅月宫一段放大）
