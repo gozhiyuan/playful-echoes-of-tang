@@ -75,9 +75,9 @@ function tall(a) { if (a.model === 'cat') return .3; if (FLAT.test(a.basePose)) 
 const heads = (...L) => L.filter(Boolean).map((a) => ({ a, how: '头' }));
 /** 从这会儿到下一次换镜头，a 要开口、旁边会摆他的大像：脸交给大像，三维里看他站在哪、手在做什么 */
 function talky(g, a) { if (!a || !bust(g, a === g.pl ? g.playerModel() : g.chapter?.actors?.find((x) => x.id === a.id)?.face || a.model)) return false; const R = g.runner, s = R?.at?.[0]?.[R.at[1]]; if (s?.k === 'cmd' && s.a?.includes('hold')) return false; const L = R?.coming?.() || []; return L.length ? L.some((l) => l.kind === 'say' && (l.who === '我' || l.who === g.state.player.name ? g.pl : g.world.actors.get(g.castOf(l.who))) === a) : !!g._line?.bust && g._dir?.who === a.id; }
-const HEAD = .29, PART = .15; // 连帽带髻的头有多高（米）；有大像时最多占画面高的几成
+const HEAD = .29, part = (g) => port(g) ? .115 : .15; // 连帽带髻的头有多高（米）；有大像时最多占画面高的几成（竖屏只剩左边一条，再小一点）
 /** 机位不动，视角放宽到三维的头不抢大像 */
-function yieldTo(g, a) { const c = g.world.cam; if (c.mode !== 'shot' || !talky(g, a)) return; const D = c.sp.distanceTo(face(a, _h)), f = Math.atan(HEAD / (2 * D * PART)) * 360 / Math.PI / (port(g) ? 1.32 : 1); if (f > c.fov) c.fov = Math.min(port(g) ? 46 : 54, f); }
+function yieldTo(g, a) { const c = g.world.cam; if (c.mode !== 'shot' || !talky(g, a)) return; const D = c.sp.distanceTo(face(a, _h)), f = Math.atan(HEAD / (2 * D * part(g))) * 360 / Math.PI / (port(g) ? 1.32 : 1); if (f > c.fov) c.fov = Math.min(port(g) ? 46 : 54, f); }
 /** 摆好以后：盯着谁，和“人走开了照原话重选”用的那句话 */
 const done = (g, who, re) => { const c = g.world.cam; if (who[0]?.a && who[0].how === '头') yieldTo(g, who[0].a); watch(g.world, who); c.re = re || null; c.both = 0; c.hold = 0; c.ots = c.solo = null; splice(g); };
 /** 说话人这会儿有没有大像摆在旁边（有的话三维里就该拍两个人，不必再凑近拍一张脸） */
@@ -106,7 +106,7 @@ export function camTo(g, id, how = 'mid') {
   const t = a ? headOf(a) : V(pos.x, pos.y + (w.points[id] ? 1 : .08), pos.z), o = { self: a || undefined }, F = (T, y, D, up, fov, A = AROUND, side = 0, k = 3.2, oo = o) => frameShot(g, T, y, D, up, fov, A, side, k, oo), npc = a && a !== g.pl, U = (y) => V(t.x, t.y + y, t.z); let who = a ? heads(a) : w.points[id] && /near|mid|close/.test(how) ? [{ at: id }] : [];
   switch (how) {
     case 'ink': { const y0 = a ? a.yaw : yaw, f = V(Math.sin(y0), 0, Math.cos(y0)), r = V(f.z, 0, -f.x), y = pos.y, e = V(pos.x, y + .52, pos.z).addScaledVector(f, .42), c = e.clone().addScaledVector(f, 1.15).addScaledVector(r, .75); c.y = y + 1.55; w.shot(c, V(e.x, y + .47, e.z).addScaledVector(f, -.02), 42, 3); who = []; break; }
-    case 'near': F(t, yaw, a ? 1.9 : 2.4, .12, 36, AROUND, npc ? -.2 : .1); break;
+    case 'near': F(t, yaw, a ? (port(g) && talky(g, a) ? 2.5 : 1.9) : 2.4, .12, 36, AROUND, npc ? -.2 : .1); break;
     case 'wide': F(t, yaw, 9.5, 3.2, 44, AROUND, 0, 2); break;
     case 'low': F(U(.5), yaw, 4.2, -.9, 46, AROUND, .3, 2, { ...o, heads: a ? [t] : undefined }); break;
     case 'over': if (npc && off > .5 && off < 9) { over(g, a, g.pl, off, Math.atan2(p.x - pos.x, p.z - pos.z), { two: [a, g.pl], keep: [g.pl], self: a, heads: [t] }); break; } { const d = Math.atan2(pos.x - p.x, pos.z - p.z), c = V(p.x - Math.sin(d) * 1.9 + Math.cos(d) * .8, p.y + 1.9, p.z - Math.cos(d) * 1.9 - Math.sin(d) * .8); w.shot(c, t, 44, 3); } break;
