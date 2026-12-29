@@ -155,6 +155,7 @@
   @road tm_he
   贺知章: 回来那天，村口的小孩拦着我，问，老头儿，你从哪儿来？
   贺知章|laugh: 我笑死了。真的。
+  @act libai laugh 2 &
   : 他说得很轻。李白也笑，笑得直拍腿。
   李白: 我带酒来。这回我不解金龟，我没有金龟。
   贺知章: 你带。放门口就行。
@@ -342,6 +343,7 @@
 ? 放回去。让他自己寄。
   @set sq_letter keep
   @memo pingyang tm_sqkeep
+  @act pingyang crouch 1.8 &
   : 她把纸塞回枕头底下，塞得很深。
   平阳: 他夜里要摸一摸的。在就行。
 @poem tm_shaqiu
@@ -488,6 +490,7 @@
   @heart qi 1
   伯禽: 怕了没有？
   我: 他说，腿怕。
+  @act boqin nod &
   : 他点点头，很满意，又有一点不好意思。
 @set tm_beardone
 @if flag.tm_stovedone

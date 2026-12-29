@@ -170,6 +170,7 @@
   @image gudeng
 @end
 @set c0_lifted
+@act me write 2 &
 : 遇到怪事，先记录。我翻开修复日志，填到最后一栏：修复人。
 @nameentry
 @sfx brush

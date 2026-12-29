@@ -128,6 +128,7 @@
 @image xiancha
 @cam granny near
 阿婆: 你看，雾散了。都是没喝茶闹的。
+@hand granny me/L 1400 &
 : 她捏了捏我的袖子。
 阿婆: 你这身衣裳，塞了多少只鸭子？
 我: ……标签上说，九成是鸭子。
@@ -398,11 +399,13 @@
 @prop shoe to libai/R 300 arc=.05
 李白|laugh: 救命之恩！这鞋跟了我三千里。
 @prop shoe to slab 500 arc=.5
+@act libai throw &
 : 他把鞋往大石头上一扔，晾着。
 李白: 喝过酒，又救过鞋，就是朋友了。朋友得有个名字。
 : 他一边说，一边揪着我的袖子看。水珠落在上面，滚下来，一点不湿。
 李白: 这是什么皮子？雨打不透的？
 @cam me near
+@act me think 1.6 &
 : 我低头看我的羽绒服。瀑布，李白，打折的羽绒服。
 我: 假……假的吧。
 李白: 贾？
@@ -630,6 +633,7 @@
 李白: 拿只鞋拿这么久？
 @emote libai ？
 李白|surprise: 贾兄，你头上怎么有雪？
+@hand me libai/H 1300 &
 : 我摸了一把。真是雪，化在手心里。
 李白: 才入秋。
 ? 山上掉下来的。
@@ -804,6 +808,7 @@
 @wait 1200
 @cam libai near
 : 这两句他没有喊。
+@look libai me
 : 他一扭头，看见我还在。
 李白|surprise: 你没走啊。
 ? 这首也是你的？
@@ -868,11 +873,13 @@
   @heart qing 1
   阿婆: 我说完了，你怎么还在写？
   我: ……写日子呢。
+  @act granny write 2.2 &
   : 她拿指头挨个点了点那三个字。她不识字。
   阿婆: 这日子写得好看。
 ? 停住笔：夜里门闩吗？
   @set granny_letter door
   @heart qing 1
+  @act granny pickup &
   : 她去把壶盖盖好，又揭开。
   阿婆: ……你写上吧。门没闩。
   我: 就写这个？
@@ -937,6 +944,7 @@
 @set c1_fresh
 @road c1_pine
 @memo libai c1_left_pine
+@act me reach &
 : 它歪了一下。我扶了扶，它又歪回去。
 > 行。看得出是谁家的。
 @novel 我在瀑布边上种了一棵松。一掌高，叶子还是软的。我修东西，讲究的是别留下自己的手，这回是头一次成心要留。我退开两步，它已经歪了。
@@ -1049,6 +1057,7 @@
 使者: 殿下说，先生的诗，他都读过。
 老李白: 都读过？背一句。
 使者: 疑是……疑是银河……
+@act envoy cough &
 : 他咳了一声。又咳了一声。
 @cam groom near
 牵马的孩子: 落九天。
@@ -1126,6 +1135,7 @@
 : 没有人应。我蹲在柴垛后头，把喘气咽下去。
 老李白|smile: 走得真快。
 @prop bw at doorstep model=bowl
+@act libai_o give 1.6 &
 : 他倒了一碗酒，放在门槛外头，回屋去了。门没有关严。
 @hide libai_o
 @set c1_sc none
@@ -1293,6 +1303,7 @@
   李白: ……谢了。
 @end
 李白: 嘘。小点声。这儿离天近，[[怕吵着上头的人|c1_yexiu]]。
+@act libai laugh 2 &
 : 说完他自己先笑出了声。
 李白: 贾兄，你说人写诗，图什么？
 ? 图有人记得。
@@ -1370,6 +1381,7 @@
 
 ## ch1_v3
 @cam ledge_edge near
+@act me crouch 2.4 &
 : 石台边上也翘起来一线。我顺着那道缝往下摸，一直摸到潭边。
 @set c1_sc v3
 @panel pool
@@ -1592,6 +1604,7 @@
 @elif flag.leave_ch1=='shoe'
   : 那只鞋挂在枝上，一荡一荡。底子上的洞，漏下来一颗星。
 @elif flag.leave_ch1=='cup'
+  @act me crouch 2 &
   : 我弯腰看了看石头缝。那只盏里积了一口水，晃着一颗星。
 @else
   : 空地上落满了月光。没有人占。
@@ -1722,6 +1735,7 @@
 ? （不动）
   : 他又比大了一点。我还是没动。他把手放下了。
 ? （点点头）
+  @act me nod &
   : 我点了头。其实不止。
 李白|smile: 行。反正是往后的。往后的事，往后的我去管。他比我有经验。
 @memo libai c1_yong_no
@@ -1843,6 +1857,7 @@
 ? 山上冷，你拿着。
   @set c1_jacket care
   @bond libai 2
+  @act libai think 1.6 &
   : 他本来在笑，听了这句，反而不笑了。
   李白: ……出来这一年，你是头一个问我冷不冷的。
 @memo libai c1_jacket
@@ -1873,6 +1888,7 @@
 我: 你怎么知道我会去长安？
 李白|laugh: 谁不去长安？
 @if flag.told_yong=='yes'
+  @act libai wave &
   : 走出几步，他回头，冲我竖起三根指头。笑得很高兴。
 @elif flag.told_yong=='hint'
   : 走出几步，他抬起一只脚，给我看鞋底。
