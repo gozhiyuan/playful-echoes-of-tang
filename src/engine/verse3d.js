@@ -9,13 +9,13 @@ import * as N from './nature.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = (a, b, x) => Math.max(a, Math.min(b, x)), mix = (a, b, k) => a + (b - a) * k, rgb = (h) => { const c = new THREE.Color().setStyle(h, ''); return [c.r, c.g, c.b]; };
 /** 一处一个机位。at 站哪儿、to 看哪儿、fov；port 竖屏另给。moon 月亮该在的方向（那处本来没有月亮时才用）；boat、birds 主角在水上、天上的位置 */
 export const VIEWS = {
-  c6: { at: [-78, 2.5, -7], to: [-101, 7.6, -17], fov: 56, moon: [-.9, .34, -.36], boat: [-95.5, 0, -14.4, 2.35], birds: [-102, 13.5, -16], bird: 2.4, base: { moon: .6, boat: 'still' }, port: { to: [-102, 5.9, -15], fov: 84, moon: [-.9, .29, -.33], open: { x: 0, y: .42 }, boat: [-104, 0, -15.6, 2.35] } },
-  ch1: { at: [20.5, 66.4, -53], to: [4, 68.4, -55.4], fov: 52, moon: [-.9, .32, .3], birds: [2, 72, -50] },
-  ch2: { at: [47, 2.6, 38], to: [47.4, 5.2, 28], fov: 52, birds: [47, 9, 14], skip: /^(crowd|herd|plumes|sparks|reflections|signs|water|extra)/, tiny: .11 },
-  ch3: { at: [22.6, 4.2, 12.8], to: [33.6, 7.4, 2.2], fov: 54, moon: [.52, .44, -.72], birds: [31, 10, 0], port: { to: [32.6, 6, 1.2] } },
-  ch4: { at: [5.3, 2.7, -.2], to: [7.9, 3.2, -.9], fov: 40 },
-  ch5: { at: [16, 7, -29], to: [25, 8.3, -24.2], fov: 52, moon: [.92, .42, .1], birds: [40, 16, -24], bird: 1.8, skip: /^(crowd|herd)/, port: { to: [25, 7, -25], fov: 56 } },
-  ch7: { at: [.4, 4.8, 33], to: [-1.4, 4.6, 14], fov: 44, birds: [-3, 9, 10], tiny: .08, port: { to: [-1.4, 3.5, 14], fov: 50 } },
+  c6: { at: [-78, 2.5, -7], to: [-101, 7.6, -17], fov: 56, moon: [-.9, .34, -.36], boat: [-95.5, 0, -14.4, 2.35], birds: [-102, 13.5, -16], bird: 2.4, haze: 62, base: { moon: .6, boat: 'still' }, port: { to: [-102, 5.9, -15], fov: 84, moon: [-.9, .29, -.33], open: { x: 0, y: .42 }, boat: [-104, 0, -15.6, 2.35] } },
+  ch1: { at: [20.5, 66.4, -53], to: [4, 68.4, -55.4], fov: 52, haze: 26, moon: [-.9, .32, .3], birds: [2, 72, -50] },
+  ch2: { at: [47, 2.6, 38], to: [47.4, 5.2, 28], fov: 52, haze: 20, birds: [47, 9, 14], fly: 'petal', skip: /^(crowd|herd|plumes|sparks|reflections|signs|water|extra)/, tiny: .11 },
+  ch3: { at: [22.6, 4.2, 12.8], to: [33.6, 7.4, 2.2], fov: 54, haze: 15, moon: [.506, .54, -.673], birds: [31, 10, 0], fly: 'leaves', port: { to: [32.6, 6, 1.2] } },
+  ch4: { at: [5.3, 2.7, -.2], to: [7.9, 3.2, -.9], fov: 40, haze: 13, fly: 'leaves' },
+  ch5: { at: [16, 7, -29], to: [25, 8.3, -24.2], fov: 52, haze: 20, moon: [.92, .42, .1], birds: [40, 16, -24], bird: 1.8, fly: 'petal', skip: /^(crowd|herd)/, port: { to: [25, 7, -25], fov: 56 } },
+  ch7: { at: [.4, 4.8, 33], to: [-1.4, 4.6, 14], fov: 44, haze: 15, birds: [-3, 9, 10], tiny: .08, fly: 'snow', port: { to: [-1.4, 3.5, 14], fov: 50 } },
 };
 VIEWS.dui_ch4 = VIEWS.ch4;
 /** 名字 → 光色。k 往那边靠几成，sat 饱和，ex 明暗，con 反差 */
@@ -49,19 +49,27 @@ export function open(g, id) {
 export function target(S, f0) {
   const f = { ...S.v.base, ...f0 }, dim = f.tone === 'snow' && Math.max(...S.base.top) < .3 ? .5 : 1; /* 夜里的雪天是暗的，雪片才看得见 */
   const B = S.base, T = TONES[f.tone] || null, k = T?.k || 0, o = {}; for (const c in COL) { const a = B[c], b = T ? rgb(T[c]).map((x) => x * dim) : a; o[c] = a.map((x, i) => mix(x, b[i], k)); }
-  o.sat = T ? B.sat * T.sat : f.sat != null ? B.sat * f.sat : B.sat; o.con = B.con * (T?.con || 1); const m = clamp(0, 1, f.mist ?? 0); o.fog = [mix(B.fog[0], B.fog[0] * .1, m), mix(B.fog[1], Math.min(B.fog[1], 46), m), B.fog[2] + 7 * m, mix(B.fog[3], .97, m)];
+  o.sat = T ? B.sat * T.sat : f.sat != null ? B.sat * f.sat : B.sat; o.con = B.con * (T?.con || 1); const m = clamp(0, 1, f.mist ?? 0); o.fog = [B.fog[0] * .1 ** m, B.fog[1] * (Math.min(B.fog[1], S.v.haze || 34) / B.fog[1]) ** m, B.fog[2] + 10 * m, mix(B.fog[3], .97, Math.sqrt(m))]; /* 按倍数收近，半分雾也看得出 */ for (const c of ['mist', 'low']) o[c] = o[c].map((x) => mix(x, Math.min(.92, x * 1.45 + .05), m)); // 夜里的雾要比夜亮
   const n = f.moon, has = B.moon[3] > .01; o.moonR = n == null || !has && B.moon[3] ? B.moon[3] : has ? B.moon[3] * (.7 + 1.1 * n) : .03 + .045 * n; o.moonOn = n != null || B.moon[3] > 0 ? 1 : 0; if (n != null) for (const c of ['sunCol', 'shade']) o[c] = o[c].map((x) => x * (.85 + .5 * n)); /* 月色落在地上 */ o.cloud = n != null ? B.cloud * (1 - .6 * n) : B.cloud + .5 * m; const dark = f.tone === 'night' && S.v.moon && B.disc > 0; if (dark && n == null) o.moonR = .05, o.moonOn = 1; o.disc = dark || n != null && B.disc > 0 ? 0 : B.disc; o.stars = dark ? 1 : T && !/night|ink/.test(f.tone) ? B.stars * .25 : B.stars;
   o.lamp = f.lamp ?? f.light ?? null; o.lamp = o.lamp == null ? 1 : .25 + 1.9 * clamp(0, 1, o.lamp); o.bloom = B.bloom * mix(1, 1.6, clamp(0, 1, (o.lamp - 1) / 1.1)); { const q = clamp(0, .45, (o.lamp - .8) * .4), c = rgb('#ffb868'); if (q > 0) for (const c1 of ['sunCol', 'low']) o[c1] = o[c1].map((x, i) => mix(x, c[i] * Math.max(...o[c1]), q)); } /* 灯多了，光是暖的 */ const s = f.speed ?? null; { const q = Math.max(s ?? -1, f.wave == null ? -1 : f.wave * 1.5); o.flow = q < 0 ? 1 : .3 + 1.15 * Math.min(q, 1.5); } o.wave = f.wave ?? null; o.rg = o.wave == null ? 1 : .4 + 2.6 * o.wave; o.speed = s == null ? 1 : .15 + 1.7 * s; o.ln = o.wave == null && s == null ? 1 : .35 + 1.1 * Math.max(o.wave ?? 0, (s ?? 0) * .6); o.wind = B.wind * (s == null ? 1 : .4 + 1.3 * s); if (f.wind != null) o.wind = B.wind * (.3 + 2.2 * f.wind);
-  o.snow = f.snow ?? T?.snow ?? 0; o.birds = f.birds == null ? 0 : f.birds < 1 ? 3 : Math.round(f.birds) + 2; o.boat = f.boat ? 1 : 0; o.bp = BOAT[f.boat] || BOAT.still; return o;
+  o.stars *= 1 - .8 * m; o.fly = o.flow === 1 ? 0 : clamp(0, 1.5, (o.flow - .9) * 2.2); o.snow = f.snow ?? T?.snow ?? 0; if (S.v.fly === 'snow') { o.snow = Math.max(o.snow, o.fly); o.fly = 0; } o.birds = f.birds == null ? 0 : f.birds < 1 ? 3 : Math.round(f.birds) + 2; o.boat = f.boat ? 1 : 0; o.bp = BOAT[f.boat] || BOAT.still; return o;
 }
 // 船：[往近处几成, 左右, 吃水, 晃, 篷里的灯]
 const BOAT = { still: [.0, 0, 0, .3, .5], light: [-.35, -3, .1, 1.4, .3], lone: [-.75, 2, .02, .6, .15], late: [-.2, 2.5, 0, .5, 1.6], full: [.3, 0, -.16, .4, 1] };
-export function fx(g, f = {}) { const S = g._verse; if (!S) return; S.f = f; S.to = target(S, f); need(S); if (S.less) step(S, 9); }
+/** 同一个红点的几个候选字，参数常常只差一成，画面上看不出。在这几个字之间把差别拉开：大小次序不变，离得够远；本来就一样的不硬造 */
+const SPAN = { speed: [.9, 2, .5], wave: [.6, 1, .4], mist: [.55, 1, 0], moon: [.65, 1, .5], lamp: [.65, 1, .4] }; // [至少隔多远, 上限, 没写时算多少]
+export function spread(f, among) {
+  if (!among || among.length < 2) return f; const o = { ...f };
+  for (const k in SPAN) { const [w, top, d] = SPAN[k], L = among.map((x) => x[k] ?? d), a = Math.min(...L), b = Math.max(...L); if (b - a < 1e-6) continue; const t = ((f[k] ?? d) - a) / (b - a), W = Math.max(w, b - a), lo = clamp(0, Math.max(0, top - W), (a + b - W) / 2); o[k] = lo + W * clamp(0, 1, t); }
+  return o;
+}
+export function fx(g, f = {}, meta = {}) { const S = g._verse; if (!S) return; const raw = JSON.stringify(f); if (meta?.among) { f = spread(f, meta.among); S.kept = [raw, f]; } else if (S.kept?.[0] === raw) f = S.kept[1]; /* 选定了，收起候选，画面不跳回去 */ S.f = f; S.to = target(S, f); need(S); if (S.less) step(S, 9); }
 /** 要用到才做：船一条、鸟一行、雪一场 */
 function need(S) {
   const { w, g, v, made: M, to } = S, add = (o) => { S.add.push(o); w.scene.add(o); return o; };
   if (to.boat && v.boat && !M.boat) { const m = add(N.mesh(geo(boatGeo({ l: 6, lit: false })), undefined, { cast: false })); m.name = 'verse-boat'; M.boat = { m, l: w.lamp(v.boat[0], v.boat[1] + 1.2, v.boat[2], 5, '#ffb25e', 0, false) }; }
   if (to.birds && v.birds && !M.birds) { const n = 9, a = new THREE.BufferGeometry(); a.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, -.13, -.62, 0, .1, 0, 0, .07, 0, 0, -.13, 0, 0, .07, .62, 0, .1], 3)); const m = add(new THREE.InstancedMesh(a, w.rawMat({ side: THREE.DoubleSide, uniforms: { uB: { value: 0 } }, vert: 'uniform float uB;void main(){vec3 q=position;float i=instanceMatrix[3].w;q.y+=abs(q.x)*(.22+.34*sin(uTime*7.+instanceMatrix[3].x*3.));vec4 p=modelMatrix*instanceMatrix*vec4(q*uB,1.);vWP=p.xyz;vec4 mv=viewMatrix*p;vD=length(mv.xyz);gl_Position=projectionMatrix*mv;}', frag: 'void main(){gl_FragColor=vec4(mix(uInk,uMist,.12),1.);}' }), n)); m.frustumCulled = false; m.name = 'verse-birds'; M.birds = m; M.bp = Array.from({ length: n }, (_, i) => [((i + 1) >> 1) * (i % 2 ? 1.25 : -1.1), -((i + 1) >> 1) * .5 + (i * 7 % 3) * .14, (i % 3) * .5]); }
+  if (to.fly > .05 && v.fly && !M.fly) { const m = add(N.weather(v.fly, g.mobile ? 1200 : 2600)); m.name = 'verse-fly'; M.fly = m; M.fs = m.material.uniforms.uS.value; m.material.uniforms.uS.value = 0; }
   if (to.snow && !g.wx && !M.snow) { const m = add(N.weather('snow', g.mobile ? 1100 : 2600)); m.name = 'verse-snow'; M.snow = m; M.ss = m.material.uniforms.uS.value; m.material.uniforms.uS.value = 0; }
 }
 const O = new THREE.Object3D();
@@ -70,7 +78,8 @@ function step(S, dt) {
   for (const c in COL) G[COL[c]].value.set(...now[c]); G.uFog.value.set(...now.fog); { const d = v.moon || B.moon; G.uMoon.value.set(d[0], d[1], d[2], now.moonOn > .02 ? now.moonR * now.moonOn : 0); } G.uCloud.value = now.cloud; G.uStars.value = now.stars; G.uSunDisc.value = now.disc; G.uWind.value = now.wind; U.uSat.value = now.sat; U.uCon.value = now.con; U.uBloom.value = now.bloom;
   w.lampK = (B.lampK ?? 1) * now.lamp; for (const q of S.fall) { q.u.uDn.value = q.dn + (now.flow - 1) * .26; q.u.uAl.value = q.al * clamp(.35, 1.1, .4 + .6 * now.flow); } if (g.audio) g.audio.ambK = clamp(.25, 1.6, now.flow); for (const q of S.water) { q.u.uRg.value = q.rg * now.rg; q.u.uLn.value = q.ln * now.ln; q.u.uOff.value += (now.speed - 1) * (q.f || .3) * dt; }
   if (g.wx && B.wx != null && g.wx.name === 'weather') g.wx.material.uniforms.uS.value = B.wx * (1 + 1.3 * now.snow); if (M.snow) M.snow.material.uniforms.uS.value = M.ss * 2.7 * now.snow, M.snow.visible = now.snow > .03;
-  if (M.boat) { const b = M.boat, P = now.bp, y = now.boat, at = v.boat, cx = v.at[0] - at[0], cz = v.at[2] - at[2]; b.m.visible = y > .02; b.m.position.set(at[0] + cx * P[0] * .5 + P[1], at[1] + P[2] - (1 - y) * 1.2 + Math.sin(S.t * 1.1) * .06 * (1 + now.rg * .3), at[2] + cz * P[0] * .5 + Math.sin(S.t * .22) * 1.2 * P[3]); b.m.rotation.set(Math.sin(S.t * .9) * .02 * (1 + now.rg * .4), v.boat[3] ?? 1.1, Math.sin(S.t * 1.3) * .02 * (1 + now.rg * .4)); b.l.p.set(b.m.position.x, b.m.position.y + 1.1, b.m.position.z); b.l.k = P[4] * y; }
+  if (M.fly) M.fly.material.uniforms.uS.value = M.fs * 1.25 * now.fly, M.fly.visible = now.fly > .04;
+  if (M.boat) { const b = M.boat, P = now.bp, y = now.boat, at = v.boat, cx = v.at[0] - at[0], cz = v.at[2] - at[2]; b.m.visible = y > .02; const go = clamp(-3, 5, (now.speed - 1) * 3.2); /* 水急，船走得远 */ b.m.position.set(at[0] + cx * P[0] * .5 + P[1] - go, at[1] + P[2] - (1 - y) * 1.2 + Math.sin(S.t * 1.1) * .06 * (1 + now.rg * .3), at[2] + cz * P[0] * .5 + Math.sin(S.t * .22) * 1.2 * P[3]); b.m.rotation.set(Math.sin(S.t * .9) * .02 * (1 + now.rg * .4), v.boat[3] ?? 1.1, Math.sin(S.t * 1.3) * .02 * (1 + now.rg * .4)); b.l.p.set(b.m.position.x, b.m.position.y + 1.1, b.m.position.z); b.l.k = P[4] * y; }
   if (M.birds) { const m = M.birds, n = now.birds, [x, y, z] = v.birds, r = V(v.at[2] - v.to[2], 0, v.to[0] - v.at[0]).normalize(); m.visible = n > .1; m.material.uniforms.uB.value = v.bird || 1.5; M.bp.forEach((q, i) => { const s = clamp(0, 1, n - i), f = (S.t * .16 % 1 - .5) * 3; O.position.set(x + r.x * (q[0] * 1.6 + f), y + q[1] * 1.6 + Math.sin(S.t * .8 + i) * .12, z + r.z * (q[0] * 1.6 + f)); O.rotation.set(-.35, Math.atan2(r.x, r.z) + 1, 0); O.scale.setScalar(s || .0001); O.updateMatrix(); m.setMatrixAt(i, O.matrix); }); m.instanceMatrix.needsUpdate = true; }
   if (w.cam.mode !== 'shot' || w.cam.sp !== S.sp) { const c = w.cam, p = S.cam; S.cam = { ...keep(c), pos: p.pos, look: p.look }; aim(S); S.ct = 0; } lens(S); if ((S.ct -= dt) <= 0) { S.ct = .5; cull(S); }
 }
