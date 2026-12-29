@@ -5,7 +5,7 @@ const pick = (n) => Object.entries(G).find(([k]) => k.endsWith('/' + n + '.js'))
 export const facts = pick('facts'), endings = pick('endings'), cast = pick('cast'), poems = pick('poems');
 
 export const meta = {
-  title: '梦回大唐', en: 'Echoes of Tang', subtitle: (n) => `${n}的无名集`, series: 'Playful Books · 第一种',
+  title: '梦回大唐', en: 'Echoes of Tang', subtitle: (n) => !n || n === '无名' ? '无名集' : `${n}的无名集`, series: 'Playful Books · 第一种',
   epigraph: ['诗是有人在场的证据。', '外婆写在《唐诗三百首》扉页上的话'],
   unfinished: ['纸还有，墨还有。', '写到这里，故事还在往前走。'],
   colophon: (n) => [
