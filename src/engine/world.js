@@ -5,6 +5,8 @@ import { G, NLAMP, NSPOT, applyTime, makeSky, TIMES, paintMat, rawMat } from './
 import { Actor, hasModel, loadModel } from './actors.js';
 import { followCam, backToFollow, calm } from './camera.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), clamp = (a, b, x) => Math.max(a, Math.min(b, x));
+/** 人走了，把他那份骨骼贴图和脸还给显卡。模型本身留在缓存里；万一又画到他，会自动重传 */
+const strip = (o) => { o.skeleton?.dispose(); if (o.userData.own) o.geometry.dispose(); };
 export class World {
   constructor(app) {
     this.app = app; this.scene = new THREE.Scene(); this.camera = new THREE.PerspectiveCamera(46, 16 / 9, .25, 900); this.N = N; this.THREE = THREE; this.paintMat = paintMat; this.rawMat = rawMat; this.G = G;
@@ -67,7 +69,7 @@ export class World {
   place(a, at) { const p = this.P(at); a.pos.set(p.x, p.y ?? this.heightAt(p.x, p.z), p.z); a.yaw = a.targetYaw = p.yaw || 0; a.path = null; }
   /** 有年代之分的世界另有判断（eras.js） */
   here() { return true; }
-  remove(id) { const a = this.actors.get(id); if (a) { a.stop(); this.scene.remove(a.g); this.actors.delete(id); } }
+  remove(id) { const a = this.actors.get(id); if (a) { a.stop(); this.scene.remove(a.g); a.g.traverse((o) => { if (o.isSkinnedMesh) strip(o); }); this.actors.delete(id); } }
   // ---------- 时辰/颜料 ----------
   setTime(t) { this.timeName = t; const p = applyTime(t, { ...(this.def?.times?.[t] || {}), ...(this.times[t] || {}) }); this.isNight = t === 'night'; this.sun.intensity = Math.PI; this.lampT = 0; return p; }
   paintSpot(x, y, z, r, ms = 2600) { if (this._spots === undefined) this._spots = 0; const s = G.uSpots.value[this._spots++ % NSPOT]; s.set(x, y, z, 0); (this._sp ||= []).push({ s, r, t: 0, T: ms / 1000 }); }
@@ -100,5 +102,5 @@ export class World {
     this.lampT = (this.lampT || 0) - dt; if (this.lampT <= 0) { this.lampT = .25; const act = this.lamps.filter((l) => l.on && (!l.nightOnly || this.isNight)).sort((a, b) => a.p.distanceToSquared(c) - b.p.distanceToSquared(c)).slice(0, NLAMP); this._act = act; }
     for (let i = 0; i < NLAMP; i++) { const l = this._act[i], p = G.uLampP.value[i], q = G.uLampC.value[i]; if (l) { p.set(l.p.x, l.p.y, l.p.z, l.r); q.set(l.c.r, l.c.g, l.c.b, l.k * l.on * (.9 + .1 * Math.sin(this.time * 7 + i * 3) * Math.sin(this.time * 3.1 + i))); } else q.w = 0; }
   }
-  dispose() { this.scene.traverse((o) => { if (o.geometry && !o.geometry.userData.srgb && !o.isSkinnedMesh) o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); for (const m of [o.material].flat()) if (m) for (const t of [m.map, ...Object.values(m.uniforms || {}).map((u) => u?.value)]) if (t?.isCanvasTexture) t.dispose(); /* 匾额、墙画这些现画的贴图；共用的下次用到会自动重传 */ }); this.sun.shadow.map?.dispose(); }
+  dispose() { this.scene.traverse((o) => { if (o.isSkinnedMesh) strip(o); if (o.geometry && !o.geometry.userData.srgb && !o.isSkinnedMesh) o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); for (const m of [o.material].flat()) if (m) for (const t of [m.map, ...Object.values(m.uniforms || {}).map((u) => u?.value)]) if (t?.isCanvasTexture) t.dispose(); /* 匾额、墙画这些现画的贴图；共用的下次用到会自动重传 */ }); this.sun.shadow.map?.dispose(); }
 }
