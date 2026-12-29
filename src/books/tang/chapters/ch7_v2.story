@@ -1312,13 +1312,14 @@
   @heart jing 1
   伯禽|laugh: 您不会。他说您煮什么都糊。
   > 这话也传下来了。
-@prop yg off
 @pose boqin_b idle
+@cam stove mid
+@prop yg to boqin_b/R 300 arc=.1
 @goto boqin_b stove
 @face boqin_b stove+0,0,1
+@prop yg off
 @hand boqin_b stove+.1,0,.62 h=.75 stay &
-@cam stove mid
-: 他端着药罐去了灶边，把背对着我们。水开得很慢。
+: 他提着药去了灶边，把背对着我们。水开得很慢。
 @codex c7_boqin
 -> ch7_zhang
 
