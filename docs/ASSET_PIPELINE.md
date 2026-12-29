@@ -76,6 +76,7 @@
 1. `python tools/art/cast3d.py turn > jobs.json`，再用 `tools/art/gen.py` 出转身图（A 字站姿，左正右背）。画师交的转身图同样能用。
 2. `python tools/models3d/image_to_3d.py 人.npz 正.png 背.png`：图 → 立体（TRELLIS，MIT）。约五分钟一个，内存 10 GB。
 3. `python tools/models3d/rig.py 名字 人.npz 正.png 背.png 旧模型.glb 新模型.glb --dbg 看.png`：去碎片、减到一万五千面、展贴图、烤色、把原画的细节覆回正背两面、找肩肘腕髋膝踝、借旧模型的蒙皮和坐姿衣摆、导出。
+   长袍再过一道 `python tools/models3d/robe.py 入.glb 出.glb --dbg 看.png`：图转立体的前摆中间常裹进一道深缝，走起来像阔腿裤。这一步把腰带以下的布裁掉，照原轮廓重新围一整片，颜色从原贴图烤过来，权重按方位重写，下摆修齐；靴子、挂件不动。从原始的 glb 跑，别叠着跑两遍。@lo 加 `--px 512x224 --seg 48 --rows 12`，@hi 加 `--px 2048x896 --seg 120 --rows 28`。`--hands 旧模型.glb` 能把手换成第一版有五根手指的那双（还没在正式模型上用）。
 4. 看 `看.png` 里骨头落点；不准就在 fit.json 里改比例，再跑第 3 步。
 5. 游戏里逐个动作看一遍：站、走、坐、喝、写、躺。
 

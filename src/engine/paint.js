@@ -34,7 +34,7 @@ export const PAINT_FNS = /* glsl */`
 uniform float uTime,uPaint,uLive;uniform sampler2D uNoise;uniform vec3 uPaper,uSunDir,uSunCol,uShade,uMist,uInk;uniform vec4 uCut,uSpots[${NSPOT}],uFog,uLampP[${NLAMP}],uLampC[${NLAMP}];
 float paintAt(vec3 p){float n=texture2D(uNoise,p.xz*.045+p.y*.03).r*.7+texture2D(uNoise,p.xz*.21+p.y*.13).r*.3;float m=uPaint*1.3;for(int i=0;i<${NSPOT};i++){float r=uSpots[i].w;if(r>0.){float d=distance(p,uSpots[i].xyz);m=max(m,(r-d)/(2.+r*.16)+.25);}}return clamp(m+(n-.5)*1.0,0.,1.);}
 vec3 mistMix(vec3 c,vec3 p,float vd){float n=texture2D(uNoise,p.xz*.006+vec2(uTime*.002,0.)).r;float f=smoothstep(uFog.x,uFog.y,vd*(.8+.4*n));float low=uFog.w*smoothstep(uFog.z*(.6+n),-2.,p.y)*smoothstep(12.,70.,vd);f=1.-(1.-f)*(1.-low);return mix(c,uMist,f);}
-void cutaway(vec3 p){if(uCut.w<=0.)return;vec3 a=uCut.xyz-cameraPosition;float L=length(a);a/=L;float t=dot(p-cameraPosition,a);float k=(1.-smoothstep(.45,.95,length(p-cameraPosition)))*uCut.w;/* 贴在镜头上的（路人的后脑勺、逼到墙角时的自己）也化开 */if(t>0.&&t<L-.75){float d=length(p-cameraPosition-a*t);k=max(k,(1.-smoothstep(.72,.98,d))*smoothstep(.75,1.1,L-t)*uCut.w);}if(k<=.02)return;if(fract(52.9829*fract(dot(floor(gl_FragCoord.xy),vec2(.06711,.00584))))<k*1.02)discard;}
+void cutaway(vec3 p){if(uCut.w<=0.)return;vec3 a=uCut.xyz-cameraPosition;float L=length(a);a/=L;float t=dot(p-cameraPosition,a);float k=(1.-smoothstep(.45,.95,length(p-cameraPosition)))*uCut.w;/* 贴在镜头上的（路人的后脑勺、逼到墙角时的自己）也化开 */if(t>0.&&t<L-.75){float d=length(p-cameraPosition-a*t);k=max(k,(1.-smoothstep(.72,.98,d))*smoothstep(.75,1.1,L-t)*uCut.w);}if(k<=.02)return;k=smoothstep(.12,.82,k);if(fract(52.9829*fract(dot(floor(gl_FragCoord.xy),vec2(.06711,.00584))))<k*1.02)discard;}
 vec3 unpainted(vec3 c,vec3 p,float shade){cutaway(p);float pt=paintAt(p);float g=dot(c,vec3(.3,.55,.15));vec3 blank=uPaper*(.965+.035*shade)-vec3(.05)*smoothstep(.35,.0,g);float edge=smoothstep(.12,.5,pt)*(1.-smoothstep(.5,.95,pt));vec3 o=mix(blank,c,smoothstep(.3,.75,pt));o=mix(o,o*vec3(.62,.66,.70),edge*.55);return o;}
 vec3 lamps(vec3 p,vec3 n){vec3 a=vec3(0.);for(int i=0;i<${NLAMP};i++){vec4 l=uLampP[i];if(uLampC[i].w>0.){vec3 d=l.xyz-p;float r=length(d);float k=max(0.,1.-r/l.w);a+=uLampC[i].rgb*uLampC[i].w*k*k*(.45+.55*max(0.,dot(n,d/max(r,.01))));}}return a;}
 `;
@@ -148,12 +148,13 @@ export function makeSky() {
   const s = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 24), mat); s.frustumCulled = false; s.renderOrder = -1000; s.name = 'sky'; return s;
 }
 // ---------- 后期：墨线 + 纸纹 + 晕影 ----------
+const CV = new THREE.Vector3();
 export class Post {
   constructor(renderer) {
-    this.r = renderer; this.u = { tC: { value: null }, tD: { value: null }, uNF: { value: new THREE.Vector2(.2, 900) }, uPx: { value: new THREE.Vector2() }, uLine: { value: 1 }, uGrain: { value: 1 }, uVig: { value: 1 }, uFade: { value: new THREE.Vector4(.94, .9, .82, 0) }, uWarp: { value: 0 }, uSat: { value: 1.06 }, uCon: { value: 1.0 }, uDrunk: { value: 0 }, tB: { value: null }, uBloom: { value: .35 }, uAsp: { value: 1.7 }, ...uni() };
+    this.r = renderer; this.u = { tC: { value: null }, tD: { value: null }, uNF: { value: new THREE.Vector2(.2, 900) }, uPx: { value: new THREE.Vector2() }, uLine: { value: 1 }, uGrain: { value: 1 }, uVig: { value: 1 }, uFade: { value: new THREE.Vector4(.94, .9, .82, 0) }, uWarp: { value: 0 }, uSat: { value: 1.06 }, uCon: { value: 1.0 }, uDrunk: { value: 0 }, tB: { value: null }, uBloom: { value: .35 }, uAsp: { value: 1.7 }, uCw: { value: new THREE.Vector4() }, uCt: { value: 1 }, uTx: { value: new THREE.Vector2() }, ...uni() };
     this.scene = new THREE.Scene(); this.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
     this.mat = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: this.u, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: /* glsl */`
-      varying vec2 u;uniform sampler2D tC,tD,tB,uNoise;uniform float uBloom;uniform vec2 uNF,uPx;uniform float uLine,uGrain,uVig,uSat,uCon,uTime,uDrunk,uAsp;uniform vec4 uFade,uFog;uniform vec3 uPaper,uInk,uMist;uniform float uPaint;
+      varying vec2 u;uniform sampler2D tC,tD,tB,uNoise;uniform float uBloom;uniform vec2 uNF,uPx;uniform float uLine,uGrain,uVig,uSat,uCon,uTime,uDrunk,uAsp;uniform vec4 uFade,uFog;uniform vec3 uPaper,uInk,uMist;uniform float uPaint,uCt;uniform vec4 uCw;uniform vec2 uTx;
       float L(vec2 p){float z=texture2D(tD,p).r*2.-1.;return 2.*uNF.x*uNF.y/(uNF.y+uNF.x-z*(uNF.y-uNF.x));}
       void main(){vec2 au=vec2(u.x*uAsp,u.y);vec4 n=texture2D(uNoise,au*1.6);
         vec2 p=u+(n.rg-.5)*uPx*1.6;
@@ -167,6 +168,8 @@ export class Post {
         float ne=smoothstep(.13,.4,abs(na-nb)+abs(ns-nt))*(1.-smoothstep(25.,70.,d));
         float ln=max(le,ne*.62)*uLine*(1.-smoothstep(60.,260.,d)*.92)*(.72+.5*n.r);
         {float m=d,k=c0.a;if(a<m){m=a;k=na;}if(b<m){m=b;k=nb;}if(s<m){m=s;k=ns;}if(t<m)k=nt;ln*=1.-.9*step(abs(k-.5),.035)*(1.-smoothstep(12.,40.,d));}   // 近处的草叶不勾线：最靠前那一点是叶子（alpha 恰为 .5）就淡下去
+        // 挡镜头的东西化开时是一粒一粒打掉的（paint.js 的 cutaway）：同一片地方在这里抹匀，看着是淡出去；那里也不勾线
+        if(uCw.w>0.){float m=min(d,min(min(a,b),min(s,t)));vec2 q=(p-uCw.xy)*vec2(uAsp,1.)*2.*uCt;float k=1.-smoothstep(.92,1.0,m);if(m<uCw.z-.7)k=max(k,1.-smoothstep(1.0,1.1,length(q)*m));k*=uCw.w;if(k>.01){vec3 g=c*.2;for(int i=0;i<4;i++){vec2 o=i==0?vec2(1.,.4):i==1?vec2(-.4,1.):i==2?vec2(-1.,-.4):vec2(.4,-1.);g+=texture2D(tC,p+uTx*o*1.3).rgb*.12+texture2D(tC,p+uTx*o.yx*2.7).rgb*.08;}float f=abs(a-d)+abs(b-d)+abs(s-d)+abs(t-d)>.25*d?1.:.0;c=mix(c,g,k*f);ln*=1.-k*f;}}
         float isMist=1.-smoothstep(.02,.22,distance(c,uMist));ln*=1.-isMist*.75*uPaint;if(uFog.y<30.)ln*=1.-smoothstep(uFog.y*.45,uFog.y*1.02,d);   // 大雪白茫（雾尽头不到三十米）里，墨线也一起没掉
         c=mix(c,uInk*.6+c*.22,clamp(ln,0.,1.)*.82);
         if(uBloom>0.){vec3 b=texture2D(tB,p).rgb;c+=b*uBloom*(1.-c*.55);}
@@ -182,10 +185,10 @@ export class Post {
   resize(w, h, samples = 4) {
     this.rt?.dispose(); const dt = new THREE.DepthTexture(w, h, THREE.UnsignedInt248Type); dt.format = THREE.DepthStencilFormat; /* 模板：靴子藏在袍子底下（boots.js） */
     this.rt = new THREE.WebGLRenderTarget(w, h, { depthTexture: dt, stencilBuffer: true, resolveStencilBuffer: false, samples, type: THREE.UnsignedByteType }); const bw = Math.max(2, w >> 2), bh = Math.max(2, h >> 2); this.b1?.dispose(); this.b2?.dispose(); this.b1 = new THREE.WebGLRenderTarget(bw, bh, { depthBuffer: false }); this.b2 = new THREE.WebGLRenderTarget(bw, bh, { depthBuffer: false }); this.u.tB.value = this.b1.texture; this.u.tC.value = this.rt.texture; this.u.tD.value = dt; this.w = w; this.h = h;
-    const k = Math.max(1, h / 800); this.u.uPx.value.set(k / w, k / h); this.u.uAsp.value = w / h; G.uRes.value.set(w, h);
+    const k = Math.max(1, h / 800); this.u.uPx.value.set(k / w, k / h); this.u.uTx.value.set(1 / w, 1 / h); this.u.uAsp.value = w / h; G.uRes.value.set(w, h);
   }
   render(scene, cam, target = null) {
-    this.u.uNF.value.set(cam.near, cam.far); const r = this.r; r.setRenderTarget(this.rt); r.clear(); /* 手机上影子隔帧更新：贴图与矩阵一起留用，看不出差别 */ if (scene !== this._sc || (this._sn = (this._sn || 0) + 1) % (this.shEvery || 1) === 0) { r.shadowMap.needsUpdate = true; this._sc = scene; } r.shadowMap.autoUpdate = false; r.render(scene, cam); r.shadowMap.needsUpdate = false;
+    this.u.uNF.value.set(cam.near, cam.far); const r = this.r, cut = G.uCut.value, cw = this.u.uCw.value; if (cut.w > 0 && cam.isPerspectiveCamera) { CV.set(cut.x, cut.y, cut.z).project(cam); cw.set(CV.x * .5 + .5, CV.y * .5 + .5, Math.hypot(cut.x - cam.position.x, cut.y - cam.position.y, cut.z - cam.position.z), cut.w); this.u.uCt.value = Math.tan(cam.fov * Math.PI / 360); } else cw.w = 0; r.setRenderTarget(this.rt); r.clear(); /* 手机上影子隔帧更新：贴图与矩阵一起留用，看不出差别 */ if (scene !== this._sc || (this._sn = (this._sn || 0) + 1) % (this.shEvery || 1) === 0) { r.shadowMap.needsUpdate = true; this._sc = scene; } r.shadowMap.autoUpdate = false; r.render(scene, cam); r.shadowMap.needsUpdate = false;
     if (this.u.uBloom.value > 0) { const b = this.bu, k = 1.6 / this.b1.width, kv = 1.6 / this.b1.height; this.q.material = this.bm; const pass = (t, to, x, y, th) => { b.t.value = t; b.d.value.set(x, y); b.th.value = th; r.setRenderTarget(to); r.render(this.scene, this.cam); }; pass(this.rt.texture, this.b2, k, 0, .62); pass(this.b2.texture, this.b1, 0, kv, 0); pass(this.b1.texture, this.b2, k * 2.6, 0, 0); pass(this.b2.texture, this.b1, 0, kv * 2.6, 0); this.q.material = this.mat; }
     r.setRenderTarget(target); r.render(this.scene, this.cam); r.shadowMap.autoUpdate = true;
   }
