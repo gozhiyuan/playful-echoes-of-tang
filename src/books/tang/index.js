@@ -1,6 +1,6 @@
 // 《梦回大唐》= Playful Books 第一部。新的一本书 = 复制这个目录结构，提供同名导出即可（见 docs/NEW_BOOK.md）。
 import cuts from './cinema/cuts.json';
-import cast from './cast.js'; import cards from './cards.js'; import poems from './poems.js'; import endings from './endings.js';
+import cast from './cast.js'; import cards from './cards.js'; import './cardart_v2.js'; import poems from './poems.js'; import endings from './endings.js';
 import ca from './codex_a.js'; import cb from './codex_b.js'; import cc from './codex_c.js'; import cd from './codex_d.js'; import ia from './items_a.js'; import ib from './items_b.js'; import ic from './items_c.js';
 import ch0 from './chapters/ch0.js'; import ch1 from './chapters/ch1.js'; import ch2 from './chapters/ch2.js'; import ch3 from './chapters/ch3.js'; import ch4 from './chapters/ch4.js'; import ch5 from './chapters/ch5.js'; import ch6 from './chapters/ch6.js'; import ch7 from './chapters/ch7.js'; import ch8 from './chapters/ch8.js';
 import models, { dye } from './models.js'; import achievements from './achievements.js';

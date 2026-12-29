@@ -358,5 +358,6 @@ export function cardURL(id, w = 360, cat) { const K = id + '@' + w; let u = urls
 export const CARD_ART_IDS = Object.keys(ART);
 // 外传自带的画：addArt({ 卡id: (b) => { b.hill(…); b.figure(…); } })，b=上面的 Brush
 export const addArt = (o) => Object.assign(ART, o);
+export const hasArt = (id) => !!(ART[id] || ART[id.replace(/^tm_/, '')]);
 // 章节题卡的衬图
 export const CHAPTER_ART = { ch0: 'gudeng', ch1: 'ziyan', ch2: 'denghuo', ch3: 'kongshan', ch4: 'huanghe', ch5: 'chuncao', ch6: 'wanshan', ch7: 'jiangyue', ch8: 'mingyue' };
