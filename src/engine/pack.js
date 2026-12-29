@@ -4,6 +4,8 @@ const RULES = [
   [/^art\/char\/(\w+)\//, 'char_$1'],            // 一个人的全部姿势
   [/^art\/cg\/([a-z]+\d*)_/, 'cg_$1'],          // 一章的特写
   [/^art\/juan\//, 'juan'],                    // 尾声长卷的画料：总是一起取
+  [/^art\/face\/w8_/, 'face_w8'],           // 卫八一家：总在一间屋里
+  [/^art\/run\//, 'run'],                     // 过峡那一程的船、石、水
   [/^art\/face\/([a-z_]+?)_?\d*(?:_[a-z]+)?\.webp$/, 'face_$1'],
   [/^portraits\/(?:monk|child|villager_[mf]|soldier_\w+?|woodcutter|granny|cat)_[a-z]+\.webp$/, 'por_small'], // 小配角的旧立绘
   [/^portraits\/([a-z_]+?)_[a-z]+\.webp$/, 'por_$1'],
