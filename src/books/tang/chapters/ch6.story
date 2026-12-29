@@ -1727,6 +1727,7 @@
 @image qianhen
 @codex c6_shangxia
 : 绳子一松，我往前跌了两步。手心里两道红的。
+@hand me none
 @cam libai~me near
 李白: 你看见没有？第三天傍晚，它才往后挪了那么一点。
 @cam libai side
