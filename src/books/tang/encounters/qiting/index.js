@@ -12,7 +12,7 @@ addArt({
 const at = (id, name, model, L) => L.map(([a, pose, cond, talk, era = 732]) => ({ id, name, model, at: a, pose, era, ...(cond ? { if: cond } : {}), ...(talk ? { talk } : {}), wander: 0 }));
 const F = 'flag.qt_feast', P2 = 'flag.qt_mid2', MID = 'flag.qt_mid', SAT = 'flag.qt_sat', IN = 'flag.qt_in';
 export default {
-  id: 'qiting', title: '旗亭画壁', poet: '王昌龄', year: '开元中，某年冬', place: 'changan', unlock: 'reach.ch5', lead: { ch: 'ch2', hear: '胡姬说，墙上三道杠，是写诗的打赌划的。' }, back: { road: 'x_qiting_know', text: '那天，你没有问过那个梳双鬟的。' }, card: 'x_qiting_dao',
+  id: 'qiting', title: '旗亭画壁', poet: '王昌龄', year: '开元中，某年冬', place: 'changan', unlock: 'reach.ch5', lead: { ch: 'ch2', hear: '胡姬说，墙上三道杠，是写诗的打赌划的。', miss: '酒肆墙上有三道杠，你没问是谁划的。' }, back: { road: 'x_qiting_know', text: '那天，你没有问过那个梳双鬟的。' }, card: 'x_qiting_dao',
   blurb: '三个没钱的诗人躲在屏风后头，赌唱曲的姑娘会唱谁的诗。只有你知道谁赢。', models: { ...MODELS },
   dye: { qt_zhang: ['#5c6b52', '#8a5a34'], qt_gao: ['#8d8f94', '#4a4038'], qt_gaolao: ['#5d4470', '#c9a24e'], qt_ji1: ['#c9776a', '#e2b15a'], qt_ji3: ['#7f9a86', '#c8553a'], qt_yue: ['#6b5a7a', '#3a3034'], qt_bing: ['#8a7f6a', '#5a4a3c'] },
   scenes: { x_qiting: () => import('./scene.js') },

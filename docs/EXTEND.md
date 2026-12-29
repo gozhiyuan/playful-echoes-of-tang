@@ -141,11 +141,11 @@ node tools/check_pack.mjs liangzhou
 不弹窗，不列清单。主线某一章里**漏**出一点你这篇的东西，就一两句：一声弦，一幅没画人的画。剧本那一处写一行 `@lead liangzhou`，舆图上那个地方才洇出墨来。`index.js` 里配两样，都可以不写：
 
 ```js
-lead: { ch: 'ch2', hear: '酒肆墙上，有人画了个多出来的杯子。' },            // 引子在哪一章；hear 二十二字以内，舆图和卷末用
+lead: { ch: 'ch2', hear: '酒肆墙上，有人画了个多出来的杯子。', miss: '酒肆墙上那个杯子，你没有看见。' },   // 引子在哪一章；hear 听见了、miss 走过去了没听见，都在二十二字以内
 back: { road: 'x_liangzhou_ask', text: '那只杯子，你没有问。' },              // 第二回真不一样才写；这条岔路走过了就不再说
 ```
 
-不写 `lead`，就按 `unlock` 开。走完全书的人，全都看得见。去过以后，主线里最好有一个人或一样东西认得它：条件 `flag.x_liangzhou_done`。想法和现有各篇的落点见 `docs/V2/x_entry.md`。
+不写 `lead`，就按 `unlock` 开。没听见的，那一章走完就补上。去过以后，主线里最好有一个人或一样东西认得它：条件 `flag.x_liangzhou_done`。想法和现有各篇的落点见 `docs/V2/x_entry.md`。
 
 ## 五、人物的样子
 

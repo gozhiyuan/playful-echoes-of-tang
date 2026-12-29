@@ -21,7 +21,7 @@ addArt({
   x_guzhou(b) { const { g } = b; b.wash([[0, 0], [300, 0], [300, 420], [0, 420]], '#eceae4', .5, 2); b.soft(b.blob(150, 70, 190, 40, .4), '#8fa0b2', .25, 30); g.strokeStyle = 'rgba(38,34,32,.9)'; g.lineWidth = 3.4; g.lineCap = 'round'; g.beginPath(); g.moveTo(118, 262); g.quadraticCurveTo(152, 276, 192, 260); g.stroke(); b.figure(158, 264, .8, { robe: '#6d675c' }); g.lineWidth = 1; g.beginPath(); g.moveTo(154, 244); g.quadraticCurveTo(120, 232, 104, 262); g.stroke(); b.waterline(292, 96, 210, '#7f909f', .3, 2, 1); },
 });
 export default {
-  id: 'jiangxue', title: '江雪', poet: '柳宗元', year: '元和二年（807）冬', place: 'yongzhou', unlock: 'reach.ch4', lead: { ch: 'ch3', hear: '王维的经案上，半幅雪江。船上没有人。' }, card: 'x_guzhou',
+  id: 'jiangxue', title: '江雪', poet: '柳宗元', year: '元和二年（807）冬', place: 'yongzhou', unlock: 'reach.ch4', lead: { ch: 'ch3', hear: '王维的经案上，半幅雪江。船上没有人。', miss: '那间小屋你没进去。桌上有半幅画。' }, card: 'x_guzhou',
   blurb: '永州下雪了。人不敢出门，狗在骂天，江上有一个人。', models: M,
   def: {
     id: 'jiangxue', no: '外传', title: '江雪', sub: '元和二年 · 冬 · 永州', scene: 'caishi', variant: null, spawn: 'start', time: 'day', weather: 'snow', music: 'none', story, start: 'jx_start', setup, models: Object.values(M), cat: true,

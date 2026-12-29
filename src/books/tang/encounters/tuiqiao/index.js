@@ -24,7 +24,7 @@ addArt({
   x_yuexiamen(b) { const { g } = b; b.wash(b.blob(212, 92, 40, 40, .05), '#f6efdc', .9, 2); b.soft(b.blob(150, 60, 240, 90, .3), '#2d3f55', .5, 40); g.save(); g.beginPath(); g.arc(150, 268, 92, 0, 7); g.clip(); b.fill([[0, 0], [300, 0], [300, 420], [0, 420]], '#ece2cd', 1); b.tree(196, 392, 60, -1.75, 10, 5, { tip: (x, y) => b.dot(x, y, 3, '#35566c', .5) }); b.waterline(330, 80, 230, '#35566c', .5, 3, 1.4); b.waterline(344, 100, 210, '#35566c', .5, 3, 1.2); g.restore(); b.wash([[0, 150], [300, 150], [300, 176], [0, 176]], '#35566c', .7, 3); g.lineWidth = 7; g.strokeStyle = 'rgba(38,34,32,.85)'; g.beginPath(); g.arc(150, 268, 94, 0, 7); g.stroke(); b.figure(94, 392, 2.5, { robe: '#8d8a80' }); },
 });
 export default {
-  id: 'tuiqiao', title: '推敲', poet: '贾岛', year: '约元和、长庆间（811—823）', place: 'changan', unlock: 'reach.ch3', lead: { ch: 'ch4', hear: '一个和尚站在玻璃门外，不敲，也不推。' }, card: 'x_yuexiamen',
+  id: 'tuiqiao', title: '推敲', poet: '贾岛', year: '约元和、长庆间（811—823）', place: 'changan', unlock: 'reach.ch3', lead: { ch: 'ch4', hear: '一个和尚站在玻璃门外，不敲，也不推。', miss: '你走以后，有个和尚还站在玻璃门外。' }, card: 'x_yuexiamen',
   blurb: '一头驴冲进了京兆尹的仪仗。驴背上的人在推一扇看不见的门。', models: M,
   def: {
     id: 'tuiqiao', no: '外传', title: '推敲', sub: '元和还是长庆 · 秋 · 长安', scene: 'changan', variant: 'sheng', spawn: 'x_tq_me', time: 'day', weather: 'leaves', music: 'changan', story, start: 'tq_start', setup, models: Object.values(M),
