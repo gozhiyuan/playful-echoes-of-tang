@@ -767,16 +767,16 @@
 @warp me late
 @warp gaolao late_gao
 @pose gaolao idle
-@cam late wide cut
+@cam y764 wide cut
 @wait 500
 @fade clear 1600
 : 广德二年冬天。隔了三十二年，中间打了一场大仗。
 : 酒肆没有了。塌得只剩一面墙，有人靠着墙搭了个草棚子，还在卖酒。
-@cam late low
+@cam y764 low
 : 街口停着一辆车，几个跟班站在雪里，不敢过来。过来的只有一个老头。
 @face gaolao me
 @face me gaolao
-@cam late meet cut
+@cam y764 meet cut
 高适: 你没怎么变。
 我: 您变了。
 高适: 我做了官。
@@ -789,7 +789,7 @@
 ? 王昌龄呢？王之涣呢？
   : 他没有答。他往那面墙看。
   高适: 先结账。
-@cam late low
+@cam y764 low
 @goto gaolao late_door d=.4 &
 @goto me late_me d=.4
 @face gaolao in
@@ -896,7 +896,7 @@
 @face gaolao wall_c
 @fade clear 400
 @mode x_qt_zhao
-@cam late face cut
+@cam y764 face cut
 @set qt_seen
 @if flag.c2_liang=='dao'
   高适: 四道。
@@ -940,7 +940,7 @@
 高适: 谁写的，知道么？
 老兵: 不知道。城里哪个当兵的写的吧。
 老兵: 没在那儿待过，写不出来。
-@cam bing two cut
+@cam zu two cut
 : 高适不说话。我看见他的肩膀开始抖。
 : 他笑起来还是没有声音。
 高适: 他要是听见你这话，能高兴一年。
@@ -950,7 +950,7 @@
 老兵: 您贵姓？
 高适: 高。也写诗。写边塞的。
 老兵: 没听过。
-@cam bing two cut
+@cam zu two cut
 @act gaolao laugh 2.4
 高适: 没听过好。没听过好。
 @if flag.qt_w1
@@ -978,7 +978,7 @@
 @warp me wall_b
 @face gaolao wall_c
 @face me wall_c
-@cam late face cut
+@cam y764 face cut
 @fade clear 500
 : 他拿刀的手，有一点抖。
 ? 您来。您跟他争了一辈子。
@@ -1079,7 +1079,7 @@
 @warp gaolao late_out
 @warp me out_me
 @face gaolao wall_c
-@cam late out cut
+@cam y764 out cut
 @fade clear 500
 : 走到没有门的地方，他站住了，回头看那面墙。
 高适: 那年他们俩先出去的。我在后头关的门。
@@ -1089,7 +1089,7 @@
 : 他忽然吸了一口气，冲着墙喊。
 @act gaolao cheer 2.4 &
 高适: 田舍奴！我说什么来着！
-@cam late end
+@cam y764 end
 : 学得很像。声音大得棚子里的人都回了头。
 @if flag.qt_b1
   老兵: 他骂谁呢？

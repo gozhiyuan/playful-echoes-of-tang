@@ -2,7 +2,7 @@
 // 松早了会往下滑。背过诗的人看字就知道该放哪儿，没背过的看茬口。补歪了几度，墙上就歪几度（flag hh_p0..5）。
 import { THREE, Layer, clamp, lerp } from '../_kit.js';
 import { PIECES, W, H, CH, X as BX, Y0 as BY, zOf, yOf } from './bi.js';
-import { css } from './dui.js';
+import { css, tipLow } from './dui.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), NEAR = .17, SOAK = 1.35, PI2 = Math.PI / 2;
 export default async function run(ctx) {
   const { game: g, world: w, player, input, ui } = ctx, f = g.state.flags, bi = w.bi, L = new Layer(ctx), port = () => w.camera.aspect < 1, me = player.actor; player.lock(true); css(); const hid = ['player', 'libai', 'jiang'].map((k) => w.actors.get(k)).filter((a) => a?.g.visible); hid.forEach((a) => { a.g.visible = false; });
@@ -12,8 +12,8 @@ export default async function run(ctx) {
   const lay = () => P.forEach((p) => { if (p.fixed) return; const h = p === hold, s = h ? 1 : .82; p.o.position.set(BX - (h ? .1 - .07 * clamp(0, 1, press / .3) : .42), p.y, p.z); p.o.rotation.set(p.a + p.off, 0, 0); p.o.scale.setScalar(p === P[cur] && !hold ? s * (1 + .05 * Math.sin(T * 5)) : s); });
   const cam = (cut) => { const q = hold || P[cur] || P[0], p = port(), z = p ? clamp(-1.7, 1.7, q?.z || 0) : 0; w.shot(V(p ? BX - 4.4 : -4.5, BY + 1.02, z), V(BX, BY + .92, z), p ? 46 : 42, 5); if (cut) w.cut(); }; cam(1); w.peek(.5);
   const say = (who, s, ms = 2300, y = .17) => { const o = L.say(who, (who === 'li' ? '李白：' : who === 'jiang' ? '泥水匠：' : '') + s, { ms, kind: who === 'me' ? 'think' : '' }); o.screen = (A, B) => [A / 2, B * y]; L.place(o); };
-  const free = () => P.filter((p) => !p.fixed), label = () => ui.interact(hold ? '转 / 按住' : '捡起来'), key = input.touch ? '圆钮' : 'E'; L.tip(input.touch ? '推杆选一块，按圆钮捡起来' : '左右选一块，按 E 捡起来', 6); ui.goal?.('把字拼回墙上', null); label();
-  const pick = () => { hold = P[cur]; hold.y = BY + .35; press = 0; soak = 0; ht = 0; g.audio.sfx('step_pebble', .5); if (!said) { said = 1; L.tip(`推着走。点一下${key}转一转；对上了就按住${key}，等灰吃住再松手`, 8); } label(); };
+  const free = () => P.filter((p) => !p.fixed), label = () => ui.interact(hold ? '转 / 按住' : '捡起来'), key = input.touch ? '圆钮' : 'E'; tipLow(L, input.touch ? '推杆选一块，按圆钮捡起来' : '左右选一块，按 E 捡起来', 6); ui.goal?.('把字拼回墙上', null); label();
+  const pick = () => { hold = P[cur]; hold.y = BY + .35; press = 0; soak = 0; ht = 0; g.audio.sfx('step_pebble', .5); if (!said) { said = 1; tipLow(L, `推着走。点一下${key}转一转；对上了就按住${key}，等灰吃住再松手`, 8); } label(); };
   const fits = () => Math.hypot(hold.z - hold.hz, hold.y - hold.hy) < NEAR && hold.rot % 4 === 0;
   const fix = () => { const p = hold, d = clamp(-1, 1, (p.z - p.ez) * 9 + p.er); p.fixed = true; f['hh_p' + p.i] = +(d * 2.2).toFixed(1) || 'ok'; p.o.visible = false; hold = null; bi.draw(); g.audio.sfx('knock', .7); const l = free(); if (l.length) { cur = P.indexOf(l[0]); const say1 = { 0: ['li', '“乡关何处”。这块要紧，按结实了。'], 1: ['jiang', '边上还有灰，抹平了。'], 2: ['li', '“不复返”。它倒回来了。'], 3: ['li', '“晴川历历”。轻点，数得清的东西。'], 4: ['jiang', '这块字多。费灰。'], 5: ['li', '“一去”，“千载”。放在一处，还真是放在一处的。'] }[p.i]; say(...say1); } else { over = 1; setTimeout(() => done(), g.fast ? 40 : 1500); } label(); };
   const stop = ctx.tick((dt) => {
