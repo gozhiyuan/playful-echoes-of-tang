@@ -940,10 +940,12 @@
 @cam door26 wide
 @if !flag.c4_o_monk
   @set c4_o_monk
+  @act monk26 push &
   : 他举着手，比划一下推，又比划一下敲。
   我: 师父，写着推呢。
   和尚: 这个字，是谁定的？
   我: 物业。
+  @act monk26 nod &
   : 他点点头，像是记下了一个人的名字。
   @lead tuiqiao
 @else
