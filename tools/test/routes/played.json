@@ -11,7 +11,6 @@
 "岔21.ch3":{"ok":true,"commit":"f4576d2","walk":"6d5a4791da","content":"05bede3ef3","secs":58},
 "岔21.ch4":{"ok":true,"commit":"f4576d2","walk":"d27c7cc2f9","content":"e3f12ce75f","secs":115},
 "岔21.ch4b":{"ok":true,"commit":"f4576d2","walk":"e17f8f6d14","content":"8cdc19e144","secs":50},
-"岔21.ch5":{"ok":true,"commit":"f4576d2","walk":"95482cb779","content":"3de101a448","secs":67},
 "岔21.ch6":{"ok":true,"commit":"f4576d2","walk":"8626267ef6","content":"d3079d5af4","secs":124},
 "岔21.ch6b":{"ok":true,"commit":"f4576d2","walk":"aa14363ce4","content":"87e6bc0a45","secs":56},
 "岔21.ch7":{"ok":true,"commit":"f4576d2","walk":"f1fc8cbfc1","content":"b27270019e","secs":71},
@@ -172,7 +171,13 @@
 "岔25.ch6":{"ok":true,"commit":"e6cfc2b","walk":"eaa29563a6","content":"7d42ec3fa8","secs":1428},
 "岔26.ch6":{"ok":true,"commit":"7a545ee","walk":"7475d26e1f","content":"7d42ec3fa8","secs":458},
 "岔6.ch7":{"ok":true,"commit":"7a545ee","walk":"b57160cd50","content":"2ba5d6d416","secs":165},
-"岔17.ch5":{"ok":false,"commit":"7a545ee","walk":"b0fd9de99e","content":"cd69dece1c","secs":68,"err":"page.waitForFunction: Target crashed "}
+"岔29.ch2":{"ok":true,"commit":"8e19a56","walk":"5e6b85efe4","content":"783931a4a1","secs":247,"drift":1},
+"岔22.ch6":{"ok":true,"commit":"8e19a56","walk":"441bac05c6","content":"7d42ec3fa8","secs":265},
+"岔29.ch3":{"ok":true,"commit":"8e19a56","walk":"535819ceff","content":"d253414e57","secs":105},
+"岔34.ch7":{"ok":true,"commit":"8e19a56","walk":"f11230ccc9","content":"2ba5d6d416","secs":166},
+"岔29.ch4":{"ok":true,"commit":"8e19a56","walk":"5753605fa0","content":"e3f12ce75f","secs":178},
+"岔35.ch3":{"ok":true,"commit":"8e19a56","walk":"9431113814","content":"d253414e57","secs":151},
+"岔29.ch4b":{"ok":true,"commit":"8e19a56","walk":"c94d296bed","content":"8cdc19e144","secs":80,"drift":1}
 },"entries":{
 "路:c0_sign":{"seg":"guren.ch0","commit":"f4576d2","n":[0]},
 "路:c1_cup":{"seg":"gongyue.ch1","commit":"c723e08","n":[0]},
@@ -522,7 +527,14 @@
 "上手:c6_recairn":{"seg":"岔25.ch6","commit":"e6cfc2b","n":[0]},
 "上手:c6_regrown":{"seg":"岔25.ch6","commit":"e6cfc2b","n":[0]},
 "上手:ch6/ch6_fogboat/flag.t_c6_watch_sail":{"seg":"岔26.ch6","commit":"7a545ee","n":[0]},
-"照应:ch7/flag.ask_yao=self":{"seg":"岔6.ch7","commit":"7a545ee","n":[0]}
+"照应:ch7/flag.ask_yao=self":{"seg":"岔6.ch7","commit":"7a545ee","n":[0]},
+"路:c6_leaf":{"seg":"岔22.ch6","commit":"8e19a56","n":[0]},
+"照应:ch6/flag.c5_lit_with=yu":{"seg":"岔22.ch6","commit":"8e19a56","n":[0]},
+"上手:c6_wellup":{"seg":"岔22.ch6","commit":"8e19a56","n":[0]},
+"上手:c6_well9":{"seg":"岔22.ch6","commit":"8e19a56","n":[0]},
+"上手:c6_climb":{"seg":"岔22.ch6","commit":"8e19a56","n":[0]},
+"上手:c6_leaf9":{"seg":"岔22.ch6","commit":"8e19a56","n":[0]},
+"上手:c7_ice7":{"seg":"岔34.ch7","commit":"8e19a56","n":[0]}
 },"books":{
 "mengxing2.ch8":{"end":"end_mengxing","want":"end_mengxing","commit":"705f914","paras":87,"beats":50,"drift":3,"bad":[]},
 "guren2.ch8":{"end":"end_guren","want":"end_guren","commit":"36eafd8","paras":87,"beats":55,"drift":3,"bad":[]}
