@@ -132,10 +132,12 @@
 @set ym_ye true
 @api mise
 @warp me desk
+@warp lihe desk_he
+@warp limu desk_mu
 @cam desk wide
 @fade clear 1100
 : 吃过饭，他把纸条全摊在案上。
-@cam lihe mid
+@cam desk near hold
 李贺: 你挑。
 我: 挑什么？
 李贺: 挑两张不挨着的。

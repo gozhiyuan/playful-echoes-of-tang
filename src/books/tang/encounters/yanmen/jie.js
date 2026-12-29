@@ -31,7 +31,7 @@ export default async function run(ctx) {
     }
     const sx = Math.sin(me.yaw), cz = Math.cos(me.yaw); sack.position.set(px + sx * .3 + cz * .16, me.pos.y + 1.02 + Math.sin(t * ms * 2.2) * .03, pz + cz * .3 - sx * .16); sack.rotation.y = me.yaw; sack.rotation.z = Math.sin(t * ms * 2) * .08;
     if (ms > 1 && (step -= dt * ms) < 0) { step = 1.5; snd.play('step_grass', .25); } if (tong) { const k = X0 - 5; void k; }
-    const f = port() ? 1.25 : 1, cxx = Math.min(px, x - 3), Cz = lerp(pz, rz(x), .5); w.shot(new T.Vector3(cxx - 5.2 * f, me.pos.y + 3.2 * f, Cz + 2.3 * f), new T.Vector3(cxx + 5, me.pos.y + 1.1, Cz - .7), port() ? 58 : 50, t < .1 ? 60 : 4.2); if (t < .1) w.cut();
+    const f = port() ? 1.25 : 1, cxx = Math.min(px, x - 3), Cz = lerp(pz, rz(x), .5); w.shot(new T.Vector3(cxx - 5.2 * f, me.pos.y + 3.2 * f, Cz + 3.5 * f), new T.Vector3(cxx + 5, me.pos.y + 1.1, Cz - 1.1), port() ? 58 : 50, t < .1 ? 60 : 4.2); if (t < .1) w.cut();
     if (import.meta.env?.DEV) S.dbg = { x, px, pz, n, leaks, lost, live: live.filter((q) => q.st === 'fly' || q.st === 'down').map((q) => ({ x: q.to.x, z: q.to.z, st: q.st, t: q.t })) };
     ctx.meter(clamp(0, 1, (x - X0) / (X1 - X0)), `袋里 ${NUM(Math.max(0, n))} 张`); if (x >= X1 && !fin) fin = t; if (fin && (t > fin + 6 || !live.some((q) => q.st === 'fly' || q.st === 'down'))) done(); L.update(dt);
   });

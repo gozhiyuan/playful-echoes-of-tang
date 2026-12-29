@@ -26,7 +26,7 @@ export function makeGrass({ w, h, R, segD, LAY }) {
       vWP=wp;vec4 mv=viewMatrix*vec4(wp,1.);vD=length(mv.xyz);gl_Position=projectionMatrix*mv;}`,
     frag: `uniform float uSnow,uGale;varying float vT,vR,vB,vG;void main(){float n=texture2D(uNoise,vWP.xz*.05).r;vec3 c=mix(vec3(.60,.50,.33),vec3(.93,.88,.72),smoothstep(.0,.85,vT+(vR-.5)*.3));c=mix(c,vec3(.80,.66,.42),smoothstep(.55,.8,n)*.5);c+=vG*.14*vT;c*=mix(1.,.9,vB);c=mix(c,vec3(.96,.975,1.),uSnow*smoothstep(.15,.6,vT+vR*.3)*.9);
       c*=${LIT}*(.72+.34*vT);c=mistMix(c,vWP,vD);c=unpainted(c,vWP,.8);gl_FragColor=vec4(c,.5);}` })); m.name = 'grass';
-  return { u, m, all: n, few: n >> 2 }; // few：人在城里，城墙挡着，门洞里只望得见一小片
+  return { u, m, all: n };   // 人在城里，城墙挡着，门洞里只望得见一小片：scene.js 里按机位少画
 }
 
 /** 红旗：冻住以前会飘，冻住以后一根筋地指着风去的方向。白茫里它比别的东西看得远一点 */
