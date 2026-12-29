@@ -9,7 +9,8 @@ c4_boy sheet char/wineboy idle,talk,hold --cols 3 --m 1.42
 c4_now sheet char/cornseller idle,talk,-,- --m 1.62
 c4_now sheet char/kid_now -,-,idle,recite --m 1.62
 c4_f_a face face cenxun_normal,yuandanqiu_normal,wineboy_normal --cols 3
-c4_f_b face face cornseller_normal,kid_now_normal,dufu_serious --cols 3
+c4_f_b face face cornseller_normal,kid_now_normal --cols 2
+c4_dy_f face face dufu_serious,dufu_sad,dufu_laugh --cols 3
 songshan_shimen scene songshan/shimen_745
 songshan_shimen_2026 scene songshan/shimen_2026
 songshan_tang scene songshan/tang_745

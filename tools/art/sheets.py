@@ -39,7 +39,7 @@ def sexof(id,who):
     if id in SEX:return SEX[id]
     w=' '+who.lower()+' '
     return 'f' if re.search(r"\b(woman|girl|lady|gentlewoman|grandmother|nun|she|her)\b",w) else 'm' if re.search(r"\b(man|boy|he|his|beard|bearded|moustache|monk)\b",w) else None
-SEX={'c1_granny_f':'f','xt_xt_f':'f','ca_hu_f':'f','tl_f':'f','bm_f':'m','by_f':'m','c7_dr_f':'m','c7_lg_f':'m','c7_pu_f':'m','c8_xz_f':'f'}
+SEX={'c1_granny_f':'f','xt_xt_f':'f','ca_hu_f':'f','tl_f':'f','bm_f':'m','by_f':'m','c7_dr_f':'m','c7_lg_f':'m','c7_pu_f':'f','c8_xz_f':'f'}
 def faces(g,id,who,ex,seed=1,ref=None):
     q=PLAIN+' '+STYLE;x=sexof(id,who)
     if not x:print('大像没写明男女',id,file=sys.stderr)
@@ -47,6 +47,10 @@ def faces(g,id,who,ex,seed=1,ref=None):
     q={'f':f"The person is female, a {'girl' if kid else 'woman'}, in all three: a woman's softer brow and jaw, no beard, no moustache, no stubble, no Adam's apple. ",'m':f"The person is male, a {'boy' if kid else 'man'}, in all three, with exactly the same beard or the same bare chin in all three. "}.get(x,'')+"Same haircut, same clothes and same cloth colour in all three. The clothes are painted solid all the way down to the bottom edge of the picture, no fading out into paper, no torn watercolour edge. "+q
     if ref and len(who)<70:who+=', exactly the person in the reference picture: same face, same age, same hair, same collar and colours'
     add(g,id,f"Three head-and-shoulders portraits of the same person side by side in one row on one single continuous plain background, wide empty space between them, no dividing lines, no panels. Each is a large close bust portrait turned three-quarters towards the left, the chest running straight down out of the bottom edge of the picture, no hands, no legs, no feet, nothing below the chest, same size. The person: {bust(who)}. Left: {ex[0]}. Middle: {ex[1]}. Right: {ex[2]}. "+q,1344,640,seed,ref,640)
+def heads(g,id,L,seed=1,era='Tang dynasty China, year 750; nothing modern anywhere'):
+    """几个不同的人各一张头像，拼在一张里：L=[(男女, 长相和领口, 神情)]。只写头、脸、领口；行头一写进来就画成半身带道具"""
+    n=len(L);ws={'m':'man','f':'woman','b':'boy','g':'girl'}
+    add(g,id,f"{n} separate head-and-shoulders portraits side by side in one row on one single continuous plain background, wide empty space between them, no dividing lines, no panels, {n} different people. Each is a large close bust portrait turned three-quarters towards the left, head the same large size in all, only the head, the neck and the top of the chest are in the picture, cut off by the bottom edge at the chest: no hands, no waist, no belt, no bags, no straps, no legs. "+' '.join(f"Portrait {i+1} is a {ws[x]}: {who}. Expression: {look}." for i,(x,who,look) in enumerate(L))+f" Faces are clean, without wounds or blood. {era}. The clothes are painted solid all the way down to the bottom edge of the picture, no fading out into paper, no torn watercolour edge. {PLAIN} {STYLE}",448*n,640,seed)
 def things(id,L,seed=1,w=1280,h=448,g='prop'):
     add(g,id,f"Object sheet: {len(L)} separate objects drawn side by side in {len(L)} equal columns on one continuous plain background with wide empty gaps, no dividing lines, each complete and centred in its column, seen from the side at eye level, no shadows on the ground, no people. "+' '.join(f"Column {i+1}: {t}." for i,t in enumerate(L))+f" {PLAIN} "+STYLE.replace('figure painting','painting of objects'),w,h,seed)
 PATH="Eye-level side view like a stage. An old footpath of pale trodden earth, worn irregular river stones and tufts of grass, with soft uneven natural edges, runs straight and level across the bottom of the picture from the left edge to the right edge, wide and empty of people. "
