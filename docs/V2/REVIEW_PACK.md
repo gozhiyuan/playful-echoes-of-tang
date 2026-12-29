@@ -13,7 +13,7 @@
 - **起点**：多数段落从某一章某一处直接开始，状态是调试写进去的；说明条里写了是哪一处。
 - 镜头不挑好看的角度，近景、正脸、贴墙、急转都录。录的时候自动记下“没走到”“点不着”和报错，照样放进表里。
 
-重录：`npm run review:pack -- --list` 看哪些受影响；`npm run review:pack -- --only 01,03` 只录两段。镜次写在 `tools/review/scenes/`。
+重录：`npm run review:pack -- --list` 看哪些受影响；`npm run review:pack -- --only 01,03` 只录两段。镜次写在 `tools/review/scenes/`。外传那段（10）换一篇：前面加 `SIDE=qiting`。
 
 ## 录像
 

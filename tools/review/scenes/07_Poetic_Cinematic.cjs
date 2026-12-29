@@ -1,3 +1,3 @@
 const enter = require('./_enter.cjs');
-module.exports = { title: '07 诗影选段：早发白帝城', max: 45, start: '起点：调试直接放片；选段从头放起，没有剪辑', shows: '影片在游戏里播放的样子（有字幕，没有操作界面）。声音是影片原来的音轨。', setup: enter({ ch: 'ch6', flags: { c6_met: 1, c6_boarded: 1 }, env: { time: 'night' } }),
-  run: async (R) => { await R.g(() => { __game.cine('c6_baidi'); }); await R.sec(2); await R.until(() => !!document.querySelector('.cine'), 6); await R.roll(); await R.sec(45); } };
+module.exports = { title: '07 诗影：将进酒（剧情里放的短版）', max: 60, start: '起点：调试直接放片；从头放到尾，没有剪辑。旗标：答“会记得”的是我，白头发拔了，羽绒服当了酒', shows: '影片在游戏里播放的样子（有字幕，没有操作界面）。片头的问答和两行小字随玩家的选择变。声音是影片原来的音轨。', setup: enter({ ch: 'ch4', flags: { c4_remember: 'me', c4_hair: 'pulled', c4_coat: 'sell' }, env: { time: 'night' } }),
+  run: async (R) => { await R.g(() => { __game.cine('c4_jiangjinjiu'); }); await R.sec(1); await R.until(() => !!document.querySelector('.cine'), 8); await R.roll(); for (let i = 0; i < 58; i++) { await R.sec(1); if (!await R.g(() => !!document.querySelector('.cine'))) break; } } };
