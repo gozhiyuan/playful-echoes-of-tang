@@ -56,8 +56,14 @@ def plain(rgb):
     fg=(~g).astype('uint8');n,L,st,_=cv2.connectedComponentsWithStats(fg);fg=np.isin(L,[i for i in range(1,n) if st[i,4]>h*w*3e-4]).astype('uint8')
     fg=cv2.morphologyEx(fg,cv2.MORPH_OPEN,np.ones((5,5) if 'face' in sys.argv else (3,3),'uint8'))
     if 'face' in sys.argv:  # 大像下摆的水彩晕开跟底色一样：身子那几列一直补到底
-        t=int(h*.8);fg[t:]=np.maximum(fg[t:],fg[t-6:t].max(0)[None])
-    return (cv2.GaussianBlur(cv2.erode(fg,cv2.getStructuringElement(cv2.MORPH_CROSS,(3,3))).astype('float32'),(0,0),.8)).clip(0,1)
+        t=int(h*.72);fg[t:]=np.maximum.accumulate(cv2.morphologyEx(fg[t:],cv2.MORPH_OPEN,np.ones((9,9),'uint8')),0)|fg[t:]
+    a=cv2.GaussianBlur(cv2.erode(fg,cv2.getStructuringElement(cv2.MORPH_CROSS,(3,3))).astype('float32'),(0,0),.8).clip(0,1)
+    if 'face' in sys.argv:  # 头发外圈：细发丝和底色混在一起的那一带，按“比底暗多少”给半透明，不然留一圈灰白边
+        B=X@c;dl=B[...,0]-lab[...,0];nz=(np.linalg.norm(lab[...,1:]-B[...,1:],axis=2)<7)&(dl>-9);al=(dl/(B[...,0]*.62)).clip(0,1);go=(nz&(al<.5)).astype('uint8');go[int(h*.68):]=0;R=(1-fg).astype('uint8');k=cv2.getStructuringElement(cv2.MORPH_CROSS,(3,3));z=cv2.morphologyEx((nz&(abs(dl)<8)).astype('uint8'),cv2.MORPH_OPEN,np.ones((5,5),'uint8'));z[int(h*.68):]=0  # 辫子和脖子之间夹着的底色
+        n,L,st,_=cv2.connectedComponentsWithStats(z);R=np.maximum(R,np.isin(L,[i for i in range(1,n) if st[i,4]>h*w*8e-5 and np.median(d[L==i])<4 and np.std(d[L==i])<1.3]).astype('uint8'))
+        for _ in range(h//22):R=np.maximum(R,cv2.dilate(R,k)*go)
+        R=cv2.dilate(R,k)>0;a=np.where(R,np.minimum(a,np.maximum(((al-.05)*1.5).clip(0,1),(~nz)*1.)),a).astype('float32')
+    return a
 def matte(rgb):
     if os.environ.get('MATTE')=='plain':return plain(rgb)
     n='BiRefNet-general-epoch_244';sz=1024;s=sess(n);h,w=rgb.shape[:2]
