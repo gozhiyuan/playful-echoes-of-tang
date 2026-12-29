@@ -5,7 +5,7 @@ import { grab } from '../../engine/asset.js';
 
 const H = 620, W = 734, STEP = 648, RIM = 46, HEAD = 250, TAIL = 330, SILK = '#d8c39a';
 /** 每幅：什么时候有、用哪张、人站在哪儿（占幅宽/幅高的比例：脚底中点 x,y，身高 h，姿势，flip 朝另一边） */
-const WANG = { wang_wall: { x: .7, y: .84, h: .2, p: 'stand' }, wang_table: { x: .637, y: .71, h: .23, p: 'sit' }, wang_bamboo: { x: .2, y: .95, h: .42, p: 'back' } }; // 石桌那幅，人坐的正是他让出来的那张席
+const WANG = { wang_wall: { x: .7, y: .84, h: .2, p: 'stand' }, wang_table: { x: .55, y: .7, h: .23, p: 'sit' }, wang_bamboo: { x: .2, y: .95, h: .42, p: 'back' } }; // 石桌那幅，人坐的正是他让出来的那张席
 export const SEG = [
   { id: 'fall', me: { x: .27, y: .9, h: .29, p: 'back' } },
   { id: 'lamp', me: { x: .62, y: .94, h: .38, p: 'look' } },
