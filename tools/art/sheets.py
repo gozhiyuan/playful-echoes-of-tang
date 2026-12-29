@@ -34,8 +34,17 @@ def bust(w):
         if re.search(B,part) and not re.search(r'hair|face|collar|aged|robe with',part):continue
         out.append(re.sub(r',?\s*(slit at the sides|a black leather belt.*)$','',part))
     return ' '.join(out).rstrip(' ,;')
+def sexof(id,who):
+    """男还是女要写死：只写“老茶贩”会画成老头，只写“诗人”三张里会冒出女的"""
+    if id in SEX:return SEX[id]
+    w=' '+who.lower()+' '
+    return 'f' if re.search(r"\b(woman|girl|lady|gentlewoman|grandmother|nun|she|her)\b",w) else 'm' if re.search(r"\b(man|boy|he|his|beard|bearded|moustache|monk)\b",w) else None
+SEX={'c1_granny_f':'f','xt_xt_f':'f','ca_hu_f':'f','tl_f':'f','bm_f':'m','by_f':'m','c7_dr_f':'m','c7_lg_f':'m','c7_pu_f':'m','c8_xz_f':'f'}
 def faces(g,id,who,ex,seed=1,ref=None):
-    q=PLAIN+' '+STYLE
+    q=PLAIN+' '+STYLE;x=sexof(id,who)
+    if not x:print('大像没写明男女',id,file=sys.stderr)
+    kid=re.search(r'aged (three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen)\b',who)
+    q={'f':f"The person is female, a {'girl' if kid else 'woman'}, in all three: a woman's softer brow and jaw, no beard, no moustache, no stubble, no Adam's apple. ",'m':f"The person is male, a {'boy' if kid else 'man'}, in all three, with exactly the same beard or the same bare chin in all three. "}.get(x,'')+"Same haircut, same clothes and same cloth colour in all three. The clothes are painted solid all the way down to the bottom edge of the picture, no fading out into paper, no torn watercolour edge. "+q
     if ref and len(who)<70:who+=', exactly the person in the reference picture: same face, same age, same hair, same collar and colours'
     add(g,id,f"Three head-and-shoulders portraits of the same person side by side in one row on one single continuous plain background, wide empty space between them, no dividing lines, no panels. Each is a large close bust portrait turned three-quarters towards the left, the chest running straight down out of the bottom edge of the picture, no hands, no legs, no feet, nothing below the chest, same size. The person: {bust(who)}. Left: {ex[0]}. Middle: {ex[1]}. Right: {ex[2]}. "+q,1344,640,seed,ref,640)
 def things(id,L,seed=1,w=1280,h=448,g='prop'):

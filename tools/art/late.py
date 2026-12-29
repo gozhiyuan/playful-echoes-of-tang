@@ -17,7 +17,7 @@ J.clear();sys.argv=ARGS
 
 # —— 大像 ——
 W8="Wei the Eighth, a Tang dynasty country scholar aged fifty: sturdy, broad round weathered face, big ears, laughing wrinkles, untidy grey hair in a small topknot, short grizzled beard; wearing an old faded brown hemp robe with a plain round neckline"
-XZ="Xiaozhou, a present-day Chinese office colleague aged twenty-nine: friendly open round face, short neat black hair with a fringe, thick straight eyebrows; wearing a big puffy orange-red down jacket with a pale grey fleece collar and a brown striped scarf"
+XZ="Xiaozhou, a present-day young Chinese woman, an office colleague aged twenty-nine: friendly open round face, short black bob with a fringe, round glasses; wearing a big puffy orange-red down jacket with a pale grey fleece collar and a brown striped scarf"
 BQ="Li Boqin, the poet Li Bai's son, a Tang dynasty countryman aged thirty: broad plain sun-browned face, long narrow eyes like his father's, quiet and awkward, short black beard, black hair in a topknot tied with cloth; wearing a patched grey hemp robe with a wide flat V-shaped cross collar"
 AJ="a Tang dynasty farm girl aged thirteen: round chin, straight brows, calm watchful critical eyes, black hair in two low coils tied with green cord, a smear of wood ash on one cheek; wearing a patched pale green hemp top with a cross collar"
 DL="a Tang dynasty farm youth who says he is eighteen and is really sixteen: big-boned and bashful, square honest face with big ears, the first soft down on his upper lip, a splash of mud on his cheek, black topknot tied with cloth; wearing a faded brown hemp tunic with a cross collar"
