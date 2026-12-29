@@ -5,6 +5,7 @@ const RULES = [
   [/^art\/cg\/([a-z]+\d*)_/, 'cg_$1'],          // 一章的特写
   [/^art\/juan\//, 'juan'],                    // 尾声长卷的画料：总是一起取
   [/^art\/face\/([a-z_]+?)_?\d*(?:_[a-z]+)?\.webp$/, 'face_$1'],
+  [/^portraits\/(?:monk|child|villager_[mf]|soldier_\w+?|woodcutter|granny|cat)_[a-z]+\.webp$/, 'por_small'], // 小配角的旧立绘
   [/^portraits\/([a-z_]+?)_[a-z]+\.webp$/, 'por_$1'],
   [/^art\/(\w+)\/p_\w+\.webp$/, 'props_$1'],     // 一卷的物件
   [/^art\/(\w+)\/\w+\.d\.webp$/, 'depth_$1'],    // 一卷的深度图
