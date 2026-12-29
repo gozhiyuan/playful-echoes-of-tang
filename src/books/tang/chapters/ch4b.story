@@ -187,6 +187,7 @@
   @pose me idle
   @pose libai idle
   @hide he
+  @set tm_he_seen
   : 船一荡，人和钓竿都淡了，水上剩一个圈，慢慢大起来。
 ? 不打搅他。
   贺知章: 去吧，山在那边。上山慢点，你那鞋不行。

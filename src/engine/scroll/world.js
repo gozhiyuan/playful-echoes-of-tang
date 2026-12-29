@@ -28,7 +28,7 @@ export class ScrollWorld {
   async build(def) {
     this.def = def; this.eras = def.eras || [0]; this.era = this.eras[0]; this.H = def.H || 9; this.x0 = Infinity; this.x1 = -Infinity; const js = [];
     for (const [n, d] of def.panels.entries()) { this.x0 = Math.min(this.x0, d.x[0]); this.x1 = Math.max(this.x1, d.x[1]); if (n) this.scene.add(mount(d.x[0], .72, this.H, 0)); this.eras.forEach((e, i) => { if (i && !d.art?.[e]) return; const p = new Panel(this, { H: this.H, ...d }, e, i + 1); this.panels.push(p); this.scene.add(p.g); js.push(p); }); }
-    for (const [k, p] of Object.entries(def.points || {})) this.points[k] = { x: p.x, z: p.z || 0, y: p.y ?? null, yaw: (p.deg || 0) * Math.PI / 180 };
+    for (const [k, p] of Object.entries(def.points || {})) this.points[k] = { x: p.x, z: p.z || 0, y: p.y ?? null, yaw: (p.deg || 0) * Math.PI / 180, d: p.d || 0 };
     for (const p of def.props || []) this.prop(p.id, p); for (const w of def.words || []) for (const e of this.eras) this.prop(`w_${w.text}${e}`, { ...w, art: '', era: e, old: e === this.eras[0] }); this.camera.layers.enableAll(); this._defLoad = js; await Promise.all(js.filter((p) => p.era === this.era).map((p) => p.load())); /* 另一层在后台装，第一次揭之前到手 */ this._rest = Promise.all(js.filter((p) => p.era !== this.era).map((p) => p.load())); await Promise.all([...this.props.values()].map((p) => p.ready)); return this;
   }
   panelAt(x) { return this.def?.panels.find((p) => x >= p.x[0] && x < p.x[1]) || this.def?.panels[x < this.x0 ? 0 : this.def.panels.length - 1]; }
