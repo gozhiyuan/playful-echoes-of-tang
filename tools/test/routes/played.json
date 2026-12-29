@@ -536,6 +536,6 @@
 "上手:c6_leaf9":{"seg":"岔22.ch6","commit":"8e19a56","n":[0]},
 "上手:c7_ice7":{"seg":"岔34.ch7","commit":"8e19a56","n":[0]}
 },"books":{
-"mengxing2.ch8":{"end":"end_mengxing","want":"end_mengxing","commit":"705f914","paras":87,"beats":50,"drift":3,"bad":[]},
-"guren2.ch8":{"end":"end_guren","want":"end_guren","commit":"36eafd8","paras":87,"beats":55,"drift":3,"bad":[]}
+"mengxing2.ch8":{"end":"end_mengxing","want":"end_mengxing","commit":"705f914","paras":121,"beats":65,"drift":3,"bad":["小说里来路不明的一段（ch3）：小和尚说随便坐，王施主说了，来的都是客。右边的苔底下有一个很浅的印子，像是谁坐过一次，没有坐稳。我坐"]},
+"guren2.ch8":{"end":"end_guren","want":"end_guren","commit":"36eafd8","paras":123,"beats":70,"drift":3,"bad":["小说里来路不明的一段（ch3）：小和尚说随便坐，王施主说了，来的都是客。右边的苔底下有一个很浅的印子，像是谁坐过一次，没有坐稳。我坐"]}
 }}
