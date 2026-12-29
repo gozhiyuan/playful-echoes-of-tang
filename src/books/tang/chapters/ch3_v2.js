@@ -44,7 +44,6 @@ export default {
     { if: '!flag.c3_peidi', text: '循着声音，把裴迪找回来', at: 'peidi', actor: 'peidi', era: 744 },
     { if: 'hour>0 && !flag.c3_poem', text: '找个地方坐坐。坐哪儿都行', at: 'ww', actor: 'wangwei', era: 744 },
     { if: '!flag.c3_poem', text: '日头低了。去林子里那块石头', at: 'stone', era: 744 },
-    { if: 'flag.c3_night && !flag.c3_night_done', text: '灯还亮着。回去坐坐', at: 'ww', actor: 'wangwei', era: 744 },
     { if: 'flag.c3_poem', text: '跟他们道个别', at: 'bridge', era: 744 },
   ],
   sides: [

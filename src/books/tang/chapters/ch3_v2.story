@@ -37,8 +37,6 @@
 ## ch3_wangwei
 @if !flag.c3_met_wang
   -> ch3_wang_meet
-@elif flag.c3_night && !flag.c3_night_done
-  -> ch3_night_talk
 @elif flag.c3_poem
   -> ch3_farewell
 @elif hour<=0
@@ -188,8 +186,6 @@
 ## ch3_peidi
 @if !flag.c3_peidi
   -> ch3_peidi_found
-@elif flag.c3_poem
-  -> ch3_peidi_after
 @elif flag.c3_tracks && !flag.c3_tracks_told
   -> ch3_tracks_tell
 @elif !flag.c3_peidi_talk1
@@ -1154,14 +1150,6 @@
 @set c3_night_done
 -> ch3_morning
 
-## ch3_night_talk
-王维: 灯还有油。
--> ch3_ink
-
-## ch3_peidi_after
-裴迪: “你是下一句”。他说我是下一句！
-裴迪|smile: 你说这算不算夸我？算吧？我觉得算。
-
 // ───────── 八、送，与不送 ─────────
 
 ## ch3_morning
@@ -1246,6 +1234,8 @@
 
 ## ch3_rumour
 @cam peidi near
+裴迪: “你是下一句”。他昨天说我是下一句！
+裴迪|smile: 你说这算不算夸我？算吧？我想了一夜，算。
 @if flag.c3_side=='hush'
   裴迪: 你竖那根手指头，我昨晚试了。数到七！
 @elif flag.c3_side=='left'
