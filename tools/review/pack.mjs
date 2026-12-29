@@ -13,6 +13,7 @@ const HF = 'docs/V2/review/history.json', H = fs.existsSync(HF) ? JSON.parse(fs.
 const last = H.at(-1)?.sha, changed = last ? git('diff', '--name-only', last, 'HEAD').split('\n') : null;
 let ids = opt('only') ? have.filter((s) => opt('only').split(',').some((q) => s.startsWith(q))) : has('all') || !changed ? have : have.filter((s) => changed.some((f) => WHEN[s]?.test(f)));
 console.log(last ? `上回 ${last}，这回 ${sha}，动了 ${changed.length} 个文件` : '第一回', '→ 要录', ids.join(' ') || '（没有）'); if (has('list')) process.exit();
+try { fs.writeFileSync('/proc/self/autogroup', opt('nice', '5')); } catch { } // 系统按会话分处理器时，只改进程的优先级不管用；要 setsid 单独开
 const OUT = path.join(opt('out', 'out/review'), sha), clips = []; const one = (id) => new Promise((ok) => { const [c, ...a] = ['nice', '-n', opt('nice', '5'), 'node', 'tools/review/rec.cjs', id, OUT, ...(opt('url') ? ['--url', opt('url')] : [])]; spawn(c, a, { stdio: 'inherit' }).on('exit', (code) => { const f = path.join(OUT, id + '.json'); clips.push(code === 0 && fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : { id, failed: true }); ok(); }); });
 const Q = [...ids]; await Promise.all(Array.from({ length: +opt('jobs', 1) }, async () => { while (Q.length) await one(Q.shift()); })); clips.sort((a, b) => a.id < b.id ? -1 : 1);
 H.push({ sha, date: new Date().toISOString().slice(0, 16), note: opt('note', ''), clips: clips.map(({ facts, made, ...c }) => c) }); fs.mkdirSync(path.dirname(HF), { recursive: true }); fs.writeFileSync(HF, JSON.stringify(H, null, 1) + '\n');
