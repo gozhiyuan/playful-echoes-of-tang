@@ -1525,7 +1525,7 @@
 
 ## ch7_phone
 @peel off
-@cam libai~me near
+@cam libai near
 李白: 你托我的事，我办了。
 我: 什么事？
 李白: 忘啦？……忘了就算了。
@@ -1562,7 +1562,7 @@
 我: 你听。
 @sfx kids_a
 孩子们: 床——前——明——月——光——
-@cam libai~me near
+@cam me~libai near
 : 李白不动了。
 孩子们: 疑——是——地——上——霜——
 : 有一个孩子总比别人慢半拍，喊得最响。
@@ -1648,7 +1648,7 @@
 -> ch7_word
 
 ## ch7_word
-@cam libai~me near
+@cam libai near
 : 他嘴唇动了动，把两句放在一起，念了一遍，又念了一遍。
 李白: 我那句里头，有个人在看。
 李白: 他们这一句，没有人了。光是月亮。
@@ -1667,7 +1667,7 @@
 @hand libai me/L stay
 @cam me~libai hands
 : 灯芯跳了一下。他忽然攥住我的手腕，攥得很疼。
-@cam libai~me near
+@cam me~libai near
 李白: 贾兄，我怕。
 @wait 1600
 // 不演：他没有说
@@ -1889,6 +1889,7 @@
 李白: 盏子给我。我拿着，不喝。
 @pass cp me libai model=cup
 @hand libai libai/R L
+@cam libai near
 : 他两只手捧着，像捧着个会飞的东西。
 李白: 贾兄，你先睡。我替你看着它。
 我: 说好了是我守着你。

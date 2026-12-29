@@ -169,7 +169,7 @@
 @pose dufu sit
 @warp dalang line1
 @goto me t_me
-@cam table wide
+@cam line2 wide
 : 三个孩子从高到矮站成一排，衣裳都是刚扯平的。
 卫八: 叫人。
 孩子们: 阿伯。
@@ -183,8 +183,9 @@
   豆子: 那你怎么没湿？
 ? 从画里来的。
   阿韭: 他在别家喝过了。
-@cam weiba~dufu near
+@cam weiba near
 卫八: 你猜猜，哪个的脾气像我？
+@cam line2 wide
 > 大郎在抠指甲缝里的泥。姑娘在拧客人的湿衣裳，拧得很用力。小的盯着我的鞋。
 ? 大郎。
   卫八: 脸像。胆子不像。我哪会翻墙，我都是钻狗洞的。
@@ -363,7 +364,7 @@
 @prop b1 at weiba/R model=cup
 @prop b2 at dufu/R model=cup
 @prop b3 at me/R model=cup
-@cam weiba~dufu near
+@cam t_me wide
 @act weiba toast 2 at=dufu &
 卫八: 头一杯，是你欠我的。
 杜甫: 那顿饭是你欠我的。
@@ -374,6 +375,7 @@
 @if flag.w8_word=='told'
   卫八: 走之前那天，有个人说，再见面要二十年。我说不可能，赌一顿饭。
   @look weiba me
+  @cam weiba near
   @wait 600
   : 他转过头，把我看了好一会儿。
   卫八: 那个人，跟你有点像。

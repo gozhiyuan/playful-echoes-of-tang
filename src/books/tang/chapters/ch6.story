@@ -1721,7 +1721,7 @@
 @prop rp off
 @act me stumble 1.2
 @hand me me+0,1.02,.36 LR stay
-@cam me hands cut
+@cam me near cut
 @fade clear 700
 @image huangniu
 @image qianhen
