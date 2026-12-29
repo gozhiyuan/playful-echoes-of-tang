@@ -397,7 +397,8 @@
   @set c8_hu zao
   @sfx brush
   @cam m_pot hands
-  @hand me m_pot_on+-.24,-.08,.1,y 1800 &
+  @prop nt at m_pot_on+-.26,-.095,.1,y model=note
+  @hand me m_pot_on+-.26,-.08,.12,y stay &
   : 我写了一个“早”，写在纸上，没有写在壶上。
 ? 空着。原来没有的，不能补。
   @set c8_hu kong
@@ -405,7 +406,7 @@
   @hand me m_pot_on r=.09 1800 &
   : 我拿软毛刷把缺口扫干净。谁念到这儿，都会自己念出来。
   > 缺的那一片，就在念的人嘴里。
-@hand me m_pot_on LR r=.09 2200 &
+@hand me m_pot_on LR r=.09 stay &
 : 我把壶转过来。没有落款。底上一个指头印，是烧的时候留下的。
 @if !flag.c8_dream
   > 没名没姓的诗，命最长。有人跟我说过。
@@ -414,6 +415,7 @@
 @codex c8_hu
 @road c8_hu
 @heart qing 1
+@prop nt off
 @cam free
 @novel 那只酒壶上的诗，没有收进《全唐诗》，因为没有人知道是谁写的。它在土里待了一千多年，跟一堆碎碗在一起。写的人大概也没想过要留下来，只想把壶卖出去。君生我未生，我生君已老。二十个字里，一个人和另一个人一直没有碰上。可是卖壶的把他们写在了一起。
 

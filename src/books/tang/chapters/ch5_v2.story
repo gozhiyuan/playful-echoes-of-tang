@@ -1683,6 +1683,7 @@
   杜甫|smile: 十四个。
 @end
 @if flag.c5_whistle_given
+  @pose ajiu idle
   @goto ajiu dufu+-.12,0,-.55 now face=dufu
   @hand ajiu dufu+-.05,.85,-.1 stay
   @cam dufu~ajiu near
