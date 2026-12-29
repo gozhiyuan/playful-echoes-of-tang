@@ -4,7 +4,7 @@
 // 键盘 F（和后面几章“揭”是同一个键）、E、空格、回车，鼠标，手指，手柄 RT 或互动键，都是按住。
 import { reduced } from '../../../ui/dom.js';
 const mix = (a, b, k) => a + (b - a) * k, clamp = (a, b, x) => Math.max(a, Math.min(b, x)), sm = (a, b, x) => { const k = clamp(0, 1, (x - a) / (b - a)); return k * k * (3 - 2 * k); };
-const END = .45, STICK = [.3, .66], SAFE = .078;
+const END = .45, STICK = [.3, .66], SAFE = .1;
 export default async function jiezhi(ctx) {
   const g = ctx.game, w = ctx.world, S = w.api?.scroll, F = g.state.flags; if (g.fast || !S?.at) { S?.setPeel(END); return 'clean'; }
   const TH = w.THREE, { N } = w, A = S.at, V = (x, y, z) => new TH.Vector3(x, y, z), calm = reduced(), touch = g.ui.input.touch || matchMedia('(pointer:coarse)').matches, off = [], on = (t, n, f) => { t.addEventListener(n, f); off.push(() => t.removeEventListener(n, f)); };
@@ -28,6 +28,8 @@ export default async function jiezhi(ctx) {
       const drift = !st.down && st.idle > 7 ? .034 : 0; st.v += ((st.down && st.cool <= 0 ? SAFE * 1.75 : drift) - st.v) * Math.min(1, dt * (st.down ? .62 : 3.4)); st.p = Math.min(1, st.p + st.v * dt); if (st.p > .1 && st.told === 1) { st.told = 2; say(''); }
       if (st.idle > 9 && st.told === 2) { st.told = 3; say(HOW, 3200); }
       const k = STICK.findIndex((s) => st.p > s - .06); if (k >= 0 && !(st.spot >> k & 1)) { st.spot |= 1 << k; if (!k) say('这儿胶重。慢一点。', 2400); }
+      if (st.p > .45 && !st.talk) { st.talk = 1; say('命纸和画心之间，一千三百年没进过别的东西。', 4200); } // 念白放在手上有活的时候说
+      if (st.p > .84 && st.talk === 1) { st.talk = 2; say('……有字。', 2200); }
       st.over = clamp(0, 1, st.over + dt * (st.v > safe ? (st.v / safe - 1) * 2.6 + .35 : -1.6));
       if (st.over >= 1) { st.over = 0; st.fray++; st.cool = .7; st.v = 0; st.back = .012; ctx.audio.sfx('paper', 1, 1.5); navigator.vibrate?.(30); const u = A.w * (1 - st.p * END * .985) - .03; scar(A.x + u, A.z + [.06, -.09, .13, -.02][st.fray % 4]); say(['嘶——毛了一小块。', '又毛了一块。手重了。', '……缓一缓。'][Math.min(2, st.fray - 1)], 2200); }
       if ((st.snd += st.v * dt) > .022) { st.snd = 0; ctx.audio.sfx('paper', .16 + .3 * st.over, .8 + st.v * 5 + st.over * .5); }

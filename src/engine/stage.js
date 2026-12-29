@@ -1,4 +1,5 @@
 // 舞台调度：动作、走位、道具、小特效、头顶情绪符号。剧情 DSL 里的 @act @goto @prop @fx @emote @look @hold（见 docs/CONTRACT.md「演出」）
+import { linger } from './calls.js';
 import * as THREE from 'three';
 import { loadProp, hasModel } from './actors.js';
 import * as N from './nature.js';
@@ -33,6 +34,8 @@ export class Stage {
   async act(a, amp) {
     const g = this.g, act = g.actor(a[0]); if (!act) return; if (g.fast) return; const sec = +(a.find((x) => /^[\d.]+$/.test(x)) || 0) || undefined, hk = +(a.find((x) => x.startsWith('hold=')) || '').slice(5) || 0, hold = !!hk || a.includes('hold'), to = a.find((x) => x.startsWith('at=')); if (to) { const q = this.at(to.slice(3)); if (q?.x !== undefined) act.faceTo(q.x, q.z); } if (!amp) this.quiet(); act.path = null; act._talk = 0; act._hold = hold; act.scripted = true; const p = act.once(a[1], { sec: hk ? 60 : sec, hold }).then(() => { if (!hold) act._hold = false; }); if (hk) { /* 停在动作的某一刻 */ const c = act.act; if (c) await new Promise((res) => { let n = 0; const f = (dt) => { n += dt; if (act.act !== c || c.time >= hk * c.getClip().duration || n > 6) { g.ticks.delete(f); if (act.act === c) c.paused = true; res(); } }; if (amp) res(); g.ticks.add(f); }); return; } if (!amp) await p;
   }
+  // @bark 人 话   浮一句，不停下来等：放在一段的末尾，人已经能走了，话还在耳朵边上
+  bark(a) { if (!this.g.fast) { const t = a.slice(1).join(' '); this.g.bark(a[0], t, linger(t)); } }
   // @rest 人   结束 hold，回到基本姿势
   rest(a) { const act = this.g.actor(a[0]); if (act) { if (act._arm) act._arm.on = false; act._hold = false; act._once?.(); act.path = null; act.play(act.basePose); if (act.model === 'cat') act.scripted = false; } }
   // @goto 人 位置 [run] [face=位置] [d=停在前面几米] [speed=米每秒] [now=瞬移，连高度也照位置] [&]

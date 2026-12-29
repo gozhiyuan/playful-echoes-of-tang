@@ -1,5 +1,5 @@
 // 游戏主控：循环、存档、章节、剧情命令、交互、入神、猫、玩法模式
-import { score } from './near.js'; import { slim } from './slim.js';
+import { score } from './near.js'; import { overhear } from './calls.js'; import { slim } from './slim.js';
 import * as THREE from 'three';
 import { World } from './world.js';
 import { Post, G, TIMES } from './paint.js';
@@ -64,7 +64,7 @@ export class Game {
   has(c) { return expr(c, (k) => this.get(k)); }
   get(k) { const v2 = SC.get(this, k); if (v2 !== undefined) return v2; const s = this.state, i = k.indexOf('.'); if (i < 0) { if (k === 'result') return this.result; if (k === 'name') return s.player.name; return s.flags[k]; } const a = k.slice(0, i), b = k.slice(i + 1); switch (a) { case 'flag': return s.flags[b]; case 'bond': return s.bond[b] || 0; case 'heart': return s.heart[b] || 0; case 'item': return s.items[b] || 0; case 'image': return s.images.includes(b); case 'poem': return s.poems.includes(b); case 'cine': return s.cines.includes(b); case 'codex': return s.codex.includes(b); case 'count': return b === 'images' ? s.images.length : b === 'poems' ? s.myPoems.length : b === 'cats' ? s.cats : b === 'endings' ? s.endings.length : 0; } return undefined; }
   proximity(dt) {
-    const p = this.pl.pos, ch = this.chapter, w = this.world; this._px = (this._px || 0) - dt; if (this._px > 0) return; this._px = .12; let best = null, bd = Infinity;
+    const p = this.pl.pos, ch = this.chapter, w = this.world; this._px = (this._px || 0) - dt; if (this._px > 0) return; this._px = .12; overhear(this); let best = null, bd = Infinity;
     const face = this.pl.yaw, cand = (d, r, o) => { const q = o.at, k = score({ d, r, kind: 'hand', ...o, turn: q && Number.isFinite(q.x) ? Math.atan2(q.x - p.x, q.z - p.z) - face : null, now: this.near?.label === o.label && this.near?.at === q }); if (k < bd) { bd = k; best = o; } }; /* 取谁：near.js */
     for (const h of ch.hotspots || []) { const q = w.points[h.at]; if (!q || !this.has(h.if) || (h.era != null && h.era !== w.era)) continue; const key = `_hs_${ch.id}_${h.id}`; if (h.once && this.state.flags[key]) continue; const d = Math.hypot(q.x - p.x, q.z - p.z); if (h.auto) { if (d < (h.r || 3) && this._auto !== key) { this._auto = key; if (h.once) this.state.flags[key] = true; this.start(h.node); return; } if (d >= (h.r || 3) && this._auto === key) this._auto = null; continue; } cand(d, h.r || 2.6, { label: h.label, run: () => { if (h.once) this.state.flags[key] = true; (this._seen ||= new Set()).add(key); this.start(h.node, q); }, kind: 'spot', goal: this.goal?.at === h.at, seen: this._seen?.has(key), pri: h.pri, at: q }); }
     for (const [id, a] of w.actors) { if (id === 'player') { a.look = null; continue; } if (!w.here(a)) continue; const d = Math.hypot(a.pos.x - p.x, a.pos.z - p.z); a.look = null; a.regard = d < (a.regard ? 5.6 : 4.6) && a.g.visible ? eyes(this.pl) : null; const e = a.entry; if (a.g.visible) noticed(this, a, d); if (e?.talk && a.g.visible && !a.path) cand(d, 2.9, { label: e.name || this.book.cast[id]?.name || id, talk: 1, kind: 'man', goal: this.goal?.actor === id, at: a.pos, run: () => this.start(e.talk, null, a) }); }

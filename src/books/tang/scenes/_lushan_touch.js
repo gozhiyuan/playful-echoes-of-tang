@@ -12,7 +12,8 @@ export function lushanTouch(w, { mk, both, height, woodM, leafM, rockM, bare, R0
   w.inEra(725, (G) => { G.add(put(mk(legs()), QX, gy, QZ)); S725.add(mk(seatG(0))); put(S725, QX, gy + H - .05, QZ); G.add(S725); });
   w.inEra(756, (G) => { const f = put(mk(legs(), woodM[1]), QX, gy, QZ); f.rotation.z = .055; G.add(f, put(mk([-1.2, -.4, .5, 1.2].map((x) => N.ball(.13, { color: snow, pos: [x, H + .06, 0], scale: [2.4, .45, .8] }, 2)), plain), QX - .19, gy + .01, QZ)); S756.add(mk(seatG(1), woodM[1])); put(S756, QX - .19, gy + H - .06, QZ); G.add(S756); });
   for (const s of [-1, 1]) for (const z of [-.7, .7]) w.circle(QX + s * 1.6, QZ + z, .1, 2);
-  add({ id: 'c1_swing', at: [QX, QZ + .7], r: 1.7, era: 725, label: '荡秋千', cool: 1200, async do(t) {
+  add({ id: 'c1_swing0', at: [QX, QZ + .7], r: 1.7, era: 725, if: '!flag.c1_granny && !flag.c1_met', max: 1, label: '秋千', do(t) { t.line(['只有几根线。这一坐，怕是要坐到纸外头去。']); } }); // 还没上色
+  add({ id: 'c1_swing', at: [QX, QZ + .7], r: 1.7, era: 725, if: 'flag.c1_granny || flag.c1_met', label: '荡秋千', cool: 1200, async do(t) {
     const p = t.pl, c = t.w.cam, d0 = c.dist, r0 = p.g.rotation.x; let a = .12, v = -.25, top = 0, dir = 0, n = 0; p.path = null; p.yaw = p.targetYaw = Math.PI; p.setPose('sit'); c.dist = 6.2; c.idle = 0;
     const pose = () => { S725.rotation.x = a; const y = -LEN * Math.cos(a), z = -LEN * Math.sin(a); p.pos.set(QX, S725.position.y + y - .02, QZ + z); p.g.rotation.x = -a * .8; };
     if (t.n === 1) t.later(600, () => t.say('往前荡的时候使一把劲。想下来就走。'));

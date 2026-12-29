@@ -1,4 +1,4 @@
-// 场合 ch1：庐山石台，银河落下来之前。玩家第一次作诗：意象少、心意三样、随便怎么圈都走得通
+// 场合 ch1：庐山瀑布底下，银河落下来之前。白天写（ch1_verse_day），没写的夜里在石台上再写（ch1_verse），字面上两处都要说得通。玩家第一次作诗：意象少、心意三样、随便怎么圈都走得通
 import { parse } from '../core.js';
 import voice from './voice.js';
 import yi from './yi.js'; import xie from './xie.js'; import yuan from './yuan.js';
@@ -17,7 +17,7 @@ export const hearts = [
   { id: 'xie', name: '谢', ask: '一碗茶，一座刚长出来的桥。你都没来得及问人家姓什么。', sub: '不知道该谢谁。' },
   { id: 'yuan', name: '远', ask: '同一块石头底下，有个人头发全白了，还站在这儿。', sub: '那么远的事，你已经看见了。' },
 ];
-const titles = { yi: ['问瀑布', '说不准', '石台夜坐'], xie: ['谢山中人', '过独木桥', '没问姓名'], yuan: ['下山前夜', '与石头别', '一百年后'] };
+const titles = { yi: ['问瀑布', '说不准', '石上久坐'], xie: ['谢山中人', '过独木桥', '没问姓名'], yuan: ['下山以前', '与石头别', '一百年后'] };
 const byImg = { gusong: '歪松', xiancha: '咸茶', hujiu: '赊酒', ziyan: '看烟', feiliu: '看水', shixie: '捞鞋', toushang: '头上有雪', bingpu: '水不响' };
 const REL = {
   'gusong+xiancha': '一个给你路，一个给你山。', 'gusong+hujiu': '树是歪的，喝酒的人也是。', 'gusong+ziyan': '一个往旁边让，一个往上头去。', 'feiliu+gusong': '水直，树歪，山才站得稳。', 'gusong+shixie': '一个哪儿也不去，一个磨穿了底。', 'gusong+toushang': '树等得起雪，人等不等得起，没说。', 'bingpu+gusong': '两样都站住了，一个站了几百年，一个站了一夜。',
@@ -28,13 +28,13 @@ const REL = {
 };
 export default {
   always: ['feiliu', 'gusong', 'ziyan'], // 见得太少时补上
-  words: { images: ['这一天，你看见了这些。', '圈三四样，往外扔就是。'], heart: ['哪一件，你还没跟人说过？', '山听见了，不往外说。'], skip: '今晚不写', look: '换一个，抬头看看那挂水。' },
-   id: 'ch1', where: '庐山石台', when: '开元十三年秋', voice, poet: 'libai', images, hearts, rel: REL, pick: [3, 4],
+  words: { images: ['这一天，你看见了这些。', '圈三四样，往外扔就是。'], heart: ['哪一件，你还没跟人说过？', '山听见了，不往外说。'], skip: '先不写', look: '换一个，抬头看看那挂水。' },
+   id: 'ch1', where: '庐山瀑布下', when: '开元十三年秋', voice, poet: 'libai', images, hearts, rel: REL, pick: [3, 4],
   kernels: [[yi, 'yi'], [xie, 'xie'], [yuan, 'yuan']].flatMap(([t, h]) => parse(t, h)),
   marks: Object.fromEntries(Object.entries(images).flatMap(([id, o]) => [...o.mark].map((c) => [c, id]))),
   titles: (heart, used) => [...titles[heart], ...(used[0] ? [byImg[used[0]]] : [])],
   wordNote: {},
   /** 你做过的事，写得出别人写不出的句子（句子后头标 ?pine 之类） */
-  env: (g) => { const f = g?.state?.flags, l = f?.leave_ch1; return { word: null, pine: !f || l === 'pine', shoe: !f || l === 'shoe', cup: !f || l === 'cup' }; },
+  env: (g) => { const f = g?.state?.flags, l = f?.leave_ch1; return { word: null, day: !!f && !f.c1_dusk, pine: !f || l === 'pine', shoe: !f || l === 'shoe', cup: !f || l === 'cup' }; },
   why: { pine: '你种的那棵', shoe: '挂在矮枝上那只', cup: '塞进石缝那只' },
 };

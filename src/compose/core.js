@@ -77,6 +77,7 @@ export class Poem {
     const p = this.lines.length; if (p > 3) return [];
     const ks = p ? this.kernels.filter((k) => k.id === this.lines[0].k) : this.kernels, done = this.used(), byId = Object.fromEntries(ks.map((k) => [k.id, k]));
     const ok = (L) => this.roomy(byId[L.k], [...this.lines, L]); let all = ks.flatMap((k) => this.roads(k, this.lines)); const wide = all.filter(ok); if (p < 3 && wide.length >= (p < 2 ? 3 : 2)) all = wide; // 不把人领进只剩一句可选的巷子
+    if (this.env.day) { const lit = all.filter((L) => L.time !== 'night' && !/夜/.test(L.text)); if (lit.length >= (p < 2 ? 3 : 2)) all = lit; } // 大白天写的，先不递写夜里的句子；不够挑才拿出来
     const room = (L) => p === 3 ? 0 : Math.min(3, this.roads(byId[L.k], [...this.lines, L]).length); // 写了这句，下一句还剩几条路
     const w = new Map(all.map((L) => [L, room(L) * .9 + L.img.filter((i) => !done.includes(i)).length * 2 + (L.v + L.n) * .25 + (L.cond ? 2.2 : 0) + (L.want ? 1.2 : 0) + rand()])); all.sort((a, b) => w.get(b) - w.get(a));
     const out = [], left = [...all], seenI = {}, seenK = {};

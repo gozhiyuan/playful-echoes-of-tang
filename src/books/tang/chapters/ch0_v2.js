@@ -12,7 +12,7 @@ export default {
   ],
   gazes: [],
   goals: [
-    { if: '!flag.c0_soak', text: '看看桌上那卷空白的手卷', at: 'desk' }, { if: '!flag.c0_phone', text: '命纸要闷一会儿。手机在震', at: 'phone' },
+    { if: '!flag.c0_soak', text: '看看桌上那卷空白的手卷', at: 'desk' }, { if: '!flag.c0_phone', text: '手机在震', at: 'phone' },
     { if: '!flag.c0_lifted', text: '时候到了。揭开命纸', at: 'desk' }, { if: '', text: '跟上那只猫', at: 'desk' },
   ],
   sides: [],
