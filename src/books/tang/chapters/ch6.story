@@ -426,9 +426,12 @@
   @cam boatman_y wide
   : 他橹也不要了，跑得比江水快。
   @wait 900
-  @hand boatman_y tea_pole LR h=1.4 r=.1
+  @goto boatman_y tea_pole+.42,0,.12 now face=tea_pole
+  @hand boatman_y tea_pole LR h=1.45 r=.1 stay &
+  @cam tealady~boatman_y mid
   : 柱子没有倒。他还是扶住了。
   > 以后的事，不归我管。
+  @hand boatman_y none
 ? 装作没看见。让他自己想。
   @heart jing 1
   : 第十圈。第十一圈。柱子她自己扶稳了。
@@ -2095,7 +2098,7 @@
 我: 他说，石门那天你没有回头，他知道的。
 我: 他说，你背挺得那么直，一看就是忍着。
 @cam libai~me near
-@pose libai sad
+@act libai sad 4 &
 : 李白的背慢慢弯下去一点。
 李白: ……他那个人。
 @if flag.one_more_day
@@ -2111,8 +2114,9 @@
   @hand me me/B 700
   @pass dp me libai model=draft
   @hand libai libai/R L &
-  @cam libai near
+  @cam libai hands
   : 那张纸在嵩山的草里滚过，叫我折了十四年。他凑近火，一个字一个字地看。
+  @cam libai near
   李白: “痛饮狂歌空度日，飞扬跋扈[[为谁雄|d_feiyang]]。”
   @wait 1200
   李白: 他骂我呢。
