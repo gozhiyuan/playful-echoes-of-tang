@@ -2,6 +2,7 @@
 // 打包（vite.config.js）和取用（asset.js 的 grab）共用这一张规则。给 <img> 用的图一律经 asset.js 的 pic()，别直接写 A()。
 const RULES = [
   [/^art\/char\/(\w+)\//, 'char_$1'],            // 一个人的全部姿势
+  [/^art\/cg\/(x_[a-z]+)_/, 'cg_$1'],       // 一篇外传的特写
   [/^art\/cg\/([a-z]+\d*)_/, 'cg_$1'],          // 一章的特写
   [/^art\/juan\//, 'juan'],                    // 尾声长卷的画料：总是一起取
   [/^art\/face\/w8_/, 'face_w8'],           // 卫八一家：总在一间屋里
