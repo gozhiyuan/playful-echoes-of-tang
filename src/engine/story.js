@@ -37,8 +37,10 @@ export class Runner {
   add(nodes) { Object.assign(this.nodes, nodes); }
   async run(id) { if (this.busy) { this.queue = id; return; } this.busy = true; this.halted = false; try { let to = id; while (to) { this.h.enter?.(to); const n = this.nodes[to]; if (!n) { console.warn('missing node', to); break; } to = await this.exec(n); if (to === true || this.halted) break; } } catch (e) { if (e !== 'halt') console.error('story', id, e); } finally { this.busy = false; } const q = this.queue; this.queue = null; if (q) return this.run(q); }
   halt() { this.halted = true; }
+  /** 从眼下这一步到下一次换镜头，中间接着要说的话（机位得先知道旁边摆不摆大像） */
+  coming() { const L = []; if (!this.busy || !this.at) return L; const [list, i] = this.at; for (let j = i; j < list.length; j++) { const s = list[j]; if (s.k === 'say') L.push(s); else if (s.k !== 'cmd' || j > i && ['cam', 'goto', 'mode', 'era', 'cg', 'call'].includes(s.c)) break; } return L; }
   async exec(list) {
-    for (const s of list) { if (this.halted) return true;
+    for (let i = 0; i < list.length; i++) { const s = list[i]; if (this.halted) return true; this.at = [list, i];
       if (s.k === 'say') await this.h.say(s);
       else if (s.k === 'go') return s.to;
       else if (s.k === 'if') { for (const b of s.br) if (expr(b.c, this.h.get)) { const r = await this.exec(b.body); if (r) return r; break; } }

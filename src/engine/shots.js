@@ -59,20 +59,27 @@ export function hold(g, dt) {
 /** 该两个人都在画里的，横着隔了多宽（占画面几成） */
 function spread(g) { const w = g.world, c = w.cam, o = (c.both || c.ots) && c.who[1]?.a; if (!o || !o.g.visible) return 0; const T = Math.tan(Math.min(82, c.fov * (w.camera.aspect < 1 ? 1.32 : 1)) * Math.PI / 360) * w.camera.aspect; _f.copy(c.sl).sub(c.sp).normalize(); _r.set(-_f.z, 0, _f.x).normalize(); const x = (h) => { face(h, _p).sub(c.sp); const z = _p.dot(_f); return z < .2 ? 9 : _p.dot(_r) / z / T / 2; }; return Math.abs(x(o) - x(c.who[0].a)); }
 /** 摆出来的双人镜头不成立：太宽、一高一矮差太多、听的人整个叫东西挡着 */
-function lost(g) { const w = g.world, c = w.cam, o = (c.both || c.ots) && c.who[1]?.a, a = c.who[0]?.a; if (!o || c.who.some((h) => h.a?.path)) return false; if (spread(g) > (port(g) ? .92 : .72)) return true; const p = face(o), q = face(a, _h), d = Math.min(c.sp.distanceTo(p), c.sp.distanceTo(q)), T = Math.tan(Math.min(82, c.fov * (port(g) ? 1.32 : 1)) * Math.PI / 360); if (Math.abs(p.y - q.y) / d / T / 2 > .7) return true; return seen(around(w, p, c.sp.distanceTo(p) + 1), c.sp, p) < .5; }
+function lost(g) { const w = g.world, c = w.cam, o = (c.both || c.ots) && c.who[1]?.a, a = c.who[0]?.a; if (!o || c.who.some((h) => h.a?.path)) return false; if (spread(g) > (port(g) ? .92 : g._line?.bust && !g._line.me ? .6 : .72)) return true; const p = face(o), q = face(a, _h), d = Math.min(c.sp.distanceTo(p), c.sp.distanceTo(q)), T = Math.tan(Math.min(82, c.fov * (port(g) ? 1.32 : 1)) * Math.PI / 360); if (Math.abs(p.y - q.y) / d / T / 2 > .7) return true; return seen(around(w, p, c.sp.distanceTo(p) + 1), c.sp, p) < .5; }
 /** 地方太挤，两个人怎么摆都装不下：改成一人一个近景，谁开口拍谁 */
 function solo(g, a, b) { if (!(g.world.cam.cost > 3.4) && !lost(g)) return; camTo(g, a.id, 'near'); g.world.cam.solo = b.id; }
 /** 要开口了：镜头还是刚才那个，可人走开了、让谁挡住了，就照原来的话重选一次 */
-export function recheck(g) { const w = g.world, c = w.cam; if (c.mode !== 'shot' || !c.re || !c.who?.[0]?.a || c.who[0].how === '手') return; const a = c.who[0].a; if (a.path || !a.g.visible) return; const h = face(a), L = around(w, h, c.sp.distanceTo(h) + 1); if (seen(L, c.sp, h) >= .6 && !bodies(w, g.cat).some((o) => o !== a && gap(o, c.sp, h) < .16) && c.sp.distanceTo(h) > .7 && !lost(g)) return; const re = c.re; c.wantCut = 1; re(); }
+export function recheck(g) { const w = g.world, c = w.cam; if (c.mode !== 'shot' || !c.re || !c.who?.[0]?.a || c.who[0].how === '手') return; const a = c.who[0].a; if (a.path || !a.g.visible) return; const h = face(a), D = c.sp.distanceTo(h), L = around(w, h, D + 1); if (!(g._line?.bust && !c.hold && g._dir?.who === a.id && HEAD / (2 * D * Math.tan(c.fov * (port(g) ? 1.32 : 1) * Math.PI / 360)) > .2) /* 旁白里凑得很近，这会儿他开口了、大像也上来了：切开一点 */ && seen(L, c.sp, h) >= .6 && !bodies(w, g.cat).some((o) => o !== a && gap(o, c.sp, h) < .16) && c.sp.distanceTo(h) > .7 && !lost(g)) return; const re = c.re; c.wantCut = 1; re(); }
 // ---------- 剧本里的叫法 ----------
 const AROUND = [.45, -.45, .8, -.8, .1, 1.3, -1.3, 2.2, -2.2, 3.1], port = (g) => g.w < g.h * .8, headOf = (a) => V(a.pos.x, a.pos.y + tall(a), a.pos.z);
 /** 脸离脚多高：姿势站定了就量骨头（矮棚檐底下差十公分就挡住了），正换着姿势就按常数 */
 function tall(a) { if (a.model === 'cat') return .3; if (FLAT.test(a.basePose)) return .35; const low = isLow(a), y = a.legs || a.bone?.('chest') ? face(a, _h).y - a.pos.y : 0; return low ? (y > .45 && y < 1.1 ? y : .82) : y > 1.2 && y < 1.75 ? y : 1.45; }
 const heads = (...L) => L.filter(Boolean).map((a) => ({ a, how: '头' }));
+/** 从这会儿到下一次换镜头，a 要开口、旁边会摆他的大像：脸交给大像，三维里看他站在哪、手在做什么 */
+function talky(g, a) { if (!a || !bust(g, a === g.pl ? g.playerModel() : g.chapter?.actors?.find((x) => x.id === a.id)?.face || a.model)) return false; const R = g.runner, s = R?.at?.[0]?.[R.at[1]]; if (s?.k === 'cmd' && s.a?.includes('hold')) return false; const L = R?.coming?.() || []; return L.length ? L.some((l) => l.kind === 'say' && (l.who === '我' || l.who === g.state.player.name ? g.pl : g.world.actors.get(g.castOf(l.who))) === a) : !!g._line?.bust && g._dir?.who === a.id; }
+const HEAD = .29, PART = .15; // 连帽带髻的头有多高（米）；有大像时最多占画面高的几成
+/** 机位不动，视角放宽到三维的头不抢大像 */
+function yieldTo(g, a) { const c = g.world.cam; if (c.mode !== 'shot' || !talky(g, a)) return; const D = c.sp.distanceTo(face(a, _h)), f = Math.atan(HEAD / (2 * D * PART)) * 360 / Math.PI / (port(g) ? 1.32 : 1); if (f > c.fov) c.fov = Math.min(port(g) ? 46 : 54, f); }
 /** 摆好以后：盯着谁，和“人走开了照原话重选”用的那句话 */
-const done = (g, who, re) => { const c = g.world.cam; watch(g.world, who); c.re = re || null; c.both = 0; c.hold = 0; c.ots = c.solo = null; splice(g); };
+const done = (g, who, re) => { const c = g.world.cam; if (who[0]?.a && who[0].how === '头') yieldTo(g, who[0].a); watch(g.world, who); c.re = re || null; c.both = 0; c.hold = 0; c.ots = c.solo = null; splice(g); };
 /** 说话人这会儿有没有大像摆在旁边（有的话三维里就该拍两个人，不必再凑近拍一张脸） */
-export function bust(g, id) { if (!id) return 0; const B = g._bust ||= {}; if (g._bw !== !!g.world?.v2) { g._bw = !!g.world?.v2; for (const k in B) delete B[k]; } if (!(id in B)) { B[id] = 0; Promise.resolve(g.ui.portrait?.(id, 'normal')).then((u) => { if (u) B[id] = 1; }, () => 0); } return B[id]; }
+export function bust(g, id) { if (!id) return 0; const B = g._bust ||= {}; if (g._bw !== !!g.world?.v2) { g._bw = !!g.world?.v2; for (const k in B) delete B[k]; } if (!(id in B)) { B[id] = 0; (g._bp ||= {})[id] = Promise.resolve(g.ui.portrait?.(id, 'normal')).then((u) => { if (u) B[id] = 1; }, () => 0); } return B[id]; }
+/** 头一回开口的人，大像取没取来还不知道：等一小会儿，不然机位先按没有大像摆，再改就是跳一下 */
+export const know = (g, id) => { if (bust(g, id) || !id) return; const p = g._bp?.[id]; return p && Promise.race([p, new Promise((r) => setTimeout(r, 350))]); };
 /** 两个人说话：横屏两个人都在画里（one：只凑近拍说话的）；竖屏太窄，从听的人肩后看过去 */
 export function twoShot(g, a, b, one) {
   const d = Math.hypot(a.pos.x - b.pos.x, a.pos.z - b.pos.z); if (d > 7 || d < .3) return g.camTo(a.id, 'near'); const y = Math.atan2(b.pos.x - a.pos.x, b.pos.z - a.pos.z), re = () => twoShot(g, a, b), o = { two: [a, b], keep: [b], self: a, heads: [headOf(a)] };
@@ -87,6 +94,7 @@ function pair(g, a, b, d, y, turn, o, D0 = 0, up = .32, fov = 38) { const A = he
 export function camTo(g, id, how = 'mid') {
   const w = g.world; if (id === 'free') { g.camManual = false; w.follow(); return; } const a = g.actor(id), re = () => camTo(g, id, how), sh = w.shots?.[id + ' ' + how];
   if (sh && (!a || Math.hypot(a.pos.x - sh[1][0], a.pos.z - sh[1][2]) < 4.5)) { const p = V(...sh[0]), two = !a && /^(.+)~([^:]+)/.exec(id), who = a ? [a] : two ? [g.actor(two[1]), g.actor(two[2])].filter(Boolean) : []; /* 定点机位也得看得见人：叫后来摆的东西挡死了，就回到规矩上 */ if (!who.length || seen(around(w, headOf(who[0]), p.distanceTo(headOf(who[0])) + 1), p, headOf(who[0])) >= .4) { const far = p.distanceTo(w.cam.pos) > 7; w.shot(p, V(...sh[1]), sh[2] || 42, 3); if (far || w.cam.wantCut) { w.cut(); w.cam.wantCut = 0; } return done(g, /hands|ink/.test(how) ? [] : who.length ? heads(...who) : w.points[id] ? [{ at: id }] : []); } }
+  if (how === 'close' && talky(g, a)) how = 'near'; // 大像已经是特写了
   const q = a ? null : w.points[id] || (id.includes('~') ? null : g.stage.at(id)); if (!a && id.includes('~')) return g.camPair(id, how); if (!a && !q) { console.warn('cam?', id); return; }
   const pos = a ? a.pos : V(q.x, q.y ?? w.heightAt(q.x, q.z), q.z), p = g.pl?.pos || pos, off = Math.hypot(p.x - pos.x, p.z - pos.z), yaw = a ? a.targetYaw : off > 1.5 ? Math.atan2(p.x - pos.x, p.z - pos.z) : (q.yaw || 0);
   // 远处的山、江、城：站在人身后往那边望
