@@ -43,7 +43,7 @@ export default {
   },
   modes: { x_hh_dui: () => import('./dui.js'), x_hh_pin: () => import('./pin.js') },
   cast: {
-    hh_jiang: { name: '泥水匠', model: M.jiang, portrait: 'boatman', alive: '乾元年间', side: 'huanghe', bio: '刷过四回黄鹤楼的墙。不认得字，认得墙。按墙算工钱。' },
+    hh_jiang: { name: '泥水匠', model: M.jiang, portrait: 'hh_jiang', alive: '乾元年间', side: 'huanghe', bio: '刷过四回黄鹤楼的墙。不认得字，认得墙。按墙算工钱。' },
     hh_cui: { name: '崔颢', model: M.cui, portrait: 'hh_cui', alive: '约704—754', side: 'huanghe', bio: '汴州人。开元年间中了进士，后来跟着军队到过东北边上。留到今天的诗四十来首，人人背得出的，是写在墙上的那一首。' },
   },
   memos: {

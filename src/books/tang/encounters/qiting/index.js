@@ -52,7 +52,7 @@ export default {
     gao: { name: '高适', model: M.gao, portrait: 'qt_gao', alive: '约700—765', side: 'qiting', bio: '字达夫。二十岁到长安求官，没有求着，回宋州种了好些年地。话少，数字记得清。这一天，袖子里一文钱也没有。' },
     zhi: { name: '王之涣', model: M.zhi, portrait: 'qt_zhi', alive: '688—742', side: 'qiting', bio: '字季凌，绛州人。做过衡水主簿，叫人说了坏话，不干了。写过很多诗，留下来六首。嗓门大。' },
     shuang: { name: '双鬟', model: M.shuang, portrait: 'qt_shuang', alive: '开元年间', side: 'qiting', bio: '故事里没有写她的名字，只写了她的发式。四个人里头，她最后一个唱。' }, qt_zhang: { name: '掌柜', model: M.zhang, portrait: 'boatman', side: 'qiting', bio: '酒肆的掌柜。诗不收。' },
-    gaolao: { name: '高适', model: M.gaolao, portrait: 'hanyu', alive: '约700—765', side: 'qiting', bio: '三十二年以后。做过节度使，封了渤海县侯。来结一壶酒的账。' }, niangzi: { name: '掌柜娘子', model: M.niangzi, portrait: 'tealady', alive: '广德年间', side: 'qiting', bio: '在一面旧墙底下搭了个草棚子卖酒。替人看着一只瓦罐。' }, qt_bing: { name: '老兵', model: M.bing, portrait: 'woodcutter', alive: '广德年间', side: 'qiting', bio: '从凉州走回来的，走了四个月。会唱一支曲子，不知道是谁写的。' }, shu: { name: '抄书人', model: M.shu, portrait: 'lishangyin', alive: '广德年间', side: 'qiting', bio: '在记长安的旧事。记得很勤，名字老是写错。' },
+    gaolao: { name: '高适', model: M.gaolao, portrait: 'qt_gaolao', alive: '约700—765', side: 'qiting', bio: '三十二年以后。做过节度使，封了渤海县侯。来结一壶酒的账。' }, niangzi: { name: '掌柜娘子', model: M.niangzi, portrait: 'tealady', alive: '广德年间', side: 'qiting', bio: '在一面旧墙底下搭了个草棚子卖酒。替人看着一只瓦罐。' }, qt_bing: { name: '老兵', model: M.bing, portrait: 'woodcutter', alive: '广德年间', side: 'qiting', bio: '从凉州走回来的，走了四个月。会唱一支曲子，不知道是谁写的。' }, shu: { name: '抄书人', model: M.shu, portrait: 'lishangyin', alive: '广德年间', side: 'qiting', bio: '在记长安的旧事。记得很勤，名字老是写错。' },
   },
   memos: {
     x_qiting_yet: { who: 'chl', short: '有一首，他说想不起来', line: '有个人看我的眼神，像是知道我明天写什么。' }, x_qiting_o: { who: 'zhi', short: '你先告诉他了', line: '六首。够了。省纸。' },
