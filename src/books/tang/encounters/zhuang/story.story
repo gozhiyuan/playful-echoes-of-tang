@@ -23,6 +23,7 @@
 : 他接着往前走。走了几步，又回来了。
 @goto cuihu cui0
 @face cuihu me
+@cam cuihu near
 崔护: 你也不回？
 ? 我随便走走。
   崔护: 我也是。我随便走走，走了十五里。

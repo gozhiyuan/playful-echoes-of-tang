@@ -542,6 +542,7 @@
 
 ## pp_heapn
 @face me heap_c
+@goto me heap
 @cam heap near
 : 红绡，青绫，整匹的锦，堆到膝盖。
 : 每一匹上别着名字。张三郎，李十一，崔家五哥。字都写得很大。
@@ -550,8 +551,9 @@
 @set pp_heap
 
 ## pp_shann
+@goto me shan_me
 @face me shan
-@cam shan near
+@cam shan mid
 老师傅: 别跟我说话。她在弹。
 : 他手里拿着自己的拨子，没有用。
 老师傅: 我教了她两年。上个月起，我不在她前头弹了。

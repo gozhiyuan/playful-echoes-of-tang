@@ -18,7 +18,7 @@ ca_hu_f face face huji_normal,huji_smile,huji_sad --cols 3
 ca_xc_f face face xiaoman_child_normal,xiaoman_child_laugh,xiaoman_child_sad --cols 3
 ca_dy_f face face dufu_normal,dufu_smile,dufu_surprise --cols 3
 ca_do_f face face dufu_old_normal,dufu_old_smile,dufu_old_serious --cols 3 --bai
-ca_mix_f face face chaoheng_normal,soldier_rebel_normal,villager_m_normal,laoru_normal --cols 4
+ca_mix_f face face chaoheng_normal,-,villager_m_normal,laoru_normal --cols 4
 changan_gate scene changan/gate_743
 changan_gate_757 scene changan/gate_757
 changan_market scene changan/market_743
@@ -59,3 +59,4 @@ ca_i2 things changan i_bag,i_pin,i_whistle,i_charcoal --h 320
 ca_i3 things changan i_timber,i_hook --cols 2 --h 320
 ca_kids_g cut changan/p_kids --h 560
 ca_crowd cut changan/p_crowd --h 640
+ca_sol_f face face soldier_rebel_normal --cols 1

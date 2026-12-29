@@ -1564,9 +1564,9 @@
 @pose libai sit
 @goto dufu grass2 now
 @pose dufu sit
+@show cenxun
 @goto cenxun sc now
 @pose cenxun sit
-@show cenxun
 @peel on
 @fade clear 2000
 @if flag.c4_leg || knows.c4_leg
@@ -1649,9 +1649,10 @@
 @pose me sit
 @goto libai sl now
 @goto dufu sd now
+@show cenxun
 @goto cenxun sc now
-@goto yuandanqiu sy now
 @show yuandanqiu
+@goto yuandanqiu sy now
 @fade clear 1200
 @cam table wide
 : 一条腿，五个人分。杜甫切的，他说每份一样大。李白那块最大。骨头给了猫。

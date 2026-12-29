@@ -899,6 +899,7 @@
 @panel dream
 @warp player dream_me
 @set w8_dream
+@show libai maple
 @fade clear 1400
 @cam maple wide
 : 一片枫树林，青得发黑。再过去是关塞，一点灯也没有。

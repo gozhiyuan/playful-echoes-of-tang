@@ -489,9 +489,15 @@
   @wait 1300
   少年|sad: 他不会说汉话。
   @wait 2200
+  @warp xue qiang_x
+  @cam xue mid cut
+  @goto xue qboy speed=2.4 &
   : 薛涛从屋里出来，手里拿着他的帘子。
-  @goto xue qiang_x
-  @act xue give 1.4
+  @goto xue qboy speed=2.4
+  @face qboy xue
+  @cam xue~qboy near
+  @act xue give 1.4 at=qboy &
+  @wait 700
   : 他接过去了。
   @memo qboy x_xuetao_shuo
   @heart qing 1
