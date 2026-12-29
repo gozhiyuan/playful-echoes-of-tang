@@ -576,21 +576,23 @@
 @cam free
 
 ## ch1_peel
-@if flag.c1_qiao
-  @act me crouch 1.6 &
-  : 按平了。一松手，又翘起来。
-  > 我干这行的。看见起翘，没法当没看见。
-@else
-  @set c1_qiao
-  @goto me slab
-  @cam me hands
-  @prop shoe off
-  : 鞋一拿开，鞋印底下的石头翘起一个角。薄薄的，像绢。
-  > 这幅画，底下还有一层。
-  > 只看一眼。这话我跟主任说过很多次。
-  @peel on
-  @cam free
-@end
+@set c1_qiao
+@goto me slab
+@cam me hands
+@prop shoe off
+: 鞋一拿开，鞋印底下的石头翘起一个角。薄薄的，像绢。
+> 这幅画，底下还有一层。
+> 只看一眼。这话我跟主任说过很多次。
+@peel on
+@cam free
+
+// 没按住揭，又来点那个角：也算揭开，不让人卡在这儿
+## ch1_qiao
+@act me crouch 1.6 &
+: 按平了。一松手，又翘起来。
+> 我干这行的。看见起翘，没法当没看见。
+@era 756 2200
+-> ch1_peel0
 
 ## ch1_peel0
 @peel off

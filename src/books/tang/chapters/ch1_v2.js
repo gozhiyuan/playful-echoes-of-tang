@@ -49,7 +49,8 @@ export default {
     { id: 'pine', at: 'pine', r: 1.6, era: 725, label: '老松', node: 'ch1_pine' },
     { id: 'seedling', at: 'seedling', r: 1.4, era: 725, label: '几棵小松树', node: 'ch1_seedling', if: `${FREE} && ${DAY}` },
     { id: 'shoe', at: 'shoe_near', r: 2, era: 725, label: '捞鞋', node: 'ch1_shoe', if: 'flag.c1_met && !flag.c1_shoe' },
-    { id: 'slab', at: 'slab', r: 1.7, era: 725, label: '晒着的鞋', node: 'ch1_peel', if: 'flag.c1_xie && !memo.c1_snowhair' },
+    { id: 'slab', at: 'slab', r: 1.7, era: 725, label: '晒着的鞋', node: 'ch1_peel', if: 'flag.c1_xie && !flag.c1_qiao && !memo.c1_snowhair' },
+    { id: 'slab2', at: 'slab', r: 1.7, era: 725, label: '翘起来的角', node: 'ch1_qiao', if: 'flag.c1_qiao && !memo.c1_snowhair' },
     { id: 'sit', at: 'sit_me', r: 1.4, era: 725, label: '潭边平石', node: 'ch1_sit', if: `${FREE} && ${DAY}` },
     { id: 'spot', at: 'spot', r: 1.8, era: 725, label: '空地', node: 'ch1_spot', if: `${FREE} && ${DAY}` },
     // 夜里下来打水（ch1_thirst）：从石台底下走到潭边，再走回来
