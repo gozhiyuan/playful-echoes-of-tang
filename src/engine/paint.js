@@ -35,6 +35,8 @@ uniform float uTime,uPaint,uLive;uniform sampler2D uNoise;uniform vec3 uPaper,uS
 float paintAt(vec3 p){float n=texture2D(uNoise,p.xz*.045+p.y*.03).r*.7+texture2D(uNoise,p.xz*.21+p.y*.13).r*.3;float m=uPaint*1.3;for(int i=0;i<${NSPOT};i++){float r=uSpots[i].w;if(r>0.){float d=distance(p,uSpots[i].xyz);m=max(m,(r-d)/(2.+r*.16)+.25);}}return clamp(m+(n-.5)*1.0,0.,1.);}
 vec3 mistMix(vec3 c,vec3 p,float vd){float n=texture2D(uNoise,p.xz*.006+vec2(uTime*.002,0.)).r;float f=smoothstep(uFog.x,uFog.y,vd*(.8+.4*n));float low=uFog.w*smoothstep(uFog.z*(.6+n),-2.,p.y)*smoothstep(12.,70.,vd);f=1.-(1.-f)*(1.-low);return mix(c,uMist,f);}
 void cutaway(vec3 p){if(uCut.w<=0.)return;vec3 a=uCut.xyz-cameraPosition;float L=length(a);a/=L;float t=dot(p-cameraPosition,a);float k=(1.-smoothstep(.45,.95,length(p-cameraPosition)))*uCut.w;/* 贴在镜头上的（路人的后脑勺、逼到墙角时的自己）也化开 */if(t>0.&&t<L-.75){float d=length(p-cameraPosition-a*t);k=max(k,(1.-smoothstep(.72,.98,d))*smoothstep(.75,1.1,L-t)*uCut.w);}if(k<=.02)return;k=smoothstep(.12,.82,k);if(fract(52.9829*fract(dot(floor(gl_FragCoord.xy),vec2(.06711,.00584))))<k*1.02)discard;}
+/* 挡在中间的树干整根化开：只算水平距离，不留半截悬在空中、半截戳在地上 */
+void cutTrunk(vec3 p){if(uCut.w<=0.)return;vec2 a=uCut.xz-cameraPosition.xz;float L=length(a);a/=max(L,.01);vec2 q=p.xz-cameraPosition.xz;float t=dot(q,a);if(t<0.||t>L-.75)return;float k=(1.-smoothstep(.72,.98,length(q-a*t)))*smoothstep(.75,1.1,L-t)*uCut.w;k=smoothstep(.12,.82,k);if(fract(52.9829*fract(dot(floor(gl_FragCoord.xy),vec2(.06711,.00584))))<k*1.02)discard;}
 vec3 unpainted(vec3 c,vec3 p,float shade){cutaway(p);float pt=paintAt(p);float g=dot(c,vec3(.3,.55,.15));vec3 blank=uPaper*(.965+.035*shade)-vec3(.05)*smoothstep(.35,.0,g);float edge=smoothstep(.12,.5,pt)*(1.-smoothstep(.5,.95,pt));vec3 o=mix(blank,c,smoothstep(.3,.75,pt));o=mix(o,o*vec3(.62,.66,.70),edge*.55);return o;}
 vec3 lamps(vec3 p,vec3 n){vec3 a=vec3(0.);for(int i=0;i<${NLAMP};i++){vec4 l=uLampP[i];if(uLampC[i].w>0.){vec3 d=l.xyz-p;float r=length(d);float k=max(0.,1.-r/l.w);a+=uLampC[i].rgb*uLampC[i].w*k*k*(.45+.55*max(0.,dot(n,d/max(r,.01))));}}return a;}
 `;
@@ -97,7 +99,7 @@ export function paintMat(o = {}) {
         if(uStrata>0.){float st=texture2D(uNoise,vec2(dot(vWP.xz,vec2(.7,.71))*.07,vWP.y*.018)).b;float stm=smoothstep(.52,.68,st+(nA.g-.5)*.12)*(1.-an.y*.8);c=mix(c,c*.55,stm*uStrata);}
 ${TEXFRAG}${foliage ? `
         {float bm=smoothstep(.012,.04,pBase.r-pBase.g)*(1.-smoothstep(.48,.6,pBase.g))*smoothstep(.5,.62,pBase.b/max(pBase.r,.001))*(1.-smoothstep(9.,22.,length(vViewPosition)));   // 近处的树皮：竖纹、裂口，背光处也看得出是木头
-        if(bm>0.){vec2 bt=normalize(vec2(-wn.z,wn.x)+1e-4);vec2 bu=vec2(dot(vWP.xz,bt),vWP.y);float gr=texture2D(uNoise,bu*vec2(.3,.14)).b*.65+texture2D(uNoise,bu*vec2(.13,.05)+.37).b*.35;
+        if(bm>.3)cutTrunk(vWP);if(bm>0.){vec2 bt=normalize(vec2(-wn.z,wn.x)+1e-4);vec2 bu=vec2(dot(vWP.xz,bt),vWP.y);float gr=texture2D(uNoise,bu*vec2(.3,.14)).b*.65+texture2D(uNoise,bu*vec2(.13,.05)+.37).b*.35;
         c=mix(c,(c+vec3(.05,.042,.034))*mix(.62,1.42,smoothstep(.34,.66,gr)),bm);}}` : ''}
         float sky=.5+.5*wn.y;
         vec3 lit=mix(uShade*(.82+.18*sky),uSunCol,sh)+lamps(vWP,wn);

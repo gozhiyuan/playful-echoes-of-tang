@@ -17,6 +17,7 @@ function setup(w, game) {
   });
   const g2 = doorLeaves(w, { x: 38, z: -21, w: 3.3, h: 3.1, deg: 0, color: '#8a3b2c' }), g3 = doorLeaves(w, { x: 38.75, z: 37, w: 2.3, h: 2.45, deg: 90, rough: 1 }), y = w.heightAt(52, 28.2);
   const bd = birds(w, [[51.4, y + 3.3, 28.6], [52.5, y + 3.7, 28.1], [52.2, y + 2.9, 28.9], [51.2, y + 4, 28.3], [52.9, y + 3.1, 28.6]], { size: 1.9, color: '#d8d0c0' });
+  Object.assign(w.shots ||= {}, { 'x_gate_out wide': [[31, w.heightAt(31, 37) + 2.6, 37], [38.6, w.heightAt(38.6, 37) + 1.5, 37], 40] }); // 正对圆墙门，绕开门口那棵花树
   (w.api ||= {}).x_tq = { gate: g3 }; let night = null;
   onFlags(w, game, (f) => { if (night !== !!(f.tq_clear || f.tq_night)) { night = !!(f.tq_clear || f.tq_night); w.api.setFestival?.(!night); } g2.open(f.tq_gate2 ? 1 : 0); g3.open(f.tq_gate3 === 'open' ? 1 : 0, 1.3); if (f.tq_roost) bd.roost(); else if (f.tq_fly) bd.fly(); });
 }
