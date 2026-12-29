@@ -1601,7 +1601,7 @@
 : 是鸟。
 @tremble dufu none
 @cg c5_pin push 10000
-@act dufu pin 4 &
+@hand dufu dufu/H L stay 2600 &
 : 他抬手去扶簪子。扶住了，松手，它又滑下来，掉进草里。
 @if flag.c4_hairpin
   > 有一年他说，姑母嫌这孩子头发太多，费簪子。
@@ -1617,7 +1617,7 @@
 ? （坐到他旁边，一起找）
   @goto me wall_me+0,0,.7
   @hand me dufu+.1,.06,.55 1800
-  @act dufu pin 4 &
+  @hand dufu dufu/H L stay 2600 &
   @cam dufu near
   @heart jing 1
   : 草是湿的。找着了，他自己簪，我看着。第三次才站住。

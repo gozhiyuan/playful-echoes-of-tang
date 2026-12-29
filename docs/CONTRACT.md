@@ -82,7 +82,7 @@ ch7 jiangyue江月(shui,qi) guyan孤雁(tian,qing) kongbei空杯(ren,jing) dapen
   （`@goto 人 某处+偏移 now` 摆得很近的两个人，镜头不会再把他们拨开；到节点结束为止）
 - `@prop 名 at 位置 [model=模型] [scale=] [rot=度] [float]` 放道具（画片还可以写 `lean=往右斜几度 grip=握在几成高`，长东西别挡脸）；`@prop 名 to 位置 [毫秒] [arc=抛高] [&]` 移动/抛/递（目标是手就落进手里）；`@prop 名 off` 收走。道具模型：public/assets/models/prop_<id>.glb 或 books/tang/props.js 的程序化模型。
 - `@bark 人 话`（`@bark - 话` 不写名字）：浮一句，不停下来等，人能接着走。放在段落末尾。章节里的 `calls` 是同一种字，走到哪儿响到哪儿，见 `src/engine/calls.js`
-- `@hand 人 位置|none [L|LR] [h=离地米] [r=东西半径] [near=站多远] [stay] [毫秒] [&]` 手真的放到那样东西上：太远先走过去，低就蹲下，够不着探身。位置写法同 `@prop`，也可以是人身上：`人/R` `人/L` 手、`人/B` 肩背（自己的就是怀里）、`人/H` 脸、`人/F` 脚。叠在 `@act`、坐姿上都行；一直搁着，到 `none`、走开或这一段演完，写了毫秒就到时收回。搁着手时 `@cam 人 hands` 拍的就是那只手。`node tools/act_check.mjs [章]` 列出“说了没演”的线索。
+- `@hand 人 位置|none [L|LR] [h=离地米] [r=东西半径] [near=站多远] [rub=来回抹的半幅，米] [stay] [毫秒] [&]` 手真的放到那样东西上：太远先走过去，低就蹲下，够不着探身。位置写法同 `@prop`，也可以是人身上：`人/R` `人/L` 手、`人/B` 肩背（自己的就是怀里）、`人/H` 脸、`人/F` 脚。叠在 `@act`、坐姿上都行；一直搁着，到 `none`、走开或这一段演完，写了毫秒就到时收回。搁着手时 `@cam 人 hands` 拍的就是那只手。`node tools/act_check.mjs [章]` 列出“说了没演”的线索。
 - `@pass 道具 甲 乙 [model=]` 递东西：甲伸手，乙伸手接，东西真的换手，演完再说话。
 - `@hold 人 道具|none` 长期拿着。`@look 人 位置|none` 只转头看。`@emote 人 ！|？|…|♪|怒|汗|笑|泪` 头顶一笔墨；`@emote 人 闭眼` / `睁眼` 只动眼皮（坐着睡着用）。
 - `@act … hold=.4` 停在动作 40% 处不动，直到 `@rest 人`。`@tremble 人 [幅度=.05]|none` 手发抖（叠在动作上）。`@cam 甲~乙 hands|near|mid` 侧面拍两人之间，甲总在画左（递东西、递杯子都用它）。末尾加 `cut` 直接切过去。`@api 名 [参数] [&]` 调场景的 `w.api.名(game, …参数)`（如 ch6 的 `board`/`shove 米 毫秒`/`ashore`）。

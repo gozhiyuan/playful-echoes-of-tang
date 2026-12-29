@@ -22,5 +22,5 @@ export const dye = {
   weizichun: ['#4a5f86', '#2d2a30'], envoy: ['#8a3f3a', '#2d2a30'], shisheng: ['#7a7468', '#6a4636'], groom: ['#a5764a', '#54463a'], zongshi: ['#8a92a0'],
   cui: ['#b9ada0'], monk_boy: ['#b7955c', '#8a6a42'], cornseller: ['#5a86a8'], wineboy: ['#b5633f', '#4a5a6a'], kid_now: ['#d9625a', '#f0e6d0'], tourist_f: ['#d88a5a'], tourist_m: ['#6f8a5a', '#4a5568'],
   weiba: ['#6a7f86', '#4a4038'], w8_dalang: ['#7f8a5f', '#5a4a3c'], w8_ajiu: ['#5f9a6a'], w8_douzi: ['#d08a4a', '#6a5a8a'],
-  boqin_adult: ['#5f6f8a', '#3a3a44'], driver: ['#54604a', '#3a4a66'], pupil: ['#3f66a8', '#e8e6e0'], laogu: ['#4f6a86', '#3a3a44'],
+  boqin_adult: ['#7d7f84', '#3a3a44'], driver: ['#54604a', '#3a4a66'], pupil: ['#3f66a8', '#e8e6e0'], laogu: ['#4f6a86', '#3a3a44'],
 };

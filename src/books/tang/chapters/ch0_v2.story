@@ -20,9 +20,10 @@
   : 纸上那行字还在。
 @elif !flag.c0_soak
   @goto me desk_me
-  @cam desk near
+  @cam desk hands
   : 背后那层[[命纸|a_mingzhi]]朽了。得先润透，揭了它，画才救得回来。
-  @act me brush 1.8 &
+  @prop pb at me/R model=brush
+  @hand me desk_on rub=.2 stay &
   @sfx brush
   > 画上什么也没有，只有右下角一滴墨。指甲盖大，像没干透。
   @set c0_soak
@@ -42,7 +43,7 @@
   : 腾不出手。我拿胳膊肘按了免提。
 @end
 @cam me near
-@act me brush 6 &
+@hand me desk_on rub=.2 stay &
 小周: 还没走？门卫大爷问我，三楼那盏灯是不是忘关了。
 小周: 我说那不是灯，那是我们科室的人。
 ? 闷着命纸呢，走不开。
@@ -50,6 +51,8 @@
 ? 你先替我关了吧。
   小周: 关你还是关灯？
 小周: 饺子放门卫那儿了。上回说改天一起吃，都改到腊月了。
+@hand me none
+@prop pb off
 // 灯自己闪一下：想弄明白的，去碰台灯
 @if !flag.c0_blink
   @cam inkdrop near
@@ -182,7 +185,7 @@
 ## ch0_lift
 @music none
 @goto me desk_me
-@cam desk near
+@cam desk hands
 : 我用镊子挑起命纸的一角，屏住气。
 @mode jiezhi
 @set c0_ready

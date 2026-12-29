@@ -1218,7 +1218,10 @@
 // 儿子回来了。第四章外篇《天姥》留下的：桃树、熊、拉钩借月亮（没走过那章就是初见）
 ## ch7_boqin
 @set c7_boqin
+@show boqin_b door
 @cam stove mid
+@prop yg at boqin_b/R model=bundle
+@goto boqin_b stove
 : 一个二十出头的后生进来，一身的雪，怀里的药包是干的。
 @cam boqin_b near
 伯禽: 渡口雪大，没有船，绕了三十里。
@@ -1236,8 +1239,7 @@
 @cam libai~boqin_b mid
 李白: 大夫没加黄连吧？
 伯禽: 加了。我叫他加的。
-@cam boqin_b~me near
-@prop yg at boqin_b/R model=bundle
+@cam boqin_b near
 @act boqin_b pickup 1.6 &
 @wait 700
 @prop yg to boqin_b+.4,.02,.3 300 arc=.02

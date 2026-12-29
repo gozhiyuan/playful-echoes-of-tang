@@ -85,7 +85,7 @@ export class World {
   clearSpots() { G.uSpots.value.forEach((s) => s.set(0, 0, 0, 0)); this._spots = 0; this._sp = []; }
   paintAll(to = 1, ms = 3000) { this._pa = { a: G.uPaint.value, b: to, t: 0, T: Math.max(.001, ms / 1000) }; }
   // ---------- 相机 ----------
-  shot(pos, look, fov = 40, k = 3) { Object.assign(this.cam, { mode: 'shot', sp: pos.clone(), sl: look.clone(), fov, k, who: null, re: null }); }
+  shot(pos, look, fov = 40, k = 3) { Object.assign(this.cam, { mode: 'shot', sp: pos.clone(), sl: look.clone(), fov, k, who: null, re: null, both: 0, ots: null, solo: null }); }
   cut() { if (this.cam.mode === 'shot') { this.cam.pos.copy(this.cam.sp); this.cam.look.copy(this.cam.sl); this.cam.fs = 1; /* 视角也一次到位，不慢慢拉 */ } }
   follow() { backToFollow(this); }
   updateCam(dt, player, input) {
