@@ -3,7 +3,7 @@
 const E = 2026, P = '!flag.c8_book';
 export default {
   id: 'ch8', no: '尾声', title: '晨光', sub: '2026 · 雪后 · 西安', scroll: 'studio', scene: 'studio', world: '3d', eras: [2026], variant: null,
-  spawn: 'm_desk_me', time: 'dawn', weather: 'none', music: 'studio', battery: null, cat: false, start: 'ch8_start', paint: 'full', cover: 'cg/c8_full', juan: { skip: true }, letters: [],
+  spawn: 'm_desk_me', time: 'dawn', weather: 'none', music: 'studio', battery: null, cat: false, start: 'ch8_start', paint: 'full', cover: 'juan/fall', juan: { skip: true }, letters: [],
   actors: [{ id: 'xiaozhou', name: '小周', model: 'xiaozhou', at: 'm_door_in', pose: 'idle', era: E, if: 'flag.c8_zhou_in', talk: 'ch8_idle', wander: 0 }],
   hotspots: [
     { id: 'desk', at: 'm_desk', r: 1.3, era: E, label: '手卷', node: 'ch8_desk', if: P }, { id: 'phone', at: 'm_phone', r: 1.1, era: E, label: '手机', node: 'ch8_phone', if: `flag.c8_scroll && !flag.c8_phone && ${P}` },
