@@ -113,7 +113,7 @@
 "岔19.ch6":{"ok":true,"commit":"705f914","walk":"d59234e67e","content":"7d42ec3fa8","secs":220},
 "guren.ch3":{"ok":true,"commit":"705f914","walk":"af6eaf520f","content":"d253414e57","secs":196},
 "guren.ch4":{"ok":true,"commit":"705f914","walk":"07dea06c05","content":"e3f12ce75f","secs":212},
-"guren.ch4b":{"ok":true,"commit":"705f914","walk":"75d94c5a71","content":"8cdc19e144","secs":97},
+"guren.ch4b":{"ok":false,"commit":"a56aae7","walk":"66a89c490b","content":"0a921e07ef","secs":82,"err":"要去 laolu，这时候没有它（1 年，时辰 0）。能碰的：libai d_lake d_shoes d_stair d_wood d_gate","drift":1},
 "guren.ch5":{"ok":true,"commit":"705f914","walk":"538cd521d2","content":"cd69dece1c","secs":233},
 "guren.ch6":{"ok":true,"commit":"705f914","walk":"bad3bf176e","content":"7d42ec3fa8","secs":246},
 "guren.ch6b":{"ok":true,"commit":"705f914","walk":"500a321c24","content":"87e6bc0a45","secs":124},
