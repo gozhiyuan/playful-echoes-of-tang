@@ -7,7 +7,7 @@ w8_dl_f face face w8_dalang_normal,w8_dalang_smile,w8_dalang_sad --cols 3
 w8_dz_f face face w8_douzi_normal,w8_douzi_laugh,w8_douzi_surprise --cols 3
 c7_lg_f face face laogu_normal,laogu_smile,laogu_serious --cols 3 --bai
 c7_dr_f face face driver_normal,driver_laugh,driver_sad --cols 3
-w8_wy_f face face weiba_young_normal,weiba_young_laugh,weiba_young_serious --cols 3
+w8_wy_f face face _drop_weiba,weiba_young_laugh,weiba_young_normal --cols 3
 c6_ms_f face face mason_normal,mason_smile,mason_serious --cols 3
 c7_pu_f face face pupil_normal,pupil_laugh,pupil_surprise --cols 3
 c7_xun cg cg/c7_xun
