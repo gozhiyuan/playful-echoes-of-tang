@@ -2,4 +2,4 @@
 zh_ch_f face face cuihu_normal,cuihu_surprise,cuihu_smile --cols 3
 zh_ch2_f face face cuihu_new_normal,cuihu_new_sad,cuihu_new_serious --cols 3
 zh_sy_f face face shiyi_twigs,shiyi_normal,shiyi_smile --cols 3
-zh_lw_f face face laowei_normal,laowei_serious,laowei_smile --cols 3
+zh_lw_f face face _drop_laowei,laowei_serious,laowei_normal --cols 3
