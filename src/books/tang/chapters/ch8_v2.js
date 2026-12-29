@@ -2,7 +2,7 @@
 // flag.final=='stay' 时整章由 ch8_start 以演出播完（小周视角，玩家不出场），不进入自由行动。
 const E = 2026, P = '!flag.c8_book';
 export default {
-  id: 'ch8', no: '尾声', title: '晨光', sub: '2026 · 雪后 · 西安', scroll: 'studio', scene: 'studio', world: '3d', eras: [2026], variant: null,
+  ready: true, id: 'ch8', no: '尾声', title: '晨光', sub: '2026 · 雪后 · 西安', scroll: 'studio', scene: 'studio', world: '3d', eras: [2026], variant: null,
   spawn: 'm_desk_me', time: 'dawn', weather: 'none', music: 'studio', battery: null, cat: false, start: 'ch8_start', paint: 'full', cover: 'juan/fall', juan: { skip: true }, letters: [],
   actors: [{ id: 'xiaozhou', name: '小周', model: 'xiaozhou', at: 'm_door_in', pose: 'idle', era: E, if: 'flag.c8_zhou_in', talk: 'ch8_idle', wander: 0 }],
   hotspots: [

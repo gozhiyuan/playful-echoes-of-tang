@@ -3,7 +3,7 @@
 // 玩法 @mode beimoting（modes/beimoting_s.js）：一只杯子传着走，谁手里也不许停。result 'flow' 顺 ｜ 'spill' 洒了一地。都接得上。
 const DAY2 = 'flag.one_more_day && !flag.c4_extra_done', E = 745, N = 2026, L = 'libai_mid';
 export default {
-  id: 'ch4', no: '第四章', title: '将进酒', sub: '天宝四载 · 秋 · 嵩山颍阳山居',
+  ready: true, id: 'ch4', no: '第四章', title: '将进酒', sub: '天宝四载 · 秋 · 嵩山颍阳山居',
   scroll: 'songshan', scene: 'songshan', world: '3d', variant: null, spawn: 'start', time: 'day', weather: 'none', music: 'none', battery: 15,
   start: 'ch4_start', paint: 'full', hours: 3, composePoet: 'dufu', letters: ['libai', 'dufu'], juan: { to: 54 }, cover: 'cg/c4_river',
   // 同一 id 从上到下取第一条满足者

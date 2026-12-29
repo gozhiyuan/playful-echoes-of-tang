@@ -1,5 +1,4 @@
 // 第一章 银河（V2 长卷 'lushan'）。剧本 ch1_v2.story。默认层 725 秋，揭开是 756 冬。
-// 没有正式美术，先不写 ready:true；开发时地址加 ?v2=ch1。
 // 【756 的规矩】老李白看不见玩家：没有 talk，只能走近热点偷听。场上的人由剧本 @show/@hide 摆；
 //   libai_o 跟着 c1_sc（v1/v2/sweep/v3/echo），其余人的条件故意不成立，换层时自动收走。
 // 【白绢】断涧上那块没画完的，是 setup 里盖上去的一张白纸，看过古松（c1_bridge）才洇开；不用另画。
@@ -9,7 +8,7 @@ const OUT = "flag.c1_sc=='x'", DAY = '!flag.c1_dusk', FREE = 'flag.c1_free';
 /** 能走到哪儿：没过涧、石台单独一幅、旧层与新层一样 */
 const limits = (w, f, x) => { if (x > 57) return [60.8, 75.2]; if (!f.c1_bridge) return [.8, 25.8]; return [.8, 53.2]; };
 export default {
-  id: 'ch1', no: '第一章', title: '银河', sub: '开元十三年 · 秋 · 庐山',
+  ready: true, id: 'ch1', no: '第一章', title: '银河', sub: '开元十三年 · 秋 · 庐山',
   scroll: 'lushan', scene: 'lushan', world: '3d', variant: null, spawn: 'start', time: 'day', weather: 'none', music: 'lushan', battery: 61,
   start: 'ch1_start', paint: 'blank', hours: 0, cover: 'cg/f1_falls', letters: ['libai', 'granny'], juan: { to: 57 }, models: ['libai_old', 'zongshi', 'weizichun', 'envoy', 'groom'],
   setup(w, g) {
@@ -89,7 +88,7 @@ export default {
     { if: '!flag.c1_free', text: '回去告诉他，你看见了什么', at: 'libai', actor: 'libai' },
     { if: '!flag.c1_dusk && hour>0 && !flag.c1_p1', text: '底下那一层也能走走（按住 F，手机按住“揭”）', at: 'slab', era: 756 },
     { if: '!flag.c1_dusk && hour>0 && !flag.leave_ch1', text: '天黑前还有事可做。瀑布边那块地还空着', at: 'spot', era: 725 },
-    { if: '!flag.c1_dusk && hour>0', text: '两层都去看看。阿婆那儿，草堂那儿', at: 'libai', actor: 'libai' },
+    { if: '!flag.c1_dusk && hour>0', text: '两层都去看看。阿婆那儿，草堂那儿', at: 'libai', actor: 'libai', era: 725 },
     { if: '!flag.c1_dusk', text: '天要黑了。去找李白', at: 'libai', actor: 'libai', era: 725 },
     { if: "flag.c1_water=='go'", text: '去潭边打一壶水。不急，他跑不了', at: 'shoe_near', era: 725 },
     { if: "flag.c1_water=='full'", text: '壶满了。回瀑布边，上石台', at: 'spot', era: 725 },

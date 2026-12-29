@@ -2,7 +2,7 @@
 // 两层：762 冬，他还在；2026 冬，墓园。揭开的那一层没有时辰，也没有任务。
 const B = 'flag.banquet', D = 'flag.c7_dawn', N = 'flag.c7_night', W = 'flag.c7_atriver';
 export default {
-  id: 'ch7', no: '第七章', title: '问月', sub: '宝应元年 · 冬 · 当涂',
+  ready: true, id: 'ch7', no: '第七章', title: '问月', sub: '宝应元年 · 冬 · 当涂',
   scroll: 'dangtu', scene: 'caishi', world: '3d', eras: [762, 2026], variant: null, spawn: 'start', time: 'day', weather: 'none', music: 'caishi', battery: 1,
   start: 'ch7_start', paint: 'full', hours: 3, letters: ['libai', 'xiaoman', 'liyangbing'], composePoet: 'libai', cover: 'cg/c7_river',
   actors: [

@@ -3,7 +3,7 @@
 // 给后文的 flag：tm_he(told|hint|kept 有没有告诉他贺知章已经不在) tm_end(saw|said|stay) tm_promise(tree|three|none) leave_peach(him|all) tm_ping(tell|keep)
 const D = 'flag.tm_sleep && !flag.tm_woke', W = 'flag.tm_woke', L = 'libai_mid';
 export default {
-  id: 'ch4b', no: '第四章 · 外篇', title: '天姥', sub: '天宝五载 · 秋 · 东鲁沙丘', scroll: 'tianmu', scene: 'studio', spawn: 'start', time: 'night', weather: 'none', music: 'none', battery: 12, start: 'tm_start', paint: 'full', hours: 2, cover: 'cg/tm_sun', ready: false, letters: ['libai', 'pingyang'],
+  id: 'ch4b', no: '第四章 · 外篇', title: '天姥', sub: '天宝五载 · 秋 · 东鲁沙丘', scroll: 'tianmu', scene: 'studio', spawn: 'start', time: 'night', weather: 'none', music: 'none', battery: 12, start: 'tm_start', paint: 'full', hours: 2, cover: 'cg/tm_sun', ready: true, letters: ['libai', 'pingyang'],
   actors: [
     { id: 'libai', name: '李白', model: L, at: 'peach_l', pose: 'idle', era: 746, if: 'flag.tm_done', talk: 'tm_farewell', wander: 0 },
     { id: 'libai', name: '李白', model: L, at: 'bed_up', pose: 'sit', era: 746, if: W, talk: 'tm_farewell', wander: 0 },

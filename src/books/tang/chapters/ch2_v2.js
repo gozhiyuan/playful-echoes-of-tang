@@ -3,7 +3,7 @@
 // 时辰 4：贺知章在 hour>=3，杜甫 hour>=2，王维晁衡 1–3，李白 hour<=2。玩法 @mode duiying（modes/duiying_s.js）。
 const D = '!flag.c2_drank', FREE = 'flag.c2_free && ' + D;
 export default {
-  id: 'ch2', no: '第二章', title: '长安', sub: '天宝二年 · 上元夜 · 长安',
+  ready: true, id: 'ch2', no: '第二章', title: '长安', sub: '天宝二年 · 上元夜 · 长安',
   scroll: 'changan', world: '3d', scene: 'changan', variant: 'sheng', spawn: 'start', time: 'dusk', weather: 'none', music: 'changan', battery: 38,
   models: ['libai_mid', 'xiaoman_child', 'huji', 'hezhizhang', 'dufu', 'villager_m', 'wangwei', 'chaoheng'],
   start: 'ch2_start', paint: 'full', hours: 4, letters: ['libai', 'xiaoman'], juan: { to: 108 },
@@ -45,11 +45,11 @@ export default {
   onEra: [{ era: 743, if: 'flag.c2_free && !flag.c2_seen', node: 'ch2_see' }],
   goals: [
     { if: '!flag.c2_lesson', text: '去看看那个卖灯的小姑娘', at: 'stall', actor: 'xiaoman' },
-    { if: 'hour>3 && !flag.c2_duel && !flag.c2_drank', text: '李白还没出宫。先逛逛，想去哪条街都行', at: 'hz', actor: 'hezhizhang' },
-    { if: 'hour>2 && !flag.dufu_early && !flag.c2_drank', text: '李白还没出宫。榜墙底下站着个人', at: 'dufu', actor: 'dufu' },
-    { if: 'hour>2 && !flag.c2_drank', text: '李白还没出宫。去他院子里等等，也行', at: 'garden' },
-    { if: 'hour>0 && !flag.c2_drank', text: '李白回来了，在东头院子。时辰还有，不急也行', at: 'gd_lb', actor: 'libai' },
-    { if: '!flag.c2_drank', text: '天快亮了。去东头，花多的那个院子', at: 'gd_lb', actor: 'libai' },
+    { if: 'hour>3 && !flag.c2_duel && !flag.c2_drank', text: '李白还没出宫。先逛逛，想去哪条街都行', at: 'hz', actor: 'hezhizhang', era: 743 },
+    { if: 'hour>2 && !flag.dufu_early && !flag.c2_drank', text: '李白还没出宫。榜墙底下站着个人', at: 'dufu', actor: 'dufu', era: 743 },
+    { if: 'hour>2 && !flag.c2_drank', text: '李白还没出宫。去他院子里等等，也行', at: 'garden', era: 743 },
+    { if: 'hour>0 && !flag.c2_drank', text: '李白回来了，在东头院子。时辰还有，不急也行', at: 'gd_lb', actor: 'libai', era: 743 },
+    { if: '!flag.c2_drank', text: '天快亮了。去东头，花多的那个院子', at: 'gd_lb', actor: 'libai', era: 743 },
     { if: 'flag.c2_leaving', text: '小满提着灯来了', at: 'gd_gate', actor: 'xiaoman' },
   ],
   sides: [

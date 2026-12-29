@@ -3,7 +3,7 @@
 // 时辰 4 从念完信开始。玩法 @mode jingniao（modes/jingniao_s.js），result 'win' ｜ 'caught'，两样都接得上。
 const DAY = 'flag.c5_read && !flag.c5_night', IN = 'flag.c5_night && !flag.c5_dawn', OUT = '!flag.c5_dufu_gone && !flag.c5_song && !(' + IN + ')';
 export default {
-  id: 'ch5', no: '第五章', title: '春望', sub: '至德二载 · 春 · 长安',
+  ready: true, id: 'ch5', no: '第五章', title: '春望', sub: '至德二载 · 春 · 长安',
   scroll: 'changan', world: '3d', eras: [757, 743], scene: 'changan', variant: 'ruin', spawn: 'start', time: 'day', weather: 'none', music: 'none', battery: 8,
   models: ['xiaoman_adult', 'dufu_old', 'child', 'peidi', 'soldier_rebel', 'xiaoman_child', 'huji'],
   start: 'ch5_start', paint: 'full', hours: 4, composePoet: 'dufu', letters: ['dufu', 'xiaoman'], juan: { to: 108 },
