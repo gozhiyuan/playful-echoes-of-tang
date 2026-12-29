@@ -110,10 +110,10 @@ export function farHills({ layers = 4, r0 = 150, r1 = 420, h = 60, seed = 3, col
 /** 水面：depth(x,z)=水深（<0 岸），flow=[vx,vz] */
 export function water({ w = 100, d = 100, x = 0, z = 0, y = 0, seg = 80, depth = () => 2, flow = [0, .4], deep = '#4f7f86', shallow = '#a9c3b4', foam = '#f4f1e4', lines = 1, alpha = .92, rough = 1 }) {
   const g = new THREE.PlaneGeometry(w, d, seg, Math.max(2, Math.round(seg * d / w))); g.rotateX(-Math.PI / 2); g.translate(x, typeof y === 'number' ? y : 0, z); const p = g.attributes.position, a = new Float32Array(p.count); for (let i = 0; i < p.count; i++) { a[i] = depth(p.getX(i), p.getZ(i)); if (typeof y === 'function') p.setY(i, y(p.getX(i), p.getZ(i))); } g.setAttribute('aDep', new THREE.BufferAttribute(a, 1));
-  const m = new THREE.Mesh(g, rawMat({ transparent: true, depthWrite: true, uniforms: { uDeep: { value: C(deep) }, uShal: { value: C(shallow) }, uFoam: { value: C(foam) }, uFlow: { value: new THREE.Vector2(...flow) }, uLn: { value: lines }, uA: { value: alpha }, uRg: { value: rough }, uMoon: G.uMoon, uSkyLow: G.uSkyLow, uSkyTop: G.uSkyTop },
+  const m = new THREE.Mesh(g, rawMat({ transparent: true, depthWrite: true, uniforms: { uDeep: { value: C(deep) }, uShal: { value: C(shallow) }, uFoam: { value: C(foam) }, uFlow: { value: new THREE.Vector2(...flow) }, uOff: { value: 0 }, uLn: { value: lines }, uA: { value: alpha }, uRg: { value: rough }, uMoon: G.uMoon, uSkyLow: G.uSkyLow, uSkyTop: G.uSkyTop },
     vert: 'attribute float aDep;varying float vDep;uniform float uRg;void main(){vUv=uv;vDep=aDep;vec4 w=modelMatrix*vec4(position,1.);w.y+=uRg*.05*(sin(w.x*.6+uTime*1.2)+sin(w.z*.5-uTime*.9))*smoothstep(0.,1.,aDep);vWP=w.xyz;vec4 mv=viewMatrix*w;vD=length(mv.xyz);gl_Position=projectionMatrix*mv;}',
-    frag: /* glsl */`varying float vDep;uniform vec3 uDeep,uShal,uFoam,uSkyLow,uSkyTop;uniform vec2 uFlow;uniform float uLn,uA;uniform vec4 uMoon;
-    void main(){vec2 f=normalize(uFlow+vec2(1e-4)),s=vec2(-f.y,f.x);float sp=length(uFlow);vec2 q=vec2(dot(vWP.xz,s),dot(vWP.xz,f)-uTime*sp);
+    frag: /* glsl */`varying float vDep;uniform vec3 uDeep,uShal,uFoam,uSkyLow,uSkyTop;uniform vec2 uFlow;uniform float uLn,uA,uOff;uniform vec4 uMoon;
+    void main(){vec2 f=normalize(uFlow+vec2(1e-4)),s=vec2(-f.y,f.x);float sp=length(uFlow);vec2 q=vec2(dot(vWP.xz,s),dot(vWP.xz,f)-uTime*sp-uOff);
       float n1=texture2D(uNoise,vec2(q.x*.05,q.y*.02)).r,n2=texture2D(uNoise,vec2(q.x*.11+.4,q.y*.045)).r;
       vec3 v=normalize(cameraPosition-vWP);float fr=pow(1.-max(v.y,0.),3.);
       vec3 sh=uSunCol*.62+uShade*.38;vec3 c=mix(uShal,uDeep,smoothstep(0.,1.8,vDep+(n1-.5)))*sh;c=mix(c,mix(uSkyLow,uSkyTop,.45),.18+.55*fr);

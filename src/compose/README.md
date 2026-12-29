@@ -21,6 +21,8 @@ const r = await compose(root, { occasion: 'c6', images: state.images, poet: 'lib
 | `onFx(fx, meta)` | 画面要跟着变。`fx`：`boat` light/lone/late/still/full，`speed` 0–2，`tone` 名字，`tint` 颜色，`sat` 饱和度，`mist` `moon` `wave` `lamp` 0–1，`birds` 只数。`meta.preview` 是悬停预览 |
 | `onDraft(d)` `restore` | 草稿；把 `d` 或结果里的 `draft` 传回 `restore` 就能接着写 |
 
+三维场景里这些参数由 `src/engine/verse3d.js` 接（长卷在 `scroll/verse.js`）：`tone` 换天光和颜色（`snow` 顺带下雪），`mist` 起雾，`moon` 月亮大小和月色（白天的场合，太阳让给月亮），`lamp` 灯火、灯笼和暖意，`speed`/`wave` 江面、瀑布的水量和竹子的风（环境声跟着响或静），`birds` 一行鸟，`boat` 一条船（只有第六章有江）。新添场合要在那边的 `VIEWS` 配一个机位：主角就是 `words.look` 里叫人看的那样东西；没配的走后备机位。
+
 返回 `{ lines, title, heart, images, swaps, critique, sign, when, occasion, by: 'player', draft }`；玩家选“今晚不写”时返回 `null`。
 `images` 是真正写进诗里的那几样。`by: 'player'` 用来和历史原诗分开存放、分开显示。
 
