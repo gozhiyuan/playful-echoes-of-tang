@@ -88,8 +88,8 @@ export default {
     };
     Object.assign(w, { zh: { h0, stepHen, ma, pail, knife, C, setCup, branch, doors, cart, load, flock, LINES } });
     // 她嘴里含着的三根接穗：跟着头走。去年从头含到尾，只有说话那一会儿拿出来（zh_twout）
-    const twig = mk([-1, 0, 1].map((i) => N.cyl(.0035, .0045, .15, { color: i ? '#8a6a48' : '#7a8a50', pos: [i * .004, i * .006, i * .003], rot: [i * .1, i * .16, Math.PI / 2 + i * .13] }, 5)), { cast: false }); twig.visible = false; w.zh.twig = twig; let mouth = null;
-    const bite = () => { const a = w.actors.get('shiyi'); if (!a?.head) return; if (mouth !== a) { mouth = a; a.g.updateWorldMatrix(true, true); const p = a.head.getWorldPosition(new T.Vector3()), y = a.yaw; twig.position.set(p.x + Math.sin(y) * .118, p.y + .03, p.z + Math.cos(y) * .118); twig.rotation.set(0, y, 0); twig.updateWorldMatrix(false, false); a.head.attach(twig); } twig.visible = !game.state.flags.zh_y2 && !game.state.flags.zh_twout; };
+    const twig = mk([-1, 0, 1].map((i) => N.cyl(.005, .0065, .2, { color: i ? '#6e4a2c' : '#6f8440', pos: [i * .004, i * .009, i * .004], rot: [i * .1, i * .16, Math.PI / 2 + i * .13] }, 6)), { cast: false }); twig.visible = false; w.zh.twig = twig; let mouth = null;
+    const bite = () => { const a = w.actors.get('shiyi'); if (!a?.head) return; if (mouth !== a) { mouth = a; a.g.updateWorldMatrix(true, true); const p = a.head.getWorldPosition(new T.Vector3()), y = a.yaw; twig.position.set(p.x + Math.sin(y) * .135, p.y + .03, p.z + Math.cos(y) * .135); twig.rotation.set(0, y, 0); twig.updateWorldMatrix(false, false); a.head.attach(twig); } twig.visible = !game.state.flags.zh_y2 && !game.state.flags.zh_twout; };
     onFlags(w, game, (f) => { bite(); lock.visible = !f.zh_open; ma.visible = !f.zh_ma; if (f.zh_word) word = f.zh_word; if (f.zh_wrote && shown < 28) shown = 28; draw(); if (f.zh_tag) { tagT = f.zh_tag; drawTag(); } knife.visible = !f.zh_knife; setCup.visible = !f.zh_drunk; w.peelBase = 0; });
     let was = w.era; w.onUpdate((t, dt) => {
       if (mouth !== w.actors.get('shiyi')) bite();
