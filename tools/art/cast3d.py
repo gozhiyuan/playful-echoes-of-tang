@@ -42,5 +42,5 @@ if sys.argv[1:2]==['more']:
     turn('pupil',NOW+"a Chinese primary school pupil aged eight: small, round face, gap between the front teeth, a yellow school cap, red neckerchief, blue and white tracksuit, white trainers",['out/c7_four.png'])
     turn('boqin_adult',"Li Boqin, the poet's son aged thirty: broad plain face, long eyes like his father's, quiet and awkward, short beard, topknot, patched grey hemp wrap-over tunic to the knees, loose trousers, straw sandals",['out/c7_four.png'])
     turn('player_m',NOW+"a quiet young Chinese man aged twenty-eight, a book conservator: slim, gentle attentive face, short neat black hair, a plain mid-blue quilted down jacket with a metal front zip and no hood, dark trousers, plain dark shoes",['out/pj_m.png'])
-    turn('player_f',NOW+"a quiet young Chinese woman aged twenty-eight, a book conservator: slim, gentle attentive face, short black bob, a plain mid-blue quilted down jacket with a metal front zip and no hood, dark trousers, plain dark shoes",['out/pj_f.png'])
+    turn('player_f',NOW+"a quiet young Chinese woman aged twenty-eight, a book conservator: slim, gentle attentive face, black hair pinned up in a loose low bun, a plain mid-blue quilted down jacket with a metal front zip and no hood, dark trousers, plain dark shoes",['out/pj_f.png'])
 dump()
