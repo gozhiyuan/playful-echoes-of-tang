@@ -24,6 +24,6 @@ export function studioEras(w, { TY }) {
   // 序章：关了台灯，右下角那滴墨睁眼看人（@api drop blink）。墨滴画在手卷贴图上，位置见 studio.js 的 stain
   { const X = .852, Z = -1.253, eyes = [-.0085, .0085].map((d) => { const m = new T.Mesh(new T.CircleGeometry(.0052, 16).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: '#dfe88f' })), q = new T.Mesh(new T.CircleGeometry(.0052, 12).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: '#10120c' })); q.scale.set(.3, 1, .82); q.position.y = .001; m.add(q); m.position.set(X + d, TY + .021, Z); m.visible = false; m.renderOrder = 3; q.renderOrder = 4; w.add(m); return m; }); let t = -1;
     w.onUpdate((_, dt) => { if (t < 0) return; t += dt; const lid = (a, b) => Math.max(0, Math.min(1, (t - a) / .12, (b - t) / .1)), k = Math.max(lid(.3, 1.5), lid(1.68, 2.9)); for (const m of eyes) { m.visible = k > .02; m.scale.z = Math.max(.02, k); } if (t > 3) t = -1; });
-    w.api.drop = () => { t = 0; return new Promise((r) => setTimeout(r, w.app?.fast ? 0 : 3000)); }; w.shots['drop near'] = [[.76, TY + .46, -.92], [.83, TY, -1.262], 24]; }
+    w.api.drop = () => { t = 0; return new Promise((r) => setTimeout(r, w.app?.fast ? 0 : 3000)); }; w.shots['inkdrop near'] = [[.76, TY + .46, -.92], [.83, TY, -1.262], 24]; }
   eaveDrip(w);   // 当涂檐下敲过的冰凌，早上这边的檐还在滴
 }

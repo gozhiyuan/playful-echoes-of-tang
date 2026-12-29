@@ -142,7 +142,7 @@
     @set c0_blink
     @api lamp off
     @sfx tap
-    @cam drop near
+    @cam inkdrop near
     @wait 1200
     : 窗外的雪有一点光。纸是灰的，角上那滴墨是黑的。
     @api drop blink
@@ -157,7 +157,7 @@
   ? 再关一次。
     @api lamp off
     @sfx tap
-    @cam drop near
+    @cam inkdrop near
     @wait 1600
     : 等了半天。它不肯了。
     @sfx tap

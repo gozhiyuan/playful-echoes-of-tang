@@ -16,5 +16,5 @@ export default {
     { if: '!flag.c0_lifted', text: '时候到了。揭开命纸', at: 'desk' }, { if: '', text: '跟上那只猫', at: 'desk' },
   ],
   sides: [],
-  needs: { points: ['start', 'window', 'lamp', 'desk', 'desk_me', 'phone', 'book', 'shelf', 'door', 'cat'], panels: ['desk', 'shelf'], cg: ['c0_cat'], items: ['phone'] },
+  needs: { points: ['start', 'window', 'lamp', 'desk', 'desk_me', 'phone', 'book', 'shelf', 'door', 'cat', 'inkdrop'], panels: ['desk', 'shelf'], cg: ['c0_cat'], items: ['phone'] },
 };
