@@ -5,7 +5,7 @@ import story from './story.story?raw';
 export default {
   id: 'zhuang', title: '题都城南庄', poet: '崔护', year: '作年不详（本作放在贞元十一、十二年，795—796）', place: 'changan', unlock: 'reach.ch5', card: 'x_taozhi',
   lead: { ch: 'ch5', hear: '城根下只剩一扇门，字是湿的：“去年今日”。', miss: '金光门外剩着一扇门，有人刚写了四个字。' }, back: { road: 'x_zhuang_call', text: '那车花从你跟前过去，你没有出声。' },
-  blurb: '他来讨过一杯水。第二年再来，门锁着。', models: { cuihu: { stand: 'lishangyin' }, cuihu_new: { stand: 'lishangyin' }, shiyi: { stand: 'teagirl' }, laowei: { stand: 'villager_m' } }, dye: { cuihu: ['#8d8a7a', '#4a4038'], cuihu_new: ['#4f7f9a', '#2d2a30'], shiyi: ['#a86a4a', '#5f7a5a'], laowei: ['#6b6f62', '#4a3a2c'] }, scenes: { x_zhuang: () => import('./scene.js') },
+  blurb: '他来讨过一杯水。第二年再来，门锁着。', models: { cuihu: { stand: 'peidi' }, cuihu_new: { stand: 'peidi' }, shiyi: { stand: 'teagirl' }, laowei: { stand: 'villager_m' } }, dye: { cuihu: ['#8d8a7a', '#4a4038'], cuihu_new: ['#4f7f9a', '#2d2a30'], shiyi: ['#a86a4a', '#5f7a5a'], laowei: ['#6b6f62', '#4a3a2c'] }, scenes: { x_zhuang: () => import('./scene.js') },
   def: {
     id: 'zhuang', no: '外传', title: '题都城南庄', sub: '贞元十一年 · 清明 · 长安城南', scene: 'x_zhuang', variant: null, spawn: 'start', time: 'day', weather: 'none', music: 'none', story, start: 'zh_start', models: ['cuihu', 'cuihu_new', 'shiyi', 'laowei'], cat: false,
     v2: {

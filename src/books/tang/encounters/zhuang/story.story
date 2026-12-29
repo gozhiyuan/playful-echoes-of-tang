@@ -19,8 +19,10 @@
 崔护: 请问。这条路，是回城的么？
 我: 不是。越走越远。
 崔护: 那好。
-@wait 700
+@goto cuihu cui1
 : 他接着往前走。走了几步，又回来了。
+@goto cuihu cui0
+@face cuihu me
 崔护: 你也不回？
 ? 我随便走走。
   崔护: 我也是。我随便走走，走了十五里。
@@ -60,17 +62,19 @@
 崔护: ……水。
 > 三句话，他用了一个字。
 @goto cuihu gate_in &
-@goto me me_y
+@goto me tub &
 @cam tree near
 @hand shiyi graft R stay
 @act shiyi nod 1
 : 她没有出声。拿下巴往水缸那边点了点，又往坐榻那边点了点。
 : 她那只手搭在一根横出来的枝子上，没有动。
+@goto cuihu seat_s &
 @goto me tub
+@cam tub two
 @act me reach 1.1
-@prop zcup at me/R model=cup
 @sfx water
-@goto cuihu seat_s
+@prop zcup at me/R model=cup
+@goto me me_c
 @pass zcup me cuihu
 : 水是我倒的。后来他跟人说，是她端来的。
 @prop zcup off
@@ -119,6 +123,7 @@
 @goto me me_tree
 @cam tree near
 @act shiyi wipe 1.2
+@set zh_twout true
 : 她从嘴里拿出来三根小树枝，一根一根，在袖子上擦干。
 姑娘: 刀给我。
 > 她会说话。
@@ -158,6 +163,7 @@
 @goto cuihu fu run
 @cam tree near
 : 他回来得很快，像是一直在等人叫。
+@set zh_twout false
 : 她已经把剩下的两根又含回嘴里了。
 崔护: 扶哪儿？
 : 她拿眼睛指了指。
