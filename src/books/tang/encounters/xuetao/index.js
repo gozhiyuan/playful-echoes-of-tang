@@ -3,7 +3,7 @@ import story from './story.story?raw';
 import { addArt } from '../../../../ui/cardart.js';
 import { onFlags } from '../_kit.js';
 import { sheet, thTex, unpack, DYE } from './fx.js';
-const M = { xue: 'granny', boy: 'boatman_young', niu: 'soldier_tang', li: 'chaoheng', ma: 'horse' };   // 都是借来的模型，换人只改这里
+const M = { xue: 'granny', boy: 'boatman_young', niu: 'soldier_tang', li: 'chaoheng', ma: 'horse' };   // 都是借来的模型，换人只改这里；大像另有其人（face），图没到就不摆
 const POEM = ['平临云鸟八窗秋', '壮压西川四十州', '诸将莫贪羌族马', '最高层处见边头'];
 async function setup(w, g) {
   const S = w.xt, T = w.THREE, api = (w.api ||= {}), F = () => g.state.flags, [TX, TZ] = S.LAY.tower, FY = S.LAY.floorY, { crowd } = await import('../../../../engine/crowd.js');
@@ -30,7 +30,7 @@ async function setup(w, g) {
     const k = f.xt_dui && !seen; if (k) seen = '1';
   });
   // 水碓没拔楔子以前，猫睡在碓头上；院子里走动带一点土
-  w.onUpdate(() => { const c = g.cat, f = g.state.flags; if (c && !f.xt_dui && f.xt_met) { const p = w.points.cat; c.stop?.(); c.pos.set(p.x, p.y, p.z); c.g.visible = true; c.yaw = c.targetYaw = 1.7; if (c.pose !== 'sleep' && c.clips?.sleep) c.play('sleep'); } });
+  w.onUpdate(() => { const c = g.cat, f = g.state.flags; if (c && !f.xt_dui && f.xt_met) { const p = w.points.cat; if (c.path) c.stop(); c.scripted = true; c.pos.set(p.x, p.y, p.z); c.g.visible = true; c.yaw = c.targetYaw = 1.7; if (c.basePose !== 'sleep') c.setPose('sleep'); S.nap = 1; } else if (c && S.nap) { S.nap = 0; c.scripted = false; c.setPose('sit'); } });
   S.mill.on = () => { const p = g.pl?.pos; if (!p || !g.audio.ctx || !g.playing) return; const d = Math.hypot(p.x + 11.6, p.z - 12); if (d < 30) g.audio.sfx('drum', .16 * (1 - d / 32), 1.5); };
 }
 const paperBg = (b, c = '#efe5cd') => b.wash([[0, 0], [300, 0], [300, 420], [0, 420]], c, .75, 3);
@@ -46,12 +46,14 @@ export default {
   scenes: { x_huanhua: () => import('./scene.js') },
   def: {
     id: 'xuetao', no: '外传', title: '筹边楼', sub: '大和五年 · 秋 · 成都浣花溪', scene: 'x_huanhua', variant: null, spawn: 'start', time: 'day', weather: 'none', music: 'none', story, start: 'xt_start', setup, models: Object.values(M), cat: true,
-    v2: { sound: ({ w, p, st }) => { const f = st.flags, up = f.xt_lou && !f.xt_wei, n = f.xt_night && !f.xt_dawn, dawn = f.xt_dawn && !f.xt_lou, dz = p ? Math.abs(p.z - 16) : 20; return { amb: { stream: up ? 0 : Math.max(.08, .55 - dz * .018) * (dawn ? .5 : 1), birds: up || n || dawn ? 0 : .3, bamboo: up ? 0 : .16, cricket: n ? .4 : 0, grass_birds: dawn ? .12 : 0, wind_cloth: up ? .34 : 0 }, mus: f.xt_end ? ['kongshan', { base: .55, light: .4 }] : f.xt_wei ? ['kongshan', { base: .4 }] : f.xt_poem && up ? ['kongshan', { base: .5 }] : null }; } },
+    v2: {
+      cg: { x_xt_song: { art: 'cg/x_xt_song', focus: [.5, .5], how: 'pull' }, x_xt_ma: { art: 'cg/x_xt_ma', focus: [.55, .55], how: 'push' }, x_xt_ying: { art: 'cg/x_xt_ying', focus: [.5, .45], how: 'still' } },
+      sound: ({ w, p, st }) => { const f = st.flags, up = f.xt_lou && !f.xt_wei, n = f.xt_night && !f.xt_dawn, dawn = f.xt_dawn && !f.xt_lou, dz = p ? Math.abs(p.z - 16) : 20; return { amb: { stream: up ? 0 : Math.max(.08, .55 - dz * .018) * (dawn ? .5 : 1), birds: up || n || dawn ? 0 : .3, bamboo: up ? 0 : .16, cricket: n ? .4 : 0, grass_birds: dawn ? .12 : 0, wind_cloth: up ? .34 : 0 }, mus: f.xt_end ? ['kongshan', { base: .55, light: .4 }] : f.xt_wei ? ['kongshan', { base: .4 }] : f.xt_poem && up ? ['kongshan', { base: .5 }] : null }; } },
     actors: [
-      { id: 'xue', name: '薛涛', model: M.xue, at: 'xue_b', if: 'flag.xt_met && !flag.xt_cao', talk: 'xt_xue_n' }, { id: 'xue', name: '薛涛', model: M.xue, at: 'cao_xue', if: 'flag.xt_cao && !flag.xt_boy', talk: 'xt_xue_n' }, { id: 'xue', name: '薛涛', model: M.xue, at: 'ran_xue', if: `flag.xt_boy && ${D}`, talk: 'xt_xue_n' }, { id: 'xue', name: '薛涛', model: M.xue, at: 'ying_xue', if: 'flag.xt_dusk && !flag.xt_night' }, { id: 'xue', name: '薛涛', model: M.xue, at: 'desk_xue', if: NI }, { id: 'xue', name: '薛涛', model: M.xue, at: 'lou_an', if: LOU }, { id: 'xue', name: '薛涛', model: M.xue, at: 'wei_xue', if: 'flag.xt_wei', talk: 'xt_xue_n' },
+      { id: 'xue', name: '薛涛', model: M.xue, face: 'xuetao', at: 'xue_b', if: 'flag.xt_met && !flag.xt_cao', talk: 'xt_xue_n' }, { id: 'xue', name: '薛涛', model: M.xue, face: 'xuetao', at: 'cao_xue', if: 'flag.xt_cao && !flag.xt_boy', talk: 'xt_xue_n' }, { id: 'xue', name: '薛涛', model: M.xue, face: 'xuetao', at: 'ran_xue', if: `flag.xt_boy && ${D}`, talk: 'xt_xue_n' }, { id: 'xue', name: '薛涛', model: M.xue, face: 'xuetao', at: 'ying_xue', if: 'flag.xt_dusk && !flag.xt_night' }, { id: 'xue', name: '薛涛', model: M.xue, face: 'xuetao', at: 'desk_xue', if: NI }, { id: 'xue', name: '薛涛', model: M.xue, face: 'xuetao', at: 'lou_an', if: LOU }, { id: 'xue', name: '薛涛', model: M.xue, face: 'xuetao', at: 'wei_xue', if: 'flag.xt_wei', talk: 'xt_xue_n' },
       { id: 'qboy', name: '少年', model: M.boy, face: 'qboy', at: 'hay', if: 'flag.xt_boy && !flag.xt_ran0', talk: 'xt_boy_n' }, { id: 'qboy', name: '少年', model: M.boy, face: 'qboy', at: 'ran_boy', if: `flag.xt_ran0 && ${D}`, talk: 'xt_boy_n' }, { id: 'qboy', name: '少年', model: M.boy, face: 'qboy', at: 'ying_boy', pose: 'crouch', if: 'flag.xt_dusk && !flag.xt_night' }, { id: 'qboy', name: '少年', model: M.boy, face: 'qboy', at: 'boy_vat', if: NI }, { id: 'qboy', name: '少年', model: M.boy, face: 'qboy', at: 'boy_vat', if: `${DA} && flag.xt_hushed` }, { id: 'qboy', name: '少年', model: M.boy, face: 'qboy', at: 'qiang_b', if: `${DA} && flag.xt_back` }, { id: 'qboy', name: '少年', model: M.boy, face: 'qboy', at: 'boy_vat', if: 'flag.xt_wei', talk: 'xt_boy_n' },
       { id: 'ma', name: '马', model: M.ma, at: 'hay_ma', if: 'flag.xt_boy && !flag.xt_ran0' }, { id: 'ma', name: '马', model: M.ma, at: 'ran_ma', if: `flag.xt_ran0 && ${D}` }, { id: 'ma', name: '马', model: M.ma, at: 'ying_ma', if: 'flag.xt_dusk && !flag.xt_night' }, { id: 'ma', name: '马', model: M.ma, at: 'qiang_ma', if: 'flag.xt_night && !flag.xt_lou && !flag.xt_seen && !flag.xt_gone' },
-      { id: 'niu', name: '牛虞候', model: M.niu, at: 'niu', if: 'flag.xt_dusk && !flag.xt_night' }, { id: 'niu', name: '牛虞候', model: M.niu, at: 'lou_niu', if: LOU }, { id: 'deyu', name: '李德裕', model: M.li, at: 'lou_li', if: LOU },
+      { id: 'niu', name: '牛虞候', model: M.niu, face: 'niuyuhou', at: 'niu', if: 'flag.xt_dusk && !flag.xt_night' }, { id: 'niu', name: '牛虞候', model: M.niu, face: 'niuyuhou', at: 'lou_niu', if: LOU }, { id: 'deyu', name: '李德裕', model: M.li, face: 'lideyu', at: 'lou_li', if: LOU },
     ],
     hotspots: [
       { id: 'floor', at: 'floor', r: 2.2, label: '进院子', node: 'xt_meet', if: '!flag.xt_met', auto: true }, { id: 'dui', at: 'dui', r: 2.6, label: '水碓', node: 'xt_dui_n', if: 'flag.xt_met && !flag.xt_dui' }, { id: 'ran', at: 'ran', r: 2.2, label: '染缸', node: 'xt_ran_n', if: 'flag.xt_boy && !flag.xt_ran0', pri: -.5 },
@@ -67,7 +69,7 @@ export default {
   trials: {
     x_chao: { title: '抄纸', place: 'chengdu', scene: 'x_huanhua', variant: null, at: 'cao', time: 'day', weather: 'none', desc: '一帘水，十来秒漏干。哪边薄，就让水往哪边走。', stars: ['抄成了', '能写字', '平的'], unit: '分', unlock: 'flag.x_xuetao_done' },
     x_ran: { title: '芙蓉色', place: 'chengdu', scene: 'x_huanhua', variant: null, at: 'ran', time: 'day', weather: 'none', desc: '湿的时候深，干了就淡。照着那朵花，染一张纸。', stars: ['染上了', '差不多', '分不出来'], unit: '分', unlock: 'flag.x_xuetao_done' },
-    x_ying: { title: '影子', place: 'chengdu', scene: 'x_huanhua', variant: null, at: 'ying', time: 'dusk', weather: 'none', desc: '夕阳底下，纸是一块幕。别让他看见马的脖子。', stars: ['藏住了', '他只问了一句', '他什么也没看见'], unit: '分', unlock: 'flag.x_xuetao_done', actors: [{ id: 'xue', name: '薛涛', model: M.xue, at: 'ying_xue' }, { id: 'niu', name: '牛虞候', model: M.niu, at: 'niu' }, { id: 'ma', name: '马', model: M.ma, at: 'ying_ma' }] },
+    x_ying: { title: '影子', place: 'chengdu', scene: 'x_huanhua', variant: null, at: 'ying', time: 'dusk', weather: 'none', desc: '夕阳底下，纸是一块幕。别让他看见马的脖子。', stars: ['藏住了', '他只问了一句', '他什么也没看见'], unit: '分', unlock: 'flag.x_xuetao_done', actors: [{ id: 'xue', name: '薛涛', model: M.xue, face: 'xuetao', at: 'ying_xue' }, { id: 'niu', name: '牛虞候', model: M.niu, face: 'niuyuhou', at: 'niu' }, { id: 'ma', name: '马', model: M.ma, at: 'ying_ma' }] },
   },
   roads: {
     x_xuetao_cang: { ch: 'x_xuetao', text: '马藏住了。牛虞候说，今天的光真晃眼。', hint: '夕阳底下，纸是一块幕。' }, x_xuetao_diu: { ch: 'x_xuetao', text: '马叫人牵走了。少年说，它不吃豆子。', hint: '马没藏住的话。' },
@@ -82,12 +84,12 @@ export default {
   },
   cast: {
     x_xt_g1: { name: '圆脸的大人', side: 'xuetao', bio: '要有云，有鸟。' }, x_xt_g2: { name: '瘦大人', side: 'xuetao', bio: '要壮。' }, x_xt_ke: { name: '来客', side: 'xuetao', bio: '第十二位。带了点心。' },
-    xue: { name: '薛涛', model: M.xue, portrait: M.xue, alive: '约768—832', side: 'xuetao', bio: '字洪度，长安人，随父亲到了蜀地，在成都过了一辈子。写诗，造小笺。前后十来位西川节度使和她有诗来往。她的生平，多半是后来的人在笔记里写的，彼此对不上。' },
-    qboy: { name: '少年', model: null, portrait: null, side: 'xuetao', bio: '维州来的羌人。家里擀毡。头一帘纸就是平的。' }, ma: { name: '马', model: M.ma, side: 'xuetao', bio: '吃纸。不吃豆子。认得路。' },
-    niu: { name: '牛虞候', model: M.niu, portrait: M.niu, side: 'xuetao', bio: '管点数的。有时候数不清。' }, deyu: { name: '李德裕', model: M.li, portrait: M.li, alive: '787—850', side: 'xuetao', bio: '赵郡人，做过两回宰相。大和四年到西川，修楼，画地图，练兵，跟南诏要人。维州的事他争了一辈子，十二年后还在上表。' },
+    xue: { name: '薛涛', model: M.xue, portrait: 'xuetao', alive: '约768—832', side: 'xuetao', bio: '字洪度，长安人，随父亲到了蜀地，在成都过了一辈子。写诗，造小笺。前后十来位西川节度使和她有诗来往。她的生平，多半是后来的人在笔记里写的，彼此对不上。' },
+    qboy: { name: '少年', model: M.boy, portrait: 'qboy', side: 'xuetao', bio: '维州来的羌人。家里擀毡。头一帘纸就是平的。' }, ma: { name: '马', model: M.ma, side: 'xuetao', bio: '吃纸。不吃豆子。认得路。' },
+    niu: { name: '牛虞候', model: M.niu, portrait: 'niuyuhou', side: 'xuetao', bio: '管点数的。有时候数不清。' }, deyu: { name: '李德裕', model: M.li, portrait: 'lideyu', alive: '787—850', side: 'xuetao', bio: '赵郡人，做过两回宰相。大和四年到西川，修楼，画地图，练兵，跟南诏要人。维州的事他争了一辈子，十二年后还在上表。' },
   },
   codex: {
-    x_xt_ren: { title: '薛涛是谁', type: '疑', text: '能站住的是她的诗，和当时人写给她的诗。生年有几种推法，卒年通行说是大和六年（832）。她死后，李德裕写过一首哀悼的诗，刘禹锡和了，题目还在。王建管她叫“女校书”；韦皋或武元衡奏请她做校书郎的事，两种说法对不上，多半没有成。入乐籍一类的事，出自后来的笔记。', src: '刘禹锡《和西川李尚书伤孔雀及薛涛之什》、王建《寄蜀中薛涛校书》，核过《全唐诗》数据；卒年据 CBDB；笔记部分据转述，未核原书' },
+    x_xt_ren: { title: '薛涛是谁', type: '疑', text: '能站住的是她的诗，和当时人写给她的诗。生年有几种推法，卒年通行说是大和六年（832）。她死后，李德裕写过一首哀悼的诗，刘禹锡和了，题目还在。王建管她叫“女校书”；韦皋或武元衡奏请她做校书郎的事，两种说法对不上，多半没有成。入乐籍、晚年穿道装一类的事，出自后来的笔记。', src: '刘禹锡《和西川李尚书伤孔雀及薛涛之什》、王建《寄蜀中薛涛校书》，核过《全唐诗》数据；卒年据 CBDB；笔记部分据转述，未核原书' },
     x_xt_nanzhao: { title: '点着名带走的人', type: '史', text: '大和三年（829）冬，南诏攻入成都外郭，退兵时掳走了大批工匠和百姓，史书说有几万人，南诏的手工从此可以和蜀中相比。李德裕到任以后派人去要，放回来四千人上下。薛涛的坊里有四十二个人，“写诗的，下一个”，是编的。', src: '《旧唐书·李德裕传》《资治通鉴》卷二百四十四（据通行转述，未核原书）；维基百科“李德裕”条' },
     x_xt_zao: { title: '捣、抄、染、晒', type: '史', text: '把麻或树皮沤烂、煮透、捣成浆，用竹帘从水里捞起一层，叠起来压去水，再贴到墙上晒干。唐代益州的麻纸很有名，朝廷抄书就用它。水碓捣料在后来的造纸坊里常见；浣花溪边这一座，是照后来的样子做的。', src: '《唐六典》集贤院用益州麻纸（据转述）；《天工开物·杀青》所记为明代工序' },
     x_xt_jian: { title: '到底什么颜色', type: '疑', text: '说法很多。韦庄在成都讨过彩笺，诗里说溪水“泼成纸上猩猩色”，是红的。唐末的《资暇集》说是松花色，“命匠人狭小之”；元人《笺纸谱》说她只做深红一色；《天工开物》说用芙蓉皮和芙蓉花汁。“十色笺”又常被记在别人名下。芙蓉早上白、傍晚红是真的，照着花染纸是编的，用什么染料也不清楚。', src: '韦庄《乞彩笺歌》核过《全唐诗》数据；《资暇集》《笺纸谱》未核到原书，据通行转述；《天工开物》一条见新华、人民网等文章转引' },
