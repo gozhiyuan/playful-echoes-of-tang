@@ -19,7 +19,7 @@
 
 怎么听选择：影片模块里 `S.F` 就是旗标，`S.say(起, 止, 中, 英)` 上一句不出声的字。片内时间小于 0 的是片头，只有短版有，用 `painted.js` 的 `duo()` 拍“一问一答”。没有旗标（旧版、影阁里没存档）就什么也不加，跟原来一样。
 
-看小样：`FILM=c4_jiangjinjiu V=0 node tools/review/rec.cjs film out/film --url http://localhost:5180/?v2=all --dry`，每 4 秒一张图，不出片。
+看小样：`FILM=c4_jiangjinjiu V=0 node tools/review/rec.cjs film out/film --url http://localhost:5180/?v2=all --dry`，每 4 秒一张图，不出片。默认一秒推 6 格、画面 640×360，忙的时候一部三五分钟；`FPS=24` 是正常速度。
 
 ---
 

@@ -13,5 +13,5 @@ const T = {
   c6_baidi: ['ch6', [{ leave_word: '归' }, { leave_tree: 'tree' }]],
   c7_wenyue: ['ch8', [{ last_night: 'moon' }, { last_night: 'bed' }, { c8_dream: true }]],
 }, [ch, ways] = T[id];
-module.exports = { title: '诗影小样：' + id, max: 64, start: '起点：调试直接放片，旗标 ' + JSON.stringify(ways[v]), shows: '剧情里放的那一版。', setup: enter({ ch, flags: ways[v], body: process.env.BODY || 'm' }),
+module.exports = { title: '诗影小样：' + id, max: 64, fps: +(process.env.FPS || 6), w: 640, h: 360, /* 只为看镜头：一秒推 6 格、小画面，慢机器上也几分钟一部。要正常录就 FPS=24 */ start: '起点：调试直接放片，旗标 ' + JSON.stringify(ways[v]), shows: '剧情里放的那一版。', setup: enter({ ch, flags: ways[v], body: process.env.BODY || 'm' }),
   run: async (R) => { await R.g((id) => { __game.cine(id); }, id); await R.sec(1); await R.until(() => !!document.querySelector('.cine'), 8); await R.roll(); for (let i = 0; i < 64; i++) { await R.sec(1); if (!await R.g(() => !!document.querySelector('.cine'))) break; } R.log('放完'); } };
