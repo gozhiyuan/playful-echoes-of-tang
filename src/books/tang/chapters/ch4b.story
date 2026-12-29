@@ -864,7 +864,7 @@
 @end
 @cam gate out cut
 @warp libai gate_in
-@goto libai gate_far speed=2.4 &
+@goto libai gate_far speed=2 &
 @novel 树苗站住了。他背上包袱出了门，走得很快，没有回头。包袱里六只袜子，有三双是对的了。
 : 他出了门，走得很快，没有回头。
 @if flag.tm_ping=='tell'
