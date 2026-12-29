@@ -1,0 +1,5 @@
+# 推敲、江雪、夜雨寄北三篇的大像
+x_jd_f face face jiadao_normal,jiadao_surprise,jiadao_smile --cols 3
+x_jd2_f face face jiadao_serious,jiadao_sad,jiadao_laugh --cols 3
+x_lz_f face face liuzongyuan_suoli_normal,liuzongyuan_suoli_smile,liuzongyuan_suoli_surprise --cols 3
+x_ls_f face face lishangyin_normal,lishangyin_smile,lishangyin_sad --cols 3
