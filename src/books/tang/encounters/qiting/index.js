@@ -48,9 +48,9 @@ export default {
   },
   modes: { x_qt_ting: () => import('./ting.js'), x_qt_xiu: () => import('./xiu.js'), x_qt_zhao: () => import('./zhao.js'), x_qt_hua: () => import('./hua.js') },
   cast: {
-    chl: { name: '王昌龄', model: M.chl, portrait: 'peidi', alive: '约698—约757', side: 'qiting', bio: '字少伯。进士出身，做过校书郎、江宁丞、龙标尉。七言绝句写得好，人称“诗家夫子”。爱当裁判，裁到自己头上就多算一道。' },
-    gao: { name: '高适', model: M.gao, portrait: 'villager_m', alive: '约700—765', side: 'qiting', bio: '字达夫。二十岁到长安求官，没有求着，回宋州种了好些年地。话少，数字记得清。这一天，袖子里一文钱也没有。' },
-    zhi: { name: '王之涣', model: M.zhi, portrait: 'cenxun', alive: '688—742', side: 'qiting', bio: '字季凌，绛州人。做过衡水主簿，叫人说了坏话，不干了。写过很多诗，留下来六首。嗓门大。' },
+    chl: { name: '王昌龄', model: M.chl, portrait: 'qt_chl', alive: '约698—约757', side: 'qiting', bio: '字少伯。进士出身，做过校书郎、江宁丞、龙标尉。七言绝句写得好，人称“诗家夫子”。爱当裁判，裁到自己头上就多算一道。' },
+    gao: { name: '高适', model: M.gao, portrait: 'qt_gao', alive: '约700—765', side: 'qiting', bio: '字达夫。二十岁到长安求官，没有求着，回宋州种了好些年地。话少，数字记得清。这一天，袖子里一文钱也没有。' },
+    zhi: { name: '王之涣', model: M.zhi, portrait: 'qt_zhi', alive: '688—742', side: 'qiting', bio: '字季凌，绛州人。做过衡水主簿，叫人说了坏话，不干了。写过很多诗，留下来六首。嗓门大。' },
     shuang: { name: '双鬟', model: M.shuang, portrait: 'teagirl', alive: '开元年间', side: 'qiting', bio: '故事里没有写她的名字，只写了她的发式。四个人里头，她最后一个唱。' }, qt_zhang: { name: '掌柜', model: M.zhang, portrait: 'boatman', side: 'qiting', bio: '酒肆的掌柜。诗不收。' },
     gaolao: { name: '高适', model: M.gaolao, portrait: 'hanyu', alive: '约700—765', side: 'qiting', bio: '三十二年以后。做过节度使，封了渤海县侯。来结一壶酒的账。' }, niangzi: { name: '掌柜娘子', model: M.niangzi, portrait: 'tealady', alive: '广德年间', side: 'qiting', bio: '在一面旧墙底下搭了个草棚子卖酒。替人看着一只瓦罐。' }, qt_bing: { name: '老兵', model: M.bing, portrait: 'woodcutter', alive: '广德年间', side: 'qiting', bio: '从凉州走回来的，走了四个月。会唱一支曲子，不知道是谁写的。' }, shu: { name: '抄书人', model: M.shu, portrait: 'lishangyin', alive: '广德年间', side: 'qiting', bio: '在记长安的旧事。记得很勤，名字老是写错。' },
   },
@@ -64,7 +64,7 @@ export default {
   },
   askpoem: {
     x_qiting: {
-      poet: 'chl', face: 'peidi', open: '问吧。我这个人，最喜欢人家问我的诗。', close: '没有了？再想想。总还有不懂的。',
+      poet: 'chl', face: 'qt_chl', open: '问吧。我这个人，最喜欢人家问我的诗。', close: '没有了？再想想。总还有不懂的。',
       asks: [
         { id: 'wu', q: '是“夜入吴”，还是“夜入湖”？', about: [[0, 0, 7]], node: [
           { who: 'chl', expr: 'normal', t: '哪个写着“湖”？' }, { who: 'me', t: '有的书上。还有写“寒雨连天”的。' }, { who: 'chl', expr: 'normal', t: '……都是雨，都到了，都是夜里。' },

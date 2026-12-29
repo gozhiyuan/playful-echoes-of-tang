@@ -80,7 +80,7 @@ export default {
     x_baixue_kong: { who: 'cen', short: '你告诉他，雪上不是空的', line: '“我写了‘空’字。你别到处跟人说。”' }, x_baixue_chen: { who: 'cen', short: '你看着马蹄印填平了', line: '“后来连马行处也没了。这个我没写，你替我记着。”' },
   },
   cast: {
-    cen: { name: '岑参', model: M.cen, portrait: M.cen, alive: '约717—770', side: 'baixue', bio: '出身相门，到他这一代家道已经落了，三十岁上下中进士。两度出塞，先在安西，后在北庭，写雪、写火山、写大风和石头，写得像头一回有人看见。他说百丈，就是真的觉得有百丈。' },
+    cen: { name: '岑参', model: M.cen, portrait: 'cencan', alive: '约717—770', side: 'baixue', bio: '出身相门，到他这一代家道已经落了，三十岁上下中进士。两度出塞，先在安西，后在北庭，写雪、写火山、写大风和石头，写得像头一回有人看见。他说百丈，就是真的觉得有百丈。' },
     wu: { name: '武判官', model: M.wu, portrait: M.wu, alive: '生卒不详', side: 'baixue', bio: '只在一首诗的题目里出现过。姓武，做过判官，那年秋天回了长安。别的，没有人知道。' },
     chen: { name: '陈金', model: M.chen, portrait: M.chen, alive: '天宝年间', side: 'baixue', bio: '健儿，管马料。会写两个字。' }, gen: { name: '将军', model: M.gen, portrait: M.gen, side: 'baixue', bio: '有一张好弓。还没有人拉开过。' }, cook: { name: '火长', model: M.cook, portrait: M.cook, side: 'baixue', bio: '十个人一口锅，他管锅。' }, bing: { name: '小兵', model: M.bing, portrait: M.bing, side: 'baixue', bio: '知道都护的铁衣是什么味道。' }, pipa: { name: '胡姬', model: M.pipa, portrait: M.pipa, side: 'baixue', bio: '手暖了才弹得准。' }, horse: { name: '平安', model: M.horse, side: 'baixue', bio: '一匹马。右前腿有旧伤。' },
   },
