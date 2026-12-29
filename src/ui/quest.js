@@ -8,7 +8,7 @@ const evOf = (ui, s) => x => { if (x === undefined || x === '') return true; con
 /** 目标换了：如果旧目标确实完成，就在原处盖一枚“成”，返回 true（新目标稍后再出） */
 export function goalDone(ui, old, text, key) {
   const g = ui.game; if (g?.modeOn || ui._goalMode) { ui._goalMode = !!g?.modeOn; return false; } const same = ui._goalKey === key; ui._goalKey = key; if (!old || !same || g?.fast) return false; const L = g?.chapter?.goals || [], q = L.find(x => x.text === old); if (!q?.if || g.has(q.if)) return false;
-  const e = h('div.gdone', null, h('i.tick'), h('div', null, h('span.gt', { text: old })), seal('成', { cls: 'gs' })); ui.hudEl.append(e); enter(e); setTimeout(() => sfx(ui, 'stamp', .55), reduced() ? 0 : 520); setTimeout(() => leave(e, 420), 1650); return true;
+  const e = h('div.gdone', null, h('i.tick'), h('div', null, h('span.gt', { text: old.replace(/（[^（）]*，手机[^（）]*）/, '') })), seal('成', { cls: 'gs' })); ui.hudEl.append(e); enter(e); setTimeout(() => sfx(ui, 'stamp', .55), reduced() ? 0 : 520); setTimeout(() => leave(e, 420), 1650); return true;
 }
 
 export const sideState = (ui, ch, s, ev) => (ch?.sides || []).map(q => { const ok = !!q.done && ev(q.done); return { ...q, ch, ok, on: ok || !q.if || ev(q.if) }; });
