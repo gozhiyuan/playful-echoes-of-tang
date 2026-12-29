@@ -134,7 +134,7 @@ if __name__=='__main__' and sys.argv[1]=='sheet':
     if face:
         for c in CU[1:-1]:a[:,c-4:c+5]=0
     B,lab=boxes(a,cols,rows);BG=np.median(rgb[a<.02],0);mp=dst+'/meta.json';meta=json.load(open(mp)) if os.path.exists(mp) else {'poses':{}};hs=[b[3] for b in B if b];ppm=arg('--ppm',0.) or max(hs)/arg('--m',1.72)
-    for nm,b in zip(names,B):
+    for nm,b in ((n,b) for n,b in zip(names,B) if n[0]!='_'):  # 下划线开头的是不要的那张
         if nm=='-' or not b:
             if nm!='-':print('缺',nm)
             continue
