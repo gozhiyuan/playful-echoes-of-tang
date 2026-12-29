@@ -10,7 +10,7 @@ function setup(w, game) {
     x_yy_in: [-15.2, 26.2, 75], x_yy_edge: [x - .6, z + 1.9, 180], x_yy_edge2: [x - 1.5, z + 1.2, 140], x_yy_me: [x - 1.28, z, 90], x_yy_li: [x + 1.28, z, 270], x_yy_ta: [x - 1.28, z, 90], x_yy_desk: [x, z - .1, 0, y], x_yy_candle: [x + .5, z - .28, 0, y + .34],
     x_yy_out: [x - 3.6, z + 4.6, 140], x_yy_pool: [sx, sz, q * 57.3 - 180], x_yy_poolc: [...POOL, q * 57.3, 17.2], x_yy_vat: [-16.1, 37.6, 220], x_yy_vatc: [-17, 36.6, 40, 17.4], x_yy_draft: [x - 1.5, z - 1.1, 215], x_yy_draftc: [x - 1.9, z - 1.8, 30, y], x_yy_leave: [-14.6, 28.6, 10],
   });
-  Object.assign(w.shots ||= {}, { 'x_yy_desk wide': [[-13.6, 19.1, 38.7], [-13.4, 18.15, 33.4], 46], 'x_yy_desk mid': [[-11.7, 18.55, 37], [-13.5, 18, 33.7], 46], 'x_yy_poolc over': [[-7, 19.7, 35], [-9.2, 17.25, 29.7], 42], 'x_yy_in wide': [[-19.8, 19.1, 24.6], [-13.6, 18.1, 31.6], 48] });
+  Object.assign(w.shots ||= {}, { 'x_yy_desk wide': [[-13.6, 19.1, 38.7], [-13.4, 18.15, 33.4], 46], 'x_yy_desk mid': [[-11.7, 18.55, 37], [-13.5, 18, 33.7], 46], 'x_yy_poolc over': [[-7, 19.7, 35], [-9.2, 17.25, 29.7], 42], 'x_yy_yuan wide': [[-19.8, 19.1, 24.6], [-13.6, 18.1, 31.6], 48] });
   w.lamp(x + .5, y + .95, z - .28, 6.5, '#ffb866', 1.25);
   // 漏雨声：将来那一头没有雨，就停
   const au = sounds(game); let dt0 = 1, quiet = false; (w.api ||= {}).yyDrip = () => au.drip(4, .2); w.onUpdate((t, dt) => { if ((dt0 -= dt) < 0) { dt0 = .5 + Math.random() * .9; if (!quiet && !game.modeOn && !game.paused) au.drip(Math.random() * 5 | 0, .05); } });

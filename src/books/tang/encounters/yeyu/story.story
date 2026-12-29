@@ -1,6 +1,6 @@
 ## yy_start
 @music none
-@cam x_yy_in wide
+@cam x_yy_yuan wide
 @fade clear 1600
 @sfx wind
 : 雨。不是下下来的，是一直就在那里的，我走进来了。
@@ -413,7 +413,7 @@
 @wait 600
 李商隐: 写“北”。他们认得。
 @image x_xichuang
-@cam x_yy_in wide
+@cam x_yy_yuan wide
 @pose me idle
 @goto me x_yy_leave face=li
 @prop yy_letter off
