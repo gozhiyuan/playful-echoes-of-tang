@@ -2,6 +2,7 @@
 // 这一趟里的 flag（不带 x_，重玩从头来）：
 //   第一年 zh_met 认识了崔护  zh_in 进了门  zh_n 替他找了几样事  zh_ji zh_hua zh_ma zh_shui 各样  zh_refill 偷偷添了水  zh_knife 刀还给她了  zh_toldknife 告诉他她看的是刀
 //   第二年 zh_y2  zh_called 路上喊了  zh_looked 看过墙里了  zh_say(cup|branch|none) 跟他说了哪一句  zh_told 告诉他推车的是谁  zh_word 不知|只今  zh_wrote 写完了  zh_home 车回来了  zh_tag 木牌上的字
+//   带回主线的 x_zhuang_cui 木牌上有没有他的姓（尾声门背后那块牌子）
 //   暗路 zh_early 第二年催他早到
 // 她嘴里有东西的时候不说话；她说话的时候他都不在跟前。只有路上喊了、或者早到，他才听得见她的声音。
 
@@ -65,7 +66,10 @@
 @act shiyi nod 1
 : 她没有出声。拿下巴往水缸那边点了点，又往坐榻那边点了点。
 : 她那只手搭在一根横出来的枝子上，没有动。
+@goto me tub
+@act me reach 1.1
 @prop zcup at me/R model=cup
+@sfx water
 @goto cuihu seat_s
 @pass zcup me cuihu
 : 水是我倒的。后来他跟人说，是她端来的。
@@ -548,6 +552,7 @@
 @api gate 0 1.2
 @cam door near
 崔护: 等等。我写几个字。
+: 没有砚台。他就在刚喝空的那只杯子里化了墨。
 @act cuihu write 5 &
 @api ink 0 14 170
 @goto shiyi shi_h
@@ -671,6 +676,7 @@
 ? 姓崔，叫崔护。
   @set zh_name
   @set zh_tag '崔护扶'
+  @set x_zhuang_cui true
   @road x_zhuang_name
   @memo shiyi x_zhuang_bu
   姑娘: 哪个护？
@@ -678,6 +684,7 @@
   姑娘: 那倒对。他扶得稳。
 ? 他没有落款。
   @set zh_tag '客扶'
+  @set x_zhuang_cui false
   @road x_zhuang_ke
   姑娘: 我看见了。
   姑娘: 那就还是“客”。
@@ -687,6 +694,7 @@
 
 ## zh_dusk_named
 @set zh_tag '崔护扶'
+@set x_zhuang_cui true
 @cam dusk two
 老韦: 今天有人推车，省了我一条腿。
 姑娘: 进城门的时候，守门的挨个问姓名。

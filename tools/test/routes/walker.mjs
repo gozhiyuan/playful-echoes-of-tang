@@ -4,7 +4,7 @@
 import fs from 'node:fs'; import { makeSim } from '../lib/sim.mjs'; import { load, rng } from '../lib/load.mjs'; import { touches, sides, isSide } from './extra.mjs';
 /** 自己往旗标里写结果、剧本又会去问的玩法 */
 /** 玩法自己往旗标里写的（一种玩法结果写哪几个）：照各玩法源码末尾那几行 */
-export const WRITES = { x_zh_cup: { refill: { zh_refill: true, zh_n: 5 }, plain: { zh_n: 0 } }, x_kan: { all: { xt_k_shan: true, xt_k_ma: true, xt_k_lu: true, xt_k_fang: true } }, x_chao: { even: { xt_even: true }, rough: { xt_even: false } }, x_ran: { zheng: { xt_c: 'zheng' }, dan: { xt_c: 'dan' }, shen: { xt_c: 'shen' } }, x_ying: { kept: { xt_seen: false }, lost: { xt_seen: true } }, x_qiang: { took: { xt_wait: false }, wait: { xt_wait: true }, torn: { xt_torn: true, xt_wait: false } } };
+export const WRITES = { x_zh_wall: { win: {} }, x_zh_cup: { refill: { zh_refill: true, zh_n: 5 }, plain: { zh_n: 0 } }, x_kan: { all: { xt_k_shan: true, xt_k_ma: true, xt_k_lu: true, xt_k_fang: true } }, x_chao: { even: { xt_even: true }, rough: { xt_even: false } }, x_ran: { zheng: { xt_c: 'zheng' }, dan: { xt_c: 'dan' }, shen: { xt_c: 'shen' } }, x_ying: { kept: { xt_seen: false }, lost: { xt_seen: true } }, x_qiang: { took: { xt_wait: false }, wait: { xt_wait: true }, torn: { xt_torn: true, xt_wait: false } } };
 export const PUTS = { yinhe: ['c1_yi', ['water', 'star', 'both']] };
 /** 场景的连通表（geo.cjs 在浏览器里量的）：模拟器没有地形，靠它挡住“隔着断涧说话” */
 const GEO = (() => { try { return JSON.parse(fs.readFileSync(new URL('./geo.json', import.meta.url), 'utf8')); } catch { return {}; } })();

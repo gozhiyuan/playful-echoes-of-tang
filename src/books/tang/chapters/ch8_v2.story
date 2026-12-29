@@ -370,7 +370,7 @@
 ## ch8_door
 @if flag.x_zhuang_done
   : 门背后挂着一块小木牌，黑得发亮，字磨得只剩半边。
-  @if road.x_zhuang_name || road.x_zhuang_early
+  @if flag.x_zhuang_cui
     : 摸得出来，头一个字上头有座山。
     > 崔。她刻得深。
   @else

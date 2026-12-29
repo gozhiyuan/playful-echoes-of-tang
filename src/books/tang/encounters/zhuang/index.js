@@ -4,7 +4,7 @@
 import story from './story.story?raw';
 export default {
   id: 'zhuang', title: '题都城南庄', poet: '崔护', year: '作年不详（本作放在贞元十一、十二年，795—796）', place: 'changan', unlock: 'reach.ch5', card: 'x_taozhi',
-  lead: { ch: 'ch5', hear: '半堵墙上一扇门，墨还没干：“去年今日”。', miss: '烧剩的一扇门上，有人刚写了四个字。你没往那边走。' }, back: { road: 'x_zhuang_call', text: '那车花从你跟前过去，你没有出声。' },
+  lead: { ch: 'ch5', hear: '城根下只剩一扇门，字是湿的：“去年今日”。', miss: '金光门外剩着一扇门，有人刚写了四个字。' }, back: { road: 'x_zhuang_call', text: '那车花从你跟前过去，你没有出声。' },
   blurb: '他来讨过一杯水。第二年再来，门锁着。', models: { cuihu: { stand: 'lishangyin' }, cuihu_new: { stand: 'lishangyin' }, shiyi: { stand: 'teagirl' }, laowei: { stand: 'villager_m' } }, dye: { cuihu: ['#8d8a7a', '#4a4038'], cuihu_new: ['#4f7f9a', '#2d2a30'], shiyi: ['#a86a4a', '#5f7a5a'], laowei: ['#6b6f62', '#4a3a2c'] }, scenes: { x_zhuang: () => import('./scene.js') },
   def: {
     id: 'zhuang', no: '外传', title: '题都城南庄', sub: '贞元十一年 · 清明 · 长安城南', scene: 'x_zhuang', variant: null, spawn: 'start', time: 'day', weather: 'none', music: 'none', story, start: 'zh_start', models: ['cuihu', 'cuihu_new', 'shiyi', 'laowei'], cat: false,
@@ -28,7 +28,7 @@ export default {
     sides: [],
   },
   modes: { x_zh_cup: () => import('./cup.js'), x_zh_cart: () => import('./cart.js'), x_zh_wall: () => import('./wall.js'), x_zh_ti: () => import('./ti.js') },
-  trials: { x_zh_cup: { title: '一杯水', place: 'changan', scene: 'x_zhuang', variant: null, at: 'me_y', time: 'day', weather: 'none', desc: '十口水，能喝多久？替他找点事做。', stars: ['喝完了', '找了三样事', '杯子一直没空'], unit: '样', unlock: 'flag.x_zhuang_done' } },
+  trials: { x_zh_cup: { title: '一杯水', place: 'changan', scene: 'x_zhuang', variant: null, at: 'me_y', time: 'day', weather: 'none', desc: '十口水，能喝多久？替他找点事做。', stars: ['喝完了', '找了三样事', '杯子一直没空'], unit: '样', unlock: 'flag.x_zhuang_done', actors: [{ id: 'cuihu', name: '崔护', model: 'cuihu', at: 'seat', pose: 'sit' }, { id: 'shiyi', name: '姑娘', model: 'shiyi', at: 'shiyi', pose: 'idle' }] } },
   cast: {
     cuihu: { name: '崔护', model: 'cuihu', portrait: 'cuihu', alive: '生卒年不详', side: 'zhuang', bio: '字殷功，博陵人。考中进士，后来官做到岭南节度使。《全唐诗》里他的诗只剩六首，人人会背的是这一首。他不大会跟人说话。' },
     shiyi: { name: '韦十一娘', model: 'shiyi', portrait: 'shiyi', alive: '虚构', side: 'zhuang', bio: '本作虚构的人物。城南种树的韦家，排行十一，会接花木，十枝活三枝。那首诗写的是她的脸，没有写她的手。' },
@@ -45,7 +45,7 @@ export default {
     x_zhuang_name: { ch: 'x_zhuang', text: '她问那个人叫什么，你说了。木牌上换了三个字。', hint: '他没有落款。你可以替他落。' },
     x_zhuang_ke: { ch: 'x_zhuang', text: '他没有落款，你也没有说。木牌上还是“客扶”。', hint: '有些名字，可以不说。' },
     x_zhuang_zhijin: { ch: 'x_zhuang', text: '门上写的是“只今”。一首诗里有两个今天。', hint: '第三句空着两个字，念得通的不止一种。' },
-    x_zhuang_refill: { ch: 'x_zhuang', hidden: true, text: '一杯十口的水，他喝了十六口。他说这杯子比看着大。', hint: '他看着她的时候，不看杯子。' },
+    x_zhuang_refill: { ch: 'x_zhuang', hidden: true, text: '一杯十口的水，他喝了不止十口。他说，这杯子比看着大。', hint: '他看着她的时候，不看杯子。' },
     x_zhuang_early: { ch: 'x_zhuang', hidden: true, again: true, text: '早到了半个时辰。他写“人面不知何处去”的时候，她就站在他背后。', hint: '第二年，他说走慢点。' },
   },
   askpoem: {
@@ -72,7 +72,7 @@ export default {
   },
   codex: {
     x_zh_cui: { title: '六首诗，剩一首', type: '疑', text: '崔护，字殷功，博陵人。通行的小传说他贞元十二年（796）中进士，大和三年（829）做京兆尹，同一年去做岭南节度使。官做得不小，诗在《全唐诗》里只存六首，大家会背的只有这一首。本作让他在贞元十一年清明落榜，第二年考中，是照着《本事诗》和这个年份凑起来的。', src: '通行小传，多出《唐诗纪事》一类的书；未核原书' },
-    x_zh_benshi: { title: '这首诗的来历', type: '疑', text: '《本事诗》说，崔护长得好，不大合群，考进士没考上，清明一个人在城南走，走到一户人家，敲门讨水。有个女子从门缝里问是谁，端了水来，靠着一根斜出来的桃枝站着，一直看他。他拿话逗她，她不答。第二年清明他又去，门墙照旧，锁着，他就在左边那扇门上题了这首诗。本作大体照着这一段走，把“拿话逗她”改成了他自己说不出话。写这本书的人，离崔护有七八十年。', src: '孟棨《本事诗·情感》，据通行引文，未核原书' },
+    x_zh_benshi: { title: '这首诗的来历', type: '疑', text: '《本事诗》说，崔护长得好，不大合群，考进士没考上，清明一个人在城南走，走到一户人家，敲门讨水。有个女子从门缝里问是谁，端了水来，靠着一根斜出来的桃枝站着，一直看他。他拿话逗她，她不答。第二年清明他又去，门墙照旧，锁着，他就在左边那扇门上题了这首诗。本作大体照着这一段走，把“拿话逗她”改成了他自己说不出话。写这本书的人，离那个春天将近九十年。', src: '孟棨《本事诗·情感》，据通行引文，未核原书' },
     x_zh_hun: { title: '后头还有半段', type: '疑', text: '《本事诗》没有停在门上。它接着说：过了几天崔护又去，听见哭声，一个老人出来说，你就是崔护？你杀了我女儿。原来她看了门上的诗，病倒，不吃东西，死了。崔护进去抱着她哭，她睁开眼，活了，两个人成了亲。后来的戏多半演这一段，还给她起了名字。游戏里没有演。一扇锁着的门，已经够了。', src: '孟棨《本事诗·情感》，据通行引文；元明以来的杂剧传奇多有演这件事的，剧本多半不全' },
     x_zh_yi: { title: '不知，还是只今', type: '疑', text: '第三句有两个样子。《全唐诗》一般作“人面不知何处去”，也有本子作“人面只今何处去”。沈括《梦溪笔谈》说，崔护先写的是“不知何处去”，嫌意思不全、话不工，改成“人面只今何处在”。前头已经有个“今”字，他不在乎。沈括还说，通行的本子都用头一个样子，只有《本事诗》用后一个。论平仄，两样都合，选哪个，只能看你想说什么。', src: '沈括《梦溪笔谈》卷十四；《全唐诗》卷三百六十八。都据通行引文，未核原书。末一个字作“在”作“去”，各本不同' },
     x_zh_shui: { title: '讨一杯水', type: '演', text: '一杯水十口，是游戏数的。书上只说她端了一杯水来，摆了张床请他坐，自己站着。那时候的床，是能坐能躺的矮榻。水其实是你倒的，她腾不出手。', src: '本作虚构；“开门设床命坐”见《本事诗》，据通行引文' },
@@ -83,7 +83,7 @@ export default {
     x_zh_men: { title: '左边那扇门', type: '疑', text: '书上说题在“左扉”，左边那一扇。她从此只开右边，是编的。今天西安城南有个村子，说自己就是当年的都城南庄，村里种着桃树。说法起得很晚，愿意信也可以。', src: '“左扉”见《本事诗》，据通行引文；地名是今天的地方说法' },
     x_zh_year: { title: '去年是哪一年', type: '演', text: '诗里只有“去年今日”，没有写哪一年。本作放在贞元十一年和十二年的清明，是照着他考中的年份倒推的。那天下没下雨，路上有没有一车桃苗，都是编的。', src: '本作虚构' },
   },
-  poems: { x_zhuang: { title: '题都城南庄', author: '崔护', year: '作年不详', en_title: 'Written at a Farmstead South of the Capital', side: 'zhuang', lines: ['去年今日此门中', '人面桃花相映红', '人面不知何处去', '桃花依旧笑春风'], en: ['This day last year, inside this very gate,', 'a face and the peach blossom, each lending the other its red.', 'The face has gone, I do not know where;', 'the peach blossom, as before, laughs in the spring wind.'], fact: '第三句一作“人面只今何处去”。沈括说后一种是他自己改的。题目和故事都从《本事诗》来，写书的人离他有七八十年。', lie: '“不知”那两个字，有人是知道的。“依旧”也不对，树上多了一枝白的。' } },
+  poems: { x_zhuang: { title: '题都城南庄', author: '崔护', year: '作年不详', en_title: 'Written at a Farmstead South of the Capital', side: 'zhuang', lines: ['去年今日此门中', '人面桃花相映红', '人面不知何处去', '桃花依旧笑春风'], en: ['This day last year, inside this very gate,', 'a face and the peach blossom, each lending the other its red.', 'The face has gone, I do not know where;', 'the peach blossom, as before, laughs in the spring wind.'], fact: '第三句一作“人面只今何处去”。沈括说后一种是他自己改的。题目和故事都从《本事诗》来，写书的人离那个春天将近九十年。', lie: '“不知”那两个字，有人是知道的。“依旧”也不对，树上多了一枝白的。' } },
   cards: {
     x_taozhi: { name: '桃枝', cat: 'mu', mood: 'qing', ch: 'x', side: 'zhuang', desc: '扎好了。她松开手，他还扶着。' },
     x_beishui: { name: '一杯水', cat: 'ren', mood: 'jing', ch: 'x', side: 'zhuang', desc: '满的，摆在树底下。没有写是给谁的。' },
