@@ -17,13 +17,15 @@ export async function makeWalker(B0) {
     see(k) { this.seen.add(k); }
     // —— 人站在哪儿 ——
     geo() { const L = GEO[this.state.chapter]; if (!L) return null; const f = this.state.flags; let b = L[0]; for (const v of L) if (Object.entries(v.flags).every(([k, x]) => f[k] === x)) b = v; return b.eras[this.world.era]; }
-    land(at) { if (typeof at === 'string') { const n = at.match(/^\w+/)?.[0]; this.pos = this.moved?.[n] || n; } }
+    land(at) { if (typeof at === 'string') { const n = at.match(/^\w+/)?.[0]; this.pos = this.moved?.[n] || this.entryAt(n) || n; } }
     entryAt(id) { return (this.chapter.actors || []).find((e) => e.id === id && this.has(e.if))?.at; }
     /** 引擎的提示只亮一个（engine/near.js）：同在一点算人的，正好是目标才算热点的。热点和一个能搭话的人同在一点，提示就永远是那个人的 */
     shaded(x) { if (x.actor || x.gaze || x.touch || x.auto) return false; const h = (this.chapter.hotspots || []).find((h) => h.id === x.id && h.at === x.at && this.has(h.if)); if (!h || h.pri < 0 || (h.r || 2.6) > 2.9 || this.goalOf()?.at === h.at) return false; const w = this.world, seen = new Set(); for (const e of this.chapter.actors || []) { if (seen.has(e.id) || !this.has(e.if)) continue; seen.add(e.id); if (e.talk && (e.era == null || e.era === w.era) && !w.hidden.has(e.id) && (this.moved?.[e.id] || e.at) === h.at) return e.id; } return false; }
-    canReach(x) { if (this.shaded(x)) return false; const G = this.geo(), c = G?.comp[this.pos]; if (c === undefined) return true; const m = x.actor && this.stand?.[x.actor] === x.at && this.moved?.[x.actor]; if (m) return G.comp[m] === undefined || G.comp[m] === c; const N = G.near[x.id + '@' + x.at]; return !N?.length || N.includes(c); }
+    /** 人这会儿脚底下是哪一块。跟坐着的人说完话，站的是他旁边：他那个点位自己不在路上，就看够得着他的是哪一块 */
+    under() { const G = this.geo(), c = G?.comp[this.pos]; if (c !== undefined || !G) return c; const N = [...new Set(Object.entries(G.near).filter(([k]) => k.endsWith('@' + this.pos)).flatMap(([, v]) => v))]; return N.length === 1 ? N[0] : undefined; }
+    canReach(x) { if (this.shaded(x)) return false; const G = this.geo(), c = this.under(); if (c === undefined) return true; const m = x.actor && this.stand?.[x.actor] === x.at && this.moved?.[x.actor]; if (m) return G.comp[m] === undefined || G.comp[m] === c; const N = G.near[x.id + '@' + x.at]; return !N?.length || N.includes(c); }
     /** 长安的上手都在街上，人在地窖里够不着；只有滚进地窖的那只球反过来 */
-    below(t) { if (!/^ch[25]$/.test(t.ch) || t.id === 'c5_ballc') return false; const c = this.geo()?.comp, k = c?.[this.pos]; return k !== undefined && c.slab !== undefined && k !== c.slab; }
+    below(t) { if (!/^ch[25]$/.test(t.ch)) return false; const c = this.geo()?.comp, k = this.under(); return k !== undefined && c?.slab !== undefined && (t.id === 'c5_ballc' ? k === c.slab : k !== c.slab); }
     spots() { const f = this.state.flags, L = super.spots(); for (const t of TO) if (t.ch === this.state.chapter && !this.below(t) && (t.era == null || t.era === this.world.era) && this.has(t.if) && !(t.max && (+f['t_' + t.id] || 0) >= t.max) && (this.script || this.R() < .3)) L.push({ id: '手:' + t.id, at: 'touch', touch: t, node: t.node }); return L.filter((x) => this.canReach(x)); }
     hit(k) { super.hit(k); const c = S.COV.get(this.state.chapter + '|' + k); if (c) this.see(c.kind === 'node' ? `${c.ch}|node|${c.node}` : `${c.ch}|${c.kind}|${c.node}|${c.cond === 'true' ? 'else' : c.cond}${c.kind === 'choice' ? '|' + c.text : ''}`); }
     // —— 照清单：每一步都要对得上 ——
@@ -58,8 +60,8 @@ export async function makeWalker(B0) {
     async peel() { const w = this.world, E = w.eras; w.era = E[(E.indexOf(w.era) + 1) % E.length]; this.ev.push('揭 ' + w.era); const n = this.chapter.onEra?.find?.((x) => (x.era == null || x.era === w.era) && this.has(x.if)); if (n) await this.runner.run(n.node); }
     /** 站在画里时看得见的：人物、道具、热点的条件成立过没有 */
     standing() { for (const [k, c] of this.o.watch?.get(this.state.chapter) || []) if (!this.seen.has(k) && (c.era == null || c.era === this.world.era) && this.has(c.cond)) this.see(k); }
-    /** 外传：引擎的 explore() 另开一份状态，只带着意象、史料和 x_ 开头的旗标进去 */
-    enterSide(id, base, newState) { const u = [...new Set([...base.images, ...this.meta.images || []])]; this.state = { ...newState(), _x: true, player: { ...base.player }, images: u, codex: [...base.codex || []], poems: [...base.poems || []], memos: [...base.memos || []].filter((k) => !k.startsWith(id + '_')), roads: [...base.roads || []].filter((k) => !k.startsWith(id + '_')), _again: !!base.flags[id + '_done'], flags: Object.fromEntries(Object.entries(base.flags).filter(([k]) => k.startsWith('x_'))) }; this.at = id; }
+    /** 外传：引擎的 explore() 另开一份状态，只带着意象、史料、x_ 开头的旗标和它自己点名要读的（reads）进去 */
+    enterSide(id, base, newState) { const u = [...new Set([...base.images, ...this.meta.images || []])]; this.state = { ...newState(), _x: true, player: { ...base.player }, images: u, codex: [...base.codex || []], poems: [...base.poems || []], memos: [...base.memos || []].filter((k) => !k.startsWith(id + '_')), roads: [...base.roads || []].filter((k) => !k.startsWith(id + '_')), _again: !!base.flags[id + '_done'], flags: { ...Object.fromEntries((B.encounters.find((e) => 'x_' + e.id === id)?.def?.reads || []).filter((k) => base.flags[k] != null).map((k) => [k, base.flags[k]])), /* 外传点了名要读的主线旗标 */ ...Object.fromEntries(Object.entries(base.flags).filter(([k]) => k.startsWith('x_'))) } }; this.at = id; }
     async begin(id) { this.moved = {}; this.pos = B.chapters.find((c) => c.id === id)?.spawn || 'start'; this.state.log.push({ t: 'chapter', id }); this.meta.chs = [...new Set([...(this.meta.chs || []), id])]; }
     /** 随机走一章，记下清单 */
     async free(id) { await this.begin(id); this.ev = []; const n0 = this.state.env; const ch = B.chapters.find((c) => c.id === id); this.state.env = { ...n0, fills: { ...ch.fills } }; let r; try { r = await this.chapterRun(id, this.o.max || 260); } catch (e) { return { stuck: 3, err: e.message }; } this.standing(); return { ...r, script: this.ev }; }
