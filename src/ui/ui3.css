@@ -77,3 +77,6 @@
 
 /* 竖屏标题：菜单压在浅色江面上，用墨字，底下垫一层纸 */
 @media (max-aspect-ratio:3/4){.title::after{content:'';position:absolute;left:0;right:0;bottom:0;height:46vh;background:linear-gradient(transparent,rgba(240,232,212,.9) 34%,rgba(240,232,212,.96));pointer-events:none}.title .t-menu{z-index:1;color:var(--ink)}.title .tm small{color:var(--ink2)}.title .t-foot{z-index:1;color:var(--ink2);text-shadow:none;opacity:.9}.v2 .mist{height:max(34vh,calc(var(--th,0px) + 28vh))}}
+
+/* 局内墨条：外传里右上角多一个“归卷”，窄了会压上去，就挪到按钮下头一行 */
+@media (max-width:1180px) and (min-aspect-ratio:3/4){.exploring .meter{top:calc(66px + var(--sat))}}

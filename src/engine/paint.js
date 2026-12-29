@@ -48,8 +48,10 @@ export function ptex(id) { if (!TX[id]) { const g = new THREE.DataTexture(new Ui
 const TEXSET = { cliff: ['earth', 'grass', 'cliff', 9, .85], ground: ['earth', 'grass', 'cliff', 3.4, .8], rock: ['rock', 'rock', 'rock', 2.4, .9], made: ['wood', 'rock', 'thatch', 1.7, .75, 1, 'brick'] };   // made：人做的东西，褐的当木、灰的当石、黄的当草，跟着物件自己的坐标走（船动画不动）
 const TEXFRAG = `
         #ifdef USE_PT
-        {vec2 su=an.x>an.z?vWP.zy:vWP.xy;float ty=smoothstep(.5,.78,an.y+(nA.g-.5)*.3),gr=smoothstep(.0,.07,pBase.g-pBase.r+.02+(nB.r-.5)*.05);vec2 r2=mat2(.8,.6,-.6,.8)*vWP.xz;
-        float fs=min(uPS,3.4);vec3 fl=mix(texture2D(uPA,vWP.xz/fs).rgb*.62+texture2D(uPA,r2/fs*.37).rgb*.38,mix(vec3(.5),texture2D(uPB,vWP.xz/fs*2.9).rgb*.5+texture2D(uPB,r2/fs*1.9+.3).rgb*.5,.62),gr),st=texture2D(uPC,su/uPS).rgb*.5+texture2D(uPC,su/uPS*.31+.4).rgb*.5;
+        {float ty=smoothstep(.5,.78,an.y+(nA.g-.5)*.3),gr=smoothstep(.0,.07,pBase.g-pBase.r+.02+(nB.r-.5)*.05);vec2 r2=mat2(.8,.6,-.6,.8)*vWP.xz;
+        float fs=min(uPS,3.4);vec3 fl=mix(texture2D(uPA,vWP.xz/fs).rgb*.62+texture2D(uPA,r2/fs*.37).rgb*.38,mix(vec3(.5),texture2D(uPB,vWP.xz/fs*2.9).rgb*.5+texture2D(uPB,r2/fs*1.9+.3).rgb*.5,.62),gr);float nr=.85*(1.-smoothstep(5.,16.,distance(cameraPosition,vWP))),sw=smoothstep(-.16,.16,an.x-an.z);
+        #define PT_SIDE(u) (texture2D(uPC,(u)/uPS).rgb*.5+mix(texture2D(uPC,(u)/uPS*.31+.4).rgb,texture2D(uPC,(u)/uPS*2.6+.17).rgb,nr)*.5)
+        vec3 st=mix(PT_SIDE(vWP.xy),PT_SIDE(vWP.zy),sw);
         vec3 tx=mix(st,fl,ty);tx=mix(tx,vec3(dot(tx,vec3(.3,.59,.11))),.85*smoothstep(.0,.035,pBase.b-pBase.r));c*=mix(vec3(1.),tx*2.,uPK);}   // 雪和冷灰的石头只留深浅，不带花色
         #endif
         #ifdef USE_PT2
