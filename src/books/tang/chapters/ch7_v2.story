@@ -1219,9 +1219,11 @@
 @set c7_boqin
 @cam stove mid
 : 一个二十出头的后生进来，一身的雪，怀里的药包是干的。
+@cam boqin_b near
 伯禽: 渡口雪大，没有船，绕了三十里。
 @if flag.verse_c6_mis
   伯禽: 等船的人在那儿唱，“{f:verse_c6_mis}”。唱得我脚都不冷了。
+  @cam libai near
   @if flag.verse_c6_off
     李白: 唱错了一个字。……贾淳，是不是？
     我: 是错了一个。
@@ -1230,6 +1232,7 @@
     李白: 听见没有？从江陵到这儿，它自己走来的。
   @end
 @end
+@cam libai~boqin_b mid
 李白: 大夫没加黄连吧？
 伯禽: 加了。我叫他加的。
 @cam boqin_b~me near

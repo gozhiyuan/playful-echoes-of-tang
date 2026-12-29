@@ -2134,7 +2134,7 @@
 @cam me near
 我: 他说，石门那天你没有回头，他知道的。
 我: 他说，你背挺得那么直，一看就是忍着。
-@cam libai~me near
+@cam libai mid
 @act libai sad 4 &
 : 李白的背慢慢弯下去一点。
 李白: ……他那个人。
@@ -2150,8 +2150,8 @@
   @act libai cough 1.6
   @hand me me/B 700
   @pass dp me libai model=draft
-  @hand libai libai/R L &
-  @cam libai hands
+  @hand libai libai+0,.66,.36 LR stay &
+  @cam libai mid
   : 那张纸在嵩山的草里滚过，叫我折了十四年。他凑近火，一个字一个字地看。
   @cam libai near
   李白: “痛饮狂歌空度日，飞扬跋扈[[为谁雄|d_feiyang]]。”
@@ -2172,9 +2172,13 @@
   李白: 明年吧。我那会儿是这么说的，明年又不是见不着。
 @end
 @pose libai sit
-@act me warm 3 &
-@cam me hands
+@goto me fire d=1.05 face=fire
+@pose player crouch
+@hand me me+0,.62,.46 LR stay 600 &
+@cam me mid
 > 我把手伸到火上去烤，好让它有点事做。
+@hand me none
+@pose player idle
 @cam libai~me near
 ? 他过得苦，可是每天都在写。
   @set c6_ku

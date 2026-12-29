@@ -183,6 +183,7 @@
 : 靠墙码着六口木箱，一口一张签。箱签上的字，横平竖直，全是简体。
 > 整个长安，从前只有我一个人这么写字。
 小满: 诗。酒肆墙上的，庙里的，人家搬家扔了的。李学士落在店里的，有大半箱。
+@cam xiaoman near
 小满: 起先抄来练字。后来灯卖不动了，就光抄。
 @if flag.my_verse && flag.c2_duel
   小满: 这句也是墙上的，“{verse}”。落款就两个字，“小友”。
@@ -1235,14 +1236,16 @@
 ## ch5_sq
 @set c5_sq
 @goto me wall_me+0,0,.7
+@pose player sit
 @cam wall_me near
 @hand me me/B 700
 @prop sq at me/R model=letter
-@act me give 1.6 at=dufu &
+@hand me me+0,.44,.36 LR stay &
 : 我把那张纸拿出来。折痕早就磨毛了。
 我: 托过三回人，没人肯带。都问杜二是谁。
 @hand dufu dufu+0,.34,.3 LR stay 900
 @pass sq me dufu
+@hand me none
 : 他先擦了手，才接过去。看得很慢。
 杜甫: “鲁酒不可醉”。
 杜甫|smile: 他也有喝不醉的时候。
@@ -1266,6 +1269,7 @@
 @memo dufu c5_sq
 @heart qing 1
 @bond dufu 4
+@pose player idle
 @cam free
 
 ## ch5_n_garden
@@ -1708,6 +1712,7 @@
   @hand xiaoman xiaoman+-.05,1.1,.4 stay 900 &
   @cam xiaoman near
   : 小满的手停在半空。
+  @cam dufu~ajiu near
   阿九: 鞋。
   @hand ajiu none
   @look dufu dufu+0,.05,.3

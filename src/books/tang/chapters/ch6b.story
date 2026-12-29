@@ -281,12 +281,13 @@
   @set w8_bowl du
   @goto me dufu d=.9
   @pass wb me dufu model=bowl
+  @goto me t_me face=dufu
+  @pose player sit
   @goto douzi dufu d=.8
+  @cam dufu~douzi near
   @pass wb dufu douzi
   @pass wb douzi dufu
   : 他推给豆子。豆子又推回来。碗转了一圈，还在他跟前。
-  @goto me t_me face=dufu
-  @pose player sit
   @cam dufu near
   杜甫: ……那我吃。
   @hand dufu dufu/H stay &
@@ -531,8 +532,10 @@
 ## w8_doze
 @cam mat mid
 豆子: 我不困。
+@emote douzi 闭眼
 @act douzi nod 1.8 &
 : 他的头已经点了三下了。
+@emote douzi 睁眼
 ? 给他讲个故事，哄他睡。（一个时辰）
   @hour 1
 ? 那你再坐会儿。
@@ -560,7 +563,7 @@
 我: 他说五岁半。
 @wait 1000
 杜甫: ……我那个小的，[[要是还在|w8_youzi]]，也这么重了。
-@hand dufu douzi+0,1.02,.2 L stay
+@hand dufu douzi+-.02,.8,.3 L stay
 : 他拿袖子替那孩子挡着灯。
 @hand dufu none
 @heart qing 1
@@ -1022,6 +1025,7 @@
 @codex w8_meng
 @hand dufu dufu+.2,.36,.45 L 1600 &
 : 帘子那头咳了一声。他把灯往那边挪了挪。
+@cam dufu near
 杜甫: 还有一首。
 : 他写得慢，写一句，听一听，像有人在边上说，他在记。
 杜甫: “千秋万岁名，寂寞身后事。”
