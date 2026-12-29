@@ -1543,7 +1543,7 @@
   李白: 你答是答了。我看你是哄我。
 @end
 @prop ph at me/R model=phone
-@cam me hands
+@cam me~libai near
 : 屏幕亮了。百分之一。
 李白: 这是什么宝贝？怎么一明一暗的。
 我: 快灭了。
