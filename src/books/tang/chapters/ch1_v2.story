@@ -974,7 +974,7 @@
   @if hour<1
     > 天黑了。空着就空着吧。
   @else
-    ? 把小松树种在这儿（一个时辰） {flag.c1_has_pine}
+    ? 把小松树种在这儿（一个时辰） {if flag.c1_has_pine}
       -> ch1_leave_pine
     ? 替他把那只漏底的鞋挂在这儿（一个时辰）
       -> ch1_leave_shoe
@@ -1379,7 +1379,7 @@
 @cam libai close
 李白|sad: 可要是写得特别好，还是没人看见呢？
 @wait 1000
-? 喂马的都会背。 {flag.c1_second}
+? 喂马的都会背。 {if flag.c1_second}
   @heart qing 1
   李白: 什么喂马的？
   我: ……我随便说说。
