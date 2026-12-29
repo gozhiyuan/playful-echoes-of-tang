@@ -64,9 +64,7 @@
 @cam yangbing wide
 : 一位穿官袍的先生在屋前扫雪。扫一道，退两步，端详，再扫一道。
 @goto me yangbing d=1.8
-@cg c7_bing push 5000
 : 他扫出来的是一个字。篆书，“冰”。
-@cg none
 @act liyangbing scold 1.4 at=me &
 @cam liyangbing mid
 李阳冰: 别踩那一竖。

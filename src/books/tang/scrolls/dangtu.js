@@ -38,7 +38,7 @@ export default {
     { id: 'books', art: 'item/bookbox', at: 'desk', dx: 1.2, z: .1, h: .6, era: 762, if: 'flag.c7_xm' },
     { id: 'f1', art: 'baidi/f_reeds', x: 55.5, z: 2.6, dy: -1.2, h: 2.1, sway: 1, blur: 1.2 }, { id: 'f2', art: 'baidi/f_branch', x: 3.2, z: 2.4, y: 5.0, h: 2.8, sway: .4, blur: 1.2 }],
   items: { phone: { art: 'item/phone', h: .2 }, wjug: { art: 'item/wjug', h: .34 }, cup: { art: 'item/cup', h: .16 }, broom: { art: 'item/broom', h: 1.4 }, ricebowl: { art: 'dangtu/p_rice', h: .2 }, letter: { art: 'item/letter', h: .3 }, draft: { art: 'item/draft', h: .34 }, bottle26: { art: 'dangtu/p_bottle', h: .3 }, inkstone: { art: 'item/inkstone', h: .16 } },
-  cg: { c7_bing: { focus: [.5, .55] }, c7_xun: { focus: [.55, .5], how: 'push' }, c7_offer: { focus: [.4, .6] }, c7_light: { focus: [.5, .6], how: 'push' }, c7_river: { focus: [.55, .55], how: 'pull' }, c7_cup: { focus: [.5, .55] }, c7_table: { focus: [.5, .5], how: 'pull' } },
+  cg: { c7_xun: { focus: [.55, .5], how: 'push' }, c7_offer: { focus: [.4, .6] }, c7_light: { focus: [.5, .6], how: 'push' }, c7_river: { focus: [.55, .55], how: 'pull' }, c7_cup: { focus: [.5, .55] }, c7_table: { focus: [.5, .5], how: 'pull' } },
   // 声音：762 是雪、炉子和江；2026 是一公里外的公路。配乐 recall 一层按旧账给：你留过、说过的事越多，越听得见别人。玩法 moon：脚底下换年代，盏里那支调子不换
   sound({ w, x, k, panel: p, mode: M, quiet, st }) {
     const f = st.flags;
