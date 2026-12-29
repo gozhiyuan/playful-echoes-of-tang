@@ -8,7 +8,7 @@ import { PAGES as pages, codex as cp } from './pages.js'; import { tick } from '
 import props from './props.js'; import trials from './trials.js'; import places from './places.js';
 // 外传/扩展人物：encounters/<id>/index.js 放进去就会自动登记（见 docs/EXTEND.md）
 import hush from './hush.js'; import ask from './ask.js'; import films from './films/index.js';
-const dev = (id) => /v2=all/.test(globalThis.location?.search || '') || !!globalThis.location?.search.includes('v2=' + id); // 开发时 ?v2=all 全开，?v2=ch3 只开一章
+const dev = (id) => import.meta.env.DEV && (/v2=all/.test(globalThis.location?.search || '') || !!globalThis.location?.search.includes('v2=' + id)); // 开发时 ?v2=all 全开，?v2=ch3 只开一章
 // V2 重做的章：chapters/<id>_v2.js（def.id 仍是 chN，剧本 <id>_v2.story），写了 ready:true 才顶替旧版
 const NEW = import.meta.glob('./chapters/*_v2.js', { eager: true }), up = (c) => { const n = NEW[`./chapters/${c.id}_v2.js`]?.default; return n?.ready || (n && (import.meta.env.DEV && dev(c.id) || import.meta.env.VITE_ALL_V2 === '1')) ? { file: c.id + '_v2', ...n } : c; };
 // 新添的章：chapters/chNb.js，插在 chN 后头；没写 ready:true 的只在开发时用 ?v2=chNb 打开
