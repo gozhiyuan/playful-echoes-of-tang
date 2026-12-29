@@ -14,8 +14,9 @@ export function drive(g, dt, inp) {
   } else { s.b = Math.max(0, s.b - dt * 2); s.w = 0; s.st = 0; }
   s.v = to(s.v, vt, dt * (vt < s.v ? F.brake : run ? F.runAccel : F.accel)); if (!go && s.v < .12) s.v = 0; const x0 = p.pos.x, z0 = p.pos.z;
   if (s.v > 0) w.tryMove(p.pos, Math.sin(s.h) * s.v * dt, Math.cos(s.h) * s.v * dt); // 顺墙滑由 tryMove 负责
-  if (go || s.v > 0) for (const o of w.actors.values()) if (o !== p && o !== g.cat && o.g.visible && !o.path && w.here(o)) { const ax = p.pos.x - o.pos.x, az = p.pos.z - o.pos.z, q = Math.hypot(ax, az); if (q < .75 && q > .01 && Math.abs(p.pos.y - o.pos.y) < 1.2) w.tryMove(p.pos, ax / q * (.75 - q), az / q * (.75 - q)); }
-  const got = Math.hypot(p.pos.x - x0, p.pos.z - z0) / dt; if (s.v > .4 && got < s.v * .3) { s.stuck += dt; s.v = Math.max(.4, got, s.v - dt * 20); } else s.stuck = 0; s.x = p.pos.x; s.z = p.pos.z;
+  const R = .75 - .42 * clamp(0, 1, ((s.jam || 0) - .2) / .5); // 平时隔着一步绕人；窄处让人堵住了，就侧身挤过去
+  if (go || s.v > 0) for (const o of w.actors.values()) if (o !== p && o !== g.cat && o.g.visible && !o.path && w.here(o)) { const ax = p.pos.x - o.pos.x, az = p.pos.z - o.pos.z, q = Math.hypot(ax, az); if (q < R && q > .01 && Math.abs(p.pos.y - o.pos.y) < 1.2) w.tryMove(p.pos, ax / q * (R - q), az / q * (R - q)); }
+  const got = Math.hypot(p.pos.x - x0, p.pos.z - z0) / dt; if (s.v > .4 && got < s.v * .3) { s.stuck += dt; s.v = Math.max(.4, got, s.v - dt * 20); } else s.stuck = 0; s.jam = clamp(0, 1, (s.jam || 0) + (go && got < vt * .4 ? dt : -dt * .7)); s.x = p.pos.x; s.z = p.pos.z;
   if (go || s.v > 0) s.yt = .4; if (s.yt > 0) { s.yt -= dt; const h = w.heightAt(p.pos.x, p.pos.z); p.pos.y += (h - p.pos.y) * (1 - Math.exp(-dt * (Math.abs(h - p.pos.y) > .5 ? 22 : 14))); }
   p.moving = s.v > .15; p.running = run; p.moveSp = Math.min(s.v, got); if (go || s.v > 0) p.yaw = p.targetYaw = s.h;
   if (p.moving && s.stuck < .18) { p.wasM = true; p.play(run ? 'run' : 'walk'); if ((g.saveT = (g.saveT || 0) + dt) > 25) { g.saveT = 0; g.save(); } } else if (p.wasM) { p.wasM = false; p.play(p.basePose); }
