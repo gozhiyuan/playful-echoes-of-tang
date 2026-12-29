@@ -19,8 +19,9 @@ def run(x):
     s,k,(i,how,dst,*r)=x;d=f'{A}/{dst}'
     c=['sheet',s,d,*r] if how in('sheet','things') else ['sheet',s,d,*r,'--mode','face','--h','720'] if how=='face' else [how,s,d+('.webp' if how in('cut','key') else ''),*r]
     for n in range(4):  # 抠像一次要六个多 GB：先等够内存；被系统停了（-9）就再来
-        if how in('sheet','things','face','cut'):room()
-        p=subprocess.run([sys.executable,'-W','ignore',H+'/post.py',*c],capture_output=True,text=True,env={**os.environ,'T':'4'})
+        cut=how in('sheet','things','face','cut');lite=how=="things" or n>1  # 底是平涂的：东西和大像走不用模型的那条；全身的手脚细，还是用模型，停过两次才换
+        if cut and not lite:room()
+        p=subprocess.run([sys.executable,'-W','ignore',H+'/post.py',*c],capture_output=True,text=True,env={**os.environ,'T':'4',**({'MATTE':'plain'} if lite else {})})
         if p.returncode!=-9:break
     ok=p.returncode==0;p.stderr=p.stderr or f"（没有报错文字，退出码 {p.returncode}；-9 多半是内存不够被系统停了）"
     if ok:done[k]=os.path.getmtime(s)

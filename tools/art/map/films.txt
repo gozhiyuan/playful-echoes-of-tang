@@ -1,0 +1,7 @@
+c4_terrace cg cg/c4_terrace
+c7_errand cg cg/c7_errand
+c7_shoulder cg cg/c7_shoulder
+c7_window cg cg/c7_window
+c0_hand cg cg/c0_hand
+c1_wait cg cg/c1_wait
+c8_xiaozhou cg cg/c8_xiaozhou

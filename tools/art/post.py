@@ -39,7 +39,27 @@ def upscale(rgb):
                 o=_s['sr'](x[:,:,a:b,c:e]).float()[0].permute(1,2,0).clamp(0,1).numpy()
                 yy,zz=min(H,y+S),min(W,z+S);out[y*4:yy*4,z*4:zz*4]=(o[(y-a)*4:(yy-a)*4,(z-c)*4:(zz-c)*4]*255+.5).astype('uint8')
     return out
+def plain(rgb):
+    """底是平涂的灰，用不着模型：估出底色（允许缓缓变化），从四边往里漫，碰到墨线停；里面圈住的底色洞也去掉"""
+    h,w=rgb.shape[:2];lab=cv2.cvtColor(rgb,cv2.COLOR_RGB2LAB).astype('float32');yy,xx=np.mgrid[:h,:w].astype('float32');yy=yy/h-.5;xx=xx/w-.5
+    X=np.stack([np.ones_like(xx),xx,yy,xx*xx,yy*yy,xx*yy],-1);b=max(6,h//40);m=np.zeros((h,w),bool);m[:b]=1;m[:h*2//3,:b]=1;m[:h*2//3,-b:]=1
+    for _ in range(4):
+        c,*_r=np.linalg.lstsq(X[m],lab[m],rcond=None);d=np.linalg.norm((lab-X@c)*np.array([.8,1.6,1.6],'float32'),axis=2);m=cv2.erode((cv2.GaussianBlur(d,(0,0),2)<5).astype('uint8'),np.ones((9,9),'uint8'))>0
+        if m.mean()<.05:raise SystemExit('底不是平的，抠不了')
+    s=cv2.GaussianBlur(d,(0,0),.7);n,L,st,_=cv2.connectedComponentsWithStats((s<8).astype('uint8'),connectivity=4);e=set(np.unique(np.concatenate([L[0],L[:,0],L[:,-1]])))
+    q=cv2.GaussianBlur(d,(0,0),3);keep=[i for i in range(1,n) if i in e or (st[i,4]>h*w*4e-4 and np.median(q[L==i])<3.2)]
+    g=np.isin(L,keep)
+    for _ in range(3):  # 飘着的细发丝圈住的小块底色：挨着外面、颜色就是底，也去掉
+        near=cv2.dilate(g.astype('uint8'),np.ones((9,9),'uint8'))>0;add=[i for i in set(np.unique(L[near&~g]))-{0} if st[i,4]>12 and st[i,4]<h*w*.01 and np.median(d[L==i])<4.5 and ((L==i)&near).mean()*h*w>.1*st[i,4]**.5]
+        if not add:break
+        g|=np.isin(L,add)
+    fg=(~g).astype('uint8');n,L,st,_=cv2.connectedComponentsWithStats(fg);fg=np.isin(L,[i for i in range(1,n) if st[i,4]>h*w*3e-4]).astype('uint8')
+    fg=cv2.morphologyEx(fg,cv2.MORPH_OPEN,np.ones((5,5) if 'face' in sys.argv else (3,3),'uint8'))
+    if 'face' in sys.argv:  # 大像下摆的水彩晕开跟底色一样：身子那几列一直补到底
+        t=int(h*.8);fg[t:]=np.maximum(fg[t:],fg[t-6:t].max(0)[None])
+    return (cv2.GaussianBlur(cv2.erode(fg,cv2.getStructuringElement(cv2.MORPH_CROSS,(3,3))).astype('float32'),(0,0),.8)).clip(0,1)
 def matte(rgb):
+    if os.environ.get('MATTE')=='plain':return plain(rgb)
     n='BiRefNet-general-epoch_244';sz=1024;s=sess(n);h,w=rgb.shape[:2]
     x=cv2.resize(rgb,(sz,sz),interpolation=cv2.INTER_AREA).astype('float32')/255;x=(x-[.485,.456,.406])/[.229,.224,.225]
     o=s.run(None,{s.get_inputs()[0].name:x.transpose(2,0,1)[None].astype('float32')})[0][0,0];o=1/(1+np.exp(-o))
