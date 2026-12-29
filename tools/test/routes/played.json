@@ -146,12 +146,12 @@
 "guren2.ch7":{"ok":true,"commit":"36eafd8","walk":"f1ef2eff3a","content":"2d14cc289f","secs":179},
 "外3.x_baixue":{"ok":true,"commit":"36eafd8","walk":"5cf4796a08","content":"0d4a46d43d","secs":168},
 "外4.x_baixue":{"ok":false,"commit":"36eafd8","walk":"46a7b4c5cc","content":"0d4a46d43d","secs":128,"err":"走不到 feast，还差 8.5 米，人在 -2.3,6.0，它在 -5.6,13.8，提示“null”要的“进帐”"},
-"外1.x_fengqiao":{"ok":false,"commit":"36eafd8","walk":"a2c5448782","content":"15a8269e22","secs":85,"err":"走不到 boy，还差 68.6 米，人在 2.2,5.6，它在 1.7,-63.0，提示“打鼾的客人”要的“小和尚”"},
+"外1.x_fengqiao":{"ok":true,"commit":"4891fac","walk":"21bde43f3f","content":"ddee90f376","secs":305},
 "外2.x_fengqiao":{"ok":false,"commit":"36eafd8","walk":"95f1eb1ce2","content":"15a8269e22","secs":76,"err":"走不到 boy，还差 67.2 米，人在 2.2,4.2，它在 1.7,-63.0，提示“打鼾的客人”要的“小和尚”"},
 "岔2.ch7":{"ok":true,"commit":"36eafd8","walk":"cf16dc8ee7","content":"2d14cc289f","secs":169},
 "岔2.ch8":{"ok":true,"commit":"36eafd8","walk":"307ec42de8","content":"1df720ab13","secs":25},
 "外3.x_fengqiao":{"ok":false,"commit":"36eafd8","walk":"1d8b38d91a","content":"15a8269e22","secs":83,"err":"走不到 boy，还差 67.8 米，人在 2.2,4.8，它在 1.7,-63.0，提示“打鼾的客人”要的“小和尚”"},
-"外1.x_pipa":{"ok":false,"commit":"36eafd8","walk":"ec9cd511c4","content":"a56576955a","secs":8,"err":"page.evaluate: TypeError: Cannot read properties of undefined (reading 'def')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:507)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at Util"},
+"外1.x_pipa":{"ok":true,"commit":"4891fac","walk":"78c73f0989","content":"4f3a5a9e91","secs":253},
 "外2.x_pipa":{"ok":false,"commit":"36eafd8","walk":"3e2aa95fe6","content":"a56576955a","secs":7,"err":"page.evaluate: TypeError: Cannot read properties of undefined (reading 'def')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:507)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at Util"},
 "岔3.ch5":{"ok":true,"commit":"36eafd8","walk":"37badf8553","content":"cd69dece1c","secs":190},
 "guren2.ch8":{"ok":true,"commit":"36eafd8","walk":"5a4bb130c4","content":"1df720ab13","secs":37},
@@ -178,7 +178,8 @@
 "岔35.ch3":{"ok":true,"commit":"8e19a56","walk":"9431113814","content":"d253414e57","secs":151},
 "岔29.ch4b":{"ok":true,"commit":"8e19a56","walk":"c94d296bed","content":"8cdc19e144","secs":80,"drift":1},
 "岔37.ch4b":{"ok":true,"commit":"2b97403","walk":"decd1bdeb6","content":"0a921e07ef","secs":98},
-"guren.ch5":{"ok":true,"commit":"7963ba5","walk":"caebfb5c9b","content":"3d091c584c","secs":610}
+"guren.ch5":{"ok":true,"commit":"7963ba5","walk":"caebfb5c9b","content":"3d091c584c","secs":610},
+"外1.x_xuetao":{"ok":true,"commit":"4891fac","walk":"d107e58ba7","content":"6b92ca8847","secs":194}
 },"entries":{
 "路:c0_sign":{"seg":"guren.ch0","commit":"f4576d2","n":[0]},
 "路:c1_cup":{"seg":"gongyue.ch1","commit":"c723e08","n":[0]},
@@ -535,7 +536,20 @@
 "上手:c6_well9":{"seg":"岔22.ch6","commit":"8e19a56","n":[0]},
 "上手:c6_climb":{"seg":"岔22.ch6","commit":"8e19a56","n":[0]},
 "上手:c6_leaf9":{"seg":"岔22.ch6","commit":"8e19a56","n":[0]},
-"上手:c7_ice7":{"seg":"岔34.ch7","commit":"8e19a56","n":[0]}
+"上手:c7_ice7":{"seg":"岔34.ch7","commit":"8e19a56","n":[0]},
+"路:x_xuetao_cang":{"seg":"外1.x_xuetao","commit":"4891fac","n":[0]},
+"路:x_xuetao_yuan":{"seg":"外1.x_xuetao","commit":"4891fac","n":[0]},
+"路:x_xuetao_bushuo":{"seg":"外1.x_xuetao","commit":"4891fac","n":[0]},
+"路:x_xuetao_kan":{"seg":"外1.x_xuetao","commit":"4891fac","n":[0]},
+"路:x_xuetao_deng":{"seg":"外1.x_xuetao","commit":"4891fac","n":[0]},
+"诗:x_choubianlou":{"seg":"外1.x_xuetao","commit":"4891fac","n":[0]},
+"路:x_fengqiao_109":{"seg":"外1.x_fengqiao","commit":"4891fac","n":[0]},
+"路:x_fengqiao_snore":{"seg":"外1.x_fengqiao","commit":"4891fac","n":[0]},
+"路:x_fengqiao_master":{"seg":"外1.x_fengqiao","commit":"4891fac","n":[0]},
+"诗:x_fengqiao":{"seg":"外1.x_fengqiao","commit":"4891fac","n":[0]},
+"路:x_pipa_told":{"seg":"外1.x_pipa","commit":"4891fac","n":[0]},
+"路:x_pipa_guest":{"seg":"外1.x_pipa","commit":"4891fac","n":[0]},
+"诗:x_pipa":{"seg":"外1.x_pipa","commit":"4891fac","n":[0]}
 },"books":{
 "mengxing2.ch8":{"end":"end_mengxing","want":"end_mengxing","commit":"705f914","paras":121,"beats":65,"drift":3,"bad":[]},
 "guren2.ch8":{"end":"end_guren","want":"end_guren","commit":"36eafd8","paras":123,"beats":70,"drift":3,"bad":[]}
