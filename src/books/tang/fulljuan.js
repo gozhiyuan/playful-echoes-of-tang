@@ -5,21 +5,22 @@ import { grab } from '../../engine/asset.js';
 
 const H = 620, W = 734, STEP = 600, RIM = 46, HEAD = 250, TAIL = 330, SILK = '#d8c39a';
 /** 每幅：什么时候有、用哪张、人站在哪儿（占幅宽/幅高的比例：脚底中点 x,y，身高 h，姿势，flip 朝另一边） */
+const WANG = { wang_wall: { x: .7, y: .84, h: .2, p: 'stand' }, wang_table: { x: .665, y: .75, h: .27, p: 'sit' }, wang_bamboo: { x: .2, y: .95, h: .42, p: 'back' } }; // 石桌那幅，人坐的正是他让出来的那张席
 export const SEG = [
-  { id: 'fall', me: { x: .2, y: .9, h: .4, p: 'stand' } },
-  { id: 'lamp', me: { x: .76, y: .93, h: .42, p: 'look' } },
-  { id: 'wang', art: (f) => f.silence === 'mediated' ? 'wang_wall' : f.ww_friend === 'friend' ? 'wang_table' : 'wang_bamboo', me: { x: .2, y: .93, h: .42, p: 'back' } },
-  { id: 'river', me: { x: .84, y: .95, h: .42, p: 'sit' } },
-  { id: 'cellar', art: (f) => f.burned ? 'cellar_fire' : 'cellar_box', me: { x: .2, y: .93, h: .42, p: 'sit' } },
-  { id: 'boat', me: { x: .7, y: .7, h: .3, p: 'sit' } },
-  { id: 'tree', if: (f) => f.leave_tree === 'tree', me: { x: .3, y: .92, h: .36, p: 'look' } },
-  { id: 'door', if: (f) => !!f.w8_in, me: { x: .8, y: .93, h: .42, p: 'back' } },
+  { id: 'fall', me: { x: .27, y: .9, h: .29, p: 'back' } },
+  { id: 'lamp', me: { x: .62, y: .94, h: .38, p: 'look' } },
+  { id: 'wang', art: (f) => f.silence === 'mediated' ? 'wang_wall' : f.ww_friend === 'friend' ? 'wang_table' : 'wang_bamboo', me: (a) => WANG[a] },
+  { id: 'river', me: { x: .52, y: .98, h: .29, p: 'sit' } },
+  { id: 'cellar', art: (f) => f.burned ? 'cellar_fire' : 'cellar_box', me: { x: .6, y: .9, h: .29, p: 'sit' } },
+  { id: 'boat', me: { x: .5, y: .565, h: .19, p: 'sit' } },
+  { id: 'tree', if: (f) => f.leave_tree === 'tree', me: { x: .62, y: .88, h: .36, p: 'look' } },
+  { id: 'door', if: (f) => !!f.w8_in, me: { x: .76, y: .92, h: .42, p: 'stand' } },
   { id: 'rock', art: (f) => f.leave_cup7 === 'take' ? 'rock_ring' : 'rock_cup', me: { x: .3, y: .92, h: .4, p: 'back' } },
   { id: 'table', if: (f) => !!f.gongyue },
   { id: 'stay', if: (f) => f.final === 'stay' }, // 开春的泥路，两个人抬一口书箱：人已经在画里了，男女各拍一张
 ];
 /** 这一局有哪几幅，从右到左 */
-export const segs = (f = {}) => SEG.filter((s) => !s.if || s.if(f)).map((s) => ({ id: s.id, art: s.art ? s.art(f) : s.id, me: s.me }));
+export const segs = (f = {}) => SEG.filter((s) => !s.if || s.if(f)).map((s) => { const art = s.art ? s.art(f) : s.id; return { id: s.id, art, me: typeof s.me === 'function' ? s.me(art) : s.me }; });
 
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
 const rng = (a) => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -32,7 +33,7 @@ const pic = (id) => grab(`art/juan/${id}.webp`).then((r) => r.headers.get('conte
 /** 云雾边：左右各化开一段，上下也透一点绢底，边沿是横着走的云，不是直线 */
 function fog(i, first, last) {
   const w = 184, h = 156, c = mk(w, h), g = c.getContext('2d'), d = g.createImageData(w, h);
-  for (let y = 0, k = 3; y < h; y++) for (let x = 0; x < w; x++, k += 4) { const u = x / w, v = y / h, n = fb(x / 34 + i * 7, y / 9 + i * 3), a = ss(0, .2, u - (n - .5) * .3 + .015), b = ss(0, .2, 1 - u - (n - .5) * .3 + .015), t = ss(0, .1, v - (n - .5) * .1 + .02), m = ss(0, .07, 1 - v - (n - .5) * .09 + .02); d.data[k] = 255 * a * b * t * m; }
+  for (let y = 0, k = 3; y < h; y++) for (let x = 0; x < w; x++, k += 4) { const u = x / w, v = y / h, n = fb(x / 34 + i * 7, y / 9 + i * 3), a = ss(0, .15, u - (n - .5) * .24 + .012), b = ss(0, .15, 1 - u - (n - .5) * .24 + .012), t = ss(0, .1, v - (n - .5) * .1 + .02), m = ss(0, .07, 1 - v - (n - .5) * .09 + .02); d.data[k] = 255 * a * b * t * m; }
   g.putImageData(d, 0, 0); return c;
 }
 /** 绢：一根一根的经纬、旧色、折过的竖痕 */
@@ -41,6 +42,12 @@ function silk(w, h, r) {
   const c = mk(w, h), x = c.getContext('2d'); x.fillStyle = SILK; x.fillRect(0, 0, w, h); x.fillStyle = x.createPattern(s, 'repeat'); x.fillRect(0, 0, w, h);
   const q = mk(w / 16, h / 16), y = q.getContext('2d'), e = y.createImageData(q.width, q.height); for (let j = 0, i = 0; j < q.height; j++) for (let k = 0; k < q.width; k++, i += 4) { const n = fb(k / 11, j / 7); e.data[i] = 92; e.data[i + 1] = 62; e.data[i + 2] = 28; e.data[i + 3] = 74 * ss(.45, .85, n) + 26 * (1 - ss(0, 9, Math.min(j, q.height - j))); } y.putImageData(e, 0, 0); x.imageSmoothingQuality = 'high'; x.drawImage(q, 0, 0, w, h);
   for (let i = 0; i < w / 150; i++) { const k = r() * w; x.fillStyle = `rgba(80,52,24,${.05 + r() * .09})`; x.fillRect(k, 0, 1 + r() * 1.6, h); x.fillStyle = 'rgba(255,244,214,.12)'; x.fillRect(k + 2, 0, 1.2, h); } return c;
+}
+/** 颜料旧了：夜里那几幅提亮，颜色退掉三成，黑的地方透出底子来 */
+function aged(g, w, h) {
+  const d = g.getImageData(0, 0, w, h), p = d.data; let m = 0, n = 0; for (let i = 0; i < p.length; i += 404) { m += p[i] * .3 + p[i + 1] * .59 + p[i + 2] * .11; n++; } m = Math.min(.98, Math.max(.06, m / n / 255));
+  const e = Math.min(1.05, Math.max(.46, Math.log(.6) / Math.log(m))), T = new Uint8ClampedArray(256); for (let i = 0; i < 256; i++) T[i] = 255 * (1 - (1 - (i / 255) ** e) * .88);
+  for (let i = 0; i < p.length; i += 4) { const r = T[p[i]], q = T[p[i + 1]], b = T[p[i + 2]], l = r * .3 + q * .59 + b * .11; p[i] = l + (r - l) * .74 + 3; p[i + 1] = l + (q - l) * .74; p[i + 2] = l + (b - l) * .7 - 2; } g.putImageData(d, 0, 0);
 }
 /** 人形：tone 'void' 只要形状（白，绢底就从这儿露出来） */
 function shape(im, w, h, col) { const c = mk(w, h), g = c.getContext('2d'); g.drawImage(im, 0, 0, w, h); g.globalCompositeOperation = 'source-in'; g.fillStyle = col; g.fillRect(0, 0, w, h); return c; }
@@ -54,7 +61,7 @@ export async function composeFull({ flags = {}, body = 'f', fill = false, max = 
   const me = Object.fromEntries(poses.map((p, i) => [p, mes[i]])), n = list.length, w = TAIL + STEP * (n - 1) + W + HEAD, h = H + RIM * 2, r = rng(37), k = Math.min(1, max / w), c = mk(w * k, h * k), x = c.getContext('2d'); x.scale(k, k); x.imageSmoothingQuality = 'high'; x.drawImage(silk(w, H, r), 0, RIM);
   const stops = {};
   list.forEach((s, i) => {
-    const X = w - HEAD - W - i * STEP, im = ims[i]; stops[s.id] = { x: (X + W / 2) / w, y: .5 }; if (!im) return; const t = mk(W, H), g = t.getContext('2d'); g.imageSmoothingQuality = 'high'; { const z = Math.max(W / im.naturalWidth, H / im.naturalHeight); g.drawImage(im, (W - im.naturalWidth * z) / 2, (H - im.naturalHeight * z) / 2, im.naturalWidth * z, im.naturalHeight * z); }
+    const X = w - HEAD - W - i * STEP, im = ims[i]; stops[s.id] = { x: (X + W / 2) / w, y: .5 }; if (!im) return; const t = mk(W, H), g = t.getContext('2d'); g.imageSmoothingQuality = 'high'; { const z = Math.max(W / im.naturalWidth, H / im.naturalHeight); g.drawImage(im, (W - im.naturalWidth * z) / 2, (H - im.naturalHeight * z) / 2, im.naturalWidth * z, im.naturalHeight * z); aged(g, W, H); }
     const p = s.me, a = p && me[p.p]; if (a) { const mh = p.h * H, mw = mh * a.naturalWidth / a.naturalHeight, px = p.x * W - mw / 2, py = p.y * H - mh, put = (q, dx = 0, dy = 0) => { g.save(); if (p.flip) { g.translate(px * 2 + mw, 0); g.scale(-1, 1); } g.drawImage(q, px + dx, py + dy, mw, mh); g.restore(); }; stops[s.id].mx = (X + p.x * W) / w; stops[s.id].my = (RIM + p.y * H - mh * .55) / h;
       const v = shape(a, mw, mh, '#fff'); if (!fill) { const e = shape(a, mw, mh, 'rgba(96,66,38,.5)'); for (const [dx, dy] of [[1.2, 0], [-1.2, 0], [0, 1.2], [0, -1.2]]) put(e, dx, dy); /* 一圈水痕，像颜料到这儿停住 */ put(v); put(v); } else { put(v); put(a); } }
     g.globalCompositeOperation = 'destination-in'; g.drawImage(fog(i, i === 0, i === n - 1), 0, 0, W, H); x.globalCompositeOperation = 'multiply'; x.drawImage(t, X, RIM); x.globalCompositeOperation = 'source-over'; t.width = 0;

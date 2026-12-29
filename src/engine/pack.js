@@ -3,6 +3,7 @@
 const RULES = [
   [/^art\/char\/(\w+)\//, 'char_$1'],            // 一个人的全部姿势
   [/^art\/cg\/([a-z]+\d*)_/, 'cg_$1'],          // 一章的特写
+  [/^art\/juan\/([a-z])/, 'juan_$1'],            // 尾声长卷的画料：按头一个字母分几包
   [/^art\/face\/([a-z_]+?)_?\d*(?:_[a-z]+)?\.webp$/, 'face_$1'],
   [/^portraits\/([a-z_]+?)_[a-z]+\.webp$/, 'por_$1'],
   [/^art\/(\w+)\/p_\w+\.webp$/, 'props_$1'],     // 一卷的物件

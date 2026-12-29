@@ -286,7 +286,7 @@
 ## ch6_edge
 @goto me post
 @hand me post_w r=.17
-@cam me hands
+@cam post_w hands
 : 我扶了一把码头的木桩。指甲底下，有什么翘起来一线。
 @if flag.told_yong
   > 又起翘了。庐山那回是石头，这回是木桩。
