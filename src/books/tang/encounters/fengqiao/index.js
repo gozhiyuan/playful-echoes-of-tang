@@ -17,8 +17,8 @@ export default {
       sound: ({ g, w }) => { const f = g.state.flags, s = w.era === 1083, q = f.fq_quiet && !f.fq_boat && !s; return { amb: s ? { boat: .45, night: .3, watch: .2 } : f.fq_home ? { boat: .5, river_near: .15 } : f.fq_land ? { night: .3, cricket: .2 } : { boat: q ? .16 : .42, night: q ? .1 : .28, cricket: q ? 0 : .2 }, mus: f.fq_poemed && !s ? ['kongshan', { base: .4 }] : f.fq_bet && s ? ['kongshan', { base: .35, gone: .3 }] : null }; },
     },
     actors: [
-      { id: 'zhang', name: '张继', model: M.zhang, at: 'zhang', pose: 'sleep', era: 756, if: 'flag.fq_home && flag.fq_n==108', talk: 'fq_zhang', wander: 0 },
-      { id: 'zhang', name: '张继', model: M.zhang, at: 'zhang', pose: 'sit', era: 756, talk: 'fq_zhang', wander: 0 },
+      { id: 'zhang', name: '张继', model: M.zhang, face: 'zhangji', at: 'zhang', pose: 'sleep', era: 756, if: 'flag.fq_home && flag.fq_n==108', talk: 'fq_zhang', wander: 0 },
+      { id: 'zhang', name: '张继', model: M.zhang, face: 'zhangji', at: 'zhang', pose: 'sit', era: 756, talk: 'fq_zhang', wander: 0 },
       { id: 'boatman', name: '船家', model: M.boatman, at: 'boatman', pose: 'idle', era: 756, if: 'flag.fq_home', wander: 0 },
       { id: 'boatman', name: '船家', model: M.boatman, at: 'boatman', pose: 'sleep', era: 756, wander: 0 },
       { id: 'snore', name: '打鼾的客人', model: M.snore, at: 'snore', pose: 'sit', era: 756, if: 'flag.fq_home', wander: 0 },
@@ -26,9 +26,9 @@ export default {
       { id: 'niang', name: '邻船的娘子', model: M.niang, at: 'niang', pose: 'sit', era: 756, wander: 0 },
       { id: 'granny', name: '渔婆', model: M.granny, at: 'fish', pose: 'sit', era: 756, wander: 0 },
       { id: 'soldier', name: '守桥的兵', model: M.soldier, at: 'soldier', pose: 'idle', era: 756, wander: 0 },
-      { id: 'boy', name: '小和尚', model: M.boy, at: 'boy', pose: 'sleep', era: 756, if: 'flag.fq_rang', wander: 0 },
-      { id: 'boy', name: '小和尚', model: M.boy, at: 'boy', pose: 'sleep', era: 756, talk: 'fq_boy1', wander: 0 },
-      { id: 'master', name: '老和尚', model: M.monk, at: 'pillar', pose: 'idle', era: 756, if: 'flag.fq_rang', wander: 0 },
+      { id: 'boy', name: '小和尚', model: M.boy, face: 'fq_boy', at: 'boy', pose: 'sleep', era: 756, if: 'flag.fq_rang', wander: 0 },
+      { id: 'boy', name: '小和尚', model: M.boy, face: 'fq_boy', at: 'boy', pose: 'sleep', era: 756, talk: 'fq_boy1', wander: 0 },
+      { id: 'master', name: '老和尚', model: M.monk, face: 'fq_master', at: 'pillar', pose: 'idle', era: 756, if: 'flag.fq_rang', wander: 0 },
       { id: 'song1', name: '圆脸客人', model: M.song1, at: 'song_a', pose: 'sit', era: 1083, wander: 0 },
       { id: 'song2', name: '瘦客人', model: M.song2, at: 'song_b', pose: 'sit', era: 1083, wander: 0 },
       { id: 'song_monk', name: '寺僧', model: M.monk, at: 'song_monk', pose: 'idle', era: 1083, wander: 0 },
@@ -57,7 +57,7 @@ export default {
   },
   modes: { x_fq_pole: () => import('./pole.js'), x_fq_bell: () => import('./bell.js') },
   trials: { x_fq_pole: { title: '摸黑过河', place: 'suzhou', scene: 'x_fengqiao', variant: null, at: 'skiff', time: 'night', weather: 'none', desc: '月亮沉了。跟着钟声，把小划子撑到寺门口。', stars: ['到了', '没碰着几回苇子', '一回也没碰着'], unit: '回', low: true, unlock: 'flag.x_fengqiao_done' } },
-  cast: { zhang: { name: '张继', model: M.zhang, portrait: M.zhang, alive: '生卒年不详', side: 'fengqiao', bio: '字懿孙，襄州人。天宝年间中了进士，不久长安陷落，他往东南走。后来在洪州管过几年钱粮。留下来的诗不多，二十八个字让他出了名。那一夜他没有睡着。' } },
+  cast: { zhang: { name: '张继', model: M.zhang, portrait: 'zhangji', alive: '生卒年不详', side: 'fengqiao', bio: '字懿孙，襄州人。天宝年间中了进士，不久长安陷落，他往东南走。后来在洪州管过几年钱粮。留下来的诗不多，二十八个字让他出了名。那一夜他没有睡着。' } },
   memos: {
     x_fengqiao_foot: { who: 'zhang', short: '你踩过他的脚', line: '有人踩了我一脚，坐下来，陪我听了一夜。' },
     x_fengqiao_plank: { who: 'zhang', short: '你踩响了那块板', line: '我说别踩。他偏要踩。一船人翻了个身。' },
@@ -77,7 +77,7 @@ export default {
   },
   askpoem: {
     x_fengqiao: {
-      poet: 'zhang', face: M.zhang, open: '（他闭着眼）问吧。声音小点。', close: '……没有了？那我接着睡。',
+      poet: 'zhang', face: 'zhangji', open: '（他闭着眼）问吧。声音小点。', close: '……没有了？那我接着睡。',
       asks: [
         { id: 'yue', q: '月亮落了，乌鸦叫了，怎么又是“夜半”？天不是该亮了么？', about: [[0, 0, 4], [3, 0, 2]], node: [
           { who: 'zhang', expr: 'normal', t: '初几？' }, { who: 'me', t: '……初七八？半个月亮。' }, { who: 'zhang', expr: 'normal', t: '半个月亮，半夜就落。它不陪你熬到天亮。' },
