@@ -85,7 +85,7 @@ const P = {
   hand_bone: (T, N) => myHand(T, N, [[tilt(bx(T, .022, .16, .005), .08), '#ece2c8']]),
   // ---- 庐山 ----
   sword_flat: (T, N) => mesh(T, N, [[bx(T, .055, .035, .82), '#4d3a34'], [bx(T, .06, .04, .05).translate(0, 0, .16), '#b99544'], [bx(T, .15, .045, .035).translate(0, 0, .43), '#b99544'], [cy(T, .017, .017, .17).rotateX(Math.PI / 2).translate(0, 0, .53), '#7a3528'], [ball(T, .024).translate(0, 0, .62), '#b99544'], [cy(T, .006, .022, .16, 6).rotateX(Math.PI / 2).translate(.03, 0, .72), '#b8432f']]),
-  bowl: (T, N) => mesh(T, N, [[cy(T, .062, .032, .048, 16, true), '#dfe3d6'], [cy(T, .034, .036, .012, 14).translate(0, -.026, 0), '#c9ccb9'], [cy(T, .056, .056, .003, 16).translate(0, .012, 0), '#a5793f']]),
+  bowl: (T, N) => mesh(T, N, [[cy(T, .07, .036, .052, 16, true), '#8f6f4c'], [cy(T, .038, .04, .012, 14).translate(0, -.028, 0), '#6f553b'], [cy(T, .063, .063, .003, 16).translate(0, .013, 0), '#c8a24e']]),
   teapot: (T, N) => mesh(T, N, [[ball(T, .1, 1, .8, 1), '#6d5a4a'], [cy(T, .014, .022, .12, 8).rotateZ(-.9).translate(.115, .035, 0), '#6d5a4a'], [new T.TorusGeometry(.062, .009, 6, 14, 3.14).translate(0, .06, 0), '#4f4037'], [ball(T, .022).translate(0, .082, 0), '#4f4037']]),
   eggs: (T, N) => mesh(T, N, [[ball(T, .024, 1, 1.28, 1).rotateZ(.5).translate(-.024, 0, 0), '#efdcc0'], [ball(T, .024, 1, 1.28, 1).rotateZ(-.6).translate(.024, .004, .012), '#e3c9a4']], { line: .25 }),
   egg: (T, N) => mesh(T, N, [[ball(T, .024, 1, 1.28, 1), '#efdcc0']], { line: .25 }),
