@@ -5,6 +5,9 @@ const RULES = [
   [/^art\/cg\/([a-z]+\d*)_/, 'cg_$1'],          // 一章的特写
   [/^art\/juan\//, 'juan'],                    // 尾声长卷的画料：总是一起取
   [/^art\/face\/w8_/, 'face_w8'],           // 卫八一家：总在一间屋里
+  // 一篇外传的大像并一包：都在一处出场，三五百 KB
+  [/^art\/face\/qt_/, 'face_x_qiting'], [/^art\/face\/(?:bx_|cencan)/, 'face_x_baixue'], [/^art\/face\/(?:pp_|baijuyi|pipanu)/, 'face_x_pipa'], [/^art\/face\/hh_/, 'face_x_huanghe'],
+  [/^art\/face\/(?:lihe|batong|limu|menfang)_/, 'face_x_yanmen'], [/^art\/face\/(?:cuihu|shiyi|laowei)_/, 'face_x_zhuang'], [/^art\/face\/(?:fq_|zhangji)/, 'face_x_fengqiao'], [/^art\/face\/(?:niuyuhou|qboy|lideyu|xuetao)_/, 'face_x_xuetao'],
   [/^art\/run\//, 'run'],                     // 过峡那一程的船、石、水
   [/^art\/face\/([a-z_]+?)_?\d*(?:_[a-z]+)?\.webp$/, 'face_$1'],
   [/^portraits\/(?:monk|child|villager_[mf]|soldier_\w+?|woodcutter|granny|cat)_[a-z]+\.webp$/, 'por_small'], // 小配角的旧立绘
