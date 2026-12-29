@@ -172,6 +172,8 @@
 : 船尾没有舵。
 @mode x_pp_yi
 @set pp_near
+@warp ke ke
+@pose ke sit
 @pose bai sit
 @face bai table
 @if result=='win'

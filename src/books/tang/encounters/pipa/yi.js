@@ -31,6 +31,6 @@ export default async function run(ctx) {
     cam(dt); L.update(dt); if (!over && s >= D - .05) { over = 1; LU.stop(); LU.hit('one'); setTimeout(() => done('win'), 900); }
   });
   L.tip(input.touch ? '她弹的时候，按住圆钮拉缆。弦一慢就松手' : '她弹的时候，按住 E（或空格）拉缆。弦一慢就松手', 6);
-  let r; try { r = await end; } finally { over = 1; stop(); ui.interact(null); LU.stop(); E.speed = null; w.hush = false; const p = act('ppnu'); if (p) p.look = null; L.dispose(); B.to(...BB); me.play('idle', .3); me.pos.set(B.x + 4.2, w.heightAt(B.x + 4, B.z), B.z - .4); player.lock(false); }
+  let r; try { r = await end; } finally { over = 1; stop(); ui.interact(null); LU.stop(); E.speed = null; w.hush = false; const p = act('ppnu'); if (p) p.look = null; L.dispose(); B.to(...BB); me.play('idle', .3); me.pos.set(B.x + 3.9, w.heightAt(B.x + 4, B.z), B.z + .2); player.lock(false); }
   const f = g.state.flags; f.pp_caught = caught; f.pp_yi = Math.round(t); return { result: r, stars: r !== 'win' ? 1 : caught ? 2 : 3, score: caught, detail: [['被听见', caught + ' 回'], ['等她停过', stops + ' 回'], ['用了', Math.round(t) + ' 息']] };
 }
