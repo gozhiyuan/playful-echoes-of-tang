@@ -69,7 +69,7 @@ const F = '!flag.c6_boarded';
 export default {
   id: 'ch6', no: '第六章', title: '轻舟', sub: '乾元二年 · 春 · 白帝城',
   scroll: 'baidi', scene: 'gorge', world: '3d', variant: null, spawn: 'start', time: 'dawn', weather: 'none', music: 'gorge', battery: 4,
-  props: [{ id: 'palm_old', at: 'post_w+.06,0,-.12,y', model: 'palm_old', rot: 154, if: 'flag.c6_free && era==759' }], // 让人摸了三十四年的那个手印
+  props: [{ id: 'palm_old', at: 'post_w+.06,0,-.12,y', model: 'palm_old', rot: 154, if: 'flag.c6_free && era==759' }, { id: 'palm_wet', at: 'post_w+.06,0,-.12,y', model: 'palm_wet', rot: 154, if: 'flag.c6_free && era==725' }], // 桩上的手印：底下是湿的，上头让人摸了三十四年
   start: 'ch6_start', paint: 'full', hours: 3, cover: 'cg/f6_dawn',
   actors: [
     { id: 'libai', name: '李白', model: 'libai_old', at: 'night_b', pose: 'sit', if: 'flag.c6_night', talk: 'ch6_libai', wander: 0 },

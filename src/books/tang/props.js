@@ -137,7 +137,7 @@ const P = {
   lamp: (T, N) => wordLamp(T, N, ''),
   // 灯楼上的铁钩，缠着半截红绳
   // 桐油没干的手印，和让人摸了三十四年的手印：贴在木桩上，厚不过一指
-  palm_wet: (T, N) => palm(T, N, '#2a170d'), palm_old: (T, N) => palm(T, N, '#c79a68'),
+  palm_wet: (T, N) => palm(T, N, '#2a170d'), palm_old: (T, N) => palm(T, N, '#e0b06c'),
   hook: (T, N) => mesh(T, N, [[new T.TorusGeometry(.032, .006, 6, 16, 4.2).rotateZ(-.6), '#3d3b3c'], [cy(T, .006, .006, .07, 6).translate(.03, .05, 0), '#3d3b3c'], [new T.TorusGeometry(.011, .006, 5, 10).rotateX(Math.PI / 2).translate(.03, .05, 0), '#b23a2c'], [cy(T, .003, .003, .08, 5).rotateZ(.3).translate(.05, .02, .004), '#b23a2c']]),
   // 白瓷碟里半碗黑米饭
   ricebowl: (T, N) => mesh(T, N, [[cy(T, .085, .05, .024, 20, true), '#eceee6'], [cy(T, .052, .054, .008, 18).translate(0, -.012, 0), '#dfe2d8'], [ball(T, .05, 1, .55, 1).translate(0, .004, 0), '#3a2f33'], ...Array.from({ length: 9 }, (_, i) => [ball(T, .006, 1, .7, 1.7).translate(Math.cos(i * 2.4) * .03, .026, Math.sin(i * 2.4) * .03), '#5a474c'])]),

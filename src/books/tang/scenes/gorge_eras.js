@@ -22,7 +22,6 @@ export function gorgeEras(w, { A, C: beach, hA, hC, TOP, shore }) {
   const RX = 9.9, RZ = -25.5, big = at(mk(N.rock(7, { top: '#a9a58c', mid: '#a08f7a', base: '#7d6d5c', detail: 4 })), RX, RZ, .15, .8, 1.75); A.add(big); w.circle(RX, RZ, 1.35, 2.4);
   // 江滩到茶棚的石磴（近路）
   { const [ax, az, ay, bx, bz, by] = [3.6, -17.9, .82, .9, -13.9, 4.12], L = Math.hypot(bx - ax, bz - az), dg = Math.atan2(bx - ax, bz - az), n = 11, q = [], rk = []; w.deck({ x: (ax + bx) / 2, z: (az + bz) / 2, w: 1.7, d: L + 1.2, deg: dg * 57.2958, y: (lx, lz) => N.lerp(ay, by, Math.max(0, Math.min(1, lz / L + .5))) + .03 }); w.ways.push([ax, az, bx, bz, .85]); for (let i = 0; i < n; i++) { const t = (i + .5) / n; q.push(N.box(1.5 + (i * 7 % 3) * .12, .9, L / n + .06, { color: i % 3 ? '#a59c88' : '#938a78', pos: [ax + (bx - ax) * t, ay + (by - ay) * t - .43, az + (bz - az) * t], rot: [0, dg + ((i * 5) % 3 - 1) * .05, 0], jitter: .35 })); } for (const sd of [-1, 1]) for (let i = 0; i < 6; i++) { const t = .1 + i * .16, r = .3 + (i * 5 + sd + 1) % 4 * .05, x = ax + (bx - ax) * t + Math.cos(dg) * sd * 1.22, z = az + (bz - az) * t - Math.sin(dg) * sd * 1.22; rk.push(at(mk(N.rock(11 + (i * 3 + sd + 1) % 5, { top: '#a9a58c', mid: '#a08f7a', base: '#7d6d5c' })), x, z, hA(x, z) + r * .1, i * 1.7, r * 1.35)); w.circle(x, z, r); } rk.forEach((m) => A.add(m)); A.add(N.mesh(q, N.solidMat({ line: .8 }))); }
-  const post = [14.8, -17.6];   // gorge.js 里已有这根木桩（两层都在）
   // 茶棚：同一座，725 新、759 旧
   const TX = -3.1, TZ = -15.2, ty = hA(TX, TZ) - .02; w.ceils.push({ x: TX, z: TZ, hw: 3, hd: 2.45, y: ty + 1.95 }); const shed = (k, o) => k.put(K.hut({ w: 4.2, d: 2.9, h: 2.25, open: true, sides: .34, seed: 5, ...o }), TX, TZ, 0, { y: ty });
   const kitIn = (g) => new K.Kit({ __proto__: w, add: (...o) => { g.add(...o); return o[0]; } });
@@ -50,7 +49,7 @@ export function gorgeEras(w, { A, C: beach, hA, hC, TOP, shore }) {
     G.add(w.when(W('beach'), at(new T.Mesh(new T.CircleGeometry(.42, 5).rotateX(-Math.PI / 2), N.solidMat({})), 3.4, -23.4, hA(3.4, -23.4) + .03), 759));
     for (const c of ['等', '归', '轻']) G.add(w.when(C(c), word(w, c, '#4f6a4e', .75), 759));
     G.add(w.when(`${W('tea')} && !flag.c6_iou`, note(w, 'baidi/p_iou', w.points.iou), 759), w.when('flag.c6_iou', note(w, 'item/iou_clean', w.points.iou), 759));
-    G.add(w.when('flag.c6_free', hand(w, 'baidi/p_hand_gold', post), 759), w.when('flag.c6_paw', paws(w), 759));
+    G.add(w.when('flag.c6_paw', paws(w), 759));
   }, A);
   // ================= 725 =================
   w.inEra(725, (G) => {
@@ -66,7 +65,7 @@ export function gorgeEras(w, { A, C: beach, hA, hC, TOP, shore }) {
     // —— 随剧情 ——
     const sap = () => mk([N.tube([[0, 0, 0], [.01, .24, 0], [0, .46, .01]], [.013, .011, .006], { color: '#7a8a4a' }, 5), N.ball(.075, { color: '#9ec763', pos: [.07, .43, 0], scale: [1.3, .25, .7] }, 2), N.ball(.075, { color: '#b2d676', pos: [-.07, .48, .01], scale: [1.3, .25, .7] }, 2), N.ball(.2, { color: '#7a5d43', pos: [0, -.03, 0], scale: [1, .35, 1] }, 2)]);
     G.add(w.when(T7, at(sap(), -4.2, 9.6), 725), w.when(TP, at(sap(), 9.3, -17.5), 725)); const dirt = () => mk([N.ball(.34, { color: '#7c5f46', scale: [1.1, .28, .8], jitter: .5 }, 2)]); G.add(w.when(W('beach'), at(dirt(), 3.4, -23.4), 725), w.when(W('tree'), at(dirt(), -3.6, 8.9), 725), w.when(W('tea'), at(dirt(), -3.4, -17.2), 725));
-    for (const c of ['等', '归', '轻']) G.add(w.when(C(c), word(w, c, '#f3efe4', 1), 725)); G.add(w.when('flag.c6_free', hand(w, 'baidi/p_hand', post), 725), w.when('flag.c6_paw', paws(w), 725));
+    for (const c of ['等', '归', '轻']) G.add(w.when(C(c), word(w, c, '#f3efe4', 1), 725)); G.add(w.when('flag.c6_paw', paws(w), 725));
   }, A);
   gorgeTouch(w, { A, beach, hA, hC, TOP, shore });   // 上手的小东西（不说话的互动）
   // ---------- 江上 ----------
@@ -90,7 +89,6 @@ const jar = (mk, N) => mk([N.ball(.24, { color: '#7a5238', pos: [0, .24, 0], sca
 /** 石头上的字：刻在朝江滩那一面 */
 function word(w, c, color, a) { const T = w.THREE, cv = document.createElement('canvas'); cv.width = cv.height = 256; const tx = new T.CanvasTexture(cv), draw = () => { const x = cv.getContext('2d'); x.clearRect(0, 0, 256, 256); x.font = "210px 'EOT Kai',serif"; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 7; x.strokeStyle = 'rgba(50,42,34,.55)'; x.strokeText(c, 131, 142); x.fillStyle = color; x.fillText(c, 128, 138); tx.needsUpdate = true; }; draw(); document.fonts?.load("210px 'EOT Kai'", c).then(draw, () => 0); const m = new T.Mesh(new T.PlaneGeometry(.8, .8, 6, 6), w.rawMat({ transparent: true, uniforms: { uT: { value: tx }, uA: { value: a } }, vert: VP, frag: 'uniform sampler2D uT;uniform float uA;void main(){vec4 c=texture2D(uT,vUv);float n=texture2D(uNoise,vWP.xy*.7).r;gl_FragColor=vec4(c.rgb*(.85+.3*n),c.a*uA*smoothstep(.12,.4,n+.15));}' })); m.position.set(8.93, 1.35, -24.83); m.lookAt(7.6, 1.9, -23.4); return m; }
 const note = (w, art, q) => { const m = paper(art, .42); m.position.set(q.x, q.y, q.z + .06); return m; };
-const hand = (w, art, [x, z]) => { const m = paper(art, .22); m.position.set(x - .14, w.heightAt(13.9, -18.5) + .78, z - .14); m.lookAt(x - 2, m.position.y, z - 2); return m; };
 /** 孩子手笔的一头牛：炭笔几道 */
 function oxSketch(w) { return decal(w, .5, (x) => { x.lineWidth = 9; x.lineCap = 'round'; x.strokeStyle = '#2b2420'; const L = (...p) => { x.beginPath(); x.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 4) x.quadraticCurveTo(p[i], p[i + 1], p[i + 2], p[i + 3]); x.stroke(); }; L(62, 120, 120, 78, 196, 104); L(196, 104, 214, 150, 190, 168); L(66, 168, 120, 188, 190, 168); L(62, 120, 48, 146, 66, 168); L(62, 120, 40, 96, 22, 112, 14, 136, 34, 144, 52, 146, 60, 138); L(30, 100, 14, 84, 26, 66); L(46, 98, 62, 84, 54, 62); for (const a of [82, 104, 158, 180]) L(a, 174, a + 3, 200, a - 2, 222); L(198, 112, 226, 124, 218, 160); x.fillStyle = '#2b2420'; x.beginPath(); x.arc(34, 122, 5, 0, 7); x.fill(); }); }
 function pawMark(w) { return decal(w, .11, (x) => { x.fillStyle = 'rgba(70,64,58,.85)'; for (const [a, b, r] of [[128, 160, 44], [70, 96, 22], [108, 66, 22], [152, 66, 22], [190, 98, 22]]) { x.beginPath(); x.ellipse(a, b, r, r * .9, 0, 0, 7); x.fill(); } }, true); }

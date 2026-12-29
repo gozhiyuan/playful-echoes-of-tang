@@ -8,12 +8,12 @@ export default {
   start: 'ch4_start', paint: 'full', hours: 3, composePoet: 'dufu', letters: ['libai', 'dufu'], juan: { to: 54 }, cover: 'cg/c4_river',
   // 同一 id 从上到下取第一条满足者
   actors: [
-    { id: 'libai', name: '李白', model: L, at: 'terrace', pose: 'sit', era: E, if: DAY2, talk: 'ch4_libai', wander: 0 },
+    { id: 'libai', name: '李白', model: L, face: 'libai_mid', at: 'terrace', pose: 'sit', era: E, if: DAY2, talk: 'ch4_libai', wander: 0 },
     { id: 'libai', name: '李白', model: L, at: 'sm_r', pose: 'idle', era: E, if: 'flag.c4_morning && !flag.c4_parted', talk: 'ch4_libai', wander: 0 },
     { id: 'libai', name: '李白', model: L, at: 'sl', pose: 'sleep', era: E, if: 'flag.c4_song && !flag.c4_parted', talk: 'ch4_libai', wander: 0 },
     { id: 'libai', name: '李白', model: L, at: 'terrace', pose: 'sit', era: E, if: 'flag.c4_feast && !flag.c4_parted', talk: 'ch4_libai', wander: 0 },
     { id: 'libai', name: '李白', model: L, at: 'sl', pose: 'idle', era: E, if: 'flag.c4_wine && !flag.c4_parted', talk: 'ch4_libai', wander: 0 },
-    { id: 'libai', name: '李白', model: 'libai_coat', at: 'sl', pose: 'idle', era: E, if: 'flag.c4_met_dufu && !flag.c4_parted', talk: 'ch4_libai', wander: 0 },
+    { id: 'libai', name: '李白', model: 'libai_coat', face: 'libai_mid', at: 'sl', pose: 'idle', era: E, if: 'flag.c4_met_dufu && !flag.c4_parted', talk: 'ch4_libai', wander: 0 },
     { id: 'dufu', name: '杜甫', model: 'dufu', at: 'grass2', pose: 'sit', era: E, if: DAY2, talk: 'ch4_dufu', wander: 0 },
     { id: 'dufu', name: '杜甫', model: 'dufu', at: 'sm_l', pose: 'idle', era: E, if: 'flag.c4_morning && !flag.c4_parted', talk: 'ch4_dufu', wander: 0 },
     { id: 'dufu', name: '杜甫', model: 'dufu', at: 'sd', pose: 'write', era: E, if: 'flag.c4_met_dufu && !flag.c4_parted', talk: 'ch4_dufu', wander: 0 },

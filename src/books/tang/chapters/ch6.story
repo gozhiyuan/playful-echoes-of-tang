@@ -327,6 +327,7 @@
 @time dawn
 @hand me none
 @prop palm_old at post_w+.06,0,-.12,y rot=154
+@goto me post_w+.89,0,-1.67 now face=post_w
 @goto libai post_w+-.54,0,-.44 now face=post_w
 @cam post_w near
 : 木桩旧了，裂了三道口子。手印还在，让人摸得发亮。
@@ -956,8 +957,9 @@
 @set c6_swim_talk
 @cam boatman~me near
 ? 你那个扣，打得怪。
-  @prop rp at boatman/R model=rope
-  @hand boatman boatman/R L
+  @face boatman me
+  @prop rp at boatman/R model=rope scale=1.3
+  @hand boatman boatman+0,1.08,.42 LR stay
   @cam boatman hands
   : 他手里的麻绳，绕七圈，越拽越紧。
   老艄公: 年轻时候一个外乡人教的。脸记不得了，手白，不像干活的。
@@ -1769,12 +1771,14 @@
 @pose libai idle
 @act libai reach 2.4 at=jar_float &
 @hand me libai/B LR stay
+@cam libai~me mid
 : 他探出半个身子。我拽着他的腰带。老艄公已经骂不出新的了。
 @prop jar_float to libai/R 400 arc=.2
 @pose libai sit
 @hand me none
-@cam libai near
+@cam libai hands
 : 空的。里头有几片竹片，每片一行字，笔迹都不一样。
+@cam libai near
 李白: “酒好。谢了。”
 李白: “来晚了，没喝着。谢什么。”
 李白: “水大，别下船。家里的。”
