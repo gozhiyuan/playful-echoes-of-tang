@@ -281,3 +281,4 @@ def sad(t):
     p=Pose(); w=S(t); p.hips=V(.004*w,.853,-.01); p.r['hips']=E(3,0,.8*w);p.r['spine']=E(7);p.r['chest']=E(8);p.r['neck']=E(10);p.r['head']=E(15+2*w,4*S(t,1,.2),-3); breathe(p,t,2,1.2)
     p.h('L',(.150,.850,.13),(.7,-.3,-.7),8,16); p.h('R',(-.160,.835,.12),(-.7,-.3,-.7),8,16); p.lid=1. if .28<t<.46 or .8<t<.83 else 0.; return p
 import anims_act
+import anims_pipa

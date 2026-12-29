@@ -65,7 +65,7 @@ export default {
     bio2: '他为李白编成《草堂集》十卷，集子后来散失，序留了下来。没有这篇序，我们不会知道李白最后那个冬天，也不会知道丢了九成。',
   },
   huji: {
-    name: '胡姬', model: 'huji', portrait: 'huji', alive: '虚构', fict: true,
+    name: '胡姬', model: 'huji', portrait: 'huji', alive: '虚构', fict: true, clips: { play: 'pipa' }, // 她弹的是琵琶，不是琴
     bio: '虚构。长安酒肆的当垆女，祖上从很远的西边来，她自己没有回去过。算账快，记性好，诗人赊的账一笔不忘。收过一只金龟，先咬了一口。',
     bio2: '兵乱以后，酒肆空了。有人说在凉州见过她，柜台上搁着一张没结的旧账，欠账的人姓贺。',
   },

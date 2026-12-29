@@ -92,7 +92,32 @@ def basket():
     for s in (1,-1): r=(.115+.055*Vv**.7)-(.006 if s<0 else 0); P=np.stack([r*np.sin(A),.17*Vv+.004,r*np.cos(A)],-1); c=mix('#8d6a38','#c9a566',np.clip(.5+.5*np.sign(np.sin(A*16))*np.sign(np.sin(Vv*PI*8+.3)),0,1))*(1 if s>0 else .5); G=gridnormals(P,True); b.m.grid(P,(0,0),lin(np.clip(c,0,1)),'r',flip=((G[4]*P[4]*[1,0,1]).sum()*s)<0)
     P=np.stack([np.zeros((33,3))+[0,.008,0],np.stack([np.sin(a)*.11,np.full(33,.008),np.cos(a)*.11],-1)]); b.m.grid(P,(0,0),lin(hexc('#6b4f2a')),'r',N=np.zeros(P.shape)+[0,1,0])
     t=np.linspace(0,2*PI,21); b.tube([(.170*np.sin(x),.172,.170*np.cos(x),.0085) for x in t],'#a5803f','r',5,40); t=np.linspace(-PI/2,PI/2,9); b.tube([(.165*np.sin(x),.165+.21*np.cos(x),0,.0075) for x in t],'#8d6a38','r',5,20); return b
-ALLP=dict(fishrod=fishrod,letter=letter,drum=drum,broom=broom,basket=basket,gourd=gourd,cup=cup,jar=jar,brush=brush,sword=sword,qin=qin,lantern=lantern,umbrella=umbrella,scroll=scroll,jacket=jacket,phone=phone)
+_PY=np.array([-.232,-.228,-.205,-.165,-.110,-.050,.010,.070,.130,.185,.235,.490]); _PW=np.array([.0,.045,.095,.134,.157,.162,.150,.124,.088,.052,.0235,.0205]); _PD=np.array([.0,.014,.028,.040,.049,.052,.049,.043,.035,.028,.022,.018])   # 沿琴长：半宽、背有多鼓
+def pipa_sdf(P):
+    """琴身琴颈（不含弦和轴），look.py 拿它量手有没有插进去：<0 在里头。原点在琴腹，y 朝琴头，z 朝琴面外"""
+    P=np.asarray(P,float); x,y,z=P.T; w=np.interp(y,_PY,_PW); d=np.interp(y,_PY,_PD); e=(np.sqrt((x/np.maximum(w,1e-3))**2+(np.minimum(z-.006,0)/np.maximum(d,1e-3))**2)-1)*np.minimum(np.maximum(w,1e-3),np.maximum(d,1e-3)); return np.maximum(np.maximum(e,z-.015),np.maximum(-.232-y,y-.490))
+def pipa():     # 唐式四弦曲项琵琶：梨形，琴头往后折，当心一条捍拨
+    b=P_('prop_pipa'); y=np.r_[np.linspace(-.232,.24,34)[:1],np.linspace(-.2315,.24,33),.30,.38,.49]; import scipy.interpolate as si; w=np.maximum(si.PchipInterpolator(_PY,_PW)(y),.0004); d=np.maximum(si.PchipInterpolator(_PY,_PD)(y),.0004); n=noise2(37,25,(3,9),5,3)
+    a=np.linspace(PI,2*PI,15); P=np.stack([w[:,None]*np.cos(a),y[:,None]*np.ones(15),.006+d[:,None]*np.sin(a)],-1); G=gridnormals(P,False); b.m.grid(P,(0,0),lin(mix('#54291a','#8d4e2b',.5+.5*n[:,:15])),'r',flip=(G[14,7]@V(0,0,-1))<0)
+    u=np.linspace(-1,1,25); X=w[:,None]*u; Y=y[:,None]*np.ones(25); Zf=np.where(np.abs(u)>.985,.006,.0150+.0015*(1-u*u)); P=np.stack([X,Y,np.broadcast_to(Zf,X.shape)],-1); c=mix('#c4975a','#dfbd80',.5+.5*n)
+    g=np.abs(Y+.045)<.044; c=np.where(g[...,None],mix('#7a2a20','#a83c29',.5+.5*np.sin(X*70)*np.cos(Y*90)),c); c=np.where((np.abs(np.abs(Y+.045)-.046)<.008)[...,None],hexc('#d8b25c'),c); c=np.where((np.abs(u)>.93)[None,:,None],hexc('#4a2417'),c); G=gridnormals(P,False); b.m.grid(P,(0,0),lin(c),'r',flip=(G[14,12]@V(0,0,1))<0)
+    for s in (1,-1): t=np.linspace(-1.1,1.1,7); b.tube([(s*(.058+.020*np.cos(x)),.062+.026*np.sin(x),.0168,.0004+.0052*np.cos(x*1.3)) for x in t],'#2f1a12','r',5,10)
+    b.tube([(0,.462,-.010,.0225,.014),(0,.486,-.030,.0225,.016),(0,.488,-.080,.0195,.016),(0,.478,-.148,.0150,.013),(0,.470,-.160,.004,.004)],'#4a2417','r',8,12)
+    for i in range(4): s=1 if i%2 else -1; z=-.052-.024*i; b.tube([(s*-.022,.487,z,.0045),(s*.030,.487,z,.0050),(s*.062,.489,z,.0090),(s*.074,.490,z,.0050)],'#2a1712','r',6,8,flat=(0,1,0))
+    for y in (.215,.262,.312,.366): b.tube([(-.021,y,.012,.0052),(.021,y,.012,.0052)],'#efe3c4','r',5,2,flat=(0,1,0))
+    b.tube([(-.046,-.150,.020,.0075),(.046,-.150,.020,.0075)],'#3a1d14','r',6,3,flat=(0,1,0)); b.tube([(-.0205,.466,.012,.005),(.0205,.466,.012,.005)],'#efe3c4','r',5,2,flat=(0,1,0))
+    for i in range(4): k=i-1.5; b.tube([(k*.018,-.150,.0285,.0010),(k*.0105,.466,.0185,.0010),(k*.006,.482,-.050-.024*i,.0010)],'#fff6e0','r',3,3)
+    return b
+def bo():       # 拨子：手里一头窄，弦上一头宽
+    b=P_('prop_bo'); y=np.linspace(0,1,8); w=np.interp(y,[0,.10,.45,1],[.020,.031,.013,.0085]); 
+    for s in (1,-1): P=np.stack([np.stack([np.full(5,s*.0022*(1 if j else .3)),np.full(5,y[j]*.135),np.linspace(-1,1,5)*w[j]],-1) for j in range(8)]); b.m.grid(P,(0,0),lin(mix('#efe0b8','#b8763a',y))[:,None]*np.ones(P.shape),'r',N=np.zeros(P.shape)+[s,0,0])
+    return b
+def flute():    # 横笛：x 朝吹口那一头
+    b=P_('prop_flute'); b.tube([(-.43,0,0,.0098),(.075,0,0,.0105)],lambda x:mix('#8e6a34','#c49a55',.5+.5*np.sin(x*34)),'r',9,16,flat=(0,1,0))
+    for x in (-.42,-.30,-.045,.062): b.tube([(x-.004,0,0,.0116),(x+.004,0,0,.0116)],'#5a2a1c','r',9,2,flat=(0,1,0))
+    for x in (0,-.105,-.135,-.165,-.225,-.255,-.285): b.tube([(x,.0085,0,.0048),(x,.0112,0,.0044)],'#22140e','r',7,2)
+    return b
+ALLP=dict(pipa=pipa,bo=bo,flute=flute,fishrod=fishrod,letter=letter,drum=drum,broom=broom,basket=basket,gourd=gourd,cup=cup,jar=jar,brush=brush,sword=sword,qin=qin,lantern=lantern,umbrella=umbrella,scroll=scroll,jacket=jacket,phone=phone)
 def attach():
     """prop pose in hand_R local space so that the prop has the wanted world orientation at a reference moment of a clip"""
     M=V(-1,1,1); palm=V(-f0[1]*0,0,0)
@@ -106,7 +131,13 @@ def attach():
     at('sword','swordform',.29,E(86,-6),(0,-.045,0),.076,.036); at('sword','draw',.8,E(84,8),(0,-.045,0),.076,.036); at('fishrod','fish',0,E(6,-6),(0,.04,.09),.076,.036)
     at('letter','idle_robe',0,E(-38,0),(-.02,-.10,0),.085,.02); at('letter','talk',0,E(-38,0),(-.02,-.10,0),.085,.02); at('letter','give',.36,E(-70,0),(0,-.10,0),.085,.02)
     at('broom','idle_robe',0,E(8,0,10),(0,1.0,0),.076,.036); at('broom','row',.25,E(24,0,14),(0,1.0,0),.076,.036); at('basket','idle',0,E(),(0,.372,0),.076,.036); at('basket','walk',.25,E(),(0,.372,0),.076,.036); at('basket','carry',0,E(),(-.10,.0,0),.076,.036)
-    for k in A: A[k]['default']=A[k][dict(cup='drink',gourd='drink').get(k,next(iter(A[k])))]
+    # 琴挂在胸骨上，笛挂在头上，拨子在右手（位置都从 anims_pipa.py 来）
+    import anims_pipa as ap; rnd=lambda b,pos,R:dict(bone=b,pos=[round(float(x),4) for x in pos],quat=[round(float(x),5) for x in Ro.from_matrix(R).as_quat()])
+    A['pipa']={c:rnd('chest',h[0]-JP['chest'],h[1]) for c,h in [('pipa',ap.HOLD),('pipa_veil',ap.VEIL)]+[(c,ap.UP) for c in 'pipa_hold carry_walk walk run idle talk talk2 talk3 give take bow nod shake think point sad laugh'.split()]+[(c+'_sit',ap.HOLD) for c in 'talk talk2 talk3 give take nod shake think point sad laugh'.split()]};   # 站着时说话走路都竖抱，坐着时都横抱
+    X=-ap.FL; Y=nrm(V(0,.55,.85)-X*(V(0,.55,.85)@X)); A['flute']=dict(flute=rnd('head',ap.LIP+V(0,-.012,.006),np.stack([X,Y,np.cross(X,Y)],1))); at('flute','sit',0,E(6,-24,-10),(-.20,0,0),.076,.030)
+    for c,t in (('pipa',.95),('pipa_fast',0),('pipa_still',.3),('pipa_split',.5)):
+        G=anims.solve(anims.C[c][0](t))[0]['chest']@ap.HOLD[1]; x=G[:,0]; y=nrm(G@V(0,.30,1)); at('bo',c,t,np.stack([x,y,np.cross(x,y)],1),(0,.055,0),.086,.040,.022)
+    for k in A: A[k]['default']=A[k][dict(cup='drink',gourd='drink',flute='sit').get(k,next(iter(A[k])))]
     return A
 def build():
     r={}; at=attach()
