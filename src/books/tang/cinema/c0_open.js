@@ -88,7 +88,7 @@ export default { id: 'c0_open', async create(S) {
   const F = S.F, pme = `player_${S.body === 'f' ? 'f' : 'm'}`; if (S.short) { S.say(-8.5, -5, '裱纸底下有一行字。是我的笔迹。', 'Under the backing there was a line of writing. The hand was mine.'); S.say(-4.2, -2.2, '我：……你别往画心上踩。', 'Me: Do not step on the painting.'); S.say(-1.9, -.1, '我伸了手。', 'I put out my hand.'); }
   const P = S.short ? await painted(S, [
     { a: -9, b: -4.6, art: 'cg/c0_lift', from: [.5, .5, 1.04], to: [.46, .52, 1.62], par: .03, v: { from: [.42, .5, 1.02], to: [.44, .52, 1.3] } },
-    duo({ a: -4.6, b: 0, bg: 'cg/c0_lift', H: 1.9, x0: .25, y0: -.06, tint: '#8f94a6', z: [1, .84], pan: [.05, -.01], who: [{ m: pme + '_surprise', x: -.42, tint: '#cfd2dd' }, { m: 'cat_normal', x: .4, h: .84, y: -.62, tint: '#d6d8e2' }] }),
+    duo({ face: true, a: -4.6, b: 0, bg: 'cg/c0_lift', H: 1.9, x0: .25, y0: -.06, tint: '#8f94a6', z: [1, .84], pan: [.05, -.01], who: [{ m: pme + '_surprise', x: -.42, tint: '#cfd2dd' }, { m: 'cat_normal', old: true, x: .4, h: .84, y: -.62, tint: '#d6d8e2' }] }),
   ], { mix: true }) : null;
   return { dispose: () => { fx.dispose(); P?.dispose(); }, update(t) {
     P?.at(t); t = Math.max(0, t);

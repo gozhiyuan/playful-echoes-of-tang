@@ -123,7 +123,7 @@ export default { id: 'c1_lushan', async create(S) {
   if (S.short) { S.say(-6.1, -2.8, '李白：我在这儿坐了三天。四句诗，它就是不肯给全。', 'Li Bai: Three days I have sat here. Four lines, and it will not give me the last.'); S.say(-2.3, -.2, F.c1_shoe ? '他的鞋是我捞上来的。' : '那天他二十五岁。', F.c1_shoe ? 'I was the one who fished out his shoe.' : 'He was twenty-five.'); }
   const P = S.short ? await painted(S, [
     { a: -6.6, b: -2.5, art: 'cg/f1_falls', from: [.8, .42, 2.3], to: [.6, .5, 1.1], par: .04, flow: 0, v: { from: [.8, .42, 1.5], to: [.66, .5, 1.02] } },
-    duo({ a: -2.5, b: .1, bg: 'cg/f1_falls', H: 1.7, x0: .1, z: [1, .9], tint: '#e8e4e0', who: [{ m: pme + '_smile', x: -.4 }, { m: 'libai_young_laugh', x: .38 }] }),
+    duo({ face: true, a: -2.5, b: .1, bg: 'cg/f1_falls', H: 1.7, x0: .1, z: [1, .9], tint: '#e8e4e0', who: [{ m: pme + '_smile', x: -.4 }, { m: 'libai_young_laugh', x: .38 }] }),
   ], { mix: true }) : null;
   return {
     dispose: () => fx.dispose(),

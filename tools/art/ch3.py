@@ -17,7 +17,8 @@ sheet('cast','c3_cui',CUI,['sitting on a low rock with a small cloth bag in her 
 sheet('cast','c3_lu',"not a person but an animal: a slender young sika deer with a warm chestnut coat, faint white spots, small two-pronged velvet antlers, large dark wet eyes, thin legs, seen from the side facing left",['standing alert, head raised, ears turned towards the viewer','standing with its neck bent down to the ground, eating grass','walking calmly, one foreleg lifted'],2,w=1152)
 # ---- 脸 ----
 faces('face','c3_f_ww',WW,['calm, looking a little past the viewer, listening','a very slight smile, only at the corners of the eyes and mouth','eyes lowered, sorrow held in, lips closed'],2,['out/c3_ww_a.png'])
-faces('face','c3_f_pd',PD,['bright, attentive, lips parted about to speak','laughing with his whole face, eyes shut','eyebrows raised very high, mouth open in astonishment'],2,['out/c3_pd.png'])
+PDF="the young poet Pei Di, a young man aged twenty-eight, clearly a man: broad open face, strong jaw, Adam's apple, thick black eyebrows, bright eager eyes, wide mouth, the same short thin black moustache on the upper lip in all three; black hair in a topknot that is coming loose with a dry leaf stuck in it; tea-brown round-collar robe"  # 大像只写到胸口，胡子和喉结写死，不然会画成女的
+faces('face','c3_f_pd',PDF,['bright, attentive, lips parted about to speak','laughing with his whole face, eyes shut','eyebrows raised very high, mouth open in astonishment'],5,['out/pd_ref.png'])
 add('face','c3_f_mix',f"Portrait sheet: three different people drawn side by side in three equal columns with empty gaps between them, each a waist-up half-length portrait turned three-quarters towards the left, same size. In the left column: {WOOD}, a dry amused look. In the middle column: {MONK}, a blank honest look. In the right column: {CUI}, a calm knowing smile. {PLAIN} {STYLE}",1344,640,2)
 # ---- 景 ----
 Q="Early autumn in a deep quiet valley of the Zhongnan mountains, "

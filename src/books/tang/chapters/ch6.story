@@ -271,7 +271,7 @@
 @quote 老艄公: 上水的时候，我拉过好些个你这样的。下水的，你头一个。
 @bond libai 1
 @set c6_fare
-@prop oar_broken at boatman/R model=oar_broken
+@prop oar_broken at boatman/R model=oar_broken lean=52 grip=.32
 @sfx hit_wood
 @shake .4
 : 他把橹往水里一送。橹断了。
@@ -286,7 +286,7 @@
 ## ch6_edge
 @goto me post
 @hand me post_w r=.17
-@cam post_w hands
+@cam me~post_w near
 : 我扶了一把码头的木桩。指甲底下，有什么翘起来一线。
 @if flag.told_yong
   > 又起翘了。庐山那回是石头，这回是木桩。

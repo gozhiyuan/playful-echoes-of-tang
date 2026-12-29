@@ -37,11 +37,11 @@ export async function painted(S, shots, { order = -60, mix = false } = {}) {
 }
 
 /** 对话镜：一幅画作底（虚一点、暗一点），前面站一两个人。人是立绘，下半身自己化掉。
- *  face:true 用新画的胸像（art/face，都朝左看；站左边的自动翻过来，两人对着），不写就用旧立绘
+ *  face:true 用新画的胸像（art/face，都朝左看；站左边的自动翻过来，两人对着），不写就用旧立绘；某个人还没有新画，就给他 old:true
  *  who:[{ m:'libai_mid_sad', x, h, y, in:几秒后走进来, d:错动 }]，x 是画面中心为 0、半高为 .5 的坐标 */
 export const duo = ({ a, b, bg, face, x0 = 0, y0 = 0, H = 1.5, who, tint, sat, ex, z = [1.02, .9], pan = [0, 0], v = {} }) => ({
   a, b, run: true, tint, sat, ex, D: () => 0, V: () => 0, cam: (u, d, p) => { const k = io(cl(u / d)) * .6 + cl(u / d) * .4; return [lerp(-pan[0], pan[0], k) * (p ? .3 : 1), lerp(-pan[1], pan[1], k), lerp(z[0], z[1], k) * (p ? v.z || 1.22 : 1)]; },
-  layers: [{ art: bg, sprite: 1, x: x0, y: y0 - H / 2, h: H, order: 0, dx: (u, d) => (cl(u / d) - .5) * -.03 }, ...who.map((w, i) => ({ ...(face ? { art: 'face/' + w.m, x: w.x, y: -.6, h: 1, side: 1, flip: w.x < 0, v: { x: w.x * .36, y: -.61, h: .7 } } : { art: '/portraits/' + w.m, x: w.x, y: w.y ?? -.72, h: w.h ?? 1.05, v: { x: w.x * .4, y: (w.y ?? -.72) * .62, h: (w.h ?? 1.05) * .64 } }), sprite: 1, order: 10 + i, tint: w.tint || '#fff', sat: 1, ex: 1, a: (u) => cl((u - (w.in || 0)) / .5) * (w.out ? 1 - cl((u - w.out) / .4) : 1), dx: (u, d) => (cl(u / d) - .5) * (w.d ?? .03) }))],
+  layers: [{ art: bg, sprite: 1, x: x0, y: y0 - H / 2, h: H, order: 0, dx: (u, d) => (cl(u / d) - .5) * -.03 }, ...who.map((w, i) => ({ ...(face && !w.old ? { art: 'face/' + w.m, x: w.x, y: -.6, h: 1, side: 1, flip: w.x < 0, v: { x: w.x * .36, y: -.61, h: .7 } } : { art: '/portraits/' + w.m, x: w.x, y: w.y ?? -.72, h: w.h ?? 1.05, v: { x: w.x * .4, y: (w.y ?? -.72) * .62, h: (w.h ?? 1.05) * .64 } }), sprite: 1, order: 10 + i, tint: w.tint || '#fff', sat: 1, ex: 1, a: (u) => cl((u - (w.in || 0)) / .5) * (w.out ? 1 - cl((u - w.out) / .4) : 1), dx: (u, d) => (cl(u / d) - .5) * (w.d ?? .03) }))],
 });
 
 /** 标题页：一幅画，跟着指针微微错动；按住画面，底下还有一层 */

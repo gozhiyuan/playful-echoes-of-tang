@@ -165,8 +165,8 @@ body{position:fixed;inset:0}
 .solo .opts{left:auto;right:50%;transform:translateX(50%);bottom:calc(27vh + var(--sab))}
 .opt{pointer-events:auto;position:relative;display:flex!important;align-items:center;gap:13px;min-height:52px;padding:9px 54px 9px 22px!important;font-size:19px!important;line-height:1.45!important;isolation:isolate;opacity:0;transform:translateX(18px);transition:opacity .4s,transform .55s var(--ease);transition-delay:calc(var(--i)*75ms)}
 .in>.opt{opacity:1;transform:none}
-.opt .slip{position:absolute;inset:0;z-index:-1;background:var(--tex-paper);mask:var(--tex-strip) center/100% 100% no-repeat;clip-path:inset(0 100% 0 0);transition:clip-path .7s var(--ink-ease);transition-delay:calc(var(--i)*75ms);filter:none}
-.in>.opt .slip{clip-path:inset(0)}
+.opt .obg{position:absolute;inset:0;z-index:-1;background:var(--tex-paper);mask:var(--tex-strip) center/100% 100% no-repeat;clip-path:inset(0 100% 0 0);transition:clip-path .7s var(--ink-ease);transition-delay:calc(var(--i)*75ms);filter:none}
+.in>.opt .obg{clip-path:inset(0)}
 .opt::after{content:'';position:absolute;left:54px;right:44px;bottom:5px;height:9px;background:var(--cin);mask:var(--tex-line) center/100% 100% no-repeat;clip-path:inset(0 100% 0 0);transition:clip-path .4s var(--ink-ease)}
 .opt.cur::after{clip-path:inset(0)}
 .opt .no{color:var(--ink3);font-size:15px;width:1.1em;text-align:center;flex:none}
