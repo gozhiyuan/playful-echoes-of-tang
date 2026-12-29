@@ -41,7 +41,7 @@ addArt({
 });
 const D = '!flag.xt_dusk', NI = 'flag.xt_night && !flag.xt_dawn', LOU = 'flag.xt_lou && !flag.xt_wei', DA = 'flag.xt_dawn && !flag.xt_lou';
 export default {
-  id: 'xuetao', title: '筹边楼', poet: '薛涛', year: '大和五年（831）秋', place: 'chengdu', unlock: 'reach.ch5', lead: { ch: 'ch6b', hear: '有人劝杜甫去成都，说浣花溪的纸好。' }, back: { road: 'x_xuetao_bian', text: '她裁给你的那条边，还在你袖子里。' }, card: 'x_furong',
+  id: 'xuetao', title: '筹边楼', poet: '薛涛', year: '大和五年（831）秋', place: 'chengdu', unlock: 'reach.ch5', lead: { ch: 'ch6b', hear: '有人劝杜甫去成都，说浣花溪的纸好。', miss: '杜甫差点去了成都。你没问，他也没说。' }, back: { road: 'x_xuetao_bian', text: '她裁给你的那条边，还在你袖子里。' }, card: 'x_furong',
   blurb: '溪水是红的。有个老太太在裁纸，叫你别踩。她明天要去楼上，写一首好看的诗。', models: M,
   scenes: { x_huanhua: () => import('./scene.js') },
   def: {
