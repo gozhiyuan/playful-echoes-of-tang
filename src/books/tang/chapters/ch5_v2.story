@@ -1166,7 +1166,7 @@
 @set c5_kou
 @goto me wall_me+0,0,.7
 @pose player sit
-@cam dufu~me near
+@cam wall_me near
 @pass kb me dufu model=book
 @hand dufu dufu/R L &
 : 他接过去，先看本子是怎么订的。
@@ -1226,7 +1226,7 @@
 ## ch5_sq
 @set c5_sq
 @goto me wall_me+0,0,.7
-@cam dufu~me near
+@cam wall_me near
 @hand me me/B 700
 @prop sq at me/R model=letter
 @act me give 1.6 at=dufu &
