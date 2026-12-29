@@ -28,7 +28,7 @@ faces('face','c1_ly_f1',Y,['calm, one corner of the mouth slightly raised','a br
 faces('face','c1_ly_f2',Y,['disappointed and thoughtful, looking down','astonished, eyes wide, water drops on his face','serious and searching, looking straight at the viewer'],3,RY)
 faces('face','c1_granny_f',"the same old Tang dynasty tea seller",['matter-of-fact, looking up at a customer','amused, eyes narrowed to slits','looking aside at the table, holding something back'],2,['out/c1_granny.png'])
 faces('face','c1_zong_f',"the same Tang dynasty gentlewoman",['calm and level','a small dry smile','worried, lips pressed together, lamplight from below'],2,['out/c1_zong.png'])
-faces('face','c1_wei_f',"the man in the plain dark grey robe with the short greying beard, Wei Zichun",['tired and polite','earnest, leaning forward','silent, looking into the lamp'],2,['out/c1_envoy_wei.png'])
+faces('face','c1_wei_f',"Wei Zichun, a worn intelligent Tang dynasty gentleman aged fifty: thin face, short greying beard, black gauze futou headcloth, plain dark grey robe with a plain round neckline",['tired and polite','earnest, leaning forward','silent, looking into the lamp'],2,['out/c1_envoy_wei.png'])
 # 景：725 秋；756 冬同构图
 A="Mount Lu in clear early autumn, morning light from the left, "
 S756='but it is deep winter thirty-one years later: thick snow on every ledge, branch and roof, grey-white sky, cold pale light, muted colour; '
