@@ -1310,9 +1310,9 @@
 @prop yg off
 @pose boqin_b idle
 @goto boqin_b stove
-@face boqin_b boqin_b+0,0,1
-@act boqin_b pickup 2 &
-@cam boqin_b mid
+@face boqin_b stove+0,0,1
+@hand boqin_b stove+.1,0,.62 h=.75 stay &
+@cam stove mid
 : 他端着药罐去了灶边，把背对着我们。水开得很慢。
 @codex c7_boqin
 -> ch7_zhang
