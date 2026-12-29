@@ -91,6 +91,8 @@ export function caishiEras(w, o) {
   const pc = w.api.cup, f = () => w.app.state?.flags || {}; w.api.cup = (k) => { const q = f(), here = !q.leave_cup7 || q.leave_cup7 === 'stay'; pc(q.c7_dawn && !here ? null : k); };
   w.api.panel = (id) => w.jump(id);
   w.onUpdate((t, dt) => { bl.k += ((w.app.has(night) ? 1.15 + Math.sin(t * 9) * .04 : 0) - bl.k) * Math.min(1, dt * 5); const n = w.isNight || w.timeName === 'dusk' ? 1 : w.timeName === 'dawn' ? .35 : 0; ledK.value += (n - ledK.value) * Math.min(1, dt); for (const [b, v] of ships) { b.position.x += v * dt; if (Math.abs(b.position.x) > 170) b.position.x = -Math.sign(v) * 168; } });
+  // 一身的雪：帽子上、肩上。跟着人走，不改模型
+  { const done = new WeakSet(); w.onUpdate(() => { const a = w.actors.get('t_angler'); if (!a?.root || done.has(a)) return; const q = new T.Vector3(), put = (n, L) => { const b = a.root.getObjectByName(n); if (!b) return; a.g.updateMatrixWorld(true); q.setFromMatrixPosition(b.matrixWorld); const m = new T.Mesh(o.snowF(N.merge(L.map(([x, y, z, r, k]) => ball(r, { color: '#f6f8fb', pos: [q.x + x, q.y + y, q.z + z], scale: [1, k, 1] }, 2))), 0, 3), S); m.geometry.applyMatrix4(b.matrixWorld.clone().invert()); m.castShadow = true; b.add(m); }; put('head', [[0, .25, 0, .1, .5], [.13, .17, .03, .11, .3], [-.12, .17, -.05, .12, .3], [.02, .17, .13, .11, .3], [0, .17, -.14, .1, .3]]); put('chest', [[.16, .15, 0, .085, .4], [-.16, .15, 0, .085, .4]]); done.add(a); }); }
   caishiTouch(w, { h: { ...h, boxes: BOX }, H, hA });
   Object.assign(w.shots, {
     'start wide': [[11.2, 5.6, 36.4], [-1.5, 2.2, 8], 46], 'yangbing wide': [[7.6, 4.2, 24.6], [0, 2.6, 16.4], 44], 'yangbing mid': [[4.8, 3.5, 22.6], [1.2, 3.2, 18.6], 40], 'liyangbing wide': [[7.6, 4.2, 24.6], [0, 2.6, 16.4], 44],

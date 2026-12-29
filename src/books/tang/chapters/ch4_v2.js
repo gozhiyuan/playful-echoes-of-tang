@@ -27,7 +27,7 @@ export default {
     { id: 'corn', name: '卖玉米的', model: 'cornseller', at: 'corn', pose: 'idle', era: N, talk: 'ch4_o_corn', wander: 0 },
     { id: 'kid', name: '小孩', model: 'kid_now', at: 'kid', pose: 'idle', era: N, talk: 'ch4_o_kid', wander: 0 },
     { id: 'tour1', name: '游客', model: 'tourist_m', at: 'tour1', pose: 'sit', era: N, talk: 'ch4_o_stele', wander: 0 }, { id: 'tour2', name: '游客', model: 'tourist_f', at: 'tour2', pose: 'idle', era: N, talk: 'ch4_o_tai', wander: 0 },
-    { id: 'monk26', name: '和尚', model: 'jiadao', at: 'door26', pose: 'point', era: N, if: '!flag.x_tuiqiao_done', talk: 'ch4_o_monk', wander: 0 },
+    { id: 'monk26', name: '和尚', model: 'monk', at: 'door26', pose: 'point', era: N, if: '!flag.x_tuiqiao_done', talk: 'ch4_o_monk', wander: 0 },
   ],
   hotspots: [
     { id: 'gate', at: 'shimen', r: 1.6, era: E, label: '石门', node: 'ch4_shimen_look', if: 'flag.c4_met_dufu && !flag.c4_morning' },

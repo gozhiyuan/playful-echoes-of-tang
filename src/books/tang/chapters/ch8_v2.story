@@ -356,7 +356,7 @@
 
 ## ch8_lamp
 @if flag.x_xuetao_done
-  @cam m_lamp near
+  @cam m_lamp hands
   : 灯座底下压着一捆裁下来的白边，捋得很齐。
   > 补别人的。她的，别补。
   @cam free
