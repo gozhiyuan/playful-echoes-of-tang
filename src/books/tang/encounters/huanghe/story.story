@@ -16,7 +16,7 @@
 @fade clear 1600
 : 半座楼站在雾里。上半座还在不在，看不出来。
 : 台阶走到一半的地方，坐着一个人。
-@cam li far
+@cam libai jie3
 > 那个坐法，我认得。
 @cam free
 
@@ -34,7 +34,7 @@
 @cam free
 
 ## hh_li1
-@cam li near
+@cam libai jie
 @if again
   李白: 你鞋上有白灰。
   : 我低头看。没有。
@@ -54,7 +54,7 @@
   我: 您怎么知道是我？
   李白: 你那个鞋，走路不响。
 @end
-@cam li two
+@cam libai jie2
 我: 您坐这儿做什么？
 李白: 歇脚。
 : 石头上都是水，只有他坐的那一块是干的。
@@ -63,7 +63,7 @@
   : 现在过了晌午。
 ? 这儿才一半。
   李白: 一半好。往上是楼，往下是路。都还没有走错。
-@cam li near
+@cam libai jie
 李白: 州里请我来题一首诗。酒先喝了，推不掉。
 我: 那怎么不上去？
 李白: 上头那面墙，已经有人了。
@@ -94,7 +94,7 @@
 // 墙背后的木牌。看过，交差的时候有一句
 ## hh_pai
 @set hh_pai
-@cam pai near
+@cam paizi near
 : 墙背后挂着一块木牌，漆是新的。右边一行“题黄鹤楼”，左边一行“李白”。
 > 题目有了，落款也有了。当中空着。
 @if !flag.hh_pin
@@ -113,7 +113,7 @@
 : 一面灰墙立在当中，把楼隔成两半。进门看见的是背面，绕过来才有字。
 : 八行，从右往左。墨淡了，灰裂了，劲还在。
 > 崔颢的《黄鹤楼》。这个我背过。
-@cam gap near
+@cam que near
 : 头一行缺了一块。“昔人已乘”，底下是个黄泥窟窿，再底下一个“去”。
 @cam jiang near
 泥水匠: 上个月掉的。掉进长史的汤里了。
@@ -145,14 +145,14 @@
 @cam free
 
 ## hh_li2
-@cam li two
+@cam libai jie2
 李白: 还在么？
 ? 在。
   李白: 可惜。
   : 他说可惜，肩膀倒松下来了。
 ? 在，缺了两个字。
   : 他回过头来。今天头一回。
-@cam li near
+@cam libai jie
 我: 头一句缺了两个字。掉在汤里，叫人喝了。
 李白: 喝了？
 我: 他说咸。
@@ -190,7 +190,7 @@
 ## hh_dui0
 @face libai win_w
 @face me libai
-@cam li w
+@cam libai w
 李白: 墙归墙，景归景。我写外头，又不写墙。
 李白: 替我把窗推开。
 @goto me win_w d=.7
@@ -198,7 +198,7 @@
 @api win w 1
 @set hh_ww
 @wait 900
-@cam li w front
+@cam libai wf
 : 窗一开，雾先进来，江声后进来。
 @cam wall wide cut
 @api dropnext 1
@@ -208,12 +208,12 @@
 泥水匠: 墙。开窗就潮，潮了就掉。
 李白: 掉了几个字？
 泥水匠: 一巴掌。
-@cam li w
+@cam libai w
 李白: ……开着吧。
 李白: 我说一样，你在墙上替我找一样。他有的，我就不写。
 @mode x_hh_dui
 @set hh_dui
-@cam li w cut
+@cam libai w cut
 : 云，树，草，楼，烟。五样，都叫人写过了。
 @if flag.hh_yan
   : 还有一样，是我指的。他没有接话，把手收回袖子里。
@@ -268,7 +268,7 @@
 @api dropnext 1
 @wait 900
 泥水匠: 又一巴掌。
-@cam li n cut
+@cam libai n cut
 @if poem.c4_huanghelou
   李白: 这一扇，不推开我也知道外头是什么。
   我: 孟夫子。
@@ -290,7 +290,7 @@
 @cam free
 
 ## hh_win_s
-@cam li s back
+@cam libai sb
 : 南边这扇，插销是新的，没有人动过。我把手放上去。
 李白: 那扇别开。
 ? 推开看看。
@@ -302,7 +302,7 @@
   : 什么也看不见。只有水声，从那边过来。
   @api dropnext 1
   @wait 800
-  @cam li s cut
+  @cam libai s cut
   @goto libai li_s
   @act libai push 1.2 &
   @api win s 0
@@ -318,7 +318,7 @@
 @cam free
 
 ## hh_li3
-@cam li w
+@cam libai w
 @if !flag.hh_wn && !flag.hh_sdone && !flag.hh_l3
   @set hh_l3
   李白: 别站着。那边还有两扇窗。
@@ -343,10 +343,10 @@
 @warp me ban_me
 @api ban 0
 @api fogback
-@cam ban two cut
+@cam board two cut
 @fade clear 600
 : 泥水匠搬来一块新抹的灰板，叫他先在上头试。写坏了，刮掉不要钱。
-@cam ban near
+@cam board near
 @act libai write 2 &
 @api ban 4
 @sfx brush_write
@@ -428,7 +428,7 @@
 李白: 写得真好。
 @wait 1200
 李白: 这话别传出去。
-@cam gap near
+@cam que near
 : 就剩头一句那两个字。那两个捡不回来，在长史肚子里。
 泥水匠: 窟窿我抹平了。要写什么，趁湿写。干了不吃墨。
 @if flag.hh_let=='jie'
@@ -474,20 +474,20 @@
 @warp hh_cui cui
 @pose hh_cui write
 @warp me cui_me
-@cam cui wide cut
+@cam hh_cui wide cut
 @wait 900
-: 雾没有了。墙是新的，白得晃眼。
+: 雾没有了。墙是新的，一道缝也没有。
 : 有个人站在我刚才站的地方，袖子挽到胳膊肘，正在写字。
-@cam cui side
+@cam hh_cui side
 : “昔人已乘”。他停下来，往窗外看了一眼。
 @cam cloud view cut
 @wait 1500
 : 外头有一朵云。
-@cam gap near cut
+@cam que near cut
 @api cui 7
 @api wait
 > 白云。
-@cam cui near
+@cam hh_cui near
 崔颢: 你挡我光了。
 我: 您是——
 崔颢: 汴州来的，姓崔。
@@ -495,27 +495,27 @@
   崔颢: 外头明明有一朵。
 ? 您就这么往墙上写？
   崔颢: 墙又不收钱。
-@cam cui side
+@cam hh_cui side
 @api cui 28
 @api wait
 : 他写得很快。写到“黄鹤一去不复返”，我数了一下。
 我: 两个“黄鹤”了。
 崔颢: 两个。
 我: “白云”也两个。“空”两个，“去”两个。
-@cam cui near
+@cam hh_cui near
 崔颢: 你是来考我的？
 ? 考官看见，要扣分的。
   崔颢: 考过了。考中了，才敢这么写。
 ? 换一个字，不就行了？
   崔颢: 换了，就是我在写它。
   崔颢: 没有换，是它自己来的。
-@cam cui back cut
+@cam hh_cui back cut
 @api cui 42
 @api wait
 : 树，草，洲。写到这儿，都是外头看得见的。
 @pose hh_cui idle
 @warp hh_cui cui_b
-@cam cui out cut
+@cam hh_cui out cut
 : 他放下笔，转过身来，看着外头。看了很久。
 崔颢: 你家在哪边？
 @act me point 2.6 &
@@ -527,7 +527,7 @@
 @wait 1600
 @warp hh_cui cui
 @pose hh_cui write
-@cam cui back cut
+@cam hh_cui back cut
 : 他没有再问，转过去，接着写。
 @api cui 49
 @api wait
@@ -538,7 +538,7 @@
 @api cui 56
 @api wait
 @pose hh_cui idle
-@cam cui near cut
+@cam hh_cui near cut
 崔颢: 往后这面墙上，还有人要写吧？
 ? 有个人，在台阶上坐了一天，写不出来。
   崔颢: 那他是看见了。
@@ -551,7 +551,7 @@
 : 他把笔往袖子里一插，走了。走到门口，又回来。
 @warp hh_cui cui
 @pose hh_cui write
-@cam cui side cut
+@cam hh_cui side cut
 @api cui 57
 @api wait
 : 补了个名字。
@@ -591,7 +591,7 @@
 @face libai gap_c
 @warp me gap_me
 @face me gap_c
-@cam gap near cut
+@cam que near cut
 : 两个字大的一块新灰，还湿着。
 李白: 你书上背的，是什么？
 -> hh_gap2
@@ -636,13 +636,13 @@
   @api mark
   @wait 900
   : 他写得很慢，照着旁边的样子写。学得不像。
-  @cam gap end cut
+  @cam que end cut
   泥水匠: 一看就是后补的。
   李白: 一看就是我补的。
   > 他这辈子在黄鹤楼的墙上，题了两个字。替别人题的。
 @else
   : 他拿袖口把那一块的四边擦齐了，像给两个字留了座位。
-  @cam gap end cut
+  @cam que end cut
   泥水匠: 白抹了。
   李白: 白抹的才值钱。
   > 他这辈子，在黄鹤楼的墙上一个字也没有题。
@@ -674,7 +674,7 @@
 @cam water view cut
 @wait 1500
 : 太阳往下走，水上起了烟。
-@cam li w front cut
+@cam libai wf cut
 李白: 一样不多。
 李白: 一样不少。
 @if flag.truth=='told'
@@ -689,7 +689,7 @@
     @end
     我: 差不多就因为这个。
 @end
-@cam li s back cut
+@cam libai sb cut
 @warp libai li_n
 @warp me round_b
 : 三面窗，还有一面关着。
@@ -703,7 +703,7 @@
   @goto libai li_s d=.2
   @cam south view cut
   : 南边是上水。江从很远的地方过来，看不见头。
-  @cam li s
+  @cam libai s
   李白: 去年从那边下来的。一天就到了。
   李白: 太快。没来得及回头。
   : 他看了一会儿，把窗带上一半，留着一半。
@@ -713,7 +713,7 @@
   : 他在北边站了一会儿，又到西边站了一会儿。
   @goto libai li_s d=.2
   @wait 900
-  @cam li s back
+  @cam libai sb
   : 最后走到南边，手搭在窗上，没有推。
   李白: 那边没有什么。
   @wait 1800
@@ -727,7 +727,7 @@
 -> hh_jiao
 
 ## hh_nan2
-@cam li s
+@cam libai s
 李白: 去年在白帝，听见赦了。
 李白: 家就在上头。再往上走，就是。
 李白: 船头朝下。我就跟着船头走了。
@@ -886,7 +886,7 @@
 @cam wall flat cut
 @wait 1200
 : 窗台上搁着一支笔。他忘了拿。
-@cam gap end cut
+@cam que end cut
 @wait 1400
 @if flag.hh_bu=='huang'
   : 有两个字，灰是新的。
