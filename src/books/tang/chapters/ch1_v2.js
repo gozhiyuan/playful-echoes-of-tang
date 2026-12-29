@@ -40,6 +40,8 @@ export default {
     { id: 'weizichun', name: '韦子春', model: 'weizichun', at: 'yard', pose: 'idle', era: 756, if: OUT, talk: 'ch1_porch7', wander: 0 },
     { id: 'shisheng', name: '石生', model: 'shisheng', at: 'door7t', pose: 'idle', era: 756, if: OUT, talk: 'ch1_tea7', wander: 0 },
   ],
+  // 鞋：漂在潭里，后来晾在石头上。读档重进也得在
+  props: [{ id: 'shoe', at: 'shoe_w', if: 'flag.c1_met && !flag.c1_shoe', model: 'shoe', float: true }, { id: 'shoe', at: 'slab', if: 'flag.c1_shoe && !flag.c1_qiao', model: 'shoe' }],
   hotspots: [
     { id: 'cat1', at: 'cat1', r: 1.6, label: '墨团', node: 'ch1_cat1', if: 'flag.c1_cat==1', auto: true },
     { id: 'cat2', at: 'cat2', r: 1.6, label: '墨团', node: 'ch1_cat2', if: 'flag.c1_cat==2', auto: true },

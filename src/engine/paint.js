@@ -95,7 +95,10 @@ export function paintMat(o = {}) {
         c*=mix(vec3(1.),vec3(.84+.32*nB.r),uWash*.8);
         c=mix(c,c*vec3(1.06,1.0,.92),(nA.r-.5)*uWash);
         if(uStrata>0.){float st=texture2D(uNoise,vec2(dot(vWP.xz,vec2(.7,.71))*.07,vWP.y*.018)).b;float stm=smoothstep(.52,.68,st+(nA.g-.5)*.12)*(1.-an.y*.8);c=mix(c,c*.55,stm*uStrata);}
-${TEXFRAG}
+${TEXFRAG}${foliage ? `
+        {float bm=smoothstep(.012,.04,pBase.r-pBase.g)*(1.-smoothstep(.48,.6,pBase.g))*smoothstep(.5,.62,pBase.b/max(pBase.r,.001))*(1.-smoothstep(9.,22.,length(vViewPosition)));   // 近处的树皮：竖纹、裂口，背光处也看得出是木头
+        if(bm>0.){vec2 bt=normalize(vec2(-wn.z,wn.x)+1e-4);vec2 bu=vec2(dot(vWP.xz,bt),vWP.y);float gr=texture2D(uNoise,bu*vec2(.3,.14)).b*.65+texture2D(uNoise,bu*vec2(.13,.05)+.37).b*.35;
+        c=mix(c,(c+vec3(.05,.042,.034))*mix(.62,1.42,smoothstep(.34,.66,gr)),bm);}}` : ''}
         float sky=.5+.5*wn.y;
         vec3 lit=mix(uShade*(.82+.18*sky),uSunCol,sh)+lamps(vWP,wn);
         {float hi=max(lit.r,max(lit.g,lit.b));if(hi>.92)lit*=(.92+.34*(1.-exp(-(hi-.92)/.5)))/hi;} // 灯下压高光：贴着炭火脸也不发白

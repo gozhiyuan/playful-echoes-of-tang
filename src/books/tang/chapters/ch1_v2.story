@@ -273,6 +273,9 @@
 @end
 
 ## ch1_seedling
+@goto me seedling
+@face me seedling+0,0,.9
+@cam seedling near
 : 老松脚底下冒出几棵小的，一掌高，挤在一起晒太阳。
 @if flag.leave_ch1
   : 少了哪一棵，看不出来。
@@ -281,14 +284,17 @@
 @else
   ? 连土挖一棵，带上
     @set c1_has_pine
-    @act me crouch 1.6 &
+    @hand me seedling+0,0,.76 h=.08 stay &
+    @wait 700
     @sfx dig
     : 我拿地铁卡挖的。边口正好。
+    @hand me none
     > 种哪儿，还没想好。
   ? 不挖。它们挤着挺好。
     @heart jing 1
     : 一只蚂蚁从这棵走到那棵，中间歇了一回。
 @end
+@cam free
 
 ## ch1_pine7
 : 三十一年，它又往右让了一点。

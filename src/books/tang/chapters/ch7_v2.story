@@ -1152,24 +1152,28 @@
 // ───────── 六、夜 ─────────
 
 ## ch7_dusk
+@set c7_unlit
 @set c7_night
 @peel off
 @time night
 @era 762
-@warp player bedside
+@warp player bedside+0,0,-1.15
+@face player libai
+@warp xiaoman lampb_x
+@face xiaoman lampb
 @cam libai~me mid
-@goto xiaoman bedside+.95,0,.1 now face=bed
-@prop ld at bed~bedside:.75 model=lamp
-@act xiaoman pickup 2 &
-@cam xiaoman~libai near
 : 天黑得很快。
+@cam lampb mid
+@hand xiaoman lampb+0,.45,0 LR h=.5 stay &
+@wait 1100
+@set c7_unlit false
 @if flag.buried_lamp
   : 小满点了灯，放在榻边。灯座的缝里还有长安的土。
   小满: 在地底下待了十几年，一点就着。
 @else
-  @hand xiaoman ld LR h=.32 1800 &
   : 小满点了灯，放在榻边，拿手拢了拢。
 @end
+@hand xiaoman none
 @cam libai~me mid
 // 不演：已经坐着了
 : 他坐起来了，背后垫着三个枕头，还披了件袍子。

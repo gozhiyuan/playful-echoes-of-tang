@@ -42,6 +42,7 @@ export default {
       P('limu', '李母', M.mu, 'limu', 'men_mu', 'flag.ym_jie && !flag.ym_ye'), P('limu', '李母', M.mu, 'limu', 'desk_mu', YE), P('limu', '李母', M.mu, 'limu', 'mu_pot', ZAO), P('limu', '李母', M.mu, 'limu', 'mu_kan', 'flag.ym_hui && !flag.ym_end'), P('limu', '李母', M.mu, 'limu', 'mu_pot', 'flag.ym_end', { talk: 'ym_mu_n' }),
       P('hanyu', '韩愈', M.han, 'hanyu', 'h_han', `flag.ym_nei && !flag.ym_hui`, { pose: 'sit' }), P('menfang', '门房', M.men, 'menfang', 'h_men', LUO),
     ],
+    props: [{ id: 'ym_bag', at: 'desk+.35,0,.95', if: 'flag.ym_wen && !flag.ym_luo', model: 'x_nang', scale: .9 }],
     hotspots: [
       { id: 'jie', at: 'he0', r: 3, label: '接口袋', node: 'ym_jie_n', if: '!flag.ym_jie' }, { id: 'men', at: 'gate', r: 1.6, label: '进院子', node: 'ym_men', if: 'flag.ym_jie && !flag.ym_men' },
       { id: 'leave', at: 'gate', r: 1.7, label: '走了', node: 'ym_leave', if: 'flag.ym_end' }, { id: 'shi', at: 'shi', r: 1.7, label: '柿子', node: 'ym_shi', if: 'flag.ym_end && !flag.ym_shi' },

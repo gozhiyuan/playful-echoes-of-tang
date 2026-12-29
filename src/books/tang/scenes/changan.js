@@ -52,7 +52,7 @@ export default {
     k.put(A.hut({ w: 5.2, d: 3.8, seed: 2, ruin: ru(.35), lit: !po }), 35.2, 30, -90); k.put(A.hut({ w: 5.4, d: 4, seed: 5, ruin: ru(.2), lit: !po }), 34.6, 46.4, 180); k.put(A.fence({ l: 4, seed: 3, ruin: ru(.6) }), 31.2, 47, 90);
     // 李白寓园
     WL(38.6, 26.6, 38.6, 34.5, { h: 2.5 }); k.put(A.moongate({ w: 5, h: 3.1 }), 38.6, 37, 90); WL(38.6, 39.5, 38.6, 49.6, { h: 2.5 }); WL(38.6, 26.6, 55, 26.6, { h: 2.2, window: true }); WL(58, 26.6, 61, 26.6, { h: 2.2 }); WL(61, 26.6, 61, 50, { h: 2.6 });
-    H(49, 46.4, 180, { w: 12, d: 4.6, bays: 5, over: 1.5, h: 3, roof: 'xieshan', ruin: .3 }); k.put(A.pavilion({ n: 6, r: 2.1, h: 2.6, ruin: ru(.3) }), 57.3, 38.4, -60); k.put(A.winetable(), 48.6, 37.4, 0); k.put(A.stonelantern({ lit: !po }), 45.6, 34.6); k.put(A.stonelantern({ lit: !po }), 52.6, 42.2);
+    H(49, 46.4, 180, { w: 12, d: 4.6, bays: 5, over: 1.5, h: 3, roof: 'xieshan', ruin: .3 }); k.put(A.pavilion({ n: 6, r: 2.1, h: 2.6, ruin: ru(.3) }), 57.3, 38.4, -60); k.put(A.winetable({ stone: true }), 48.6, 37.4, 0); k.put(A.stonelantern({ lit: !po }), 45.6, 34.6); k.put(A.stonelantern({ lit: !po }), 52.6, 42.2);
     // 北岸：酒肆、市屋、大宅
     H(-27, -5.5, 90, { w: 15, d: 11, tiers: 2, bays: 5, h: 3.7, open: 'front', ruin: .55, over: 1.9 }, 'lou'); H(-49, -5.5, 0, { w: 14, d: 7.5, bays: 5 }); WL(-39.5, 1.5, -39.5, -13);
     H(32.5, -6, -90, { w: 14.5, d: 8.4, tiers: 2, bays: 5, h: 3.6 }, 'lou'); H(48, -1, 0, { w: 13, d: 6.6, bays: 5, roof: 'xieshan' }); H(56, -11.4, -90, { w: 6, d: 5.6, bays: 2, over: 1.3, roof: 'xuanshan' }); WL(43, -10, 51.5, -10);
