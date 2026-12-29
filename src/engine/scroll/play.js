@@ -1,4 +1,5 @@
 // 长卷玩法层：装卷、取景、揭、插画特写、留/记/路/时辰，和景物道具。game.js 在 world.scroll 为真时转到这里。
+import * as ink from '../ink.js';
 import * as THREE from 'three';
 import { ScrollWorld } from './world.js';
 import { ScrollView } from './render.js';
@@ -50,12 +51,13 @@ export const cmds = {
   panel(g, a) { if (!g.world.scroll) return g.world.panel?.(a[0]); const p = g.world.def.panels.find((p) => p.id === a[0]); if (p) { g.pl.pos.x = a[1] === 'end' ? p.x[1] - 1.5 : p.x[0] + 1.5; g.pl.pos.y = g.world.heightAt(g.pl.pos.x); g.world.cam.snap = 1; g.catNear(); } },
   memo(g, a) { const id = a[a.length - 1], m = memoOf(g, id), s = g.state; s.memos ||= []; if (s.memos.includes(id)) return; s.memos.push(id); if (!m) { console.warn('memo?', id); return; } g.audio.sfx('paint', .4); const who = g.book.cast[m.who || a[0]]?.name || a[0]; g.ui.memo?.(who, m) ?? g.ui.toast(who + '会记得。'); },
   road(g, a) { const s = g.state; s.roads ||= []; if (!s.roads.includes(a[0])) s.roads.push(a[0]); if (!roadOf(g, a[0])) console.warn('road?', a[0]); (g.meta.roads ||= []).includes(a[0]) || (g.meta.roads.push(a[0]), g.saveMeta()); },
+  lead(g, a) { ink.lead(g, a[0]); }, // 外传的引子，见 engine/ink.js
   know(g, a) { (g.meta.knows ||= []).includes(a[0]) || (g.meta.knows.push(a[0]), g.saveMeta()); },
   hour(g, a) { const s = g.state; const more = g.settings.way === 'wander' ? 2 : 0; if (a[0] === 'set') s.hour = +a[1] + more; else s.hour = Math.max(0, (s.hour ?? 0) - +(a[0] || 1)); g.ui.hours?.(s.hour, g.chapter.hours + more); },
   async compose(g, a) { const { runCompose } = await import('./verse.js'); await runCompose(g, a[0]); },
   async ask(g, a) { const { runAsk } = await import('./verse.js'); await runAsk(g, a[0]); }
 };
-export const get = (g, k) => { const s = g.state, i = k.indexOf('.'), a = i < 0 ? k : k.slice(0, i), b = i < 0 ? '' : k.slice(i + 1); if (a === 'memo') return (s.memos || []).includes(b); if (a === 'road') return (s.roads || []).includes(b); if (a === 'knows') return (g.meta.knows || []).includes(b); if (k === 'again') return s._x ? !!s._again : (g.meta.runs || 0) > 0 || (g.meta.played || []).includes(s.chapter); if (k === 'hour') return s.hour ?? 0; if (k === 'way') return g.settings.way || 'poet'; if (k === 'flag.era' || k === 'era') return g.world?.era; };
+export const get = (g, k) => { const s = g.state, i = k.indexOf('.'), a = i < 0 ? k : k.slice(0, i), b = i < 0 ? '' : k.slice(i + 1); if (a === 'memo') return (s.memos || []).includes(b); if (a === 'road') return (s.roads || []).includes(b); if (a === 'flag' && !s._x && /^x_\w+_done$/.test(b)) return s.flags[b] || g.meta.xf?.[b] || false; /* 上一局去过的外传，这一局的人也认得 */ if (a === 'knows') return (g.meta.knows || []).includes(b); if (k === 'again') return s._x ? !!s._again : (g.meta.runs || 0) > 0 || (g.meta.played || []).includes(s.chapter); if (k === 'hour') return s.hour ?? 0; if (k === 'way') return g.settings.way || 'poet'; if (k === 'flag.era' || k === 'era') return g.world?.era; };
 // ---------- 道具：画出来的物件 ----------
 export function prop(g, st, a, amp) {
   const w = g.world, id = a[0], how = a[1]; let p = st.props.get(id); if (how === 'off') { if (p) { p.p.on = false; p.p.o.if = '0'; setTimeout(() => p.p.kill(), 1400); st.props.delete(id); } return; } const q = st.at(a[2]); if (!q) return; const kv = (k) => a.find((x) => x.startsWith(k + '='))?.slice(k.length + 1), model = kv('model') || p?.model || id, D = w.def.items?.[model] || {};

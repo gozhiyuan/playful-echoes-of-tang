@@ -414,6 +414,10 @@
 @if !flag.c5_o_hu
   @set c5_o_hu
   胡姬: 打烊了。你昨晚的碗还在那儿，没人动。
+  @if flag.x_baixue_done
+    胡姬: 你靴子上的泥是白的。那是轮台的碱。
+    胡姬: 还下雪吗？……八月就下？那就好，没改。
+  @end
 @else
   胡姬: 还有事？
 @end
@@ -617,6 +621,10 @@
 @end
 
 ## ch5_n_tavern
+@if flag.x_qiting_done
+  : 有一面墙没倒，上头那几道杠，熏得更黑了。
+  > 王之涣那顿酒钱，还挂着。
+@end
 @if item.charcoal || flag.c5_night
   : 瓦堆上一个浅坑。猫走了。
 @elif flag.c5_stash || flag.c2_warn
@@ -939,6 +947,8 @@
     @memo dufu c5_gou
 @else
   杜甫: 第二十四户，问着了。姓陈，往南走了，有人看见。
+  杜甫: 捎话回来，说苏州半夜还有人敲钟，敲得他睡不着。
+  @lead fengqiao
 @end
 ? 坐下，陪他一会儿。（一个时辰） {if hour>0 && !flag.c5_yueye}
   -> ch5_yueye

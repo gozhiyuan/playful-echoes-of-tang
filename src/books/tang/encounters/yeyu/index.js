@@ -21,7 +21,7 @@ addArt({
   x_xichuang(b) { const { g } = b; b.wash([[0, 0], [300, 0], [300, 420], [0, 420]], '#26323f', .78, 3); b.soft(b.blob(168, 262, 120, 120, .2), '#e6a552', .55, 34); g.save(); g.fillStyle = 'rgba(246,226,176,.88)'; g.fillRect(74, 92, 152, 178); g.strokeStyle = 'rgba(58,38,30,.9)'; g.lineWidth = 7; g.strokeRect(74, 92, 152, 178); g.lineWidth = 2.6; g.beginPath(); for (let i = 1; i < 6; i++) { g.moveTo(74 + i * 25.4, 92); g.lineTo(74 + i * 25.4, 270); } for (let i = 1; i < 6; i++) { g.moveTo(74, 92 + i * 29.6); g.lineTo(226, 92 + i * 29.6); } g.stroke(); g.fillStyle = '#efe2c6'; g.fillRect(143, 296, 13, 62); g.fillStyle = '#ffd46a'; g.beginPath(); g.ellipse(149, 284, 6, 14, 0, 0, 7); g.fill(); g.strokeStyle = 'rgba(205,220,228,.35)'; g.lineWidth = 1.2; g.beginPath(); for (let i = 0; i < 46; i++) { const X = (i * 67) % 300, Y = (i * 113) % 400; g.moveTo(X, Y); g.lineTo(X - 5, Y + 24); } g.stroke(); g.restore(); },
 });
 export default {
-  id: 'yeyu', title: '夜雨寄北', poet: '李商隐', year: '大中年间（847—858）', place: 'gorge', unlock: 'reach.ch7', card: 'x_xichuang',
+  id: 'yeyu', title: '夜雨寄北', poet: '李商隐', year: '大中年间（847—858）', place: 'gorge', unlock: 'reach.ch7', lead: { ch: 'ch6', hear: '白帝城的积雨里，映着一扇点蜡烛的窗。' }, card: 'x_xichuang',
   blurb: '漏雨的亭子里有人写信。信上问归期，他写的是归期以后。', models: M,
   def: {
     id: 'yeyu', no: '外传', title: '夜雨寄北', sub: '大中年间 · 秋 · 巴山', scene: 'gorge', variant: null, spawn: 'x_yy_in', time: 'night', weather: 'rain', music: 'none', story, start: 'yy_start', setup, models: Object.values(M),

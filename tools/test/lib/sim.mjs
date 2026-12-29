@@ -1,7 +1,7 @@
 // 剧情模拟器：不开浏览器，几毫秒走完一章。条件、改状态的命令、存档字段用的都是游戏本身的代码（Game.prototype.cmd / get、scroll/play.js），
 // 只有“走路、演出、画面”被跳过。它回答的是：剧情会不会走死、哪些话谁也听不到、哪些选项点不着。走不走得过去、按键灵不灵，归 test:play 管。
 import { load, rng, read, has } from './load.mjs';
-const LOGIC = new Set(['set', 'bond', 'heart', 'item', 'image', 'codex', 'poem', 'novel', 'quote', 'memo', 'road', 'know', 'hour', 'peel']);
+const LOGIC = new Set(['set', 'bond', 'heart', 'item', 'image', 'codex', 'poem', 'novel', 'quote', 'memo', 'road', 'know', 'lead', 'hour', 'peel']);
 const noop = new Proxy(function () { }, { get: (_, k) => k === 'then' ? undefined : k === Symbol.toPrimitive ? () => 0 : noop, apply: () => undefined });
 const hits = (key, n = 1) => ({ k: 'cmd', c: '__hit', a: [key], rest: '', n });
 /** 每条支路开头埋一个记号，走到就记一笔 */

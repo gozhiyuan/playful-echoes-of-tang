@@ -14,6 +14,7 @@ import story from './story.story?raw';
 export default {
   id: ${q(id)}, title: ${q(title)}, poet: ${q(poet)}, year: '待写：哪一年', place: ${q(place)}, blurb: '待写：一句话，让人想点进来。',
   unlock: '',                       // 何时出现在舆图上。'' = 一开始就有；'reach.ch3' = 主线到过第三章；'meta.done' = 通关后
+  // lead: { ch: 'ch3', hear: '待写：主线里漏出来的那一句，二十二字以内' },   // 主线剧本里写 @lead ${id}，舆图上才显；见 docs/EXTEND.md
   def: {
     id: ${q(id)}, no: '外传', title: ${q(title)}, sub: '待写：年号 · 季节 · 地点', scene: ${q(sc)}, variant: ${sc === 'changan' ? "'sheng'" : 'null'},${o.v2 ? `
     // 有 v2 这一项就用新版界面。eras 两层年代时剧本里可以 @era；cg 是插画的取景；sound({p,era…}) 按站的地方混声音（docs/V2/AUDIO.md）。都可以留空

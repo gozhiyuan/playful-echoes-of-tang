@@ -1,4 +1,5 @@
 // 《梦回大唐》UI 总入口。契约见 docs/UI.md。
+import { dot } from '../engine/ink.js';
 import { startPad } from '../platform/index.js';
 import { install as installV2 } from './v2.js';
 import './ui.css';
@@ -52,14 +53,14 @@ export class UI {
     const H = this.hudEl; this.goalEl = h('div.goal', null, h('i.tick'), h('div', null, h('span.gt'), h('span.gl', null, h('i.ga', { text: '↑', 'aria-hidden': 'true' }), h('em.gd'))));
     this.battEl = h('div.batt', { title: '手机电量' }, h('i', null, h('b')), h('span'));
     this.bookBtn = btn('hbtn.hb-book', [h('i.ico-scroll'), h('span', { text: '行卷' }), h('kbd', { text: 'B' }), this.dotEl = h('i.udot')], () => this.requestBook(), { 'aria-label': '打开行卷' });
-    this.mapBtn = btn('hbtn.hb-map', [h('i.ico-map'), h('span', { text: '舆图' }), h('kbd', { text: 'M' })], () => this.requestMap(), { 'aria-label': '打开舆图' }); this.backBtn = btn('hbtn.hb-back', [h('i.ico-back'), h('span', { text: '归卷' })], () => { if (!this.modals.length) this.game?.leaveExplore?.(); }, { 'aria-label': '归卷，回到主线' });
+    this.mapBtn = btn('hbtn.hb-map', [h('i.ico-map'), h('span', { text: '舆图' }), h('kbd', { text: 'M' }), h('i.inkdot')], () => this.requestMap(), { 'aria-label': '打开舆图' }); this.backBtn = btn('hbtn.hb-back', [h('i.ico-back'), h('span', { text: '归卷' })], () => { if (!this.modals.length) this.game?.leaveExplore?.(); }, { 'aria-label': '归卷，回到主线' });
     this.gazeBtn = btn('hbtn.hb-gaze', [h('i.ico-eye'), h('span', { text: '入神' }), h('kbd', { text: 'Q' })], () => this.input.setGaze(!this.input.gazeOn), { 'aria-label': '入神' });
     this.actBtn = btn('act', [h('i.ring'), h('span')], () => this.input.emit('interact'), { 'aria-label': '交互' }); this.actBtn.addEventListener('pointerdown', () => this.input.buttons.add('interact')); for (const n of ['pointerup', 'pointercancel', 'pointerleave']) this.actBtn.addEventListener(n, () => this.input.buttons.delete('interact'));
     this.promptEl = h('div.prompt', null, h('kbd', { text: 'E' }), h('span')); this.stickEl = h('div.stick', null, h('i'), h('b'));
     H.append(this.goalEl, h('div.hud-r', null, this.battEl, h('span.roam', { text: '漫游' }), this.backBtn, this.bookBtn, this.mapBtn, this.gazeBtn), this.promptEl, this.actBtn, this.stickEl);
   }
   hud(on) { this.el.classList.toggle('hud-on', !!on); if (on) this.syncHud(); else { this.stopSkip(); this.promptEl.classList.remove('in'); this.actBtn.classList.remove('in'); this._ilab = null; } }
-  syncHud() { if (!this._talk) this.stopSkip(); this.el.classList.toggle('exploring', !!this.state._x); this.syncDot(); Q.watchSides(this); const s = this.state, c = this.book_.chapters?.find(x => x.id === s.chapter); const b = c?.battery; this.battEl.style.display = b == null ? 'none' : ''; if (b != null) { this.battEl.lastChild.textContent = b + '%'; this.battEl.querySelector('b').style.width = Math.max(6, b) + '%'; this.battEl.classList.toggle('low', b <= 15); } this.applySettings(); }
+  syncHud() { if (!this._talk) this.stopSkip(); this.el.classList.toggle('exploring', !!this.state._x); this.syncDot(); this.inkDot(); Q.watchSides(this); const s = this.state, c = this.book_.chapters?.find(x => x.id === s.chapter); const b = c?.battery; this.battEl.style.display = b == null ? 'none' : ''; if (b != null) { this.battEl.lastChild.textContent = b + '%'; this.battEl.querySelector('b').style.width = Math.max(6, b) + '%'; this.battEl.classList.toggle('low', b <= 15); } this.applySettings(); }
   // dir：目标相对镜头的方位（弧度，0 为正前，顺时针为正）；look：远远看着就行，不用走过去
   goal(text, dist, dir = null, look = false) { const A = this.goalEl.querySelector('.ga'); A.style.display = dir == null || (!look && dist != null && dist < 5) ? 'none' : ''; if (dir != null) A.style.transform = `rotate(${dir.toFixed(2)}rad)`; const G = this.goalEl; if (!text) { G.classList.remove('in'); this._goal = null; return; } if (text !== this._goal) { const old = this._goal, k = (this.state._x ? 'x' : '') + this.state.chapter; const finish = Q.goalDone(this, old, text, k); this._goal = text; if (finish) { G.classList.remove('in'); setTimeout(() => { if (this._goal !== text) return; G.querySelector('.gt').textContent = text; G.classList.add('fresh'); G.offsetWidth; G.classList.add('in'); setTimeout(() => G.classList.remove('fresh'), 2600); }, 1750); return; } const set = () => { G.querySelector('.gt').textContent = text; G.classList.remove('in'); G.offsetWidth; G.classList.add('in'); }; if (G.classList.contains('in')) { G.classList.remove('in'); setTimeout(() => this._goal === text && set(), 350); } else set(); } const d = look ? '不用走过去，在这儿就能看' : dist == null || !isFinite(dist) ? '' : dist < 5 ? '就在近旁' : `约 ${CN(dist < 30 ? Math.round(dist / 1.5) : Math.round(dist / 15) * 10)} 步`; const e = G.querySelector('.gd'); if (e.textContent !== d) e.textContent = d; }
   // 附近有可入神之物：点亮“入神”
@@ -185,6 +186,8 @@ export class UI {
   // 典故未读
   unread(s = this.state) { return (s.codex || []).filter(id => s.cx?.[id] && !s.cx[id].r && this.book_.codex?.[id]); }
   markRead(id) { const s = this.state; if (!s.codex?.includes(id)) return; const c = (s.cx ||= {})[id] ||= {}; if (!c.r) { c.r = 1; this.syncDot(); } }
+  /** 舆图两个字边上那一点墨：听见了外传的引子，还没打开舆图看过 */
+  inkDot() { const g = this.game; if (!g?.book || !g.has) return; const on = dot(g); this.mapBtn.classList.toggle('wet', on); this.mapBtn.setAttribute('aria-label', on ? '打开舆图，有一处墨还没干' : '打开舆图'); }
   syncDot() { const n = this.state?.codex ? this.unread().length : 0; this.dotEl.textContent = n > 9 ? '9+' : n || ''; this.dotEl.classList.toggle('on', n > 0); }
   nameEntry() { return nameEntry(this); }
   chapterCard(o) { return chapterCard(this, o); }

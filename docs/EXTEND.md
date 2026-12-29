@@ -137,6 +137,16 @@ node tools/check_pack.mjs liangzhou
 ### 舆图上的地点
 `place` 填 `src/books/tang/places.js` 里的名字。已经备好、专等外传来用的有洛阳 luoyang、成都 chengdu、武昌、扬州 yangzhou、凉州 liangzhou、玉门关、会稽、浔阳 xunyang、宣城、金陵 jinling、洪州、幽州 youzhou、鹳雀楼、终南山、永州 yongzhou 等。没有的照样子加一行，`ll` 是经纬度。
 
+### 玩家怎么知道有这一篇
+不弹窗，不列清单。主线某一章里**漏**出一点你这篇的东西，就一两句：一声弦，一幅没画人的画。剧本那一处写一行 `@lead liangzhou`，舆图上那个地方才洇出墨来。`index.js` 里配两样，都可以不写：
+
+```js
+lead: { ch: 'ch2', hear: '酒肆墙上，有人画了个多出来的杯子。' },            // 引子在哪一章；hear 二十二字以内，舆图和卷末用
+back: { road: 'x_liangzhou_ask', text: '那只杯子，你没有问。' },              // 第二回真不一样才写；这条岔路走过了就不再说
+```
+
+不写 `lead`，就按 `unlock` 开。走完全书的人，全都看得见。去过以后，主线里最好有一个人或一样东西认得它：条件 `flag.x_liangzhou_done`。想法和现有各篇的落点见 `docs/V2/x_entry.md`。
+
 ## 五、人物的样子
 
 1. **先借。** `model: 'villager_m'`、`'monk'`、`'dufu'`、`'wangwei'`……所有名字在 `public/assets/models/`。故事立住了再做模型。

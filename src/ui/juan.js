@@ -1,6 +1,7 @@
 // 卷末：把这一章你走过的画成一幅手卷。右起：引首、画（你留下的东西在上面）、你的诗、他们的信、走过的路、没走的路。可以横着看，也可以存成一张长图。
 import { h, btn, enter, leave, CN, sleep } from './dom.js';
 import { grab } from '../engine/asset.js';
+import { waiting } from '../engine/ink.js';
 const HT = 900, INK = '#2b2622', PALE = 'rgba(43,38,34,.36)', RED = '#a8322a';
 const pic = async (p) => { try { return await createImageBitmap(await (await grab(`art/${p}.webp`)).blob()); } catch { return null; } };
 const SIDE = '，。、；：！？', TURN = '—…（）《》“”「」〈〉-';
@@ -22,7 +23,7 @@ export async function drawJuan(g, ch, s) {
   if (mine) block(mine.lines.length * 74 + 190, (x, X) => { let cx = X - 60; x.fillStyle = INK; x.font = '40px "EOT Brush"'; column(x, [...mine.title], cx, 160, 40); cx -= 84; x.font = '46px "EOT Brush"'; for (const l of mine.lines) { column(x, [...l], cx, 200, 46, 1.2); cx -= 74; } stamp(x, s.player.name || '贾淳', cx + 8, 640); });
   for (const t of L) { const C = cols(t, 21); block(C.length * 46 + 110, (x, X) => { let cx = X - 60; x.fillStyle = INK; x.font = `${zL}px "EOT Kai"`; for (const c of C) { column(x, c, cx, 150, zL); cx -= 46; } }); }
   const list = (name, A, key, col) => { if (!A.length) return; const C = A.flatMap(([, r]) => cols(r[key], 22)); block(C.length * 42 + 150, (x, X) => { let cx = X - 60; x.fillStyle = col; x.font = '40px "EOT Brush"'; column(x, [...name], cx, 160, 40); cx -= 68; x.font = '26px "EOT Kai"'; for (const c of C) { column(x, c, cx, 150, 26); cx -= 42; } }); };
-  list('走过的', mineR, 'text', INK); list('没走的', not, 'hint', PALE);
+  list('走过的', mineR, 'text', INK); list('没走的', not, 'hint', PALE); if (!g.book.hush?.noout?.includes(ch.id)) list('画外', waiting(g.book, g.meta, s).filter((e) => e.lead?.ch === ch.id).map((e) => [e.id, e.lead]), 'hear', INK);
   const W = blocks.reduce((a, b) => a + b.w, 0) + 120, c = document.createElement('canvas'); c.width = Math.ceil(W); c.height = HT; const x = c.getContext('2d'); x.fillStyle = '#efe6d0'; x.fillRect(0, 0, W, HT); let r = 7; for (let i = 0; i < W * 1.6; i++) { r = (r * 1103515245 + 12345) >>> 0; x.fillStyle = r & 64 ? 'rgba(120,96,58,.05)' : 'rgba(255,252,240,.16)'; x.fillRect((r >>> 7) % W, ((r >>> 3) ^ (i * 7919)) % HT, 6 + (r % 26), 1); }
   for (const y of [0, HT - 46]) { x.fillStyle = '#4d5f58'; x.fillRect(0, y, W, 46); x.fillStyle = 'rgba(224,206,158,.35)'; for (let i = 0; i < W; i += 46) { x.beginPath(); x.arc(i + 23, y + 23, 9, 0, 7); x.fill(); } } x.fillStyle = '#b89b5e'; x.fillRect(0, 46, W, 3); x.fillRect(0, HT - 49, W, 3);
   x.textAlign = 'center'; x.textBaseline = 'middle'; let X = W - 60; for (const b of blocks) { x.save(); b.draw(x, X); x.restore(); X -= b.w; } for (const im of [...ims, ...pi]) im?.close?.(); return c;
@@ -32,8 +33,9 @@ export async function juanwei(ui, g, ch, s) {
   const c = await ui.loading(drawJuan(g, ch, s)); s.keeps ||= {}; s.keeps[ch.id] = 1; const url = await new Promise((r) => c.toBlob((b) => r(URL.createObjectURL(b)), 'image/webp', .9)); await new Promise((done) => {
     const im = h('img', { src: url, alt: `${ch.title}：这一章的手卷`, draggable: 'false' }), v = h('div.juan-v', { tabindex: '0' }, im), end = async () => { removeEventListener('keydown', key, true); await leave(el, 700); URL.revokeObjectURL(url); done(); };
     const save = () => { c.toBlob((b) => g.saveFile(`梦回大唐·${ch.title}.png`, b), 'image/png'); };
-    const el = h('div.juan', { role: 'dialog', 'aria-label': '卷末' }, v, h('div.juan-f', null, h('small', { text: '手卷从右往左看，可以拖着走' }), btn('eot-plain', '存成长图', save), btn('eot-btn', '收起手卷', end)));
-    const key = (e) => { if (e.key === 'Escape' || e.key === 'Enter') { e.stopPropagation(); e.preventDefault(); end(); } else if (e.key === 'ArrowLeft') v.scrollBy({ left: -240, behavior: 'smooth' }); else if (e.key === 'ArrowRight') v.scrollBy({ left: 240, behavior: 'smooth' }); }; addEventListener('keydown', key, true);
+    /* 两章之间最适合出去走走：去完回来，正好是下一章开头 */ const out = g.book.hush?.noout?.includes(ch.id) || !waiting(g.book, g.meta, s).length ? null : btn('eot-plain', '画外走走', async () => { auto = 0; const r = await ui.map({ title: true, save: s }); if (r?.explore) { g._out = r; end(); } });
+    const el = h('div.juan', { role: 'dialog', 'aria-label': '卷末' }, v, h('div.juan-f', null, h('small', { text: '手卷从右往左看，可以拖着走' }), btn('eot-plain', '存成长图', save), out, btn('eot-btn', '收起手卷', end)));
+    const key = (e) => { if (ui._map) return; if (e.key === 'Escape' || e.key === 'Enter') { e.stopPropagation(); e.preventDefault(); end(); } else if (e.key === 'ArrowLeft') v.scrollBy({ left: -240, behavior: 'smooth' }); else if (e.key === 'ArrowRight') v.scrollBy({ left: 240, behavior: 'smooth' }); }; addEventListener('keydown', key, true);
     let d = null, auto = 1; v.addEventListener('pointerdown', (e) => { auto = 0; if (e.pointerType === 'mouse') { d = { x: e.clientX, s: v.scrollLeft }; v.setPointerCapture(e.pointerId); } }); v.addEventListener('pointermove', (e) => { if (d) v.scrollLeft = d.s - (e.clientX - d.x); }); for (const n of ['pointerup', 'pointercancel']) v.addEventListener(n, () => d = null); v.addEventListener('wheel', (e) => { auto = 0; v.scrollLeft -= e.deltaY; e.preventDefault(); }, { passive: false });
     ui.el.append(el); im.decode?.().catch(() => { }).then(async () => { v.scrollLeft = 1e6; enter(el); await sleep(1800); let p = v.scrollLeft; const roll = () => { if (!auto || !el.isConnected) return; p -= 1.1; v.scrollLeft = p; if (p > 0) requestAnimationFrame(roll); }; roll(); });
   });

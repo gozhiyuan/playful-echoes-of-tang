@@ -29,7 +29,7 @@ addArt({
 });
 const day = '!flag.bx_night', morn = 'flag.bx_dawn && !flag.bx_feast', feast = 'flag.bx_feast && !flag.bx_gate', gate = 'flag.bx_gate';
 export default {
-  id: 'baixue', title: '白雪歌', poet: '岑参', year: '天宝十三载（754）八月', place: 'luntai', unlock: 'reach.ch5', card: 'x_mayin',
+  id: 'baixue', title: '白雪歌', poet: '岑参', year: '天宝十三载（754）八月', place: 'luntai', unlock: 'reach.ch5', lead: { ch: 'ch2', hear: '米七娘说，过轮台，八月里一夜就白了。' }, back: { road: 'x_baixue_stay', text: '雪上还有马蹄印的时候，你就转身了。' }, card: 'x_mayin',
   blurb: '八月下雪了。有个人要回家，有个人要写诗，墨冻住了。', models: M,
   scenes: { x_luntai: () => import('./scene.js') },
   def: {

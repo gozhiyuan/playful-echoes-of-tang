@@ -988,6 +988,9 @@
   @goto cat steps
   : 墨团把前脚放进去试了试。正好。
 @end
+: 积雨里映着一扇窗，点着蜡烛。
+> 我抬头看。崖上没有人家。
+@lead yeyu
 @cam free
 
 ## ch6_n_beach
@@ -1877,6 +1880,10 @@
 @cam boatman side
 @act boatman knock 1.6 &
 老艄公: 看什么，补船呢。你们那位先生，一天吐了我三舱。
+@if flag.x_pipa_done
+  老艄公: 再往下是浔阳。那一段夜里老有人弹琵琶，船上又没有人。
+  > 是还没有。再等五十七年。
+@end
 @cam boatman near
 我: 到江陵，真要两天？
 老艄公: 他要再吐，三天。
