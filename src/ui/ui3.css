@@ -73,7 +73,7 @@
 .endpg .t-menu{display:grid!important;grid-template-columns:repeat(2,minmax(0,auto));gap:20px 56px!important;justify-content:start}.endpg .tm b{white-space:nowrap}
 @media (max-width:760px){.endpg .t-menu{grid-template-columns:1fr;gap:14px!important}.endpg .tm small{display:block;margin:0;text-indent:0}}
 /* 桌面窄窗：没有触屏按钮，顶栏带字较宽，目标挪到顶栏下面 */
-@media (max-aspect-ratio:4/5){.eot-ui:not(.touch) .goal{top:calc(58px + var(--sat));max-width:70vw}}
+@media (max-aspect-ratio:4/5){.eot-ui:not(.touch) .goal{top:calc(58px + var(--sat));max-width:70vw}.eot-ui:not(.touch) .prompt{bottom:calc(112px + var(--sab));white-space:nowrap}}
 
 /* 竖屏标题：菜单压在浅色江面上，用墨字，底下垫一层纸 */
 @media (max-aspect-ratio:3/4){.title::after{content:'';position:absolute;left:0;right:0;bottom:0;height:46vh;background:linear-gradient(transparent,rgba(240,232,212,.9) 34%,rgba(240,232,212,.96));pointer-events:none}.title .t-menu{z-index:1;color:var(--ink)}.title .tm small{color:var(--ink2)}.title .t-foot{z-index:1;color:var(--ink2);text-shadow:none;opacity:.9}.v2 .mist{height:max(34vh,calc(var(--th,0px) + 28vh))}}
