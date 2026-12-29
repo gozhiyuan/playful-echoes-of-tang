@@ -14,7 +14,7 @@
 @wait 500
 : 开元中，某年冬天。哪一年，写下这件事的人也说不清。
 @cam street wide cut
-@fade off 1400
+@fade clear 1400
 : 长安，西市边上。下小雪。
 : 酒肆的门开着。门口站着三个人，谁也不进去。
 @cam gate near
@@ -62,14 +62,14 @@
   王之涣: 你退一步！
   王昌龄: 我没法退，我后头是达夫！
   高适: 我数三下。
-@fade ink 500
+@fade paper 500
 @set qt_in
 @warp me counter
 @warp chl counter_b
 @warp gao counter_c
 @warp zhi counter_d
 @cam counter near cut
-@fade off 600
+@fade clear 600
 掌柜: 几位？
 王昌龄: 四位。一壶酒。
 掌柜: 钱。
@@ -167,7 +167,7 @@
 ## qt_sit
 @set qt_sat
 @goto me s_me d=.3 &
-@fade ink 400
+@fade paper 400
 @warp me s_me
 @pose me sit
 @warp chl s_chl
@@ -178,18 +178,18 @@
 @pose zhi sit
 @face me s_zhi
 @cam hide wide cut
-@fade off 500
+@fade clear 500
 : 火盆不大，四个人把手都伸过去，火就看不见了。
 @sfx crowd
 : 楼板忽然响成一片。来了十来个人，有男有女，抱着琴，拎着笛子。
-@fade ink 300
+@fade paper 300
 @show qt_ji1 j1
 @show qt_ji2 j2
 @show qt_ji3 j3
 @show shuang j4
 @show qt_yue j5
 @cam sing wide cut
-@fade off 300
+@fade clear 300
 @wait 900
 王昌龄: 梨园的人。
 王之涣: 梨园的人怎么上这儿来？
@@ -202,22 +202,22 @@
 @api shade 1 ji
 @sfx creak
 : 七娘把屏风拽了过来。屏风挡到小腿，底下空着一截。
-@fade ink 200
+@fade paper 200
 @pose chl idle
 @pose gao idle
 @pose zhi idle
 @pose me idle
 @cam feet low cut
-@fade off 300
+@fade clear 300
 @wait 1500
 : 四个人八只脚，还有几条袍子边，都露在外头。没有人说这件事。
-@fade ink 200
+@fade paper 200
 @pose chl sit
 @pose gao sit
 @pose zhi sit
 @pose me sit
 @cam hide faces cut
-@fade off 300
+@fade clear 300
 王昌龄: 咱们三个，都算有点名气。
 王昌龄: 可是谁高谁低，从来没有定过。今天正好。
 王之涣: 怎么定？
@@ -289,7 +289,7 @@
 高适: 光说话不算。押东西。
 王昌龄: 好！押！
 : 那边在吃饭，双鬟一时半会儿不会唱。三个人都站起来活动腿。
-@fade ink 400
+@fade paper 400
 @api screenup
 @set qt_mid
 @pose me idle
@@ -305,7 +305,7 @@
 @warp niang niang_b
 @pose niang crouch
 @cam free cut
-@fade off 500
+@fade clear 500
 
 // ───────── 押东西 ─────────
 
@@ -473,7 +473,7 @@
 @if !flag.qt_ya
   -> qt_bet
 @end
-@fade ink 400
+@fade paper 400
 @warp me s_me
 @pose me sit
 @warp chl s_chl
@@ -489,7 +489,7 @@
 @face me s_zhi
 @cam hide faces cut
 @set qt_mid2
-@fade off 500
+@fade clear 500
 @if flag.qt_told
   -> qt_quiet
 @end
@@ -646,7 +646,7 @@
 // ───────── 结账的人 ─────────
 
 ## qt_feast
-@fade ink 700
+@fade paper 700
 @time dusk
 @set qt_feast
 @set qt_fell false
@@ -665,7 +665,7 @@
 @warp niang f_z
 @api lute dance
 @cam feast wide cut
-@fade off 900
+@fade clear 900
 : 后来天黑了。桌子拼到一起。磕头的事，没有人再提。
 @if flag.qt_robe=='keep'
   : 高适坐在最靠火的地方。我把袍子搭在他后头的架子上，他当没看见。
@@ -718,7 +718,7 @@
 @end
 @codex x_qt_zhang
 @novel 三个人喝醉了酒，打了最后一个赌：谁活到最后，谁回来结账。他们笑得很大声，把手印按在账本上。我也按了。满屋子的人里，只有一个知道这笔账最后是谁来结，那个人不敢抬头，一直在喝酒。
-@fade ink 700
+@fade paper 700
 @set qt_out
 @pose chl idle
 @pose gao idle
@@ -729,7 +729,7 @@
 @warp gao bet_me
 @warp me out_me
 @cam gate near cut
-@fade off 700
+@fade clear 700
 : 雪还在下。走的时候，门口又站住了。
 : 这回没有人让。
 @cam out wide cut
@@ -767,7 +767,7 @@
 @pose gaolao idle
 @cam late wide cut
 @wait 500
-@fade off 1600
+@fade clear 1600
 : 广德二年冬天。隔了三十二年，中间打了一场大仗。
 : 酒肆没有了。塌得只剩一面墙，有人靠着墙搭了个草棚子，还在卖酒。
 @cam late low
@@ -884,11 +884,11 @@
 // ───────── 看墙 ─────────
 
 ## qt_zhaon
-@fade ink 400
+@fade paper 400
 @warp me wall_b
 @warp gaolao wall_gao
 @face gaolao wall_c
-@fade off 400
+@fade clear 400
 @mode x_qt_zhao
 @cam late face cut
 @set qt_seen
@@ -964,13 +964,13 @@
 @end
 高适: 刀呢。
 : 掌柜娘子递过来一把切羊肉的小刀。
-@fade ink 500
+@fade paper 500
 @warp gaolao wall_gao
 @warp me wall_b
 @face gaolao wall_c
 @face me wall_c
 @cam late face cut
-@fade off 500
+@fade clear 500
 : 他拿刀的手，有一点抖。
 ? 您来。您跟他争了一辈子。
   @set qt_dao4 gao
@@ -1008,12 +1008,12 @@
 -> qt_pay
 
 ## qt_pay
-@fade ink 400
+@fade paper 400
 @warp gaolao keep_gao
 @warp me keep_me
 @face gaolao keep
 @cam keep near cut
-@fade off 500
+@fade clear 500
 高适: 算账。
 掌柜娘子: 本钱一百二十一文。屏风，三十文。三十二年的利……
 高适: 利钱照算，是我自己说的。
@@ -1066,12 +1066,12 @@
 -> qt_end
 
 ## qt_end
-@fade ink 400
+@fade paper 400
 @warp gaolao late_out
 @warp me out_me
 @face gaolao wall_c
 @cam late end cut
-@fade off 500
+@fade clear 500
 : 走到没有门的地方，他站住了，回头看那面墙。
 高适: 那年他们俩先出去的。我在后头关的门。
 我: 现在没有门了。
