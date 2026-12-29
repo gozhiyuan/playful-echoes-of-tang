@@ -11,7 +11,7 @@
 @fade paper 1
 @time day
 @goto cuihu cui0 now
-@cam road wide cut
+@cam lu wide cut
 : 清明。城南的路上都是人。扫墓的，踏青的，喝多了把别人家的墓也扫了的。
 @fade clear 1600
 : 走到这一段，没有人了。只有麦子，和一个走得很快的人。
@@ -36,7 +36,7 @@
 我: 明年还有。
 崔护: 都这么说。说的时候，都看着别处。
 : 我发现我正看着麦子。
-@cam gate wide
+@cam men wide
 : 前头有一堵矮墙。桃花比墙高。
 崔护: 我渴了。
 @codex x_zh_cui
@@ -45,7 +45,7 @@
 @cam free
 
 ## zh_gate
-@cam gate near
+@cam men left
 @face me gate_c
 : 一扇旧门，虚掩着。
 崔护: 我想好了，说三句。一，路过。二，口渴。三，叨扰。
@@ -57,20 +57,20 @@
 @sfx creak
 @wait 1500
 : 手刚碰着，门自己开了。
-@cam gate in
+@cam men in
 : 一院子的花苗。一棵大桃树底下站着个姑娘，靠着树，看着我们。
 崔护: ……水。
 > 三句话，他用了一个字。
 @goto cuihu gate_in &
 @goto me tub &
-@cam tree near
+@cam tao near
 @hand shiyi graft R stay
 @act shiyi nod 1
 : 她没有出声。拿下巴往水缸那边点了点，又往坐榻那边点了点。
 : 她那只手搭在一根横出来的枝子上，没有动。
 @goto cuihu seat_s &
 @goto me tub
-@cam tub two
+@cam gang two
 @act me reach 1.1
 @sfx water
 @prop zcup at me/R model=cup
@@ -78,15 +78,15 @@
 @pass zcup me cuihu
 : 水是我倒的。后来他跟人说，是她端来的。
 @prop zcup off
-@goto cuihu seat now
+@goto cuihu seat now face=graft
 @pose cuihu sit
 @sfx clink
-@cam seat near
+@cam zuo near
 : 他坐下去的时候，底下有个东西响了一声。他没好意思挪。
-@cam tree near
+@cam tao near
 @look shiyi cuihu
 : 她抿着嘴，眼睛一眨不眨，看着他。
-@cam seat near
+@cam zuo near
 崔护: 她在看我。
 我: 看见了。
 崔护: 我脸上有东西？
@@ -102,7 +102,7 @@
 -> zh_empty
 
 ## zh_empty
-@cam seat near
+@cam zuo near
 : 杯子空了。他把杯子翻过来看了看。
 @if flag.zh_refill
   崔护: 这杯子，比看着大。
@@ -121,7 +121,7 @@
 @cam knife near
 : 他坐过的地方，有一把刀。
 @goto me me_tree
-@cam tree near
+@cam tao near
 @act shiyi wipe 1.2
 @set zh_twout true
 : 她从嘴里拿出来三根小树枝，一根一根，在袖子上擦干。
@@ -161,7 +161,7 @@
 @act me wave 1.2
 我: 崔兄！这儿缺只手！
 @goto cuihu fu run
-@cam tree near
+@cam tao near
 : 他回来得很快，像是一直在等人叫。
 @set zh_twout false
 : 她已经把剩下的两根又含回嘴里了。
@@ -169,7 +169,7 @@
 : 她拿眼睛指了指。
 @face cuihu shiyi
 @hand cuihu graft R stay
-@cam graft near
+@cam jie near
 : 她腾出手来，绕麻皮。一圈，两圈。绳头从底下穿回来，再塞进去，拽紧。
 > 这个结我没有见过。我多看了两眼。
 @wait 900
@@ -185,12 +185,12 @@
 我: 可以松手了。
 @hand cuihu none
 崔护: 哦。好。
-@cam tree near
+@cam tao near
 @act cuihu bow 1.2
 : 这回他一句也没说。排练了三遍的那些，全没用上。
 @goto cuihu cui_out
 @goto me gate
-@cam gate near
+@cam men near
 @api gate .5 1.4 &
 ? 她一直看的，是你坐着的那把刀。
   @set zh_toldknife
@@ -230,7 +230,7 @@
 @goto cuihu cui2 now
 @pose cuihu idle
 @player y2
-@cam road wide cut
+@cam lu wide cut
 @weather petal
 @wait 500
 @fade clear 1600
@@ -309,7 +309,7 @@
 @api cart go 40 1.3
 @wait 900
 姑娘: 门锁着！你从墙上看！
-@cam road back
+@cam lu back
 : 车走远了。花瓣掉了一路。
 @wait 1100
 : 他把手伸进袖子里，摸了摸，停住了。
@@ -328,6 +328,8 @@
 
 ## zh_lock
 @api cart off
+@hide laowei
+@hide shiyi
 @cam lock near
 : 锁。从外头挂上的。
 @if flag.zh_called
@@ -344,7 +346,7 @@
   崔护: 卖什么树苗？
   > 他在里头坐了半天。他没看见那是个种树的院子。
 @end
-@cam gate near
+@cam men left
 崔护: 你看一眼。踩着我。
 我: 你这身是新的。
 崔护: 正好。
@@ -352,7 +354,7 @@
 @face cuihu gate_c
 @pose cuihu crouch
 @goto me peek d=.5
-@cam peek side
+@cam qiang side
 : 新科进士在墙根底下蹲好了。
 @set zh_looked
 @mode x_zh_wall
@@ -385,7 +387,7 @@
   我: 开得挺好。跟去年一样。
   > 不一样。我没有说。
 @if !flag.zh_called
-  @cam road back
+  @cam lu back
   : 门口的地上有两道车辙，边上掉着花瓣。从这儿起，一路掉到大路上去。
   > “借过。”
   @cam cuihu~me mid
@@ -396,7 +398,7 @@
     我: 你说好花的那一车。
     @emote cuihu ！
     @goto cuihu road run
-    @cam road back
+    @cam lu back
     : 新靴子，跑起来很难看。
     @wait 600
     : 路上没有车了。花瓣一直掉到拐弯的地方。
@@ -476,7 +478,7 @@
 @act cuihu crouch 1.2 &
 @prop zcup at cuihu/R model=cup
 @prop zcup to sill 700
-@cam sill near
+@cam kan near
 : 他把杯子放在门槛上。走出去十几步，又回来，把杯口转了半圈，再走。
 @codex x_zh_benshi
 @sfx drum
@@ -492,7 +494,7 @@
 @wait 1200
 崔护: 算了。
 @goto cuihu far run &
-@cam road back
+@cam lu back
 @wait 1500
 @novel 贞元十二年清明，门锁着。崔护踩不着自己，只好叫我踩着他。墙里头和去年差不多，差的那几样，我都看见了，只跟他说了一样。他把诗写在左边那扇门上，写到第三句停了很久，空着两个字。末了他写：人面{f:zh_word}何处去。杯子还回来了，里头是黑的，他拿它化过墨。
 -> zh_dusk
@@ -515,10 +517,10 @@
 @goto shiyi gate_in now
 @goto cuihu cui_gate now
 @player hall
-@cam gate wide cut
+@cam men wide cut
 @fade clear 900
 : 门开着。门口停着一车花，捆好了。她手里拿着锁。
-@cam gate near
+@cam men near
 @wait 1000
 崔护: ……
 姑娘: 喝水么？
@@ -532,7 +534,7 @@
 @set zh_drunk
 @prop zcup at shiyi/R model=cup
 @pass zcup shiyi cuihu
-@cam tree two
+@cam tao two
 @act cuihu drink 1.6
 : 他喝了一口。喝第二口，杯子里一点也没少。
 老韦: 走了！苗等着栽！
@@ -545,7 +547,7 @@
 姑娘: 鸡还没有喂。
 : 鸡看着她。它刚吃过。
 > 去年是他不肯走。今年换了人。
-@cam white near
+@cam bai near
 崔护: 白的那枝，是我扶的？
 姑娘: 嗯。
 崔护: 活了。
@@ -588,7 +590,7 @@
 @codex x_zh_benshi
 @api cart go 30 1.2
 @goto cuihu far &
-@cam road back
+@cam lu back
 @wait 2600
 : 三个人推着一车花走了。诗留在门上，说不知道她去了哪儿。
 @set zh_named
@@ -607,6 +609,8 @@
 @api cart load 0
 @set zh_open
 @set zh_home
+@show laowei
+@show shiyi
 @goto laowei lao_h now
 @goto shiyi shi_h now
 @pose shiyi idle
@@ -745,7 +749,7 @@
 : 她开门。只开了右边那一扇。
 我: 左边呢？
 姑娘: 左边写着字。一开一合，就蹭没了。
-@cam gate in
+@cam men in
 @goto shiyi shi_tree &
 @prop zcup off
 @goto me me_tree
