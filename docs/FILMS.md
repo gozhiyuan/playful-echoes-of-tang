@@ -16,6 +16,12 @@
 - `poem: true` 的那一拍会接入诗境版原片，声音、字幕自动对齐。
 - 机位 `cam.on` 可以是点名、演员名、`{x,z}` 或 `'sail'`（跟船）。`pk/sk` 是竖屏、方形的后退倍数。
 
+### 跟着选择走的几样写法
+- `pick: [起, 止]`（中英句数不同才另写 `pickEn`）：一段录好的旁白只放第几句到第几句。改剧情时不用重新配音。
+- `cap: [中, 英]`：没有录音的一拍，只上字。要给 `shots`。一句不超过 45 个字。
+- `if: (F) => …`：没做过的事一句不提。`tools/test/unit/film.test.mjs` 拿一份真存档查这一条。
+- `tools/render.cjs --save` 把存档放在网址的 `#` 后头，不发给服务器。
+
 ## 出声音
 `python tools/audio/explain.py --beats src/books/tang/films/<id>.js [story|doc]` → `public/assets/audio/studio/<id>_<讲法>_<zh|en>.mp3/.json`。再跑一次 `tools/fonts.py`。
 诗境版配乐分成两轨：`cine/<id>_m.mp3` 音乐，`cine/<id>_a.mp3` 环境声，人声另放，所以能分开调音量。

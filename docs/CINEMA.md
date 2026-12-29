@@ -14,6 +14,15 @@ S.titleCard()（默认在片头画面角落竖排题目+作者，自动）、S.s
 音轨与时间轴：public/assets/audio/cine/<id>.json/.mp3（音频组产出；没有时 Stage 用 poems.js 自动生成临时时间轴）。
 性能：手机实时能跑：≤120 draw call、≤400k 三角、单层全屏特效；体积感用面片与噪声，不做 raymarch 重循环。
 
+## 短版、选择、静默字幕（V2）
+
+- 剧情里放短版，影阁和导出放全片。剪辑表是 `src/books/tang/cinema/cuts.json`，改完跑 `python tools/audio/cine_cut.py <id>`，时间表和声音一次出。没进剪辑表的片子照放全片。
+- `S.F` 是玩家的旗标，没有存档时是空的。读它之前想一遍“空的会拍成什么”：应当跟原来一样。
+- `S.say(起, 止, 中, 英, { ink: 1 })` 上一句不出声的字，写在 `create` 里，用片内时间。白纸底子加 `ink: 1`。
+- 片内时间小于 0 是片头，只有短版有。`frame(t)` 里先 `P?.at(t)`，再 `t = Math.max(0, t)`，别提早 `return`：片名、印章会没人去藏。
+- `painted.js` 的 `duo()` 拍两个人对话，竖屏会自己收拢。`y` 从下往上数。
+- 每部的分镜和小样怎么看，在 `docs/V2/FILMS.md`。
+
 ## 影片工作室与离线导出
 - 影阁的四种讲法、离线渲染参数见 `docs/FILMS.md`。
 - 看片：`MODE=trailer ASPECT=9:16 TS=1,4,9 node tools/sheet.cjs <id> 3 out.png`
