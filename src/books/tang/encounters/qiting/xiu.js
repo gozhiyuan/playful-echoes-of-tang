@@ -13,7 +13,7 @@ export default async function run(ctx) {
   const { game: g, world: w, player, input, ui } = ctx, L = new Layer(ctx), act = (id) => w.actors.get(id), zhi = act('zhi'), VO = w.voice, f = g.state.flags; player.lock(true);
   let t = 0, i = 0, cue = null, lift = 0, hold = 0, idle = 0, doubt = 0, pop = 0, over = 0, sung = 0, freed = 0, pose = 'sit', cool = 0, rel = 0, done; const end = new Promise((r) => { done = r; }), y0 = zhi.pos.y, x0 = zhi.pos.x;
   const port = w.camera.aspect < 1; w.shot(V(port ? -6.9 : -6.7, 1.55, -3.95), V(-4, port ? 1.05 : 1.15, -4.5), port ? 52 : 42, 5); w.cut(); w.api.shade(g, '1', 'shuang');
-  const say = (x, ms = 2200) => { const m = x.match(/^(.+?): (.+)$/), id = m && { 王昌龄: 'chl', 高适: 'gao', 王之涣: 'zhi' }[m[1]]; L.say(id || 'n', m ? m[2] : x, { at: id ? act(id) : player.actor, ms, kind: m ? '' : 'think', dy: 1.45 + (id === 'zhi' ? lift * .5 : 0) }); };
+  const say = (x, ms = 2200) => { const m = x.match(/^(.+?): (.+)$/), id = m && { 王昌龄: 'chl', 高适: 'gao', 王之涣: 'zhi' }[m[1]]; L.say(id || 'n', m ? m[2] : x, { at: id ? act(id) : V(-3.3, .75, -3.5), ms, kind: m ? '' : 'think', dy: 1.45 + (id === 'zhi' ? lift * .5 : 0) }); };
   const pop1 = () => { pop++; cool = 2.4; lift = 1; cue = null; w.api.lute(g, 'stop'); g.audio.sfx('hit_wood', .8, .8); zhi.play('surprise' in zhi.clips ? 'surprise' : 'startle', .1); say(['王之涣: ……我找鞋。', '王之涣: 这屏风不错。多少钱买的？', '王之涣: 腿麻了。站站。'][(pop - 1) % 3], 2200); };
   L.tip(input.touch ? '他要跳起来，就按住圆钮拽他的袖子。坐稳了就松开' : '他要跳起来，就按住 E（或空格）拽他的袖子。坐稳了就松开', 6); ui.goal?.('拽住王之涣', null);
   const stop = ctx.tick((dt) => {

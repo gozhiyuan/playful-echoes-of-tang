@@ -3,8 +3,8 @@
 import story from './story.story?raw';
 import { addArt } from '../../../../ui/cardart.js';
 // 都是借来的身子：文件一到（models/<名>.glb），这里的 stand 自动让位
-const MODELS = { qt_chl: { stand: 'peidi' }, qt_gao: { stand: 'jiadao' }, qt_zhi: { stand: 'cenxun' }, qt_gaolao: { stand: 'hanyu' }, qt_ji1: { stand: 'villager_f' }, qt_ji2: { stand: 'villager_f' }, qt_ji3: { stand: 'villager_f' }, qt_yue: { stand: 'boatman_young' }, qt_bing: { stand: 'woodcutter' }, qt_shu: { stand: 'lishangyin' } };
-const M = { chl: 'qt_chl', gao: 'qt_gao', zhi: 'qt_zhi', gaolao: 'qt_gaolao', shuang: 'teagirl', ji1: 'qt_ji1', ji2: 'qt_ji2', ji3: 'qt_ji3', yue: 'qt_yue', niang: 'huji', zhang: 'villager_m', niangzi: 'tealady', bing: 'qt_bing', shu: 'qt_shu' };
+const MODELS = { qt_chl: { stand: 'peidi' }, qt_gao: { stand: 'villager_m' }, qt_zhi: { stand: 'cenxun' }, qt_gaolao: { stand: 'hanyu' }, qt_ji1: { stand: 'villager_f' }, qt_ji2: { stand: 'villager_f' }, qt_ji3: { stand: 'villager_f' }, qt_yue: { stand: 'boatman_young' }, qt_zhang: { stand: 'boatman' }, qt_bing: { stand: 'woodcutter' }, qt_shu: { stand: 'lishangyin' } };
+const M = { chl: 'qt_chl', gao: 'qt_gao', zhi: 'qt_zhi', gaolao: 'qt_gaolao', shuang: 'teagirl', ji1: 'qt_ji1', ji2: 'qt_ji2', ji3: 'qt_ji3', yue: 'qt_yue', niang: 'huji', zhang: 'qt_zhang', niangzi: 'tealady', bing: 'qt_bing', shu: 'qt_shu' };
 addArt({
   x_qiting_dao(b) { const { g } = b; b.wash([[0, 0], [300, 0], [300, 420], [0, 420]], '#d9c6a2', .95, 3); g.save(); g.fillStyle = '#6b4a36'; g.fillRect(0, 372, 300, 48); g.globalAlpha = .1; for (let i = 0; i < 26; i++) { g.fillStyle = i % 2 ? '#8a6a48' : '#fff6e0'; g.beginPath(); g.ellipse((i * 71) % 300, (i * 53) % 370, 40, 12, i, 0, 7); g.fill(); } g.globalAlpha = 1; const cut = (x, y, l, t) => { g.save(); g.translate(x, y); g.rotate(t); g.fillStyle = '#4a3020'; g.beginPath(); g.moveTo(-5, 0); g.quadraticCurveTo(6, l * .4, 0, l); g.quadraticCurveTo(-8, l * .5, -5, 0); g.fill(); g.strokeStyle = '#f6ead0'; g.lineWidth = 2; g.beginPath(); g.moveTo(3, 4); g.quadraticCurveTo(10, l * .4, 2, l - 3); g.stroke(); g.restore(); }; cut(84, 118, 128, -.04); cut(122, 126, 120, .05); cut(184, 120, 126, -.02); g.setLineDash([5, 7]); g.strokeStyle = '#8a6a48'; g.lineWidth = 2; g.beginPath(); g.moveTo(236, 124); g.lineTo(230, 244); g.stroke(); g.restore(); },
   x_qiting_jiao(b) { const { g } = b; b.wash([[0, 0], [300, 0], [300, 420], [0, 420]], '#e9dcc0', .95, 3); g.save(); g.fillStyle = '#7e2f22'; for (let i = 0; i < 5; i++) g.fillRect(10 + i * 68, 40, 8, 300); g.fillStyle = '#f3e8cd'; for (let i = 0; i < 4; i++) g.fillRect(20 + i * 68, 48, 56, 210); g.fillStyle = '#7e2f22'; g.fillRect(10, 40, 280, 9); g.fillRect(10, 256, 280, 9); g.fillStyle = '#86694c'; g.fillRect(0, 340, 300, 80); const foot = (x, c) => { g.fillStyle = c; g.beginPath(); g.ellipse(x, 346, 17, 8, 0, 0, 7); g.fill(); g.fillRect(x - 9, 296, 14, 48); }; [['#4f7a5c', 42], ['#4f7a5c', 78], ['#7b7a72', 118], ['#7b7a72', 148], ['#9a7440', 190], ['#9a7440', 220]].forEach(([c, x]) => foot(x, c)); g.fillStyle = '#eef0f2'; for (const x of [250, 280]) { g.beginPath(); g.ellipse(x, 345, 18, 10, 0, 0, 7); g.fill(); g.fillStyle = '#5b7f9a'; g.fillRect(x - 12, 346, 24, 3); g.fillStyle = '#eef0f2'; } g.restore(); },
@@ -14,7 +14,7 @@ const F = 'flag.qt_feast', P2 = 'flag.qt_mid2', MID = 'flag.qt_mid', SAT = 'flag
 export default {
   id: 'qiting', title: '旗亭画壁', poet: '王昌龄', year: '开元中，某年冬', place: 'changan', unlock: 'reach.ch5', card: 'x_qiting_dao',
   blurb: '三个没钱的诗人躲在屏风后头，赌唱曲的姑娘会唱谁的诗。只有你知道谁赢。', models: { ...MODELS },
-  dye: { qt_ji1: ['#c9776a', '#e2b15a'], qt_ji3: ['#7f9a86', '#c8553a'], qt_yue: ['#6b5a7a', '#3a3034'], qt_bing: ['#8a7f6a', '#5a4a3c'] },
+  dye: { qt_zhang: ['#5c6b52', '#8a5a34'], qt_gao: ['#8d8f94', '#4a4038'], qt_gaolao: ['#5d4470', '#c9a24e'], qt_ji1: ['#c9776a', '#e2b15a'], qt_ji3: ['#7f9a86', '#c8553a'], qt_yue: ['#6b5a7a', '#3a3034'], qt_bing: ['#8a7f6a', '#5a4a3c'] },
   scenes: { x_qiting: () => import('./scene.js') },
   def: {
     id: 'qiting', no: '外传', title: '旗亭画壁', sub: '开元中 · 某年冬 · 长安', scene: 'x_qiting', variant: null, spawn: 'start', time: 'day', weather: 'none', music: 'none', story, start: 'qt_start', models: [...new Set(Object.values(M))],
@@ -49,9 +49,9 @@ export default {
   modes: { x_qt_ting: () => import('./ting.js'), x_qt_xiu: () => import('./xiu.js'), x_qt_zhao: () => import('./zhao.js'), x_qt_hua: () => import('./hua.js') },
   cast: {
     chl: { name: '王昌龄', model: M.chl, portrait: 'peidi', alive: '约698—约757', side: 'qiting', bio: '字少伯。进士出身，做过校书郎、江宁丞、龙标尉。七言绝句写得好，人称“诗家夫子”。爱当裁判，裁到自己头上就多算一道。' },
-    gao: { name: '高适', model: M.gao, portrait: 'jiadao', alive: '约700—765', side: 'qiting', bio: '字达夫。二十岁到长安求官，没有求着，回宋州种了好些年地。话少，数字记得清。这一天，袖子里一文钱也没有。' },
+    gao: { name: '高适', model: M.gao, portrait: 'villager_m', alive: '约700—765', side: 'qiting', bio: '字达夫。二十岁到长安求官，没有求着，回宋州种了好些年地。话少，数字记得清。这一天，袖子里一文钱也没有。' },
     zhi: { name: '王之涣', model: M.zhi, portrait: 'cenxun', alive: '688—742', side: 'qiting', bio: '字季凌，绛州人。做过衡水主簿，叫人说了坏话，不干了。写过很多诗，留下来六首。嗓门大。' },
-    shuang: { name: '双鬟', model: M.shuang, portrait: 'teagirl', alive: '开元年间', side: 'qiting', bio: '故事里没有写她的名字，只写了她的发式。四个人里头，她最后一个唱。' }, qt_zhang: { name: '掌柜', model: M.zhang, portrait: 'villager_m', side: 'qiting', bio: '酒肆的掌柜。诗不收。' },
+    shuang: { name: '双鬟', model: M.shuang, portrait: 'teagirl', alive: '开元年间', side: 'qiting', bio: '故事里没有写她的名字，只写了她的发式。四个人里头，她最后一个唱。' }, qt_zhang: { name: '掌柜', model: M.zhang, portrait: 'boatman', side: 'qiting', bio: '酒肆的掌柜。诗不收。' },
     gaolao: { name: '高适', model: M.gaolao, portrait: 'hanyu', alive: '约700—765', side: 'qiting', bio: '三十二年以后。做过节度使，封了渤海县侯。来结一壶酒的账。' }, niangzi: { name: '掌柜娘子', model: M.niangzi, portrait: 'tealady', alive: '广德年间', side: 'qiting', bio: '在一面旧墙底下搭了个草棚子卖酒。替人看着一只瓦罐。' }, qt_bing: { name: '老兵', model: M.bing, portrait: 'woodcutter', alive: '广德年间', side: 'qiting', bio: '从凉州走回来的，走了四个月。会唱一支曲子，不知道是谁写的。' }, shu: { name: '抄书人', model: M.shu, portrait: 'lishangyin', alive: '广德年间', side: 'qiting', bio: '在记长安的旧事。记得很勤，名字老是写错。' },
   },
   memos: {

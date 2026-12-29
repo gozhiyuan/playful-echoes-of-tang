@@ -10,7 +10,7 @@ void main(){vec2 p=vWP.xy;float n=texture2D(uNoise,p*.8).r-.5,n2=texture2D(uNois
   float dir=sign(to.x);float sh=smoothstep(r,0.,length(vec2(x-dir*r*.5,e)))-smoothstep(r,0.,length(vec2(x+dir*r*.7,e)));float vis=near*smoothstep(1.05,.25,abs(to.x))*smoothstep(1.2,.2,abs(to.y));g+=sh*vis;seen+=smoothstep(r*.8,0.,length(vec2(x,e)))*uF[i];}
  vec3 c=wall*mix(vec3(.30,.33,.40),vec3(1.15,.92,.66),gl*(.75+.35*uK));c*=1.-clamp(g,-.45,.9)*.85;c*=1.-rake*gl;c=mix(c,vec3(.33,.24,.18),clamp(seen,0.,1.)*.8);gl_FragColor=vec4(c,1.);}`;
 export default async function run(ctx) {
-  const { game: g, world: w, player, input, ui } = ctx, L = new Layer(ctx), f = g.state.flags, act = (id) => w.actors.get(id), gao = act('gaolao'); player.lock(true);
+  const { game: g, world: w, player, input, ui } = ctx, L = new Layer(ctx), f = g.state.flags, act = (id) => w.actors.get(id), gao = act('gaolao'); player.lock(true); player.actor.g.visible = false; // 人站在墙前头会把墙挡住
   // [x, y, 斜, 长, 名]；真的几道长短是当年划的
   const real = w.wall.list().map((m) => ({ x: WALL.x + m.x, y: Y + .17 - m.l / 2, a: m.tilt, l: m.l, k: 'm' + m.who })), junk = [{ x: -8.05, y: Y - .32, a: 1.57, l: .1, k: 'kid' }, { x: -8.05, y: Y - .2, a: 1.57, l: .1, k: 'kid' }, { x: -8.03, y: Y - .11, a: 1.57, l: .1, k: 'kid' }, { x: -7.05, y: Y + .3, a: 0, l: .012, k: 'nail' }, { x: -6.5, y: Y - .1, a: .7, l: .5, k: 'crack' }, { x: -4.15, y: Y + .24, a: 0, l: .012, k: 'nail' }], all = [...real, ...junk].slice(0, N);
   const u = { uS: { value: Array.from({ length: N }, (_, i) => { const m = all[i]; return m ? new THREE.Vector4(m.x, m.y, m.a, m.l) : new THREE.Vector4(); }) }, uF: { value: new Array(N).fill(0) }, uL: { value: V(-7.4, Y + .1, 1) }, uK: { value: 0 } };
@@ -27,6 +27,6 @@ export default async function run(ctx) {
     let hit = null; if (near > .8 && !over) for (const q of all) { const d = Math.abs(q.x - x); if (d > .05 && d < .42 && !found.has(q.k) && (!hit || d < Math.abs(hit.x - x))) hit = q; } if (hit && hit === last) { if ((stay += dt) > (hit.k[0] === 'm' ? .55 : .8)) { stay = 0; found.add(hit.k); all.forEach((q, i) => { if (q.k === hit.k) u.uF.value[i] = hit.k[0] === 'm' ? 1 : .25; }); say(LINE[hit.k] || ''); g.audio.sfx(hit.k[0] === 'm' ? 'step_pebble' : 'page', .4); } } else stay = 0; last = hit;
     if (!over && real.every((q) => found.has(q.k))) { over = 1; setTimeout(() => done(), g.fast ? 50 : 2400); }
   });
-  try { await end; } finally { over = 1; stop(); ui.interact(null); L.dispose(); w.scene.remove(m, lamp); m.geometry.dispose(); m.material.dispose(); player.lock(false); }
+  try { await end; } finally { over = 1; stop(); ui.interact(null); player.actor.g.visible = true; L.dispose(); w.scene.remove(m, lamp); m.geometry.dispose(); m.material.dispose(); player.lock(false); }
   f.qt_found = true; w.wall.draw(); return { result: 'win', stars: t < 25 ? 3 : t < 50 ? 2 : 1, score: Math.round(t), detail: [['找着', need + ' 道'], ['找了', Math.round(t) + ' 息'], ['别的印子', [...found].filter((k) => k[0] !== 'm').length + ' 处']] };
 }

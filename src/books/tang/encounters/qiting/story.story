@@ -202,10 +202,22 @@
 @api shade 1 ji
 @sfx creak
 : 七娘把屏风拽了过来。屏风挡到小腿，底下空着一截。
-@cam feet low
+@fade ink 200
+@pose chl idle
+@pose gao idle
+@pose zhi idle
+@pose me idle
+@cam feet low cut
+@fade off 300
 @wait 1500
-@cam hide faces
-: 四个人八只脚，都露在外头。没有人说这件事。
+: 四个人八只脚，还有几条袍子边，都露在外头。没有人说这件事。
+@fade ink 200
+@pose chl sit
+@pose gao sit
+@pose zhi sit
+@pose me sit
+@cam hide faces cut
+@fade off 300
 王昌龄: 咱们三个，都算有点名气。
 王昌龄: 可是谁高谁低，从来没有定过。今天正好。
 王之涣: 怎么定？
@@ -816,7 +828,7 @@
 高适: 灯给你。我眼睛不行了。
 @if flag.qt_robe=='lend'
   高适: 那件袍子，我还欠着你的。
-  我: 您身上这件紫的就不错。
+  我: 您身上这件就不错。
   高适: 这件是朝廷的。
 @elif flag.qt_robe=='keep'
   高适: 我那件袍子呢？
