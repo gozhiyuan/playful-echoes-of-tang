@@ -8,10 +8,10 @@ def fill(a,top=.62):
     h,w=a.shape[:2];l=lab(a);al=a[...,3];low=np.zeros((h,w),bool);low[int(h*top):]=1
     gray=(np.hypot(l[...,1]-128,l[...,2]-128)<7)&(l[...,0]>168)&(l[...,0]<222)&low&(al>8)
     if gray.sum()<h*w*.004:return a,l,None
-    n,L,st,_=cv2.connectedComponentsWithStats(gray.astype('uint8'));gray=np.isin(L,[i for i in range(1,n) if st[i,4]>h*w*.0004])
+    n,L,st,_=cv2.connectedComponentsWithStats(gray.astype('uint8'));gray=np.isin(L,[i for i in range(1,n) if st[i,4]>h*w*.0004 and st[i,1]+st[i,3]>h*.97])  # 纸总是连到最底下的；衬衫上的白格子、拉链不连
     mid=np.zeros((h,w),bool);mid[int(h*(top-.12)):int(h*(top+.04))]=1;mid&=(al>200)&(l[...,0]>50);C0=np.median(l[mid],0);d=l[gray].mean(0)-C0
     t=((cv2.GaussianBlur(l,(0,0),6)-C0)*np.array([1,2,2]))@(d*np.array([1,2,2]))/max(1,((d*np.array([1,2,2]))**2).sum())  # 0 是布、1 是纸：褪到两成以上就算褪了
-    fade=np.zeros((h,w),bool);fade[int(h*(top+.1)):]=1;gray|=fade&(t>.13)&(al>8)
+    fade=np.zeros((h,w),bool);fade[int(h*(top+.1)):]=1;near=cv2.distanceTransform((~gray).astype('uint8'),cv2.DIST_L2,5)<h*.075;gray|=fade&(t>.13)&(al>8)&near  # 只管挨着纸的那一带，格子衬衫、拉链别抹掉
     p=cv2.dilate(gray.astype('uint8'),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(25,25)))>0;p&=low
     c=(al>200)&~p&(l[...,0]>50);c[:int(h*(top-.14))]=0;c&=np.abs(l-np.median(l[c],0)).sum(2)<40  # 只拿布的颜色，不拿皮肤和墨线
     num=0;den=0
