@@ -7,8 +7,9 @@ export default async function run(ctx) {
   const LINES = [[4.6, () => say('laowei', '让一让，让一让。', 1700)], [3.1, () => { side = 1; say('cuihu', '……请。', 1300); }], [1.4, () => say('hua', '借过。', 1900)], [.2, () => say('cuihu', '好花。', 1700)], [-1.1, () => say('hua', '买么？', 1700)], [-2.3, () => say('cuihu', '今天不买。我去还样东西。', 2300)], [-4.6, () => say('hua', '那，让让轮子。', 2000)], [-5.8, () => say('me', '麻绳上那个结，绳头从底下穿回来，再塞进去。', 3000, 'think')], [-8, () => say('cuihu', '……真是好花。', 2000)]];
   const stop = ctx.tick((dt0) => {
     const dt = Math.min(dt0, .05) * (g.fast ? 6 : 1); t += dt; L.update(dt); if (g.fast && C.to != null) { C.x += Math.min(C.to - C.x, C.v * dt * .85); } if (!input.buttons.has('interact')) rel = 1;
-    if (!side) { cui.pos.x -= 1.05 * dt; cui.pos.z += (5.7 - cui.pos.z) * dt; cui.targetYaw = -Math.PI / 2; } else if (cui.pos.z < 7.15) { cui.pos.z += .9 * dt; cui.targetYaw = -.5; if (cui.pos.z >= 7.15) cui.play('idle', .3); } else cui.targetYaw = Math.atan2(C.x - cui.pos.x, C.z - cui.pos.z); cui.pos.y = w.heightAt(cui.pos.x, cui.pos.z);
+    if (!side) { cui.pos.x -= (player.pos.x - cui.pos.x > 6 ? .45 : 1.05) * dt; /* 落下太远，他走慢些等你 */ cui.pos.z += (5.7 - cui.pos.z) * dt; cui.targetYaw = -Math.PI / 2; } else if (cui.pos.z < 7.15) { cui.pos.z += .9 * dt; cui.targetYaw = -.5; if (cui.pos.z >= 7.15) cui.play('idle', .3); } else cui.targetYaw = Math.atan2(C.x - cui.pos.x, C.z - cui.pos.z); cui.pos.y = w.heightAt(cui.pos.x, cui.pos.z);
     const d = cui.pos.x - C.x; while (step < LINES.length && d < LINES[step][0]) LINES[step++][1](); cre -= dt; if (cre < 0) { cre = 1.3; snd.play('creak', .18, .8 + Math.random() * .2); }
+    if (g.auto) { const q = player.pos, k = q.x - cui.pos.x - 2.6; if (k > .05) { q.x -= Math.min(k, 1.5 * dt); q.z += (6.9 - q.z) * Math.min(1, dt); player.actor.yaw = player.actor.targetYaw = -Math.PI / 2; } }
     // 车不撞人：玩家挡在道上就往路边让
     const p = player.pos; if (Math.abs(p.x - C.x) < 2.6 && Math.abs(p.z - C.z) < 1.25) p.z = C.z + 1.25;
     const open = step >= 3 && C.x - p.x < 9 && d > -12; ui.interact(open && !res ? '出声' : null);

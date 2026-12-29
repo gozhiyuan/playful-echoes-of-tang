@@ -327,6 +327,7 @@
 @cam free
 
 ## zh_lock
+@api cart off
 @cam lock near
 : 锁。从外头挂上的。
 @if flag.zh_called
@@ -744,7 +745,8 @@
 : 她开门。只开了右边那一扇。
 我: 左边呢？
 姑娘: 左边写着字。一开一合，就蹭没了。
-@goto shiyi shi_tree
+@cam gate in
+@goto shiyi shi_tree &
 @prop zcup off
 @goto me me_tree
 @cam tag near

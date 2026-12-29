@@ -2,14 +2,14 @@
 import { Layer, Snd, clamp, lerp } from '../_kit.js';
 import { LAY, Y0 } from './scene.js';
 export default async function run(ctx) {
-  const { game: g, world: w, ui, input } = ctx, T = w.THREE, L = new Layer(ctx), snd = new Snd(ctx), F = g.state.flags, me = ctx.player.actor, cui = w.actors.get('cuihu'), P = w.peel, E = new T.Vector3(LAY.peek[0], 2.72, LAY.peek[1]);
+  const { game: g, world: w, ui, input } = ctx, T = w.THREE, L = new Layer(ctx), snd = new Snd(ctx), F = g.state.flags, me = ctx.player.actor, cui = w.actors.get('cuihu'), P = w.peel, E = new T.Vector3(LAY.peek[0], 3.08, .42);
   const SEE = [
     { id: 'miao', at: [-7.6, .5, -6.4], a: ['去年那儿有四十棵苗。', '今年是四十个坑。土还是湿的。'], h: '崔护: 什么坑？' },
     { id: 'bei', at: [LAY.stool[0], .55, LAY.stool[1]], a: ['凳子去年在屋檐底下。', '搬到树底下来了。上头一杯水。', '满的。'], h: '崔护: 看见什么了？' },
     { id: 'bai', at: [LAY.graft[0] + .5, LAY.graft[1] + .7, LAY.graft[2] + .15], a: ['去年他扶着的那一处，', '长出来一枝，开的是白花。', '还挂着块小木牌。'], h: '崔护: 树还在么？' },
     { id: 'jiq', at: [LAY.hens[0], .2, LAY.hens[1]], a: ['去年是一只鸡。', '今年是一只，带着七只小的。'], h: '崔护: 别踩我耳朵。' },
   ];
-  ctx.player.lock(true); me.g.visible = false; let yaw = -.32, pit = -.24, k = 0, t = 0, dw = 0, cur = null, n = 0, busy = 1.4, wob = 0, done, used = 0, hint = 0; const end = new Promise((r) => { done = r; }), got = new Set(), dir = new T.Vector3(), q = new T.Vector3(), LEG = 46;
+  ctx.player.lock(true); me.g.visible = false; let yaw = -.55, pit = -.3, k = 0, t = 0, dw = 0, cur = null, n = 0, busy = 1.4, wob = 0, done, used = 0, hint = 0; const end = new Promise((r) => { done = r; }), got = new Set(), dir = new T.Vector3(), q = new T.Vector3(), LEG = 46;
   const line = (x, ms, y = .78, kind = 'think') => { const o = L.say(kind === 'think' ? 'me' : 'cui', x, { ms, kind }); o.screen = (W, H) => [W / 2, H * y]; if (kind === 'think') { o.el.style.cssText += ';background:radial-gradient(closest-side,rgba(38,32,28,.66),rgba(38,32,28,.42) 62%,transparent);padding:.7em 2.4em'; o.w = o.h = undefined; } L.place(o); };
   ui.interact('对着去年看'); ctx.hint('和去年比，少了什么，动了什么'); L.tip(input.touch ? '拖动看。按住圆钮，圈里是去年' : '鼠标或方向键看。按住 E，圈里是去年', 6);
   const ring = L.add('zh-ring'); ring.style.cssText = 'position:absolute;left:50%;top:50%;width:26vmin;height:26vmin;margin:-13vmin;border-radius:50%;border:1.5px dashed rgba(250,240,220,.5);transition:opacity .3s'; w.shot(E, q.set(-1, 1, -8).clone(), 52, 14); w.cut();
