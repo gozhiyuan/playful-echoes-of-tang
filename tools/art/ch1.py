@@ -26,8 +26,8 @@ duo('c1_groom_horse',"a Tang dynasty stable boy aged ten in a soldier's padded j
 # 表情
 faces('face','c1_ly_f1',Y,['calm, one corner of the mouth slightly raised','a bright crooked smile','laughing aloud with open mouth'],2,RY)
 faces('face','c1_ly_f2',Y,['disappointed and thoughtful, looking down','astonished, eyes wide, water drops on his face','serious and searching, looking straight at the viewer'],3,RY)
-faces('face','c1_granny_f',"the same old Tang dynasty tea seller",['matter-of-fact, looking up at a customer','amused, eyes narrowed to slits','looking aside at the table, holding something back'],2,['out/c1_granny.png'])
-faces('face','c1_zong_f',"the same Tang dynasty gentlewoman",['calm and level','a small dry smile','worried, lips pressed together, lamplight from below'],2,['out/c1_zong.png'])
+faces('face','c1_granny_f',"a small sturdy old Tang dynasty tea seller aged sixty-five: round brown weathered face, bright narrow eyes, white hair in a neat low bun with a wooden pin, faded ochre hemp cross-collar jacket",['matter-of-fact, looking up at a customer','amused, eyes narrowed to slits','looking aside at the table, holding something back'],2,['out/c1_granny.png'])
+faces('face','c1_zong_f',"Lady Zong, a Tang dynasty gentlewoman aged fifty living simply in the mountains: oval face, calm level eyes, black hair with grey streaks in a plain high bun with one wooden hairpin, moss-green cross-collar jacket, plain shawl",['calm and level','a small dry smile','worried, lips pressed together, lamplight from below'],2,['out/c1_zong.png'])
 faces('face','c1_wei_f',"Wei Zichun, a worn intelligent Tang dynasty gentleman aged fifty: thin face, short greying beard, black gauze futou headcloth, plain dark grey robe with a plain round neckline",['tired and polite','earnest, leaning forward','silent, looking into the lamp'],2,['out/c1_envoy_wei.png'])
 # 景：725 秋；756 冬同构图
 A="Mount Lu in clear early autumn, morning light from the left, "
