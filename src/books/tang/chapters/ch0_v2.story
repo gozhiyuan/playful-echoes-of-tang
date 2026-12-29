@@ -14,6 +14,7 @@
 @if again
   > 我头一次见它。手却已经伸过去了，像回自己家开灯。
 @end
+@player start
 @cam free
 @novel 那年冬天我三十出头，在西安修古书。修书这一行，手要稳，话要少，最好也别太好奇。前两样我还行。送来的那卷东西长三尺七寸，纸是唐代的纸，上面什么也没画。别人都替它可惜，我倒觉得省事：空白的东西，至少不会补错。
 
@@ -131,9 +132,39 @@
   @image gudeng
   : 修东西只要一盏台灯。光从侧面来，纸上的伤才看得见。
   > 一盏灯，一张桌子，一个不回家的人。从外面看，大概也算一幅画。
+@elif !flag.c0_blink
+  : 灯罩有点烫手。
 @else
-  : 灯罩有点烫手。走的时候记得关。
+  : 灯罩有点烫手。那滴墨乖乖地黑着。
 @end
+@if !flag.c0_blink
+  ? 关一下灯，歇歇眼。
+    @set c0_blink
+    @api lamp off
+    @sfx tap
+    @cam drop near
+    @wait 1200
+    : 窗外的雪有一点光。纸是灰的，角上那滴墨是黑的。
+    @api drop blink
+    : 它眨了一下眼。
+    @sfx tap
+    @api lamp on
+    : 我把灯打开。一滴墨。
+    > 十一点多了。人到这个点，看什么都像在看我。
+  ? 让它亮着。
+    : 走的时候记得关。
+@else
+  ? 再关一次。
+    @api lamp off
+    @sfx tap
+    @cam drop near
+    @wait 1600
+    : 等了半天。它不肯了。
+    @sfx tap
+    @api lamp on
+  ? 算了。
+@end
+@cam free
 
 ## ch0_idle
 @cam free
@@ -186,6 +217,9 @@
   @novel 日志上还有一行：揭命纸时手快，边上扯毛一小块。底下也得签名。修书的人弄坏了东西，自己写自己。
 @end
 : 右下角那滴墨不见了。
+@if flag.c0_blink
+  > 关灯那会儿，它眨过眼。我当是自己困了。
+@end
 @fx ink cat .6
 @show cat
 @sfx cat

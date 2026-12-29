@@ -116,6 +116,9 @@
 : 碗里有姜，有葱，有[[盐|a_tea]]。看着像能治病。
 我: 这是……茶？
 阿婆|laugh: 不然呢？
+? 闭上眼，喝。
+? 先数数里头有几样。
+  : 第四样我叫不出名字。它浮上来看了我一眼，又沉下去了。
 @act me drink 2 &
 : 我咽下去了。修书的人，什么糨糊没尝过。
 @prop bowl off
@@ -184,7 +187,11 @@
 // ───────── 二、樵夫和桥：学会“看” ─────────
 
 ## ch1_wood
-@if !flag.c1_wood
+@if !flag.c1_wood && !flag.c1_granny
+  // 没去过茶寮：山还没上色，酒也没拿，先劝回去
+  樵夫: 你从底下上来的？没在阿婆那儿喝一口？
+  樵夫: 喝了再来。空着肚子，看山都是白的。
+@elif !flag.c1_wood
   -> ch1_wood_first
 @elif !flag.c1_bridge && image.gusong
   樵夫: 你看过它了？再看一眼。它认得你。
@@ -306,6 +313,10 @@
   李白: 鞋！往左，再往左！快，它要下山了！
 @elif !flag.met_libai
   -> ch1_name
+@elif flag.c1_qiao && !memo.c1_snowhair
+  李白: 你蹲那儿看什么呢？一只鞋，又不会长脚。
+@elif flag.c1_xie && !memo.c1_snowhair
+  李白: 鞋在那块大石头上。我够不着，懒得够。
 @elif !flag.c1_stuck
   -> ch1_lines
 @elif !flag.c1_dusk
@@ -450,7 +461,7 @@
 @else
   @novel 瀑布底下坐着一个湿淋淋的年轻人，正在跟水吵架。他喝了我带的酒，问我叫什么。我当时正看着自己的羽绒服，说了句假的吧，纯属——后半句他没让我说完。从那以后，唐朝人就管我叫贾淳。我有名字的，我叫{name}。可瀑布太响了。
 @end
--> ch1_peel
+-> ch1_xie
 
 ## ch1_got_ziyan
 @codex a_xianglu
@@ -549,34 +560,45 @@
 @set c1_stuck
 // 老存档可能还没揭过那一角：先去揭
 @if !memo.c1_snowhair
-  -> ch1_peel
+  -> ch1_xie
 @else
   -> ch1_free
 @end
 
 // ───────── 四、第一次揭 ─────────
 
-## ch1_peel
+// 头一回揭，归玩家自己动手：走过去拿鞋（ch1_xie）→ 石头起翘（ch1_peel）→ 按住揭（ch1_peel0，onEra 接过去）
+## ch1_xie
 @pose libai sit
 @cam slab near
 李白: 鞋呢？晒干没有？
-: 才晾了几句话的工夫。我过去拿。
-@goto me slab
-@cam me hands
-@prop shoe off
-: 鞋一拿开，鞋印底下的石头翘起一个角。薄薄的，像绢。
-> 这幅画，底下还有一层。
-? 按回去
+@set c1_xie
+@cam free
+
+## ch1_peel
+@if flag.c1_qiao
+  @act me crouch 1.6 &
   : 按平了。一松手，又翘起来。
   > 我干这行的。看见起翘，没法当没看见。
-? 用指甲挑起来
-  @heart qi 1
-  > 本来只想看一眼。这话我跟主任说过很多次。
+@else
+  @set c1_qiao
+  @goto me slab
+  @cam me hands
+  @prop shoe off
+  : 鞋一拿开，鞋印底下的石头翘起一个角。薄薄的，像绢。
+  > 这幅画，底下还有一层。
+  > 只看一眼。这话我跟主任说过很多次。
+  @peel on
+  @cam free
+@end
+
+## ch1_peel0
+@peel off
+@heart qi 1
 @set c1_sc v1
 @show libai_o fallsfoot
 @goto me hide now face=porch
 @weather snow
-@era 756 2600
 @wait 900
 : 水声没了。
 : 瀑布冻住了大半，张着嘴，一点声音也没有。雪落在我睫毛上。

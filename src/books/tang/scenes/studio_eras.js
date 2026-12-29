@@ -21,5 +21,9 @@ export function studioEras(w, { TY }) {
   const s = w.shots, al = (a, b) => { if (s[a]) s[b] = s[a]; }; for (const k of ['desk wide', 'desk near', 'book near', 'window wide', 'shelf near', 'door wide', 'lamp near']) al(k, 'm_' + k); s['start wide'] = s['desk wide']; s['shelf wide'] = s['m_shelf wide'] = s['shelf mid']; s['m_chair near'] = [[-.35, 1.15, .35], [-1.0, .5, -.36], 34]; s['m_pot near'] = [[2.85, 1.42, -2.35], [2.62, 1.17, -3.36], 32];
   // 手上的活儿：从案子侧面看，手和案面都在画里
   s['m_lamp hands'] = [[.42, 1.42, -.95], [1.02, TY + .02, -1.74], 34]; s['m_desk hands'] = [[-1.72, 1.5, -.82], [-.3, .9, -.98], 42]; s['m_phone near'] = [[2.95, 1.62, -.95], [1.72, 1.02, -.72], 40]; s['m_book hands'] = [[-.3, 1.5, -.78], [-1.68, .95, -.88], 42]; s['m_chair hands'] = [[-1.95, 1.5, .95], [-.75, .85, -.35], 44]; s['m_pot hands'] = [[1.32, 1.62, -2.3], [2.66, 1.14, -3.04], 40];
+  // 序章：关了台灯，右下角那滴墨睁眼看人（@api drop blink）。墨滴画在手卷贴图上，位置见 studio.js 的 stain
+  { const X = .852, Z = -1.253, eyes = [-.0085, .0085].map((d) => { const m = new T.Mesh(new T.CircleGeometry(.0052, 16).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: '#dfe88f' })), q = new T.Mesh(new T.CircleGeometry(.0052, 12).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: '#10120c' })); q.scale.set(.3, 1, .82); q.position.y = .001; m.add(q); m.position.set(X + d, TY + .021, Z); m.visible = false; m.renderOrder = 3; q.renderOrder = 4; w.add(m); return m; }); let t = -1;
+    w.onUpdate((_, dt) => { if (t < 0) return; t += dt; const lid = (a, b) => Math.max(0, Math.min(1, (t - a) / .12, (b - t) / .1)), k = Math.max(lid(.3, 1.5), lid(1.68, 2.9)); for (const m of eyes) { m.visible = k > .02; m.scale.z = Math.max(.02, k); } if (t > 3) t = -1; });
+    w.api.drop = () => { t = 0; return new Promise((r) => setTimeout(r, w.app?.fast ? 0 : 3000)); }; w.shots['drop near'] = [[.76, TY + .46, -.92], [.83, TY, -1.262], 24]; }
   eaveDrip(w);   // 当涂檐下敲过的冰凌，早上这边的檐还在滴
 }
