@@ -12,7 +12,9 @@ def TANG(t):
 def tang(t):
     if 'down jacket' in t or 'present-day' in t or 'today' in t:return t
     t=re.sub(r'\bsleeveless ([a-z -]*?)jacket\b',r'\1wrap-over tunic with bare arms',t);t=re.sub(r'\bjacket and (long )?skirt\b','narrow-sleeved wrap-over top tucked into a long skirt tied high under the bust with a ribbon',t)
-    return re.sub(r'\bjacket\b','wrap-over tunic',t)
+    t=re.sub(r'\bjacket\b','wrap-over tunic',t)
+    # 只说 top / tunic with a cross collar，会画成翻领带纽扣的衬衫：把穿法讲明白
+    return re.sub(r'\b(?:top|tunic|shirt) with a cross collar\b','wrap-over robe, one front panel lapped across the other so that the two plain edges cross in a deep V at the throat, a narrow band of white undergarment showing inside the V, held shut only by a cloth sash',t)
 def add(g,id,prompt,w,h,seed=1,ref=None,refw=640):
     q=tang(prompt)
     # 唐代圆领袍没有立领；模型一听 round collar 就画成清末立领
