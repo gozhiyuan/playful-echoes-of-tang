@@ -44,7 +44,7 @@
 @act libai think 1.6 &
 : 他闭上眼，说歇一歇就动身。没说从哪儿动身。
 @cam bed near
-@goto cat bed_cat now
+@warp cat bed_cat
 @pose cat lie
 : 墨团跳上榻，在他胸口踩了两圈，趴下，一只爪子按在他眉心上。
 > 画自己起了一角。
@@ -57,6 +57,8 @@
 @time night
 @peel on
 @goto me lake_me now
+@warp cat lake_cat
+@pose cat sit
 @cam lake wide
 : 一片水，大得没有边。没有月亮，黑得像一缸墨。
 @cam libai~me mid
@@ -106,7 +108,7 @@
 @end
 
 ## tm_fly
-@cam libai mid
+@cam libai~me mid
 李白|laugh: 有了有了！走！
 : 他踩上水。水没有沉下去，他也没有。
 @cg tm_fly pan 7000
@@ -131,9 +133,11 @@
 @cam free
 
 ## tm_he
+@goto libai he_li now
+@goto me he_me now
 @cam he mid
 贺知章: 小点声。快咬钩了。
-@cam libai mid
+@cam he~libai mid
 李白|surprise: 季真！
 贺知章|smile: 哟，[[谪仙人|a_zhexian]]。你也下来了？还是我上来了？
 李白: 我正要去看你。到了越地，头一个找你。
@@ -145,10 +149,9 @@
 @end
 ? 坐下陪他钓一会儿。（一个时辰）
   @hour
-  @goto libai he_li now
-  @goto me he_me now
   @pose me sit
   @pose libai sit
+  @cam he~libai mid
   @road tm_he
   贺知章: 回来那天，村口的小孩拦着我，问，老头儿，你从哪儿来？
   贺知章|laugh: 我笑死了。真的。
@@ -359,6 +362,7 @@
   : 缸敞着，月亮在里头，漂了一片桃叶。
   -> tm_idle
 @end
+@goto me jar_me now
 : 水缸上扣着一张草编的盖子，盖子上坐着一个小孩。
 伯禽: 不许掀。
 我: 里头有什么？
@@ -380,7 +384,8 @@
   @heart qing 1
   @memo boqin tm_sat
   @goto boqin jar_by now
-  @goto me jar_top now
+  @pose boqin idle
+  @warp me jar_top
   @pose me sit
   : 我坐上去。盖子有点扎。他站在旁边看着我，不放心。
   伯禽: 你要往当中坐。月亮在当中。
@@ -440,7 +445,10 @@
 @end
 
 ## tm_bearboy
-@cam boqin mid
+@warp boqin pile
+@pose boqin crouch
+@goto me pile_me now
+@cam pile mid
 : 柴堆上蹲着一头熊。熊身上披着蓑衣，露出一截小孩的腿。
 @act boqin roar 1.6 &
 伯禽: 嗷——呜——
@@ -456,7 +464,8 @@
   @set tm_bear
   @road tm_bear
   @memo boqin tm_bear
-  @goto me pile_me now
+  @goto boqin pile_l now
+  @act boqin roar 2 &
   @act me roar 1.8 &
   : 我把外袍翻过来披上。两头熊，一大一小，绕着柴堆走。
   伯禽: 你要从肚子里吼。我阿爷教的，他写诗也这样。
@@ -469,6 +478,7 @@
   伯禽: 嗯。我也是。
 ? 阿爷不怕熊。他怕你不睡觉。
   伯禽: 那我睡着吼。
+  @warp boqin pile
   @pose boqin lie
   : 他真的试了一下，躺在柴堆上，闭着眼睛，小声嗷了一句。
 ? 他听见了。听得一清二楚。
@@ -564,23 +574,32 @@
   : 院门上着闩。外头的路白白的，一个人也没有。
   -> tm_idle
 @end
+@goto boqin ygate_in now
+@pose boqin idle
+@goto pingyang ygate_p now
+@pose pingyang idle
+@goto me ygate_you now
+@cam ygate mid
 @sfx knock
 : 咚，咚，咚。天没亮，外头已经有人了。有灯，有酒气，还有人在调弦。
 老鲁: 太白！说好了天亮走，我们来送你！
-@cam boqin mid
 : 伯禽背靠着门，两只脚抵在地上。平阳站在他边上，手里还拿着袜子。
 伯禽: 不开。开了他就走了。
 : 又是三下。榻上的人在梦里皱了皱眉。
 ? 我来开。
   @set tm_opener me
   我: 你往旁边站站，门是往里开的。
-  @act me hold 2 &
+  @goto me ygate_push now
+  @act me hold 3 &
+  @goto boqin ygate_side speed=.8 &
   : 他没有动。我就连他带门，一起慢慢推开了。
 ? 让平阳开。
   @set tm_opener ping
   : 平阳把袜子揣进怀里，理了理衣襟。
   平阳: 起来。客人站着呢。
-  @act pingyang hold 2 &
+  @goto boqin ygate_side &
+  @goto pingyang ygate_push
+  @act pingyang hold 3 &
   : 她拔门闩的样子，像做过很多回。
 ? 问伯禽：你想怎么办？
   @set tm_opener bo
@@ -591,10 +610,12 @@
   : 门闩比他的胳膊还粗。他拔了三下，拔出来了，抱在怀里不撒手。
 @sfx creak
 @set m_gate
+@cam ygate open
+@show laolu
 : 门开了。灯笼、酒坛、琴，还有老鲁，一齐挤进来。
 老鲁: 哎，人呢？还睡着？
-@cam cat mid
-@goto cat qin_p
+@goto cat ygate_push now
+@goto cat qin_p &
 : 琴往地上一搁，墨团走过去，踩了一脚。铮。
 > 梦里现在，不知道是什么动静。
 @cam free
@@ -603,6 +624,8 @@
 
 ## tm_xian
 @peel off
+@goto me xian_me now
+@goto libai gate_b now
 @cam gate wide
 @sfx thunder
 : 一声响，山塌了半边。石门从当中裂开。
@@ -639,7 +662,7 @@
 ? （看李白）
   : 他仰着脸，光照得他眼睛发亮。二十五岁那年看瀑布，也是这个样子。
 @cg none
-@cam libai near
+@cam libai~me mid
 李白: 贾兄，我不回去了。
 李白: 他们说我是那上头掉下来的。你看，是真的。
 李白|smile: 这儿没有人叫我等着。没有人叫我写牡丹。
@@ -653,7 +676,7 @@
   @warp boqin kid_b
   @pose boqin doze
   @era 746
-  @cam bed wide
+  @cam bed wide cut
   : 榻边上，两个孩子靠着睡着了。一个披着蓑衣，一个手里攥着袜子。
   @wait 1400
   李白: ……
@@ -685,14 +708,21 @@
 @time morning
 @music qing
 @goto me morning_me now
-@goto cat bed_cat now
+@warp libai bed_up
+@pose libai sit
+@warp boqin bed_kid
+@pose boqin idle
+@warp pingyang bed_girl
+@pose pingyang idle
+@warp cat bed_cat
 @pose cat sit
 @act libai sit_grab 3 &
-@cam bed near
+@cam bed mid
 李白: 云呢？
 @pose pingyang hold
 平阳: 什么云？喝药。
 @pose libai sit_sad
+@cam bed near
 : 他低头看手里的席子，看了好一会儿，叹出一口长气。
 @pose libai sit
 @novel 他抓着那张席子，竹篾在手心里压出一道一道的红。刚才那里头还是彩虹。后来他写“惟觉时之枕席，失向来之烟霞”，读书的时候老师说，这是写梦醒后的失落。可是那天我站在榻边上看见的是，席子上有药味，有两个孩子的头发，有一只刚睡醒的猫。他失掉的那些东西都在这儿，就是不发光了。
@@ -798,7 +828,7 @@
 @warp pingyang peach_p
 @pose pingyang idle
 @goto me peach_me now
-@cam peach wide cut
+@cam peach mid cut
 @fade clear 700
 平阳: 走之前，把它种上。
 : 一棵桃树苗，根上裹着湿泥。她昨天就从集上买好了。
@@ -832,8 +862,8 @@
   伯禽: 月亮还没还我。
   李白: 在缸里，一直在缸里。我就借了一夜。
 @end
-@cam ygate wide cut
-@warp libai gate_go
+@cam gate out cut
+@warp libai gate_in
 @goto libai gate_far speed=2.4 &
 @novel 树苗站住了。他背上包袱出了门，走得很快，没有回头。包袱里六只袜子，有三双是对的了。
 : 他出了门，走得很快，没有回头。
