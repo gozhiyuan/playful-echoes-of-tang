@@ -310,7 +310,7 @@
 // ───────── 押东西 ─────────
 
 ## qt_bet
-@cam bet_chl near
+@cam bet wide
 : 席子上已经摆了两样东西。一把铜酒壶，一件袍子。
 王昌龄: 壶是我的，袍子是达夫的。之涣兄押的是磕头。
 高适: 磕头我不要。
@@ -739,7 +739,7 @@
 @goto chl far_e d=1 &
 王昌龄: 我也走了。壶还我！……算了，不要了。
 @wait 2000
-@warp gao door
+@warp gao sill
 @face gao out_me
 : 高适最后一个出来。他回身，把门带上了。
 @if flag.qt_robe=='keep'
@@ -772,6 +772,9 @@
 : 酒肆没有了。塌得只剩一面墙，有人靠着墙搭了个草棚子，还在卖酒。
 @cam late low
 : 街口停着一辆车，几个跟班站在雪里，不敢过来。过来的只有一个老头。
+@face gaolao me
+@face me gaolao
+@cam late meet cut
 高适: 你没怎么变。
 我: 您变了。
 高适: 我做了官。
@@ -784,6 +787,7 @@
 ? 王昌龄呢？王之涣呢？
   : 他没有答。他往那面墙看。
   高适: 先结账。
+@cam late low
 @goto gaolao late_door d=.4 &
 @goto me late_me d=.4
 @face gaolao in
@@ -934,14 +938,17 @@
 高适: 谁写的，知道么？
 老兵: 不知道。城里哪个当兵的写的吧。
 老兵: 没在那儿待过，写不出来。
+@cam bing two cut
 : 高适不说话。我看见他的肩膀开始抖。
 : 他笑起来还是没有声音。
 高适: 他要是听见你这话，能高兴一年。
 老兵: 您认得他？
 高适: 他欠我九壶酒。
+@cam bing near cut
 老兵: 您贵姓？
 高适: 高。也写诗。写边塞的。
 老兵: 没听过。
+@cam bing two cut
 @act gaolao laugh 2.4
 高适: 没听过好。没听过好。
 @if flag.qt_w1
@@ -1070,7 +1077,7 @@
 @warp gaolao late_out
 @warp me out_me
 @face gaolao wall_c
-@cam late end cut
+@cam late out cut
 @fade clear 500
 : 走到没有门的地方，他站住了，回头看那面墙。
 高适: 那年他们俩先出去的。我在后头关的门。
@@ -1080,6 +1087,7 @@
 : 他忽然吸了一口气，冲着墙喊。
 @act gaolao cheer 2.4 &
 高适: 田舍奴！我说什么来着！
+@cam late end
 : 学得很像。声音大得棚子里的人都回了头。
 @if flag.qt_b1
   老兵: 他骂谁呢？
