@@ -10,6 +10,8 @@
 @music qing
 @cam start wide
 : 嵩山下来，鞋底的泥还没干，画里已经过了一年。
+@cam stair wide
+@wait 700
 : 东鲁，沙丘。一个小院，两层木楼，一口水缸，一只不大看得起人的鸡。
 @cam boqin mid
 伯禽: 你找谁？
