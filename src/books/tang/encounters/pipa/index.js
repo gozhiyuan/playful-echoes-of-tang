@@ -9,7 +9,7 @@ addArt({
 });
 const ready = 'flag.pp_lamp && flag.pp_wine', alone = 'flag.pp_first && !flag.pp_near';
 export default {
-  id: 'pipa', title: '琵琶行', poet: '白居易', year: '元和十一年（816）秋', place: 'xunyang', unlock: 'reach.ch5', lead: { ch: 'ch1', hear: '庐山底下，江那边，有人拨了三两下弦。' }, back: { road: 'x_pipa_first', text: '她的船上，你还没先去坐过。' }, card: 'x_sixian',
+  id: 'pipa', title: '琵琶行', poet: '白居易', year: '元和十一年（816）秋', place: 'xunyang', unlock: 'reach.ch5', lead: { ch: 'ch1', hear: '庐山底下，江那边，有人拨了三两下弦。' }, back: { road: 'x_pipa_first', text: '那天晚上，你没有先上她的船。' }, card: 'x_sixian',
   blurb: '送客的船上只有一支难听的笛子。江心里有人弹琵琶，一喊就停。', models: M, scenes: { x_pipa: () => import('./scene.js') },
   def: {
     id: 'pipa', no: '外传', title: '琵琶行', sub: '元和十一年 · 秋 · 江州浔阳江', scene: 'x_pipa', variant: null, spawn: 'start', time: 'night', weather: 'none', music: 'none', story, start: 'pp_start', models: [...new Set(Object.values(M))],
