@@ -11,7 +11,7 @@ for c in ch:
             s=f'{O}/{l[0]}.png';k=' '.join(l)
             if os.path.exists(s) and ('--force' in sys.argv or done.get(k)!=os.path.getmtime(s)):L.append((s,k,l))
 WANT=os.environ.get('MEM_WANT','')  # 指一个文件：抠像时放着它，别的任务看见就先别开新的
-def room(gb=6.8,most=900):
+def room(gb=7.9,most=900):
     if WANT:open(WANT,'w').close()
     t=time.time()
     while time.time()-t<most and int([l for l in open('/proc/meminfo') if l.startswith('MemAvailable')][0].split()[1])<gb*1048576:time.sleep(3)
