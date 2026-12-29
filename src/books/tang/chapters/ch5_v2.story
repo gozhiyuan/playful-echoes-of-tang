@@ -1767,6 +1767,7 @@
 @cam dufu back
 : 轮到他了。
 @if flag.c5_soldier
+  @show soldier gate_x
   @goto soldier gate_s d=.85
   @cam soldier~dufu near
   : 守门的把脸抬起来。是那个姓田的，甲还是大一圈。
