@@ -9,14 +9,14 @@
 @fade black 1
 @time night
 @music none
-@wait 1500
+@wait 700
 : 黑的。
 : 有水声。有人打呼噜。有个东西在磕木头，磕一下，歇一下。
-@wait 1300
+@wait 500
 有人: 你踩着我的脚了。
 我: 对不住。
 有人: 不要紧。它反正也没睡。
-@wait 900
+@wait 400
 有人: 小声些。一船人呢。
 @fade clear 2200
 @cam open wide cut

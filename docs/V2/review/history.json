@@ -461,5 +461,36 @@
     "errors": []
    }
   ]
+ },
+ {
+  "sha": "4e45a97",
+  "date": "2026-12-29T05:30",
+  "note": "",
+  "clips": [
+   {
+    "id": "07_Poetic_Cinematic",
+    "title": "07 诗影：将进酒（剧情里放的短版）",
+    "file": "07_Poetic_Cinematic.mp4",
+    "secs": 57,
+    "size": 18545455,
+    "sha": "4e45a97",
+    "peak": 0.921,
+    "shows": "影片在游戏里播放的样子（有字幕，没有操作界面）。片头的问答和两行小字随玩家的选择变。声音是影片原来的音轨。",
+    "notes": [],
+    "errors": []
+   },
+   {
+    "id": "10_Side_Story",
+    "title": "10 外传选段：枫桥夜泊",
+    "file": "10_Side_Story.mp4",
+    "secs": 60,
+    "size": 8025501,
+    "sha": "4e45a97",
+    "peak": 0.706,
+    "shows": "一篇外传的开头：人物、台词、选择、选完的反应。",
+    "notes": [],
+    "errors": []
+   }
+  ]
  }
 ]

@@ -8,7 +8,7 @@ addArt({
 });
 export default {
   id: 'fengqiao', title: '枫桥夜泊', poet: '张继', year: '天宝十五载（756）前后', place: 'suzhou', unlock: 'reach.ch5', lead: { ch: 'ch5', hear: '姓陈的捎话说，苏州半夜还有人敲钟。', miss: '有人从苏州捎了话来，你走了才到。' }, back: { road: 'x_fengqiao_stay', text: '那天夜里，你没有留在船上。' }, card: 'x_yeban',
-  blurb: '一船人都睡了，有一个没有。半夜，对岸有人敲钟。', models: M, scenes: { x_fengqiao: () => import('./scene.js') },
+  blurb: '一船人都睡了，有一个没有。半夜，对岸有人敲钟。', models: { ...M, fq_zhang: { stand: M.zhang } }, dye: { fq_zhang: ['#5f7388', '#23262e'] }, scenes: { x_fengqiao: () => import('./scene.js') },
   def: {
     id: 'fengqiao', no: '外传', title: '枫桥夜泊', sub: '天宝十五载 · 秋 · 苏州城外', scene: 'x_fengqiao', variant: null, spawn: 'start', time: 'night', weather: 'none', music: 'none', story, start: 'fq_start', models: [...new Set(Object.values(M))],
     v2: {
@@ -17,8 +17,8 @@ export default {
       sound: ({ g, w }) => { const f = g.state.flags, s = w.era === 1083, q = f.fq_quiet && !f.fq_boat && !s; return { amb: s ? { boat: .45, night: .3, watch: .2 } : f.fq_home ? { boat: .5, river_near: .15 } : f.fq_land ? { night: .3, cricket: .2 } : { boat: q ? .16 : .42, night: q ? .1 : .28, cricket: q ? 0 : .2 }, mus: f.fq_poemed && !s ? ['kongshan', { base: .4 }] : f.fq_bet && s ? ['kongshan', { base: .35, gone: .3 }] : null }; },
     },
     actors: [
-      { id: 'zhang', name: '张继', model: M.zhang, face: 'zhangji', at: 'zhang', pose: 'sleep', era: 756, if: 'flag.fq_home && flag.fq_n==108', talk: 'fq_zhang', wander: 0 },
-      { id: 'zhang', name: '张继', model: M.zhang, face: 'zhangji', at: 'zhang', pose: 'sit', era: 756, talk: 'fq_zhang', wander: 0 },
+      { id: 'zhang', name: '张继', model: 'fq_zhang', face: 'zhangji', at: 'zhang', pose: 'sleep', era: 756, if: 'flag.fq_home && flag.fq_n==108', talk: 'fq_zhang', wander: 0 },
+      { id: 'zhang', name: '张继', model: 'fq_zhang', face: 'zhangji', at: 'zhang', pose: 'sit', era: 756, talk: 'fq_zhang', wander: 0 },
       { id: 'boatman', name: '船家', model: M.boatman, at: 'boatman', pose: 'idle', era: 756, if: 'flag.fq_home', wander: 0 },
       { id: 'boatman', name: '船家', model: M.boatman, at: 'boatman', pose: 'sleep', era: 756, wander: 0 },
       { id: 'snore', name: '打鼾的客人', model: M.snore, at: 'snore', pose: 'sit', era: 756, if: 'flag.fq_home', wander: 0 },
@@ -57,7 +57,7 @@ export default {
   },
   modes: { x_fq_pole: () => import('./pole.js'), x_fq_bell: () => import('./bell.js') },
   trials: { x_fq_pole: { title: '摸黑过河', place: 'suzhou', scene: 'x_fengqiao', variant: null, at: 'skiff', time: 'night', weather: 'none', desc: '月亮沉了。跟着钟声，把小划子撑到寺门口。', stars: ['到了', '没碰着几回苇子', '一回也没碰着'], unit: '回', low: true, unlock: 'flag.x_fengqiao_done' } },
-  cast: { zhang: { name: '张继', model: M.zhang, portrait: 'zhangji', alive: '生卒年不详', side: 'fengqiao', bio: '字懿孙，襄州人。天宝年间中了进士，不久长安陷落，他往东南走。后来在洪州管过几年钱粮。留下来的诗不多，二十八个字让他出了名。那一夜他没有睡着。' } },
+  cast: { zhang: { name: '张继', model: 'fq_zhang', portrait: 'zhangji', alive: '生卒年不详', side: 'fengqiao', bio: '字懿孙，襄州人。天宝年间中了进士，不久长安陷落，他往东南走。后来在洪州管过几年钱粮。留下来的诗不多，二十八个字让他出了名。那一夜他没有睡着。' } },
   memos: {
     x_fengqiao_foot: { who: 'zhang', short: '你踩过他的脚', line: '有人踩了我一脚，坐下来，陪我听了一夜。' },
     x_fengqiao_plank: { who: 'zhang', short: '你踩响了那块板', line: '我说别踩。他偏要踩。一船人翻了个身。' },
