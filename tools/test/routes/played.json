@@ -160,7 +160,11 @@
 "岔6.ch4b":{"ok":true,"commit":"36eafd8","walk":"050130f31e","content":"8cdc19e144","secs":144,"drift":1},
 "岔7.ch4":{"ok":true,"commit":"36eafd8","walk":"a08c6a67a1","content":"e3f12ce75f","secs":352},
 "岔7.ch4b":{"ok":true,"commit":"36eafd8","walk":"d6df0e3127","content":"8cdc19e144","secs":99},
-"岔7.ch5":{"ok":true,"commit":"36eafd8","walk":"bd1f225b5d","content":"cd69dece1c","secs":183}
+"岔7.ch5":{"ok":true,"commit":"36eafd8","walk":"bd1f225b5d","content":"cd69dece1c","secs":183},
+"岔14.ch5":{"ok":true,"commit":"36eafd8","walk":"b991b92d04","content":"cd69dece1c","secs":285},
+"岔7.ch6":{"ok":true,"commit":"36eafd8","walk":"fae4ee639e","content":"7d42ec3fa8","secs":219},
+"岔15.ch8":{"ok":true,"commit":"29044bb","walk":"8d15b94a31","content":"1df720ab13","secs":47},
+"岔6.ch5":{"ok":true,"commit":"29044bb","walk":"42ba69c08a","content":"cd69dece1c","secs":176}
 },"entries":{
 "路:c0_sign":{"seg":"guren.ch0","commit":"f4576d2","n":[0]},
 "路:c1_cup":{"seg":"gongyue.ch1","commit":"c723e08","n":[0]},
@@ -495,7 +499,11 @@
 "路:c8_rest":{"seg":"guren2.ch8","commit":"36eafd8","n":[0]},
 "照应:ch8/flag.burned":{"seg":"guren2.ch8","commit":"36eafd8","n":[0]},
 "路:c4_draft":{"seg":"岔7.ch4","commit":"36eafd8","n":[0]},
-"照应:ch5/flag.verse_dui_ch4_l":{"seg":"岔7.ch5","commit":"36eafd8","n":[0]}
+"照应:ch5/flag.verse_dui_ch4_l":{"seg":"岔7.ch5","commit":"36eafd8","n":[0]},
+"路:c5_whistle":{"seg":"岔14.ch5","commit":"36eafd8","n":[0]},
+"照应:ch5/flag.ww_friend=guest":{"seg":"岔14.ch5","commit":"36eafd8","n":[0]},
+"照应:ch6/flag.dufu_draft":{"seg":"岔7.ch6","commit":"36eafd8","n":[0]},
+"照应:ch8/flag.c7_pct=keep":{"seg":"岔15.ch8","commit":"29044bb","n":[0]}
 },"books":{
 "mengxing2.ch8":{"end":"end_mengxing","want":"end_mengxing","commit":"705f914","paras":87,"beats":50,"drift":3,"bad":[]},
 "guren2.ch8":{"end":"end_guren","want":"end_guren","commit":"36eafd8","paras":87,"beats":55,"drift":3,"bad":[]}

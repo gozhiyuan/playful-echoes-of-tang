@@ -52,7 +52,7 @@ export async function makeSim(book) {
       const ch = this.chapter, w = this.world, s = this.state, out = [], seen = new Set(), here = (e) => e == null || e === w.era;
       for (const e of ch.actors || []) { if (seen.has(e.id) || !this.has(e.if)) continue; seen.add(e.id); if (e.talk && here(e.era) && !w.hidden.has(e.id)) out.push({ id: e.id, at: e.at, actor: e.id, node: e.talk }); }
       for (const h of ch.hotspots || []) if (this.has(h.if) && here(h.era) && !(h.once && s.flags[`_hs_${ch.id}_${h.id}`])) out.push({ id: h.id, at: h.at, node: h.node, once: h.once, auto: h.auto });
-      for (const z of ch.gazes || []) if (!s.images.includes(z.image) && this.has(z.if) && here(z.era)) out.push({ id: 'gaze:' + z.image, at: z.at, gaze: z.image, node: z.node }); return out;
+      for (const z of ch.gazes || []) if ((z.must || !s.images.includes(z.image)) && this.has(z.if) && here(z.era)) out.push({ id: 'gaze:' + z.image, at: z.at, gaze: z.image, node: z.node }); return out;
     }
     goalOf() { return (this.chapter.goals || []).find((g) => this.has(g.if)); }
     async do(x) { const s = this.state; if (x.once) s.flags[`_hs_${this.chapter.id}_${x.id}`] = true; this.trail.push(x.id); if (x.gaze) { if (!s.images.includes(x.gaze)) s.images.push(x.gaze); } if (x.node) await this.runner.run(x.node); }
