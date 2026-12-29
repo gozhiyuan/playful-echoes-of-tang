@@ -45,7 +45,8 @@
 @cam free
 
 ## zh_gate
-@cam men left
+@goto cuihu cui_gate now face=gate_c
+@cam men left cut
 @face me gate_c
 : 一扇旧门，虚掩着。
 崔护: 我想好了，说三句。一，路过。二，口渴。三，叨扰。
@@ -330,6 +331,7 @@
 @api cart off
 @hide laowei
 @hide shiyi
+@goto cuihu cui_gate now face=gate_c
 @cam lock near
 : 锁。从外头挂上的。
 @if flag.zh_called
@@ -517,7 +519,7 @@
 @goto shiyi gate_in now
 @goto cuihu cui_gate now
 @player hall
-@cam men wide cut
+@cam men side cut
 @fade clear 900
 : 门开着。门口停着一车花，捆好了。她手里拿着锁。
 @cam men near
@@ -526,11 +528,12 @@
 姑娘: 喝水么？
 崔护: 你会说话。
 姑娘: 你也会？
-@goto shiyi shi_tree run
+@goto shiyi shi_b run
 @goto cuihu seat_s
 @goto me me_y
 @cam cup near
 : 凳子已经搬到树底下了。上头一杯水，满的，早就倒好了。
+@goto shiyi shi_tree
 @set zh_drunk
 @prop zcup at shiyi/R model=cup
 @pass zcup shiyi cuihu
