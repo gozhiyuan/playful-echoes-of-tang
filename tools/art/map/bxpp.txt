@@ -2,4 +2,4 @@
 bx_cen_f face face cencan_normal,cencan_smile,cencan_sad --cols 3
 pp_bai_f face face baijuyi_normal,baijuyi_smile,baijuyi_sad --cols 3
 pp_nu_f face face pipanu_normal,pipanu_smile,pipanu_sad --cols 3
-bxpp_mix_f face face bx_wu_normal,bx_gen_normal,pp_ke_normal,pp_shan_normal --cols 4
+bxpp_mix2_f face face bx_gen_normal,bx_wu_normal,pp_ke_normal --cols 3

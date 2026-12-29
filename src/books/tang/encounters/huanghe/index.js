@@ -44,7 +44,7 @@ export default {
   modes: { x_hh_dui: () => import('./dui.js'), x_hh_pin: () => import('./pin.js') },
   cast: {
     hh_jiang: { name: '泥水匠', model: M.jiang, portrait: 'boatman', alive: '乾元年间', side: 'huanghe', bio: '刷过四回黄鹤楼的墙。不认得字，认得墙。按墙算工钱。' },
-    hh_cui: { name: '崔颢', model: M.cui, portrait: 'cenxun', alive: '约704—754', side: 'huanghe', bio: '汴州人。开元年间中了进士，后来跟着军队到过东北边上。留到今天的诗四十来首，人人背得出的，是写在墙上的那一首。' },
+    hh_cui: { name: '崔颢', model: M.cui, portrait: 'hh_cui', alive: '约704—754', side: 'huanghe', bio: '汴州人。开元年间中了进士，后来跟着军队到过东北边上。留到今天的诗四十来首，人人背得出的，是写在墙上的那一首。' },
   },
   memos: {
     x_huanghe_huang: { who: 'libai', short: '墙上补的是“黄鹤”', line: '那两个字是我写的，三回黄鹤里有一回算我的。' }, x_huanghe_bai: { who: 'libai', short: '墙上补的是“白云”', line: '白云是你说的，字是我写的。要吵架，找你。' }, x_huanghe_kong: { who: 'libai', short: '那两个字空着', line: '空着好。我在那座楼上，就这两个字没写坏。' },
@@ -56,7 +56,7 @@ export default {
   },
   askpoem: {
     x_huanghe: {
-      poet: 'hh_cui', face: 'cenxun', open: '问。我写完了，闲着。', close: '就这些？那我洗手去了。',
+      poet: 'hh_cui', face: 'hh_cui', open: '问。我写完了，闲着。', close: '就这些？那我洗手去了。',
       asks: [
         { id: 'bai', q: '到底是“黄鹤去”，还是“白云去”？', about: [[0, 0, 7]], node: [
           { who: 'hh_cui', expr: 'normal', t: '你们那儿，写的是哪个？' }, { who: 'me', t: '书上印的是黄鹤。旧抄本上多半是白云。' }, { who: 'hh_cui', expr: 'smile', t: '两个都有人背？' },
