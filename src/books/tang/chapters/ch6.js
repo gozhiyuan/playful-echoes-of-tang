@@ -67,7 +67,7 @@
 // （写在默认导出里面，不另开 export，tools/lint_story.mjs 只认一个默认导出）。
 const F = '!flag.c6_boarded';
 export default {
-  id: 'ch6', no: '第六章', title: '轻舟', sub: '乾元二年 · 春 · 白帝城',
+  ready: true, id: 'ch6', no: '第六章', title: '轻舟', sub: '乾元二年 · 春 · 白帝城',
   scroll: 'baidi', scene: 'gorge', world: '3d', variant: null, spawn: 'start', time: 'dawn', weather: 'none', music: 'gorge', battery: 4,
   props: [{ id: 'palm_old', at: 'post_w+.06,0,-.12,y', model: 'palm_old', rot: 154, if: 'flag.c6_free && era==759' }, { id: 'palm_wet', at: 'post_w+.06,0,-.12,y', model: 'palm_wet', rot: 154, if: 'flag.c6_free && era==725' }], // 桩上的手印：底下是湿的，上头让人摸了三十四年
   start: 'ch6_start', paint: 'full', hours: 3, cover: 'cg/f6_dawn',
