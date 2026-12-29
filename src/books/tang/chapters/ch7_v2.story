@@ -723,6 +723,7 @@
   @item dapeng_gao 1
   -> ch7_dapeng
 ? 照原样压好。
+  @set c7_under_put
   @hand me desk h=.5 1400 &
   : 我把它放回去。墨团跳上来，趴在砚台上，不走了。
   @cam free
