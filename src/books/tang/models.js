@@ -13,6 +13,7 @@ export default {
   pingyang: { stand: 'xiaoman_child' },
   laolu: { stand: 'villager_m' },
   mason: { stand: 'villager_m' },
+  huji: { clips: { play: 'pipa' } },   // 她弹的是琵琶，不是琴
 };
 
 // 借身子的人各穿各的：模型名 → [衣料色, 腰带色]。自己的模型一到，这里就不管用了（actors.js dyed）
