@@ -604,7 +604,7 @@
 @cam mason mid
 @if !flag.c6_y_mason
   @set c6_y_mason
-  石匠: 绕着走！灰浆没干！
+  石匠|serious: 绕着走！灰浆没干！
   : 石阶是新凿的，棱角能割手。
 @elif flag.leave_word
   石匠: 凿子还我。……刃都叫你啃豁了。
@@ -627,7 +627,7 @@
   : 墨团在湿灰浆上走了四步，回头看了看自己的字。
   @cam mason near
   石匠: ……
-  石匠: 算了。就当是花样。
+  石匠|smile: 算了。就当是花样。
   @set c6_paw
   @heart qi 1
 ? 夸他凿得直。
@@ -701,7 +701,7 @@
   : 石匠路过，站住了。
   石匠: 你这个字，偷工。
   我: 它是个“轻”。
-  石匠: ……那倒是有理。
+  石匠|smile: ……那倒是有理。
 @end
 @set c6_has_chisel false
 @hand me none

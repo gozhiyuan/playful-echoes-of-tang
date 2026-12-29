@@ -1,0 +1,33 @@
+# 后半部还缺的大像和特写，从上往下就是“少了最可惜”的先后（说明见 ../late.py）
+w8_wei3_f face face weiba_normal,weiba_laugh,weiba_sad --cols 3
+c8_xz_f face face xiaozhou_normal,xiaozhou_surprise,xiaozhou_sad --cols 3
+c7_bq_f face face boqin_adult_normal,boqin_adult_laugh,boqin_adult_sad --cols 3
+w8_aj_f face face w8_ajiu_normal,w8_ajiu_smile,w8_ajiu_sad --cols 3
+w8_dl_f face face w8_dalang_normal,w8_dalang_smile,w8_dalang_sad --cols 3
+w8_dz_f face face w8_douzi_normal,w8_douzi_laugh,w8_douzi_surprise --cols 3
+c7_lg_f face face laogu_normal,laogu_smile,laogu_serious --cols 3
+c7_dr_f face face driver_normal,driver_laugh,driver_sad --cols 3
+w8_wy_f face face weiba_young_normal,weiba_young_laugh,weiba_young_serious --cols 3
+c6_ms_f face face mason_normal,mason_smile,mason_serious --cols 3
+c7_pu_f face face pupil_normal,pupil_laugh,pupil_surprise --cols 3
+c7_xun cg cg/c7_xun
+c5_burn cg cg/c5_burn
+w8_lamp_cg cg cg/w8_lamp
+c7_light cg cg/c7_light
+c7_table cg cg/c7_table
+w8_dream_cg cg cg/w8_dream
+c8_moon cg cg/c8_moon
+c5_gate cg cg/c5_gate
+c5_pin cg cg/c5_pin
+c7_cup cg cg/c7_cup
+c5_wait cg cg/c5_wait
+w8_door cg cg/w8_door
+c5_liu cg cg/c5_liu
+c5_spring cg cg/c5_spring
+c5_read cg cg/c5_read
+c8_hu cg cg/c8_hu
+c7_offer cg cg/c7_offer
+c5_street cg cg/c5_street
+c7_bing cg cg/c7_bing
+c5_knife cg cg/c5_knife
+w8_table cg cg/w8_table

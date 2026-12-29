@@ -34,7 +34,7 @@ export function compile(state, book = {}) {
       if (last?.t === 'quote') last.lines.push(L); else B.push({ t: 'quote', lines: [L] });
     } else if (e.t === 'choice') {
       const raw = String(e.text || '').replace(/\{(if|need)[^}]*\}/g, ''), key = fmt(raw).replace(PUNCT, ''); const id = e.node + '|' + key; if (chosen.has(id)) return; chosen.add(id);
-      const T = fixOf(e.node), k = Object.keys(T).find((x) => key.startsWith(fmt(x).replace(PUNCT, ''))); const v = k && T[k];
+      const T = fixOf(e.node), k = Object.keys(T).find((x) => key.startsWith(fmt(x).replace(PUNCT, ''))); let v = k && T[k]; if (typeof v === 'function') v = v(S);
       if (v) { if (Array.isArray(v)) { const i = B.findIndex((b) => b.t === 'p' && b.text.startsWith(v[0])); const text = fmt(v[1]); if (i >= 0) B.splice(i + 1, 0, { t: 'p', text }); else pend.push({ after: v[0], text, at: last }); } else if (v[0] === '+') pend.push({ text: fmt(v.slice(1)) }); else if (!seen.has(v)) { seen.add(v); P(fmt(v)); } }
       else if (!Object.keys(D.choices || {}).some((n) => n.slice(0, 3) === String(e.node).slice(0, 3)) && /^[“「]/.test(raw.trim())) P(`我说：${fmt(raw)}`); // 没有专门改写表的书
     } else if (e.t === 'illus') {

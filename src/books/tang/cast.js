@@ -114,7 +114,7 @@ export default {
   child: { name: '孩子', alias: ['小孩', '男孩', '女孩', '石头', '阿九', '小豆', '双儿', '大头'], model: 'child', portrait: 'child', alive: '虚构', fict: true, codex: false, bio: '虚构。冬天里挤在一起取暖的那些。' },
   // 只闻其声，无模型无立绘
   xiaozhou: {
-    name: '小周', model: null, portrait: null, alive: '现代人', fict: true, codex: false,
+    name: '小周', model: null, portrait: 'xiaozhou', alive: '现代人', fict: true, codex: false,
     bio: '虚构。隔壁科室的同事。负责催人下班，和送饺子。',
   },
   kids: { name: '孩子们', model: null, portrait: null, alive: '现代人', fict: true, codex: false, bio: '一段一分零七秒的录音。' },
