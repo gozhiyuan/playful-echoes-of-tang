@@ -1,0 +1,9 @@
+# 雁门太守行：五个人的大像，两张特写（x_ym_deng 最值得）。特写用 face 的图当参照，face 先出
+# hanyu 也会被《推敲》用上（那边的模型名就叫 hanyu）
+x_ym_he_f face face lihe_normal,lihe_smile,lihe_sad --cols 3
+x_ym_bt_f face face batong_normal,batong_smile,batong_surprise --cols 3
+x_ym_mu_f face face limu_normal,limu_smile,limu_sad --cols 3
+x_ym_mf_f face face menfang_normal,menfang_smile,menfang_surprise --cols 3
+x_ym_hy_f face face hanyu_normal,hanyu_laugh,hanyu_surprise --cols 3
+x_ym_deng cg cg/x_ym_deng
+x_ym_dai cg cg/x_ym_dai
