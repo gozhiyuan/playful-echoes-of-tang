@@ -5,6 +5,7 @@ import { FONT } from '../../engine/cinema.js';
 const col = (T, g, c) => { g = g.index ? g.toNonIndexed() : g; const k = new T.Color(c), n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([k.r, k.g, k.b], i * 3); g.setAttribute('color', new T.BufferAttribute(a, 3)); for (const x of Object.keys(g.attributes)) if (!['position', 'normal', 'uv', 'color'].includes(x)) g.deleteAttribute(x); return g; };
 const mesh = (T, N, parts, o = {}) => { const m = new T.Mesh(mergeGeometries(parts.map(([g, c]) => col(T, g, c))), N.solidMat({ side: T.DoubleSide, line: .4, ...o })); m.castShadow = true; return m; };
 const cy = (T, a, b, h, n = 10, open = false) => new T.CylinderGeometry(a, b, h, n, 1, !!open), bx = (T, x, y, z) => new T.BoxGeometry(x, y, z), ball = (T, r, x = 1, y = 1, z = 1) => new T.SphereGeometry(r, 14, 10).scale(x, y, z);
+const palm = (T, N, c) => mesh(T, N, [[ball(T, .046, .95, 1.05, .32), c], ...[[-.036, .058, .3, .05], [-.013, .072, .1, .058], [.012, .07, -.08, .054], [.036, .054, -.28, .044], [.054, .004, -1.0, .042]].map(([x, y, r, l]) => [new T.CapsuleGeometry(.0105, l, 3, 8).scale(1, 1, .8).rotateZ(r).translate(x, y, 0), c])], { line: .2 });
 // 写了字的纸/绢/木牌：贴图平面，正反都看得见
 const zhang = (T, N, n) => { const g = new T.Group(), p = page(T, N, .4, .3, (x, w, h) => { x.strokeStyle = '#d3bf94'; for (let i = 1; i < 5; i++) { x.beginPath(); x.moveTo(w * i / 5, h * .05); x.lineTo(w * i / 5, h * .95); x.stroke(); } vtext(x, '酒账', w * .9, h * .24, w * .12, h * .24); vtext(x, '五花马一匹', w * .7, h * .16, w * .11, h * .165); vtext(x, '裘一领', w * .5, h * .18, w * .12, h * .2); if (n) vtext(x, '千金', w * .28, h * .34, w * .19, h * .36); if (n > 1) { x.beginPath(); x.arc(w * .13, h * .52, w * .02, 0, 7); x.fill(); } }, { bg: '#f1e8d0' });
   p.position.y = .222; g.add(mesh(T, N, [[bx(T, .66, .035, .42).translate(0, .2, 0), '#6b4532'], ...[-1, 1].flatMap((a) => [-1, 1].map((b) => [bx(T, .04, .19, .04).translate(a * .28, .095, b * .16), '#523427'])), [bx(T, .1, .025, .14).translate(-.265, .23, .05), '#34312f'], [bx(T, .07, .008, .08).translate(-.265, .243, .04), '#15120f']]), p); g.rotation.y = Math.PI; const G = new T.Group(); G.add(g); return G; };
@@ -135,6 +136,8 @@ const P = {
   // 没写字的纸灯（剧本里直接叫 lamp）
   lamp: (T, N) => wordLamp(T, N, ''),
   // 灯楼上的铁钩，缠着半截红绳
+  // 桐油没干的手印，和让人摸了三十四年的手印：贴在木桩上，厚不过一指
+  palm_wet: (T, N) => palm(T, N, '#2a170d'), palm_old: (T, N) => palm(T, N, '#c79a68'),
   hook: (T, N) => mesh(T, N, [[new T.TorusGeometry(.032, .006, 6, 16, 4.2).rotateZ(-.6), '#3d3b3c'], [cy(T, .006, .006, .07, 6).translate(.03, .05, 0), '#3d3b3c'], [new T.TorusGeometry(.011, .006, 5, 10).rotateX(Math.PI / 2).translate(.03, .05, 0), '#b23a2c'], [cy(T, .003, .003, .08, 5).rotateZ(.3).translate(.05, .02, .004), '#b23a2c']]),
   // 白瓷碟里半碗黑米饭
   ricebowl: (T, N) => mesh(T, N, [[cy(T, .085, .05, .024, 20, true), '#eceee6'], [cy(T, .052, .054, .008, 18).translate(0, -.012, 0), '#dfe2d8'], [ball(T, .05, 1, .55, 1).translate(0, .004, 0), '#3a2f33'], ...Array.from({ length: 9 }, (_, i) => [ball(T, .006, 1, .7, 1.7).translate(Math.cos(i * 2.4) * .03, .026, Math.sin(i * 2.4) * .03), '#5a474c'])]),

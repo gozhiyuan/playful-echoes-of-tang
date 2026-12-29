@@ -315,7 +315,7 @@
 @face boatman_y me
 @cam boatman_y~me near
 船工|surprise: 你哪儿冒出来的？……手！桐油没干！
-@prop palm_wet at post_w+-.14,0,-.14,y
+@prop palm_wet at post_w+.06,0,-.12,y rot=154
 @hand me none
 @cam post_w near
 : 我抬起手。桩子上一个手印，五个指头，清清楚楚。
@@ -326,10 +326,11 @@
 @era 759
 @time dawn
 @hand me none
-@goto libai post_w+-.3,0,.48 now face=post_w
+@prop palm_old at post_w+.06,0,-.12,y rot=154
+@goto libai post_w+-.54,0,-.44 now face=post_w
 @cam post_w near
 : 木桩旧了，裂了三道口子。手印还在，让人摸得发亮。
-@hand libai post_w r=.17 stay
+@hand libai post_w+.06,0,-.12,y r=.05 stay
 : 李白正把自己的手往上按。
 我: 你干什么？
 李白: 老丈说，上船前摸一摸，不晕。
@@ -906,8 +907,9 @@
   @cam libai near
   : 他把嘴角的饭粒抹掉了。
 @else
-  @hand me post_w r=.17
-  @cam me hands
+  @goto me post_w+-.54,0,-.44 face=post_w
+  @hand me post_w+.06,0,-.12,y r=.05
+  @cam post_w near
   : 我把手放上去。一点不差。
   @hand me none
 @end
@@ -1640,6 +1642,7 @@
 @wait 550
 @hand me me+.05,1.15,.42 stay 900 &
 @prop gg to me/R 420 arc=.6
+@cam me near
 : 一块老姜。
 老艄公: 给他含着。止吐。还有一样好处，含着就说不了话。
 @prop gg off
@@ -1669,9 +1672,12 @@
 李白: 你说，江陵离这儿多远？
 我: 书上说，一千二百里。
 @if flag.fog_line=='jiangling'
-  @hand libai libai/H 700
+  @prop gg at libai/R model=ginger
+  @hand libai libai+.08,1.02,.34 700
   @look libai me
   : 他把姜拿出来，看了我一会儿，又放回去。
+  @prop gg off
+  @hand libai none
 @end
 @if flag.fog_line=='huangniu'
   李白: 来的时候，上水。有块石头像头[[黄牛|z_huangniu]]。有人嘱咐过我，别看它。
