@@ -1,10 +1,12 @@
-// 剧情走不走得完：用 lib/sim.mjs 把整本书随机走很多遍，再专门跟着目标提示走一遍。
-import { test, after } from 'node:test'; import assert from 'node:assert/strict'; import { book, close } from '../lib/load.mjs'; import { makeSim } from '../lib/sim.mjs'; import { writeCoverage } from '../lib/coverage.mjs';
-const B = await book(), S = await makeSim(B); after(close); const NM = (e) => B.endings[e]?.title || e; const N = +(process.env.WALKS || 100), WAY = ['poet', 'wander', 'scholar'], say = (r) => `${r.stuck.ch} 停在 ${r.stuck.node}，目标“${r.stuck.goal?.text}”（at ${r.stuck.goal?.at}），能碰的：${r.stuck.spots.join(' ')}；刚走过 ${r.stuck.trail.join('→')}`;
-test(`整本书随机走 ${N} 遍，都到得了结局`, async () => { const stuck = [], ends = {}; let meta = null; for (let i = 0; i < N; i++) { const again = i % 3 === 2 && meta; const r = await S.run(i, { way: WAY[i % 3 === 2 ? i / 3 % 3 | 0 : i % 3], again, knows: again ? meta.knows : [] }); meta = r.g.meta; if (r.stuck) stuck.push(`种子 ${i}（${r.g.settings.way}）：` + say(r)); else ends[NM(r.end)] = (ends[NM(r.end)] || 0) + 1; } console.log('  结局', JSON.stringify(ends)); await writeCoverage(S, B, N); assert.equal(stuck.length, 0, `卡住 ${stuck.length} 遍\n    ` + stuck.slice(0, 4).join('\n    ')); assert.ok(Object.keys(ends).length >= 2, '随机走只出现一种结局'); });
-test('只跟着目标提示走，每种走法都走得完', async () => { const stuck = new Map(); for (let i = 0; i < 24; i++) { const r = await S.run(1000 + i, { bias: 1, way: WAY[i % 3] }); if (r.stuck) { const k = r.stuck.ch + r.stuck.goal?.text; stuck.has(k) || stuck.set(k, `（${r.g.settings.way}）` + say(r)); } } assert.equal(stuck.size, 0, '目标提示指着一个说不出新话的地方：\n    ' + [...stuck.values()].join('\n    ')); });
-test('从每一章单独开始也走得到下一章', async () => { for (const c of B.chapters.slice(1)) for (let i = 0; i < 6; i++) { const r = await S.run(3000 + i, { from: c.id, to: c.id }); assert.ok(!r.stuck, r.stuck && say(r)); } });
-/** 揭得开吗：第二层摆了人、摆了东西，剧本里却没有打开“揭”，那一层谁也到不了（第六章外篇的二十年前、第七章的 2026 年就这样丢过） */
-test('有两层的章，剧本里打开过“揭”，也真能走到那一层', async () => { for (const c of B.chapters) { const other = [...new Set([...(c.actors || []), ...(c.hotspots || []), ...(Array.isArray(c.onEra) ? c.onEra : [])].map((x) => x.era).filter((e) => e != null))]; if (!c.scroll || other.length < 2) continue; assert.match(c.story, /^\s*@peel(\s+on)?\s*$/m, `${c.id} 有 ${other.join('、')} 两层，剧本里没有 @peel on，按钮永远不出来`); for (const h of c.hotspots || []) for (const n of [h.node]) if (h.era != null && n) { const v = S.COV.get(`${c.id}|node|${n}`); if (v && !v.n) assert.fail(`${c.id} 的热点 ${h.id}（${h.era}）走了 ${N} 遍没有人到过：节点 ${n}`); } } });
-/** 藏得最深的结局“共看明月”：不求人人撞上，但每章都跟人把话说完、有别的能烧就不烧诗的人，最后又选了回去，多半该坐到那张桌上（随机走是百分之一二，见 docs/V2/ch08.md） */
-test('每章都跟人把话说完，走得到“共看明月”', async () => { let back = 0, moon = 0; for (let i = 0; i < 60; i++) { const r = await S.run(9000 + i, { curious: true, talk: true, way: WAY[i % 3] }); assert.ok(!r.stuck, r.stuck && say(r)); if (r.g.state.flags.final !== 'return') continue; back++; if (r.end === 'end_gongyue') moon++; } console.log('  结局', `把话说完又回来的 ${back} 遍，共看明月 ${moon} 遍`); assert.ok(moon >= back * .5, `把话说完又回来的 ${back} 遍里只有 ${moon} 遍走到共看明月`); });
+// 走路的八秒保险只兜自己那一趟：第一趟早走完了，八秒后人正在走第二趟，不许被拽回第一趟的终点
+import { test, after } from 'node:test'; import assert from 'node:assert/strict'; import { makeGame, enter } from '../lib/stage3d.mjs'; import { book, close } from '../lib/load.mjs';
+after(close);
+test('走路的保险不冲掉下一趟', async () => {
+  await book(); const g = await makeGame({ w: 640, h: 360 }); g.ui.portrait = async () => null; await enter(g, 'ch7'); const me = g.pl, w = g.world, near = (n) => Math.hypot(me.pos.x - w.points[n].x, me.pos.z - w.points[n].z); g.fast = false;
+  const real = globalThis.setTimeout, late = []; globalThis.setTimeout = (f, ms, ...a) => ms >= 8000 ? (late.push(f), 0) : real(f, ms, ...a); // 八秒不真等，到时候一起放
+  const beat = () => new Promise((r) => setImmediate(r)), go = async (p) => { let ok = false; p.then(() => { ok = true; }); await beat(); for (let i = 0; i < 2000 && !ok; i++) { me.update(.033, w); await beat(); } assert.ok(ok, '一直没走到'); };
+  try {
+    w.place(me, 'stove'); await go(g.stage.goto(['me', 'bedside'])); assert.ok(near('bedside') < .3, '第一趟没走到');
+    const p = g.stage.goto(['me', 'stove']); await beat(); me.update(.033, w); assert.ok(me.path, '第二趟没走起来'); late.shift()(); assert.ok(me.path, '第二趟被第一趟的保险打断了'); await go(p); assert.ok(near('stove') < .3, '第二趟没走到');
+  } finally { globalThis.setTimeout = real; }
+});

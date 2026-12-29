@@ -1225,7 +1225,7 @@
 @set c7_boqin
 @show boqin_b door
 @cam stove mid
-@prop yg at boqin_b/R model=bundle
+@prop yg at boqin_b/R model=bundle scale=.5
 @goto boqin_b stove
 : 一个二十出头的后生进来，一身的雪，怀里的药包是干的。
 @cam boqin_b near
