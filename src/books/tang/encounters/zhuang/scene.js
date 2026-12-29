@@ -88,8 +88,8 @@ export default {
     };
     Object.assign(w, { zh: { h0, stepHen, ma, pail, knife, C, setCup, branch, doors, cart, load, flock, LINES } });
     // 她嘴里含着的三根接穗：跟着头走。去年从头含到尾，只有说话那一会儿拿出来（zh_twout）
-    const twig = mk([-1, 0, 1].map((i) => N.cyl(.005, .0065, .2, { color: i ? '#6e4a2c' : '#6f8440', pos: [i * .004, i * .009, i * .004], rot: [i * .1, i * .16, Math.PI / 2 + i * .13] }, 6)), { cast: false }); twig.visible = false; w.zh.twig = twig; let mouth = null;
-    const bite = () => { const a = w.actors.get('shiyi'); if (!a?.head) return; if (mouth !== a) { mouth = a; a.g.updateWorldMatrix(true, true); const p = a.head.getWorldPosition(new T.Vector3()), q = a.g.getWorldQuaternion(new T.Quaternion()); twig.position.copy(p).add(new T.Vector3(0, .005, .112).applyQuaternion(q)); twig.quaternion.copy(q); /* 量的是身子真正朝着的方向，a.yaw 会比它早一拍 */ twig.updateWorldMatrix(false, false); a.head.attach(twig); } twig.visible = !game.state.flags.zh_y2 && !game.state.flags.zh_twout; };
+    const twig = mk([-1, 0, 1].map((i) => N.cyl(.004, .0052, .19, { color: i ? '#6e4a2c' : '#6f8440', pos: [i * .004, i * .009, i * .004], rot: [i * .1, i * .16, Math.PI / 2 + i * .13] }, 6)), { cast: false }); twig.visible = false; w.zh.twig = twig; let mouth = null;
+    const bite = () => { const a = w.actors.get('shiyi'); if (!a?.head) return; if (mouth !== a) { mouth = a; a.g.updateWorldMatrix(true, true); const p = a.head.getWorldPosition(new T.Vector3()), q = a.g.getWorldQuaternion(new T.Quaternion()); twig.position.copy(p).add(new T.Vector3(0, .036, .108).applyQuaternion(q)); twig.quaternion.copy(q); /* 量的是身子真正朝着的方向，a.yaw 会比它早一拍 */ twig.updateWorldMatrix(false, false); a.head.attach(twig); } twig.visible = !game.state.flags.zh_y2 && !game.state.flags.zh_twout; };
     onFlags(w, game, (f) => { bite(); lock.visible = !f.zh_open; ma.visible = !f.zh_ma; if (f.zh_word) word = f.zh_word; if (f.zh_wrote && shown < 28) shown = 28; draw(); if (f.zh_tag) { tagT = f.zh_tag; drawTag(); } knife.visible = !f.zh_knife; setCup.visible = !f.zh_drunk; w.peelBase = 0; });
     let was = w.era; w.onUpdate((t, dt) => {
       if (mouth !== w.actors.get('shiyi')) bite();
