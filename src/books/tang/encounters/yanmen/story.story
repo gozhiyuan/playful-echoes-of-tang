@@ -135,7 +135,7 @@
 @cam desk wide
 @fade clear 1100
 : 吃过饭，他把纸条全摊在案上。
-@cam desk_he near
+@cam lihe mid
 李贺: 你挑。
 我: 挑什么？
 李贺: 挑两张不挨着的。
@@ -143,7 +143,7 @@
 李贺: 挨着的，还用我放？
 @mode x_ym_cou
 @warp me desk
-@cam desk_he near
+@cam lihe mid
 @codex x_ym_batong
 @if flag.ym_ba
   @road x_yanmen_ba
@@ -168,7 +168,7 @@
   李贺: 黑云压着，哪来的日头？
   我: 有一道缝。全照在鱼身上了。
   @wait 700
-  @cam desk_he near
+  @cam lihe mid
   李贺|smile: 那是鱼的命好。
   @road x_yanmen_ri
 ? 月
@@ -177,7 +177,7 @@
   李贺: 看见鱼的时候，是过午。
   我: 诗里是夜里。底下就是夜了。
   @wait 700
-  @cam desk_he near
+  @cam lihe mid
   李贺|smile: 那我得让他们打到天黑。
   @road x_yanmen_yue
 @cam desk_f near
@@ -187,7 +187,7 @@
 > 往后一千年，有人为这个字吵架。别问我。
 @codex x_ym_riyue
 @wait 500
-@cam desk_he near
+@cam lihe mid
 李贺: 还差两句。
 : 桌上没有他要的了。他抬头看了一会儿灯。
 @act lihe write 3
@@ -197,13 +197,14 @@
 @sfx paper
 @api an 0
 : 这回后头没有人。
-@cam desk_mu near
+@cam limu mid
 : 他母亲从地上捡起来，放在案上。
 @api an 3
 @wait 900
 @cam desk wide
-: 他趴下，睡着了。笔还在手里。
-@pose lihe sleep
+@warp lihe desk_sit
+@pose lihe sad_sit
+: 他坐下，头一低，就睡着了。笔还在手里。
 @novel 夜里他叫我挑两张不挨着的纸条，我挑，他写。原来那首打仗的诗，是一条赶集的路。云是县城上的，金鳞是鱼，角是叫牛的。他没去过雁门，也没上过阵。有个字洇了，他自己也不认得，是我认的。我现在有点后悔认得那么快。
 -> ym_deng
 
@@ -311,7 +312,7 @@
 : 天亮了。她在灶前头，背对着我们。
 @warp lihe desk_he
 @pose lihe idle
-@cam desk_he near
+@cam lihe mid
 : 他把几张纸接成一卷，抄好了七句。抄到第八句，停了。
 @act lihe reach 1.5
 : 他掀起砚台，看了看底下。掀起灯，看了看底下。
@@ -326,7 +327,7 @@
   @cam desk_f near
   : 口袋就在他手边。窟窿补上了，针脚很密。
   @wait 900
-  @cam desk_he near
+  @cam lihe mid
   : 他用拇指摸了摸那块补丁。
   李贺: 那就是补以前漏的。
 ? 不说话，看了灶前头一眼
@@ -604,7 +605,7 @@
 @end
 
 ## ym_leave
-@cam gate wide
+@cam batong mid
 巴童: 他不在，那明天谁扔？
 @if flag.ym_ba
   : 他手里拿着一张纸，举得离鼻子很近。
