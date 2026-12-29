@@ -774,6 +774,7 @@
   @set c7_ricewarm
   @goto me stove
   @cam stove near
+  @hand me stove+.1,0,.62 h=.75 stay &
   : 我把药罐挪开，架上小锅。黑米要泡，要搓，要小火。
   : 煮了一个时辰。起初是草味，后来忽然香了。
   : 榻那边没有声音。我知道他没睡。
