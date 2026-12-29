@@ -36,7 +36,10 @@
 /* 他会记得 */
 .memo{position:absolute;left:50%;top:22vh;transform:translate(-50%,8px);display:flex;align-items:baseline;gap:14px;padding:12px 34px;color:var(--ink);font-size:20px;letter-spacing:.12em;opacity:0;transition:opacity .9s,transform 1.2s var(--ease);isolation:isolate;white-space:nowrap}
 .memo::before{content:'';position:absolute;inset:-6px -20px;z-index:-1;background:rgba(240,231,209,.94);mask:var(--tex-strip) center/100% 100% no-repeat}.memo i{width:9px;height:9px;background:var(--cin);mask:var(--tex-blot) center/130% 130% no-repeat}.memo em{font-size:16px;color:var(--ink3);letter-spacing:.04em}.memo.in{opacity:1;transform:translate(-50%,0)}
-@media (max-width:700px){.memo{font-size:18px;padding:10px 22px;flex-direction:column;gap:0;align-items:center}.memo i{display:none}.memo em{white-space:normal;max-width:70vw;text-align:center}.v2 .pt{height:min(62vh,600px);width:96vw}.v2 .pl{left:-14vw}.v2 .pr{right:-14vw}}
+@media (max-width:700px){.memo{font-size:18px;padding:10px 22px;flex-direction:column;gap:0;align-items:center}.memo i{display:none}.memo em{white-space:normal;max-width:70vw;text-align:center}}
+@media (max-width:700px) and (max-aspect-ratio:4/5){.v2 .pt{height:min(62vh,600px);width:96vw}.v2 .pl{left:-14vw}.v2 .pr{right:-14vw}}
+/* 手机横着拿：大像贴边站，印章落在肩上，不压脸 */
+@media (max-height:500px) and (min-aspect-ratio:4/5){.v2 .pt{height:94vh;width:36vw}.v2 .pl{left:calc(-1vw + var(--sal))}.v2 .pr{right:calc(-1vw + var(--sar))}.v2 .pl img{object-position:0 100%}.v2 .pr img{object-position:100% 100%}}
 /* 操作段 */
 .v2mode{position:absolute;inset:0;z-index:12;pointer-events:auto;touch-action:none;color:var(--ink);text-shadow:0 0 8px rgba(242,233,210,.95),0 0 2px rgba(242,233,210,.95)}
 .hm-day{position:absolute;right:9vw;top:9vh;writing-mode:vertical-rl;font-family:var(--brush);font-size:clamp(40px,8vh,74px);opacity:0}.hm-day.in{animation:hday 4.2s both}@keyframes hday{0%{opacity:0;filter:blur(8px)}18%,70%{opacity:.95;filter:none}100%{opacity:0}}
