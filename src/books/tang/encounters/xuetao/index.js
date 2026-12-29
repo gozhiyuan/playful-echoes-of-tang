@@ -16,7 +16,7 @@ async function setup(w, g) {
   api.pu = () => { const f = F(); pap.u.uAmt.value = f.xt_amt ?? .5; const m = unpack(f.xt_map); if (m) { pap.u.uTh.value = thTex().put(m.map((v) => v * .5 + .45)); pap.u.uHas.value = 1; } pap.u.uHole.value.set(.0, 1, f.xt_torn ? .1 : 0); pap.m.visible = true; wrote = 0; draw(0); };
   api.xie = (G, n) => new Promise((r) => { n = +n; if (!pap.m.visible) api.pu(); wrote = n; if (g.fast) { draw(n); r(); return; } let t = 0, last = 0; const f = (dt) => { t += dt; const k = Math.min(1, t / 1.9), c = Math.ceil(k * 7); if (c !== last) { last = c; g.audio.sfx('brush', .35); draw(n, k); } if (k >= 1) { g.ticks.delete(f); r(); } }; g.ticks.add(f); });
   api.floor = () => { F().xt_fl = 1; S.floor.m.visible = false; };
-  api.mie = () => { S.flame.visible = false; g.audio.sfx('page', .2); };
+  api.mie = () => { S.flameOff = 1; g.audio.sfx('page', .2); };
   api.miao = (G, p) => { const c = g.cat; if (!c) return; const q = w.points[p]; c.stop?.(); c.pos.set(q.x, w.heightAt(q.x, q.z), q.z); c.g.visible = true; g.audio.sfx('cat', .5); };
   api.mise = (G) => { G.sync(true); };
   api.boygone = () => { const b = g.actor('qboy'); if (b) b.g.visible = false; };
@@ -24,7 +24,7 @@ async function setup(w, g) {
   api.fang = () => { S.bars.visible = false; S.herd.run(); S.fanged = 1; if (g.fast) return; const s = g.stage; let t = 0; const f = (dt) => { t += dt; if (t > 9) g.ticks.delete(f); w.shake = Math.max(w.shake || 0, g.settings.shake ? .02 : 0); }; g.ticks.add(f); g.audio.sfx('horse', .5); g.audio.sfx('drum', .35, .7); setTimeout(() => g.audio.sfx('drum', .3, .8), 700); void s; };
   let seen = '';
   onFlags(w, g, (f) => {
-    S.hour = f.xt_wei ? .98 : f.xt_lou ? .55 : f.xt_dawn ? .02 : f.xt_dusk ? .9 : f.xt_ran0 ? .66 : .42; S.dui = f.xt_dui && !f.xt_night || f.xt_wei ? 1 : 0; S.floor.m.visible = !f.xt_fl; S.flame.visible = !f.xt_sat; S.color(f.xt_ran ? f.xt_amt ?? .5 : 0);
+    S.hour = f.xt_wei ? .98 : f.xt_lou ? .55 : f.xt_dawn ? .02 : f.xt_dusk ? .9 : f.xt_ran0 ? .66 : .42; S.dui = f.xt_dui && !f.xt_night || f.xt_wei ? 1 : 0; S.floor.m.visible = !f.xt_fl; S.lampOn = !!f.xt_wei; S.flameOff = !!f.xt_sat; S.smoke.visible = !!f.xt_lou && !f.xt_wei; S.door.rotation.y = f.xt_gone && !f.xt_lou ? -1.5 : 0; S.color(f.xt_ran ? f.xt_amt ?? .5 : 0);
     const line = !f.xt_dawn, wall = !f.xt_night; S.line.forEach((q, i) => { q.m.visible = line || !!f.xt_wei && i % 2 === 0; q.u.uAmt.value = f.xt_wei ? [.5, 0, .8, 0, .3][i] : [0, .12, 0, 0, .06][i]; if (f.xt_wei) q.u.uHole.value.set(0, 0, 0); }); S.wall.forEach((q, i) => { if (f.xt_dawn && !f.xt_lou) return; q.m.visible = wall && !f.xt_dawn; q.u.uCurl.value = wall ? [.1, .3, 0, .2, .4, .12][i] : 0; }); if (f.xt_lou) S.wall.forEach((q) => { q.m.visible = false; });
     S.cut.forEach((q) => { q.m.visible = !!f.xt_night && !f.xt_dawn || !!f.xt_wei; }); const up = !!f.xt_lou && !f.xt_wei; guests.set(up); if (!up) pap.m.visible = false; else if (f.xt_poem && !wrote) { api.pu(); draw(4); wrote = 4; } if (f.xt_wei) { S.herd.m.visible = false; S.bars.visible = false; }
     const k = f.xt_dui && !seen; if (k) seen = '1';
@@ -83,7 +83,7 @@ export default {
   cast: {
     x_xt_g1: { name: '圆脸的大人', side: 'xuetao', bio: '要有云，有鸟。' }, x_xt_g2: { name: '瘦大人', side: 'xuetao', bio: '要壮。' }, x_xt_ke: { name: '来客', side: 'xuetao', bio: '第十二位。带了点心。' },
     xue: { name: '薛涛', model: M.xue, portrait: M.xue, alive: '约768—832', side: 'xuetao', bio: '字洪度，长安人，随父亲到了蜀地，在成都过了一辈子。写诗，造小笺。前后十来位西川节度使和她有诗来往。她的生平，多半是后来的人在笔记里写的，彼此对不上。' },
-    qboy: { name: '少年', model: M.boy, portrait: null, side: 'xuetao', bio: '维州来的羌人。家里擀毡。头一帘纸就是平的。' }, ma: { name: '马', model: M.ma, side: 'xuetao', bio: '吃纸。不吃豆子。认得路。' },
+    qboy: { name: '少年', model: null, portrait: null, side: 'xuetao', bio: '维州来的羌人。家里擀毡。头一帘纸就是平的。' }, ma: { name: '马', model: M.ma, side: 'xuetao', bio: '吃纸。不吃豆子。认得路。' },
     niu: { name: '牛虞候', model: M.niu, portrait: M.niu, side: 'xuetao', bio: '管点数的。有时候数不清。' }, deyu: { name: '李德裕', model: M.li, portrait: M.li, alive: '787—850', side: 'xuetao', bio: '赵郡人，做过两回宰相。大和四年到西川，修楼，画地图，练兵，跟南诏要人。维州的事他争了一辈子，十二年后还在上表。' },
   },
   codex: {

@@ -37,8 +37,10 @@
 @act me crouch 2.4
 : 我趴在地上，把它从鞋底上请了下来。一处没破。
 @api floor
-@cam xue~me mid
+@goto xue xue_b
 @face xue me
+@face me xue
+@cam xue~me mid
 薛涛: 你是做纸的？
 我: 补纸的。
 薛涛: 补什么？
@@ -182,7 +184,7 @@
   薛涛: 我叫他小羌。他叫我老汉人。公平。
 ? 这马叫什么
   少年: 它不叫。它听得懂。
-@cam qboy~xue mid
+@cam cao wide
 薛涛: 维州来的。一城的人都过来了，三百多口，住在城西头。
 薛涛: 李尚书把城收了。底下人，要把马也收了。
 @codex x_xt_weizhou
@@ -471,7 +473,7 @@
   @api mise
   @warp qboy door_w
   @show qboy
-  @cam qboy~me mid
+  @cam qboy mid
   : 西边的篱门开了。少年站在那儿，鞋上全是土。
   @wait 900
   少年: 我找着他们了。我站到队里去了。
@@ -575,9 +577,9 @@
 薛涛: 说完了？
 @wait 500
 薛涛: 就说一样。哪一样？
-? 山。最远那层是白的 {if flag.xt_k_shan}
+? 山。最远那层发白 {if flag.xt_k_shan}
   @set x_xuetao_kan 'shan'
-  薛涛: 白的那层，我爬过。
+  薛涛: 发白那层，我爬过。
   薛涛: 楼修这么高，也就看到那儿。
 ? 马。头都朝着西 {if flag.xt_k_ma}
   @set x_xuetao_kan 'ma'
@@ -591,8 +593,8 @@
 ? 墙。溪边那面白墙 {if flag.xt_k_fang}
   @set x_xuetao_kan 'fang'
   薛涛: 从这儿都看得见？
-  我: 看得见。棚子底下还有个人。
-  薛涛: 那底下这些人，也看得见他。
+  我: 看得见。灶上还有烟。
+  薛涛: 那这些人，也看得见。
   : 她把身子往右挪了挪，挡住了半扇窗。
 ? 您自己看
   @set x_xuetao_kan 'zi'
@@ -681,11 +683,11 @@
 @elif flag.x_xuetao_kan=='lu'
   @novel 她让我只说一样，我说了路，草都踩平了。她写的却是马。我想了一路才明白，她是写给还没走的那些听的。后来院门开了，马自己往西跑。她看不见，她说她听见了。
 @elif flag.x_xuetao_kan=='fang'
-  @novel 我告诉她，从楼上看得见她的白墙，看得见棚子底下的人。她挪了一步，把那半扇窗挡住了。然后回去写诗，叫各位将军别贪人家的马。人的事，她一个字没提，只是挡着窗。
+  @novel 我告诉她，从楼上看得见她的白墙，看得见灶上的烟。烟底下有个人。她挪了一步，把那半扇窗挡住了。然后回去写诗，叫各位将军别贪人家的马。人的事，她一个字没提，只是挡着窗。
 @elif flag.x_xuetao_kan=='zi'
   @novel 我叫她自己看。她看了很久，说，雾，够了。然后她回去写了“最高层处见边头”。这首诗传了一千多年，人人都说她站得高看得远。她那天什么也没看见。
 @else
-  @novel 我说有山，最远那层是白的。她说白的那层她爬过。后来她写“最高层处见边头”，人人都当是从楼上看见的。她是从底下看见的，四十年前，用脚。
+  @novel 我说有山，最远那层发白。她说那一层她爬过。后来她写“最高层处见边头”，人人都当是从楼上看见的。她是从底下看见的，四十年前，用脚。
 @end
 -> xt_wei
 
@@ -693,13 +695,13 @@
 @time dusk
 @set xt_wei true
 @api mise
-@warp me bank
+@warp me wei_me
 @cam wei_xue wide
 @fade clear 1400
 : 回到坊里，天快黑了。今天的芙蓉也红透了，掉了一地。
 @goto xue wei_xue now
 @goto qboy wei_boy now
-@cam xue~qboy mid
+@cam wei_boy wide
 薛涛: 马放了。
 少年: 空着回去的？
 薛涛: 空着。

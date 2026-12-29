@@ -5,12 +5,12 @@ export default async function run(ctx) {
   const SEE = [
     { id: 'ma', at: [31, 1.2, -44], a: ['院子里有马。三十来匹。', '头都朝着西。'], q: '拴着的？', b: '没拴。门关着。' },
     { id: 'lu', at: [-62, 2, -35], a: ['有条路，往西去的。', '草都踩平了。'], q: '人呢？', b: '没有人。' },
-    { id: 'shan', at: [-300, 62, -40], a: ['有山。三层。', '最远那层是白的。'], q: '山后头呢？', b: '看不见。' },
-    { id: 'fang', at: [-13, 1.5, -4], a: ['溪边有一堵墙，白的。'], q: '那是我的。', b: '棚子底下有个人，弯着腰。' },
+    { id: 'shan', at: [-300, 62, -40], a: ['有山。三层。', '最远那层发白。'], q: '山后头呢？', b: '看不见。' },
+    { id: 'fang', at: [-13, 1.5, -4], a: ['溪边有个院子，墙是白的。'], q: '那是我的。', b: '灶上有烟。' },
   ];
   ctx.player.lock(true); me.g.visible = false; const xue = g.actor('xue'), vx = xue?.g.visible; let yaw = 0, pit = -.02, z = 0, t = 0, dw = 0, cur = null, n = 0, busy = 0, still = 0, done, hint = 0; const end = new Promise((r) => { done = r; }), got = new Set(), dir = new T.Vector3(), q = new T.Vector3();
   const line = (k, s, ms, y) => { const o = L.say(k, s, { ms, kind: k === 'me' ? 'think' : '' }); o.screen = (W, H) => [W / 2, H * y]; if (k === 'me') { o.el.style.cssText += ';background:radial-gradient(closest-side,rgba(38,32,28,.66),rgba(38,32,28,.42) 62%,transparent);padding:.7em 2.4em'; o.w = o.h = undefined; } L.place(o); };
-  ui.interact('眯起眼'); L.tip(ctx.input.touch ? '拖动看。按住，眯起眼看远处' : '移动鼠标或方向键看。按住 E，眯起眼看远处', 5); ctx.hint('看见什么，说什么'); line('xue', '你说。我听着。', 2400, .26);
+  ui.interact('眯起眼'); L.tip(ctx.input.touch ? '拖动看。按住，眯起眼看远处' : '移动鼠标或方向键看。按住 E，眯起眼看远处', 5); ctx.hint('看见什么，说什么'); line('xue', '你说。我听着。', 2600, .38);
   const stop = ctx.tick((dt) => {
     dt = Math.min(dt, .05) * (g.fast ? 3 : 1); t += dt; busy -= dt; if (import.meta.env?.DEV) S.dbg = { yaw, pit, n, got: [...got].join(), t }; const k = lerp(1, .42, z); let lx = input.move.x * 1.05 * dt * k + input.look.dx * .0026 * k, ly = input.move.y * .6 * dt * k - input.look.dy * .0022 * k; const zoom = g.auto ? true : input.buttons.has('interact');
     if (g.auto) { const s = SEE.find((e) => !got.has(e.id)); if (s) { q.set(...s.at).sub(E); const a = Math.atan2(-q.z, -q.x), b = Math.atan2(q.y, Math.hypot(q.x, q.z)); lx = clamp(-1.6 * dt, 1.6 * dt, a - yaw); ly = clamp(-dt, dt, b - pit); } } yaw = clamp(-1.0, .78, yaw + lx); pit = clamp(-.5, .3, pit + ly); z = lerp(z, zoom ? 1 : 0, Math.min(1, dt * 5));
