@@ -4,7 +4,7 @@ import { addArt } from '../../../../ui/cardart.js';
 import { onFlags } from '../_kit.js';
 import { STRIPS, strip, bag, M } from './fx.js';
 // 都是借来的身子：文件一到（models/<名>.glb），stand 自动让位；大像另有其人（face），图没到就不摆
-const MODELS = { ym_he: { stand: 'lishangyin' }, ym_tong: { stand: 'child' }, ym_mu: { stand: 'villager_f' }, ym_men: { stand: 'villager_m' } };
+const MODELS = { ym_he: { stand: 'boatman_young' }, ym_tong: { stand: 'child' }, ym_mu: { stand: 'granny' }, ym_men: { stand: 'villager_m' } };
 const POEM = ['黑云压城城欲摧', '甲光向日金鳞开', '角声满天秋色里', '塞上燕脂凝夜紫', '半卷红旗临易水', '霜重鼓寒声不起', '报君黄金台上意', '提携玉龙为君死'];
 async function setup(w, g) {
   const S = w.ym, api = (w.api ||= {}), F = () => g.state.flags; let pile = null;
@@ -27,7 +27,7 @@ addArt({
 const YE = 'flag.ym_ye && !flag.ym_zao', ZAO = 'flag.ym_zao && !flag.ym_luo', LUO = 'flag.ym_luo && !flag.ym_hui', P = (id, name, model, face, at, cond, e = {}) => ({ id, name, model, ...(face ? { face } : {}), at, if: cond, ...e });
 export default {
   id: 'yanmen', title: '雁门太守行', poet: '李贺', year: '元和三年（808）秋', place: 'luoyang', unlock: 'reach.ch6', card: 'x_heiyun', back: { road: 'x_yanmen_hou', text: '那句“我不愿意去”，她还没有听过。' },
-  blurb: '有个人骑着瘦驴，写一张，往后扔一张。书童扭了脚，你替他接。', models: { ...MODELS }, dye: { ym_tong: ['#8a7355', '#5a4636'], ym_mu: ['#5b6b80', '#8a7f6a'], ym_men: ['#6f6250', '#3f3a36'] },
+  blurb: '有个人骑着瘦驴，写一张，往后扔一张。书童扭了脚，你替他接。', models: { ...MODELS }, dye: { ym_he: ['#8c99a8', '#4a5262'], ym_tong: ['#8a7355', '#5a4636'], ym_mu: ['#5b6b80', '#8a7f6a'], ym_men: ['#6f6250', '#3f3a36'] },
   props: { x_nang: (T, N) => bag({ N }), x_tiao: () => strip(null, '提携玉龙为君死', { W: .15, H: .5 }), x_tiaoren: () => strip(null, '天上掉下来一个人', { W: .15, H: .5 }) },
   scenes: { x_changgu: () => import('./scene.js') },
   def: {
