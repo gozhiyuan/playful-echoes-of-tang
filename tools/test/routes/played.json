@@ -179,7 +179,8 @@
 "岔29.ch4b":{"ok":true,"commit":"8e19a56","walk":"c94d296bed","content":"8cdc19e144","secs":80,"drift":1},
 "岔37.ch4b":{"ok":true,"commit":"2b97403","walk":"decd1bdeb6","content":"0a921e07ef","secs":98},
 "guren.ch5":{"ok":true,"commit":"7963ba5","walk":"caebfb5c9b","content":"3d091c584c","secs":610},
-"外1.x_xuetao":{"ok":true,"commit":"4891fac","walk":"d107e58ba7","content":"6b92ca8847","secs":194}
+"外1.x_xuetao":{"ok":true,"commit":"4891fac","walk":"d107e58ba7","content":"6b92ca8847","secs":194},
+"外1.x_huanghe":{"ok":true,"commit":"c44ad02","walk":"c33e720ee6","content":"db8c0f25a5","secs":53}
 },"entries":{
 "路:c0_sign":{"seg":"guren.ch0","commit":"f4576d2","n":[0]},
 "路:c1_cup":{"seg":"gongyue.ch1","commit":"c723e08","n":[0]},
@@ -549,7 +550,10 @@
 "诗:x_fengqiao":{"seg":"外1.x_fengqiao","commit":"4891fac","n":[0]},
 "路:x_pipa_told":{"seg":"外1.x_pipa","commit":"4891fac","n":[0]},
 "路:x_pipa_guest":{"seg":"外1.x_pipa","commit":"4891fac","n":[0]},
-"诗:x_pipa":{"seg":"外1.x_pipa","commit":"4891fac","n":[0]}
+"诗:x_pipa":{"seg":"外1.x_pipa","commit":"4891fac","n":[0]},
+"路:x_huanghe_cui":{"seg":"外1.x_huanghe","commit":"c44ad02","n":[0]},
+"诗:x_hh_yingwu":{"seg":"外1.x_huanghe","commit":"c44ad02","n":[0]},
+"诗:x_huanghe":{"seg":"外1.x_huanghe","commit":"c44ad02","n":[0]}
 },"books":{
 "mengxing2.ch8":{"end":"end_mengxing","want":"end_mengxing","commit":"705f914","paras":121,"beats":65,"drift":3,"bad":[]},
 "guren2.ch8":{"end":"end_guren","want":"end_guren","commit":"36eafd8","paras":123,"beats":70,"drift":3,"bad":[]}

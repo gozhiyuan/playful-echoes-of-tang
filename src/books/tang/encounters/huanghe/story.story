@@ -487,6 +487,8 @@
 @api cui 7
 @api wait
 > 白云。
+@pose hh_cui idle
+@face hh_cui me
 @cam hh_cui near
 崔颢: 你挡我光了。
 我: 您是——
@@ -495,6 +497,8 @@
   崔颢: 外头明明有一朵。
 ? 您就这么往墙上写？
   崔颢: 墙又不收钱。
+@warp hh_cui cui
+@pose hh_cui write
 @cam hh_cui side
 @api cui 28
 @api wait
@@ -502,6 +506,8 @@
 我: 两个“黄鹤”了。
 崔颢: 两个。
 我: “白云”也两个。“空”两个，“去”两个。
+@pose hh_cui idle
+@face hh_cui me
 @cam hh_cui near
 崔颢: 你是来考我的？
 ? 考官看见，要扣分的。
@@ -509,6 +515,8 @@
 ? 换一个字，不就行了？
   崔颢: 换了，就是我在写它。
   崔颢: 没有换，是它自己来的。
+@warp hh_cui cui
+@pose hh_cui write
 @cam hh_cui back cut
 @api cui 42
 @api wait
@@ -538,6 +546,7 @@
 @api cui 56
 @api wait
 @pose hh_cui idle
+@face hh_cui me
 @cam hh_cui near cut
 崔颢: 往后这面墙上，还有人要写吧？
 ? 有个人，在台阶上坐了一天，写不出来。
