@@ -32,14 +32,16 @@ export class ScrollWorld {
     for (const p of def.props || []) this.prop(p.id, p); for (const w of def.words || []) for (const e of this.eras) this.prop(`w_${w.text}${e}`, { ...w, art: '', era: e, old: e === this.eras[0] }); this.camera.layers.enableAll(); this._defLoad = js; await Promise.all(js.filter((p) => p.era === this.era).map((p) => p.load())); /* 另一层在后台装，第一次揭之前到手 */ this._rest = Promise.all(js.filter((p) => p.era !== this.era).map((p) => p.load())); await Promise.all([...this.props.values()].map((p) => p.ready)); return this;
   }
   panelAt(x) { return this.def?.panels.find((p) => x >= p.x[0] && x < p.x[1]) || this.def?.panels[x < this.x0 ? 0 : this.def.panels.length - 1]; }
+  /** 画里一点（照原画的位置）推到它自己的深处：镜头一偏，贴在上头的人和东西跟画一起走。d 是深度（近 .6，远 -7，照 .d.webp） */
+  deep(x, y, d) { const p = this.panelAt(x), rx = p ? (p.x[0] + p.x[1]) / 2 : x, ry = this.camY(p?.H || this.H || (p ? (p.x[1] - p.x[0]) / 1.75 : 9)), k = (this.D - d) / this.D; return [rx + (x - rx) * k, ry + (y - ry) * k, k]; }
   groundAt(x) { const p = this.panelAt(x); if (!p) return 0; const g = (Array.isArray(p.ground) ? p.ground : p.ground?.[this.era]) || [[0, .9], [p.x[1] - p.x[0], .9]], u = x - p.x[0]; let a = g[0], b = g[g.length - 1]; for (let i = 0; i < g.length - 1; i++) if (u >= g[i][0] && u <= g[i + 1][0]) { a = g[i]; b = g[i + 1]; break; } return a === b || b[0] === a[0] ? a[1] : a[1] + (b[1] - a[1]) * clamp(0, 1, (u - a[0]) / (b[0] - a[0])); }
   // ---------- 景物：树、酒坛、刻字……条件一变，墨色洇出来 ----------
   prop(id, o) {
     this.props.get(id)?.kill(); const at = typeof o.at === 'string' ? this.points[o.at] : o.at, x = (o.x ?? at?.x ?? 0) + (o.dx || 0), z = o.z ?? at?.z ?? 0, i = o.era != null ? this.eras.indexOf(o.era) + 1 : 0, L = this.L(o.era ?? this.eras[0]), path = `art/${o.art}.webp`;
     const u = { uTime: this.uTime, uT: { value: null }, uAlpha: { value: o.if ? 0 : 1 }, uTint: L.tint, uSat: L.sat, uEx: L.ex, uSway: { value: o.sway || 0 }, uSeed: { value: x * 1.7 }, uFlip: { value: o.flip ? -1 : 1 }, uBlur: { value: o.blur || 0 } };
     const p = { id, o, u, g: new THREE.Group(), on: !o.if, x, z, era: o.era }; this.scene.add(p.g); p.kill = () => { p.dead = 1; p.g.removeFromParent(); p.m?.geometry.dispose(); p.m?.material.dispose(); o.text ? p.u.uT.value?.dispose() : untex(path); this.props.delete(id); };
-    p.ready = (o.text ? carve(o) : tex(path)).then((t) => { if (!t || p.dead) return; const h = o.h || 1, w = h * t.userData.w / t.userData.h, G = new THREE.PlaneGeometry(w, h, 6, 10); G.translate(0, h / 2, 0); u.uT.value = t; p.w = w; p.m = new THREE.Mesh(G, new THREE.ShaderMaterial({ vertexShader: PROP_V, fragmentShader: PROP_F, uniforms: u, transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide })); p.m.frustumCulled = false; p.m.renderOrder = o.order ?? 9.8 + z * 4; p.m.layers.set(i); p.g.add(p.m); });
-    p.g.position.set(x, o.y ?? this.groundAt(x) + (o.dy || 0), z); this.props.set(id, p); return p;
+    p.ready = (o.text ? carve(o) : tex(path)).then((t) => { if (!t || p.dead) return; const h = (o.h || 1) * (o.d ? this.deep(x, 0, o.d)[2] : 1), w = h * t.userData.w / t.userData.h, G = new THREE.PlaneGeometry(w, h, 6, 10); G.translate(0, h / 2, 0); u.uT.value = t; p.w = w; p.m = new THREE.Mesh(G, new THREE.ShaderMaterial({ vertexShader: PROP_V, fragmentShader: PROP_F, uniforms: u, transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide })); p.m.frustumCulled = false; p.m.renderOrder = o.order ?? 9.8 + (z + (o.d || 0)) * 4; p.m.layers.set(i); p.g.add(p.m); });
+    { const y = o.y ?? this.groundAt(x) + (o.dy || 0); if (o.d) { const [X, Y] = this.deep(x, y, o.d); p.g.position.set(X, Y, o.d); } else p.g.position.set(x, y, z); } this.props.set(id, p); return p;
   }
   // ---------- 作者 API（与 World 同名） ----------
   add(...o) { this.scene.add(...o); return o[0]; } point(n, x, z = 0, deg = 0, y = null) { this.points[n] = { x, z, yaw: deg * Math.PI / 180, y }; }
@@ -55,7 +57,7 @@ export class ScrollWorld {
   setEra(a, era) { a.era = era; const l = era == null ? 0 : this.eras.indexOf(era) + 1; a.g.traverse((o) => o.layers.set(l)); }
   eraOf(a) { return a.era ?? this.drawing ?? this.era; }
   here(a) { return a.era == null || a.era === this.era; }
-  place(a, at) { const p = this.P(at); a.pos.set(p.x, p.y ?? this.heightAt(p.x), p.z || 0); a.fly = p.y != null; a.yaw = a.targetYaw = p.yaw || 0; a.path = null; }
+  place(a, at) { const p = this.P(at); a.pos.set(p.x, p.y ?? this.heightAt(p.x), p.z || 0); a.fly = p.y != null; a.dep = p.d || 0; a.yaw = a.targetYaw = p.yaw || 0; a.path = null; }
   remove(id) { const a = this.actors.get(id); if (a) { a.stop(); this.scene.remove(a.g); a.dispose(); this.actors.delete(id); } }
   // ---------- 时辰、颜料 ----------
   setTime(t, now) { this.timeName = t; this.isNight = t === 'night'; for (const e of this.eras) { const L = this.L(e), g = { ...(HOURS[t] || HOURS.day), ...(this.def?.look?.[e] || {}), ...(this.def?.times?.[t]?.[e] || {}) }; L.t = { tint: new THREE.Color().setStyle(g.tint, THREE.LinearSRGBColorSpace), sat: g.sat ?? 1, ex: g.ex ?? 1 }; if (now || !this._lit) { L.tint.value.copy(L.t.tint); L.sat.value = L.t.sat; L.ex.value = L.t.ex; } } this._lit = 1; return {}; }

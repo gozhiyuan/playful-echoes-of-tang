@@ -86,14 +86,14 @@
 @elif !flag.m_flew
   -> tm_fly
 @elif !flag.m_stair
-  李白: 梯子断在半当中。云也不补一补。
+  李白: 梯子走到半当中，叫云吞了。云也不说一声。
 @elif !flag.m_sun
   -> tm_sun
 @elif !flag.m_beast
   李白|serious: 你听。有熊。还有个更大的，在烧水。
   李白: 我不怕。是腿怕。
 @elif !flag.m_gate
-  李白: 门关着。我敲了，它不理。
+  李白: 门就开了一道缝。我推了，它不理。
   我: 说不定要从底下开。
 @else
   -> tm_xian
@@ -127,7 +127,7 @@
 @cg none
 @set m_flew
 @novel 盖子一挪，满院子亮了一下，他在梦里就飞了起来。没有船，没有翅膀，也没有人问凭什么。他一路喊我，贾兄，我飞着呢，你看见没有！影子在水上跟着他跑，跑得比他还高兴。
-@cam lake wide
+@cam shore mid
 : 落地的时候天还没有亮。水边停着一条小船，船头坐着一个老头，在钓月亮。
 @bond libai 1
 @cam free
@@ -137,7 +137,7 @@
 @goto me he_me now
 @cam he mid
 贺知章: 小点声。快咬钩了。
-@cam he~libai mid
+@cam shore mid
 李白|surprise: 季真！
 贺知章|smile: 哟，[[谪仙人|a_zhexian]]。你也下来了？还是我上来了？
 李白: 我正要去看你。到了越地，头一个找你。
@@ -151,11 +151,11 @@
   @hour
   @pose me sit
   @pose libai sit
-  @cam he~libai mid
+  @cam shore mid
   @road tm_he
   贺知章: 回来那天，村口的小孩拦着我，问，老头儿，你从哪儿来？
   贺知章|laugh: 我笑死了。真的。
-  : 他说得很轻。李白也笑，笑得直拍船帮。
+  : 他说得很轻。李白也笑，笑得直拍腿。
   李白: 我带酒来。这回我不解金龟，我没有金龟。
   贺知章: 你带。放门口就行。
   @cam me close
@@ -183,7 +183,7 @@
     > 我把手指头也竖了起来。老头冲我点了点头。
     贺知章: 年轻人懂事。
   @codex tm_hejian
-  @cam lake wide
+  @cam shore mid
   @pose me idle
   @pose libai idle
   @hide he
@@ -210,14 +210,14 @@
 ## tm_stair
 @cam stair wide
 @if !flag.m_stair
-  : 石壁上搭着一架云梯子，升到一半，没了。上头是云，下头也是云。
-  : 断口很齐，不像云断的，像木头。
-  > 院子里那架梯子，好像也少一根横档。
+  : 石壁上搭着一架梯子，升到一半，叫云吞了。再往上，又露出细细的一小截。
+  : 云里头吱呀一声。不像云的声音，像木头。
+  > 院子里那架梯子，好像也有一根横档不牢。
 @elif !flag.m_sun
-  : 梯子接上了。新的那一级，看着像根柴火棍。
+  : 云里头不响了。踩上去，是实的。当中有一级，踩着像根柴火棍。
   -> tm_sun
 @else
-  : 梯子还在，云从横档中间穿过去。
+  : 梯子还在，云还是一团一团地往上冒。
 @end
 @cam free
 
@@ -266,7 +266,7 @@
 ## tm_door
 @cam gate wide
 @if !flag.m_gate
-  : 两扇石门，跟山一样高，关得死死的。门缝里透着光。
+  : 两扇石门，跟山一样高，当中一道缝，透着光。推一推，纹丝不动。
   @sfx thunder
   : 打雷了。咚，咚，咚。隔一会儿，又是三下。
   > 雷不会敲三下，停一停，再敲三下。
@@ -359,11 +359,11 @@
 ## tm_jar
 @cam jar mid
 @if flag.m_moon
-  : 缸敞着，月亮在里头，漂了一片桃叶。
+  : 缸敞着。踩着石头往里看，月亮在里头，漂了一片柿子叶。
   -> tm_idle
 @end
 @goto me jar_me now
-: 水缸上扣着一张草编的盖子，盖子上坐着一个小孩。
+: 柿子树底下一口大水缸，比我还高。上头扣着张草编的盖子，盖子上坐着一个小孩。
 伯禽: 不许掀。
 我: 里头有什么？
 伯禽: 月亮。
@@ -407,10 +407,10 @@
 ## tm_ladder
 @cam ladder mid
 @if flag.m_stair
-  : 梯子靠着东墙。新绑的那根横档是柴火棍，绑得很丑，很结实。
+  : 梯子靠在楼前。新绑的那根横档是柴火棍，绑得很丑，很结实。
   -> tm_idle
 @end
-: 梯子靠在木楼东墙上，当中少一根横档。顶上蹲着那只鸡，睡得像个当官的。
+: 梯子靠在木楼前头，当中有根横档朽了，一踩就转。檐上立着那只鸡，站着睡，像个当官的。
 ? 找根柴火棍，绑上。
   @act me crouch 2
   @sfx creak
@@ -422,9 +422,9 @@
   @set m_stair
 ? （爬上去看看那只鸡）
   @act me crouch 1.6
-  : 爬到断的地方，上不去了，只好先下来把横档绑上。
+  : 爬到那根横档，脚底下一转，差点下来。只好先把它绑上。
   @set m_stair
-: 顶上那位还睡着。
+: 檐上那位还睡着。
 ? 捅它一下。
   @set tm_cock
   @sfx rooster
@@ -448,7 +448,7 @@
 @warp boqin pile
 @pose boqin crouch
 @goto me pile_me now
-@cam pile mid
+@cam pile wide
 : 柴堆上蹲着一头熊。熊身上披着蓑衣，露出一截小孩的腿。
 @act boqin roar 1.6 &
 伯禽: 嗷——呜——
@@ -465,6 +465,7 @@
   @road tm_bear
   @memo boqin tm_bear
   @goto boqin pile_l now
+  @cam pile mid
   @act boqin roar 2 &
   @act me roar 1.8 &
   : 我把外袍翻过来披上。两头熊，一大一小，绕着柴堆走。
@@ -480,6 +481,7 @@
   伯禽: 那我睡着吼。
   @warp boqin pile
   @pose boqin lie
+  @cam pile wide
   : 他真的试了一下，躺在柴堆上，闭着眼睛，小声嗷了一句。
 ? 他听见了。听得一清二楚。
   @heart qi 1
@@ -494,7 +496,7 @@
 @cam free
 
 ## tm_pingyang
-@cam pingyang mid
+@cam stove mid
 @if flag.m_gate
   平阳: 茶在灶上。客人的碗不够，用我们的。
   -> tm_idle
@@ -518,7 +520,7 @@
   @hour
   @set tm_sew
   @road tm_sew
-  @goto me stove_me now
+  @warp me stove_me
   @pose me sit
   @pose pingyang sew
   : 三双袜子，六只，六个样子。她在给它们配对。
@@ -551,6 +553,7 @@
     平阳: 那你等他上了路再说。先说了，他就走不成了。
     > 她把两头都想过了。
   @pose me idle
+  @goto me stove_out &
   @heart qing 1
 ? 你阿爷这趟，会早点回来的。
   平阳: 你跟他一个样。说得好听，不说日子。
@@ -608,15 +611,17 @@
   伯禽: 我开的，就不是他们把他带走的。是我放他去的。
   @pose boqin hug
   : 门闩比他的胳膊还粗。他拔了三下，拔出来了，抱在怀里不撒手。
+  @goto boqin ygate_side &
 @sfx creak
 @set m_gate
 @cam ygate open
 @show laolu
 : 门开了。灯笼、酒坛、琴，还有老鲁，一齐挤进来。
 老鲁: 哎，人呢？还睡着？
-@goto cat ygate_push now
+@goto cat gate_b now
 @goto cat qin_p &
 : 琴往地上一搁，墨团走过去，踩了一脚。铮。
+@goto me ygate_you &
 > 梦里现在，不知道是什么动静。
 @cam free
 
@@ -788,7 +793,7 @@
   平阳: 你怎么晓得？
   我: 猜的。
   李白: 哪里要三年！三个月！
-? （指一指墙边那棵桃树苗）等它长到楼那么高。
+? （指一指地边上那棵桃树苗）等它长到楼那么高。
   @set tm_promise tree
   @memo boqin tm_tree
   伯禽: 那是多久？
@@ -875,8 +880,10 @@
   : 他脚下绊了一下，还是没有回头。拿袖子在脸上抹了一把。
   李白: 药熏的。
   > 一家人。
+  @goto libai gate_far &
   @novel 我追了两步，在他耳朵边上说，平阳哭了。这是她交代的，要等他上了路再说。他脚下绊了一下，还是没有回头，拿袖子在脸上抹了一把，说，药熏的。
 @end
+@hide libai
 @cam peach wide cut
 : 我把画边按平。院子慢慢淡下去，先没了灯，再没了鸡叫。
 @if flag.tm_promise=='tree' || flag.tm_sew
