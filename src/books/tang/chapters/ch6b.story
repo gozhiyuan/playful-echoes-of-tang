@@ -275,6 +275,9 @@
   @pass wb dufu douzi
   @pass wb douzi dufu
   : 他推给豆子。豆子又推回来。碗转了一圈，还在他跟前。
+  @goto me t_me face=dufu
+  @pose player sit
+  @cam dufu near
   杜甫: ……那我吃。
   @hand dufu dufu/H 2000 &
   : 他吃得很慢，一粒也没有剩。
@@ -285,6 +288,7 @@
   @goto me dalang d=.9
   @pass wb me dalang model=bowl
   @face dalang dalang+0,0,-1
+  @cam dalang near
   @hand dalang dalang/H 2000 &
   : 他端过去，背过身吃。
 ? 盛给还在灶上的人。
@@ -299,6 +303,7 @@
   : 帘子后头，她坐在门槛上吃。一晚上，那边头一回没有脚步声。
   @memo weiba w8_niang
 @prop wb off
+@cam table wide
 卫八: 今天谁也不许先睡。
 杜甫: 明天——
 卫八: 没有说明天。
@@ -534,6 +539,7 @@
 @goto douzi dufu+.42,0,.02 now face=dufu+.42,0,2
 @pose douzi sit
 @look douzi dufu+.3,.1,.5
+@emote douzi 闭眼
 @fade clear 500
 @cam dufu near
 : 他靠着杜甫的胳膊睡着了，睡得一下子很沉。
