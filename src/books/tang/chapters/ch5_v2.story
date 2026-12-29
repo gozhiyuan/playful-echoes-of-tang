@@ -762,6 +762,8 @@
   : 我把歪了的那颗石子摆正。
 
 ## ch5_ajiu
+@goto me ajiu d=.95
+@cam ajiu near
 @if flag.c5_whistle_given
   @prop ws at ajiu/R model=whistle
   @act ajiu give 1.6 at=me
@@ -770,7 +772,6 @@
 @elif item.whistle
   @set c5_whistle_given
   @item whistle -1
-  @goto me ajiu d=.8
   @prop ws at me/R model=whistle
   @act me give 1.8 at=ajiu &
   @look ajiu me/R
@@ -779,7 +780,9 @@
   @hand ajiu ajiu/H
   @look ajiu xiaoman
   : 他放到嘴边，没有吹，看了看小满。
+  @cam xiaoman near
   小满: 夜里不能吹。
+  @cam ajiu near
   @act ajiu nod 1.1
   @hand ajiu ajiu/H
   : 他点点头，把哨子含在嘴里。就那么含着。
@@ -793,6 +796,7 @@
   : 一个瘦小的男孩，两只手拢在嘴边，像捧着个东西。手里是空的。
   石头: 阿九。他从前有个泥哨子，会学鸟叫。跑的时候丢了。
 @end
+@cam free
 
 ## ch5_kids
 @if flag.c5_night
@@ -1407,6 +1411,7 @@
 @goto me cl_fire d=.6
 @act me pickup 1.6 &
 @prop s3 to cl_fire 700 arc=.02
+@cam cl_x mid
 : 我念了一遍，把它折成一条，塞到底下。
 @prop s3 off
 @sfx fire
@@ -1421,8 +1426,8 @@
 @set burned
 @prop xd off
 @goto xiaoman cl_box d=.6
-@hand xiaoman cl_box h=.62
-@cam xiaoman hands
+@hand xiaoman cl_box h=.62 stay
+@cam cl_box near
 : 小满的手按在箱盖上，没有用力，就是搁着。
 > 一片虫蛀的残页，指甲盖那么大，我能趴着补三天。我没有烧过一张。
 杜甫: 等一等。
@@ -1483,7 +1488,8 @@
 ## ch5_three
 @goto me dufu d=.95 now
 @prop s3 at me/R model=sheet
-@cam me hands
+@hand me me/R L
+@cam me near
 : 箱子底下，有三张是单独拿线订在一起的。我看了题目，手停住了。
 @pass s3 me dufu
 @hand dufu dufu/R L &

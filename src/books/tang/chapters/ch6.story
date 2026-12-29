@@ -1775,6 +1775,7 @@
 : 他探出半个身子。我拽着他的腰带。老艄公已经骂不出新的了。
 @prop jar_float to libai/R 400 arc=.2
 @pose libai sit
+@hand libai libai+0,.55,.42 LR stay &
 @hand me none
 @cam libai hands
 : 空的。里头有几片竹片，每片一行字，笔迹都不一样。
@@ -1789,6 +1790,7 @@
 : 最后一片是空的。
 ? 让他写。
   @heart hao 1
+  @hand libai none
   @act libai write 2.4
   : 他写：“李白到此。空的。”
   李白|laugh: 骗他们的。我这辈子，头一回不带酒味地说实话。
@@ -1797,6 +1799,7 @@
   @heart jing 1
   李白: 对。后头还有人呢。
 @prop jar_float to boat+2.8,-.3,.6 500 arc=.4
+@hand libai none
 @sfx splash
 : 坛子转了个身，接着走它的。
 @prop jar_float off
