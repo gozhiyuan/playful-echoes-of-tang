@@ -184,7 +184,7 @@
 @end
 @bond libai 2
 @act libai point 1.6 at=boatman &
-@cam libai~boatman mid
+@cam libai mid
 李白: 好了，走。趁他们没反悔。
 李白|smile: 只差一样，船钱。
 @set c6_met
@@ -266,7 +266,7 @@
 @cam boatman near
 老艄公|normal: 上水的时候，我拉过好些个你这样的。
 老艄公: 下水的，你头一个。
-@cam boatman~libai mid
+@cam boatman mid
 老艄公: 不要钱。上来。那位白毛的，坐中间！你要敢站，我拿你当桅杆使。
 @quote 老艄公: 上水的时候，我拉过好些个你这样的。下水的，你头一个。
 @bond libai 1
@@ -280,6 +280,7 @@
 老艄公: 断！你再断！你祖宗是柴火，你也是柴火！
 @cam libai near
 李白|smile: 骂得真好。我都想记下来。
+@cam boatman mid
 老艄公: 没橹，走不了！雾没散，有橹也走不了！等着！
 -> ch6_edge
 
@@ -297,8 +298,10 @@
   > 这话我跟主任说过很多次。
 ? 叫李白来看。
   @look libai post_w
+  @cam libai near
   李白: 哪儿？……木头就是木头。
   @look libai none
+  @cam post_w hands
   : 那一线，他看不见。
 -> ch6_peel1
 
@@ -319,7 +322,7 @@
   > 这是春天。他要到秋天，才在庐山认得我。
 @end
 @face boatman_y me
-@cam boatman_y~me near
+@cam boatman_y near
 船工|surprise: 你哪儿冒出来的？……手！桐油没干！
 @prop palm_wet at post_w+.06,0,-.12,y rot=154
 @hand me none
@@ -1639,14 +1642,15 @@
   @fade clear 500
   : 下坡的时候，他肩上还带着一片叶子。谁也没告诉他。
 @end
-@cam boatman~libai mid
+@cam libai near
 @if !image.caiyun
   : 云在头顶散得只剩一道红边。李白仰着头，绊了一跤。
   @image caiyun
 @end
+@cam boatman mid
 老艄公: 坐中间！
+@cam libai near
 @if flag.fog_line=='zhongjian'
-  @cam libai near
   : 李白的脚停在半空。
   李白: ……这句，我听过。
 @elif flag.c6_swim_talk
@@ -1824,10 +1828,12 @@
 
 ## ch6_upstream
 @cam boat wide
-@prop boat_up at boat+6,0,-.8 model=boat_up
-: 有条上水的船，贴着岸，跟我们擦过去。七个人拉着，背弯得快碰着地。
+@prop boat_up at boat+-9,0,26 model=boat_up
+@wait 1600
+@cam boat_up wide
+: 有条上水的船，贴着岸，跟我们擦过去。几个人在前头拉着，背弯得快碰着地。
 @cam boat_up near
-: 舱口坐着个人，手上有链子。他抬头看我们。
+: 舱口站着个人，身上挂着链子。他抬头看我们。
 ? （朝他招招手）
   @act me wave 1.6 &
   : 他把手抬起来一点，链子响了一声。
@@ -1837,7 +1843,7 @@
 @pose libai idle
 : 李白站起来了。老艄公没有骂他。
 @wait 1200
-@prop boat_up to boat+-9,0,-.8 2600 &
+@set c6_uppass
 : 两条船错开，也就一眨眼。
 @cam libai close
 李白: ……他到黄牛滩，还有三天。

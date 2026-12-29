@@ -117,7 +117,7 @@ export default {
         if (ch === 'ch8') { scroll.opts({ mediated: F.silence === 'mediated', burned: !!F.burned, gongyue: !!F.gongyue, stay: F.final === 'stay', dream: !!F.c8_dream }); w.api.scroll.setWritten(1); w.api.scroll.setPeel(Math.max(st.peel, .45)); if (F.c8_peel) go('peel', 1, 6000); w.api.stain(.05); w.api.phone(!!F.c8_phone); } else { if (F.c0_lifted || F.c0_ready) go('peel', .45, 5000); if (F.c0_signed) go('stain', 0, 1500); w.api.phone(!!F.c0_soak && !F.c0_phone); } },
     };
     w.onUpdate((t) => { lampA.k = (w.isNight ? 1.35 : .5) * (1 + .012 * Math.sin(t * 11)); lampB.k = w.isNight ? .42 : .12; if (w.isNight && phL.k > 0) phL.k = .55 + .35 * (Math.sin(t * 30) > 0 ? 1 : 0) * (t % 3 < .8 ? 1 : 0); });
-    w.amb = [];
+    w.amb = w.app?.state?.chapter === 'ch8' ? [{ id: 'snow_room', vol: .32 }] : [];   // 尾声前后两段不放曲子，屋里总得有一点底噪
     if (w.v2) studioEras(w, { TY });
   },
 };

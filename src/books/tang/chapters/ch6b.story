@@ -104,7 +104,7 @@
 @goto weiba door_in now face=dufu
 @prop lp at weiba/L model=lantern
 @hand weiba weiba+.12,1.25,.3 L stay &
-@cam weiba~dufu near
+@cam door near
 @cg w8_lamp push 6500
 : 门开了。两个人隔着一盏灯，你看我，我看你。
 @image yizhandeng
@@ -163,6 +163,11 @@
 
 ## w8_hall_in
 @set w8_hall
+@warp weiba t_wei
+@pose weiba sit
+@warp dufu t_du
+@pose dufu sit
+@warp dalang line1
 @goto me t_me
 @cam table wide
 : 三个孩子从高到矮站成一排，衣裳都是刚扯平的。
@@ -271,8 +276,9 @@
 杜甫: 香。
 卫八: 他从前在我家，也是这个字。我娘天天等着听第二个。
 @cg none
-@cam table wide
+@cam douzi near
 豆子: 阿伯吃三碗了。
+@cam table wide
 @goto ajiu douzi d=.55
 @hand ajiu douzi/B 1200 &
 : 阿韭在后头拽了他一把。大郎的碗早空了，不好意思添。
@@ -350,6 +356,10 @@
 @set w8_drink
 @goto me t_me
 @pose player sit
+@warp weiba t_wei
+@pose weiba sit
+@warp dufu t_du
+@pose dufu sit
 @prop b1 at weiba/R model=cup
 @prop b2 at dufu/R model=cup
 @prop b3 at me/R model=cup

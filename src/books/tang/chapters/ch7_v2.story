@@ -1561,7 +1561,7 @@
 我: 你听。
 @sfx kids_a
 孩子们: 床——前——明——月——光——
-@cam libai near
+@cam libai~me near
 : 李白不动了。
 孩子们: 疑——是——地——上——霜——
 : 有一个孩子总比别人慢半拍，喊得最响。
@@ -1647,7 +1647,7 @@
 -> ch7_word
 
 ## ch7_word
-@cam libai near
+@cam libai~me near
 : 他嘴唇动了动，把两句放在一起，念了一遍，又念了一遍。
 李白: 我那句里头，有个人在看。
 李白: 他们这一句，没有人了。光是月亮。
@@ -1659,7 +1659,7 @@
 -> ch7_askmoon
 
 ## ch7_askmoon
-@goto me bedside
+@goto me libai d=1
 @cam libai~me near
 @hand me libai+-.05,.38,.55 L &
 @wait 300
@@ -1870,7 +1870,7 @@
 李白: 也好。外头冷。
 李白: 那你把榻挪到窗子跟前。我不去了，让它自己来。
 : 我把窗子支开一道缝。外头还没有光过来。
-@cam libai~me near
+@cam libai near
 李白: 你坐下。跟我说说，你们那儿的夜里，什么样子？
 ? 很亮。亮得看不见银河。
   李白: 那可惜了。那你们看什么？
@@ -1903,12 +1903,15 @@
 @cg c7_light push 6500
 : 灯灭了。屋里却很亮。
 : 床前白了一片。
-@hand me me+0,.04,.5 stay
-@cam me hands
+@pose player idle
+@face me beam
+@hand me beam+0,.05,0,y stay
+@cam beam near
 > 我以为是雪飘进来了，伸手去摸。
 @wait 400
 : 不是雪。
 @hand me none
+@cam window mid
 @know deng
 @cg none
 @cg c7_cup still 6000

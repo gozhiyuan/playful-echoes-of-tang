@@ -127,9 +127,8 @@
   小满: 走到金光门，听见后头有个孩子哭。我就想，等他不哭了再走。
   @look xiaoman slab
   @wait 500
-  : 她往身后看了一眼。
-  @look xiaoman none
   小满: 你看，还没轮到呢。
+  @look xiaoman none
   小满: 下来。别站在亮处。
 @elif flag.c2_promise=='yes'
   小满: 你说明年来。
@@ -174,8 +173,7 @@
   : 我没有问。小满也没有说。
 @end
 @if flag.c2_warn_xm
-  小满: 门口哭的那个，是大头。他早就不哭了。
-  : 大头在给另一个擦鼻涕。
+  小满: 门口哭的那个，是大头。早就不哭了。
 @end
 石头: 你不是说你师父很老了吗？
 小满: 我说的是，早该很老了。
@@ -281,6 +279,7 @@
 @cam wallb near
 : 本子前头是人名，后头也是人名。墙上拿炭写的，也是。
 @image mingce
+@cam dufu~me near
 杜甫: 这条街，从前四十七户。我一户一户问过去。
 杜甫: 二十三户问着了。还有二十四户。
 @sfx crow
@@ -1823,6 +1822,7 @@
     : 后头有谁没忍住，笑了一声。那军士也扯了扯嘴角，把簪子扔在地上。
     @hand guard none
     @prop gl to guard+.3,.02,.5 450 arc=.1
+    @cam dufu near
     杜甫: ……令尊知道吗？
   ? （低下头，不出声）
     @set c5_hairpin_lost

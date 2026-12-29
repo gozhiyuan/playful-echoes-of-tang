@@ -71,7 +71,7 @@ export default {
     { id: 's_dapeng', title: '半张纸', if: 'flag.c7_dapeng_got', done: 'flag.c7_dapeng', text: '砚台底下压着没写完的几行。拿去问他。', at: 'bedside' },
   ],
   needs: {
-    points: ['angler', 'start', 'path', 'pine', 'pine_dig', 'yangbing', 'bing', 'porch', 'guard', 'bottles', 'bei', 'stove', 'desk', 'desk_b', 'bedside', 'bed', 'window', 'sill', 'tomb', 'offer', 'driver', 'kids', 'gu', 'wash', 'wash_b', 'rock', 'rock_b', 'moon', 'banq_me', 'table'],
+    points: ['angler', 'start', 'path', 'pine', 'pine_dig', 'yangbing', 'bing', 'porch', 'guard', 'bottles', 'bei', 'stove', 'desk', 'desk_b', 'bedside', 'beam', 'bed', 'window', 'sill', 'tomb', 'offer', 'driver', 'kids', 'gu', 'wash', 'wash_b', 'rock', 'rock_b', 'moon', 'banq_me', 'table'],
     panels: ['dream'],
     cg: ['c7_bing', 'c7_xun', 'c7_offer', 'c7_light', 'c7_river', 'c7_cup', 'c7_table'],
     items: ['phone', 'wjug', 'cup', 'broom', 'ricebowl', 'letter', 'draft', 'bottle26', 'inkstone', 'lamp', 'bundle', 'lantern', 'bowl', 'book'],
