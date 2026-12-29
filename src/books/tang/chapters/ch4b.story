@@ -128,6 +128,7 @@
 @set m_flew
 @novel 盖子一挪，满院子亮了一下，他在梦里就飞了起来。没有船，没有翅膀，也没有人问凭什么。他一路喊我，贾兄，我飞着呢，你看见没有！影子在水上跟着他跑，跑得比他还高兴。
 @cam shore mid
+@show he
 : 落地的时候天还没有亮。水边停着一条小船，船头坐着一个老头，在钓月亮。
 @bond libai 1
 @cam free
@@ -196,6 +197,7 @@
 @cam free
 
 ## tm_shoes
+@goto me shoes_me &
 @cam stair mid
 : 山脚下一间旧屋，门口摆着一双木屐，底下的齿是活的。
 > [[谢灵运|p_xiegongji]]的鞋。上山拆前齿，下山拆后齿。
@@ -399,8 +401,8 @@
 @goto boqin jar_by now
 @pose boqin idle
 @sfx water
-: 盖子一挪，满院子都亮了一下。
 @set m_moon
+: 盖子一挪，满院子都亮了一下。
 @cam jar near
 伯禽: 他看见了没有？
 我: 看见了。乐坏了。
@@ -417,8 +419,8 @@
 ? 找根柴火棍，绑上。
   @act me crouch 2
   @sfx creak
-  : 灶边的柴，挑了一根直的，拿草绳绕了七八道。
   @set m_stair
+  : 灶边的柴，挑了一根直的，拿草绳绕了七八道。
 ? 扶着，先凑合。
   @act me hold 2
   : 我把肩膀顶在底下。梯子不晃了，鸡睁开了一只眼。
