@@ -19,6 +19,6 @@ export function studioEras(w, { TY }) {
   w.add(w.when(`flag.leave_cup7=='take' && !${dream} && !${stay}`, at(mk([part(new T.LatheGeometry([[.001, 0], [.02, 0], [.045, .03], [.05, .042], [.044, .04], [.001, .012]].map((a) => new T.Vector2(...a)), 18), { color: '#c3cfb6' })], N.solidMat({ side: T.DoubleSide, line: .8 })), 1.05, y, -1.0), E));
   const s = w.shots, al = (a, b) => { if (s[a]) s[b] = s[a]; }; for (const k of ['desk wide', 'desk near', 'book near', 'window wide', 'shelf near', 'door wide', 'lamp near']) al(k, 'm_' + k); s['start wide'] = s['desk wide']; s['shelf wide'] = s['m_shelf wide'] = s['shelf mid']; s['m_chair near'] = [[-.35, 1.15, .35], [-1.0, .5, -.36], 34]; s['m_pot near'] = [[2.85, 1.42, -2.35], [2.62, 1.17, -3.36], 32];
   // 手上的活儿：从案子侧面看，手和案面都在画里
-  s['m_desk hands'] = [[-1.72, 1.5, -.82], [-.3, .9, -.98], 42]; s['m_phone near'] = [[2.95, 1.62, -.95], [1.72, 1.02, -.72], 40]; s['m_book hands'] = [[-.3, 1.5, -.78], [-1.68, .95, -.88], 42]; s['m_chair hands'] = [[-1.95, 1.5, .95], [-.75, .85, -.35], 44]; s['m_pot hands'] = [[1.32, 1.62, -2.3], [2.66, 1.14, -2.95], 40];
+  s['m_desk hands'] = [[-1.72, 1.5, -.82], [-.3, .9, -.98], 42]; s['m_phone near'] = [[2.95, 1.62, -.95], [1.72, 1.02, -.72], 40]; s['m_book hands'] = [[-.3, 1.5, -.78], [-1.68, .95, -.88], 42]; s['m_chair hands'] = [[-1.95, 1.5, .95], [-.75, .85, -.35], 44]; s['m_pot hands'] = [[1.32, 1.62, -2.3], [2.66, 1.14, -3.04], 40];
   eaveDrip(w);   // 当涂檐下敲过的冰凌，早上这边的檐还在滴
 }

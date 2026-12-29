@@ -279,7 +279,7 @@
   @pose player sit
   @cam dufu near
   杜甫: ……那我吃。
-  @hand dufu dufu/H 2000 &
+  @hand dufu dufu/H stay &
   : 他吃得很慢，一粒也没有剩。
 ? 盛给大郎。
   @set w8_bowl dalang
@@ -289,7 +289,7 @@
   @pass wb me dalang model=bowl
   @face dalang dalang+0,0,-1
   @cam dalang near
-  @hand dalang dalang/H 2000 &
+  @hand dalang dalang/H stay &
   : 他端过去，背过身吃。
 ? 盛给还在灶上的人。
   @set w8_bowl niang
@@ -303,6 +303,8 @@
   : 帘子后头，她坐在门槛上吃。一晚上，那边头一回没有脚步声。
   @memo weiba w8_niang
 @prop wb off
+@hand dufu none
+@hand dalang none
 @cam table wide
 卫八: 今天谁也不许先睡。
 杜甫: 明天——
