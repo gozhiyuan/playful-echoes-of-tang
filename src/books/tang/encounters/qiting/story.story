@@ -742,7 +742,9 @@
 @warp gao sill
 @face gao out_me
 : 高适最后一个出来。他回身，把门带上了。
+@wait 500
 @if flag.qt_robe=='keep'
+  @goto gao far_e run &
   : 他穿着单衣，往东跑。跑得很快，真的是跑回去的。
 @else
   高适: 十一壶。
@@ -850,7 +852,7 @@
 @cam bing near
 @if !flag.qt_b1
   @set qt_b1
-  : 火边上坐着一个老兵，少一只手，拿那只好手烤饼。
+  : 火边上坐着一个老兵，右手少两根指头，守着一张饼。
   老兵: 从凉州来的。走了四个月。
   我: 凉州怎么样？
   老兵: 没了。今年没的。
@@ -928,7 +930,7 @@
 : 棚子那头，火边上，有人唱起来了。
 @cam bing near
 @api sing he 0 .8
-: 是那个老兵。少一只手，拿剩下那只在膝盖上打拍子。
+: 是那个老兵。少两根指头的那只手搁在膝盖上，眼睛看着火。
 @api sing he 1 .8
 @goto gaolao bing_gao d=.3 &
 @goto me bing_me d=.3
