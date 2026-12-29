@@ -1,5 +1,5 @@
 # 筹边楼：四个人的大像，三张特写（先后就是“最值得”的先后）。特写用 face 的图当参照，face 先出
-xt_xt_f face face xuetao_normal,xuetao_smile,xuetao_sad --cols 3
+xt_xt_f face face xuetao_normal,xuetao_smile,- --cols 3 --bai
 xt_by_f face face qboy_normal,qboy_smile,qboy_sad --cols 3
 xt_ny_f face face niuyuhou_normal,niuyuhou_surprise,niuyuhou_sad --cols 3
 xt_ld_f face face lideyu_normal,lideyu_serious,lideyu_sad --cols 3
