@@ -618,9 +618,11 @@
 @wait 700
 我: 问月亮的。
 @look xiaozhou m_desk
-@goto xiaozhou m_desk+.55,0,.55 face=m_desk
+@goto xiaozhou m_desk_me~m_desk_b:.62 face=m_desk
 @act xiaozhou bow 1.8 at=m_desk &
+@cam me~xiaozhou near
 : 小周凑过来看那卷手卷。
+@cam m_desk near
 小周: 还是空的多。
 我: 嗯。来得太急，没顾上看。
 > 我说完，自己也不知道是什么意思。

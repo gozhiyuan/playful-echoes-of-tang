@@ -51,7 +51,7 @@ export default {
     // ---------- 长案 ----------
     { const c = '#8f5b3c', d = '#6d432e'; P(box(4.5, .07, 1.25, { color: c, pos: [0, TY - .035, -1.5], jitter: .4 }), box(4.3, .1, 1.08, { color: d, pos: [0, TY - .12, -1.5] })); for (const x of [-2.1, -.05, 2.1]) for (const z of [-2.02, -.98]) P(box(.09, TY - .1, .09, { color: d, pos: [x, (TY - .1) / 2, z] })); P(box(4.2, .05, .06, { color: d, pos: [0, .18, -2.02] }), box(4.2, .035, .8, { color: '#7a4c34', pos: [0, .2, -1.5] }));
       for (let i = 0; i < 7; i++) P(box(R(.35, .55), R(.05, .11), R(.4, .6), { color: ['#e9dfc6', '#dccfae', '#3d5a72', '#efe8d6'][i % 4], pos: [-1.7 + (i % 4) * 1.05, .26 + (i > 3 ? .1 : 0), -1.5 + R(-.06, .06)], rot: [0, R(-.1, .1), 0] })); for (let i = 0; i < 6; i++) P(cyl(.035, .035, .95, { color: '#e8dcc0', pos: [1.35 + (i % 3) * .075, .27 + (i > 2 ? .065 : 0), -1.5], rot: [Math.PI / 2, 0, .04 * i] }, 9)); }
-    w.box(0, -1.5, 4.5, 1.25, 0, .9); w.deck({ x: 0, z: -1.5, w: 4.5, d: 1.25, y: TY });
+    w.box(0, -1.5, 4.5, 1.25, 0, .9); w.deck({ x: 0, z: -1.5, w: 4.5, d: 1.25, y: TY, top: true });
     P(box(2.62, .008, .86, { color: '#55655b', pos: [SX, TY + .004, -1.45] }));                                    // 毛毡
     const scroll = makeScroll(w); w.add(scroll.g);
     // 台灯：老式悬臂灯，暖光

@@ -427,7 +427,7 @@
 @goto libai horse+1.8,0,0 now
 @look libai me
 李白: 牵走！
-@cam libai mid
+@cam libai side
 : 李白不知什么时候站在后头，手里还拎着那只空壶。
 @cam libai near
 李白: 马是天子赐的。天子都不要我了，我还留着他的马？
