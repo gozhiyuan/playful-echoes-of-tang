@@ -26,7 +26,7 @@ export function makeGrass({ w, h, R, segD, LAY }) {
       vWP=wp;vec4 mv=viewMatrix*vec4(wp,1.);vD=length(mv.xyz);gl_Position=projectionMatrix*mv;}`,
     frag: `uniform float uSnow,uGale;varying float vT,vR,vB,vG;void main(){float n=texture2D(uNoise,vWP.xz*.05).r;vec3 c=mix(vec3(.60,.50,.33),vec3(.93,.88,.72),smoothstep(.0,.85,vT+(vR-.5)*.3));c=mix(c,vec3(.80,.66,.42),smoothstep(.55,.8,n)*.5);c+=vG*.14*vT;c*=mix(1.,.9,vB);c=mix(c,vec3(.96,.975,1.),uSnow*smoothstep(.15,.6,vT+vR*.3)*.9);
       c*=${LIT}*(.72+.34*vT);c=mistMix(c,vWP,vD);c=unpainted(c,vWP,.8);gl_FragColor=vec4(c,.5);}` })); m.name = 'grass';
-  return { u, m };
+  return { u, m, all: n, few: n >> 2 }; // few：人在城里，城墙挡着，门洞里只望得见一小片
 }
 
 /** 红旗：冻住以前会飘，冻住以后一根筋地指着风去的方向。白茫里它比别的东西看得远一点 */
@@ -98,7 +98,7 @@ export function makeElms({ w, N, T, h, r, R, S, snowable, segD, LAY }) {
   const out0 = [[44.6, -10.8], [47.4, -17], [67, -20], [68, -14.5], [46.6, 7.6], [52.6, 10.4], [71.6, 7], [77.4, 4.4]]; out0.forEach(([x, z], i) => T0.push([x, z, R(.85, 1.15), i % 3]));   // 城外零星几棵，别挡着路
   let gd = 0; while (T0.length < 118 && gd++ < 4000) { const x = R(-58, 62), z = R(-68, -35); if (h(x, z) > 6 || T0.some((t) => Math.hypot(t[0] - x, t[1] - z) < 3.4)) continue; T0.push([x, z, R(.75, 1.15), r() * 3 | 0]); }
   const pl = [[], [], [], [], [], []], cards = []; T0.forEach(([x, z, s, k], i) => { const y = h(x, z), ro = r() * 6.28, far = i >= fort + out0.length; pl[far ? k + 3 : k].push([x, y, z, ro, s]); if (i < fort + out0.length) w.circle(x, z, .3 * s, 2.5); const ca = Math.cos(ro), sa = Math.sin(ro); kinds[k].tips.forEach((t, j) => { if (far && j % 3) return; cards.push([x + (t[0] * ca + t[2] * sa) * s, y + t[1] * s, z + (-t[0] * sa + t[2] * ca) * s, (far ? 1.3 : .6) * s * R(.7, 1.25), r(), r() * 6.28, x, z]); }); });
-  kinds.forEach((q, i) => { w.add(snowable(N.scatter(q.g, N.sharedMat(), pl[i]), null, .05), snowable(N.scatter(q.far, N.sharedMat(), pl[i + 3], { cast: false }), null, .05)); });
+  const wood = kinds.map((q, i) => { const b = snowable(N.scatter(q.far, N.sharedMat(), pl[i + 3], { cast: false }), null, .05); w.add(snowable(N.scatter(q.g, N.sharedMat(), pl[i]), null, .05), b); return b; }), nNear = cards.length - T0.slice(fort + out0.length).reduce((k, t) => k + Math.ceil(kinds[t[3]].tips.length / 3), 0);   // 城外那片林子排在最后，进了帐就不画
   const n = cards.length, a = new Float32Array(n * 4), b = new Float32Array(n * 4); cards.forEach((c, i) => { a.set([c[0], c[1], c[2], c[3]], i * 4); b.set([c[4], c[5], c[6], c[7]], i * 4); });
   const cell = ([x, y]) => new T.Vector2(x / 4 + .004, y / 2 + .008), g0 = new T.PlaneGeometry(1, 1), u = { uMap: { value: atlas() }, uSn: { value: 0 }, uBl: { value: 0 }, uC1: { value: cell(CELL.dab) }, uC2: { value: cell(CELL.blossom) }, uEye: { value: new T.Vector3() } };
   const vert = `attribute vec4 aO,aS;uniform float uSn,uBl;varying float vS,vB,vR;varying vec3 vN;void main(){vUv=uv;vR=aS.x;float order=clamp(length(aO.xz-aS.zw)*.12+aS.x*.55,0.,1.);vB=smoothstep(order,order+.22,uBl*1.25);vS=smoothstep(aS.x*.5,aS.x*.5+.4,uSn);float leaf=step(.86,aS.x)*(1.-vS)*.62;float pop=vB<1.?sin(vB*3.14)*.28:0.;float k=aO.w*max(leaf,vS*(.82+.3*vB+pop));
@@ -108,7 +108,7 @@ export function makeElms({ w, N, T, h, r, R, S, snowable, segD, LAY }) {
       c*=mix(uShade*1.15,uSunCol*1.03,smoothstep(.25,.75,k+(vR-.5)*.35));c=mistMix(c,vWP,vD);c=unpainted(c,vWP,.85);gl_FragColor=vec4(c,.5);}` })); m.name = 'elms';
   const pet = N.weather('petal', 240); pet.visible = false; w.add(pet);
   w.onUpdate(() => { u.uSn.value = S.snow; u.uBl.value = S.bloom; pet.visible = S.bloom > .35 && !S.indoor; });
-  return { u, m, trees: T0, pet };
+  return { u, m, trees: T0, pet, inside(v) { wood.forEach((b) => { b.visible = !v; }); m.geometry.instanceCount = v ? nNear : n; } };
 }
 
 /** 中军帐门口的珠帘：人过，珠子让开，再晃回来 */
