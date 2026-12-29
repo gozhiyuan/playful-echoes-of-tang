@@ -12,7 +12,7 @@ export const SEG = [
   { id: 'wang', art: (f) => f.silence === 'mediated' ? 'wang_wall' : f.ww_friend === 'friend' ? 'wang_table' : 'wang_bamboo', me: (a) => WANG[a] },
   { id: 'river', me: { x: .52, y: .98, h: .29, p: 'sit' } },
   { id: 'cellar', art: (f) => f.burned ? 'cellar_fire' : 'cellar_box', me: { x: .6, y: .9, h: .29, p: 'sit' } },
-  { id: 'boat', me: { x: .5, y: .565, h: .19, p: 'sit' } },
+  { id: 'boat', me: { x: .425, y: .53, h: .16, p: 'sit' } },
   { id: 'tree', if: (f) => f.leave_tree === 'tree', me: { x: .62, y: .88, h: .36, p: 'look' } },
   { id: 'door', if: (f) => !!f.w8_in, me: { x: .76, y: .92, h: .42, p: 'stand' } },
   { id: 'rock', art: (f) => f.leave_cup7 === 'take' ? 'rock_ring' : 'rock_cup', me: { x: .7, y: .95, h: .42, p: 'back' } },

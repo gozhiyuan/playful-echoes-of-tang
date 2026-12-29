@@ -9,7 +9,7 @@ module.exports = {
   wang_wall: { ch: 'ch2', era: 743, time: 'night', put: [['jw', 'wangwei', 'ww', 'play'], ['jl', 'libai_mid', [42.1, 36.6, 262], 'sit']], pre: `@prop fl at jl/R model=flute
     @hand jl jl/H LR stay &`, cam: [[38.7, '+6.8', 43.4], [38.8, '+.2', 36.9], 54] },
   // 一张石桌两只杯子，弹琴的人往边上让了让
-  wang_table: { ch: 'ch3', time: 'night', put: [['jw', 'wangwei', [28.9, 6.2, 80], 'play']], pre: '@prop q at jw+0,.26,.46,y model=qin', cam: [[33.2, '+1.5', 5], [29.6, '+.75', 7.7], 54] },
+  wang_table: { ch: 'ch3', time: 'night', put: [['jw', 'wangwei', [28.9, 6.2, 80], 'play']], pre: '@prop q at jw+0,.26,.46,y model=qin', cam: [[33.2, '+1.5', 5], [29.35, '+.75', 7.25], 54] },
   // 竹子里背对着我弹琴
   wang_bamboo: { ch: 'ch3', time: 'night', put: [['jw', 'wangwei', [29.4, 6.9, 172], 'play']], pre: '@prop q at jw+0,.26,.46,y model=qin', cam: [[29, '+1.45', 11], [29.6, '+1.35', 6], 46] },
   // 从天上下来的黄河，几个人，满桌的酒

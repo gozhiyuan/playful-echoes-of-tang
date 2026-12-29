@@ -20,6 +20,8 @@ const RES = new Map(); function results(book, id, story) {
 const SIDE = { yinhe: (s, g) => { s.flags.c1_yi = ['water', 'star', 'both'][Math.floor(g.R() * 3)]; } };
 /** 目标标的是地面上的点，人就在旁边：模拟器没有坐标，在这里说一声 */
 const NEAR = { cl_go: 'xiaoman', go_dufu: 'dufu' };
+/** o.talk：每章都跟人把话说完的玩法，不选这些不接话的 */
+const HUSH = /不说话|没有说话|什么也不说|什么也没说|不问了|算了|没什么|走开|摇头|改天|站一会儿就走|再转一回|没有。$|^打开箱子。/; // 末一条是地窖里烧诗：有别的能烧就不烧，没有才会剩下它
 export async function makeSim(book) {
   const { Game, newState } = await load('/src/engine/game.js'), { parse, Runner } = await load('/src/engine/story.js'), SC = await load('/src/engine/scroll/play.js');
   const scr = {}; for (const c of book.chapters) if (c.scroll) scr[c.scroll] = (await book.scrolls[c.scroll]()).default;
@@ -33,7 +35,7 @@ export async function makeSim(book) {
     init() { const o = this.o; this.book = book; this.settings = { way: o.way || 'poet' }; this.meta = { images: [], cines: [], endings: [], codex: [], runs: o.again ? 1 : 0, knows: [...(o.knows || [])], roads: [] }; this.state = o.state ? structuredClone(o.state) : newState(); this.state.player = { name: '贾淳', body: this.R() < .5 ? 'f' : 'm' }; this.ui = noop; this.audio = noop; this.bus = noop; this.trail = []; this.hitSet = new Set(); this.goalBias = o.bias ?? .15 + this.R() * .75; this.curious = o.curious ?? this.R() < .4; this.times = new Map(); /* 四成的人爱翻：先看没看过的，再管目标 */
       this.runner = new Runner({ say: async (x) => { this.lines++; this.lastLine = x; }, choose: async (l) => this.pick(l), cmd: (c, a, r) => this.cmd(c, a, r), get: (k) => this.get(k), enter: (n) => { this.node = n; } }); this.lines = 0; return this; }
     emit() { } save() { } saveMeta() { } markMeta(k, id) { (this.meta[k] ||= []).includes(id) || this.meta[k].push(id); }
-    pick(l) { const ok = l.map((c, i) => c.locked ? -1 : i).filter((i) => i >= 0); if (!ok.length) throw new Error('选项全锁着：' + this.node); const k = ok[Math.floor(this.R() * ok.length)]; this.state.log.push({ t: 'choice', prompt: this.lastLine?.text, text: this.interp(l[k].text), node: this.node }); return k; }
+    pick(l) { const ok = l.map((c, i) => c.locked ? -1 : i).filter((i) => i >= 0); if (!ok.length) throw new Error('选项全锁着：' + this.node); const more = this.o.talk ? ok.filter((i) => !HUSH.test(l[i].text)) : ok, from = more.length ? more : ok; const k = from[Math.floor(this.R() * from.length)]; this.state.log.push({ t: 'choice', prompt: this.lastLine?.text, text: this.interp(l[k].text), node: this.node }); return k; }
     hit(k) { const c = COV.get(this.state.chapter + '|' + k); if (!c) return; c.n++; if (!this.hitSet.has(c)) { this.hitSet.add(c); c.runs++; } }
     async cmd(c, a, rest) {
       const s = this.state, w = this.world; if (c === '__hit') return this.hit(a[0]); if (LOGIC.has(c)) { const r = SC.cmds[c] ? await SC.cmds[c](this, a.filter((x) => x !== '&'), rest) : await super.cmd(c, a, rest); return r; }

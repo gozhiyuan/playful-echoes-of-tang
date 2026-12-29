@@ -830,6 +830,7 @@
   王维: 灯挂得太近，两盏都看不清。
   晁衡: 他的意思是，劳驾你去。
 ? 不问了。
+  @set c2_half
   @heart jing 1
   王维: 多谢。
 @image qiangqin
@@ -1106,6 +1107,8 @@
 @if flag.silence
   -> ch2_wall
 @else
+  : 墙那边有人弹琴。弹到一半，停了。
+  李白: 天天夜里弹半截。也没个人过去问问。
   -> ch2_dance
 @end
 
