@@ -13,11 +13,11 @@ ca_mix2 sheet char/villager_m idle,talk,-,- --m 1.7
 ca_mix2 sheet char/laoru -,-,idle,talk --m 1.68
 ca_kids sheet char/child sit,sit_talk,-,- --m 1.2
 ca_kids sheet char/ajiu -,-,sit,idle --m 1.12
-ca_hz_f face face hezhizhang_normal,hezhizhang_laugh,hezhizhang_sad --cols 3
+ca_hz_f face face hezhizhang_normal,hezhizhang_laugh,hezhizhang_sad --cols 3 --bai
 ca_hu_f face face huji_normal,huji_smile,huji_sad --cols 3
 ca_xc_f face face xiaoman_child_normal,xiaoman_child_laugh,xiaoman_child_sad --cols 3
 ca_dy_f face face dufu_normal,dufu_smile,dufu_surprise --cols 3
-ca_do_f face face dufu_old_normal,dufu_old_smile,dufu_old_serious --cols 3
+ca_do_f face face dufu_old_normal,dufu_old_smile,dufu_old_serious --cols 3 --bai
 ca_mix_f face face chaoheng_normal,soldier_rebel_normal,villager_m_normal,laoru_normal --cols 4
 changan_gate scene changan/gate_743
 changan_gate_757 scene changan/gate_757

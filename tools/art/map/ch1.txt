@@ -18,7 +18,7 @@ pj_mf face face player_m_normal,player_m_smile,player_m_surprise --cols 3
 pj_ff face face player_f_normal,player_f_smile,player_f_surprise --cols 3
 c1_ly_f1 face face libai_young_normal,libai_young_smile,libai_young_laugh --cols 3
 c1_ly_f2 face face libai_young_sad,libai_young_surprise,libai_young_serious --cols 3
-c1_granny_f face face granny_normal,granny_smile,granny_sad --cols 3
+c1_granny_f face face granny_normal,granny_smile,granny_sad --cols 3 --bai
 c1_zong_f face face zongshi_normal,zongshi_smile,zongshi_sad --cols 3
 c1_wei_f face face weizichun_normal,weizichun_serious,weizichun_sad --cols 3
 lushan_tea_725 scene lushan/tea_725

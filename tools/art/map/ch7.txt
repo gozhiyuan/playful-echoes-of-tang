@@ -6,7 +6,7 @@ c7_four sheet char/boqin_adult hold,-,-,- --m 1.78
 c7_four sheet char/laogu -,idle,-,- --m 1.7
 c7_four sheet char/driver -,-,crouch,- --m 1.1
 c7_four sheet char/pupil -,-,-,idle --m 1.2
-c7_yb_f face face liyangbing_normal,liyangbing_serious,liyangbing_sad --cols 3
+c7_yb_f face face liyangbing_normal,liyangbing_serious,liyangbing_sad --cols 3 --bai
 c7_xm_f face face xiaoman_adult_normal,xiaoman_adult_smile,xiaoman_adult_sad --cols 3
 c7_four_f face face boqin_adult_normal,laogu_normal,driver_normal,pupil_normal --cols 4
 c7_road_762 scene dangtu/road_762

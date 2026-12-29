@@ -55,11 +55,23 @@ def plain(rgb):
         g|=np.isin(L,add)
     fg=(~g).astype('uint8');n,L,st,_=cv2.connectedComponentsWithStats(fg);fg=np.isin(L,[i for i in range(1,n) if st[i,4]>h*w*3e-4]).astype('uint8')
     fg=cv2.morphologyEx(fg,cv2.MORPH_OPEN,np.ones((5,5) if 'face' in sys.argv else (3,3),'uint8'))
+    BAI=None
+    if '--bai' in sys.argv:  # 白头发跟灰底一个颜色：只认墨线。线描粗一点把豁口堵上，从外头漫不进去的大块就是人
+        E=lambda k:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(k,k));dk=(X@c)[...,0]-cv2.GaussianBlur(lab[...,0],(0,0),.6);r=max(9,h//42)|1
+        def inside(t,k):
+            wall=cv2.dilate((dk>t).astype('uint8'),E(k));wall[-2:]=1;n,L,st,_=cv2.connectedComponentsWithStats(1-wall,connectivity=4);o=np.isin(L,list(set(np.unique(np.concatenate([L[0],L[:,0],L[:,-1]])))-{0})).astype('uint8')
+            return cv2.morphologyEx(1-cv2.dilate(o,E(k)),cv2.MORPH_OPEN,E(r))
+        BAI=inside(34,7);F=fg|BAI  # 粗墨线围住的是头和身子
+        m2=cv2.morphologyEx(inside(9,5)&(1-F),cv2.MORPH_OPEN,E(3));n,L,st,_=cv2.connectedComponentsWithStats(m2)  # 细丝围住的：四周七成以上是人，才算胡子鬓角里的窟窿
+        for i in range(1,n):
+            M=(L==i).astype('uint8');rim=(cv2.dilate(M,E(5))-M)>0
+            if st[i,4]>20 and F[rim].mean()>.7:BAI|=cv2.dilate(M,E(5))&(1-F)|M
+        fg|=BAI
     if 'face' in sys.argv:  # 大像下摆的水彩晕开跟底色一样：身子那几列一直补到底
         t=int(h*.72);fg[t:]=np.maximum.accumulate(cv2.morphologyEx(fg[t:],cv2.MORPH_OPEN,np.ones((9,9),'uint8')),0)|fg[t:]
     a=cv2.GaussianBlur(cv2.erode(fg,cv2.getStructuringElement(cv2.MORPH_CROSS,(3,3))).astype('float32'),(0,0),.8).clip(0,1)
     if 'face' in sys.argv:  # 头发外圈：细发丝和底色混在一起的那一带，按“比底暗多少”给半透明，不然留一圈灰白边
-        B=X@c;dl=B[...,0]-lab[...,0];nz=(np.linalg.norm(lab[...,1:]-B[...,1:],axis=2)<7)&(dl>-9);al=(dl/(B[...,0]*.62)).clip(0,1);go=(nz&(al<.5)).astype('uint8');go[int(h*.68):]=0;R=(1-fg).astype('uint8');k=cv2.getStructuringElement(cv2.MORPH_CROSS,(3,3));z=cv2.morphologyEx((nz&(abs(dl)<8)).astype('uint8'),cv2.MORPH_OPEN,np.ones((5,5),'uint8'));z[int(h*.68):]=0  # 辫子和脖子之间夹着的底色
+        B=X@c;dl=B[...,0]-lab[...,0];nz=(np.linalg.norm(lab[...,1:]-B[...,1:],axis=2)<7)&(dl>-9);al=(dl/(B[...,0]*.62)).clip(0,1);go=(nz&(al<.5)).astype('uint8');go[int(h*.68):]=0;go=go if BAI is None else go*(1-BAI);R=(1-fg).astype('uint8');k=cv2.getStructuringElement(cv2.MORPH_CROSS,(3,3));z=cv2.morphologyEx((nz&(abs(dl)<8)).astype('uint8'),cv2.MORPH_OPEN,np.ones((5,5),'uint8'));z[int(h*.68):]=0;z=z if BAI is None else z*(1-BAI)  # 辫子和脖子之间夹着的底色
         n,L,st,_=cv2.connectedComponentsWithStats(z);R=np.maximum(R,np.isin(L,[i for i in range(1,n) if st[i,4]>h*w*8e-5 and np.median(d[L==i])<4 and np.std(d[L==i])<1.3]).astype('uint8'))
         for _ in range(h//22):R=np.maximum(R,cv2.dilate(R,k)*go)
         R=cv2.dilate(R,k)>0;a=np.where(R,np.minimum(a,np.maximum(((al-.05)*1.5).clip(0,1),(~nz)*1.)),a).astype('float32')
