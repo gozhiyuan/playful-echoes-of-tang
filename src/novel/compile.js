@@ -12,8 +12,8 @@ export function compile(state, book = {}) {
   const open = (id, e = {}) => { if (byId[id]) return (cur = byId[id]); flush(); e = { ...e, ...(D.chapterFix?.[id]?.(S) || {}) }; const bc = (Array.isArray(book.chapters) ? book.chapters.find((c) => c.id === id) : book.chapters?.[id]) || {}, dc = D.chapters[id] || {}; cur = byId[id] = { id, no: e.no || bc.no || dc.no || '', title: e.title || bc.title || dc.title || '', sub: (e.sub || bc.sub || dc.sub || '').replace(/\s*·\s*/g, ' · '), battery: bc.battery ?? dc.batt, art: dc.art, blocks: [] }; out.push(cur); return cur; };
   const seen = new Set(), chosen = new Set(); let pend = [];
   const P = (text) => cur.blocks.push({ t: 'p', text });
-  // 未等到落点的选择，在章末前放回正文
-  function flush() { if (cur && pend.length) { pend.forEach((x) => P(x.text)); } pend = []; }
+  // 未等到落点的选择，放回当时说这句话的地方；找不到了才放章末
+  function flush() { if (cur) for (const x of pend) { const i = x.at ? cur.blocks.indexOf(x.at) : -1; if (i >= 0) cur.blocks.splice(i + 1, 0, { t: 'p', text: x.text }); else P(x.text); } pend = []; }
   const fixOf = (node) => ({ ...(D.choices?.[node] || {}), ...(D.choiceFix?.[node]?.(S) || {}) });
   if (log[0]?.t !== 'chapter') open(S.chapter && !log.length ? S.chapter : Object.keys(D.chapters)[0]);
   // 外传：自成一章，夹在当时的主线章节之后
@@ -35,7 +35,7 @@ export function compile(state, book = {}) {
     } else if (e.t === 'choice') {
       const raw = String(e.text || '').replace(/\{(if|need)[^}]*\}/g, ''), key = fmt(raw).replace(PUNCT, ''); const id = e.node + '|' + key; if (chosen.has(id)) return; chosen.add(id);
       const T = fixOf(e.node), k = Object.keys(T).find((x) => key.startsWith(fmt(x).replace(PUNCT, ''))); const v = k && T[k];
-      if (v) { if (Array.isArray(v)) { const i = B.findIndex((b) => b.t === 'p' && b.text.startsWith(v[0])); const text = fmt(v[1]); if (i >= 0) B.splice(i + 1, 0, { t: 'p', text }); else pend.push({ after: v[0], text }); } else if (v[0] === '+') pend.push({ text: fmt(v.slice(1)) }); else if (!seen.has(v)) { seen.add(v); P(fmt(v)); } }
+      if (v) { if (Array.isArray(v)) { const i = B.findIndex((b) => b.t === 'p' && b.text.startsWith(v[0])); const text = fmt(v[1]); if (i >= 0) B.splice(i + 1, 0, { t: 'p', text }); else pend.push({ after: v[0], text, at: last }); } else if (v[0] === '+') pend.push({ text: fmt(v.slice(1)) }); else if (!seen.has(v)) { seen.add(v); P(fmt(v)); } }
       else if (!Object.keys(D.choices || {}).some((n) => n.slice(0, 3) === String(e.node).slice(0, 3)) && /^[“「]/.test(raw.trim())) P(`我说：${fmt(raw)}`); // 没有专门改写表的书
     } else if (e.t === 'illus') {
       if (e.id === 'shot') { if (!e.data || seen.has(e.data.length + e.data.slice(-80))) return; seen.add(e.data.length + e.data.slice(-80)); let c = ''; if (last?.head) { const q = last.text.replace(/”$/, '').split(/(?<=[。？！])/).filter(Boolean).pop() || ''; if (q.length >= 4 && q.length <= 24 && !/[“”]/.test(q)) c = q.replace(/。$/, ''); } B.push({ t: 'illus', id: 'shot', data: e.data, art: D.shotArt?.[cur.id], caption: c }); return; }
