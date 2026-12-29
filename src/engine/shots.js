@@ -54,7 +54,15 @@ export function hold(g, dt) {
     if (x1 - x0 > Z[1] - Z[0]) { const e = (x1 - x0 - Z[1] + Z[0]) / 2; Z = m[0] > (x0 + x1) / 2 ? fit(x0, x1, Z, 1, g._line?.me) : fit(x0, x1, Z, 0, g._line?.me); } /* 装不下就让听的人往边上靠，开口的人不动 */ if (y1 - y0 > Z[3] - Z[2]) { if (m[1] > (y0 + y1) / 2 - .05) y0 = y1 - Z[3] + Z[2]; else y1 = y0 + Z[3] - Z[2]; } /* 一高一矮装不下：先保开口的 */ const I = c.fix || c.fresh ? .02 : 0; let ex = 0, ey = 0; if (x0 < Z[0] + I) ex = x0 - Z[0] - I; else if (x1 > Z[1] - I) ex = x1 - Z[1] + I; if (y0 < Z[2] + I) ey = y0 - Z[2] - I; else if (y1 > Z[3] - I) ey = y1 - Z[3] + I;
     if (!ex && !ey) { c.fix = 0; break; } c.fix = 1; const k = c.fresh ? 1 : 1 - Math.exp(-dt * (c.fa < .7 ? 12 : 3.5 + 8 * Math.hypot(ex, ey))) /* 刚切过来、人还在坐下，跟紧些 */; c.sl.addScaledVector(_r, ex * 2 * tw * D * k).addScaledVector(_u, -ey * 2 * th * D * k);
   }
-  if (c.fresh) { if (c.pos.distanceToSquared(c.sp) < 1e-6) c.look.copy(c.sl); c.fresh = 0; }
+  if (c.fresh) { tidy(g, W, Z); if (c.pos.distanceToSquared(c.sp) < 1e-6) c.look.copy(c.sl); c.fresh = 0; }
+}
+/** 刚摆好的镜头，画边上要是切着旁人半张脸：往旁边转一点，让他整个出去；出不去就让他整个进来。要看的人仍得留在他该在的地方 */
+export function tidy(g, W, Z) {
+  const w = g.world, c = w.cam; if (!W[0]?.a || W[0].how === '手') return 0; _f.copy(c.sl).sub(c.sp); const D = _f.length(); if (D < .05) return 0; _f.multiplyScalar(1 / D); _r.set(-_f.z, 0, _f.x).normalize(); _u.crossVectors(_r, _f); const th = Math.tan(Math.min(82, c.fov * (w.camera.aspect < 1 ? 1.32 : 1)) * Math.PI / 360), tw = th * w.camera.aspect;
+  const at = (a) => { face(a, _p).sub(c.sp); const z = _p.dot(_f); return z < .3 ? null : { x: .5 + _p.dot(_r) / z / tw / 2, y: .5 - _p.dot(_u) / z / th / 2, r: .17 / z / tw / 2 }; }, X = W.map((h) => h.a && at(h.a)).filter(Boolean); if (!X.length) return 0;
+  const lo = Math.min(...X.map((q) => q.x)) - Z[0], hi = Z[1] - Math.max(...X.map((q) => q.x)); let best = 0; // 整个画面最多能往左、往右挪多少
+  for (const o of bodies(w, g.cat)) { if (o.model === 'horse' || W.some((h) => h.a === o)) continue; const q = at(o); if (!q || q.r > .3 || q.y < -.08 || q.y > .95) continue; const L = q.x < q.r && q.x > -q.r, R = q.x > 1 - q.r && q.x < 1 + q.r && !(g._line?.kind === 'say' && g._line.bust && !g._line.me) /* 那边有大像盖着 */; if (!L && !R) continue; const out = (L ? q.x : 1 - q.x) + q.r + .01, in_ = q.r - (L ? q.x : 1 - q.x) + .02, room = L ? [lo, hi] : [hi, lo]; if (out <= room[0]) best = L ? out : -out; else if (in_ <= room[1]) best = L ? -in_ : in_; if (best) break; }
+  if (best) c.sl.addScaledVector(_r, best * 2 * tw * D); return best;
 }
 /** 头露出几成；肩膀挡掉一大半的（船帮、矮墙后头），算看不见 */
 const clear = (L, c, h, a) => { const v = seen(L, c, h); return v < .4 || FLAT.test(a?.basePose || '') || shoulders(L, c, h) > .5 ? v : .3; };
