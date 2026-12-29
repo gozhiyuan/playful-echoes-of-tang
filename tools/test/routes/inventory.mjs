@@ -49,7 +49,7 @@ export async function inventory() {
   for (const t of TO) { const L = needT(t.if); if (L.length) add('上手:' + t.id, { kind: 'touch', ch: t.ch, name: t.label || (t.auto ? '走近了自己有动静' : t.id), cond: t.if, where: [{ ch: t.ch, node: '上手 ' + t.id, up: [t.if], kind: 'touch', spot: t.id }], live: L.some((k) => !plain.has(k)) }); }
   for (const c of conds) if (needT(c.cond).length) add(`上手:${c.ch}/${c.node}/${c.cond}`, { kind: 'touch', ch: c.ch, name: c.text, cond: c.cond, where: [{ ...c, spot: c.id }], live: needT(c.cond).some((k) => !plain.has(k)) });
   // 读了却没有人写的
-  const orphan = []; const ENGINE = /^(flag\.(_|done|era|x_|ask_|verse_)|again|hour|way|result|era|bond\.|heart\.|count\.|image\.|codex\.|poem\.)/; for (const [k, L] of readsOf) { if (ENGINE.test(k) || writes.has(k) || code.has(k)) continue; const S = L.filter((r) => r.ch); if (S.length) orphan.push({ k, in: S.map((r) => r.ch + '/' + (r.node || r.kind)), n: S.length }); }
+  const orphan = []; const ENGINE = /^(flag\.(_|done|era|x_|ask_|verse_|name$)|again|hour|way|result|era|bond\.|heart\.|count\.|image\.|codex\.|poem\.)/; for (const [k, L] of readsOf) { if (ENGINE.test(k) || writes.has(k) || code.has(k)) continue; const S = L.filter((r) => r.ch); if (S.length) orphan.push({ k, in: S.map((r) => r.ch + '/' + (r.node || r.kind)), n: S.length }); }
   // 要的值没有人写过
   const badval = []; for (const c of conds) for (const [k, v, y] of wants(c.cond)) if (y && v != null && k.startsWith('flag.') && writes.has(k) && !code.has(k) && k !== 'flag.era') { const V = writes.get(k); if (!V.some((w) => w.v === v || w.v === '*')) badval.push({ k, v, at: c.ch + '/' + c.node, has: [...new Set(V.map((w) => w.v))] }); }
   // 每个条目要验的“处”：走到其中一处，walker 就会记下同一个记号

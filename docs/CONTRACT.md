@@ -16,7 +16,7 @@
 ? 选项文字 {if 表达式} {need heart.qing>=3 "情 3"}     need=不满足时显示为锁定并给出提示；if=不满足时不显示
   缩进两格的选项体（可含任何语句，包括嵌套选项）
 ? 另一个选项 -> other_node       行尾 -> 直接跳转
-@if 表达式 / @elif / @else / @end
+@if 表达式 / @elif / @else / @end      表达式里 name 是玩家取的名字（v2）：@if name=='贾淳'，选项上写 {if name!='贾淳'}
 -> node_id                      跳转（不返回）
 @call node_id                   调用后返回
 @命令 参数...

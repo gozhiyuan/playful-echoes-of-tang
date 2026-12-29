@@ -48,7 +48,7 @@ def fix(id,*ab):
         assert a in p,(id,a);p=p.replace(a,b)
     P[id]['prompt']=p
 fix('c7_light',("the edge of a quilt and an old man's thin hand hanging down, almost touching the light","the quilt on the couch is thrown back and the couch is empty, nobody is in the room; at the lower edge the fingertips of a kneeling person reach out to touch the white light, thinking it is snow"))
-fix('c7_cup',("moonlight pooling inside it like water;","moonlight pooling inside it like water; at the edge of the picture a small black cat sits looking at the river;"))
+fix('c7_cup',("a snowy flat stone","a bare flat ledge with a little fresh snow blown onto it"))   # 三处共用：江边石头一处，窗台两处，所以背景不画江
 fix('w8_lamp_cg',("with a gaunt face and greying beard outside","with a gaunt face, white hair and a thin white beard outside"),("the lamp lights their grey hair first","the lamp lights their hair first, one head grey and one head white"))
 fix('w8_door',("a thin man in a borrowed patched brown robe leading a thin horse has stopped on the muddy road","a thin white-haired man in a borrowed robe patched at the elbows, a small cloth bundle on his back and a bunch of green chives in one hand, walking alone, has stopped on the muddy road"))
 fix('w8_table',("two grey-haired friends leaning towards each other","two old friends leaning towards each other, their hair lost in the steam so that nobody can tell what colour it is"))
