@@ -516,7 +516,7 @@ def add_shoes(c,col='#1c1a20',toe=.02,sole='#e9e2d2',boot=0,sneaker=False,band_=
         d=smin(d,smax(ell(x,(0,.012,.035),(.045,.05,.108)),np.abs(x[:,1]-.010)-.010,.004),.004); return smax(d,-x[:,1]+.001,.004)
     V,F,N=sculpt(f,(.02,-.01,-.10),(.16,.15+boot,.20),.0062,tris)
     C=mix(lin(hexc(col)),lin(hexc(sole)),ss(.021,.018,V[:,1])); 
-    if sneaker: C=np.where(((np.abs(V[:,2]-.02)<.022)&(V[:,1]>.03)&(V[:,1]<.065))[:,None],lin(hexc('#d5563c')),C)
+    if sneaker: C=np.where(((np.abs(V[:,2]-.02)<.022)&(V[:,1]>.03)&(V[:,1]<.065))[:,None],lin(hexc('#768898')),C)
     C=C*(.72+.28*ss(0,.03,V[:,1]))[:,None]
     for sd,sn in ((1,'L'),(-1,'R')):
         w=ss(.07,.13,V[:,1]); c.m.add(V*np.array([sd,1,1]),N*np.array([sd,1,1]),F if sd>0 else F[:,::-1],uv('white',np.full(len(V),.4),np.full(len(V),.4)),C,{f'foot_{sn}':1-w,f'shin_{sn}':w})
