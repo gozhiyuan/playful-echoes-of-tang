@@ -1,5 +1,6 @@
 // 行卷：横向展开的手卷。各栏互不依赖；新栏目在 TABS 里加一行即可。
 import { setPic } from '../engine/asset.js';
+import { allFonts } from '../engine/fonts.js';
 import { h, btn, seal, sleep, enter, leave, CN, trapFocus } from './dom.js';
 import { cardURL, MOODS, CATS } from './cardart.js';
 import { evalExpr } from './expr.js';
@@ -19,6 +20,7 @@ export class Book {
     this.tabEl = h('nav.bk-tabs', { role: 'tablist', 'aria-label': '行卷' }, tabs.map(([k, t]) => btn('bt', [h('span', { text: t })], () => this.show(k), { role: 'tab', 'data-k': k })), btn('bt.bk-x', [h('span', { text: '合卷' })], () => this.close(), { 'aria-label': '合上行卷' })); this.body = h('div.bk-body');
     this.el = h('div.book' + (this.gallery ? '.gal' : ''), { role: 'dialog', 'aria-label': '行卷' }, h('div.bk-roll', null, h('i.rod.a'), h('div.bk-in', null, h('i.silk.t'), this.body, this.tabEl, h('i.silk.b')), h('i.rod.b'))); this.el.addEventListener('click', e => e.target === this.el && this.close());
     this.pop = ui.open('book', e => this.key(e)); ui.topEl.append(this.el); trapFocus(this.el); enter(this.el); this.show(tabs.some(t => t[0] === tab) ? tab : ui._lastTab && tabs.some(t => t[0] === ui._lastTab) ? ui._lastTab : tabs[0][0]);
+    if (!this.gallery && tabs.some(t => t[0] === 'novel') && !globalThis.navigator?.connection?.saveData) setTimeout(() => this.el.isConnected && allFonts().catch(() => 0), 1200);  // 小说要整套字，趁翻别的栏先装，免得点开还要等
   }
   pause(on) { const g = this.ui.game; if (!g) return; if (on) this._was = !!g.paused; g.paused = on || this._was; if (g.actions) g.actions.paused = g.paused; }
   get S() { const g = this.ui.game; return this.ui.state?._x && g?.bookState ? this._S ||= g.bookState() : this.ui.state; }
