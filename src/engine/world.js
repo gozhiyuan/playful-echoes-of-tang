@@ -43,7 +43,7 @@ export class World {
   /** 从 p 迈一小步到 (x,z) 行不行：没墙，台阶不太高，前头半步不是陡坎 */
   canStep(p, x, z, r = .3) { if (this.blocked(x, z, r)) return false; const h0 = this.heightAt(p.x, p.z), up = this.stepUp || .5, st = Math.hypot(x - p.x, z - p.z), h = this.heightAt(x, z); return h - h0 < up && h - h0 > -1.0 && (st < .001 || Math.abs(this.heightAt(p.x + (x - p.x) / st * .5, p.z + (z - p.z) / st * .5) - h0) < up + .25); }
   /** 十二个方向里有几个迈得出去；够 n 个就不往下数 */
-  ways(p, n = 12, r = .3) { let k = 0; for (let a = 0; a < 12 && k < n; a++) if (this.canStep(p, p.x + Math.cos(a * .524) * .08, p.z + Math.sin(a * .524) * .08, r)) k++; return k; }
+  legRoom(p, n = 12, r = .3) { let k = 0; for (let a = 0; a < 12 && k < n; a++) if (this.canStep(p, p.x + Math.cos(a * .524) * .08, p.z + Math.sin(a * .524) * .08, r)) k++; return k; }
   /** 走一小步，撞上就顺着滑。先按墙和柱子的法线把人推出来（滑得匀、不抖），边界和高台再用转角度的办法试 */
   tryMove(p, dx, dz, r = .3) {
     const ok = (x, z) => this.canStep(p, x, z, r);
@@ -51,7 +51,7 @@ export class World {
     if (ok(p.x + dx, p.z + dz)) { p.x += dx; p.z += dz; p._sl = 0; return true; } const len = Math.hypot(dx, dz); if (len < 1e-6) return false;
     { const q = this.pushOut(p.x + dx, p.z + dz, r + .002), mx = q[0] - p.x, mz = q[1] - p.z, m = Math.hypot(mx, mz), k = m > len ? len / m : 1; if (mx * dx + mz * dz > len * len * .02 && ok(p.x + mx * k, p.z + mz * k)) { p.x += mx * k; p.z += mz * k; return true; } }
     const side = p._sl || 1; for (let a = .2; a < 1.5; a += .16) for (const s of [side, -side]) { const c = Math.cos(a), x = (dx * c - dz * Math.sin(a * s)) * c, z = (dx * Math.sin(a * s) + dz * c) * c; if (ok(p.x + x, p.z + z)) { p.x += x; p.z += z; p._sl = s; return true; } }
-    if (!this.ways(p, 1, r)) { /* 滑下坎，哪边都迈不出去（下得去一米，上不来半米）：挪回最近一处走得开的地方 */ const h0 = this.heightAt(p.x, p.z); for (let k = 1; k < 20; k++) for (let a = 0; a < 12; a++) { const q = { x: p.x + Math.cos(a * .524) * k * .15, z: p.z + Math.sin(a * .524) * k * .15 }; if (this.blocked(q.x, q.z, r) || Math.abs(this.heightAt(q.x, q.z) - h0) > 1.2 || this.ways(q, 8, r) < 8) continue; p.x = q.x; p.z = q.z; p.y = this.heightAt(q.x, q.z); return true; } }
+    if (!this.legRoom(p, 1, r)) { /* 滑下坎，哪边都迈不出去（下得去一米，上不来半米）：挪回最近一处走得开的地方 */ const h0 = this.heightAt(p.x, p.z); for (let k = 1; k < 20; k++) for (let a = 0; a < 12; a++) { const q = { x: p.x + Math.cos(a * .524) * k * .15, z: p.z + Math.sin(a * .524) * k * .15 }; if (this.blocked(q.x, q.z, r) || Math.abs(this.heightAt(q.x, q.z) - h0) > 1.2 || this.legRoom(q, 8, r) < 8) continue; p.x = q.x; p.z = q.z; p.y = this.heightAt(q.x, q.z); return true; } }
     return false;
   }
   /** 把 (x,z) 推到所有圆和方块外面 r 米处 */
