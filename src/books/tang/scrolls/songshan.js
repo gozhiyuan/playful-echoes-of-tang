@@ -11,6 +11,7 @@ export default {
     { id: 'tang', x: [18, 36], art: art('tang'), ground: [[0, 1.05], [18, 1.05]], band: [-.8, .7], mist: .1 },
     { id: 'lutai', x: [36, 54], art: art('lutai'), ground: [[0, 1.05], [18, 1.1]], band: [-.6, .7], water: { 745: [.36, .52, .5] }, mist: .25 }],
   points: {
+    door26: { x: 48.6, z: .2, deg: 90 },   // 三维版才有这一处；长卷里并到露台
     west: { x: .8, z: .1, deg: -90 }, start: { x: 2.4, deg: 90 }, sm_l: { x: 4.4, z: .1, deg: 90 }, shimen: { x: 5.7, z: .3 }, crack: { x: 7.4, z: -.1 }, sm_r: { x: 7.1, z: .1, deg: -90 },
     desk_me: { x: 10, z: .3, deg: 90 }, desk: { x: 11.4 }, dufu: { x: 11.9, z: -.1, deg: -90 }, corn: { x: 11.9, z: -.1, deg: -90 }, kid: { x: 8.7, z: .1, deg: 90 }, boy: { x: 14.6, z: .1, deg: -90 }, horse: { x: 15.8, z: -.3 },
     seat_me: { x: 22.6, z: .2, deg: 90 }, sl: { x: 24.2, z: -.1, deg: -90 }, table: { x: 25.4, z: .1 }, stele: { x: 25.4, z: -.3 }, sd: { x: 26.8, z: 0, deg: -90 }, sc: { x: 28.2, z: .1, deg: -90 }, sy: { x: 29.8, z: 0, deg: -90 }, furnace: { x: 33.2, z: -.3 },

@@ -14,6 +14,7 @@ export default {
     { id: 'river', x: [54, 72], art: art('river'), ground: [[0, .95], [18, .95]], band: [-.6, .7], step: 'step_stone', water: [.2, .48, .5], mist: .2 },
     { id: 'dream', x: [90, 108], art: { 762: 'dangtu/dream' }, ground: [[0, 1.0], [18, 1.0]], band: [-.6, .7], mist: .4 }],
   points: {
+    angler: { x: 65, z: .1 },   // 三维版才有这一处；长卷里并到石头
     start: { x: 2.6, deg: 90 }, path: { x: 5.2, z: .1, deg: -90 }, pine: { x: 11.6 }, pine_dig: { x: 12.6, z: .2, deg: -90 }, tag: { x: 11.2, z: .1 },
     yangbing: { x: 23, z: -.1, deg: 90 }, bing: { x: 24.6, z: .3 }, porch: { x: 32.4, z: 0, deg: 90 }, guard: { x: 23, z: -.1, deg: 90 }, bottles: { x: 28.6, z: -.3 }, bei: { x: 31.6, z: -.3 },
     door: { x: 37.4 }, stove: { x: 39.4, z: -.2 }, desk: { x: 42, z: -.2, deg: 90 }, desk_b: { x: 43.3, z: -.1, deg: -90 }, bedside: { x: 45.9, z: .2, deg: 90 }, bed: { x: 47.3, z: -.15, y: 1.62, deg: -90 }, window: { x: 50.4, z: -.3 }, sill: { x: 50.4, z: -.4, y: 2.5 },

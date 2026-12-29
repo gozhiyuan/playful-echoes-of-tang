@@ -460,12 +460,14 @@
 ## ch2_liang
 @goto me huji d=1.2
 @cam huji near
+@cam huabi near
 @cg c2_huabi push 8000
 : 三道刀痕，齐胸高，让酒气熏黑了。两道挨着，一道在旁边。
 胡姬: 打赌划的。十多年了。
 胡姬: 那天下小雪，三个写诗的坐这儿，赊的账。来了四个唱曲的姑娘。
 胡姬: 他们就赌，谁的诗叫人唱了，谁划一道。
 @cg none
+@cam huji near
 胡姬: 王昌龄，两道。高适，一道。
 ? 还有一个呢？
   胡姬: 王之涣，一道也没有。
@@ -515,7 +517,9 @@
 ? 把他忘了的那一道，补上。
   @set c2_liang dao
   @act me knock 1.4 &
+  @cam huabi near
   : 我借她切羊肉的小刀，在墙上划了第四道。
+  @cam huji near
   胡姬: 划深点。这面墙我不刷的。
   胡姬: 他那顿酒钱，我也没勾。人走了，账还在，这才叫做生意。
   @heart hao 1

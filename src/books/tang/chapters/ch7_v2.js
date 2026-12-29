@@ -23,6 +23,7 @@ export default {
     { id: 'boqin_b', name: '伯禽', model: 'boqin_adult', at: 'stove', pose: 'hold', era: 762, if: `flag.c7_boqin && !${B}`, talk: 'ch7_boqin_t', wander: 0 },
     // 2026
     { id: 'laogu', name: '老谷', model: 'laogu', at: 'guard', pose: 'idle', era: 2026, if: `!${N} || ${D} || flag.c7_zhang && !flag.c7_phone`, talk: 'ch7_26_gu', wander: 0 },
+    { id: 't_angler', name: '钓鱼的', model: 'liuzongyuan_suoli', at: 'angler', pose: 'fish', era: 2026, if: 'flag.x_jiangxue_done', talk: 'ch7_26_river', wander: 0 },
     { id: 'driver', name: '送货的', model: 'driver', at: 'driver', pose: 'crouch', era: 2026, if: `!${N}`, talk: 'ch7_26_driver', wander: 0 },
     { id: 'pupil', name: '小学生', model: 'pupil', at: 'kids', pose: 'idle', era: 2026, if: `!${N}`, talk: 'ch7_26_kids', wander: 0 },
     ...[1, 2, 3, 4].map((i) => ({ id: 'pupil' + i, name: '小学生', model: 'pupil', at: 'kid' + i, pose: 'idle', era: 2026, if: `!${N}`, talk: 'ch7_26_kids', wander: 0 })),
@@ -70,7 +71,7 @@ export default {
     { id: 's_dapeng', title: '半张纸', if: 'flag.c7_dapeng_got', done: 'flag.c7_dapeng', text: '砚台底下压着没写完的几行。拿去问他。', at: 'bedside' },
   ],
   needs: {
-    points: ['start', 'path', 'pine', 'pine_dig', 'yangbing', 'bing', 'porch', 'guard', 'bottles', 'bei', 'stove', 'desk', 'desk_b', 'bedside', 'bed', 'window', 'sill', 'tomb', 'offer', 'driver', 'kids', 'gu', 'wash', 'wash_b', 'rock', 'rock_b', 'moon', 'banq_me', 'table'],
+    points: ['angler', 'start', 'path', 'pine', 'pine_dig', 'yangbing', 'bing', 'porch', 'guard', 'bottles', 'bei', 'stove', 'desk', 'desk_b', 'bedside', 'bed', 'window', 'sill', 'tomb', 'offer', 'driver', 'kids', 'gu', 'wash', 'wash_b', 'rock', 'rock_b', 'moon', 'banq_me', 'table'],
     panels: ['dream'],
     cg: ['c7_bing', 'c7_xun', 'c7_offer', 'c7_light', 'c7_river', 'c7_cup', 'c7_table'],
     items: ['phone', 'wjug', 'cup', 'broom', 'ricebowl', 'letter', 'draft', 'bottle26', 'inkstone', 'lamp', 'bundle', 'lantern', 'bowl', 'book'],

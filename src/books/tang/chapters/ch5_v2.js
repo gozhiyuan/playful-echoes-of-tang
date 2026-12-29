@@ -62,7 +62,7 @@ export default {
     { id: 's5_wood', title: '第三个钩子', if: DAY + ' && !flag.lantern_wood && hour>0', done: 'flag.lantern_wood', text: '灯楼里头还是好木头。这件事得先问小满。', at: 'cl_go' },
   ],
   needs: {
-    points: ['start', 'pole', 'slab', 'slab_x', 'lantern', 'stall', 'stall_me', 'toys', 'huji', 'stove', 'wallb', 'dufu', 'wall_me', 'soldier', 'letter', 'peidi', 'garden', 'gate', 'gate_s', 'gate_me', 'gate_k', 'gate_x', 'cl_in', 'cl_up', 'cl_x', 'cl_go', 'go_dufu', 'cl_box', 'cl_d', 'cl_k1', 'cl_k2', 'cl_k3'],
+    points: ['huabi', 'start', 'pole', 'slab', 'slab_x', 'lantern', 'stall', 'stall_me', 'toys', 'huji', 'stove', 'wallb', 'dufu', 'wall_me', 'soldier', 'letter', 'peidi', 'garden', 'gate', 'gate_s', 'gate_me', 'gate_k', 'gate_x', 'cl_in', 'cl_up', 'cl_x', 'cl_go', 'go_dufu', 'cl_box', 'cl_d', 'cl_k1', 'cl_k2', 'cl_k3'],
     panels: ['cellar'],
     cg: ['c5_street', 'c5_knife', 'c5_read', 'c5_wait', 'c5_burn', 'c5_pin', 'c5_spring', 'c5_gate', 'c5_liu'],
     items: ['phone', 'lamp', 'whistle', 'hook', 'knife', 'liuzhi', 'book', 'letterbag', 'letter', 'coin', 'basket', 'sheet', 'inkstick', 'draft', 'babe', 'charcoal', 'timber', 'bundle', 'lantern', 'hairpin'],

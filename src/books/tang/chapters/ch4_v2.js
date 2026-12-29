@@ -27,6 +27,7 @@ export default {
     { id: 'corn', name: '卖玉米的', model: 'cornseller', at: 'corn', pose: 'idle', era: N, talk: 'ch4_o_corn', wander: 0 },
     { id: 'kid', name: '小孩', model: 'kid_now', at: 'kid', pose: 'idle', era: N, talk: 'ch4_o_kid', wander: 0 },
     { id: 'tour1', name: '游客', model: 'tourist_m', at: 'tour1', pose: 'sit', era: N, talk: 'ch4_o_stele', wander: 0 }, { id: 'tour2', name: '游客', model: 'tourist_f', at: 'tour2', pose: 'idle', era: N, talk: 'ch4_o_tai', wander: 0 },
+    { id: 'monk26', name: '和尚', model: 'jiadao', at: 'door26', pose: 'point', era: N, if: '!flag.x_tuiqiao_done', talk: 'ch4_o_monk', wander: 0 },
   ],
   hotspots: [
     { id: 'gate', at: 'shimen', r: 1.6, era: E, label: '石门', node: 'ch4_shimen_look', if: 'flag.c4_met_dufu && !flag.c4_morning' },
@@ -72,7 +73,7 @@ export default {
     { id: 's4_leg', title: '防猫', if: 'flag.c4_dufu_night && !flag.one_more_day && !flag.c4_parted', done: 'flag.c4_leg', text: '堂上扣着一只碗，猫守着不走。底下是什么？', at: 'table' },
   ],
   needs: {
-    points: ['horse_b', 'tour1', 'tour2', 'west', 'start', 'sm_l', 'shimen', 'crack', 'sm_r', 'desk_me', 'desk', 'dufu', 'corn', 'kid', 'boy', 'horse', 'seat_me', 'sl', 'table', 'stele', 'sd', 'sc', 'sy', 'furnace', 'grass1', 'grass2', 'grass3', 'pine', 'corner', 'ter_me', 'terrace', 'river'],
+    points: ['door26', 'horse_b', 'tour1', 'tour2', 'west', 'start', 'sm_l', 'shimen', 'crack', 'sm_r', 'desk_me', 'desk', 'dufu', 'corn', 'kid', 'boy', 'horse', 'seat_me', 'sl', 'table', 'stele', 'sd', 'sc', 'sy', 'furnace', 'grass1', 'grass2', 'grass3', 'pine', 'corner', 'ter_me', 'terrace', 'river'],
     panels: ['shimen', 'tang', 'lutai'], cg: ['c4_river', 'c4_cup', 'c4_hair', 'c4_night', 'c4_part', 'c4_crack', 'c4_kong'], items: [],
   },
   // 传杯：when 见 modes/beimoting_s.js。pass 传得顺，spill 洒了，slow 停在你手里，out_* 有人睡着，last 只剩两个人

@@ -1047,6 +1047,7 @@
   @goto cat steps
   : 墨团把前脚放进去试了试。正好。
 @end
+@cam steps_wet near
 : 积雨里映着一扇窗，点着蜡烛。
 > 我抬头看。崖上没有人家。
 @lead yeyu

@@ -20,6 +20,7 @@ export default {
     { id: 'garden', x: [90, 108], art: two('garden'), ground: [[0, .95], [14.6, .95], [14.61, 3], [18, 3]], band: [-.7, .7], mist: .2 },
     { id: 'cellar', x: [114, 132], art: two('cellar'), ground: [[0, 3], [2.4, 3], [2.41, .95], [15.6, .95], [15.61, 3], [18, 3]], band: [-.6, .6], mist: .05 }],
   points: {
+    huabi: { x: 42.4, z: -.3, deg: 90 },   // 三维版才有这一处；长卷里并到柜台
     gate: { x: 9.5, z: -.2, deg: 90 }, gate_out: { x: 1.4, z: -.5, deg: -90 }, gate_s: { x: 6.6, z: -.2, deg: 90 }, gate_me: { x: 11.2, z: .2, deg: -90 }, gate_x: { x: 12.8, z: -.2, deg: -90 }, gate_k: { x: 14, z: 0, deg: -90 }, drum: { x: 15.4, z: -.4 }, drum_sky: { x: 15.4, y: 6.4 }, smoke: { x: 4, y: 7.6 },
     start: { x: 27.4, deg: -90 }, pole: { x: 23.2, z: -.35 }, stall: { x: 24.3, z: -.1, deg: -90 }, stall_me: { x: 22.2, z: .15, deg: 90 }, laoru: { x: 21.2, z: .1, deg: 90 }, toys: { x: 19.8, z: -.2, deg: 90 }, lantern: { x: 30.2, z: -.3 }, lamps_sky: { x: 30.2, y: 6.8 }, slab: { x: 34.2, z: -.2 }, slab_x: { x: 35.2, z: -.1, deg: -90 },
     huji: { x: 42.4, z: -.3, deg: 90 }, seat: { x: 44.4, z: .1, deg: 90 }, hz: { x: 45.8, z: 0, deg: -90 }, stage: { x: 50.2, z: -.4 }, stage_sky: { x: 50.2, y: 3.4 }, stove: { x: 38.8, z: -.4 },

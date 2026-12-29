@@ -711,8 +711,10 @@
 
 ## ch5_n_tavern
 @if flag.x_qiting_done
+  @cam huabi near
   : 有一面墙没倒，上头那几道杠，熏得更黑了。
   > 那顿酒钱还挂着。再过七年，有人来结。
+  @cam free
 @end
 @if item.charcoal || flag.c5_night
   : 瓦堆上一个浅坑。猫走了。
@@ -1119,6 +1121,11 @@
 ? 有封信是给你的。十一年前的。 {if flag.sq_letter=='carry' && !flag.c5_sq}
   -> ch5_sq
 ? 墙上还有二十四户？ {if hour<1 || flag.c5_yueye}
+  @if !flag.x_seen_fengqiao && !flag.x_fengqiao_done
+    杜甫: 昨天划了一户。姓陈，往南走了，有人看见。
+    杜甫: 捎话回来，说苏州半夜还有人敲钟，敲得他睡不着。
+    @lead fengqiao
+  @end
   杜甫: 有几户，怕是问不着了。先空着，不划掉。
 ? 我去别处看看。
   杜甫: 草里走。
