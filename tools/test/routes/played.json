@@ -164,7 +164,13 @@
 "岔14.ch5":{"ok":true,"commit":"36eafd8","walk":"b991b92d04","content":"cd69dece1c","secs":285},
 "岔7.ch6":{"ok":true,"commit":"36eafd8","walk":"fae4ee639e","content":"7d42ec3fa8","secs":219},
 "岔15.ch8":{"ok":true,"commit":"29044bb","walk":"8d15b94a31","content":"1df720ab13","secs":47},
-"岔6.ch5":{"ok":true,"commit":"29044bb","walk":"42ba69c08a","content":"cd69dece1c","secs":176}
+"岔6.ch5":{"ok":true,"commit":"29044bb","walk":"42ba69c08a","content":"cd69dece1c","secs":176},
+"岔16.ch3":{"ok":true,"commit":"29044bb","walk":"0d7d88dc41","content":"d253414e57","secs":222},
+"岔6.ch6":{"ok":true,"commit":"29044bb","walk":"bb2b3596d1","content":"7d42ec3fa8","secs":235},
+"岔6.ch6b":{"ok":true,"commit":"29044bb","walk":"24170362e6","content":"87e6bc0a45","secs":116},
+"岔6.ch7":{"ok":false,"commit":"29044bb","walk":"b57160cd50","content":"2d14cc289f","secs":4,"err":"keyboard.up: Target crashed "},
+"岔17.ch5":{"ok":false,"commit":"e6cfc2b","walk":"b0fd9de99e","content":"cd69dece1c","secs":99,"err":"page.waitForFunction: Timeout 90000ms exceeded."},
+"岔22.ch6":{"ok":false,"commit":"e6cfc2b","walk":"441bac05c6","content":"7d42ec3fa8","secs":31,"err":"page.goto: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://localhost:5210/?v2=all#dbg\", waiting until \"load\"\u001b[22m\n"}
 },"entries":{
 "路:c0_sign":{"seg":"guren.ch0","commit":"f4576d2","n":[0]},
 "路:c1_cup":{"seg":"gongyue.ch1","commit":"c723e08","n":[0]},
@@ -503,7 +509,10 @@
 "路:c5_whistle":{"seg":"岔14.ch5","commit":"36eafd8","n":[0]},
 "照应:ch5/flag.ww_friend=guest":{"seg":"岔14.ch5","commit":"36eafd8","n":[0]},
 "照应:ch6/flag.dufu_draft":{"seg":"岔7.ch6","commit":"36eafd8","n":[0]},
-"照应:ch8/flag.c7_pct=keep":{"seg":"岔15.ch8","commit":"29044bb","n":[0]}
+"照应:ch8/flag.c7_pct=keep":{"seg":"岔15.ch8","commit":"29044bb","n":[0]},
+"照应:ch3/flag.silence=asked":{"seg":"岔16.ch3","commit":"29044bb","n":[0]},
+"照应:ch6/flag.c5_fourteen":{"seg":"岔6.ch6","commit":"29044bb","n":[0]},
+"照应:ch6/flag.c5_burn_how=memorize":{"seg":"岔6.ch6","commit":"29044bb","n":[0]}
 },"books":{
 "mengxing2.ch8":{"end":"end_mengxing","want":"end_mengxing","commit":"705f914","paras":87,"beats":50,"drift":3,"bad":[]},
 "guren2.ch8":{"end":"end_guren","want":"end_guren","commit":"36eafd8","paras":87,"beats":55,"drift":3,"bad":[]}
