@@ -4,6 +4,7 @@
 // 做过几次记在 state.flags['t_'+id]，剧情条件里直接写 flag.t_xxx。
 import * as THREE from 'three';
 import { G, rawMat } from './paint.js';
+import { camRay } from './camera.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), ease = (k) => k * k * (3 - 2 * k), clamp = (a, b, v) => Math.max(a, Math.min(b, v));
 const RING = new THREE.RingGeometry(.82, 1, 36).rotateX(-Math.PI / 2);
 export class Touch {
@@ -54,6 +55,8 @@ class Kit {
   act(name, sec) { return this.pl?.once?.(name, { sec }); }
   /** 镜头慢慢转到身后，看向 (x,z) 那边；玩家自己一转就让开 */
   aim(x, z, sec = .9, pitch) { const c = this.w.cam, p = this.pl.pos, y = Math.atan2(x - p.x, z - p.z) + Math.PI; c.idle = 1; return this.anim(sec, (k, dt) => { if (c.idle < .02) return; const d = y - c.yaw; c.yaw += Math.atan2(Math.sin(d), Math.cos(d)) * Math.min(1, dt * 5); if (pitch != null) c.pitch += (pitch - c.pitch) * Math.min(1, dt * 4); }); }
+  /** 专门看一眼某处：绕着它找一个不被墙挡的机位（先试 yaw 那边）。do 完了自动回到身后 */
+  view(p, { dist = 4, pitch = .4, yaw = this.w.cam.yaw, fov = 42, k = 4, cut } = {}) { let b = null, d; const w = this.w; for (let i = 0; i < 16; i++) { const a = (i % 2 ? -1 : 1) * Math.ceil(i / 2) * .39, v = V(Math.sin(yaw + a) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw + a) * Math.cos(pitch)), D = camRay(w, p, v, dist), s = Math.min(1, D / dist) - Math.abs(a) * .12; if (!b || s > b) { b = s; d = v.multiplyScalar(Math.max(.8, D)); } } w.shot(d.add(p), p.clone(), fov, k); if (cut) w.cut(); const sp = w.cam.sp; this.off.push(() => { if (w.cam.mode === 'shot' && w.cam.sp === sp) w.follow(); }); }
   /** 短短地按住人（一两秒）；do 结束自动放开 */
   lock() { this.locks++; this.g.locks++; } unlock() { if (this.locks) { this.locks--; this.g.locks--; } }
   /** 按着 E 多久（0~1），松手就算；max 秒封顶 */
