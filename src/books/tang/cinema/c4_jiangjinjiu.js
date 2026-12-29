@@ -154,8 +154,8 @@ export default { id: 'c4_jiangjinjiu', async create(S) {
     if (F.c4_hair) S.say(cut.open - 1.35, cut.open - .6, F.c4_hair === 'pulled' ? '（拔下来的那根，早上还是黑的。）' : '（那根白头发，我没有拔。）', F.c4_hair === 'pulled' ? '(The one I pulled had been black that morning.)' : '(That white hair, I left it where it was.)'); }
   if (F.c4_coat) S.say(s[22] + 2.25, s[23] - .1, '（就是我那件羽绒服。）', '(That was my down jacket.)');
   if (F.c4_remember) { S.say(cut.still + 2, cut.still + 4.4, '我：你替我问问月亮吧。', 'Me: Ask the moon for me.', { ink: 1 }); S.say(cut.still + 4.6, D - 2, '李白：行。', 'Li Bai: All right.', { ink: 1 }); }
-  const DK = { bg: 'cg/c4_river', H: 1.9, x0: -.12, y0: .04, tint: '#c98f78', sat: .8 }, tn = '#f0d6c4', P = S.short ? await painted(S, [
-    duo({ a: -6.6, b: -3.7, ...DK, z: [1.05, .84], pan: [-.05, 0], who: [{ m: 'libai_mid_sad', x: .3, h: 1.16, y: -.78, tint: tn }] }),
+  const DK = { face: true, bg: 'cg/c4_river', H: 1.9, x0: -.12, y0: .04, tint: '#c98f78', sat: .8 }, tn = '#f0d6c4', P = S.short ? await painted(S, [
+    duo({ a: -6.6, b: -3.7, ...DK, z: [1.05, .84], pan: [-.05, 0], who: [{ m: 'libai_mid_sad', x: .44, h: 1.16, y: -.78, tint: tn }] }),
     duo({ a: -3.7, b: 0, ...DK, z: [1, .9], who: [{ m: pme + '_tang_' + (F.c4_remember === 'me' ? 'normal' : 'smile'), x: -.42, tint: tn }, { m: 'libai_mid_' + (ANS?.[4] || 'normal'), x: .4, tint: tn }] }),
   ], { mix: true }) : null;
   return { dispose: () => { fx.dispose(); P?.dispose(); }, update(t) {

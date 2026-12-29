@@ -98,8 +98,8 @@ export default { id: 'c7_wenyue', async create(S) {
   // 短版的片头：题注里那句话，是在哪儿托的，又是在哪儿应的。梦醒那一路，读诗的人不记得，就不替他想起来
   const ST = S.F, pme = `player_${S.body === 'f' ? 'f' : 'm'}`; const N7 = S.short && !ST.c8_dream; if (S.short) { if (N7) { S.say(-11.2, -9, '我：你替我问问月亮吧。', 'Me: Ask the moon for me.'); S.say(-8.8, -7.4, '李白：行。', 'Li Bai: All right.'); S.say(-6.9, -4.6, '李白：你托我的事，我办了。', 'Li Bai: What you asked of me, I did.'); S.say(-4.4, -2.7, '李白：忘啦？……忘了就算了。', 'Li Bai: Forgotten? ...Never mind, then.'); if (ST.last_night) S.say(-2.5, -.2, ST.last_night === 'moon' ? '他靠在我肩上，走完了雪路。' : '李白：你先睡。我替你看着它。', ST.last_night === 'moon' ? 'He leaned on my shoulder all the way down the snow road.' : 'Li Bai: You sleep. I will watch it for you.'); } else S.say(-6.6, -3.4, '贾淳。是谁呢。', 'Jia Chun. Who was that?'); }
   const nt = '#aeb9d6', P = S.short ? await painted(S, [
-    duo({ a: -11.6, b: -7.2, bg: 'cg/c4_river', H: 1.9, x0: -.1, y0: .04, tint: '#7f86b4', sat: .55, ex: .82, z: [1.04, .9], who: N7 ? [{ m: pme + '_tang_smile', x: -.42, tint: nt }, { m: 'libai_mid_drunk', x: .4, tint: nt }] : [{ m: 'libai_mid_normal', x: .36, tint: nt }] }),
-    duo({ a: -7.2, b: -2.6, bg: 'baidi/night', H: 1.5, z: [1.02, .9], who: N7 ? [{ m: pme + '_tang_normal', x: -.44, tint: nt }, { m: 'libai_old_smile', x: .38, tint: nt }] : [{ m: 'libai_old_smile', x: .36, tint: nt }] }),
+    duo({ face: true, a: -11.6, b: -7.2, bg: 'cg/c4_river', H: 1.9, x0: -.1, y0: .04, tint: '#7f86b4', sat: .55, ex: .82, z: [1.04, .9], who: N7 ? [{ m: pme + '_tang_smile', x: -.42, tint: nt }, { m: 'libai_mid_smile', x: .4, tint: nt }] : [{ m: 'libai_mid_normal', x: .44, tint: nt }] }),
+    duo({ face: true, a: -7.2, b: -2.6, bg: 'baidi/night', H: 1.5, z: [1.02, .9], who: N7 ? [{ m: pme + '_tang_normal', x: -.44, tint: nt }, { m: 'libai_old_smile', x: .42, tint: nt }] : [{ m: 'libai_old_smile', x: .44, tint: nt }] }),
     { a: -2.6, b: 0, art: 'baidi/night', from: [.5, .5, 1.25], to: [.5, .62, 1.6], par: .03, flow: 1, inn: .5, v: { from: [.5, .5, 1], to: [.5, .6, 1.2] } },
   ], { mix: true }) : null;
   return { dispose: () => P?.dispose(), update(t) {
