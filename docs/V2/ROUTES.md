@@ -1,6 +1,6 @@
 # 藏着的路：走不走得到
 
-自动生成：`npm run test:routes -- --write`（ab938f1）。别手改；想说的话写进 `HIDDEN.md`。
+自动生成：`npm run test:routes -- --write`（2a1c159）。别手改；想说的话写进 `HIDDEN.md`。
 
 - **对账**：不开浏览器，用游戏自己的剧本执行器和条件，照一张明写的清单（`tools/test/routes/walks.json`：去哪个热点、揭到哪一年、答哪句话）从序章一步一步走过来，前一章的存档接后一章。不掷骰子。清单和剧本对不上就算没过。
 - **真走**：同一张清单，在浏览器里真按键（方向键走、拖鼠标转头、E、F、Q、数字键、空格），不瞬移、不改旗标；章与章之间接的是上一段真走出来的存档。画面不渲染、诗影跳过。**没走过就写没走过**；走过以后剧本又改了，也注明。
@@ -14,25 +14,25 @@
 - 其余写进卷末的路：106 条，对账过 106，真走过 90，走过一部分 0，没走过 12，没走通 4，还没有走法 0
 - 主线里听得见的外传引子：8 条，对账过 8，真走过 0，走过一部分 0，没走过 8，没走通 0，还没有走法 0
 - 走近了能上手的：28 条，对账过 28，真走过 12，走过一部分 0，没走过 16，没走通 0，还没有走法 0
-- 走法 208 段，真走通 165 段，其中 165 段走过以后走法或剧本又改了
+- 走法 208 段，真走通 167 段，其中 166 段走过以后走法或剧本又改了
 
 ## 整本书（头四条、它们的重走，和带着外传的）
 
 | 走法 | 章 | 意象 | 情分（李 杜 王 小满） | 对账 | 真走 | 小说与影片（清单） | 小说与影片（真走出来的存档） |
 |---|---|---|---|---|---|---|---|
-| guren.ch8 | 11 | 67 | 98 55 45 51 | 过 → 故人 | 走了 9/11 段（9 段之后改过） | 对得上（180 段，71 句旁白） | 没对过 |
+| guren.ch8 | 11 | 67 | 98 55 45 51 | 过 → 故人 | 过（10 段之后改过） | 对得上（180 段，71 句旁白） | 没对过 |
 | liubai.ch8 | 11 | 58 | 100 48 37 28 | 过 → 留白 | 过（11 段之后改过） | 对得上（146 段，68 句旁白） | 没对过 |
 | gongyue.ch8 | 11 | 72 | 97 48 48 40 | 过 → 共看明月 | 过（11 段之后改过） | 对得上（152 段，72 句旁白） | 没对过 |
 | mengxing.ch8 | 11 | 56 | 67 32 14 28 | 过 → 梦醒 | 过（11 段之后改过） | 对得上（126 段，68 句旁白） | 没对过 |
-| guren2.ch8 | 22 | 62 | 85 55 20 33 | 过 → 故人 | 走了 20/22 段（20 段之后改过） | 对得上（131 段，69 句旁白） | 对得上（123 段，70 句，36eafd8；路上有 3 处跟清单不一样） |
+| guren2.ch8 | 22 | 62 | 85 55 20 33 | 过 → 故人 | 过（21 段之后改过） | 对得上（131 段，69 句旁白） | 对得上（123 段，70 句，36eafd8；路上有 3 处跟清单不一样） |
 | liubai2.ch8 | 22 | 58 | 83 49 14 28 | 过 → 留白 | 过（22 段之后改过） | 对得上（133 段，66 句旁白） | 没对过 |
 | gongyue2.ch8 | 22 | 69 | 96 42 50 39 | 过 → 共看明月 | 过（22 段之后改过） | 对得上（146 段，73 句旁白） | 没对过 |
 | mengxing2.ch8 | 22 | 56 | 68 32 14 28 | 过 → 梦醒 | 过（22 段之后改过） | 对得上（127 段，66 句旁白） | 对得上（121 段，65 句，705f914；路上有 3 处跟清单不一样） |
-| 岔2.ch8 | 11 | 66 | 93 55 45 51 | 过 → 故人 | 走了 9/11 段（9 段之后改过） | 对得上（175 段，72 句旁白） | 没对过 |
+| 岔2.ch8 | 11 | 66 | 93 55 45 51 | 过 → 故人 | 过（10 段之后改过） | 对得上（175 段，72 句旁白） | 没对过 |
 | 岔15.ch8 | 11 | 64 | 87 43 41 41 | 过 → 故人 | 过（11 段之后改过） | 对得上（151 段，70 句旁白） | 没对过 |
-| 岔24.ch8 | 11 | 66 | 90 55 45 51 | 过 → 故人 | 走了 7/11 段（7 段之后改过） | 对得上（174 段，70 句旁白） | 没对过 |
-| 访.ch8 | 19 | 86 | 98 55 45 51 | 过 → 故人 | 走了 8/19 段（8 段之后改过） | 对得上（241 段，71 句旁白） | 没对过 |
-| 访2.ch8 | 27 | 89 | 98 55 45 51 | 过 → 故人 | 走了 8/27 段（8 段之后改过） | 对得上（234 段，71 句旁白） | 没对过 |
+| 岔24.ch8 | 11 | 66 | 90 55 45 51 | 过 → 故人 | 走了 9/11 段（8 段之后改过） | 对得上（174 段，70 句旁白） | 没对过 |
+| 访.ch8 | 19 | 86 | 98 55 45 51 | 过 → 故人 | 走了 10/19 段（9 段之后改过） | 对得上（241 段，71 句旁白） | 没对过 |
+| 访2.ch8 | 27 | 89 | 98 55 45 51 | 过 → 故人 | 走了 10/27 段（9 段之后改过） | 对得上（234 段，71 句旁白） | 没对过 |
 
 ## 外传
 
@@ -134,12 +134,12 @@
 
 | 条目 | 是什么 | 要什么 | 走法 | 对账 | 真走 | 头一回走通 |
 |---|---|---|---|---|---|---|
-| `c6_song` | 在茶棚坐了一个时辰，什么也没听见。 | 去“茶棚娘子”（725）；时辰>0 且 没有 c6_song；答“坐下来，不说话。（一个时辰）” | guren.ch6 | 过 | 过（705f914，之后内容改过） | 787a67a |
+| `c6_song` | 在茶棚坐了一个时辰，什么也没听见。 | 去“茶棚娘子”（725）；时辰>0 且 没有 c6_song；答“坐下来，不说话。（一个时辰）” | guren.ch6 | 过 | 过（7963ba5，之后内容改过） | 787a67a |
 | `c6_third` | 城头底下还有第三层。看了一眼，盖上了。 | 去“空城”（725）；c6_gate2 且 没有 c6_third；答“揭。” | gongyue.ch6 | 过 | 过（a6587cc，之后内容改过） | 787a67a |
 | `c6_early` | 早到了几个时辰，听见他在练怎么介绍自己。 | 去“光石头”（725）；重走 且 上一遍知道 c6_fog 且 时辰>0；答“坐下来。我知道雾里会来一条船。” | guren2.ch6 | 过 | 过（a6587cc，之后内容改过） | 787a67a |
 | `c6_god` | 有人把你当成了河神，供了三十四年的饭。 | 去“船工”（725）；没有 (c6_y_helped) 且 没有 (c6_god)；重走 且 上一遍知道 c6_swim；答““你不会水。”” | 岔13.ch6 | 过 | 过（e6cfc2b，之后内容改过） | 787a67a |
 | `c6_leaf` | 早上放的竹叶船，夜里在下游捡着了。它走了三十四年。 | 去“水边有个东西”；t_c6_leaf 且 c6_night 且 没有 c6_parting | 岔22.ch6 | 过 | 过（8e19a56，之后内容改过） | 1d77658 |
-| `c6_shui` | 夜里舀了一碗江水给他。他尝出来是哪儿的。 | 去“水边”（759）；c6_night 且 没有 c6_shui 且 没有 c6_log3 且 没有 c6_poem_done 且 没有 c6_parting；答“舀一碗水，给他端过去。” | guren.ch6 | 过 | 过（705f914，之后内容改过） | 787a67a |
+| `c6_shui` | 夜里舀了一碗江水给他。他尝出来是哪儿的。 | 去“水边”（759）；c6_night 且 没有 c6_shui 且 没有 c6_log3 且 没有 c6_poem_done 且 没有 c6_parting；答“舀一碗水，给他端过去。” | guren.ch6 | 过 | 过（7963ba5，之后内容改过） | 787a67a |
 | `c0_more` | 还想往下揭。有人在那一面按着。 | 去“手卷”（2026）；没有 c0_signed；c0_phone 或 c0_book；重走；答“顺着这行字，再往下揭。” | guren2.ch0 | 过 | 过（a6587cc，之后内容改过） | 787a67a |
 | `c8_hu` | 一只碎酒壶，缺一片。二十个字，说的好像是我们。 | 去“碎酒壶”（2026）；c0_hu 且 c8_peel 且 没有 c8_hu 且 没有 c8_book | guren.ch8 | 过 | 过（705f914，之后内容改过） | 787a67a |
 | `c1_sit` | 陪他坐了一个时辰，听见瀑布的另一首。 | 去“潭边平石”（725）；c1_free 且 没有 c1_dusk；没有 (c1_sit) 且 没有 (时辰<1)；答“坐一会儿”；答“什么也不说”；答“还是不说” | guren2.ch1 | 过 | 过（36eafd8，之后内容改过） | 787a67a |
@@ -163,15 +163,15 @@
 | `tm_old` | 神仙堆里站着个白头发的，叫我别出声。 | 去“李白”（1）；m_sun；没有 (tm_woke) 且 没有 (没有 m_moon) 且 没有 (没有 m_flew) 且 没有 (没有 m_stair) 且 没有 (没有 m_sun) 且 没有 (没有 m_beast) 且 没有 (没有 m_gate)；重走；答“往人堆后头看。” | guren2.ch4b | 过 | 过（36eafd8，之后内容改过） | 787a67a |
 | `tm_erzhi` | 纸角上多了几行小字，是三年后从金陵寄来的。 | 去“李白”（746）；tm_done；tm_promise=='tree' 或 tm_sew | guren.ch4b | 过 | 过（a6587cc，之后内容改过） | 787a67a |
 | `tm_shaqiu` | 枕头底下有一张寄不出去的纸。 | 去“李白”（746）；没有 tm_sleep；tm_stovedone 且 没有 sq_seen；答“抽出来看看。” | 岔37.ch4b | 过 | 过（2b97403，之后内容改过） | 787a67a |
-| `c5_yueye` | 听他念了一首写给妻子的诗。 | 去“杜甫”（757）；c5_night 且 没有 c5_dawn；c5_read；时辰>0 且 没有 c5_yueye；答“坐下，陪他一会儿。（一个时辰）”；答“（不说话）” | guren.ch5 | 过 | 过（a56aae7） | 787a67a |
-| `c5_aijiang` | 宫墙根底下有一行小字。他来过，没敢哭出声。 | 去“石桌”（757）；c5_read 且 没有 c5_night；时辰<3 且 没有 c5_aijiang | guren.ch5 | 过 | 过（a56aae7） | 787a67a |
-| `c5_lampnight` | 一盏灯，一间深三尺的屋子，熬过了一夜。 | 去“小满”（757）；c5_met_xiaoman；c5_cold；item.charcoal；答“把那半篓炭倒进盆里。”；没有 (c5_fire=='charcoal') 且 没有 (c5_fire=='lantern') | guren.ch5 | 过 | 过（a56aae7） | 787a67a |
+| `c5_yueye` | 听他念了一首写给妻子的诗。 | 去“杜甫”（757）；c5_night 且 没有 c5_dawn；c5_read；时辰>0 且 没有 c5_yueye；答“坐下，陪他一会儿。（一个时辰）”；答“（不说话）” | guren.ch5 | 过 | 过（7963ba5，之后内容改过） | 787a67a |
+| `c5_aijiang` | 宫墙根底下有一行小字。他来过，没敢哭出声。 | 去“石桌”（757）；c5_read 且 没有 c5_night；时辰<3 且 没有 c5_aijiang | guren.ch5 | 过 | 过（7963ba5，之后内容改过） | 787a67a |
+| `c5_lampnight` | 一盏灯，一间深三尺的屋子，熬过了一夜。 | 去“小满”（757）；c5_met_xiaoman；c5_cold；item.charcoal；答“把那半篓炭倒进盆里。”；没有 (c5_fire=='charcoal') 且 没有 (c5_fire=='lantern') | guren.ch5 | 过 | 过（7963ba5，之后内容改过） | 787a67a |
 | `c5_early` | 这一回，天还没冷，你先把那孩子的脚搓热了。 | 去“小满”（757）；c5_met_xiaoman；没有 (c5_dufu_gone) 且 没有 (c5_song) 且 没有 (c5_dawn) 且 没有 (c5_cold) 且 没有 (没有 c5_read)；重走 且 上一遍知道 c5_cold 且 没有 c5_early | guren2.ch5 | 过 | 过（36eafd8，之后内容改过） | 787a67a |
-| `c5_liu` | 带了一枝柳条下地窖。有个孩子问，叶子是谁剪的。 | 去“石头”（757）；c5_met_xiaoman 且 没有 c5_dufu_gone；c5_willow 且 没有 c5_liu | guren.ch5 | 过 | 过（a56aae7） | 787a67a |
+| `c5_liu` | 带了一枝柳条下地窖。有个孩子问，叶子是谁剪的。 | 去“石头”（757）；c5_met_xiaoman 且 没有 c5_dufu_gone；c5_willow 且 没有 c5_liu | guren.ch5 | 过 | 过（7963ba5，之后内容改过） | 787a67a |
 | `c5_kou` | 几百句口信，都是同两个字。有一条，涂掉了两个字。 | 去“杜甫”（757）；c5_night 且 没有 c5_dawn；c5_read；c5_ben 且 没有 c5_kou；答“信袋夹层里，有个小本子。” | gongyue.ch5 | 过 | 过（705f914，之后内容改过） | 787a67a |
-| `c5_sq` | 一封走了十一年的信，到了。 | 去“杜甫”（757）；c5_night 且 没有 c5_dawn；c5_read；sq_letter=='carry' 且 没有 c5_sq；答“有封信是给你的。十一年前的。” | 岔38.ch5 | 过 | 过（705f914） | 787a67a |
+| `c5_sq` | 一封走了十一年的信，到了。 | 去“杜甫”（757）；c5_night 且 没有 c5_dawn；c5_read；sq_letter=='carry' 且 没有 c5_sq；答“有封信是给你的。十一年前的。” | 岔38.ch5 | 过 | 过（705f914，之后内容改过） | 787a67a |
 | `w8_bet` | 二十年前赌的一顿饭，赢了。 | 去“杜甫”（759）；没有 (没有 w8_in) 且 没有 (w8_morn) 且 没有 (没有 w8_cut) 且 没有 (时辰<=0)；w8_word=='told' | guren2.ch6b | 过 | 过（36eafd8，之后内容改过） | 787a67a |
-| `w8_mark` | 门框上有你的一道。上个月，有人刚长过它。 | 去“大郎”（759）；w8_in 且 没有 w8_autumn；没有 (没有 w8_hall) 且 没有 (w8_morn) 且 没有 (w8_post 或 没有 w8_night 或 时辰<=0)；leave_mark | guren.ch6b | 过 | 过（705f914，之后内容改过） | 787a67a |
+| `w8_mark` | 门框上有你的一道。上个月，有人刚长过它。 | 去“大郎”（759）；w8_in 且 没有 w8_autumn；没有 (没有 w8_hall) 且 没有 (w8_morn) 且 没有 (w8_post 或 没有 w8_night 或 时辰<=0)；leave_mark | guren.ch6b | 过 | 过（7963ba5） | 787a67a |
 | `w8_liasked` | 你在别人的梦里，问了李白一句话。 | 去“李白”（759）；w8_dream；重走；答“你说句准话。你好不好？” | guren2.ch6b | 过 | 过（a6587cc，之后内容改过） | 787a67a |
 | `w8_di` | 三封信都封好了，没有写地方。 |  | guren.ch6b | 过 | 过（a6587cc，之后内容改过） | 787a67a |
 | `c8_rec` | 最后一点电，录下四秒。没有诗。 | 去“手机”（2026）；c8_scroll 且 没有 c8_phone 且 没有 c8_book；c7_pct=='rec' | guren.ch8 | 过 | 过（705f914，之后内容改过） | 787a67a |
@@ -250,30 +250,30 @@
 | `ch4/flag.verse_ch2_mis` | 杜甫：太白兄路上老念一句，“{f:verse_ch2_mis}”。他 | verse_ch2_mis（ch2 写下） ／ 去“李白”（745）；c4_song 且 没有 c4_parted；c4_lamb 且 c4_wine；时辰>0；答““开席！””；verse_ch2_mis | guren.ch4 | 过 | 过（f4576d2，之后内容改过） | 1d77658 |
 | `ch4/flag.verse_ch2_off` | 杜甫：贾兄方才皱了一下眉。是哪个字？ | verse_ch2_off（ch2 写下） ／ 去“李白”（745）；c4_song 且 没有 c4_parted；c4_lamb 且 c4_wine；时辰>0；答““开席！””；verse_ch2_off | 岔20.ch4 | 过 | 过（f4576d2，之后内容改过） | 1d77658 |
 | `ch4b/flag.xiaoman_word` | 还有一个小的，提着一盏灯，灯上写着“{word}”。 | xiaoman_word（ch2 写下） ／ 去“李白”（1）；m_sun；没有 (tm_woke) 且 没有 (没有 m_moon) 且 没有 (没有 m_flew) 且 没有 (没有 m_stair) 且 没有 (没有 m_sun) 且 没有 (没有 m_beast) 且 没有 (没有 m_gate)；xiaoman_word | guren.ch4b | 过 | 过（f4576d2，之后内容改过） | 787a67a |
-| `ch5/flag.buried_lamp` | → ch5_dig | buried_lamp（ch2 写下） ／ 去“刻字的竹圈”（757）；没有 c5_song；buried_lamp 且 没有 c5_dug | guren.ch5 | 过 | 过（a56aae7） | 787a67a |
-| `ch5/flag.c2_warn_xm` | 小满：你叫我走。我走了。 | c2_warn_xm（ch2 写下） ／ 去“石板”（743）；没有 c5_met_xiaoman；c2_warn_xm | guren.ch5 | 过 | 过 2/3 处（a56aae7） | 787a67a |
+| `ch5/flag.buried_lamp` | → ch5_dig | buried_lamp（ch2 写下） ／ 去“刻字的竹圈”（757）；没有 c5_song；buried_lamp 且 没有 c5_dug | guren.ch5 | 过 | 过（7963ba5，之后内容改过） | 787a67a |
+| `ch5/flag.c2_warn_xm` | 小满：你叫我走。我走了。 | c2_warn_xm（ch2 写下） ／ 去“石板”（743）；没有 c5_met_xiaoman；c2_warn_xm | guren.ch5 | 过 | 过 2/3 处（7963ba5，之后内容改过） | 787a67a |
 | `ch5/flag.c2_promise=yes` | 小满：你说明年来。 | c2_promise=='yes'（ch2 写下） ／ 去“石板”（743）；没有 c5_met_xiaoman；c2_promise=='yes' | liubai.ch5 | 过 | 过（705f914，之后内容改过） | 787a67a |
 | `ch5/flag.c2_promise=write` | 她摊开手心给我看。什么也没有。 | c2_promise=='write'（ch2 写下） ／ 去“石板”（743）；没有 c5_met_xiaoman；c2_promise=='write' | gongyue.ch5 | 过 | 过（f4576d2） | 787a67a |
-| `ch5/flag.cellar=deep` | 里头那间比我挖的又大了一圈。墙上有新铲子印，一层叠一层。 | cellar=='deep'（ch2 写下） ／ 去“石板”（743）；没有 c5_met_xiaoman；cellar=='deep' | guren.ch5 | 过 | 过（a56aae7） | 787a67a |
-| `ch5/flag.my_verse` | 小满：这句也是墙上的，“{verse}”。落款就两个字，“小友”。 | my_verse（ch2 写下） ／ 去“石板”（743）；没有 c5_met_xiaoman；my_verse 且 c2_duel | guren.ch5 | 过 | 过（a56aae7） | 787a67a |
-| `ch5/flag.c2_duel` | 小满：这句也是墙上的，“{verse}”。落款就两个字，“小友”。 | c2_duel（ch2 写下） ／ 去“石板”（743）；没有 c5_met_xiaoman；my_verse 且 c2_duel ／ 去“石头”（757）；c5_met_xiaoman 且 没有 c5_dufu_gone；c5_willow 且 没有 c5_liu；c2_duel | guren.ch5 | 过 | 过（a56aae7） | 787a67a |
+| `ch5/flag.cellar=deep` | 里头那间比我挖的又大了一圈。墙上有新铲子印，一层叠一层。 | cellar=='deep'（ch2 写下） ／ 去“石板”（743）；没有 c5_met_xiaoman；cellar=='deep' | guren.ch5 | 过 | 过（7963ba5，之后内容改过） | 787a67a |
+| `ch5/flag.my_verse` | 小满：这句也是墙上的，“{verse}”。落款就两个字，“小友”。 | my_verse（ch2 写下） ／ 去“石板”（743）；没有 c5_met_xiaoman；my_verse 且 c2_duel | guren.ch5 | 过 | 过（7963ba5，之后内容改过） | 787a67a |
+| `ch5/flag.c2_duel` | 小满：这句也是墙上的，“{verse}”。落款就两个字，“小友”。 | c2_duel（ch2 写下） ／ 去“石板”（743）；没有 c5_met_xiaoman；my_verse 且 c2_duel ／ 去“石头”（757）；c5_met_xiaoman 且 没有 c5_dufu_gone；c5_willow 且 没有 c5_liu；c2_duel | guren.ch5 | 过 | 过（7963ba5，之后内容改过） | 787a67a |
 | `ch5/flag.dufu_early=cake` | 杜甫：你看这面墙。那年上元，你在这底下分我半张胡饼。 | dufu_early=='cake'（ch2 写下） ／ 去“杜甫”（757）；c5_night 且 没有 c5_dawn；没有 (c5_song) 且 没有 (c5_dawn) 且 没有 (c5_cold) 且 没有 (c5_read) 且 没有 (c5_met_dufu)；dufu_early=='cake' | guren2.ch5 | 过 | 过（3cf419e，之后内容改过） | 787a67a |
 | `ch5/flag.dufu_early=poem` | 杜甫：你看这面墙。那年上元，你在这底下念我的诗。 | dufu_early=='poem'（ch2 写下） ／ 去“杜甫”（757）；c5_night 且 没有 c5_dawn；没有 (c5_song) 且 没有 (c5_dawn) 且 没有 (c5_cold) 且 没有 (c5_read) 且 没有 (c5_met_dufu)；dufu_early=='poem' | liubai2.ch5 | 过 | 过（f4576d2） | 787a67a |
 | `ch5/flag.dufu_early=shy` | 杜甫：你看这面墙。那年上元，有个人隔着灯看了我半天。 | dufu_early=='shy'（ch2 写下） ／ 去“杜甫”（757）；c5_night 且 没有 c5_dawn；没有 (c5_song) 且 没有 (c5_dawn) 且 没有 (c5_cold) 且 没有 (c5_read) 且 没有 (c5_met_dufu)；dufu_early=='shy' | guren.ch5 | 过 | 过（705f914，之后内容改过） | 787a67a |
 | `ch5/flag.c4_told_du` | 杜甫：石门那句话，我没有告诉他。十二年了，就咱们俩知道。 | c4_told_du（ch4 写下） ／ 去“杜甫”（757）；c5_night 且 没有 c5_dawn；没有 (c5_song) 且 没有 (c5_dawn) 且 没有 (c5_cold) 且 没有 (c5_read) 且 没有 (c5_met_dufu)；c4_told_du | guren2.ch5 | 过 | 过（705f914，之后内容改过） | 787a67a |
-| `ch5/flag.parting=told` | 杜甫：石门那天，他把我的包袱重新捆了一遍。捆了那么久。 | parting=='told'（ch4 写下） ／ 去“杜甫”（757）；c5_night 且 没有 c5_dawn；没有 (c5_song) 且 没有 (c5_dawn) 且 没有 (c5_cold) 且 没有 (c5_read) 且 没有 (c5_met_dufu)；parting=='told' | guren.ch5 | 过 | 过（a56aae7） | 787a67a |
+| `ch5/flag.parting=told` | 杜甫：石门那天，他把我的包袱重新捆了一遍。捆了那么久。 | parting=='told'（ch4 写下） ／ 去“杜甫”（757）；c5_night 且 没有 c5_dawn；没有 (c5_song) 且 没有 (c5_dawn) 且 没有 (c5_cold) 且 没有 (c5_read) 且 没有 (c5_met_dufu)；parting=='told' | guren.ch5 | 过 | 过（7963ba5，之后内容改过） | 787a67a |
 | `ch5/flag.parting=kept` | 杜甫：石门那天，你有句话没说。你脸上写着呢。 | parting=='kept'（ch4 写下） ／ 去“杜甫”（757）；c5_night 且 没有 c5_dawn；没有 (c5_song) 且 没有 (c5_dawn) 且 没有 (c5_cold) 且 没有 (c5_read) 且 没有 (c5_met_dufu)；parting=='kept' | gongyue.ch5 | 过 | 过（cb1f118，之后内容改过） | 787a67a |
 | `ch5/flag.verse_ch4_best` | 杜甫：那本账，逃难丢了大半。夹着你那首的一页，还在。 | verse_ch4_best（ch4 写下） ／ 去“杜甫”（757）；c5_night 且 没有 c5_dawn；没有 (c5_song) 且 没有 (c5_dawn) 且 没有 (c5_cold) 且 没有 (c5_read) 且 没有 (c5_met_dufu)；verse_ch4_best | liubai.ch5 | 过 | 过（f4576d2） | 1d77658 |
 | `ch5/flag.verse_dui_ch4_l` | 杜甫：那本账，逃难丢了大半。剩下的里头，有你对的半副。 | verse_dui_ch4_l（ch4 写下） ／ 去“杜甫”（757）；c5_night 且 没有 c5_dawn；没有 (c5_song) 且 没有 (c5_dawn) 且 没有 (c5_cold) 且 没有 (c5_read) 且 没有 (c5_met_dufu)；verse_dui_ch4_l | 岔7.ch5 | 过 | 过（36eafd8，之后内容改过） | 1d77658 |
 | `ch5/flag.c2_warn` | 你叫我往西，我记着呢？ | c2_warn（ch2 写下） ／ 去“胡姬”（743）；c2_warn ／ 去“酒肆瓦堆”（757）；c5_read 且 没有 c5_night；c5_stash 或 c2_warn | gongyue.ch5 | 过 | 过（705f914，之后内容改过） | 787a67a |
-| `ch5/flag.c2_hung` | 左边第三个，戳了洞的那盏，还亮着。 | c2_hung（ch2 写下） ／ 去“灯楼”（743）；c2_hung ／ 去“小满”（757）；c5_met_xiaoman；没有 (c5_dufu_gone) 且 没有 (c5_song) 且 没有 (c5_dawn) 且 没有 (c5_cold) 且 没有 (没有 c5_read)；没有 lantern_wood 且 时辰>0；答“灯楼上的木头，拆几根能烧一夜。”；c2_hung | guren.ch5 | 过 | 过（a56aae7） | 787a67a |
-| `ch5/flag.c3_deer=kept` | 裴迪：等他出来，我要告诉他，那天真的是鹿。 | c3_deer=='kept'（ch3 写下） ／ 去“裴迪”（757）；c5_read 且 没有 c5_night；c3_deer=='kept' | guren.ch5 | 过 | 过（a56aae7） | 787a67a |
+| `ch5/flag.c2_hung` | 左边第三个，戳了洞的那盏，还亮着。 | c2_hung（ch2 写下） ／ 去“灯楼”（743）；c2_hung ／ 去“小满”（757）；c5_met_xiaoman；没有 (c5_dufu_gone) 且 没有 (c5_song) 且 没有 (c5_dawn) 且 没有 (c5_cold) 且 没有 (没有 c5_read)；没有 lantern_wood 且 时辰>0；答“灯楼上的木头，拆几根能烧一夜。”；c2_hung | guren.ch5 | 过 | 过（7963ba5，之后内容改过） | 787a67a |
+| `ch5/flag.c3_deer=kept` | 裴迪：等他出来，我要告诉他，那天真的是鹿。 | c3_deer=='kept'（ch3 写下） ／ 去“裴迪”（757）；c5_read 且 没有 c5_night；c3_deer=='kept' | guren.ch5 | 过 | 过（7963ba5，之后内容改过） | 787a67a |
 | `ch5/flag.ww_friend=friend` | 裴迪：他说，贾君若在长安，会替你记。我说你怎么知道他在？ | ww_friend=='friend'（ch3 写下） ／ 去“裴迪”（757）；c5_read 且 没有 c5_night；没有 (ningbi)；时辰>0；答“二十八个字？拿纸来，我写。（一个时”；ww_friend=='friend' | guren.ch5 | 过 | 过（705f914，之后内容改过） | 787a67a |
 | `ch5/flag.ww_friend=guest` | 裴迪：他还说起你。说你在山里坐不住，老想帮忙。 | ww_friend=='guest'（ch3 写下） ／ 去“裴迪”（757）；c5_read 且 没有 c5_night；没有 (ningbi)；时辰>0；答“二十八个字？拿纸来，我写。（一个时”；ww_friend=='guest' | 岔14.ch5 | 过 | 过（36eafd8，之后内容改过） | 787a67a |
 | `ch5/flag.verse_ch3_best` | 裴迪：他嗓子哑着，拿手指头在地上写过一句。“{f:verse_ch3 | verse_ch3_best（ch3 写下） ／ 去“裴迪”（757）；c5_read 且 没有 c5_night；没有 (ningbi)；时辰>0；答“二十八个字？拿纸来，我写。（一个时”；verse_ch3_best | gongyue.ch5 | 过 | 过（705f914，之后内容改过） | 1d77658 |
-| `ch5/flag.sq_letter=carry` | 有封信是给你的。十一年前的。 | sq_letter=='carry'（ch4b 写下） ／ 去“杜甫”（757）；c5_night 且 没有 c5_dawn；c5_read；sq_letter=='carry' 且 没有 c5_sq | 岔38.ch5 | 过 | 过（705f914） | 787a67a |
+| `ch5/flag.sq_letter=carry` | 有封信是给你的。十一年前的。 | sq_letter=='carry'（ch4b 写下） ／ 去“杜甫”（757）；c5_night 且 没有 c5_dawn；c5_read；sq_letter=='carry' 且 没有 c5_sq | 岔38.ch5 | 过 | 过（705f914，之后内容改过） | 787a67a |
 | `ch5/flag.c4_hairpin` | 有一年他说，姑母嫌这孩子头发太多，费簪子。 | c4_hairpin（ch4 写下） ／ 去“杜甫”（757）；c5_night 且 没有 c5_dawn；c5_dawn；c4_hairpin | liubai.ch5 | 过 | 过（f4576d2） | 787a67a |
-| `ch5/flag.c4_look` | ？他后来看了。等你走远以后。 | c4_look（ch4 写下） ／ 去“杜甫”（757）；c5_night 且 没有 c5_dawn；c5_song；c4_look | guren.ch5 | 过 | 过（a56aae7） | 787a67a |
+| `ch5/flag.c4_look` | ？他后来看了。等你走远以后。 | c4_look（ch4 写下） ／ 去“杜甫”（757）；c5_night 且 没有 c5_dawn；c5_song；c4_look | guren.ch5 | 过 | 过（7963ba5，之后内容改过） | 787a67a |
 | `ch6/flag.tm_done` | 乾元二年，春。离长安那个地窖，两年。离沙丘那个院子，十三年。 | tm_done（ch4b 写下） ／ 章里必经；tm_done | guren.ch6 | 过 | 过（f4576d2，之后内容改过） | 787a67a |
 | `ch6/flag.c4_hair=pulled` | 李白：看什么？那年叫你拔了一根。它回去叫人了。 | c4_hair=='pulled'（ch4 写下） ／ 去“李白”（759）；没有 c6_met；c4_hair=='pulled' | guren.ch6 | 过 | 过（a6587cc，之后内容改过） | 787a67a |
 | `ch6/flag.c4_hair=kept` | 李白：看什么？那年你说，就一根，留着吧。你看，它成家了。 | c4_hair=='kept'（ch4 写下） ／ 去“李白”（759）；没有 c6_met；c4_hair=='kept' | gongyue.ch6 | 过 | 过（f4576d2，之后内容改过） | 787a67a |
@@ -295,7 +295,7 @@
 | `ch6b/flag.c4_told_du` | 杜甫：石门那天，你跟我说破了一句。今天我再问你一句。 | c4_told_du（ch4 写下） ／ 去“李白”（759）；w8_dream；c4_told_du | guren2.ch6b | 过 | 过（c723e08，之后内容改过） | 787a67a |
 | `ch6b/flag.parting=told` | 杜甫：石门那天，你跟他说了什么，我是自己猜着的。 | parting=='told'（ch4 写下） ／ 去“李白”（759）；w8_dream；parting=='told' | guren.ch6b | 过 | 过（f4576d2，之后内容改过） | 787a67a |
 | `ch6b/flag.parting=kept` | 杜甫：石门那天，你一直在看自己的手。你那时候就有话。 | parting=='kept'（ch4 写下） ／ 去“李白”（759）；w8_dream；parting=='kept' ／ 去“李白”（759）；w8_dream；答“没有。”；parting=='kept' | gongyue.ch6b | 过 | 过（a6587cc，之后内容改过） | 787a67a |
-| `ch6b/flag.c6_t_dufu` | 我：你那句话，我也带到了。说他背挺得直，一看就是忍着。 | c6_t_dufu（ch6 写下） ／ 去“李白”（759）；w8_dream；答“有。他三月里就遇赦了。”；c6_t_dufu | guren.ch6b | 过 | 过（705f914，之后内容改过） | 787a67a |
+| `ch6b/flag.c6_t_dufu` | 我：你那句话，我也带到了。说他背挺得直，一看就是忍着。 | c6_t_dufu（ch6 写下） ／ 去“李白”（759）；w8_dream；答“有。他三月里就遇赦了。”；c6_t_dufu | guren.ch6b | 过 | 过（7963ba5） | 787a67a |
 | `ch7/flag.c6b_letter=carry` | 袖子里还有一封信。写信的人说，见着他，就给他。 | c6b_letter=='carry'（ch6b 写下） ／ 章里必经；c6b_letter=='carry' ／ 去“李白”（762）；没有 c7_gone；没有 (没有 c7_yb) 且 没有 (没有 c7_libai) 且 没有 (没有 c7_xm) 且 没有 (c7_night) 且 没有 (item.xuejiu 且 时辰>0) 且 没有 (c7_ricewarm 且 没有 c7_rice) 且 没有 (时辰<=0)；没有 c7_reply；答“子美那封信，我们回一个？”；c6b_letter=='car | guren.ch7 | 过 | 过（a6587cc，之后内容改过） | 787a67a |
 | `ch7/flag.leave_ch1=shoe` | 李白：草堂檐底下那只鞋，还挂着没有？ | leave_ch1=='shoe'（ch1 写下） ／ 去“李白”（762）；没有 c7_gone；没有 c7_libai；leave_ch1=='shoe' | liubai.ch7 | 过 | 过（cb1f118，之后内容改过） | 787a67a |
 | `ch7/flag.leave_ch1=pine` | 李白：你种的那棵松，比房子高了。下雪的时候替我挡半边。 | leave_ch1=='pine'（ch1 写下） ／ 去“李白”（762）；没有 c7_gone；没有 c7_libai；leave_ch1=='pine' | mengxing.ch7 | 过 | 过（36eafd8，之后内容改过） | 787a67a |
@@ -392,13 +392,13 @@
 | `tm_shaqiu` | 沙丘城下寄杜甫 | 去“李白”（746）；没有 tm_sleep；tm_stovedone 且 没有 sq_seen；答“抽出来看看。” | 岔37.ch4b | 过 | 过（2b97403，之后内容改过） | 787a67a |
 | `tm_tianmu` | 梦游天姥吟留别 | 去“李白”（746）；tm_done | guren.ch4b | 过 | 过（f4576d2，之后内容改过） | 787a67a |
 | `tm_erzhi` | 寄东鲁二稚子（节） | 去“李白”（746）；tm_done；tm_promise=='tree' 或 tm_sew | guren.ch4b | 过 | 过（a6587cc，之后内容改过） | 787a67a |
-| `c5_yongliu` | 咏柳 | 去“石头”（757）；c5_met_xiaoman 且 没有 c5_dufu_gone；c5_willow 且 没有 c5_liu | guren.ch5 | 过 | 过（a56aae7） | 787a67a |
+| `c5_yongliu` | 咏柳 | 去“石头”（757）；c5_met_xiaoman 且 没有 c5_dufu_gone；c5_willow 且 没有 c5_liu | guren.ch5 | 过 | 过（7963ba5，之后内容改过） | 787a67a |
 | `c5_ningbi` | 凝碧池 | 去“裴迪”（757）；c5_read 且 没有 c5_night；没有 (ningbi)；时辰>0；答“二十八个字？拿纸来，我写。（一个时” | guren.ch5 | 过 | 过（705f914，之后内容改过） | 787a67a |
-| `c5_yueye` | 月夜 | 去“杜甫”（757）；c5_night 且 没有 c5_dawn；c5_read；时辰>0 且 没有 c5_yueye；答“坐下，陪他一会儿。（一个时辰）”；答“（不说话）” | guren.ch5 | 过 | 过（a56aae7） | 787a67a |
+| `c5_yueye` | 月夜 | 去“杜甫”（757）；c5_night 且 没有 c5_dawn；c5_read；时辰>0 且 没有 c5_yueye；答“坐下，陪他一会儿。（一个时辰）”；答“（不说话）” | guren.ch5 | 过 | 过（7963ba5，之后内容改过） | 787a67a |
 | `c5_censhen` | 逢入京使 | 去“杜甫”（757）；c5_night 且 没有 c5_dawn；c5_read；c5_ben 且 没有 c5_kou；答“信袋夹层里，有个小本子。” | gongyue.ch5 | 过 | 过（705f914，之后内容改过） | 787a67a |
-| `c5_chunwang` | 春望 | 去“杜甫”（757）；c5_night 且 没有 c5_dawn；c5_dawn | guren.ch5 | 过 | 过（a56aae7） | 787a67a |
-| `c6_banu` | 巴女词 | 去“茶棚娘子”（725）；时辰>0 且 没有 c6_song；答“坐下来，不说话。（一个时辰）” | guren.ch6 | 过 | 过（705f914，之后内容改过） | 787a67a |
-| `c6_jingmen` | 渡荆门送别 | 去“水边”（759）；c6_night 且 没有 c6_shui 且 没有 c6_log3 且 没有 c6_poem_done 且 没有 c6_parting；答“舀一碗水，给他端过去。” | guren.ch6 | 过 | 过（705f914，之后内容改过） | 787a67a |
+| `c5_chunwang` | 春望 | 去“杜甫”（757）；c5_night 且 没有 c5_dawn；c5_dawn | guren.ch5 | 过 | 过（7963ba5，之后内容改过） | 787a67a |
+| `c6_banu` | 巴女词 | 去“茶棚娘子”（725）；时辰>0 且 没有 c6_song；答“坐下来，不说话。（一个时辰）” | guren.ch6 | 过 | 过（7963ba5，之后内容改过） | 787a67a |
+| `c6_jingmen` | 渡荆门送别 | 去“水边”（759）；c6_night 且 没有 c6_shui 且 没有 c6_log3 且 没有 c6_poem_done 且 没有 c6_parting；答“舀一碗水，给他端过去。” | guren.ch6 | 过 | 过（7963ba5，之后内容改过） | 787a67a |
 | `c6_baidi` | 早发白帝城 | 去“李白”（759）；c6_night；c6_log3 | guren.ch6 | 过 | 过（f4576d2，之后内容改过） | 787a67a |
 | `w8_shihao` | 石壕吏 | 去“檐下有人在写字”（759）；w8_night 且 没有 w8_morn 且 没有 w8_eaves 且 时辰>0 | liubai.ch6b | 过 | 过（1600523，之后内容改过） | 787a67a |
 | `w8_weiba` | 赠卫八处士 | 去“杜甫”（759）；时辰<=0；w8_morn | guren.ch6b | 过 | 过（f4576d2，之后内容改过） | 787a67a |
@@ -432,8 +432,8 @@
 | `c6_wine_tree` | 酒埋在半坡上，等了三十四年。 | 去“空地”（725）；(c6_has_tree 或 c6_has_wine) 且 没有 c6_two 且 时辰>0；c6_has_wine；答“把酒埋在这儿。（一个时辰）” | 岔13.ch6 | 过 | 过（e6cfc2b，之后内容改过） | 787a67a |
 | `c6_wine_beach` | 酒埋在江滩上。江把它领走了，走得很慢。 | 去“新船”（725）；c6_has_wine 且 没有 c6_two 且 时辰>0；答“把酒埋在滩上。（一个时辰）” | gongyue.ch6 | 过 | 过（a6587cc，之后内容改过） | 787a67a |
 | `c6_word` | 在水边的石头上刻了一个字。 | 去“光石头”（725）；c6_has_chisel 且 没有 c6_two 且 时辰>0；答“刻一个字。（一个时辰）” | 岔4.ch6 | 过 | 过（36eafd8，之后内容改过） | 787a67a |
-| `c6_match` | 冲一个撑船的喊了一嗓子：柱子要倒了。 | 去“船工”（725）；没有 (c6_y_helped) 且 没有 (c6_god)；时辰>0；答“帮他把橹绑上。（一个时辰）”；答“喊他：“柱子要倒了！”” | guren.ch6 | 过 | 过（705f914，之后内容改过） | 787a67a |
-| `c6_swim` | 老艄公说了为什么要坐中间。 | 去“老艄公”（759）；c6_swim 且 没有 c6_swim_talk | guren.ch6 | 过 | 过（705f914，之后内容改过） | 787a67a |
+| `c6_match` | 冲一个撑船的喊了一嗓子：柱子要倒了。 | 去“船工”（725）；没有 (c6_y_helped) 且 没有 (c6_god)；时辰>0；答“帮他把橹绑上。（一个时辰）”；答“喊他：“柱子要倒了！”” | guren.ch6 | 过 | 过（7963ba5，之后内容改过） | 787a67a |
+| `c6_swim` | 老艄公说了为什么要坐中间。 | 去“老艄公”（759）；c6_swim 且 没有 c6_swim_talk | guren.ch6 | 过 | 过（7963ba5，之后内容改过） | 787a67a |
 | `c6_dufu` | 子美的话，带到了。 | 去“李白”（759）；c6_night；没有 c6_t_dufu；答“子美托我带句话。（一根柴）” | guren.ch6 | 过 | 过（36eafd8，之后内容改过） | 787a67a |
 | `c6_empty` | 两只手来，两只手走，什么也没留。 | 去“李白”（759）；没有 (没有 c6_met) 且 没有 (没有 c6_fare) 且 没有 (c6_night) 且 没有 (没有 c6_fog)；没有 leave_tree 且 没有 leave_wine 且 没有 leave_word 且 没有 c6_empty | liubai.ch6 | 过 | 过（f4576d2，之后内容改过） | 787a67a |
 | `c0_sign` | 在日志上签了名，跟着一只猫走了。 | 去“手卷”（2026）；没有 c0_signed；c0_phone 或 c0_book | guren.ch0 | 过 | 过（f4576d2，之后内容改过） | 787a67a |
@@ -479,21 +479,21 @@
 | `c4_sword` | 陪李白去拔剑。没有拔出来。 | 去“李白”（745）；c4_song 且 没有 c4_parted；没有 (没有 c4_met_libai) 且 没有 (one_more_day 且 没有 c4_extra_done) 且 没有 (c4_morning) 且 没有 (c4_song) 且 没有 (c4_feast) 且 没有 (c4_lamb 且 c4_wine)；时辰>0 且 c4_h_sword 且 没有 c4_sword；答“陪他去（一个时辰）” | liubai.ch4 | 过 | 过（a6587cc，之后内容改过） | 787a67a |
 | `c4_fix` | 搬了七块石头，把露台垫平了。 | 去“塌角”（745）；c4_met_libai 且 没有 c4_morning；没有 (leave_corner=='fix') 且 没有 (leave_corner=='board') 且 没有 (c4_parted 或 没有 c4_met_libai)；时辰>0；答“搬石头，把它垫起来（一个时辰）” | guren.ch4 | 过 | 过（705f914，之后内容改过） | 787a67a |
 | `c4_board` | 挂了一块牌子。有人改了一个字。 | 去“塌角”（745）；c4_met_libai 且 没有 c4_morning；没有 (leave_corner=='fix') 且 没有 (leave_corner=='board') 且 没有 (c4_parted 或 没有 c4_met_libai)；答“写块牌子，拦一拦” | liubai.ch4 | 过 | 过（a6587cc，之后内容改过） | 787a67a |
-| `tm_he` | 在镜湖上陪一个老头钓过月亮。 | 去“贺知章”（1）；m_flew 且 没有 tm_he_seen；答“坐下陪他钓一会儿。（一个时辰）” | guren.ch4b | 过 | 过（705f914，之后内容改过） | 787a67a |
+| `tm_he` | 在镜湖上陪一个老头钓过月亮。 | 去“贺知章”（1）；m_flew 且 没有 tm_he_seen；答“坐下陪他钓一会儿。（一个时辰）” | guren.ch4b | 过 | 过（7963ba5，之后内容改过） | 787a67a |
 | `tm_bear` | 跟伯禽一起，做了两头熊。 | 去“伯禽”（746）；m_moon；时辰>0；答“陪他一起吼。（一个时辰）” | liubai.ch4b | 过 | 过（a6587cc，之后内容改过） | 787a67a |
 | `tm_sew` | 陪平阳给六只袜子配了对。 | 去“平阳”（746）；时辰>0；答“坐下，陪她把这双缝完。（一个时辰）” | guren.ch4b | 过 | 过（a6587cc，之后内容改过） | 787a67a |
 | `tm_peach` | 看着他把桃树种在楼东头。 | 去“李白”（746）；tm_done | guren.ch4b | 过 | 过（f4576d2，之后内容改过） | 787a67a |
-| `c5_fourteen` | 地窖深了三尺，多躺下一个孩子。 | 去“石板”（743）；没有 c5_met_xiaoman；cellar=='deep' | guren.ch5 | 过 | 过（a56aae7） | 787a67a |
+| `c5_fourteen` | 地窖深了三尺，多躺下一个孩子。 | 去“石板”（743）；没有 c5_met_xiaoman；cellar=='deep' | guren.ch5 | 过 | 过（7963ba5，之后内容改过） | 787a67a |
 | `c5_wait` | 回到你走后的那一夜，看见她等你。 | 去“十岁的小满”（743）；没有 (c5_wait) | guren.ch5 | 过 | 过（705f914，之后内容改过） | 787a67a |
 | `c5_wood` | 拆了灯楼。它本来就是拿来亮的。 | 去“小满”（757）；c5_met_xiaoman；没有 (c5_dufu_gone) 且 没有 (c5_song) 且 没有 (c5_dawn) 且 没有 (c5_cold) 且 没有 (没有 c5_read)；没有 lantern_wood 且 时辰>0；答“灯楼上的木头，拆几根能烧一夜。”；答“走，一起去。（一个时辰）” | guren.ch5 | 过 | 过（36eafd8，之后内容改过） | 787a67a |
 | `c5_coal` | 一篓炭，在灶台后头等了十四年。 | 去“酒肆瓦堆”（757）；c5_read 且 没有 c5_night；c5_stash 或 c2_warn；时辰>0；答“扒开瓦片。（一个时辰）” | gongyue.ch5 | 过 | 过（705f914，之后内容改过） | 787a67a |
-| `c5_dug` | 把埋了十四年的灯挖了出来。油没有走。 | 去“刻字的竹圈”（757）；没有 c5_song；buried_lamp 且 没有 c5_dug；答“挖出来。” | guren.ch5 | 过 | 过（a56aae7） | 787a67a |
+| `c5_dug` | 把埋了十四年的灯挖了出来。油没有走。 | 去“刻字的竹圈”（757）；没有 c5_song；buried_lamp 且 没有 c5_dug；答“挖出来。” | guren.ch5 | 过 | 过（7963ba5，之后内容改过） | 787a67a |
 | `c5_ningbi` | 替一个憋了十一天的人，写下二十八个字。 | 去“裴迪”（757）；c5_read 且 没有 c5_night；没有 (ningbi)；时辰>0；答“二十八个字？拿纸来，我写。（一个时” | guren.ch5 | 过 | 过（705f914，之后内容改过） | 787a67a |
 | `c5_tian` | 替一个打猎去的人，写了封信回家。 | 去“守街的兵”（757）；c5_read 且 没有 c5_night；没有 (c5_soldier)；时辰>0；答“会。（一个时辰）” | guren.ch5 | 过 | 过（705f914，之后内容改过） | 787a67a |
 | `c5_whistle` | 一只泥鸟。他含着它，没有吹。 | 去“阿九”（757）；c5_met_xiaoman 且 没有 c5_dufu_gone；item.whistle | 岔14.ch5 | 过 | 过（36eafd8，之后内容改过） | 787a67a |
 | `c5_empty` | 什么也没找着，两只手下去，陪了他们一夜。 | 去“小满”（757）；c5_dufu_gone；没有 lantern_wood 且 没有 item.charcoal 且 没有 c5_dug 且 没有 ningbi 且 没有 c5_soldier 且 没有 c5_wait | liubai.ch5 | 过 | 过（f4576d2） | 787a67a |
 | `w8_door` | 敲开了第七扇门。 | 去“敲门”（759）；没有 w8_in | guren.ch6b | 过 | 过（f4576d2，之后内容改过） | 787a67a |
-| `w8_plant` | 替一个脸红的人，拿了一回主意。 | 去“少年卫八”（739）；没有 w8_autumn | guren.ch6b | 过 | 过（705f914，之后内容改过） | 787a67a |
+| `w8_plant` | 替一个脸红的人，拿了一回主意。 | 去“少年卫八”（739）；没有 w8_autumn | guren.ch6b | 过 | 过（7963ba5） | 787a67a |
 | `w8_jiu` | 冒着雨剪了七把韭菜，听完了一份名单。 | 去“阿韭”（759）；w8_in 且 没有 w8_autumn；没有 w8_cut | guren.ch6b | 过 | 过（f4576d2，之后内容改过） | 787a67a |
 | `w8_sit` | 哪儿也没去，听了一夜的雨。 | 去“杜甫”（759）；没有 (没有 w8_in) 且 没有 (w8_morn) 且 没有 (没有 w8_cut) 且 没有 (时辰<=0)；w8_drink；答“不走了，就坐这儿，坐到天亮。” | liubai.ch6b | 过 | 过（f4576d2，之后内容改过） | 787a67a |
 | `w8_bye` | 他回了三次头。 | 去“杜甫”（759）；时辰<=0；w8_morn | guren.ch6b | 过 | 过（f4576d2，之后内容改过） | 787a67a |
@@ -541,8 +541,8 @@
 | `baixue` | 白雪歌：米七娘说，过轮台，八月里一夜就白了。 | 去“胡姬”（743）；没有 c2_hu1 | guren.ch2 | 过 | 没走过 | 4a3b45e |
 | `qiting` | 旗亭画壁：胡姬说，墙上三道杠，是写诗的打赌划的。 | 去“胡姬”（743）；时辰<3 且 没有 c2_liang；答“墙上那三道杠，是谁划的？” | guren.ch2 | 过 | 没走过 | 4a3b45e |
 | `jiangxue` | 江雪：王维的经案上，半幅雪江。船上没有人。 | 去“佛堂”（758） | 岔39.ch3 | 过 | 没走过 | 4a3b45e |
-| `tuiqiao` | 推敲：一个和尚站在玻璃门外，不敲，也不推。 | 去“游客”（2026）；没有 c4_o_river | guren.ch4 | 过 | 没走过 | 4a3b45e |
-| `fengqiao` | 枫桥夜泊：姓陈的捎话说，苏州半夜还有人敲钟。 | 去“杜甫”（757）；c5_night 且 没有 c5_dawn；c5_read；没有 (c5_yueye) 且 没有 (没有 c5_du1) | gongyue.ch5 | 过 | 没走过 | 4a3b45e |
+| `tuiqiao` | 推敲：一个和尚站在玻璃门外，不敲，也不推。 | 去“和尚”（2026）；没有 x_tuiqiao_done；没有 c4_o_monk ／ 去“游客”（2026）；没有 c4_o_river | guren.ch4 | 过 | 没走过 | 4a3b45e |
+| `fengqiao` | 枫桥夜泊：姓陈的捎话说，苏州半夜还有人敲钟。 | 去“杜甫”（757）；c5_night 且 没有 c5_dawn；c5_read；没有 (c5_yueye) 且 没有 (没有 c5_du1) ／ 去“杜甫”（757）；c5_night 且 没有 c5_dawn；c5_read；时辰<1 或 c5_yueye；答“墙上还有二十四户？”；没有 x_seen_fengqiao 且 没有 x_fengqiao_done | gongyue.ch5 | 过 | 没走过 | 4a3b45e |
 | `yeyu` | 夜雨寄北：白帝城的积雨里，映着一扇点蜡烛的窗。 | 去“石阶”（759）；没有 c6_boarded | 岔10.ch6 | 过 | 没走过 | 4a3b45e |
 | `xuetao` | 筹边楼：有人劝杜甫去成都，说浣花溪的纸好。 | 去“杜甫”（759）；w8_autumn；答“那吃什么？” | guren2.ch6b | 过 | 没走过 | 4a3b45e |
 
