@@ -40,7 +40,7 @@ export function settle(G, o) {
   for (const [i, l] of G.L.entries()) {
     l.ft.getWorldPosition(F); l.ft.getWorldQuaternion(qd); const s = l.sole.map((q) => l.ft.localToWorld(C.copy(q)).clone()), al = ((F.x - px) * ux + (F.z - pz) * uz) * (S - 1) * loco, t = V(F.x + ux * al, F.y, F.z + uz * al); for (const q of s) { q.x += ux * al; q.z += uz * al; } let j = s[0].y < s[1].y - .004 ? 0 : 1; const h = s[j].y - lowY, con = h < .028 * k; let spinA = 0;
     if (loco > .35) { // 走着：触地就钉住，离地慢慢放开
-      if (con) { if (l.on !== j) { if (l.on === null) o.onStep?.(i); l.lx = s[j].x + l.off.x; l.lz = s[j].z + l.off.z; l.on = j; } l.off.set(l.lx - s[j].x, 0, l.lz - s[j].z); const m = l.off.length(), M = .17 * k; if (m > M) { l.off.multiplyScalar(M / m); l.lx = s[j].x + l.off.x; l.lz = s[j].z + l.off.z; } } else { l.on = null; l.off.multiplyScalar(Math.exp(-dt * 13)); }
+      if (!con) l.go = false; if (con && !l.go) { if (l.on !== j) { if (l.on === null) o.onStep?.(i); l.lx = s[j].x + l.off.x; l.lz = s[j].z + l.off.z; l.on = j; } l.off.set(l.lx - s[j].x, 0, l.lz - s[j].z); const m = l.off.length(), M = .17 * k; if (m > M) { l.off.multiplyScalar(M / m); l.lx = s[j].x + l.off.x; l.lz = s[j].z + l.off.z; if (j && l.off.x * ux + l.off.z * uz < 0) l.go = true; /* 拖在身后够不着了：这一步该抬了，别在地上蹭 */ } } else { l.on = null; l.off.multiplyScalar(Math.exp(-dt * 13)); }
       l.px = t.x + l.off.x; l.pz = t.z + l.off.z; l.pa = yaw; l.st = 0; l.planted = true;
     } else if (o.stand && o.still) { // 站着：脚留在原地，偏得多了挪一小步
       l.on = 0; if (!l.planted) { l.planted = true; l.px = t.x + l.off.x; l.pz = t.z + l.off.z; l.pa = yaw; l.st = 0; } const other = G.L[1 - i]; let da = Math.atan2(Math.sin(yaw - l.pa), Math.cos(yaw - l.pa)); const e = Math.hypot(t.x - l.px, t.z - l.pz);
@@ -49,7 +49,7 @@ export function settle(G, o) {
       da = Math.atan2(Math.sin(l.pa - yaw), Math.cos(l.pa - yaw)); l.off.set(l.px - t.x, 0, l.pz - t.z); t.y += up; spinA = da; if (l.off.lengthSq() > 4e-5 || Math.abs(da) > .02 || up) work = true;
     } else { l.planted = false; l.on = null; l.off.multiplyScalar(Math.exp(-dt * 10)); }
     t.x += l.off.x; t.z += l.off.z; if (o.low < -.004) { t.y -= o.low; work = true; } /* 有的动作脚底踩得比地低 */ if (l.off.lengthSq() > 4e-6) work = true; let dy = 0, pit = 0;
-    if (o.ground) { const x = s[j].x + l.off.x, z = s[j].z + l.off.z, y = world.heightAt(x, z), y2 = con ? y : Math.max(y, world.heightAt(x + ux * .16 * loco, z + uz * .16 * loco)); if (l.hy === undefined || Math.abs(l.hy - base) > .7) l.hy = y2; l.hy += (y2 - l.hy) * (1 - Math.exp(-dt * 20)); /* 记的是地面的绝对高：人在下坡，踩着的脚不跟着往下沉 */ dy = clamp(-.34 * k, .34 * k, l.hy - base); l.dy = dy; const f = Math.sin(yaw), c = Math.cos(yaw), dh = world.heightAt(x + f * .1, z + c * .1) - world.heightAt(x - f * .1, z - c * .1); if (Math.abs(dh) < .13) pit = -Math.atan2(dh, .2) * clamp(0, 1, 1 - h / (.1 * k)); }
+    if (o.ground) { const ahead = (.16 + .07 * (o.v || 0)) * loco /* 高低是慢慢跟上的，走得快就看远一点，上坡摆腿才不蹭地 */, x = s[j].x + l.off.x, z = s[j].z + l.off.z, y = world.heightAt(x, z), y2 = con ? y : Math.max(y, world.heightAt(x + ux * ahead, z + uz * ahead)); if (l.hy === undefined || Math.abs(l.hy - base) > .7) l.hy = y2; l.hy += (y2 - l.hy) * (1 - Math.exp(-dt * 20)); /* 记的是地面的绝对高：人在下坡，踩着的脚不跟着往下沉 */ dy = clamp(-.34 * k, .34 * k, l.hy - base); l.dy = dy; const f = Math.sin(yaw), c = Math.cos(yaw), dh = world.heightAt(x + f * .1, z + c * .1) - world.heightAt(x - f * .1, z - c * .1); if (Math.abs(dh) < .13) pit = -Math.atan2(dh, .2) * clamp(0, 1, 1 - h / (.1 * k)); }
     if (!o.ground) { l.dy *= Math.exp(-dt * 20); l.hy = undefined; } l.pit = (l.pit || 0) + (pit - (l.pit || 0)) * (1 - Math.exp(-dt * 14)); t.y += l.dy; if (Math.abs(l.dy) > .006 || Math.abs(l.pit) > .02) work = true; need = Math.min(need, l.dy); out.push([l, t, qd.clone(), spinA]);
   }
   if (!work && G.drop < .002) { G.drop = 0; return false; }
@@ -64,3 +64,22 @@ export function settle(G, o) {
 }
 /** 人被挪走、换场：忘掉脚原来在哪儿 */
 export function lift(G) { if (G) for (const l of G.L) { l.off.set(0, 0, 0); l.on = null; l.planted = false; l.st = 0; l.hy = undefined; } }
+// ---------- 长袍 ----------
+const PANEL = ['B', 'L', 'R'], BK = V(), M4 = new THREE.Matrix4(), domi = (J, W, i) => { let b = -1, k = 0; for (let c = 0; c < 4; c++) if (W.getComponent(i, c) > b) { b = W.getComponent(i, c); k = J.getComponent(i, c); } return k; };
+/** 靴筒外侧有些顶点错绑在衣摆的骨头上，走起来扯成尖刺：比前后摆还低一截的，改跟最近的那只脚。模型取来时做一次 */
+export function mendHem(root) {
+  root.traverse((o) => { if (!o.isSkinnedMesh) return; const G = o.geometry, J = G.attributes.skinIndex, W = G.attributes.skinWeight, P = G.attributes.position, N = o.skeleton.bones.map((b) => b.name); if (G.userData.hem || !N.includes('skirt2_B')) return; const y = [], leg = [], side = [], v = V(), at = (i) => v.fromBufferAttribute(P, i).applyMatrix4(o.bindMatrix).applyMatrix4(M4.copy(o.skeleton.boneInverses[0]).premultiply(o.skeleton.bones[0].matrixWorld)).clone(); root.updateMatrixWorld(true); const hem = {};
+    for (let i = 0; i < P.count; i++) { const n = N[domi(J, W, i)]; if (/^(foot|shin)_/.test(n)) leg.push([i, at(i)]); else if (/^skirt2_/.test(n)) { const q = at(i); (hem[n.at(-1)] ||= []).push([i, q]); if (/[FB]$/.test(n)) y.push(q.y); else side.push([i, q]); } }
+    if (y.length < 8) return; y.sort((a, b) => a - b); const low = y[y.length * .06 | 0] - .03; let n = 0; if (leg.length) for (const [i, q] of side) if (q.y < low) { let b = 1e9, k = -1; for (const [j, r] of leg) { const d = q.distanceToSquared(r); if (d < b) { b = d; k = j; } } if (b > .01) continue; for (let c = 0; c < 4; c++) { J.setComponent(i, c, J.getComponent(k, c)); W.setComponent(i, c, W.getComponent(k, c)); } n++; q.y = 9; }
+    const out = {}; for (const s of PANEL) { const L = (hem[s] || []).filter((e) => e[1].y < 5).sort((a, b) => a[1].y - b[1].y), m = L.slice(0, Math.max(4, L.length * .2 | 0)); if (m.length) out[s] = { y: m.reduce((t, e) => t + e[1].y, 0) / m.length, z: Math.min(...m.map((e) => e[1].z)) }; } G.userData.hem = out; }); }
+/** 后摆和两侧那几片：记下摆脚在各自骨头里的位置。不穿长袍的返回 null */
+export function robeOf(root) {
+  let h = null; root.traverse((o) => { if (o.isSkinnedMesh) h ||= o.geometry.userData.hem; }); if (!h?.B) return null; root.updateMatrixWorld(true); const r = {}; for (const s of PANEL) { const b = root.getObjectByName('skirt2_' + s); if (!b || !h[s]) continue; const p = b.getWorldPosition(V()); r[s] = { b, end: b.worldToLocal(V(p.x, h[s].y, h[s].z)), a: 0 }; } return r.B ? r : null;
+}
+/** 后脚往后一扬，衣摆让脚跟顶出去，不让脚从布里穿出来；落下来慢一点 */
+export function drape(R, G, yaw, dt) {
+  BK.set(-Math.sin(yaw), 0, -Math.cos(yaw)); const k = G.k, need = [0, 0]; const pts = G.L.map((l) => { l.sh.getWorldPosition(K); l.ft.getWorldPosition(F); const heel = l.ft.localToWorld(l.sole[0].clone()), toe = l.ft.localToWorld(l.sole[1].clone()); return [[V().lerpVectors(K, F, .55), .09], [F.clone(), .1], [heel, .05], [toe, .03]]; });
+  const push = (p, i) => { p.b.getWorldPosition(A); T.copy(p.end); p.b.localToWorld(T).sub(A); const len = T.length(), now = Math.atan2(T.dot(BK), -T.y); let m = 0; for (const [q, r] of pts[i]) { E.copy(q).sub(A); const b = E.dot(BK), d = Math.hypot(b, E.y); if (E.y > -.02 && b < .05 || d > len + .1 * k) continue; m = Math.max(m, Math.atan2(b, -E.y) + Math.asin(Math.min(.9, r * k / Math.max(d, .08))) - now); } return Math.min(p === R.B ? 1.25 : .8, m); };
+  const set = (p, m) => { p.a = Math.max(m, p.a * Math.exp(-dt * 9)); if (p.a < .004) { p.a = 0; return; } p.b.parent.getWorldQuaternion(qa); p.b.quaternion.premultiply(qb.copy(qa).invert().multiply(q1.setFromAxisAngle(P.set(-BK.z, 0, BK.x), p.a)).multiply(qa)); };
+  for (const i of [0, 1]) need[i] = push(R.B, i); const s = [R.L ? push(R.L, 0) : 0, R.R ? push(R.R, 1) : 0]; set(R.B, Math.max(...need)); if (R.L) set(R.L, s[0]); if (R.R) set(R.R, s[1]);
+}
