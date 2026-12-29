@@ -435,7 +435,7 @@
 : 那马伸过头来，把他的袖子含在嘴里嚼。他让它嚼了一会儿。
 @cam wineboy near
 沽酒童子: 马，换九坛。
-@cam libai mid
+@cam libai near
 李白: 不够。故人二十年来一回。
 @hand libai libai/B 1500 &
 : 他低头看了看自己身上。
