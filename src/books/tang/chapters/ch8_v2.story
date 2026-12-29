@@ -21,8 +21,8 @@
 @if flag.leave_cup7=='take' && !flag.c8_dream
   @hand me me/B 700
   @prop cp at me/R model=cup
-  @hand me m_desk+.25,.0,.0,y stay
-  @cam me hands
+  @hand me m_desk_on+-.12,0,0,y stay
+  @cam m_desk hands
   : 怀里硌着一样东西。我掏出来，放在灯底下。
   : 一只盏子，缺了口。还是凉的。
   > 这就不好写进日志了。
@@ -145,7 +145,7 @@
 > 每个字的最后一笔，都按到了底。
 @if flag.c8_dream
   > 师父。我没有收过徒弟。
-  @hand me m_desk 1200
+  @hand me m_desk_on 1200
   : 不知道为什么，我把镊子放下，坐了好一会儿。
   @novel 那行字后头还有几个小字：“师父，写好了。”我没有徒弟。可我看着那几个字，心里忽然一阵着急，好像有人在很远的地方把作业举起来给我看，举了很久，我却想不起该叫什么名字。
 @else
@@ -174,11 +174,13 @@
 ? 把修复人那一栏改一改。 {if !flag.c8_dream}
   @set c8_jia
   @sfx brush
-  @hand me m_desk 2200 &
+  @cam m_desk hands
+  @hand me m_desk_on 2200 &
   : 我把{name}划掉一道，在旁边写上：贾淳。
   > 三十七年，叫顺口了。
 ? 就这样吧。
-  @hand me m_desk LR 1800 &
+  @cam m_desk hands
+  @hand me m_desk_on LR 1800 &
   : 我把日志合上，又打开，让它晾着。
 @music studio
 @set c8_keeps_on
@@ -192,11 +194,11 @@
 ## ch8_phone
 @set c8_phone
 @prop ph at me/R model=phone
-@cam me near
+@cam m_phone near
 @if flag.c7_pct=='keep'
   : 手机还亮得起来。百分之一，它自己撑了一夜。
 @else
-  @hand me m_phone 1600 &
+  @hand me m_phone_on 1600 &
   : 手机黑着。我插上充电器，等了一会儿，它亮了。
 @end
 : 小周，凌晨一点零八分：饺子我吃了。改天再给你带。
@@ -394,14 +396,16 @@
 ? 在日志上，替它补一个“早”。
   @set c8_hu zao
   @sfx brush
-  @hand me m_pot+.3,0,.1,y 1800 &
+  @cam m_pot hands
+  @hand me m_pot_on+-.24,-.08,.1,y 1800 &
   : 我写了一个“早”，写在纸上，没有写在壶上。
 ? 空着。原来没有的，不能补。
   @set c8_hu kong
-  @hand me m_pot r=.1 1800 &
+  @cam m_pot hands
+  @hand me m_pot_on r=.09 1800 &
   : 我拿软毛刷把缺口扫干净。谁念到这儿，都会自己念出来。
   > 缺的那一片，就在念的人嘴里。
-@hand me m_pot LR r=.1 2200 &
+@hand me m_pot_on LR r=.09 2200 &
 : 我把壶转过来。没有落款。底上一个指头印，是烧的时候留下的。
 @if !flag.c8_dream
   > 没名没姓的诗，命最长。有人跟我说过。
@@ -510,7 +514,8 @@
 ? 说了你也不信。
 ? 我徒弟。
 @if flag.c8_jia
-  @look xiaozhou m_desk
+  @goto xiaozhou m_desk_b face=m_desk
+  @look xiaozhou m_desk_on
   @cam xiaozhou near
   @wait 600
   : 小周低头看见了日志。
@@ -638,8 +643,8 @@
 小周: 假……假的吧。
 @set c8_peel
 @sfx paper
-@hand xiaozhou m_desk stay
-@cam xiaozhou hands
+@hand xiaozhou m_desk_on stay
+@cam m_desk hands
 : 命纸还剩一截没有揭。小周挽起袖子，蘸了水。
 @wait 1200
 : 底下还有一行小字，同一个人写的。
@@ -684,15 +689,18 @@
 : 太阳照到桌子上了。外婆那本书旁边，整整齐齐放着几样东西。
 : 一本书，一个小手卷，一叠信。最上头写着：“替我收着。想看就看。”
 小周: ……谁要看你的。
-@hand xiaozhou m_book stay
-@cam xiaozhou near
+@goto xiaozhou m_book
+@hand xiaozhou m_book_on LR stay
+@cam m_book hands
 : 小周把第一页翻开了。
 > “那年冬天我三十出头，在西安修古书。”
 @wait 900
-@hand xiaozhou m_lamp stay
+@goto xiaozhou m_lamp
+@hand xiaozhou m_lamp_on 900
 @prop bj at xiaozhou/R model=note
 @goto xiaozhou m_chair d=.65
 @hand xiaozhou m_chair h=.82 stay
+@cam m_chair hands
 : 过了一上午，小周把灯关了，撕下一张便笺，写了四个字，贴在椅背上。
 @sfx tap
 @set c8_noted

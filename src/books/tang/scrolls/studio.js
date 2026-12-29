@@ -8,7 +8,7 @@ export default {
   panels: [...T.map(([n, x]) => P(n, x, 'night', 0)), ...T.map(([n, x]) => P(n, x, 'dawn', D))],
   points: two({
     start: { x: 7.4, deg: 90 }, window: { x: 3.4, z: -.2 }, lamp: { x: 7.2, z: -.2 }, desk: { x: 9.4, z: -.1 }, desk_me: { x: 8.4, z: .25, deg: 90 }, desk_b: { x: 10.8, z: .1, deg: -90 }, phone: { x: 12, z: -.1 }, book: { x: 14.2, z: -.1 }, cat: { x: 10.2, z: -.1, y: 2.05, deg: -90 }, inkdrop: { x: 10.4, z: -.1, y: 2.05 },
-    shelf: { x: 23.4, z: -.2 }, shelf_me: { x: 23, z: .2, deg: 90 }, door: { x: 31.6, z: -.2 }, door_in: { x: 30.6, z: .1, deg: -90 }, chair: { x: 7.9, z: -.2 }, pot: { x: 18.8, z: -.2 }, pot_me: { x: 18, z: .2, deg: 90 } }),
+    shelf: { x: 23.4, z: -.2 }, shelf_me: { x: 23, z: .2, deg: 90 }, door: { x: 31.6, z: -.2 }, door_in: { x: 30.6, z: .1, deg: -90 }, chair: { x: 7.9, z: -.2 }, pot: { x: 18.8, z: -.2 }, pot_me: { x: 18, z: .2, deg: 90 }, desk_on: { x: 9.2, z: -.2, y: 1.06 }, phone_on: { x: 12, z: -.2, y: 1.06 }, book_on: { x: 14.2, z: -.2, y: 1.06 }, lamp_on: { x: 7.2, z: -.2, y: 1.4 }, pot_on: { x: 18.8, z: -.2, y: 1.2 } }),
   shots: { 'desk wide': [9, 4.4, 8.6, .9], 'window wide': [5, 4.4, 8.4, .9], 'shelf wide': [24, 4.4, 8.6, .9], 'm_desk wide': [D + 9, 4.4, 8.6, .9], 'm_window wide': [D + 5, 4.4, 8.4, .9], 'm_shelf wide': [D + 24, 4.4, 8.6, .9], 'm_door wide': [D + 30, 4.4, 8.6, .9] },
   props: [
     { id: 'lamp0', art: 'studio/p_lamp', at: 'lamp', dy: 1.05, z: -.3, h: .8, era: 2026 }, { id: 'lamp1', art: 'studio/p_lamp', at: 'm_lamp', dy: 1.05, z: -.3, h: .8, era: 2026 },

@@ -3,8 +3,10 @@ import { eaveDrip } from './_caishi_touch.js';
 export function studioEras(w, { TY }) {
   const { N } = w, T = w.THREE, { box, cyl, ball, tube, part } = N, S = N.solidMat({ line: .8, wash: .7 }), at = (m, x, y, z, ry = 0) => { m.position.set(x, y, z); m.rotation.y = ry; return m; }, mk = (q, m = S) => N.mesh(q, m), E = 2026;
   Object.assign(w.def, { eraNames: { 2026: '二〇二六' }, grade: [1.1, 1.06], panels: { desk: 'start', shelf: 'shelf_me', m_desk: 'm_desk_me', m_shelf: 'm_shelf_me' } });
-  const p = (n, x, z, d, y) => w.point(n, x, z, d, y); p('desk_me', -.42, -.5, 180); p('desk_b', 1.15, -.35, 215); p('shelf_me', -3.35, .5, 270); p('door_in', 2.55, 2.3, 200); p('inkdrop', .9, -1.35, 0, TY); p('pot', 2.62, -2.7, 180); p('pot_me', 2.7, -2.45, 190);
-  for (const k of ['desk', 'desk_me', 'desk_b', 'book', 'lamp', 'phone', 'window', 'shelf', 'shelf_me', 'door', 'door_in', 'chair', 'pot', 'pot_me', 'cat', 'inkdrop']) { const q = w.points[k]; w.points['m_' + k] = { ...q, id: 'm_' + k }; }
+  const p = (n, x, z, d, y) => w.point(n, x, z, d, y); p('desk_me', -.42, -.5, 180); p('desk_b', 1.15, -.35, 215); p('shelf_me', -3.35, .5, 270); p('door_in', 2.55, 2.3, 200); p('inkdrop', .9, -1.35, 0, TY); p('pot', 2.62, -2.7, 180); p('pot_me', 2.7, -2.72, 190);
+  // 手够得着的那一点（带高度，给 @hand 用）：案上、手机、外婆的书、灯罩、窗台上的壶
+  p('desk_on', -.24, -1.1, 0, TY + .02); p('phone_on', 1.72, -1.08, 0, TY + .02); p('book_on', -1.72, -1.1, 0, TY + .05); p('lamp_on', .69, -1.15, 0, TY + .3); p('pot_on', 2.62, -3.3, 0, TY + .36);
+  for (const k of ['desk', 'desk_me', 'desk_b', 'book', 'lamp', 'phone', 'window', 'shelf', 'shelf_me', 'door', 'door_in', 'chair', 'pot', 'pot_me', 'cat', 'inkdrop', 'desk_on', 'phone_on', 'book_on', 'lamp_on', 'pot_on']) { const q = w.points[k]; w.points['m_' + k] = { ...q, id: 'm_' + k }; }
   const y = TY + .005, dream = 'flag.c8_dream', stay = "flag.final=='stay'";
   // 窗光底下的长沙窑酒壶，缺一片
   { const pot = new T.LatheGeometry([[.001, 0], [.055, 0], [.06, .01], [.085, .06], [.088, .11], [.07, .155], [.036, .185], [.034, .225], [.045, .24], [.04, .24], [.029, .222], [.001, .2]].map((a) => new T.Vector2(...a)), 26), g = [part(pot, { color: '#b3ab72', pos: [0, .76, 0], jitter: .25 }), tube([[.034, .97, 0], [.095, .94, 0], [.085, .85, 0]], [.011, .012, .01], { color: '#a89f66' }, 7), tube([[-.07, .885, 0], [-.11, .915, 0]], [.014, .01], { color: '#a89f66' }, 7), part(new T.CircleGeometry(.03, 5), { color: '#6b4a34', pos: [-.02, .875, .0875], rot: [0, -.2, 0] })];
@@ -16,5 +18,7 @@ export function studioEras(w, { TY }) {
   { const mug = (x, c) => [cyl(.036, .033, .085, { color: c, pos: [x, .043, 0] }, 16), cyl(.031, .031, .004, { color: '#cfe0e6', pos: [x, .08, 0] }, 16), tube([[x + .034, .065, 0], [x + .06, .055, 0], [x + .034, .024, 0]], [.006, .007, .006], { color: c }, 6)]; w.add(w.when('flag.c8_cups', at(mk([...mug(0, '#e9e6dc'), ...mug(.13, '#5f8791')]), 1.62, y, -1.02, .4), E)); }
   w.add(w.when(`flag.leave_cup7=='take' && !${dream} && !${stay}`, at(mk([part(new T.LatheGeometry([[.001, 0], [.02, 0], [.045, .03], [.05, .042], [.044, .04], [.001, .012]].map((a) => new T.Vector2(...a)), 18), { color: '#c3cfb6' })], N.solidMat({ side: T.DoubleSide, line: .8 })), 1.05, y, -1.0), E));
   const s = w.shots, al = (a, b) => { if (s[a]) s[b] = s[a]; }; for (const k of ['desk wide', 'desk near', 'book near', 'window wide', 'shelf near', 'door wide', 'lamp near']) al(k, 'm_' + k); s['start wide'] = s['desk wide']; s['shelf wide'] = s['m_shelf wide'] = s['shelf mid']; s['m_chair near'] = [[-.35, 1.15, .35], [-1.0, .5, -.36], 34]; s['m_pot near'] = [[2.85, 1.42, -2.35], [2.62, 1.17, -3.36], 32];
+  // 手上的活儿：从案子侧面看，手和案面都在画里
+  s['m_desk hands'] = [[-1.72, 1.5, -.82], [-.3, .9, -.98], 42]; s['m_phone near'] = [[2.95, 1.62, -.95], [1.72, 1.02, -.72], 40]; s['m_book hands'] = [[-.3, 1.5, -.78], [-1.68, .95, -.88], 42]; s['m_chair hands'] = [[-1.95, 1.5, .95], [-.75, .85, -.35], 44]; s['m_pot hands'] = [[1.32, 1.62, -2.3], [2.66, 1.14, -2.95], 40];
   eaveDrip(w);   // 当涂檐下敲过的冰凌，早上这边的檐还在滴
 }
