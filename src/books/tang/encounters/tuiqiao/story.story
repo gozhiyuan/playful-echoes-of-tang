@@ -383,7 +383,7 @@
 : 门开了，一点声音也没有。池子黑着，树黑着，月亮在水里一动不动。
 @wait 1200
 贾岛: ……像我没来过一样。
-@cam jiadao near
+@cam x_gate_out near
 @set tq_gate3 'shut'
 @act jiadao beckon
 贾岛: 换你。敲。
@@ -399,7 +399,7 @@
 @sfx crow
 @wait 1700
 : 池边的树里“扑”地一响。
-@cam jiadao near
+@cam x_gate_me near
 @act jiadao startle
 贾岛|surprise: 树上有鸟！
 贾岛: 我刚才推门进去，它们也在。我不知道。
