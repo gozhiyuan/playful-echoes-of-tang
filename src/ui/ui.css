@@ -447,10 +447,10 @@ body{position:fixed;inset:0}
 @media (max-aspect-ratio:4/5){
  .eot-talk{--bh:262px;--tx:0px}
  .pt{height:min(56vh,520px);width:72vw;bottom:calc(var(--bh)*.52 + var(--sab))}.pl{left:-4vw}.pr{right:-4vw}.pt img{mask:linear-gradient(#000 72%,transparent 96%)}.glyph{bottom:22%}
- .band{height:calc(var(--bh) + var(--sab))}.eot-talk.open.choosing[data-kind=say] .pt.on{transform:translateY(calc(-1*var(--ol,0px)))}
+ .band{height:calc(var(--bh) + var(--sab))}.eot-talk.open.choosing[data-kind=say] .pt.on{transform:translateY(calc(-1*var(--ol,0px)))}.eot-talk.open.choosing.crowd[data-kind=say] .pt.on{opacity:0}
  .name{left:20px;bottom:calc(var(--bh) - 54px + var(--sab));font-size:21px}.rt .name{left:auto;right:20px}
  .txt{font-size:20px;line-height:1.72}[data-kind=say] .txt,.rt[data-kind=say] .txt{left:24px;right:24px;height:auto;max-width:none;top:auto;bottom:auto;top:calc(100% - var(--bh) + 60px - var(--sab));display:block}
- .eot-talk[data-kind=say] .next,.eot-talk.me[data-kind=say]:not(.rt) .next{right:auto}[data-kind=say] .txt{left:68px!important;right:26px!important}.rt[data-kind=say] .txt{left:26px!important;right:68px!important}
+ .eot-talk[data-kind=say] .next,.eot-talk.me[data-kind=say]:not(.rt) .next{right:auto}[data-kind=say] .txt,.rt[data-kind=say] .txt{left:26px!important;right:30px!important}
  [data-kind=say] .next,.rt[data-kind=say] .next{right:auto;left:28px;bottom:calc(5.5vh + 8px + var(--sab))}
  [data-kind=narr] .txt,[data-kind=think] .txt{left:30px;right:30px;bottom:calc(15vh + var(--sab))}[data-kind=narr] .next,[data-kind=think] .next{bottom:calc(11vh + var(--sab))}.mist{left:-34vw;right:-34vw;bottom:-2vh;height:44vh}
  .tools,.boxed .tools{left:auto;right:calc(8px + var(--sar));bottom:calc(5.5vh - 6px + var(--sab));flex-direction:row}
