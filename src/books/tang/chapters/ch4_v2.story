@@ -460,6 +460,7 @@
   @bond libai 4
   @cam libai near
   李白: 对！小子，你摸摸，这是什么？
+@goto wineboy libai+.1,0,.72 now face=libai
 @cam wineboy~libai hands
 : 童子上手捏了捏，又凑近闻了闻。
 沽酒童子: 鸭毛。

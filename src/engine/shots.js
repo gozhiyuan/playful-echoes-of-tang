@@ -1,7 +1,7 @@
 // 选机位：给一个要看的头，绕着它摆一圈候选，按“看得见、不贴墙、不压人、不越轴、离原来想要的角度近”打分，挑最便宜的。
 // 剧本只说看谁、多近（docs/CONTRACT.md 的 @cam）；挡没挡、装不装得下、叫台词框和大像压没压住，都在这里管。
 import * as THREE from 'three';
-import { around, hit, seen } from './sight.js';
+import { around, hit, seen, shoulders } from './sight.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), clamp = (a, b, x) => Math.max(a, Math.min(b, x));
 const _h = V(0, 0, 0), _p = V(0, 0, 0), _f = V(0, 0, 0), _r = V(0, 0, 0), _u = V(0, 0, 0);
 const LOW = /^(sit|lie|sleep|play|write|drink|kneel|crouch|doze|sew|read_sit)/, FLAT = /^(lie|sleep)/;
@@ -19,14 +19,14 @@ function gap(o, a, b) { const y0 = o.pos.y + (FLAT.test(o.basePose) ? .1 : .35),
  */
 export function frameShot(g, t, yaw, dist, up, fov, angs, side = 0, k = 3.2, o = {}) {
   const w = g.world, keep = o.keep || [], L = around(w, t, dist + 1.6), ppl = bodies(w, g.cat).filter((p) => p !== o.self && (o.heads || Math.hypot(p.pos.x - t.x, p.pos.z - t.z) > .5 || Math.abs(p.pos.y - t.y) > 2.2)), C = [], two = o.two, ax = two && axis(g, two);
-  const put = (da, f, u, b) => C.push({ da, f, u, b }); angs.forEach((da, i) => { for (const [f, c] of [[1, 0], [.72, .45], [.5, 1]]) put(da, f, up, i * .11 + c); put(da, .9, up + .75, i * .11 + .8); put(da, .9, up - .5, i * .11 + .7); put(da, .6, up - .45, i * .11 + 1); /* 棚檐底下往里看，得放低 */ }); for (let i = 0; i < 12; i++) { const da = angs[0] + (i % 2 ? -1 : 1) * Math.ceil(i / 2) * .52; put(da, 1, up + .1, 1.7 + i * .06); put(da, .6, up + .2, 2.1 + i * .06); put(da, .8, up + 1.3, 2.6 + i * .06); } C.sort((a, b) => a.b - b.b);
+  if (FLAT.test(o.self?.basePose || '')) o.lie = 1; const put = (da, f, u, b) => C.push({ da, f, u, b }); angs.forEach((da, i) => { for (const [f, c] of [[1, 0], [.72, .45], [.5, 1]]) put(da, f, up, i * .11 + c); put(da, .9, up + .75, i * .11 + .8); put(da, .9, up - .5, i * .11 + .7); put(da, .6, up - .45, i * .11 + 1); /* 棚檐底下往里看，得放低 */ }); for (let i = 0; i < 12; i++) { const da = angs[0] + (i % 2 ? -1 : 1) * Math.ceil(i / 2) * .52; put(da, 1, up + .1, 1.7 + i * .06); put(da, .6, up + .2, 2.1 + i * .06); put(da, .8, up + 1.3, 2.6 + i * .06); } C.sort((a, b) => a.b - b.b);
   const th = Math.tan(Math.min(82, fov * (w.camera.aspect < 1 ? 1.32 : 1)) * Math.PI / 360), tw = th * w.camera.aspect; let best = null; const p = V(0, 0, 0), q = V(0, 0, 0), T = o.heads || [t];
   for (const c of C) { if (best && c.b >= best.c) break; const a = yaw + c.da, D = dist * c.f; p.set(t.x + Math.sin(a) * D, t.y + c.u * (c.f + 1) / 2, t.z + Math.cos(a) * D); let s = c.b; const fl = w.hf(p.x, p.z);
     if (fl > p.y - .3) { p.y = fl + .3; s += p.y - t.y > dist * .6 ? 8 : .5; } if (w.ceiled(p.x, p.y, p.z) || w.solidAt(p.x, p.y, p.z)) s += 9; if (best && s >= best.c) continue;
     if (ax && (p.x - ax.x) * ax.nx + (p.z - ax.z) * ax.nz < -.05) s += .75;
     if (o.duo) s += apart(p, o.duo[0], o.duo[1], th, tw, o.Z) * 3; if (best && s >= best.c) continue;
     for (const h of ppl) { const d = Math.hypot(h.pos.x - p.x, h.pos.z - p.z), in_ = p.y > h.pos.y - .2 && p.y < h.pos.y + (isLow(h) ? 1.3 : 2); if (in_ && d < (h.model === 'horse' ? 1.2 : .5)) s += 6; for (const e of T) { if (Math.hypot(h.pos.x - e.x, h.pos.z - e.z) < .3) continue; const m = gap(h, p, e); if (m < (keep.includes(h) ? .2 : h.model === 'horse' ? .6 : .32)) s += keep.includes(h) ? 2.5 : 4; } } if (best && s >= best.c) continue;
-    for (const e of T) { const v = seen(L, p, e); s += (1 - v) * 4 + (v < .5 ? 3 : 0); } if (o.duo && T.length < 2) s += (1 - seen(L, p, o.duo[1])) * 1.4; if (best && s >= best.c) continue;
+    for (const e of T) { const v = seen(L, p, e); s += (1 - v) * 4 + (v < .5 ? 3 : 0); if (!o.lie && (o.heads || o.self) && e === T[0]) { const b = shoulders(L, p, e); s += (1 - b) * 1.6 + (b < .5 ? 1.6 : 0); } } if (o.duo && T.length < 2) s += (1 - seen(L, p, o.duo[1])) * 1.4; if (best && s >= best.c) continue;
     for (const [x, y, z] of [[Math.cos(a), 0, -Math.sin(a)], [-Math.cos(a), 0, Math.sin(a)], [Math.sin(a), 0, Math.cos(a)], [0, -1, 0], [0, 1, 0]]) if (hit(L, p, q.set(p.x + x * .26, p.y + y * .26, p.z + z * .26), 0) != null) { s += 1.6; break; }
     if (!best || s < best.c) best = { c: s, a, p: p.clone() }; }
   const { a, p: P } = best, far = P.distanceTo(w.cam.pos) > 7; w.shot(P, V(t.x - Math.cos(a) * side, t.y - .1 * dist * (o.flat ? 0 : 1), t.z + Math.sin(a) * side), fov, k); w.cam.cost = best.c; if (far || w.cam.wantCut) { w.cut(); w.cam.wantCut = 0; } if (two) settleAxis(g, two, P); return best;
@@ -56,14 +56,18 @@ export function hold(g, dt) {
   }
   if (c.fresh) { if (c.pos.distanceToSquared(c.sp) < 1e-6) c.look.copy(c.sl); c.fresh = 0; }
 }
+/** 头露出几成；肩膀挡掉一大半的（船帮、矮墙后头），算看不见 */
+const clear = (L, c, h, a) => { const v = seen(L, c, h); return v < .4 || FLAT.test(a?.basePose || '') || shoulders(L, c, h) > .5 ? v : .3; };
 /** 该两个人都在画里的，横着隔了多宽（占画面几成） */
 function spread(g) { const w = g.world, c = w.cam, o = (c.both || c.ots) && c.who[1]?.a; if (!o || !o.g.visible) return 0; const T = Math.tan(Math.min(82, c.fov * (w.camera.aspect < 1 ? 1.32 : 1)) * Math.PI / 360) * w.camera.aspect; _f.copy(c.sl).sub(c.sp).normalize(); _r.set(-_f.z, 0, _f.x).normalize(); const x = (h) => { face(h, _p).sub(c.sp); const z = _p.dot(_f); return z < .2 ? 9 : _p.dot(_r) / z / T / 2; }; return Math.abs(x(o) - x(c.who[0].a)); }
 /** 摆出来的双人镜头不成立：太宽、一高一矮差太多、听的人整个叫东西挡着 */
 function lost(g) { const w = g.world, c = w.cam, o = (c.both || c.ots) && c.who[1]?.a, a = c.who[0]?.a; if (!o || c.who.some((h) => h.a?.path)) return false; if (spread(g) > (port(g) ? .92 : g._line?.bust && !g._line.me ? .6 : .72)) return true; const p = face(o), q = face(a, _h), d = Math.min(c.sp.distanceTo(p), c.sp.distanceTo(q)), T = Math.tan(Math.min(82, c.fov * (port(g) ? 1.32 : 1)) * Math.PI / 360); if (Math.abs(p.y - q.y) / d / T / 2 > .7) return true; return seen(around(w, p, c.sp.distanceTo(p) + 1), c.sp, p) < .5; }
 /** 地方太挤，两个人怎么摆都装不下：改成一人一个近景，谁开口拍谁 */
 function solo(g, a, b) { if (!(g.world.cam.cost > 3.4) && !lost(g)) return; camTo(g, a.id, 'near'); g.world.cam.solo = b.id; }
+/** 旁边摆着谁的大像，三维里就得有谁：镜头要是单给了听的人，改成两个人都在。真要拍听的人什么脸色，放在旁白那句，或者写 hold */
+function own(g) { const w = g.world, c = w.cam, l = g._line, s = l?.kind === 'say' && l.bust && w.actors.get(g._dir?.who), o = c.who?.[0]?.a; if (!s || c.mode !== 'shot' || c.hold || !o || o === s || c.who.some((h) => h.a === s || h.how === '手') || !s.g.visible || !w.here(s) || s.pos.distanceTo(o.pos) > 7) return false; const m = g.camManual; c.wantCut = 1; g.twoShot(s, o); c.wantCut = 0; g.camManual = m; return true; }
 /** 要开口了：镜头还是刚才那个，可人走开了、让谁挡住了，就照原来的话重选一次 */
-export function recheck(g) { const w = g.world, c = w.cam; if (c.mode !== 'shot' || !c.re || !c.who?.[0]?.a || c.who[0].how === '手') return; const a = c.who[0].a; if (a.path || !a.g.visible) return; const h = face(a), D = c.sp.distanceTo(h), L = around(w, h, D + 1); if (!(g._line?.bust && !c.hold && g._dir?.who === a.id && HEAD / (2 * D * Math.tan(c.fov * (port(g) ? 1.32 : 1) * Math.PI / 360)) > .2) /* 旁白里凑得很近，这会儿他开口了、大像也上来了：切开一点 */ && seen(L, c.sp, h) >= .6 && !bodies(w, g.cat).some((o) => o !== a && gap(o, c.sp, h) < .16) && c.sp.distanceTo(h) > .7 && !lost(g)) return; const re = c.re; c.wantCut = 1; re(); }
+export function recheck(g) { const w = g.world, c = w.cam; if (own(g)) return; if (c.mode !== 'shot' || !c.re || !c.who?.[0]?.a || c.who[0].how === '手') return; const a = c.who[0].a; if (a.path || !a.g.visible) return; const h = face(a), D = c.sp.distanceTo(h), L = around(w, h, D + 1); if (!(g._line?.bust && !c.hold && g._dir?.who === a.id && HEAD / (2 * D * Math.tan(c.fov * (port(g) ? 1.32 : 1) * Math.PI / 360)) > .2) /* 旁白里凑得很近，这会儿他开口了、大像也上来了：切开一点 */ && clear(L, c.sp, h, a) >= .6 && !bodies(w, g.cat).some((o) => o !== a && gap(o, c.sp, h) < .16) && c.sp.distanceTo(h) > .7 && !lost(g)) return; const re = c.re; c.wantCut = 1; re(); }
 // ---------- 剧本里的叫法 ----------
 const AROUND = [.45, -.45, .8, -.8, .1, 1.3, -1.3, 2.2, -2.2, 3.1], port = (g) => g.w < g.h * .8, headOf = (a) => V(a.pos.x, a.pos.y + tall(a), a.pos.z);
 /** 脸离脚多高：姿势站定了就量骨头（矮棚檐底下差十公分就挡住了），正换着姿势就按常数 */
@@ -93,7 +97,7 @@ function over(g, a, b, d, y, o) { const q = Math.min(.62, .42 / d); return frame
 function pair(g, a, b, d, y, turn, o, D0 = 0, up = .32, fov = 38) { const A = headOf(a), B = headOf(b), t = A.clone().lerp(B, .5), Z = zone(g, [a, b]), w = Math.tan(fov * (port(g) ? 1.32 : 1) * Math.PI / 360) * g.world.camera.aspect * 2 * (Z[1] - Z[0]), D = clamp(2.3, 6.4, Math.max(D0, (d * Math.sin(turn) + .62) / w + d * .5 * Math.cos(turn))); return frameShot(g, t, y, D, up, fov, [turn, -turn, turn + .3, -turn - .3, turn - .3, .3 - turn, 1.57, -1.57], 0, 3.2, { ...o, heads: [A, B], keep: [a, b], duo: [A, B], Z }); }
 export function camTo(g, id, how = 'mid') {
   const w = g.world; if (id === 'free') { g.camManual = false; w.follow(); return; } const a = g.actor(id), re = () => camTo(g, id, how), sh = w.shots?.[id + ' ' + how];
-  if (sh && (!a || Math.hypot(a.pos.x - sh[1][0], a.pos.z - sh[1][2]) < 4.5)) { const p = V(...sh[0]), two = !a && /^(.+)~([^:]+)/.exec(id), who = a ? [a] : two ? [g.actor(two[1]), g.actor(two[2])].filter(Boolean) : []; /* 定点机位也得看得见人：叫后来摆的东西挡死了，就回到规矩上 */ if (!who.length || seen(around(w, headOf(who[0]), p.distanceTo(headOf(who[0])) + 1), p, headOf(who[0])) >= .4) { const far = p.distanceTo(w.cam.pos) > 7; w.shot(p, V(...sh[1]), sh[2] || 42, 3); if (far || w.cam.wantCut) { w.cut(); w.cam.wantCut = 0; } return done(g, /hands|ink/.test(how) ? [] : who.length ? heads(...who) : w.points[id] ? [{ at: id }] : []); } }
+  if (sh && (!a || Math.hypot(a.pos.x - sh[1][0], a.pos.z - sh[1][2]) < 4.5)) { const p = V(...sh[0]), two = !a && /^(.+)~([^:]+)/.exec(id), who = a ? [a] : two ? [g.actor(two[1]), g.actor(two[2])].filter(Boolean) : []; /* 定点机位也得看得见人：叫后来摆的东西挡死了，就回到规矩上 */ if (!who.length || clear(around(w, headOf(who[0]), p.distanceTo(headOf(who[0])) + 1), p, headOf(who[0]), who[0]) >= .4) { const far = p.distanceTo(w.cam.pos) > 7; w.shot(p, V(...sh[1]), sh[2] || 42, 3); if (far || w.cam.wantCut) { w.cut(); w.cam.wantCut = 0; } return done(g, /hands|ink/.test(how) ? [] : who.length ? heads(...who) : w.points[id] ? [{ at: id }] : []); } }
   if (how === 'close' && talky(g, a)) how = 'near'; // 大像已经是特写了
   const q = a ? null : w.points[id] || (id.includes('~') ? null : g.stage.at(id)); if (!a && id.includes('~')) return g.camPair(id, how); if (!a && !q) { console.warn('cam?', id); return; }
   const pos = a ? a.pos : V(q.x, q.y ?? w.heightAt(q.x, q.z), q.z), p = g.pl?.pos || pos, off = Math.hypot(p.x - pos.x, p.z - pos.z), yaw = a ? a.targetYaw : off > 1.5 ? Math.atan2(p.x - pos.x, p.z - pos.z) : (q.yaw || 0);
@@ -118,6 +122,7 @@ export function camTo(g, id, how = 'mid') {
 export function camPair(g, id, how = 'hands') {
   const m = id.match(/^(.+)~([^:]+)/), A = m && g.actor(m[1]), q = g.stage.at(id); if (!q) return; const B = g.actor(m[2]), both = A && B && !/close|hands/.test(how), y = both ? (headOf(A).y + headOf(B).y) / 2 - .12 : ((A || B ? (A || B).pos.y : q.y) + ((A || B)?.pos.y !== undefined && isLow(A || B) ? .74 : 1.24) + (B || A ? (B || A).pos.y : q.y) + (isLow(B || A) ? .74 : 1.24)) / 2;
   if (both && Math.hypot(A.pos.x - B.pos.x, A.pos.z - B.pos.z) > 9) return camTo(g, A.id, how === 'wide' ? 'wide' : 'near'); // 隔这么远，一个画框里都成了小点
+  if (A && B && !both && Math.hypot(A.pos.x - B.pos.x, A.pos.z - B.pos.z) > 2.4) return camTo(g, A.id, 'near'); // 两双手隔着半个院子，拍正中间就是空地
   let [D, up, fov] = { close: [1.15, .12, 32], hands: [1.85, .16, 36], near: [2.5, .25, 38], mid: [3.3, .5, 40], wide: [6.5, 1.8, 44] }[how] || [1.55, .2, 34]; const o = { keep: [A, B].filter(Boolean) };
   if (both) { const d = Math.hypot(A.pos.x - B.pos.x, A.pos.z - B.pos.z); o.heads = o.duo = [headOf(A), headOf(B)]; const Z = o.Z = zone(g, [A, B]), w = Math.tan(fov * (port(g) ? 1.32 : 1) * Math.PI / 360) * g.world.camera.aspect * 2 * (how === 'wide' ? .9 : Z[1] - Z[0]); D = clamp(D, 8.5, (d + .62) / w); }
   if (both && port(g) && B.model === 'horse') return camTo(g, A.id, 'mid'); // 竖屏从马后头看不见人
@@ -144,7 +149,7 @@ export function direct(g, a, id) {
   else if (a && c.ots === a.id && !c.hold) { const o = c.who?.find((h) => h.a && h.a !== a)?.a; if (o) { const m = g.camManual; g.twoShot(a, o); g.camManual = m; D.sp = c.sp; D.n = 1; } } // 竖屏过肩：开口的是背对镜头那个，就反打
   else if (!g.camManual && a && g.speaker !== id && !(has(a) && D.n <= 3)) g.autoCam(a);
   else if (c.mode === 'shot' && !c.hold && D.n > (a ? 3 : 4)) {
-    const s = a || w.actors.get(D.who) || g.talkTo; if (!s || !s.g.visible || !w.here(s) || Math.hypot(s.pos.x - g.pl.pos.x, s.pos.z - g.pl.pos.z) > 9) return; const b = mate(g, s); g.camManual = false; const L = b ? (a ? ['two', 'react', 'near', 'two'] : ['two', 'near']) : ['near', 'mid', 'side']; let k = L[D.seq++ % L.length]; if (k === D.k) k = L[D.seq++ % L.length]; D.k = k;
+    const s = a || w.actors.get(D.who) || g.talkTo; if (!s || !s.g.visible || !w.here(s) || Math.hypot(s.pos.x - g.pl.pos.x, s.pos.z - g.pl.pos.z) > 9) return; const b = mate(g, s); g.camManual = false; const L = b ? (a ? (g._line?.bust ? ['two', 'near', 'side'] : ['two', 'react', 'near', 'two']) : ['two', 'near']) : ['near', 'mid', 'side']; let k = L[D.seq++ % L.length]; if (k === D.k) k = L[D.seq++ % L.length]; D.k = k;
     c.wantCut = 1; if (k === 'two') g.twoShot(s, b, c.both); else if (k === 'react') { g.camTo(b.id, 'near'); } else g.camTo(s.id, k); c.wantCut = 0;
   } else return; D.sp = c.sp; D.n = 1;
 }

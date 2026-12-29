@@ -90,6 +90,7 @@ ch7 jiangyue江月(shui,qi) guyan孤雁(tian,qing) kongbei空杯(ren,jing) dapen
 - 镜头新增：`@cam 人 close|hands|side|back|full`（原有 near mid wide low over）。
 - 剧本只说看谁、多近；挡没挡、压没压着台词框和大像、两个人装不装得下，由 `src/engine/shots.js` 挑。挑不出能看见的双人镜头，就改成一人一个近景，谁开口拍谁。竖屏的 `甲~乙` 多半是从乙肩后看甲。
 - 同一个机位撑过三句台词（或四句旁白）还没有新的 `@cam`，引擎接着排：两个人、听的人、说话的人，轮着来。真要一直盯着，末尾写 `hold`：`@cam 李白 close hold`。
+- 说话的人摆着大像时：三维的头不超过画面高一成半（视角自动放宽，`close` 当 `near` 拍），镜头也不许单给听的人——单给了，引擎会改成两个人都在。要拍听的人什么脸色，把 `@cam` 放在旁白那句前面，或者写 `hold`。
 - 场景定点机位（`w.shots`）照用，但说话的人叫东西挡住时会让位给上面的规矩。查全书机位：`npm run test:shots`；看某一章：`node tools/test/shots.mjs ch6 --port --v`（`--dull` 列同一个机位撑太久的地方）。
 - **位置写法**：点名 `pool` ｜ 人物 `libai` ｜ 道具名 ｜ 两者之间 `a~b:0.3` ｜ 加偏移 `点+右,上,前`（米，以该点/人物朝向为准；默认贴地，写 `点+0,.02,.1,y` 则保持该点自己的高度，水面/桌面用）｜ 手 `libai/R` `me/L`，背 `libai/B`。
 - 说话时引擎已自动配手势：表情 laugh/sad/surprise/drunk/serious、句首“不/好”、感叹号会触发相应动作，听的人偶尔点头。
