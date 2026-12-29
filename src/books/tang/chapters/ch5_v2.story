@@ -623,7 +623,7 @@
 ## ch5_n_tavern
 @if flag.x_qiting_done
   : 有一面墙没倒，上头那几道杠，熏得更黑了。
-  > 王之涣那顿酒钱，还挂着。
+  > 那顿酒钱还挂着。再过七年，有人来结。
 @end
 @if item.charcoal || flag.c5_night
   : 瓦堆上一个浅坑。猫走了。
