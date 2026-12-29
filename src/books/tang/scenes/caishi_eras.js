@@ -2,6 +2,7 @@
 // caishi.js 里草屋、院子、雪压的老松都归 762；这里添 2026 那一层、随剧情留下的东西、点位和机位。
 import * as K from '../../../engine/arch.js';
 import { FONT } from '../../../engine/cinema.js';
+import { caishiTouch } from './_caishi_touch.js';
 const P7 = 'flag.leave_pine7', RICE = 'flag.leave_rice', D = 'flag.c7_dawn', N7 = 'flag.c7_night', B = '!flag.banquet', CUP = "flag.leave_cup7=='stay'";
 const POEMS = [['明月出天山', '苍茫云海间', '长风几万里', '吹度玉门关'], ['床前明月光', '疑是地上霜', '举头望明月', '低头思故乡'], ['众鸟高飞尽', '孤云独去闲', '相看两不厌', '只有敬亭山'], ['朝辞白帝彩云间', '千里江陵一日还', '两岸猿声啼不住', '轻舟已过万重山']];
 export const TEXT = POEMS.flat().join('') + '古松树龄约一千二百年枝内有异物疑为木棍，原因不明遗址某年大雪断后枯禁止攀爬捞月';
@@ -24,7 +25,7 @@ export function caishiEras(w, o) {
   const BX = o.BX, st = o.seats; for (const [k, x] of [['wang', st.c], ['li', st.a], ['he', st.b], ['du', st.d], ['xm', st.e]]) p('banq_' + k, BX + x, -1.0, 0, .44); p('banq_me', BX, 1.75, 180); p('table', BX, 0, 0, .9);
   w.gate = null;
   // ---------- 762：随剧情留下的东西 ----------
-  const E7 = 762, y0 = h.y0, bed = o.bed, py = hA(SX, SZ);
+  const BOX = [-5.95, 11.5], E7 = 762, y0 = h.y0, bed = o.bed, py = hA(SX, SZ);
   { // 松：往路这边伸着一根压弯了的枝，雪沉甸甸的。支上扫帚柄，它就不断
     const bk = '#5a4a42', q = [tube([[SX - .1, py + 1.9, SZ + .2], [SX - 1.3, py + 2.15, SZ + 1.1], [SX - 2.5, py + 1.95, SZ + 1.9], [SX - 3.7, py + 1.45, SZ + 2.5]], [.2, .15, .1, .05], { color: bk, jitter: .4 }, 8)], lf = (l) => spray(l, '#466461', true);
     const nd = [[-1.2, 2.2, 1.0, 1.1], [-1.9, 2.2, 1.6, 1.2], [-2.6, 2.05, 1.9, 1.2], [-3.2, 1.8, 2.3, 1.05], [-3.8, 1.5, 2.6, .85]].map(([x, y, z, k]) => [SX + x, py + y, SZ + z, k]);
@@ -32,8 +33,8 @@ export function caishiEras(w, o) {
     const pole = mk([tube([[-.12, 0, .1], [.05, 1.85, 0]], [.03, .026], { color: '#a98a5c' }, 6), box(.3, .07, .08, { color: '#8d6f48', pos: [.05, 1.88, 0] })]); H.add(w.when(P7, at(pole, SX - 2.6, SZ + 1.95), E7)); }
   { const jug = N.lathe?.([[.001, 0], [.09, 0], [.13, .08], [.13, .18], [.05, .27], [.055, .31]], { color: '#8a6a4e' }) || cyl(.12, .1, .28, { color: '#8a6a4e', pos: [0, .14, 0] }, 12); H.add(w.when(`flag.c7_wine && ${B}`, at(mk([jug]), bed[0] + 1.15, bed[1] - .55, y0, .4), E7)); }
   const night = `${N7} && !flag.c7_lampout && !${D}`; let bl; { const x = bed[0] + 1.05, z = bed[1] + .95; H.add(w.when(night, at(mk([cyl(.16, .19, .42, { color: '#7b5440', pos: [0, .21, 0] }, 10), cyl(.07, .05, .05, { color: '#8f7a62', pos: [0, .445, 0] }, 12), ball(.02, { color: '#ffe2a0', pos: [.03, .5, 0], scale: [.8, 1.8, .8] }, 2)], {}, N.solidMat({ emissive: .35 })), x, z, y0), E7)); bl = w.lamp(x, y0 + .85, z, 4.2, '#ffb765', 0, false); bl.era = E7; }   // 榻边一盏灯
-  { // 案边：小满背来的六箱纸
-    const q = []; for (let i = 0; i < 6; i++) { const x = (i % 3) * .56, y = (i / 3 | 0) * .4; q.push(box(.5, .37, .36, { color: ['#a57f52', '#94704a', '#b08c5e'][i % 3], pos: [x, y + .19, (i * 7 % 3) * .03], jitter: .4 }), box(.52, .05, .38, { color: '#6d5038', pos: [x, y + .36, (i * 7 % 3) * .03] })); } H.add(w.when('flag.c7_xm', at(mk(q), 1.75, h.z0 + .55, y0, 0), E7)); w.when('flag.c7_xm', new T.Group(), E7, { x: 2.3, z: h.z0 + .6, r: .55 }); }
+  { // 北墙根：小满背来的六箱纸
+    const q = []; for (let i = 0; i < 6; i++) { const x = (i % 3) * .56, y = (i / 3 | 0) * .4; q.push(box(.5, .37, .36, { color: ['#a57f52', '#94704a', '#b08c5e'][i % 3], pos: [x, y + .19, (i * 7 % 3) * .03], jitter: .4 }), box(.52, .05, .38, { color: '#6d5038', pos: [x, y + .36, (i * 7 % 3) * .03] })); } H.add(w.when('flag.c7_xm', at(mk(q), BOX[0], BOX[1], y0, 0), E7)); w.when('flag.c7_xm', new T.Group(), E7, { x: BOX[0] + .56, z: BOX[1], r: .5 }); }
   { // 枯水草：穗子上还挂着黑籽
     const g = N.merge(Array.from({ length: 14 }, (_, i) => { const a = i * 2.4, q = .07 * Math.sqrt(i) * 2, hh = 1.25 + (i * 37 % 10) * .06, lx = .2 + (i % 5) * .08; return tube([[Math.cos(a) * q, 0, Math.sin(a) * q], [Math.cos(a) * q + lx * .3, hh * .6, Math.sin(a) * q], [Math.cos(a) * q + lx, hh, Math.sin(a) * q + .05]], [.011, .009, i % 2 ? .02 : .008], { color: i % 2 ? '#5a4a3c' : '#d6c08c' }, 4); })), L = []; for (let i = 0; i < 34; i++) { const x = GU[0] + R(-4.4, 3.4), z = gx(x) + R(.3, 2.1); if (Math.hypot(x - GU[0] - .4, z - GU[1] - .9) > .8) L.push([x, Math.max(-.1, hA(x, z)) - .05, z, R(0, 6), R(.8, 1.15)]); } H.add(N.scatter(g, N.solidMat({ line: .4 }), L, { cast: false }));
     A.add(w.when(RICE, N.scatter(N.grassGeo('#7fae5c', 1.35), N.foliageMat(), L.map((a, i) => [a[0], a[1], a[2], a[3], 1.1 + (i % 4) * .12]), { cast: false }), 2026), w.when(RICE, N.scatter(N.merge([0, 1, 2].map((i) => cyl(.05, .075, .5, { color: '#dfe8c8', pos: [i * .14 - .14, .25, (i % 2) * .12] }, 7))), S, L.filter((_, i) => i % 2).map((a) => [a[0], a[1] + .02, a[2] + .1, a[3], .9]), { cast: false }), 2026)); }
@@ -88,6 +89,7 @@ export function caishiEras(w, o) {
   const pc = w.api.cup, f = () => w.app.state?.flags || {}; w.api.cup = (k) => { const q = f(), here = !q.leave_cup7 || q.leave_cup7 === 'stay'; pc(q.c7_dawn && !here ? null : k); };
   w.api.panel = (id) => w.jump(id);
   w.onUpdate((t, dt) => { bl.k += ((w.app.has(night) ? 1.15 + Math.sin(t * 9) * .04 : 0) - bl.k) * Math.min(1, dt * 5); const n = w.isNight || w.timeName === 'dusk' ? 1 : w.timeName === 'dawn' ? .35 : 0; ledK.value += (n - ledK.value) * Math.min(1, dt); for (const [b, v] of ships) { b.position.x += v * dt; if (Math.abs(b.position.x) > 170) b.position.x = -Math.sign(v) * 168; } });
+  caishiTouch(w, { h: { ...h, boxes: BOX }, H, hA });
   Object.assign(w.shots, {
     'start wide': [[11.2, 5.6, 36.4], [-1.5, 2.2, 8], 46], 'yangbing wide': [[7.6, 4.2, 24.6], [0, 2.6, 16.4], 44], 'yangbing mid': [[4.8, 3.5, 22.6], [1.2, 3.2, 18.6], 40], 'liyangbing wide': [[7.6, 4.2, 24.6], [0, 2.6, 16.4], 44],
     'window mid': [[-3.4, 3.7, 15.9], [h.x0 + .2, 3.3, h.WZ], 40], 'stove mid': [[-.9, 3.6, 15.6], [-3.6, 2.7, 12.6], 42], 'door mid': [[1.6, 3.7, 21.4], [-1.8, 2.8, 16.4], 40], 'pine mid': [[10.4, 4.1, 13.6], [SX - 1.6, py + 1.9, SZ + 1.2], 44], 'pine near': [[SX - 5.2, py + 1.9, SZ + 4.6], [SX - 1.6, py + 1.7, SZ + 1.2], 38],

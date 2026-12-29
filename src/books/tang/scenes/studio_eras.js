@@ -1,4 +1,5 @@
 // 修复室 V2（序章、尾声共用）。一层年代；屋子和 V1 是同一间，这里补点位（m_ 开头是早上那几处，与雪夜重合）和尾声随剧情出现的东西。
+import { eaveDrip } from './_caishi_touch.js';
 export function studioEras(w, { TY }) {
   const { N } = w, T = w.THREE, { box, cyl, ball, tube, part } = N, S = N.solidMat({ line: .8, wash: .7 }), at = (m, x, y, z, ry = 0) => { m.position.set(x, y, z); m.rotation.y = ry; return m; }, mk = (q, m = S) => N.mesh(q, m), E = 2026;
   Object.assign(w.def, { eraNames: { 2026: '二〇二六' }, grade: [1.1, 1.06], panels: { desk: 'start', shelf: 'shelf_me', m_desk: 'm_desk_me', m_shelf: 'm_shelf_me' } });
@@ -15,4 +16,5 @@ export function studioEras(w, { TY }) {
   { const mug = (x, c) => [cyl(.036, .033, .085, { color: c, pos: [x, .043, 0] }, 16), cyl(.031, .031, .004, { color: '#cfe0e6', pos: [x, .08, 0] }, 16), tube([[x + .034, .065, 0], [x + .06, .055, 0], [x + .034, .024, 0]], [.006, .007, .006], { color: c }, 6)]; w.add(w.when('flag.c8_cups', at(mk([...mug(0, '#e9e6dc'), ...mug(.13, '#5f8791')]), 1.62, y, -1.02, .4), E)); }
   w.add(w.when(`flag.leave_cup7=='take' && !${dream} && !${stay}`, at(mk([part(new T.LatheGeometry([[.001, 0], [.02, 0], [.045, .03], [.05, .042], [.044, .04], [.001, .012]].map((a) => new T.Vector2(...a)), 18), { color: '#c3cfb6' })], N.solidMat({ side: T.DoubleSide, line: .8 })), 1.05, y, -1.0), E));
   const s = w.shots, al = (a, b) => { if (s[a]) s[b] = s[a]; }; for (const k of ['desk wide', 'desk near', 'book near', 'window wide', 'shelf near', 'door wide', 'lamp near']) al(k, 'm_' + k); s['start wide'] = s['desk wide']; s['shelf wide'] = s['m_shelf wide'] = s['shelf mid']; s['m_chair near'] = [[-.35, 1.15, .35], [-1.0, .5, -.36], 34]; s['m_pot near'] = [[2.85, 1.42, -2.35], [2.62, 1.17, -3.36], 32];
+  eaveDrip(w);   // 当涂檐下敲过的冰凌，早上这边的檐还在滴
 }
