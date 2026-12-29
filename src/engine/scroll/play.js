@@ -6,7 +6,7 @@ import { tex, untex, white } from './tex.js';
 import { NOISE } from './glsl.js';
 import { ScrollSound } from './sound.js';
 const wait = (ms) => new Promise((r) => setTimeout(r, ms)), clamp = (a, b, x) => Math.max(a, Math.min(b, x));
-const LOW = ['sit', 'drink', 'write', 'play', 'kneel', 'crouch', 'read_sit'];
+const LOW = ['sit', 'drink', 'write', 'play', 'kneel', 'crouch', 'read_sit', 'lie', 'sleep', 'doze', 'sew', 'sit_grab', 'sit_sad'];
 export async function load(g, ch, stale) {
   const def = (await g.book.scrolls[ch.scroll]()).default; if (stale()) return null; const w = new ScrollWorld(g); g.view ||= new ScrollView(g.renderer); w.variant = ch.variant; w.camera.aspect = g.w / g.h; await w.build(ch.eras ? { ...def, eras: ch.eras } : def); w.setTime(g.state.env.time, true); w.w0 = g.state.env.paint ? 1 : 0; w.amb = def.amb; if (def.sound) { g.audio.v2 ||= new ScrollSound(g); g.audio.v2.def = def; g.audio.music(g.state.env.music); } else if (g.audio.v2) leave(g); const e = g.state.env.era; if (e && w.eras.includes(e)) { await w._rest; w.era = e; } await ch.setup?.(w, g); w.onEra = (x) => { g.state.env.era = x; g.pl && (g.near = null, g.ui.interact(null)); g.ui.eraTag?.(def.eraNames?.[x] || String(x), x); }; return w;
 }

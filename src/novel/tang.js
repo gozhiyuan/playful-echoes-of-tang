@@ -1,4 +1,5 @@
 // 《梦回大唐》专用的成书材料。换一本书 = 换一份同结构的文件（或由 book.novel 提供）。
+import { early, earlyFix } from './tang_early.js';
 const G = import.meta.glob(['../books/tang/facts.js', '../books/tang/endings.js', '../books/tang/cast.js', '../books/tang/poems.js'], { eager: true });
 const pick = (n) => Object.entries(G).find(([k]) => k.endsWith('/' + n + '.js'))?.[1]?.default || {};
 export const facts = pick('facts'), endings = pick('endings'), cast = pick('cast'), poems = pick('poems');
@@ -107,7 +108,8 @@ export const choices = {
 };
 /** 某些结局会改变一章的题名与时地 */
 export const chapterFix = { ch8: (S) => S.flags?.final === 'stay' ? { title: '同抄', sub: '许多年以后 · 江南' } : null };
-export const choiceFix = { ch8_peel: (S) => S.flags?.c8_dream ? { 在底下补: ['那行字后头还有', '我在修复日志的末尾补了一行：书者，待考。'] } : null };
+for (const [n, t] of Object.entries(early)) choices[n] = { ...choices[n], ...t };   // 前半部 V2 的话，见 tang_early.js
+export const choiceFix = { ...earlyFix, ch8_peel: (S) => S.flags?.c8_dream ? { 在底下补: ['那行字后头还有', '我在修复日志的末尾补了一行：书者，待考。'] } : null };
 
 // ---- 供续写概要 ----
 const t = (S, k) => S.flags?.[k];

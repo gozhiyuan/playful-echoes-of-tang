@@ -43,7 +43,9 @@
 李白: 那就好办了。谁也不能说我们走错。
 @act libai think 1.6 &
 : 他闭上眼，说歇一歇就动身。没说从哪儿动身。
-@cam libai close
+@cam bed near
+@goto cat bed_cat now
+@pose cat lie
 : 墨团跳上榻，在他胸口踩了两圈，趴下，一只爪子按在他眉心上。
 > 画自己起了一角。
 > 从前往底下揭，揭出来的是年头。这一回，底下是一个人正在做的梦。
@@ -57,13 +59,14 @@
 @goto me lake_me now
 @cam lake wide
 : 一片水，大得没有边。没有月亮，黑得像一缸墨。
-@cam libai mid
+@cam libai~me mid
 李白: 到了。
 我: 到哪儿了？
 李白: 不晓得。你听，水声是越地口音。
 李白|serious: 就是少个月亮。没有月亮，这湖过不去。
 > 院子里也有一缸水。
 : （按住“揭”，回院子里看看）
+@novel 画里过了一年，李白病在东鲁沙丘的家里，躺在檐下的竹榻上，包袱打了三天，还说马上要走。他女儿平阳在灶边看着药罐，说她数过，三双袜子，没有一双是一对的。他闭上眼，说歇一歇就动身。没说从哪儿动身。
 @novel 他睡着以后，那只黑猫把爪子按在他眉心上，像盖一个戳。我在修复台上揭过很多层绢，底下都是更早的年头。只有这一回，底下是院子，上头是他的梦，薄得透光。我站在梦里，听得见院子里有人在添柴。
 @cam free
 
@@ -121,6 +124,7 @@
   我: ……没什么。
 @cg none
 @set m_flew
+@novel 盖子一挪，满院子亮了一下，他在梦里就飞了起来。没有船，没有翅膀，也没有人问凭什么。他一路喊我，贾兄，我飞着呢，你看见没有！影子在水上跟着他跑，跑得比他还高兴。
 @cam lake wide
 : 落地的时候天还没有亮。水边停着一条小船，船头坐着一个老头，在钓月亮。
 @bond libai 1
@@ -135,11 +139,14 @@
 李白: 我正要去看你。到了越地，头一个找你。
 贺知章: 好说。门口就是[[镜湖|tm_jinghu]]，皇上赏的，一钩子下去全是我的。
 @if hour<1
+  @act he laugh 1.6 &
   : 船漂远了。他冲我们举了举钓竿。时辰不多，没有追。
   -> tm_idle
 @end
 ? 坐下陪他钓一会儿。（一个时辰）
   @hour
+  @goto libai he_li now
+  @goto me he_me now
   @pose me sit
   @pose libai sit
   @road tm_he
@@ -151,6 +158,8 @@
   @cam me close
   > 他前年就不在了。回乡没几个月的事。东鲁离得远，信还在路上。
   @cam libai~me mid
+  @cam he near
+  @pose he hush
   : 船头的老头看着我，把一根手指竖在嘴边。
   ? （悄声）太白，他不在了。
     @set tm_he told
@@ -167,11 +176,14 @@
   ? （什么也不说）
     @set tm_he kept
     @memo libai tm_he_kept
+    @act me hush 2.4 &
     > 我把手指头也竖了起来。老头冲我点了点头。
     贺知章: 年轻人懂事。
   @codex tm_hejian
+  @cam lake wide
   @pose me idle
   @pose libai idle
+  @hide he
   : 船一荡，人和钓竿都淡了，水上剩一个圈，慢慢大起来。
 ? 不打搅他。
   贺知章: 去吧，山在那边。上山慢点，你那鞋不行。
@@ -300,7 +312,7 @@
 > “鲁酒不可醉，齐歌空复情。思君若汶水，浩荡寄南征。”
 : 题目写得很端正：[[寄杜甫|tm_shaqiu]]。没有写寄到哪儿。
 @warp pingyang bed_girl
-@pose pingyang idle
+@pose pingyang hold
 @cam pingyang near
 平阳: 别念出声。他要醒的。
 : 她端着药站在后头，不知道站了多久。
@@ -361,14 +373,23 @@
 ? 扣不住的。你看，天上那个还在。
   伯禽: ……天上怎么也有一个？
   伯禽: 那我白坐了。
+  @goto boqin jar_by now
+  @act boqin wipe 2.4 &
   : 他想了想，没哭。从盖子上滑下来，先揉腿，后揉眼睛。
 ? 我替你坐会儿，你去歇着。
   @heart qing 1
   @memo boqin tm_sat
+  @goto boqin jar_by now
+  @goto me jar_top now
+  @pose me sit
   : 我坐上去。盖子有点扎。他站在旁边看着我，不放心。
   伯禽: 你要往当中坐。月亮在当中。
   : 坐了有一袋烟的工夫。他自己过来，掀开了一条缝。
+  @goto me jar_me now
+  @pose me idle
   伯禽: 让他看看吧。他病着。
+@goto boqin jar_by now
+@pose boqin idle
 @sfx water
 : 盖子一挪，满院子都亮了一下。
 @set m_moon
@@ -391,6 +412,7 @@
   : 灶边的柴，挑了一根直的，拿草绳绕了七八道。
   @set m_stair
 ? 扶着，先凑合。
+  @act me hold 2
   : 我把肩膀顶在底下。梯子不晃了，鸡睁开了一只眼。
   @set m_stair
 ? （爬上去看看那只鸡）
@@ -420,6 +442,7 @@
 ## tm_bearboy
 @cam boqin mid
 : 柴堆上蹲着一头熊。熊身上披着蓑衣，露出一截小孩的腿。
+@act boqin roar 1.6 &
 伯禽: 嗷——呜——
 我: 你做什么？
 伯禽: 路上有熊，他就不去了。
@@ -433,8 +456,11 @@
   @set tm_bear
   @road tm_bear
   @memo boqin tm_bear
+  @goto me pile_me now
+  @act me roar 1.8 &
   : 我把外袍翻过来披上。两头熊，一大一小，绕着柴堆走。
   伯禽: 你要从肚子里吼。我阿爷教的，他写诗也这样。
+  @act me roar 1.6 &
   我: 嗷——
   伯禽|laugh: 你这个像牛！
   : 榻上那位在被子里缩了缩脚。过一会儿，又把脚伸出来了。
@@ -443,6 +469,7 @@
   伯禽: 嗯。我也是。
 ? 阿爷不怕熊。他怕你不睡觉。
   伯禽: 那我睡着吼。
+  @pose boqin lie
   : 他真的试了一下，躺在柴堆上，闭着眼睛，小声嗷了一句。
 ? 他听见了。听得一清二楚。
   @heart qi 1
@@ -470,15 +497,20 @@
   平阳: 别跟我说话，我在数火候。
   -> tm_idle
 @end
+@pose pingyang sew
 : 药罐开了，盖子顶得直跳，咕嘟咕嘟。她没有听见。她低着头，在缝一只袜子。
 我: 罐子。
 平阳: 啊。
+@pose pingyang sit
+@act pingyang pick 1.2 &
 : 她一把端开，烫着了，捏住耳朵，没有吭声。龙一下子就不叫了。
 ? 坐下，陪她把这双缝完。（一个时辰） {if hour>0}
   @hour
   @set tm_sew
   @road tm_sew
+  @goto me stove_me now
   @pose me sit
+  @pose pingyang sew
   : 三双袜子，六只，六个样子。她在给它们配对。
   平阳: 他每回都说，三个月就回。
   我: 上回的三个月，是多久？
@@ -494,6 +526,8 @@
     平阳: 知道不顶用。
   ? 他在外头，也老往回看。
     平阳: 那他怎么不走慢点。
+  @pose pingyang sit
+  @act pingyang sit_wipe 2.6 &
   : 她咬断线头，把袜子翻过来，拿袖口在眼睛上擦了一下。
   平阳: 药熏的。
   平阳: 你别告诉他。
@@ -540,23 +574,27 @@
 ? 我来开。
   @set tm_opener me
   我: 你往旁边站站，门是往里开的。
+  @act me hold 2 &
   : 他没有动。我就连他带门，一起慢慢推开了。
 ? 让平阳开。
   @set tm_opener ping
   : 平阳把袜子揣进怀里，理了理衣襟。
   平阳: 起来。客人站着呢。
+  @act pingyang hold 2 &
   : 她拔门闩的样子，像做过很多回。
 ? 问伯禽：你想怎么办？
   @set tm_opener bo
   @memo boqin tm_opened
   伯禽: ……我开。
   伯禽: 我开的，就不是他们把他带走的。是我放他去的。
+  @pose boqin hug
   : 门闩比他的胳膊还粗。他拔了三下，拔出来了，抱在怀里不撒手。
 @sfx creak
 @set m_gate
 : 门开了。灯笼、酒坛、琴，还有老鲁，一齐挤进来。
 老鲁: 哎，人呢？还睡着？
 @cam cat mid
+@goto cat qin_p
 : 琴往地上一搁，墨团走过去，踩了一脚。铮。
 > 梦里现在，不知道是什么动静。
 @cam free
@@ -575,6 +613,7 @@
 > 他没有喊。我头一回见他看见好东西不喊。
 @cg tm_xian pan 9000
 @image nichang
+@novel 院门一开，他梦里的山也塌了半边，石门从当中裂开。有人下来了，穿着彩虹，骑着风，密密麻麻，像地里的麻。老虎在弹瑟，只会一个音。李白仰着脸，没有喊。我头一回见他看见好东西不喊。
 : 有人下来了。穿着彩虹，骑着风。一个，两个，密密麻麻，像地里的麻。
 : 一头老虎在弹瑟，只会一个音。铮。
 @if flag.tm_he_seen
@@ -607,7 +646,12 @@
 ? 掀开一角，让他看底下。
   @set tm_end saw
   @memo libai tm_saw
+  @act me crouch 1.6
   : 我蹲下去，把脚边的云掀起来一点。
+  @warp pingyang kid_a
+  @pose pingyang doze
+  @warp boqin kid_b
+  @pose boqin doze
   @era 746
   @cam bed wide
   : 榻边上，两个孩子靠着睡着了。一个披着蓑衣，一个手里攥着袜子。
@@ -641,10 +685,16 @@
 @time morning
 @music qing
 @goto me morning_me now
+@goto cat bed_cat now
+@pose cat sit
+@act libai sit_grab 3 &
 @cam bed near
 李白: 云呢？
+@pose pingyang hold
 平阳: 什么云？喝药。
+@pose libai sit_sad
 : 他低头看手里的席子，看了好一会儿，叹出一口长气。
+@pose libai sit
 @novel 他抓着那张席子，竹篾在手心里压出一道一道的红。刚才那里头还是彩虹。后来他写“惟觉时之枕席，失向来之烟霞”，读书的时候老师说，这是写梦醒后的失落。可是那天我站在榻边上看见的是，席子上有药味，有两个孩子的头发，有一只刚睡醒的猫。他失掉的那些东西都在这儿，就是不发光了。
 @cam free
 
@@ -667,13 +717,13 @@
     @set tm_told
     @memo libai tm_bearknown
     我: 月亮是缸里的。熊披着蓑衣。龙在灶上，加了三钱柴胡。
-    : 他慢慢转过头去。柴堆上，蓑衣底下露着一截小腿。
+    : 他慢慢转过头去。榻边上，蓑衣底下露着一截小腿。
     李白: ……怪不得。
     李白: 我还想，这熊怎么吼两声，歇一歇，还打嗝。
   ? 不说。让他留着天姥山。
     @set tm_kept
     @heart jing 1
-    > 伯禽在柴堆上冲我摇头。我也冲他摇头。
+    > 伯禽在蓑衣里冲我摇头。我也冲他摇头。
 @end
 @if flag.tm_ping=='tell'
   > 平阳看着我。我想起来，要等他上了路再说。
@@ -686,12 +736,14 @@
 李白: 在长安弯了三年。弯到后来，它自己会弯，不用我使唤。
 李白|serious: 有一天我照镜子，看见它弯着，屋里没有人。
 : 院子里静了一下。连鸡都没有动。
+@novel 隔壁老鲁劝他别走，去太守那儿弯个腰，说两句软话，年底就有米。他说弯过了，在长安弯了三年。弯到后来，它自己会弯，不用他使唤。有一天照镜子，看见它弯着，屋里没有人。
 @cam libai~me mid
 李白: 贾兄，纸。
 @cam libai near
-@pose libai read
+@pose libai write
 李白: 世间行乐亦如此，古来万事东流水。
 : 他写得很快，像怕那点云从笔尖上跑了。
+@goto boqin bed_arm &
 : 伯禽在他胳膊底下钻过来，仰着头。
 伯禽: 阿爷，你几时回？
 @wait 1300
@@ -711,7 +763,11 @@
   @memo boqin tm_tree
   伯禽: 那是多久？
   我: 你每天量一量。
+  @goto boqin sap_b now
+  @cam sap near
   : 他真的去量了。桃树苗到他肚脐眼。
+  @goto boqin bed_arm now
+  @cam libai near
 ? （不替他答）
   @set tm_promise none
   @heart jing 1
@@ -720,10 +776,10 @@
 伯禽: 鹿是几月？
 @image tm_bailu
 : 没有人笑。李白也没有答出来。
-@pose libai idle
 @cam libai near
 : 他低头，把最后一句写完了。笔按得很重，纸都透了。
 李白: 安能摧眉折腰事权贵，使我不得开心颜！
+@pose libai sit
 @poem tm_tianmu
 @codex tm_bie
 @novel 我小时候背这首诗，背到最后一句，全班都是喊的。老师说，好，有气势。那天在沙丘的院子里，他写到这一句，没有喊。他写完把笔搁下，去摸伯禽的头，摸到一手稻草。我才晓得这一句是写给谁听的：是写给他自己的腰，也是写给两个孩子。
@@ -734,25 +790,40 @@
 -> tm_peach
 
 ## tm_peach
-@goto libai peach
-@cam peach mid
+@fade paper 500
+@warp libai peach_l
+@pose libai idle
+@warp boqin peach_b
+@pose boqin idle
+@warp pingyang peach_p
+@pose pingyang idle
+@goto me peach_me now
+@cam peach wide cut
+@fade clear 700
 平阳: 走之前，把它种上。
 : 一棵桃树苗，根上裹着湿泥。她昨天就从集上买好了。
 李白: 种哪儿？
 平阳: 楼东头。我在楼上，推窗就看见。
 ? 让他一个人种。
   @set leave_peach him
+  @pose libai crouch
   : 他挖得很认真，挖歪了。平阳没有说。
   李白: 这树是我种的。往后开了花，算我在家。
 ? 叫上两个小的，一起种。
   @set leave_peach all
   @memo pingyang tm_peach
+  @pose libai pick
+  @pose boqin hold
+  @pose pingyang crouch
   : 伯禽扶着，平阳培土，他浇水，浇了自己一鞋。
   李白: 都别松手。松了它就歪着长。
   伯禽: 像阿爷。
 @road tm_peach
 @image taomiao
 @sfx dig
+@pose libai idle
+@pose boqin idle
+@pose pingyang idle
 : 树苗站住了。风过来，它晃了晃，替所有人晃的。
 @cam libai mid
 : 他背上包袱。包袱里六只袜子，有三双是对的了。
@@ -761,23 +832,29 @@
   伯禽: 月亮还没还我。
   李白: 在缸里，一直在缸里。我就借了一夜。
 @end
-@cam ygate wide
+@cam ygate wide cut
+@warp libai gate_go
+@goto libai gate_far speed=2.4 &
+@novel 树苗站住了。他背上包袱出了门，走得很快，没有回头。包袱里六只袜子，有三双是对的了。
 : 他出了门，走得很快，没有回头。
-> 走得快的人，多半是回头要出事的人。
 @if flag.tm_ping=='tell'
   @memo libai tm_ping_told
+  @goto libai gate_go now
+  @goto me gate_me now
   : 我追了两步，在他耳朵边上说：平阳哭了。
   : 他脚下绊了一下，还是没有回头。拿袖子在脸上抹了一把。
   李白: 药熏的。
   > 一家人。
+  @novel 我追了两步，在他耳朵边上说，平阳哭了。这是她交代的，要等他上了路再说。他脚下绊了一下，还是没有回头，拿袖子在脸上抹了一把，说，药熏的。
 @end
-@cam peach wide
+@cam peach wide cut
 : 我把画边按平。院子慢慢淡下去，先没了灯，再没了鸡叫。
 @if flag.tm_promise=='tree' || flag.tm_sew
   @road tm_erzhi
   : 纸角上忽然多出几行小字，墨色新一点。是三年以后，从金陵寄来的。
   : 楼东一株桃，枝叶拂青烟。此树我所种，别来向三年。
   : 桃今与楼齐，我行尚未旋。
+  @novel 三年以后他还没有回来，从金陵寄了一首诗。桃树已经跟楼一样高了，他在那边，也在量。
   @poem tm_erzhi
   @codex tm_erzhi
   > 他在那边，也在量。

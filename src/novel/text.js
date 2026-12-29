@@ -7,7 +7,7 @@ export function markdown(ms) {
     for (const b of c.blocks) {
       if (b.t === 'p') o.push(esc(b.text), ''); else if (b.t === 'quote') { b.lines.forEach((l, i) => o.push(`> **${l.who}**　${esc(l.text)}${i < b.lines.length - 1 ? '  ' : ''}`)); o.push(''); } else if (b.t === 'sep') o.push('＊', '');
       else if (b.t === 'illus') { if (b.caption) o.push(`〔插图：${b.caption}〕`, ''); }
-      else if (b.t === 'poem') { o.push(`### ${b.title}`, '', `**${b.author}**${b.note ? `　（题下自注：${b.note}）` : ''}`, ''); b.lines.forEach((l, i) => o.push(l + (i % 2 ? '。' : '，') + '  ')); o.push('', `- 【史】${b.fact || ''}`, ...(b.lie ? [`- 【演】${b.lie}`] : []), ''); }
+      else if (b.t === 'poem') { o.push(`### ${b.title}`, '', `**${b.author}**${b.note ? `　（题下自注：${b.note}）` : ''}`, ''); b.lines.forEach((l, i) => o.push(l + (b.punct?.[i] || (i % 2 || i === b.lines.length - 1 ? '。' : '，')) + '  ')); o.push('', `- 【史】${b.fact || ''}`, ...(b.lie ? [`- 【演】${b.lie}`] : []), ''); }
       else if (b.t === 'mypoem') { o.push(`### ${b.title}`, '', `**${b.author}**${b.with ? `　（${b.coop ? `与${b.with}同作` : `与${b.with}斗诗时作`}）` : ''}`, ''); b.lines.forEach((l) => o.push(l + '  ')); o.push(''); }
       else if (b.t === 'ending') o.push(`### 结局 · ${b.title}`, '', ...b.text.split('\n').flatMap((x) => [x, '']));
     } }
