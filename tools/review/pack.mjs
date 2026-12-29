@@ -8,7 +8,8 @@ const AV = process.argv.slice(2), has = (k) => AV.includes('--' + k), opt = (k, 
 const WHEN = {
   '01_Exploration': /scenes\/|engine\/(world|eras|nature|touch|paint)|places\.js/, '02_Character_Movement': /engine\/(world|actors|retarget)|ui\/input|platform\/pad|models\//,
   '03_Core_Gameplay': /tang\/modes\/|trials/, '04_Dialogue': /chapters\/.*\.story|ui\/(index|v2|expr)|art\/face\//, '05_Hidden_Discovery': /roads|memos|engine\/touch|HIDDEN/, '06_Poetry_Composition': /src\/compose\//,
-  '07_Poetic_Cinematic': /tang\/cinema|engine\/(cinema|painted)|audio\/cine/, '08_Mobile_Gameplay': /ui\/|platform\/|engine\/world/, '09_Personalized_Experience': /src\/(novel|studio)\/|roads|memos/, '10_Side_Story': /tang\/encounters\// };
+  '07_Poetic_Cinematic': /tang\/cinema|engine\/(cinema|painted)|audio\/cine/, '08_Mobile_Gameplay': /ui\/|platform\/|engine\/world/, '09_Personalized_Experience': /src\/(novel|studio)\/|roads|memos/, '10_Side_Story': /tang\/encounters\//,
+  '11_Opening': /ch0_v2|studio_eras/, '12_Father_Son': /ch7_v2|caishi/ };
 const HF = 'docs/V2/review/history.json', H = fs.existsSync(HF) ? JSON.parse(fs.readFileSync(HF, 'utf8')) : [], sha = opt('sha') || git('rev-parse', '--short', 'HEAD'), have = fs.readdirSync(HERE + '/scenes').filter((f) => !f.startsWith('_')).map((f) => f.replace('.cjs', ''));
 const last = H.at(-1)?.sha, changed = last ? git('diff', '--name-only', last, 'HEAD').split('\n') : null;
 let ids = opt('only') ? have.filter((s) => opt('only').split(',').some((q) => s.startsWith(q))) : has('all') || !changed ? have : have.filter((s) => changed.some((f) => WHEN[s]?.test(f)));

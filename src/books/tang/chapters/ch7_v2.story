@@ -1290,8 +1290,9 @@
   @heart qing 1
   @memo libai c7_bei
   @goto me bedside+1,0,-.3 face=bed
-  @goto boqin_b bed~bedside:.75
-  @face boqin_b bedside
+  @goto boqin_b bedside+0,0,.35
+  @goto boqin_b bed+-.72,0,.2,y now
+  @face boqin_b bed+-.72,0,2 now
   @pose boqin_b sit
   @cam libai~boqin_b near
   : 他坐下来，坐得很直，像坐在什么盖子上头。
@@ -1300,6 +1301,8 @@
   李白: 有雪。
   @hand libai none
   : 雪早就化了。
+  @pose boqin_b idle
+  @goto boqin_b bedside+0,0,.2 now
 ? 药给我，我来煎。
   @heart jing 1
   伯禽|laugh: 您不会。他说您煮什么都糊。
