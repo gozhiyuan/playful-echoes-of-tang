@@ -17,7 +17,7 @@ import * as SC from './scroll/play.js';
 import { bootInk, fill as inkFill } from './ink.js';
 import { EraWorld, TearView } from './eras.js';
 import { Touch } from './touch.js';
-import { drive, footfall } from './drive.js';
+import { led, drive, footfall } from './drive.js';
 import * as S3 from './shots.js';
 import { noticed, homeward, attend, listen, disperse, eyes } from './notice.js';
 import { UI } from '../ui/index.js';
@@ -55,7 +55,7 @@ export class Game {
     if (!this.norender && !(this.renderEvery && !this._shot && performance.now() - (this._lr || 0) < this.renderEvery)) { w.scroll || w.run ? SC.render(this, dt) : w.v2 ? this.render3(w, dt) : this.post.render(w.scene, w.camera); this._lr = performance.now(); } if (this._shot) { const f = this._shot; this._shot = null; f(this.canvas); }
   }
   footfall(a, foot, k, w) { footfall(this, a, foot, k, w); }
-  movePlayer(dt, inp) { if (!this.world.scroll) return drive(this, dt, inp); // 三维：drive.js。下面是长卷
+  movePlayer(dt, inp) { if (led(this, dt, inp)) return; if (!this.world.scroll) return drive(this, dt, inp); // 三维：drive.js。下面是长卷
     const p = this.pl; if (!p) return; let { x, y } = inp.move; y = -y; const m = Math.hypot(x, y); if (this.gazing || m < .12) { p.moving = false; if (p.wasM) { p.wasM = false; p.play(p.basePose); } return; } if (p.basePose !== 'idle') p.basePose = 'idle';
     const run = inp.buttons.has('run'), sp = (run ? 5.2 : 1.6 + 1.5 * Math.min(1, m)) * (this.speedK || 1); const a = this.world.scroll ? 0 : this.world.cam.yaw, dx = (x * Math.cos(a) + y * Math.sin(a)) / Math.max(1, m), dz = (-x * Math.sin(a) + y * Math.cos(a)) / Math.max(1, m); const ok = this.world.tryMove(p.pos, dx * sp * dt, dz * sp * dt); if (this.world.scroll) { /* 长卷只有一条路：不顶人，从身前绕过去 */ for (const o of this.world.actors.values()) if (o !== p && o !== this.cat && this.world.here(o) && Math.abs(p.pos.x - o.pos.x) < 1 && p.pos.z < o.pos.z + .32) this.world.tryMove(p.pos, 0, Math.min(.02 + dt * 1.6, o.pos.z + .34 - p.pos.z)); } else for (const o of this.world.actors.values()) if (o !== p && o !== this.cat && o.g.visible && !o.path && this.world.here(o)) { const ax = p.pos.x - o.pos.x, az = p.pos.z - o.pos.z, q = Math.hypot(ax, az); if (q < .75 && q > .01 && Math.abs(p.pos.y - o.pos.y) < 1.2) this.world.tryMove(p.pos, ax / q * (.75 - q), az / q * (.75 - q)); }
     p.targetYaw = Math.atan2(dx, dz); const h = this.world.heightAt(p.pos.x, p.pos.z); p.pos.y += (h - p.pos.y) * Math.min(1, dt * 14); p.moving = true; p.moveSp = sp; p.wasM = true; p.running = run; p.play(run ? 'run' : 'walk', .18); this._st = (this._st || 0) + dt * sp; if (this._st > (run ? 1.75 : 1.05)) { this._st = 0; this.audio.sfx(this.world.def.step || (this.world.onDeck(p.pos.x, p.pos.z) ? 'step_wood' : 'step_grass'), .35, .92 + Math.random() * .16); } this.saveT = (this.saveT || 0) + dt; if (this.saveT > 25) { this.saveT = 0; this.save(); }

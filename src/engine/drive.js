@@ -2,6 +2,13 @@
 const clamp = (a, b, x) => Math.max(a, Math.min(b, x)), ang = (a) => Math.atan2(Math.sin(a), Math.cos(a)), to = (v, t, d) => v < t ? Math.min(t, v + d) : Math.max(t, v - d);
 /** 手感全在这张表里：米每秒、米每二次方秒、弧度每秒 */
 export const FEEL = { slow: .7, walk: 2.15, brisk: 3.15, run: 5.2, accel: 12, brake: 15, runAccel: 10, turnWalk: 10.5, turnRun: 6, briskAfter: .8, briskIn: 1.3, dead: .12 };
+/** 剧本让玩家自己走的那几步（@goto me 某处 &）还没走完，戏就散了，玩家又按了方向：平地一按就归玩家；长卷里正上下台阶（rise）就先走完，最多再等 LED 秒。
+ *  不管的话两股劲对拉，人钉在半当中。给真 = 这一帧还是剧本带着走。长卷、三维都先过这一关 */
+export const LED = 2;
+export function led(g, dt, inp) {
+  const p = g.pl; if (!p?.path || g.gazing || Math.hypot(inp.move.x, inp.move.y) < FEEL.dead) return false; if (p._led !== p.path) { p._led = p.path; p._ledT = 0; }
+  if (p.rise && (p._ledT += dt) < LED) { p.moving = false; return true; } p.rise = null; p.stop(); return false;
+}
 export function drive(g, dt, inp) {
   const p = g.pl, w = g.world, F = FEEL; if (!p || dt <= 0) return; const s = p.wk ||= { v: 0, h: p.yaw, w: 0, b: 0, x: p.pos.x, z: p.pos.z, t: -1, stuck: 0 };
   if (w.time - s.t > .25 || w.time < s.t || Math.hypot(p.pos.x - s.x, p.pos.z - s.z) > .3) { s.v = s.w = s.b = s.stuck = s.yt = 0; s.h = p.yaw; s.st = 0; } s.t = w.time;
