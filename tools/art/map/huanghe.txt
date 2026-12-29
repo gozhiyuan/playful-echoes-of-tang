@@ -1,0 +1,6 @@
+# 黄鹤楼：两个人的大像，三张特写（先后就是“最值得”的先后）。x_hh_xie 用 face 的图当参照，face 先出。装上以后要改哪几行，写在 huanghe.py 开头
+hh_jg_f face face hh_jiang_normal,hh_jiang_surprise,hh_jiang_smile --cols 3
+hh_ch_f face face hh_cui_normal,hh_cui_smile,hh_cui_sad --cols 3
+x_hh_jie cg cg/x_hh_jie
+x_hh_xie cg cg/x_hh_xie
+x_hh_he cg cg/x_hh_he

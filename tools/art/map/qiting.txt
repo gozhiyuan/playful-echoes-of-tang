@@ -1,0 +1,11 @@
+# 旗亭画壁：八个人的大像，两张特写（特写先后就是“最值得”的先后）。老年高适照着年轻的来：先跑 face，再跑 face2。装上以后要改哪几行，写在 qiting.py 开头
+qt_chl_f face face qt_chl_normal,qt_chl_laugh,qt_chl_serious --cols 3
+qt_gao_f face face qt_gao_normal,qt_gao_smile,qt_gao_sad --cols 3
+qt_zhi_f face face qt_zhi_normal,qt_zhi_laugh,qt_zhi_sad --cols 3
+qt_sg_f face face qt_shuang_normal,qt_shuang_smile,qt_shuang_sad --cols 3
+qt_zg_f face face qt_zhang_normal,qt_zhang_smile,qt_zhang_sad --cols 3
+qt_nz_f face face qt_niangzi_normal,qt_niangzi_surprise,qt_niangzi_sad --cols 3
+qt_bing_f face face qt_bing_normal,qt_bing_smile,qt_bing_sad --cols 3
+qt_gaol_f face face qt_gaolao_normal,qt_gaolao_smile,qt_gaolao_sad --cols 3
+x_qiting_dao cg cg/x_qiting_dao
+x_qiting_jiao cg cg/x_qiting_jiao
