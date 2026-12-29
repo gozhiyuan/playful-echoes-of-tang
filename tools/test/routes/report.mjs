@@ -33,6 +33,7 @@ export function writeRoutes({ X, R, A, P, K, F, quiet, L, commit, chapterHash, w
 - 前后照应：${cnt(by('cross'))}
 - 进诗卷的诗：${cnt(by('poem'))}
 - 其余写进卷末的路：${cnt(by('road', (e) => !hiddenOf(e)))}
+- 主线里听得见的外传引子：${cnt(by('lead'))}
 - 走近了能上手的：${cnt(by('touch'))}
 - 走法 ${Object.keys(R.W).length} 段，真走通 ${okN(Object.keys(R.W))} 段，其中 ${Object.keys(R.W).filter((i) => segs[i]?.ok && stale(i)).length} 段走过以后走法或剧本又改了
 
@@ -57,6 +58,7 @@ ${T('重走才有的', by('again'))}
 ${T('前后照应', by('cross'))}
 ${T('进诗卷的诗', by('poem'))}
 ${T('写进卷末的路', by('road', (e) => !hiddenOf(e)))}
+${T('外传的引子', by('lead'))}
 ${T('走近了能上手的', by('touch'))}`;
   fs.writeFileSync(path.join(ROOT, 'docs/V2/ROUTES.md'), txt.replace(/\n{3,}/g, '\n\n'));
   // HIDDEN.md 第一张表的末两列：按节点名认条目
