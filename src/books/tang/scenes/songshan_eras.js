@@ -10,8 +10,8 @@ export function songshanPoints(w) {
   p('west', 21.6, -64.8, 240); p('start', 31.4, -55.6, 18); p('shimen', 34.1, -43.2, 180); p('sm_l', 32.2, -45.3, 90); p('sm_r', 35.7, -45, 270); p('crack', 37.1, -46.2, 118);
   p('desk_me', 31.9, -37.6, 262); p('desk', 29.7, -38, 82); p('dufu', 28.1, -38.2, 82); p('corn', 28, -38.3, 82); p('kid', 35.6, -40, 215); p('kid_sign', 36.9, -41.2, 235); p('desk_b', 30.7, -36, 200);
   p('boy', 30.6, 8.2, 60); p('horse', 33.2, 6.4, 80); p('horse_b', 36, 5.6, 262);
-  p('sl', 4, -2.75, 0); p('seat_me', 3.4, 1.3, 172); p('table', .6, 2.5, 140); p('sd', 6.75, -1.8, 292); p('sc', 6.5, .8, 246); p('sy', 1.1, -.8, 90); p('stele', 4.2, 4.4, 180); p('tour1', 6.6, 1.6, 190); p('tour2', -24.4, -3.9, 262);
-  p('pine', -13.6, 18.4, 285); p('corner', -24.4, 3.9, 312); p('ter_me', -26.6, 1.1, 268); p('terrace', -26.8, -1.1, 262); p('door26', -19.1, 4.95, 90); p('river', -78, -9, 90, -10);
+  p('sl', 4, -2.3, 0); p('seat_me', 3.4, 1.3, 172); p('table', .6, 2.5, 140); p('sd', 6.75, -1.8, 292); p('sc', 6.5, .8, 246); p('sy', 1.1, -.8, 90); p('sy_d', 6.15, 1.6, 246); p('stele', 4.2, 4.4, 180); p('tour1', 6.6, 1.6, 190); p('tour2', -24.4, -3.9, 262);
+  p('pine', -13.6, 18.4, 285); p('corner', -24.4, 3.9, 312); p('ter_me', -26.6, 1.1, 268); p('terrace', -26.95, -2.3, 262); p('door26', -19.1, 4.95, 90); p('river', -78, -9, 90, -10);
 }
 const FIX = "flag.leave_corner=='fix'", BOARD = "flag.leave_corner=='board'";
 export function songshanEras(w, { height, edge, north, base }) {
@@ -57,6 +57,8 @@ export function songshanEras(w, { height, edge, north, base }) {
       const side = []; for (let i = 0; i < 30; i++) { const [x, z, tx, tz] = north.at(.97 - i * .03), l = Math.hypot(tx, tz) || 1, s = i % 2 ? 1 : -1, d = 1.35 + (i * 7 % 5) * .12, X = x - tz / l * d * s, Z = z + tx / l * d * s, r = .2 + (i * 3 % 4) * .06; if (z > 12 || w.onDeck(X, Z)) continue; const g = N.rock(80 + i, { sy: .7, top: '#b9bd92', mid: '#b9ab8c', base: '#9a8a6e', detail: 3 }); g.scale(r, r, r); side.push(g.translate(X, height(X, Z), Z)); } G.add(N.mesh(side, N.rockMat()));
       G.add(N.pavers([[9.2, 8.6], [13.5, 10.4], [18.5, 10], [23.5, 9.2], [29.4, 8.2]], height, { width: 1.5, seed: 9, gap: 1.15, skip: (x, z) => w.onDeck(x, z) })); }
     k.put(A.fence({ l: 4.4, h: 1.1, seed: 9 }), 27.4, -34, 70); k.put(A.logs(7), 26.6, -40.6, 100);
+    // 白天丹丘躺在岑勋旁边，袖子让人家压着：多一个垫子
+    G.add(w.when('!flag.c4_feast', at(mk([N.cyl(.42, .44, .1, { color: '#c9ab6b', pos: [0, .05, 0], jitter: .3 }, 14), N.cyl(.2, .2, .102, { color: '#b99a58', pos: [0, .052, 0] }, 12)]), 6.15, 1.6, HY + .06), 745));
     // 席：一张桌子，五副碗筷
     const Y = HY + .06, P = []; k.put(A.table({ w: 3.1, d: 1.6, h: .38, color: '#7a4a36' }), ...TB, 0, { y: Y }); [[0, -.55], [1.15, -.35], [1.05, .45], [-1.2, 0], [-.35, .55]].forEach(([x, z], i) => { P.push(N.cyl(.12, .07, .07, { color: '#dfe3d6', pos: [x, .47, z] }, 14), N.cyl(.085, .085, .012, { color: '#9aa79b', pos: [x + .22, .44, z] }, 12), N.cyl(.007, .009, .3, { color: '#7a4a34', pos: [x - .17, .445, z], rot: [1.57, 0, .1] }, 5), N.cyl(.007, .009, .3, { color: '#7a4a34', pos: [x - .2, .445, z], rot: [1.57, 0, .05] }, 5)); }); P.push(N.ball(.13, { color: '#7f9a86', pos: [.45, .53, -.1], scale: [1, 1.05, 1] }, 2), N.cyl(.04, .06, .12, { color: '#7f9a86', pos: [.45, .68, -.1] }, 10), N.tube([[.55, .52, -.1], [.68, .62, -.1], [.72, .68, -.1]], [.03, .02, .014], { color: '#7f9a86' }, 6)); G.add(at(mk(P), TB[0], TB[1], Y));
     // 羊：没端上来是空盘；开席是半只；第二天剩一条腿，扣在碗底下

@@ -180,6 +180,8 @@ const P = {
   chisel: (T, N) => mesh(T, N, [[cy(T, .011, .011, .2, 7), '#6d7276'], [new T.BoxGeometry(.03, .05, .007).translate(0, -.12, 0), '#9aa2a4'], [cy(T, .018, .013, .018, 8).translate(0, .105, 0), '#565b5e']]),
   // 一段绳：绕两圈，垂一截
   rope: (T, N) => mesh(T, N, [[new T.TorusGeometry(.07, .011, 6, 16).rotateX(1.3), '#4d4034'], [new T.TorusGeometry(.062, .011, 6, 16).rotateX(1.8).rotateY(.4), '#5a4b3c'], [cy(T, .011, .011, .5, 6).translate(.06, -.26, .02), '#4d4034']]),
+  // 底朝天的空酒壶：提着壶底往下倒
+  wjug_dao: (T, N) => { const g = new T.Group(), m = P.wjug(T, N); m.rotation.x = Math.PI; g.add(m); return g; },
   note_up: (T, N) => mesh(T, N, [[bx(T, .1, .085, .003), '#f2dc8a'], ...[-.018, .002, .022].map((y, i) => [bx(T, i ? .07 : .045, .005, .001).translate(i ? 0 : -.012, y, .002), '#3b3a40'])]),
 };
 P.cake ||= P.bread; // 剧本里两种叫法

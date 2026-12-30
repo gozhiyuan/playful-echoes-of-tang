@@ -224,27 +224,49 @@
 @end
 
 ## ch4_libai_meet
+@goto libai sl now face=sl+0,0,-3
+@pose libai idle
+@prop hu at libai/R model=wjug_dao
 @goto me seat_me
 @cam table wide
 : 堂上三个人。一个道士躺着。一个老实人端着杯子，正要说话。
+@cam libai side
 : 还有一个背对着门，拎着酒壶往下倒，一滴也没有。
-@cam libai mid
+@cam libai back
 > ……他身上那件，是我的羽绒服。
 @wait 1400
 : 二十年了。颜色洗没了，拉链早坏了，换成一排布带子。
 : 肩膀上补了一块绸子，绣着半只鹤。
-@look libai me
+@prop mao at libai/B model=feather
+@face libai me
+@prop hu at libai/R model=wjug
+@prop mao to libai+.45,.05,.35 2400 arc=.12 &
+@cam libai mid
+@wait 500
 : 他一转身，后背飘出两根毛。
 @image luoyu
 李白|surprise: ……
 @wait 1200
-@act libai laugh 2
+@prop mao off
+@act libai laugh 1.6 &
 李白|laugh: 杜二！给钱！
+@cam dufu near
+@act dufu shake 1.2 &
 杜甫|smile: 是我押的认得。该你给我。
 李白: 那就记上！
+@act dufu write 2.4 &
+@goto me seat_me+0,0,-1.3 face=sl &
+@goto libai seat_me+.1,0,-.2 face=me &
+@cam libai~me mid
 李白: 贾淳。你过来。站到亮的地方。
+@goto libai seat_me+1,0,-1.2 speed=2.4
+@goto libai seat_me+.1,0,-2.3 speed=2.4
+@goto libai seat_me+-1,0,-1.4 speed=2.4
+@face me sl
+@goto libai seat_me+.1,0,-.35 speed=2.4 face=me &
 @cam libai~me near
 : 他绕着我走了一圈，像人家买马。
+@hand libai me/H 1500 &
 李白: 一条都没多。
 我: 什么？
 李白: 皱纹。
@@ -268,35 +290,53 @@
   @bond libai 5
   : 满堂寂静。杜甫闭上了眼睛。
   李白|surprise: 二十年，你就练了这个本事？
-@act libai point 1.4
+@act libai point 1.4 at=yuandanqiu &
 @cam yuandanqiu mid
 李白: 躺着的是[[元丹丘|c_yuandanqiu]]，这山的主人。他是修道的，正在修躺着。
+@cam yuandanqiu near
 元丹丘: 失礼。起来一趟不容易。
 @cam cenxun mid
+@look libai cenxun
 李白: 端着杯子的是[[岑勋|c_cenxun]]。岑夫子，把那杯喝了！
+@cam cenxun near
+@act cenxun toast 1.8 &
 岑勋: 初次见面，幸会幸会，在下本不善饮，今日实在是——
 李白: 他就是这样。那一杯端了一刻钟了。
 @set c4_met_libai
 @memo libai c4_jacket
 @novel 李白四十五岁，穿着我二十年前落在庐山的那件羽绒服。拉链坏了，换成一排布带子，肩上补了块绸子，绣着半只鹤。他绕着我看了一圈，说一条都没多。说的是皱纹。他是去年春天离开长安的，史书上写“赐金放还”，四个字，很体面。金子已经散光了。
-@cam libai mid
+@look libai none
+@goto libai sl face=yuandanqiu &
+@cam table wide
 李白: 贾淳说酒没了。丹丘，酒没了？
 元丹丘: 窖里还有十二坛。
+@cam dufu near
 杜甫: 那是初三的数目。今日十九。
-@wait 1000
+@goto libai sl face=table &
+@wait 900
+@goto libai sl face=table
+@cam libai mid
+@pose libai sit
+@wait 500
 @act libai give 2 &
+@wait 500
+@prop hu to sl+.55,.54,.95 900 arc=.02
 : 他把空壶放回桌上，放得很慢，像放一个睡着的孩子。
 李白|serious: 故人二十年来一回，没有酒，没有肉。
 李白: 杜二，这一笔你别记。丢人。
 杜甫: 沽酒的孩子就在门外，等着结上回的账。
 元丹丘: 肉……我那丹炉，贾兄有空去看看。别声张。
+@cam libai~me mid
+@act libai point 1.6 &
 李白: 贾淳，你去！离天黑还有三个时辰，不急！
 @cam free
 
 ## ch4_libai_chat
-@cam libai~me near
+@goto me sl+-1.1,0,.05 face=libai
+@cam me~libai near
 @if hour>0 && flag.c4_h_sword && !flag.c4_sword
   李白: 崖边那把剑？我的。
+  @act libai standup 1 &
   李白: 走，我去跟它打个招呼。
   ? 陪他去（一个时辰）
     -> ch4_sword_go
@@ -304,37 +344,83 @@
     李白: 对。它又不会走。
 @elif !flag.c4_libai1
   @set c4_libai1
+  @prop hu at libai/R model=wjug
+  @pose me sit
+  @hand libai libai/H 2600 &
+  @wait 900
+  : 他把空壶贴在耳朵上，摇了两下。
+  @look libai me
   李白: 你看我像不像丢了官的人？
   ? “像丢了官，还像捡了钱。”
     @bond libai 3
+    @act libai laugh 1.6 &
     李白|laugh: 就是这个！杜二，记后头！
+    @look libai dufu
+    @cam dufu near
+    @act dufu write 2 &
+    @wait 1500
   ? “你难过吗？”
     @bond libai 3
     @heart qing 1
+    @prop hu to sl+.55,.54,.95 420 arc=.04
+    @look libai none
+    @cam libai near
     李白: 我在长安写了三年牡丹。
     李白: 牡丹很好看。可是贾淳，三年。
+    @cam libai hands
+    @prop bei at libai/R model=jiuzhan
+    @hand libai libai/R L rub=.03 2600 &
+    @wait 700
     : 他转了转空杯子。
+    @cam me~libai near
+    @prop bei off
+    @look libai me
     李白: 肉呢？
+  @prop hu at sl+.55,.54,.95 model=wjug
 @elif flag.ww_friend=='friend' && !flag.c4_ask_ww
   @set c4_ask_ww
+  @pose me sit
+  @look libai me
   李白: 听说你去过王维的山。他跟你说什么了？
   我: 没说什么。
   李白: 没说了多久？
   我: 一下午。
+  @cam libai near
+  @act libai nod 1 &
+  @wait 900
+  @act libai nod 1 &
   李白|laugh: 那是真拿你当朋友！他冲我点头，点了三年！
 @elif !flag.c4_libai2
   @set c4_libai2
+  @pose me sit
+  @look libai dufu
+  @cam dufu mid
+  @act dufu write 3 &
+  @wait 900
   李白: 杜二这个人，好。就是太认真。
+  @cam libai near
   李白: 我说我梦见[[骑鲸|d_qijing]]，他问我，鲸鱼什么价。
+  @cam me~libai near
   我: 他很敬你。
+  @look libai none
   李白: 我知道。所以我每天早上起来，先想想今天别丢人。
+  @look libai me
   李白|laugh: 一般想到中午。
 @elif flag.told_line
+  @pose me sit
+  @look libai dufu
+  @wait 500
+  @look libai me
+  @hand libai libai/H 1300 &
   李白: 庐山那句，我跟杜二说是天给的。你别拆我。
 @else
+  @pose me sit
+  @look libai me
   李白: 庐山那晚你憋着一句话，憋得脸都红了。
   李白: 我那会儿就想，这个人，能交。
 @end
+@look libai none
+@pose me idle
 @cam free
 
 // ───────── 三、肉 ─────────
@@ -390,7 +476,7 @@
 @set c4_lamb
 @item lamb 1
 元丹丘: 端过去就说是山里捡的。杜二会问在哪儿捡的，你就说，丹炉里。
-@move yuandanqiu sy
+@move yuandanqiu sy_d
 @if flag.c4_wine
   > 酒有了，肉有了。
 @end
@@ -542,48 +628,83 @@
   岑勋: 贾兄，在下敬你，实不相瞒——
   : 那边喊开席了。
 @else
+  @act cenxun toast 1.8 &
   岑勋: 贾兄，在下敬你——实不相瞒，我——
+  @cam yuandanqiu~cenxun near
   元丹丘: 岑夫子，你压着我袖子了。
+  @look cenxun yuandanqiu
+  @hand cenxun yuandanqiu/B L 1100 &
+  @wait 500
   岑勋: ……失礼。
+  @look cenxun me
   ? 坐下，听他把话说完（一个时辰）
     -> ch4_cen_hear
   ? “你先喝，我待会儿来。”
+    @cam cenxun near
     岑勋: 好，好。我等着。
     > 他真的端着杯子等。
 @end
+@look cenxun none
 @cam free
 
 ## ch4_cen_hear
 @hour 1
 @set c4_cen_heard
-@goto me sc+-1,0,0
+@goto me sc+-1,0,.5 face=cenxun
 @pose me sit
-@cam cenxun mid
+@cam me~cenxun near
+@look cenxun me
 岑勋: 实不相瞒，我并不会喝酒。
+@cam cenxun near
+@look cenxun yuandanqiu
+@wait 800
+@look cenxun libai
+@wait 800
 : 我等着。他也等着，才发现没有人打断他。
+@look cenxun me
 岑勋|surprise: ……还可以往下说？
+@act me nod 1 &
 我: 你说。
+@look cenxun yuandanqiu
 岑勋: 我是来看丹丘的。说好住三天。
+@look cenxun me
 岑勋: 那是六月里的事。
+@cam me~cenxun near
+@act cenxun toast 1.4 &
 岑勋: 每回收拾好包袱，太白兄就说，喝完这杯再走。我从来没喝完过。
 ? “你可以偷偷走。”
+  @look cenxun shimen
   岑勋: 走过一回。走到石门，听见里头在笑。
+  @look cenxun me
   岑勋: 我就想，笑什么呢？回来一问，忘了。
 ? “其实你挺高兴的。”
   @heart qing 1
+  @look cenxun cenxun+0,.3,.6
+  @wait 700
   : 他想了想，脸红了，不是酒。
+@cam cenxun near
+@look cenxun cenxun+0,.3,.6
 岑勋: 我在家里，没有人等我把话说完。
+@look cenxun libai
 岑勋: 在这儿也没有。但在这儿热闹。
+@look cenxun me
 岑勋: 石头上有我刻的字，贾兄看见没有？走不成一回，刻一道。
 岑勋|smile: 我说完了。
+@cam cenxun near
+@act cenxun drink 1.8
 @act cenxun cough &
 : 他把那杯端了一上午的酒喝了，呛得直咳。
+@look cenxun none
 @memo cenxun c4_cen
 @road c4_cen
 @novel 岑勋是来看朋友的，说好住三天，住到了秋天。每回要走，李白就叫他喝完这杯。他的客气话从来说不到第三句。我那天坐下来听他说完了，也就一盏茶的工夫。说完他自己都有点不习惯。
 @pose me idle
 
 ## ch4_danqiu
+@if !flag.c4_song
+  @goto me sy_d+1.05,0,-.1 face=yuandanqiu
+  @pose me sit
+@end
 @cam yuandanqiu~me near
 @if flag.c4_song
   元丹丘: 别动我。我在炼。
@@ -593,21 +714,38 @@
   元丹丘: 牌子挂上了，心里就踏实了。跟修好了一样。
 @elif flag.c4_brow && !flag.c4_brow2
   @set c4_brow2
+  @pose yuandanqiu sit
+  @look yuandanqiu me
+  @hand yuandanqiu yuandanqiu/H 2200 &
+  @wait 600
   元丹丘: 你看我这眉毛，像不像真人？
   我: 像少了半个。
+  @look yuandanqiu none
+  @pose yuandanqiu lie
 @elif !flag.c4_dan1
   @set c4_dan1
   元丹丘: 太白说你不会老。
+  @pose yuandanqiu sit
+  @look yuandanqiu me
+  @wait 700
   元丹丘: 我修了二十年，就想知道这个。你怎么弄的？
   ? “多睡觉。”
     元丹丘|smile: 我就知道！路子是对的！
+    @look yuandanqiu none
+    @pose yuandanqiu lie
+    @emote yuandanqiu 闭眼
+    @wait 900
   ? “说实话，我也没觉得占了便宜。”
     @heart jing 1
+    @look yuandanqiu none
+    @pose yuandanqiu lie
+    @wait 600
     元丹丘: ……那算了。那我还是躺着。
 @else
   元丹丘: 那露台原来能躺四个人。去年塌了一角，现在躺三个半。
   元丹丘: 我一直想修。一直。
 @end
+@pose me idle
 @cam free
 
 ## ch4_corner
@@ -647,7 +785,7 @@
 > 我没学过这个。我只会补纸。
 @memo yuandanqiu c4_fix
 @road c4_fix
-@move yuandanqiu sy
+@move yuandanqiu sy_d
 
 ## ch4_corner_board
 @set leave_corner board
@@ -999,7 +1137,7 @@
 @elif flag.c4_morning && !flag.c4_leg
   @set c4_leg
   @know c4_leg
-  @goto cat sl+1.2,0,3.3 now
+  @goto cat sl+1.2,0,2.85 now
   @cam table mid
   : 杯盘都没有收。当中扣着一只大碗，猫坐在碗跟前。
   : 我掀开一条缝。一条羊腿。碗底压着张条子：“余一腿。防猫。”
@@ -1150,16 +1288,22 @@
 
 ## ch4_terrace
 @music none
-@goto me ter_me
-@pose me sit
+@prop bei at libai/R model=jiuzhan
+@goto me terrace+1.15,0,-.1 face=river
 @cam terrace wide
 @wait 1200
 : 露台下面就是河。他坐在最边上，身上只剩一件单衣。
 @if flag.leave_corner=='fix'
+  @look libai corner
   李白: 坐。这一角谁修的？真丑。……真稳。
 @else
+  @look libai me
   李白: 坐。小心那一角，塌的。
 @end
+@pose me sit
+@look libai none
+@cam libai~me near
+@act libai shiver 2.2 &
 李白: 冷了。二十年没觉得秋天冷。
 @if flag.c4_coat=='keep'
   李白: 你说留着，我没听。……你别得意。
@@ -1167,17 +1311,27 @@
   李白: “冬天还早。”谁说的？
   我: 我说的。
 @end
+@look me libai
 我: 去要回来？
+@act libai shake 1.2 &
 李白: 不要。当了就是当了。
-@cam libai~me near
+@cam libai near
+@fx leaf terrace+.2,.9,.4 .5
 : 风把他的鬓角掀起来。里头有一根白的。
+@look libai me
+@hand libai libai/H L 1500 &
 李白: 看见了？
+@look libai table
 李白: 子美上个月就看见了。他没说。他那个人，不说的时候，脸上写得最清楚。
+@look libai me
+@cam libai~me near
 李白: 你给我拔了。
 ? 拔掉它
   @set c4_hair pulled
   @heart qing 1
   @bond libai 3
+  @hand me libai/H 1500 &
+  @wait 1100
   @cg c4_hair push 8000
   : 很细，很轻。他接过去，对着太阳看。
   李白: 早上还是黑的。
@@ -1191,12 +1345,22 @@
 @image baifa
 @memo libai c4_hair
 @cg none
+@look libai none
+@look me none
+@cam me~libai near
 李白: 头一回见你，我二十五。第二回，四十三。今天四十五。
 李白: 我起先当你是仙人。
+@look me libai
 我: 后来呢？
+@look libai me
+@cam libai~me near
 李白: 后来看你啃羊腿。不像。
+@look libai river
 李白|serious: 你来一阵，走一阵。每回看我，都像在看一样快要没有的东西。
+@cam libai near
+@look libai me
 李白: 贾淳。你知道后来的事，是不是？
+@cam terrace wide
 @wait 1000
 > 河在下面响。
 ? 把知道的，都告诉他
@@ -1217,32 +1381,66 @@
 
 ## ch4_truth_told
 @road c4_truth
+@cam libai~me near
+@look libai none
+@look me river
 我: 再过十年，会有一场大乱。从北边来。洛阳先丢，然后是长安。
+@cam libai near
 李白: 死人吗。
 我: 死人。
+@look libai me
 李白: 多少。
+@cam me near
+@look me me+0,.3,.7
 > 史书上有数字。户部的册子，前后差了三千多万。我张了两次嘴。
 我: ……很多。
+@cam libai~me near
 李白: 拦得住吗？
+@act me shake 1.2 &
 我: 拦不住。我想过。
+@prop bei to terrace+.55,.01,.35 240 arc=.03
+@look libai table
+@cam libai~me mid
+@pose libai idle
+@wait 300
 李白: 我可以上书——
+@wait 700
+@pose libai sit
+@look libai none
 : 他自己停住了。去年春天，他刚从那扇门里被客客气气地请出来。
+@look libai me
 李白: 那你今晚还喝得下？
+@cam me near
+@prop bei to me/R 320 arc=.04
+@act me drink 1.8
 我: 所以我今晚才喝。
+@cam libai near
+@look libai table
 李白: 别告诉子美。他会去算的。
+@wait 600
+@look libai none
 李白: 他会一个一个地算。
 @novel 我全说了。十年以后，从北边来，洛阳，长安。他问死人吗，我说死人，他问多少，我说很多。我没敢说数字。他想上书，话说一半自己停住了，因为他去年刚被请出来。后来他叫我别告诉杜甫。他说，他会一个一个地算。
 -> ch4_remember
 
 ## ch4_truth_half
+@cam libai~me near
+@look me libai
 我: 你的诗，都在。
+@look libai me
 李白: 都在？
 我: 都在。
 > 其实只剩十分之一。我做这一行的，我比谁都清楚。
+@cam libai near
+@look libai none
+@act libai drink 1.8 &
 : 他没有马上高兴。他把这两个字放在嘴里，像尝一口酒。
 李白: 你说的是诗在。
+@look libai me
 李白|smile: 没说人。
+@look me me+0,.3,.7
 我: ……
+@cam libai~me near
 李白: 行了。你这个人，不会只撒一半的谎。
 @hand libai me/B 1500 &
 : 他拍了拍我的背，倒像是在安慰我。
@@ -1250,10 +1448,19 @@
 -> ch4_remember
 
 ## ch4_truth_hidden
+@cam libai~me near
+@look me me+-.15,.4,.35
+@look libai me
 李白: 贾淳。
 李白: 你一说谎，就看自己的手。
+@cam me near
+@hand me me/F 2600 &
+@wait 500
 : 我把手放到了膝盖底下。
+@cam libai~me near
+@look me libai
 李白|laugh: 庐山那回就这样！
+@look libai none
 李白: 好。你不说，就是不好。不好的事，早一天知道，就多难受一天。
 李白: 你替我省了好些天。
 @novel 他问我知不知道后来的事，我说不知道。他说，你一说谎就看自己的手。我把手藏起来，已经晚了。他倒没有再问，只说，不好的事早一天知道，就多难受一天，你替我省了好些天。
@@ -1265,14 +1472,23 @@
 @wait 900
 : 太阳全下去了。河还有一点光，像一条没烧完的灰。
 @image luori
+@prop bei at terrace+.55,.01,.35 model=jiuzhan
+@look libai none
+@look me none
 李白: 那我问个小的。
-@cam libai near
+@hand libai terrace+-.42,.62,.5 rub=.03 stay &
+@cam libai~me near
 李白: 会有人记得我吗？
+@look me libai
+@cam libai side
 : 他没有看我。他一只手抠着栏杆上的木刺，像个等着分糖的孩子，又怕被人看出来。
 ? “会。小孩子都会背。”
   @set c4_remember children
   @heart qing 1
   @bond libai 6
+  @hand libai none
+  @look libai me
+  @cam libai~me near
   李白: 小孩？
   我: 六七岁的，话还说不利索的那种。
   李白: 背哪首？
@@ -1282,28 +1498,55 @@
   @set c4_remember kings
   @heart hao 1
   @bond libai 6
+  @look libai table
+  @hand libai libai/H 1300 &
+  @cam libai~me near
   李白|surprise: 小声点！
+  @look libai me
   李白|laugh: ……再说一遍。
 ? “我记得。”
   @set c4_remember me
   @heart jing 1
   @bond libai 8
+  @hand libai none
+  @look libai me
+  @cam libai~me near
   李白: 就你一个？
+  @act me nod 1 &
   我: 就我一个。
+  @prop bei to terrace+.8,.01,.45 500 arc=0
   李白: ……够凑一桌了。
 @memo libai c4_remember
 @novel 他问我，会不会有人记得他。问的时候没有看我，在抠栏杆上的木刺。
 @time night
+@hand libai none
+@look libai river+0,30,0
+@look me river+0,30,0
 @cam terrace wide
 : 月亮从河那头出来了，很大，黄的，还没洗干净。
+@cam me~libai near
 李白: 它倒是谁都见过。它记得谁？
 : 酒劲上来了。我舌头有点大，月亮有两个。
+@act me pointup 1.8 &
 我: 我哪知道。你替我问问月亮吧。
+@act libai nod 1 &
 李白: 行。
 @sfx echo
 元丹丘: 羊——凉——了——！
-@act libai wipe &
+@look libai table
+@wait 500
+@cam libai~me near
+@act libai wipe 1.6
+@look libai none
+@pose libai idle
+@pose me idle
+@wait 500
+@hand libai me/B stay 1200 &
 : 他拿袖子抹了一把脸，拽着我就走。
+@prop bei off
+@cam terrace wide
+@goto libai terrace+.3,0,-6 run &
+@goto me terrace+1.2,0,-5.2 run &
 李白: 走！我想起来几句，热的，得趁热。
 -> ch4_song
 
@@ -1372,7 +1615,7 @@
 杜甫: ……账不改。诗也不改。
 杜甫: 两边都是真的。
 @image zhangben
-@goto cat sl+1.2,0,3.3 now
+@goto cat sl+1.2,0,2.85 now
 @pose cat sit
 : 猫守着桌上一只倒扣的碗，伸了伸爪子。杜甫低头去拦，簪子滑进了砚台。
 ? 替他捞出来

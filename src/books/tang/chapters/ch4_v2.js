@@ -12,7 +12,8 @@ export default {
     { id: 'libai', name: '李白', model: L, at: 'sm_r', pose: 'idle', era: E, if: 'flag.c4_morning && !flag.c4_parted', talk: 'ch4_libai', wander: 0 },
     { id: 'libai', name: '李白', model: L, at: 'sl', pose: 'sleep', era: E, if: 'flag.c4_song && !flag.c4_parted', talk: 'ch4_libai', wander: 0 },
     { id: 'libai', name: '李白', model: L, at: 'terrace', pose: 'sit', era: E, if: 'flag.c4_feast && !flag.c4_parted', talk: 'ch4_libai', wander: 0 },
-    { id: 'libai', name: '李白', model: L, at: 'sl', pose: 'idle', era: E, if: 'flag.c4_wine && !flag.c4_parted', talk: 'ch4_libai', wander: 0 },
+    { id: 'libai', name: '李白', model: L, at: 'sl', pose: 'sit', era: E, if: 'flag.c4_wine && !flag.c4_parted', talk: 'ch4_libai', wander: 0 },
+    { id: 'libai', name: '李白', model: 'libai_coat', face: 'libai_mid', at: 'sl', pose: 'sit', era: E, if: 'flag.c4_met_libai && !flag.c4_parted', talk: 'ch4_libai', wander: 0 },
     { id: 'libai', name: '李白', model: 'libai_coat', face: 'libai_mid', at: 'sl', pose: 'idle', era: E, if: 'flag.c4_met_dufu && !flag.c4_parted', talk: 'ch4_libai', wander: 0 },
     { id: 'dufu', name: '杜甫', model: 'dufu', at: 'grass2', pose: 'sit', era: E, if: DAY2, talk: 'ch4_dufu', wander: 0 },
     { id: 'dufu', name: '杜甫', model: 'dufu', at: 'sm_l', pose: 'idle', era: E, if: 'flag.c4_morning && !flag.c4_parted', talk: 'ch4_dufu', wander: 0 },
@@ -20,6 +21,7 @@ export default {
     { id: 'dufu', name: '杜甫', model: 'dufu', at: 'dufu', pose: 'write', era: E, if: '!flag.c4_met_dufu', talk: 'ch4_meet', wander: 0 },
     { id: 'cenxun', name: '岑勋', model: 'cenxun', at: 'sc', pose: 'sit', era: E, if: DAY2, talk: 'ch4_day_cen', wander: 0 },
     { id: 'cenxun', name: '岑勋', model: 'cenxun', at: 'sc', pose: 'sit', era: E, if: 'flag.c4_met_dufu && !flag.c4_morning', talk: 'ch4_cenxun', wander: 0 },
+    { id: 'yuandanqiu', name: '元丹丘', model: 'yuandanqiu', at: 'sy_d', pose: 'lie', era: E, if: 'flag.c4_met_dufu && !flag.c4_feast', talk: 'ch4_danqiu', wander: 0 },
     { id: 'yuandanqiu', name: '元丹丘', model: 'yuandanqiu', at: 'sy', pose: 'lie', era: E, if: 'flag.c4_met_dufu && !flag.c4_morning', talk: 'ch4_danqiu', wander: 0 },
     { id: 'wineboy', name: '沽酒童子', model: 'wineboy', at: 'boy', pose: 'idle', era: E, if: 'flag.c4_met_dufu && !flag.c4_feast', talk: 'ch4_boy', wander: 0 },
     { id: 'horse', name: '五花马', model: 'horse_wuhua', at: 'horse_b', pose: 'idle', era: E, if: 'flag.c4_met_dufu && !flag.c4_wine', talk: 'ch4_boy', wander: 0 },
@@ -29,6 +31,9 @@ export default {
     { id: 'tour1', name: '游客', model: 'tourist_m', at: 'tour1', pose: 'sit', era: N, talk: 'ch4_o_stele', wander: 0 }, { id: 'tour2', name: '游客', model: 'tourist_f', at: 'tour2', pose: 'idle', era: N, talk: 'ch4_o_tai', wander: 0 },
     { id: 'monk26', name: '和尚', model: 'monk', at: 'door26', pose: 'point', era: N, if: '!flag.x_tuiqiao_done', talk: 'ch4_o_monk', wander: 0 },
   ],
+  // 岑勋那杯酒，从早端到晚；李白的空壶搁在桌上
+  props: [{ id: 'cup_cen', at: 'cenxun/R', model: 'cup', if: 'flag.c4_met_dufu && !flag.c4_feast' }, { id: 'hu', at: 'sl+.55,.54,.95', model: 'wjug', if: 'flag.c4_met_libai && !flag.c4_wine' },
+    { id: 'ben_du', at: 'dufu/L', model: 'benzi', if: 'flag.c4_met_dufu && !flag.c4_parted && (!flag.one_more_day || flag.c4_extra_done)' }],   // 杜甫的本子不离手，只有多出来的那天放下了
   hotspots: [
     { id: 'gate', at: 'shimen', r: 1.6, era: E, label: '石门', node: 'ch4_shimen_look', if: 'flag.c4_met_dufu && !flag.c4_morning' },
     { id: 'gate2', at: 'shimen', r: 2, era: E, label: '石门', node: 'ch4_shimen', if: 'flag.c4_morning' },
@@ -73,8 +78,8 @@ export default {
     { id: 's4_leg', title: '防猫', if: 'flag.c4_dufu_night && !flag.one_more_day && !flag.c4_parted', done: 'flag.c4_leg', text: '堂上扣着一只碗，猫守着不走。底下是什么？', at: 'table' },
   ],
   needs: {
-    points: ['door26', 'horse_b', 'tour1', 'tour2', 'west', 'start', 'sm_l', 'shimen', 'crack', 'sm_r', 'desk_me', 'desk', 'dufu', 'corn', 'kid', 'boy', 'horse', 'seat_me', 'sl', 'table', 'stele', 'sd', 'sc', 'sy', 'furnace', 'grass1', 'grass2', 'grass3', 'pine', 'corner', 'ter_me', 'terrace', 'river'],
-    panels: ['shimen', 'tang', 'lutai'], cg: ['c4_river', 'c4_cup', 'c4_hair', 'c4_night', 'c4_part', 'c4_crack', 'c4_kong'], items: ['wjug'],
+    points: ['door26', 'horse_b', 'tour1', 'tour2', 'west', 'start', 'sm_l', 'shimen', 'crack', 'sm_r', 'desk_me', 'desk', 'dufu', 'corn', 'kid', 'boy', 'horse', 'seat_me', 'sl', 'table', 'stele', 'sd', 'sc', 'sy', 'sy_d', 'furnace', 'grass1', 'grass2', 'grass3', 'pine', 'corner', 'ter_me', 'terrace', 'river'],
+    panels: ['shimen', 'tang', 'lutai'], cg: ['c4_river', 'c4_cup', 'c4_hair', 'c4_night', 'c4_part', 'c4_crack', 'c4_kong'], items: ['wjug', 'wjug_dao', 'jiuzhan', 'feather'],
   },
   // 传杯：when 见 modes/beimoting_s.js。pass 传得顺，spill 洒了，slow 停在你手里，out_* 有人睡着，last 只剩两个人
   lines: {
