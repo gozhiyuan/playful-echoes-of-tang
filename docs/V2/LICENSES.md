@@ -11,6 +11,7 @@
 | 放大、抠图、深度图 | Real-ESRGAN（BSD-3）、BiRefNet（MIT）、MiDaS（MIT） | 见左 | 模型不进 |
 | V1 三维模型、贴图、立绘、配乐 | 本项目代码生成 | 本项目 | 是 |
 | V2 三维人物（图转立体） | 转身图由 FLUX.2 klein 4B 生成 → TRELLIS-image-large 转立体 → `tools/models3d/rig.py` 绑骨 | TRELLIS 代码与权重 MIT；DINOv2、FlexiCubes Apache-2.0 | 成品 .glb 进，模型不进 |
+| V2 三维人物（现用，Silk 3.2 改造） | 身子、衣料、手指骨架：用户提供的 Silk 3.2 包（用户用 AI 工具制作，专为本项目）；脸：本机 FLUX.2 klein 4B 照本项目立绘画正面，MediaPipe 认五官，`tools/models3d/silk/` 拼装 | 包由用户提供，包内没有写授权条款，上架前请用户确认；FLUX.2 klein 4B、MediaPipe 均 Apache-2.0 | 成品 .glb 进，模型和原包不进 |
 | V1 朗诵与旁白 | Kokoro-82M v1.1-zh | Apache-2.0 | 声音进，模型不进 |
 | V2 配音（选定后） | VoxCPM2；声音由文字描述造出，不模仿任何真人 | Apache-2.0 | 声音进，模型不进 |
 | V2 声景 | ESC-50 里原作者标 CC0 的单条录音，清单见 `tools/audio/cc0_sources.json` | CC0（逐条看过标注；整个数据集另有非商用条款，只取了 CC0 的那些） | 是 |
