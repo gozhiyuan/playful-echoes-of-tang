@@ -2,7 +2,7 @@
 每片叶子跟着它根底下那块布走（骨头权重照抄），所以抬手、坐下都不会脱开。"""
 import numpy as np
 from scipy.spatial import cKDTree
-from head import Part,nrm
+from head import Part,nrm,tube
 hexc=lambda h:np.array([int(h[i:i+2],16) for i in(1,3,5)])/255.
 def cape(kit,L,o):
     rng=np.random.default_rng(11);sh,el,ha=(kit.pos[n] for n in('upperarm_L','forearm_L','hand_L'));c0=hexc(o.get('straw','#a98a4c'));low=o.get('straw_y',.50);Q=[p for p in L if p.tag in('robe','sleeve','belt','collar')];QP=np.concatenate([p.P for p in Q]);QN=np.concatenate([p.N for p in Q]);T=cKDTree(QP)
@@ -23,3 +23,17 @@ def cape(kit,L,o):
             t=rng.uniform(.70,1.12)*(c0*rng.uniform(.95,1.05,3));C+=[t*.62,t*.62,t*.95,t*.95,t*1.12];J+=[p.J[w]]*5;W+=[p.W[w]]*5;F+=[[n,n+1,n+3],[n,n+3,n+2],[n+2,n+3,n+4]];n+=5
     # 领口一圈草绳
     z=Part(np.array(P),np.array(F),np.clip(np.array(C),0,1),np.array(J),np.array(W),N=np.array(N),tag='straw');return z
+
+def rope(L,o):   # 腰里勒一根草绳，前头打个蝴蝶结。绳子贴着衣裳最外头那层走，骨头权重照抄底下的布
+    y=o.get('rope_y',.985);c=hexc(o.get('ropec','#b89a5c'));Q=[p for p in L if p.tag in('robe','belt','collar')];P=np.concatenate([p.P for p in Q]);J=np.concatenate([p.J for p in Q]);W=np.concatenate([p.W for p in Q])
+    m=(np.abs(P[:,1]-y)<.03)&(np.abs(P[:,0])<.26);P,J,W=P[m],J[m],W[m];c0=np.array([0,y,(P[:,2].min()+P[:,2].max())/2]);a=np.linspace(-np.pi,np.pi,57);pa=np.arctan2(P[:,0],P[:,2]-c0[2]);rr=np.hypot(P[:,0],P[:,2]-c0[2])
+    R=np.array([rr[np.abs((pa-t+np.pi)%(2*np.pi)-np.pi)<.16].max(initial=0) for t in a]);R=np.where(R>0,R,np.median(R));R=np.convolve(np.r_[R[-4:-1],R,R[1:4]],np.ones(7)/7,'valid')+.004
+    path=np.c_[np.sin(a)*R,y+.004*np.sin(a*3),c0[2]+np.cos(a)*R];T=cKDTree(P);jw=lambda q:(J[T.query(q)[1]],W[T.query(q)[1]]);out=[];z=path[28]+[0,0,.006]
+    def add(q,r,n=8):q=np.asarray(q,float);j,w=jw(np.repeat(z[None],len(q),0) if len(q)<30 else q);out.append(tube(q,r,c,j,w,n,'belt',5))
+    for k in(-1,1):add(path+[0,k*.0065,0],.0072)
+    t=np.linspace(0,1,13)
+    for s in(-1,1):
+        add(np.c_[z[0]+s*.062*np.sin(t*np.pi)*(1-.1*t),z[1]+.030*np.sin(t*2*np.pi)-.006*np.sin(t*np.pi),z[2]+.006+.014*np.sin(t*np.pi)],.0058)          # 两只耳朵
+        add(np.c_[z[0]+s*(.010+.040*t),z[1]-.005-(.115+.03*(s>0))*t,z[2]+.010-.006*t+.010*np.sin(t*np.pi)],.0056*(1-.35*t))                                # 两根绳头
+    add(np.c_[z[0]+np.linspace(-.012,.012,5),np.full(5,z[1]),np.full(5,z[2]+.012)],np.array([.004,.012,.014,.012,.004]))
+    return out

@@ -80,7 +80,7 @@ def wrap(o,head,h1,h2,col,tail=True,bun=False):
     if tail:
         for s,l in((-1,.10),(1,.075)):
             t=np.linspace(0,1,6);out.append(ribbon(np.c_[.012+s*(.012+.030*t),y0-l*t,zb-.014-.016*np.sin(t*2.5)],np.interp(t,[0,.3,1],[.006,.013,.017]),[h1,h2],np.asarray(col)*.98,'hat'))
-    if bun is not False:out.append(ball(c+[0,.088,-.045],(.026,.026,.024),head,bun,14,9,0,.3,'hair'))
+    if bun is not False:out.append(ball(c+[0,.074,-.036],(.026,.026,.024),head,bun,14,9,0,.3,'hair'))
     return out
 def ballcap(o,head,col):
     """小学生的黄帽子：圆顶加一片帽舌"""

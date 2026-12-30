@@ -42,7 +42,7 @@ CAST={
  'monk':D(face='fq_master',hairdo='bald',col=D(robe='#8b7a62',trim='#5f5344')),
  'monk_boy':D(hairdo='bald',stubble=.22,headk=1.36,col=D(robe='#cdbd86',trim='#8d9197')),
  'soldier_tang':D(tris=20000,face='niuyuhou',hat='kit',beard=FULL,bush=.012),
- 'soldier_rebel':D(hat='wrap',hatc='#4b4338',col=D(robe='#5c4a3c')),
+ 'soldier_rebel':D(tris=20000,base='bx_bing',face='soldier_rebel',hat='wrap',hatc='#4b4338',rope=1,col=D(cloth='#6b6148',plate='#64483a')),   # 守街的小兵：甲大一圈，草绳勒腰，打蝴蝶结
  # 第一章
  'zongshi':D(hairdo='top',col=D(robe='#5f776a',skirt='#5a6b62',trim='#4c6256')),
  'weizichun':D(hat='futou',hair='#6e6a68',beard=(.30,.22,.05),col=D(robe='#5f6064',trim='#4b4c50')),

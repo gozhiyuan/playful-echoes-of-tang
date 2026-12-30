@@ -266,8 +266,8 @@ def make(id,a):
             z=P[:,2]-dz;ln=np.sin(np.arctan2(P[:,0],z)*70)*.5+np.sin(P[:,0]*900+P[:,1]*500)*.5;lim=o['eye']+.050+.105*sm(.0,.075,-z-.015)+.004*ln;k=(sm(-.006,.006,lim-P[:,1])*sm(-.008,.010,.045-z+.004*ln))[:,None];return C*(1-k)+hexc(r['hair'])*(.92+.12*ln)[:,None]*k
         sc=skin*np.array([.99,.965,.95]);st=r.get('stubble',0);H+=skull(o,ix['head'],sc,.09,under=info['fp'],rough=0,lift=.0004,front=front_hair,stub=lambda P,C:ring(P,C)*(1-st*.55*sm(0,.03,np.linalg.norm(P-np.r_[0,o['eye'],.1+dz],axis=1)-.10)[:,None]*(1-hexc(r.get('hair','#221f24')))))
     else:H+=skull(o,ix['head'],hc,.09,under=info['fp'],front=front_hair if hat in(None,'band','scarf') else None)
-    if hat in('futou','futou_out','futou_plain','cap','wrap','peak'):   # 帽子底下的头发收一收，不许从帽顶钻出来
-        for p in H:t=sm(o['yb']+.012,o['yb']+.032,p.P[:,1]);p.P[:,0]*=1-.09*t;p.P[:,2]=o['zc']+(p.P[:,2]-o['zc'])*(1-.09*t);p.P[:,1]-=(p.P[:,1]-o['yb'])*.22*t;p.fix()
+    if hat in('futou','futou_out','futou_plain','cap','wrap','peak','ballcap'):   # 帽子底下的头发收一收，不许从帽顶钻出来
+        for p in H:t=sm(o['yb']+.012,o['yb']+.032,p.P[:,1]);p.P[:,0]*=1-.09*t;p.P[:,2]=o['zc']+(p.P[:,2]-o['zc'])*(1-.09*t);p.P[:,1]-=(p.P[:,1]-o['yb'])*(.45 if hat in('wrap','ballcap') else .22)*t;p.fix()
     if hat=='kit':   # 盔的护耳贴着头：两边和后脑的头发往里收
         for p in H:t=sm(o['eye']-.045,o['eye']+.0,p.P[:,1])*sm(.02,-.02,p.P[:,2]-o['zc']-.03);p.P[:,0]*=1-.11*t;p.P[:,2]=o['zc']+(p.P[:,2]-o['zc'])*(1-.11*t);p.fix()
     h1,h2=ix['hair'],ix['hair2'];hd=r.get('hairdo','top');kit.scale=[r['scale']]*3 if 'scale' in r else kit.scale;bc=hc*1.15;hk=dict(tie=hexc(r.get('tie') or r['ribbon']) if r.get('tie') or r.get('ribbon') else (.32,.14,.12))
@@ -278,6 +278,12 @@ def make(id,a):
     elif hat=='wrap':H+=wrap(o,ix['head'],h1,h2,hexc(r.get('hatc','#5a5148')),bun=bc if r.get('knot') else False)
     elif hat=='band':H+=band(o,ix['head'],hexc(r.get('hatc','#4a332a')))
     elif hat=='scarf':H+=scarf(o,ix['head'],hexc(r.get('hatc','#4f6d99')))
+    if hat in('wrap','ballcap'):   # 帽顶让开头顶：底下的头有多高，布就抬到多高（玩家的镜头就在身后偏上，露头皮一眼就看见）
+        from scipy.spatial import cKDTree
+        U=np.concatenate([p.P for p in H+F if p.tag!='hat' and len(p.P)>200]);U=U[U[:,1]>o['yb']+.02];t2=cKDTree(U[:,[0,2]])
+        for p in H:
+            if p.tag!='hat' or len(p.P)<300:continue
+            top=p.P[:,1]>o['yb']+.030;need=np.array([U[i,1].max()+.005 if len(i) else -9 for i in t2.query_ball_point(p.P[:,[0,2]],.013)]);p.P[:,1]=np.where(top,np.maximum(p.P[:,1],need),p.P[:,1]);p.fix()
     if not bald and hat in(None,'band'):
         if hd=='top':H+=bun_top(o,ix['head'],bc,hk['tie'],r.get('bun',1.),hexc(r['pin']) if r.get('pin') else None,r.get('back',.012))
         if hd=='tail':H+=bun_top(o,ix['head'],bc,hk['tie'],.9,back=.018)+tail(o,ix['head'],h1,h2,bc,hexc(r['ribbon']) if r.get('ribbon') else None,r.get('taill',.24))
@@ -303,6 +309,9 @@ def make(id,a):
         if p.tag=='skin':g=p.C.mean(1)/np.median(p.C.mean(1));p.C=np.clip(jaw*np.array([.98,.945,.925])*np.clip(g,.75,1.12)[:,None],0,1)
         if getattr(p,'fixn',0):p.N=nrm(normals(p.P,p.F)*np.sign((normals(p.P,p.F)*p.N).sum(1).mean()))
     if r.get('straw'):import straw;L.append(straw.cape(kit,L,r))
+    if r.get('rope'):import straw;L+=straw.rope(L,r)
+    for p in F:   # 脸皮网格的后脑下沿离头发只有一毫米，往里收，不从发脚里透出来
+        if p.tag=='face':p.P[:,2]+=.012*sm(1.475,1.445,p.P[:,1])*sm(-.03,-.06,p.P[:,2])
     cloth=[p for p in L if p.tag not in('neck','skin')];flesh=[p for p in L if p.tag in('neck','skin')]+H+F
     return kit,cloth,flesh,tex,info
 BAND=.8   # 贴图上面八成是脸，下面两成是发丝
