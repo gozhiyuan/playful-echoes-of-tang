@@ -222,7 +222,7 @@ export const TIMES = {
   night: { sun: [-.35, .8, .3], sunCol: '#8fa3bd', shade: '#38445c', mist: '#3a475e', top: '#141c2e', low: '#33415a', fog: [35, 210, 7, .5], stars: 1, moon: .045, moonDir: [.35, .5, -.8], disc: 0, cloud: .25, ink: '#0d1018', paper: '#d9d3c2' },
 };
 export function applyTime(t, over = {}) {
-  const p = { ...(typeof t === 'string' ? TIMES[t] : t), ...over }; const set = (u, h) => u.value.copy(V3(h));
+  const p = { ...TIMES.day, ...(typeof t === 'string' ? TIMES[t] : t), ...over }; /* 场景自己起名的时辰（morning）没写全的，照白天的来；以前墨线会变成白的 */ const set = (u, h) => u.value.copy(V3(h));
   G.uSunDir.value.set(...p.sun).normalize(); set(G.uSunCol, p.sunCol); set(G.uShade, p.shade); set(G.uMist, p.mist); set(G.uSkyTop, p.top); set(G.uSkyLow, p.low); set(G.uInk, p.ink); set(G.uPaper, p.paper);
   G.uFog.value.set(...p.fog); G.uStars.value = p.stars; G.uSunDisc.value = p.disc; G.uCloud.value = p.cloud; const m = p.moonDir || [.35, .5, -.8]; G.uMoon.value.set(m[0], m[1], m[2], p.moon); return p;
 }

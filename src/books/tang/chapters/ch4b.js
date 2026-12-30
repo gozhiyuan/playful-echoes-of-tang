@@ -1,9 +1,9 @@
-// 第四章外篇 天姥（V2 长卷）。李白睡在院子里做梦：默认层是梦（1），揭开是醒着的院子（746）。
+// 第四章外篇 天姥（三维，场景 scenes/tianmu.js；网址加 ?scroll 看旧长卷）。李白睡在院子里做梦：默认层是梦（1），揭开是醒着的院子（746）。
 // 这章的“玩法”就是揭：梦里过不去的，回院子里动一动真东西。水缸=镜湖月，梯子=青云梯，小儿子学熊=熊咆，药罐=龙吟，院门=洞天石扉。
 // 给后文的 flag：tm_he(told|hint|kept 有没有告诉他贺知章已经不在) tm_end(saw|said|stay) tm_promise(tree|three|none) leave_peach(him|all) tm_ping(tell|keep)
 const D = 'flag.tm_sleep && !flag.tm_woke', W = 'flag.tm_woke', L = 'libai_mid';
 export default {
-  id: 'ch4b', no: '第四章 · 外篇', title: '天姥', sub: '天宝五载 · 秋 · 东鲁沙丘', scroll: 'tianmu', scene: 'studio', spawn: 'start', time: 'night', weather: 'none', music: 'none', battery: 12, start: 'tm_start', paint: 'full', hours: 2, cover: 'cg/tm_sun', ready: true, letters: ['libai', 'pingyang'],
+  id: 'ch4b', no: '第四章 · 外篇', title: '天姥', sub: '天宝五载 · 秋 · 东鲁沙丘', scroll: 'tianmu', scene: 'tianmu', world: '3d', eras: [1, 746], models: ['libai_mid', 'hezhizhang', 'boqin', 'boqin_bear', 'pingyang', 'laolu', 'dufu', 'crane'], spawn: 'start', time: 'night', weather: 'none', music: 'none', battery: 12, start: 'tm_start', paint: 'full', hours: 2, cover: 'cg/tm_sun', ready: true, letters: ['libai', 'pingyang'],
   actors: [
     { id: 'libai', name: '李白', model: L, at: 'peach_l', pose: 'idle', era: 746, if: 'flag.tm_done', talk: 'tm_farewell', wander: 0 },
     { id: 'libai', name: '李白', model: L, at: 'bed_up', pose: 'sit', era: 746, if: W, talk: 'tm_farewell', wander: 0 },
@@ -25,6 +25,10 @@ export default {
     { id: 'pingyang', name: '平阳', model: 'pingyang', at: 'stove', pose: 'sit', era: 746, talk: 'tm_pingyang', wander: 0 },
     { id: 'laolu', name: '老鲁', model: 'laolu', at: 'laolu', pose: 'idle', era: 746, if: 'flag.m_gate && !flag.tm_woke', talk: 'tm_yardgate', wander: 0 },
     { id: 'laolu', name: '老鲁', model: 'laolu', at: 'bed_guest', pose: 'idle', era: 746, if: W, talk: 'tm_farewell', wander: 0 },
+    // 洞天里那些脸，全是他认识的人（由剧本 @show 出来）
+    { id: 'xian_lu', bg: 1, name: '一位神仙', model: 'laolu', at: 'xian_lu', pose: 'idle', era: 1, if: 'flag.tm_gateopen && !flag.tm_woke', wander: 0 }, { id: 'xian_du', bg: 1, name: '一位瘦神仙', model: 'dufu', at: 'xian_du', pose: 'idle', era: 1, if: 'flag.tm_gateopen && !flag.tm_woke', wander: 0 },
+    { id: 'xian_xm', bg: 1, name: '提灯的', model: 'xiaoman_child', at: 'xian_xm', pose: 'idle', era: 1, if: 'flag.tm_gateopen && flag.xiaoman_word && !flag.tm_woke', wander: 0 }, { id: 'xian_bird', bg: 1, name: '拉车的大鸟', model: 'crane', at: 'xian_bird', pose: 'idle', era: 1, if: 'flag.tm_gateopen && !flag.tm_woke', wander: 0 },
+    { id: 'xian_old', bg: 1, name: '白头发的人', model: 'libai_old', at: 'xian_old', pose: 'idle', era: 1, if: 'false', wander: 0 },
   ],
   hotspots: [
     { id: 'd_lake', at: 'lake', r: 2.6, era: 1, label: '湖水', node: 'tm_lake', if: D }, { id: 'd_shoes', at: 'shoes', r: 1.8, era: 1, label: '旧木屐', node: 'tm_shoes', if: D }, { id: 'd_stair', at: 'stair', r: 2.6, era: 1, label: '云梯', node: 'tm_stair', if: D },
@@ -45,8 +49,15 @@ export default {
     { if: '!flag.tm_done', text: '他醒了。去跟他说句话', at: 'bed_up', actor: 'libai' },
   ],
   sides: [],
-  needs: { points: ['start', 'lake_w', 'lake_edge', 'shoes_l', 'stair_me', 'stair_up', 'bed', 'bed_up', 'bed_cat', 'bed_arm', 'kid_a', 'kid_b', 'lake', 'lake_me', 'jar', 'jar_top', 'jar_by', 'jar_me', 'he_li', 'he_me', 'pile_me', 'stove_me', 'peach_l', 'peach_b', 'peach_p', 'peach_me', 'sap', 'sap_b', 'qin_p', 'gate_go', 'gate_me', 'gate_far', 'stair', 'ladder', 'wood', 'pile', 'stove', 'gate', 'ygate', 'peach', 'morning_me'], panels: ['lake', 'stair', 'wood', 'gate'], cg: ['tm_layers', 'tm_fly', 'tm_sun', 'tm_gate', 'tm_xian', 'tm_wake'], items: [] },
+  props: [{ id: 'suoyi', at: 'boqin/B', if: 'flag.m_moon && !flag.leave_peach', model: 'suoyi' }],
+  needs: { points: ['start', 'lake_w', 'lake_edge', 'shoes_l', 'stair_me', 'stair_up', 'bed', 'bed_up', 'bed_cat', 'bed_arm', 'kid_a', 'kid_b', 'lake', 'lake_me', 'jar', 'jar_top', 'jar_by', 'jar_me', 'he_li', 'he_me', 'pile_me', 'stove_me', 'peach_l', 'peach_b', 'peach_p', 'peach_me', 'sap', 'sap_b', 'qin_p', 'gate_go', 'gate_me', 'gate_far', 'stair', 'ladder', 'wood', 'pile', 'stove', 'gate', 'ygate', 'peach', 'morning_me', 'sea', 'sea_me', 'sea_li', 'xian', 'xian_he', 'xian_me'], panels: ['lake', 'stair', 'wood', 'gate'], cg: [], items: ['letter', 'bowl', 'lantern', 'sock', 'bolt', 'sheet', 'suoyi'] },
   add: {
+    props: {
+      sock: (T, N) => N.mesh([N.tube([[0, .09, 0], [0, .02, 0], [0, -.02, .02], [0, -.03, .08]], [.028, .027, .03, .02], { color: '#e6dcc4' }, 8), N.box(.03, .022, .004, { color: '#b9583f', pos: [.012, .03, .028] })], N.sharedMat()),
+      // 蓑衣：棕叶一层压一层，从肩上披下来
+      suoyi: (T, N) => { const q = [], C = ['#a98a4e', '#8f7440', '#bc9d5c']; for (let l = 0; l < 4; l++) for (let i = 0; i < 15; i++) { const a = -2.5 + i / 14 * 5, r = .1 + l * .035, y = .1 - l * .11; q.push(N.box(.062, .17, .012, { color: C[(i * 3 + l) % 3], pos: [Math.sin(a + (l % 2) * .1) * r * 1.25, y, -Math.cos(a) * r], rot: [0, -a, 0], jitter: .4 })); } q.push(N.tube([[-.1, .2, .07], [0, .23, -.09], [.1, .2, .07]], [.035, .045, .035], { color: C[2] }, 7)); return N.mesh(q, N.sharedMat()); },
+      bolt: (T, N) => N.mesh([N.box(1.1, .12, .11, { color: '#5f4632' })], N.sharedMat()),
+    },
     cards: {
       jinghuyue: { name: '镜湖月', cat: 'tian', mood: 'qi', ch: 4, hidden: false, desc: '院子里那口缸的月亮。有个孩子在上头坐了半宿。' },
       qingyunti: { name: '青云梯', cat: 'shan', mood: 'hao', ch: 4, hidden: false, desc: '当中有一级是柴火棍，绑得很丑，很结实。' },

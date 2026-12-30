@@ -43,7 +43,7 @@
 ? 刚从长安出来，又走？
   李白: 出长安那年，皇上赏了一包金子，叫我回家。
   李白: 家我回过了。金子也没了。
-@act libai sit_think 2.6 &
+@act libai think 2.6 &
 李白: 又有个越地来的，说他们那儿有座[[天姥山|tm_tianmu]]。云一亮，山就在；云一暗，山就没了。
 李白: 这个我信。他说着说着，自己也拿不准了。
 我: 你去过没有？
@@ -58,14 +58,13 @@
 : 墨团跳上榻，在他胸口踩了两圈，趴下，一只爪子按在他眉心上。
 > 画自己起了一角。
 > 从前往底下揭，揭出来的是年头。这一回，底下是一个人正在做的梦。
-@cg tm_layers push 5200
 > 不对。梦在上头，院子在底下。
-@cg none
 @set tm_sleep
+@goto me lake_me now
+@cam bed wide
 @era 1
 @time night
 @peel on
-@goto me lake_me now
 @warp cat lake_cat
 @pose cat sit
 @cam lake wide
@@ -100,7 +99,7 @@
 @elif !flag.m_sun
   -> tm_sun
 @elif !flag.m_beast
-  @act libai surprise 1.8 &
+  @act libai startle 1.8 &
   李白|serious: 你听。有熊。还有个更大的，在烧水。
   李白: 我不怕。是腿怕。
 @elif !flag.m_gate
@@ -125,13 +124,18 @@
 @act libai laugh 1.2 &
 李白|laugh: 有了有了！走！
 @cam lake wide
-@goto libai lake_w speed=2
 @goto me lake_edge &
+@goto libai lake_w speed=2
+@sfx water
 : 他踩上水。水没有沉下去，他也没有。
-@cg tm_fly pan 7000
+@act libai beckon 1.6
+@api fly
+@wait 2400
 @image jinghuyue
 : 我们就这么过了湖。没有船，没有翅膀，也没有人问凭什么。
+@api look back
 : 月亮照着他，影子在底下跟着跑，跑得比他还高兴。
+@api look low
 李白: 贾兄！我飞着呢！你看见没有！
 ? 看见了。
   @heart qi 1
@@ -141,10 +145,13 @@
   我: 慢点！底下是缸！
   李白: 什么缸？
   我: ……没什么。
+@fade paper 450
+@set m_flew
+@api land
 @goto libai he_li now
 @goto me he_me now
-@cg none
-@set m_flew
+@cam shore mid cut
+@fade clear 700
 @novel 盖子一挪，满院子亮了一下，他在梦里就飞了起来。没有船，没有翅膀，也没有人问凭什么。他一路喊我，贾兄，我飞着呢，你看见没有！影子在水上跟着他跑，跑得比他还高兴。
 @cam shore mid
 @show he
@@ -183,7 +190,7 @@
   > 他前年就不在了。回乡没几个月的事。东鲁离得远，信还在路上。
   @cam libai~me mid
   @cam he near
-  @pose he hush
+  @hand he he/H 3200 &
   : 船头的老头看着我，把一根手指竖在嘴边。
   ? （悄声）太白，他不在了。
     @set tm_he told
@@ -200,7 +207,7 @@
   ? （什么也不说）
     @set tm_he kept
     @memo libai tm_he_kept
-    @act me hush 2.4 &
+    @hand me me/H 2400 &
     > 我把手指头也竖了起来。老头冲我点了点头。
     贺知章: 年轻人懂事。
   @codex tm_hejian
@@ -227,6 +234,7 @@
   @goto libai shoes_l speed=2
   @act libai crouch 1.5
   @set tm_shoes
+  @cam libai~me wide
   @act libai laugh 1.8 &
   李白: 合脚！他等了我三百年。
   @act me point 1.8 &
@@ -265,18 +273,26 @@
 李白: 我怕你在底下看见我腿抖。
 @cam stair wide
 @goto me stair_up &
-@wait 700
-@goto libai stair_me &
-@cg tm_sun push 7000
+@wait 1100
+@goto libai stair_up &
+@wait 2600
+@fade paper 500
+@goto me sea_me now
+@goto libai sea_li now
+@time dawn
+@cam sea wide cut
+@fade clear 1100
 : 爬到一半，云薄了。海就在脚底下，太阳刚从里头出来，还湿着。
 @image qingyunti
+@sfx rooster
 @if flag.tm_cock
   : 头顶上一声鸡叫，亮得把云都叫散了一层。
 @else
   : 头顶上，不知哪儿的一只鸡，睡过了头，慌慌张张补了一嗓子。
 @end
-@sfx rooster
 @image tianji
+@cam sea near
+@act libai pointup 2.2 &
 李白|laugh: 天鸡！那是天鸡！天下的鸡都听它的！
 > 那只鸡我认得。它傍晚还叼了我一口。
 ? 跟他说，那是你家的鸡。
@@ -286,11 +302,13 @@
 ? 是，天鸡。
   @heart hao 1
   李白: 你看，你也听见了。两个人听见，就不算做梦。
-@cg none
 @set m_sun
 @bond libai 1
-: 再往上，路多了起来。每拐一个弯，就多出两个弯。花靠着石头，人靠着花，天忽然就黑了。
+@cam sea wide
+@time night
+: 再往前，路多了起来。每拐一个弯，就多出两个弯。花靠着石头，人靠着花，天忽然就黑了。
 @goto libai wood_b now
+@bark 李白 往东下，有一条坡！
 @cam free
 
 ## tm_wood
@@ -354,15 +372,17 @@
 ## tm_shaqiu_read
 @set sq_seen
 @pose me read
+@prop sq at me/R model=letter
+@cam me near
 : 纸上有酒印子，一个圈，又一个圈。
 > “我来竟何事，高卧沙丘城。城边有古树，日夕连秋声。”
 > “鲁酒不可醉，齐歌空复情。思君若汶水，浩荡寄南征。”
 : 题目写得很端正：[[寄杜甫|tm_shaqiu]]。没有写寄到哪儿。
 @warp pingyang bed_girl
-@pose pingyang hold
+@pose pingyang carry
+@prop med at pingyang/R model=bowl
 @cam pingyang~me mid
 平阳: 别念出声。他要醒的。
-@pose me hold
 @cam pingyang near
 : 她端着药站在后头，不知道站了多久。
 平阳: 这张托人带过三回。
@@ -386,16 +406,20 @@
   我: 认得。瘦，领口扣得很严，什么都记账。
   @pose me idle
   @wait 700
+  @prop sq to pingyang/L 700
   : 她看了我一会儿，照原来的印子把纸折好，递给我。
-  @act me hold 1.8 &
+  @pass sq pingyang me
   平阳: 那你跟他说，酒没有坏。
+  @prop sq off
 ? 放回去。让他自己寄。
   @set sq_letter keep
   @memo pingyang tm_sqkeep
   @pose me idle
+  @prop sq off
   @act pingyang crouch 1.8 &
   : 她把纸塞回枕头底下，塞得很深。
   平阳: 他夜里要摸一摸的。在就行。
+@prop med off
 @poem tm_shaqiu
 @codex tm_shaqiu
 @road tm_shaqiu
@@ -440,6 +464,7 @@
   @pose boqin idle
   @warp me jar_top
   @pose me sit
+  @cam jar top hold
   : 我坐上去。盖子有点扎。他站在旁边看着我，不放心。
   伯禽: 你要往当中坐。月亮在当中。
   : 坐了有一袋烟的工夫。他自己过来，掀开了一条缝。
@@ -474,7 +499,7 @@
   : 我把肩膀顶在底下。梯子不晃了，鸡睁开了一只眼。
   @set m_stair
 ? （爬上去看看那只鸡）
-  @act me crouch 1.6
+  @act me climb 1.6
   : 爬到那根横档，脚底下一转，差点下来。只好先把它绑上。
   @set m_stair
 : 檐上那位还睡着。
@@ -503,7 +528,7 @@
 @goto me pile_me now
 @cam pile wide
 : 柴堆上蹲着一头熊。熊身上披着蓑衣，露出一截小孩的腿。
-@act boqin roar 1.6 &
+@act boqin cheer 1.6 &
 伯禽: 嗷——呜——
 我: 你做什么？
 伯禽: 路上有熊，他就不去了。
@@ -519,14 +544,16 @@
   @memo boqin tm_bear
   @goto boqin pile_l now
   @cam pile mid
-  @act boqin roar 2 &
-  @act me roar 1.8 &
+  @act boqin cheer 2 &
+  @act me cheer 1.8 &
   : 我把外袍翻过来披上。两头熊，一大一小，绕着柴堆走。
   伯禽: 你要从肚子里吼。我阿爷教的，他写诗也这样。
-  @act me roar 1.6 &
+  @act me cheer 1.6 &
   我: 嗷——
   伯禽|laugh: 你这个像牛！
+  @cam bed mid
   : 榻上那位在被子里缩了缩脚。过一会儿，又把脚伸出来了。
+  @cam pile mid
   伯禽: ……他还是要去，是不是？
   我: 他怕熊的时候，也是往前走的。
   伯禽: 嗯。我也是。
@@ -563,12 +590,14 @@
   平阳: 别跟我说话，我在数火候。
   -> tm_idle
 @end
-@pose pingyang sew
+@pose pingyang play
+@prop sock at pingyang/L model=sock
 : 药罐开了，盖子顶得直跳，咕嘟咕嘟。她没有听见。她低着头，在缝一只袜子。
 我: 罐子。
 平阳: 啊。
 @pose pingyang sit
-@act pingyang pick 1.2 &
+@act pingyang pickup 1.2 &
+@set tm_potoff
 : 她一把端开，烫着了，捏住耳朵，没有吭声。龙一下子就不叫了。
 ? 坐下，陪她把这双缝完。（一个时辰） {if hour>0}
   @hour
@@ -576,7 +605,8 @@
   @road tm_sew
   @warp me stove_me
   @pose me sit
-  @pose pingyang sew
+  @pose pingyang play
+  @prop sock at pingyang/L model=sock
   : 三双袜子，六只，六个样子。她在给它们配对。
   平阳: 他每回都说，三个月就回。
   我: 上回的三个月，是多久？
@@ -593,7 +623,7 @@
   ? 他在外头，也老往回看。
     平阳: 那他怎么不走慢点。
   @pose pingyang sit
-  @act pingyang sit_wipe 2.6 &
+  @act pingyang wipe 2.6 &
   : 她咬断线头，把袜子翻过来，拿袖口在眼睛上擦了一下。
   平阳: 药熏的。
   平阳: 你别告诉他。
@@ -664,7 +694,10 @@
   @memo boqin tm_opened
   伯禽: ……我开。
   伯禽: 我开的，就不是他们把他带走的。是我放他去的。
-  @pose boqin hug
+  @act boqin push 1.8
+  @set tm_bolt
+  @pose boqin carry
+  @prop bolt at boqin/R model=bolt
   : 门闩比他的胳膊还粗。他拔了三下，拔出来了，抱在怀里不撒手。
   @goto boqin ygate_side &
 @sfx creak
@@ -688,25 +721,46 @@
 @goto libai gate_b now
 @cam gate wide
 @sfx thunder
+@api rumble
+@set tm_gateopen
+@act libai startle 1.4 &
+@show xian_lu xian_lu
+@show xian_du xian_du
+@show xian_bird xian_bird
+@if flag.tm_he_seen
+  @show he xian_he
+@end
+@if flag.xiaoman_word
+  @show xian_xm xian_xm
+  @hold xian_xm lantern
+@end
+@wait 900
 : 一声响，山塌了半边。石门从当中裂开。
-@cg tm_gate push 6500
 @image shifei
+@time dusk
+@cam xian wide
 : 里头没有顶，也没有底。青的，一直青下去。日头和月亮都在，谁也不碍着谁。
 李白: ……
 > 他没有喊。我头一回见他看见好东西不喊。
-@cg tm_xian pan 9000
+@cam xian wide
 @image nichang
 @novel 院门一开，他梦里的山也塌了半边，石门从当中裂开。有人下来了，穿着彩虹，骑着风，密密麻麻，像地里的麻。老虎在弹瑟，只会一个音。李白仰着脸，没有喊。我头一回见他看见好东西不喊。
 : 有人下来了。穿着彩虹，骑着风。一个，两个，密密麻麻，像地里的麻。
 : 一头老虎在弹瑟，只会一个音。铮。
 @if flag.tm_he_seen
-  // 不演：正放着整屏的画
-  : 贺知章坐在云上一辆车里。拉车的大鸟嫌累，自己也站到车上来了。他不催，光冲我们乐。
+  @cam xian_he mid
+  @act he laugh 2 &
+  : 贺知章坐在一团云上。替他拉云的大鸟嫌累，自己也站上来了。他不催，光冲我们乐。
 @end
 ? 仔细看看他们的脸。
+  @cam xian_lu mid
+  @act xian_lu wave 1.6 &
   : 有一位腰里扎着围裙，一身酒气，长得很像隔壁老鲁。
+  @cam xian_du mid
+  @act xian_du bow 1.6 &
   : 有一位瘦的，见人就拱手，拱得袖子都是墨。
   @if flag.xiaoman_word
+    @cam xian_xm mid
     : 还有一个小的，提着一盏灯，灯上写着“{word}”。
   @end
   > 他的神仙，全是他认识的人。
@@ -714,6 +768,8 @@
   @heart jing 1
 ? 往人堆后头看。 {if again}
   @road tm_old
+  @show xian_old xian_old
+  @cam xian_old mid
   : 最后头站着一个老头，头发全白了，没有骑什么，也没有穿彩虹。
   : 他也在看李白，看得很高兴。
   白头发的人: 他醒了没有？
@@ -721,8 +777,8 @@
   白头发的人: 那别出声。让他多看一眼。
   : 他说话的时候，一边嘴角比另一边高。
 ? （看李白）
+  @cam libai close
   : 他仰着脸，光照得他眼睛发亮。二十五岁那年看瀑布，也是这个样子。
-@cg none
 @cam libai~me mid
 李白: 贾兄，我不回去了。
 李白: 他们说我是那上头掉下来的。你看，是真的。
@@ -733,9 +789,11 @@
   @act me crouch 1.6
   : 我蹲下去，把脚边的云掀起来一点。
   @warp pingyang kid_a
-  @pose pingyang doze
+  @pose pingyang sit
+  @emote pingyang 闭眼
   @warp boqin kid_b
-  @pose boqin doze
+  @pose boqin sit
+  @emote boqin 闭眼
   @era 746
   @cam bed wide cut
   : 榻边上，两个孩子靠着睡着了。一个披着蓑衣，一个手里攥着袜子。
@@ -756,13 +814,16 @@
   我: 你又不是不知道。
   : 他笑了一下。远处有一只鸡，这回是真的到时辰了。
 @sfx rooster
-@cg tm_wake push 5200
+@cam xian wide
 : 光一下子没了。人、马、彩虹、老虎，像水泼在沙子上。
-: 他猛地坐起来，两只手往前一抓。
-: 抓住了一把席子。
-@image zhenxi
-@wait 1400
-@cg none
+@fade paper 700
+@pose libai sit
+@hide xian_lu
+@hide xian_du
+@hide xian_bird
+@hide xian_xm
+@hide xian_old
+@hide he
 @set tm_woke
 @set tm_xian
 @era 746
@@ -775,14 +836,22 @@
 @pose boqin idle
 @warp pingyang bed_girl
 @pose pingyang idle
-@warp cat bed_cat
+@warp cat bed_arm
 @pose cat sit
-@act libai sit_grab 3 &
+@cam bed near cut
+@fade clear 500
+@act libai reach &
+: 他猛地坐起来，两只手往前一抓。
+: 抓住了一把席子。
+@image zhenxi
+@wait 900
 @cam bed mid
 李白: 云呢？
-@pose pingyang hold
+@pose pingyang carry
+@prop med at pingyang/R model=bowl
 平阳: 什么云？喝药。
-@pose libai sit_sad
+@pose libai sit
+@act libai sad 2.6 &
 @cam bed near
 : 他低头看手里的席子，看了好一会儿，叹出一口长气。
 @pose libai sit
@@ -805,7 +874,7 @@
   伯禽: 真的？
   李白: 真的。腿都软了。
   @cam boqin mid
-  @act boqin roar 1.5
+  @act boqin cheer 1.5
 @else
   ? 告诉他，熊是谁。
     @set tm_told
@@ -827,17 +896,19 @@
 老鲁: 太白，别走了。县里正缺人，我替你递个帖子。
 @act laolu bow 1.3
 老鲁: 太守那儿，你去弯个腰，说两句软话，年底就有米。
-@pose libai sit_sad
+@pose libai sit
+@act libai sad 2.6 &
 @cam libai near
 李白: 弯过了。
 李白: 在长安弯了三年。弯到后来，它自己会弯，不用我使唤。
 李白|serious: 有一天我照镜子，看见它弯着，屋里没有人。
 : 院子里静了一下。连鸡都没有动。
 @novel 隔壁老鲁劝他别走，去太守那儿弯个腰，说两句软话，年底就有米。他说弯过了，在长安弯了三年。弯到后来，它自己会弯，不用他使唤。有一天照镜子，看见它弯着，屋里没有人。
-@cam libai~me mid
+@cam bed pair
 @pose libai sit
-@act me hold 1.8 &
+@act me give 1.8 &
 李白: 贾兄，纸。
+@prop tp at bed_up+0,.03,.5,y model=sheet
 @cam libai near
 @pose libai write
 李白: 世间行乐亦如此，古来万事东流水。
@@ -846,7 +917,8 @@
 : 伯禽在他胳膊底下钻过来，仰着头。
 伯禽: 阿爷，你几时回？
 @wait 1300
-@pose libai sit_think
+@pose libai sit
+@act libai think 2.6 &
 : 笔停住了。
 @quote 伯禽: 阿爷，你几时回？
 李白: ……别君去兮，何时还？
@@ -857,12 +929,13 @@
   @set tm_promise three
   @memo boqin tm_three
   @cam pingyang mid
-  @act pingyang surprise 1.6 &
+  @act pingyang startle 1.6 &
   : 所有人都看我。平阳看得最久。
   平阳: 你怎么晓得？
+  @cam me near
   我: 猜的。
   @cam libai near
-  @act libai sit_laugh 1.8 &
+  @act libai laugh 1.8 &
   李白: 哪里要三年！三个月！
 ? （指一指地边上那棵桃树苗）等它长到楼那么高。
   @set tm_promise tree
@@ -923,7 +996,7 @@
 ? 叫上两个小的，一起种。
   @set leave_peach all
   @memo pingyang tm_peach
-  @pose libai pick
+  @pose libai crouch
   @pose boqin hold
   @pose pingyang crouch
   : 伯禽扶着，平阳培土，他浇水，浇了自己一鞋。
@@ -936,6 +1009,7 @@
 @pose boqin idle
 @pose pingyang idle
 : 树苗站住了。风过来，它晃了晃，替所有人晃的。
+@face libai gate now
 @cam libai mid
 : 他背上包袱。包袱里六只袜子，有三双是对的了。
 @set tm_done

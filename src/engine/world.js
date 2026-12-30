@@ -27,7 +27,7 @@ export class World {
   box(x, z, w, d, deg = 0, h = 4) { const a = deg * Math.PI / 180; const b = { x, z, hw: w / 2, hd: d / 2, c: Math.cos(a), s: Math.sin(a), h }; this.boxes.push(b); this.navDirty = true; return b; }
   removeBox(b) { this.boxes = this.boxes.filter((q) => q !== b); this.navDirty = true; }
   /** 可行走平台（桥、台基、楼梯）：局部坐标矩形内，y 为常数或 (lx,lz)=>y；优先级高于地形（取较高者，除非 force）；surf 脚步声：wood（默认）stone earth grass snow water */
-  deck({ x, z, w, d, deg = 0, y, force = false, surf, top = false /* 桌面、榻面：人不该站上去 */ }) { const a = deg * Math.PI / 180, k = { x, z, hw: w / 2, hd: d / 2, c: Math.cos(a), s: Math.sin(a), y, force, surf, top }; this.decks.push(k); this.navDirty = true; return k; }
+  deck({ x, z, w, d, deg = 0, y, force = false, surf, top = false /* 桌面、榻面：人不该站上去 */, stand = false /* 有人本来就蹲在上头 */ }) { const a = deg * Math.PI / 180, k = { x, z, hw: w / 2, hd: d / 2, c: Math.cos(a), s: Math.sin(a), y, force, surf, top, stand }; this.decks.push(k); this.navDirty = true; return k; }
   lamp(x, y, z, r = 9, color = '#ffb25e', k = 1, nightOnly = true) { const c = new THREE.Color(color), l = { p: V(x, y, z), r, c, k, nightOnly, on: 1 }; this.lamps.push(l); return l; }
   onUpdate(f) { this.updaters.push(f); }
   /** 补白：apply(cardId, world, instant) 负责把桥之类造出来并放开通行 */
