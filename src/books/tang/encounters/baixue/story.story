@@ -55,9 +55,12 @@
 @novel 我掉进一片白草里。北风来的时候，草是一排一排断的，有声音，像很多人同时折断了筷子。然后下雪了，那天是八月。头一个跟我说话的人叫陈金，他会写两个字，刚好是他的名字。
 
 ## bx_cook
-@cam cook near
+@prop bing at cook/R model=bread
+@cam cook mid
+@act cook knock 1.6 &
 : 火长拿一块胡饼敲锅沿。当，当，当。
 火长: 开饭！听听这声儿。去年的饼。
+@prop bing off
 ? 掰一块，泡在汤里
   火长: 懂行。泡到半夜，它就肯了。
 ? 这个能防身
@@ -147,6 +150,8 @@
 : 中军帐里睡了十来个人，一只猫。被子是锦的，好看，薄。
 @cam gen near
 将军: 我这件狐裘，拿两匹马换的。
+@act gen hug 1.1
+@act gen cough 1 &
 : 他裹紧了，打了个喷嚏。
 小兵: 将军，暖和吗？
 将军: 一只狐狸，能有多大。
@@ -176,6 +181,7 @@
 武判官: 逢人就说？
 我: 见一回，说一回。
 武判官: 嗯。
+@act wu reach 1.1 &
 : 他把手边那盏灯吹了。
 @fade black 1400
 @set bx_dawn true
@@ -252,11 +258,14 @@
 @pose cen idle
 @fade clear 900
 @cam cen mid
+@act cen dust 2.4 &
 : 他出来，看了一眼，就开始在身上摸。袖子，怀里，腰带。
+@act cen hug 1.2 &
 : 没有纸，也没有笔。他摸了三遍。
 岑参: 昨晚谁在这儿种树了？
 我: 种了一城。
 岑参: 忽然一夜……不对。
+@act cen shake 1.2 &
 : 他自己跟自己摇头。
 岑参: “忽如”。忽如一夜。
 ? 有什么不一样？
@@ -413,7 +422,10 @@
 @warp me desk_me
 @cam desk wide
 @fade clear 900
+@act me pickup 1.2
+@act me hug 1.2 &
 : 砚台煨在火盆边上，墨是活的。我倒进小葫芦，塞进怀里，贴着肚子。
+@act me shiver .9 &
 > 凉得我叫了一声。
 : 案上有张纸，写了大半。最后是：
 : “轮台东门送君去，去时雪满天山路。”
@@ -566,8 +578,15 @@
   陈金: ……它倒认得你。
   @cam chen near
 @end
+@face chen wu
+@act chen give 1
+@act chen give 1.3 &
+@act wu take 1.3 &
 : 他把缰绳递过去，递了两回，才松开手。
 陈金: 他们送人。我送马。
+@cam chen wide
+@goto chen gate_in speed=2.2 &
+@wait 600
 : 说完他转身进城了，走得很快。
 @cam cen near
 岑参: 我不送了。我一送人，话就多。

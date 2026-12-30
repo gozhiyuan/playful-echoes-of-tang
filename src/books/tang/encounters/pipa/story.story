@@ -17,12 +17,16 @@
 : 吹的人，大概是昨天才认识它的。
 @wait 700
 有人: 好了好了。歇一歇。让笛子也歇一歇。
+@prop di at boy/R model=flute
+@prop bcup at bai/R model=cup
+@prop kcup at ke/R model=cup
 @fade clear 2000
 @cam party wide cut
 @wait 1300
 : 一条船，一桌酒，几个人。灯只点了一盏，谁也没什么话说。
 @cam boy near
-@act boy shake 1
+@act boy shake 1 &
+@prop di to boy/B 420 arc=.02
 : 吹笛子的孩子把笛子藏到身后。
 @cam bai near
 白居易: 送客不能没有音乐。这里没有。这里有这个。
@@ -31,7 +35,10 @@
 @cam ke near
 客人: 司马，今晚顺风。我该走了。
 白居易: 急什么。喝完这杯。
+@act ke drink 1.1
+@look ke ke/R
 客人: 这杯是空的。
+@look ke none
 @cam chuan near
 @set pp_feud
 @act chuan recite 1.6 &
@@ -136,14 +143,24 @@
 @api lute tune
 @wait 2400
 : 水上有个声音。不是笛子。
-@cam party low
+@cam bai near
+@act bai drink 3 hold=.45 &
 @look bai her
 @emote bai ！
+@wait 1200
+: 白居易的杯子停在嘴边。
+@prop kcup off
+@prop bao at ke/B model=bundle
+@pose ke idle
+@cam ke~bai mid
 @goto ke ke_up &
-@wait 900
-: 白居易的杯子停在嘴边。客人背着包袱，一只脚已经踩上跳板，也停住了。
+@wait 1200
+: 客人背着包袱，已经走到跳板跟前，也停住了。
+@cam bai near
 白居易: 琵琶。
+@cam ke mid
 客人: 那我就——
+@rest bai
 白居易: 嘘。
 @goto ke ke &
 白居易: 这个手法不是这里的。这是长安的。
@@ -151,6 +168,7 @@
   白居易: 我来。
 ? “先别出声。”
   白居易: 我就问一句。
+@prop bcup off
 @pose bai idle
 @act bai wave 1.2
 白居易|serious: 敢问——弹琵琶的，是哪一位？
@@ -172,6 +190,7 @@
 : 船尾没有舵。
 @mode x_pp_yi
 @set pp_near
+@prop bao off
 @warp ke ke
 @pose ke sit
 @pose bai sit
@@ -342,23 +361,35 @@
 @wait 1200
 : 她坐下，先拧轴。
 @cam play near
+@pose ppnu sit
+@api pipa hold
+@prop zhi at ppnu/R model=note scale=.32
+@look ppnu ppnu/R
 : 有一根轴是松的。底下垫着张纸，折得很小。她抽出来看了看，又垫回去。
+@look ppnu none
+@prop zhi off
+@pose ppnu play
+@api pipa play
 白居易: 垫的什么？
 她: 纸。
 白居易: 什么纸？
 她: 垫了十六年的纸。
+@pose chuan crouch
 : 拨了三两声，还没成调子，船夫已经蹲下了。
 @api lute low
 @cam play wide
 @wait 2400
 @cam chuan near
 船夫: 下雨了？
+@look chuan moon
 : 他抬头看。天上是月亮。
 @api lute high
 @cam boy near
 @wait 2000
 吹笛的孩子: 有人在说悄悄话。
+@look chuan none
 @cam desk near
+@act bai write 2.6 &
 : 白居易蘸着酒，在桌上写字。嘈嘈，切切。
 @api lute mix
 @cam play over
@@ -374,6 +405,7 @@
 ? “珠子，掉在盘子里。”
   @set pp_xiang 'zhu'
   白居易: 你等等。
+  @act bai write 2 &
   : 他把这句写在桌上，写了两遍。
   白居易: 这个我要了。
   我: 本来就是您的。
@@ -434,12 +466,14 @@
 @wait 1600
 @cam desk near
 白居易: 银瓶……乍破。
+@act bai write 2.4 &
 : 他低头就写。水流到他鞋边上，他没有挪。
 > 我背的时候一直以为，那是打比方。
 @memo bai x_pipa_broke
 -> pp_split
 
 ## pp_split
+@pose chuan idle
 @cam play over
 @wait 1100
 @api lute split
@@ -587,7 +621,9 @@
   : 他想了想，还是写了。写得比前头三个字小。
 ? “名字就别写了吧。”
   新进士: 也是。她又不认得我。
+  @prop qt at young/R model=note scale=.5
   : 他把纸折起来。
+  @prop qt off
   新进士: 认得字就够了。
 @act young give 1.2
 @hold me letter
@@ -599,15 +635,18 @@
 @face me girl
 @api lute stop
 @cam girl slip cut
-@act me give 1.2
 @hold me none
+@pass zhi me girl model=note
 小姑娘: 这是什么？
 我: 缠头。
+@look girl girl/R
 : 她打开看了一眼，翻过来，又看了一眼。
 小姑娘: 欠一首。
 @wait 900
 小姑娘: 十七匹红绡，一张欠条。
 : 她没有往那一堆里放。琵琶有一根轴是松的。她把纸折小，垫在底下，拧了拧。
+@look girl none
+@prop zhi off
 @api lute one
 小姑娘|smile: 正好。
 ? “他会还的。”
@@ -691,7 +730,7 @@
 @cam stand near
 : 她把轴拧松，抽出那张纸，递给他。
 @set pp_out
-@act ppnu give 1.4
+@pass zhi ppnu bai model=note
 @api lute one
 @cam bai near
 @sfx paper_unfold
@@ -708,6 +747,7 @@
   白居易: 这字不像我的。
 @end
 @cam desk near
+@act ppnu point 1.2
 : 她指了指桌上。他蘸着酒写了一个晚上，还没有干。两个“一”字，都往上翘。
 @cam bai near
 @wait 900
@@ -721,7 +761,9 @@
 白居易: 你怎么不早说？
 她: 你一上来就报官衔。我想，再听听。
 @cam bai near
+@look bai bai/R
 : 他把两半纸拼在一起，拼了很久。
+@look bai none
 白居易: 我还。
 她: 连本带利？
 白居易: 连本带利。
@@ -732,10 +774,15 @@
 
 ## pp_keepn
 @set pp_keep
+@prop zhi off
 @wait 900
 : 我没有说。
 @cam stand near
+@look ppnu me
+@wait 900
+@act ppnu nod 1
 : 她等了一会儿，朝我点了点头。
+@look ppnu none
 她: （小声）留着吧。这句好。
 我: 可它是错的。
 她: 错的才有人写下来。
@@ -743,6 +790,7 @@
 -> pp_ask
 
 ## pp_ask
+@prop zhi off
 @cam bai near
 白居易: 去年在鹦鹉洲，也有个人，夜里唱完了哭。我问她，她什么也不说。
 @codex x_pp_yewen
@@ -927,7 +975,10 @@
   @if flag.pp_told
     她: 他说多了四个字，是利息？
     我: 哪四个，他说你自己挑。
+    @pass gao me ppnu model=draft
+    @look ppnu ppnu/R
     : 她接过去，从头看到尾，看得很慢。
+    @look ppnu none
     她: “此时无声”。
     她: 就这四个。这四个是我弹的。
   @else
@@ -974,6 +1025,8 @@
   @novel 他写“相逢何必曾相识”。我知道写错了，她也知道。那张欠条还在琴轴底下，纸已经折成了木头的一部分。我本来可以说的。话到了嘴边，她朝我点了点头，我就没有说。后来全天下的人都会背这一句，背得很顺。只有两个人背到这里，会停一下。其中一个，现在在岸边买盐。
 @end
 @if flag.pp_first
+  @look ppnu bai
+  @wait 700
   : 上船之前，她回头看了司马一眼。
   她: 告诉他，水鸟学得不像。
 @end
