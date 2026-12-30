@@ -415,10 +415,16 @@
 @elif hour<3 && !flag.c2_duel && !flag.c2_hzmiss
   @set c2_hzmiss
   胡姬: 你来晚了。贺监坐了半宿，押下这个，自己走回去的。
-  : 柜台上一只小金龟，背上有个牙印。
+  @prop gui at huji/R model=turtle
+  @act huji give 2.6 hold=.5 at=me &
+  @cam huji hands
+  : 她手心里一只小金龟，背上有个牙印。
+  @cam huji near
+  @rest huji
   @image jingui
   我: 谁咬的？
   胡姬: 我。金的银的，都得咬过才算。
+  @prop gui off
 @elif flag.c2_warn
   胡姬: 十二年，我记着呢。你说话不像骗钱的，像欠钱的。
 @else
@@ -450,7 +456,7 @@
   @cam stage wide
   @act huji cheer 3
   : 鼓一响，满街的灯都围着她跑。她脚底下，就踩着那么一小块地方。
-  @goto huji huji
+  @goto huji hz+-3.8,0,2.3 face=stage
   胡姬: 看的人多，给的人少。你喊两声好也行。
 ? 喝口白水，走。
   胡姬: 碗放那儿。
@@ -458,8 +464,12 @@
 
 // 藏诗：旗亭画壁。贺知章走了，墙才露出来
 ## ch2_liang
-@goto me huji d=1.2
-@cam huji near
+@prop wan at huji/L model=bowl
+@cam huabi wide
+@goto me hz+1.9,0,-.1 face=hz+3.6,0,1.4 &
+@goto huji hz+2.1,0,2.4 face=hz+3.6,0,1.6
+@act huji point 1.6 at=hz+3.6,0,1.6 &
+@wait 900
 @cam huabi near
 @cg c2_huabi push 8000
 : 三道刀痕，齐胸高，让酒气熏黑了。两道挨着，一道在旁边。
@@ -467,16 +477,22 @@
 胡姬: 那天下小雪，三个写诗的坐这儿，赊的账。来了四个唱曲的姑娘。
 胡姬: 他们就赌，谁的诗叫人唱了，谁划一道。
 @cg none
-@cam huji near
+@cam huabi wide
+@face huji me
+@hand huji huji/L &
 胡姬: 王昌龄，两道。高适，一道。
 ? 还有一个呢？
   胡姬: 王之涣，一道也没有。
 ? （摸摸旁边空着的那块墙）
-  @act me reach &
+  @hand me hz+3.55,1.3,1 1800 &
   胡姬: 那块地方，是留给王之涣的。
 胡姬: 他脸上挂不住，指着最好看的那个，说，等她。
-@rest huji
+@wait 300
+@hand huji none
 : 她擦碗的手停下来。声音很轻，跟说话差不多。
+@prop wan to hz~seat:.5+.3,.44,0 300
+@cam huji near
+@act huji recite 9 &
 胡姬: “黄河远上白云间，一片孤城万仞山。”
 胡姬: “羌笛何须怨杨柳，春风不度玉门关。”
 : 后头有一桌人跟着哼完了，接着喝酒。
@@ -491,14 +507,20 @@
 胡姬: 晚一点。杏花一开一条沟，驴都舍不得下脚。
 我: 你跟他说了？
 胡姬: 说了。他脸红了，说那一句是坐在屋里写的。他要替我改。
+@cam huabi wide
+@act huji shake 1.2 &
 胡姬: 我没让。改了，就没那么好听了。
-: 她把洗好的碗一只一只扣过来。
+@prop wan to huji/R 260
+@act huji nod 1 &
+: 她把那只碗在袖子上又擦了一遍，其实早就干净了。
 胡姬: 可是从那以后，这条街上人人可怜我。说，你们那儿没有春天吧。
+@cam huji near
 胡姬: 我说有。他们不信。诗里写着呢。
 @wait 900
 ? 替她改一个字。就改给她一个人听。
   ? “春风晚度玉门关。”
     @set c2_liang wan
+    @act huji recite 4 &
     : 她照着唱了一遍，唱到那个字，慢了半拍。
     胡姬: 不好听。
     胡姬: 可是对。
@@ -511,14 +533,20 @@
     胡姬: 它自己去的？
     我: 嗯。没跟长安的人说一声。
     胡姬: 那是。我来的时候，也没跟谁说。
+  @look huji hz
   : 后头那桌有人喊，掌柜的，唱错了一个字！
+  @act huji scold 1.2 &
   胡姬: 没错！喝你的！
   @heart qing 1
 ? 把他忘了的那一道，补上。
   @set c2_liang dao
-  @act me knock 1.4 &
+  @prop dao at me/R model=knife
+  @goto me hz+2.75,0,.95 face=hz+3.6,0,1
+  @act me write 1.8 at=hz+3.6,0,1 &
   @cam huabi near
+  @sfx scrape
   : 我借她切羊肉的小刀，在墙上划了第四道。
+  @prop dao off
   @cam huji near
   胡姬: 划深点。这面墙我不刷的。
   胡姬: 他那顿酒钱，我也没勾。人走了，账还在，这才叫做生意。
@@ -528,7 +556,9 @@
 @road c2_liang
 @lead qiting
 @memo huji c2_liang
+@prop wan off
 @cam free
+@goto huji huji &
 @novel 有个叫王之涣的人，后来只剩下六首诗。有一首里说，春风不度玉门关。我背了二十多年，替关外的人冷了二十多年。那天晚上，有个关外来的姑娘一边擦碗一边告诉我，她们那儿有春天，晚一点。一句诗写得太好，别人家的杏花就白开了。
 
 ## ch2_he
@@ -625,7 +655,7 @@
 @look hezhizhang none
 @memo hezhizhang c2_verse
 @road c2_he
-@act hezhizhang write 2.6 &
+@act hezhizhang write 2.6 at=hz+3.6,0,1.3 &
 @sfx brush_write
 @wait 1900
 @set c2_duel
@@ -669,16 +699,25 @@
 @cam shisheng mid
 @if !flag.c2_shi1
   @set c2_shi1
+  @prop hb at shisheng/R model=cake
+  @act shisheng toast 1.8 &
   石生: [[胡饼|a_hubing]]！刚出炉的胡饼！
+  @cam shisheng near
   : 摊主四十来岁，左边眉毛断了一截。
+  @prop hb off
   @if flag.granny_letter
+    @look me shisheng+.6,1.2,.3
     : 炉子上头端端正正贴着一张发黄的包茶纸。
+    @look me none
+    @cam shisheng~me near
     > 我的字。照我的日子，墨才干了几天。
     @if flag.granny_letter=='said'
       石生: 我娘的信。屋顶，鸡，被子。先生念完说，就这些？
+      @act shisheng wipe 1.8 &
       石生: 我说，就这些。我蹲在炉子后头哭了一下午，饼糊了两炉。
     @elif flag.granny_letter=='added'
       石生: 我娘的信。末了三个字，“想你了”。她打死也不会说这种话。
+      @act shisheng laugh 1.6 &
       石生: 准是写信的人替她说的。我得谢谢那个人。
     @else
       石生: 我娘的信。“门没闩。”先生问我，这句什么意思。
@@ -690,7 +729,13 @@
   @end
 @end
 @if !item.hubing
+  @prop hb at shisheng/R model=cake
+  @act shisheng give 1.6 at=me &
+  @act me take 1.6 at=shisheng &
+  @wait 600
+  @prop hb to me/R 260
   石生: 来一个？看你站着不走。拿着，不要钱，灯节。
+  @prop hb off
   @item hubing 1
 @else
   石生: 趁热。凉了能打狗。
@@ -740,20 +785,31 @@
 
 ## ch2_du_cake
 @hour
-@cg c2_dufu push 8000
+@cam dufu~me mid
+@goto me dufu d=1.2
 @prop bg at me/R model=cake
+@act me give 2.6 hold=.5 at=dufu &
+@act dufu shake 1.4 &
 : 我把饼掰开。他看看饼，又看看我，往两边看了看有没有别人。
+@cg c2_dufu push 6000
 杜甫: 兄台认得我？
 我: 不认得。买多了。
+@act dufu take 1.2 at=me &
+@wait 450
+@prop bg to dufu/R 260
+@rest me
 杜甫: ……那我替兄台吃半个。
-@prop bg off
 @item hubing -1
 @cg none
 @cam dufu~me mid
+@hand dufu dufu/H 2400 &
 : 他吃得很仔细，手在底下接着芝麻。
+@prop bg off
 我: 上头有你的名字吗？
 杜甫: 没有。七年前也没有。
+@look dufu wallb
 杜甫: 我来看看，它改主意了没有。
+@look dufu none
 @call ch2_du_mid
 @set dufu_early cake
 @memo dufu c2_cake
@@ -762,16 +818,22 @@
 
 ## ch2_du_poem
 @hour
-@cg c2_dufu push 8000
+@goto me dufu d=1.5
 我: 会当凌绝顶，一览众山小。
+@act dufu startle 1 at=me &
+@cam dufu near
+@emote dufu ！
 : 他一下子转过身来，脸都红了。
+@cg c2_dufu push 8000
 杜甫|surprise: 这首我只抄给过两个人看！
 我: 我听小孩背的。
 杜甫: 哪家的小孩？
 我: 很多家的。
 @cg none
 @cam dufu~me mid
+@act dufu think 2.4 &
 : 他认真想了一会儿。
+@act dufu shake 1.2 &
 杜甫: 那准是抄串了。不是我的。
 我: 是你的。
 杜甫|smile: 兄台这么说，我今晚就不看榜了。
@@ -784,7 +846,10 @@
 ## ch2_du_mid
 @prop dbk at dufu/L model=benzi
 @look dufu dufu/L
+@cam dufu near
 : 他手里一个小本子，翻开着。上头记的是灯：谁家的，几盏，灭了几盏。
+@cam dufu~me near
+@look dufu me
 我: 记这个做什么？
 杜甫: 明天就收了。总得有人记得挂过。
 @if flag.c2_seen
@@ -802,28 +867,46 @@
 // 藏诗：江南逢李龟年。第二遍才有
 ## ch2_gui
 @set c2_gui
+@prop dbk at dufu/L model=benzi
+@prop dbi at dufu/R model=brush
 @cam dufu~me mid
+@act dufu write 3 hold=.5 &
+@look dufu lantern
 : 街那头过去一队提宫灯的，给人引路。当中有个人边走边开嗓，只试了半句。
+@cam dufu near
 : 杜甫的笔停在半空。
 杜甫: 别说话。
 @wait 1400
 : 半句就过去了。满街的锣鼓又合上来。
+@rest dufu
 杜甫: 是[[李龟年|c2_guinian]]。
+@look dufu none
+@cam dufu~me mid
 我: 你认得他？
+@hand dufu dufu+-.42,.92,.2 2600 &
 杜甫: 他不认得我。我那时候才这么高。
 : 他拿手在腰那儿比了比。
 杜甫: 在洛阳，岐王宅里，崔九家的堂前。大人带我去，叫我坐柱子后头，不许出声。
+@cam dufu near
 杜甫: 他一开口，蜡烛的火都是直的。
 ? 听过几回？
-  @act dufu write 2.2 &
+  @look dufu dufu/L
+  @hand dufu dufu/L 2600 &
   : 他低头去翻那个小本子。翻到头，又翻回来。
+  @look dufu none
   杜甫: ……没数过。
   杜甫: 那时候隔几天就听得见。谁会去数这个。
 ? 后来怎么不去了？
   杜甫: 岐王没了，崔九也没了。同一年的事。
   杜甫: 我才想起来，那样的晚上有过几回，我没有数。
+@look dufu dufu/L
+@act dufu write 2.6 &
+@sfx brush_write
+@cam dufu hands
 : 他在今晚那一页添了一行，写得很用力。
 : “李龟年，上元，半句。”
+@look dufu none
+@cam dufu near
 杜甫: 从今晚起，我数着。
 > 我知道下一回在哪儿。隔着二十七年，在潭州。
 > “岐王宅里寻常见，崔九堂前几度闻。”
@@ -836,8 +919,12 @@
   : 他高高兴兴的，把“江南”两个字也记上了。
   @memo dufu c2_guijiang
 ? （不说）
+  @look dufu lantern
   : 他侧着耳朵，又等了一会儿。街那头只剩下锣鼓。
+  @look dufu none
   @memo dufu c2_gui
+@prop dbk off
+@prop dbi off
 @poem c2_guinian
 @codex c2_guinian
 @road c2_guinian
@@ -850,8 +937,19 @@
 @end
 杜甫: 在下杜二。明早就回[[洛阳|c2_luoyang]]了，家里有老人。
 我: 贾淳。
+@act dufu bow 1.4 at=me &
 杜甫: 贾兄。灯底下看路，容易看不见坎。慢走。
+@pose dufu idle
+@goto dufu wall_me+0,0,-2.4
+@wait 400
+@cam wallb near
+@goto dufu wallb d=.8
+@hand dufu wallb h=1.4 1500 &
+@sfx paper
 : 他走出去几步，又回来，把墙上一片要掉的榜纸按平了。
+@wait 600
+@goto dufu wall_me+0,0,-4 &
+@wait 1400
 @road c2_du
 @hide dufu
 @cam free
@@ -1158,14 +1256,25 @@
 @cam libai~me mid
 @image mingyue
 @if item.jiuzhan
-  @act me give 1.4 &
+  @prop zhan at me/R model=jiuzhan
+  @act me give_sit 1.4 at=libai &
+  @wait 500
+  @prop zhan to gd_me~gd_lb:.42+-.3,.47,0 280 arc=.05
   : 我把那只缺口的酒盏摆上。缺口转到外头，就看不出来。
+  @look libai zhan
   李白: ……你还留着。
   我: 对我来说，没几天。
 @end
+@look libai none
+@prop bei at libai/R model=cup
 李白: 贾兄。我现在什么都有了。
+@cam libai near
+@act libai wave_sit 2 &
 李白: 皇帝给我[[调过一碗汤|d_tiaogeng]]。拿着勺，就这么调。
+@cam libai~me mid
 我: 那不是你想要的吗？
+@act libai drink_sit 2 &
+@wait 1200
 李白: 是啊。
 @wait 900
 李白|sad: 他们叫我写花，我就写花。写得真好，满屋子都夸。
@@ -1177,6 +1286,8 @@
   @end
   李白: 好听吧？……你记得就好。我回来路上就忘了。
 @end
+@cam libai near
+@act libai think_sit 2 &
 李白: 今晚出宫，经过一口水缸，往里看了一眼。你猜我看见什么？
 @if flag.c2_parrot
   我: 陛下圣明。
@@ -1193,9 +1304,17 @@
   李白|smile: ……现在也不坏。
 ? 鹦鹉不赊账。你欠阿婆四壶酒。
   @heart qi 1
+  @cam libai near
+  @act libai laugh_sit 2.2 &
   : 他愣了愣，笑得把酒洒在袖子上。
   李白|laugh: 对！欠着酒钱呢，那我还是个人！
 ? 什么也不说，把他的杯子添满。
+  @prop hu at me/R model=wjug
+  @act me give_sit 1.8 at=libai &
+  @act libai give_sit 1.8 at=me &
+  @sfx pour
+  @wait 1300
+  @prop hu off
   @heart jing 1
   李白: 你这个人，就这点好。别人都急着劝我。
 @bond libai 2
@@ -1210,19 +1329,37 @@
 // ───────── 八、隔墙 ─────────
 
 ## ch2_wall
+@prop bei at libai/R model=cup
 我: 王维，你认得吗？
 @cam libai near
-@wait 900
+@act libai drink_sit 2 &
+@wait 1500
 李白: 不熟。
+@look libai me
 李白: 你别跟他说我说的。
+@look libai none
 @if flag.c2_half
+  @act libai drink_sit 3 hold=.42 &
   : 墙那边，琴响了。还是那半支，弹到一半，停了。
   : 李白的杯子停在嘴边。
+  @wait 700
+  @rest libai
+  @cam libai~me mid
   李白: 谁家的？弹半截，存心叫人睡不着。
   ? 告诉他：后一半，等人接。
     李白: 等谁？
+    @cam me near
     我: 等个会吹笛子的。
+    @cam libai near
+    @wait 900
     李白: 你别告诉我是谁。
+    @prop bei off
+    @face libai gd_lb+-6,0,-1
+    @wait 700
+    @prop di at libai/R model=flute
+    @cam libai mid
+    @act libai flute 60 &
+    @wait 1600
     @cg c2_wall pan 11000
     : 他从袖子里摸出笛子，对着墙吹。第三段快了半拍。
     @wait 1800
@@ -1230,18 +1367,31 @@
     @wait 2200
     : 外头五万盏灯，没有一个人知道。
     @cg none
+    @cam libai near
+    @wait 1200
+    @rest libai
+    @wait 500
     @set silence mediated
     @road c2_wall
     @bond libai 2
     @bond wangwei 3
     @codex a_geqiang
+    @face libai gd_me
     李白: ……他等我了。
+    @act me nod_sit 1 &
     我: 嗯。
+    @look libai none
     李白: 是直的。这人的琴，一点弯都不拐。真气人。
+    @prop di off
     @novel 那天夜里墙这边是笛子，墙那边是琴。李白吹得快，到第三段，琴停下来等了他半拍。他们俩同一年生，同在一座城，朋友都是同一拨，往后一千多年里，人们翻遍两个人的集子，找不到一处提起对方。我想写一条注释，写了又划掉。
   ? 什么也不说。
     @heart jing 1
+    @cam libai~me mid
+    @look libai gd_gate
     : 那半支又弹了一遍。墙这边没有人接。
+    @look libai none
+    @act libai drink_sit 2 &
+    @wait 1300
     李白: 可惜了。
 @end
 -> ch2_dance
@@ -1252,8 +1402,13 @@
 @goto libai garden+.6,0,-.2
 @pose libai idle
 @pose player idle
-@cam garden wide
+@prop bei at libai/R model=cup
+@cam libai mid
+@act libai toast 1.8 &
+@wait 1500
+@act libai bow 1.8 &
 : 他站起来，举着杯子，朝天上让了让，又低头朝地上让了让。
+@cam garden wide
 李白: 来，来，都别客气。
 @cg c2_three push 7000
 : 月亮在他背后。地上，他的影子旁边，是我的影子。
@@ -1261,14 +1416,17 @@
 @cg none
 李白: 我跳，你别跟着我。你跟着它。
 @if again && knows.c2_shadow
+  @act libai point 1.6 at=libai+0,0,1 &
   : 他指指地上。我知道他要说什么。
   我: 我知道。我是那个影子。
   李白|surprise: ……你怎么把我想说的先说了！
   @set c2_first
   @road c2_first
 @else
+  @act libai point 1.6 at=libai+0,0,1 &
   : 他指指地上。
 @end
+@prop bei off
 @mode duiying
 @if result=='win'
   @set c2_shadow_good
@@ -1281,6 +1439,7 @@
 @pose libai sit
 @pose player sit
 @cam libai near
+@act libai cough_sit 1.2 &
 李白: 晕了。……地上那个也晕了。
 @if flag.c2_shadow_good
   李白: 你跟得真紧。有一会儿，我都分不清哪个是我的。
@@ -1288,21 +1447,36 @@
 @else
   李白: 你慢了。影子没有慢的。……慢也好，慢了我才知道你在。
 @end
+@prop jian at gd_me~gd_lb:.68+0,.47,0 model=sheet
+@prop bi at libai/R model=brush
+@pose libai write
+@cam libai hands
 : 他找纸。没有纸，扯过一张宫里的花笺，翻过来写。
+@wait 1200
 @cine c2_yuexia
 @poem c2_yuexia
 @illus c2_yuexia
 @set c2_poem_done
+@prop bi off
+@pose libai sit
+@prop jian to libai/R 260
+@act libai give_sit 3 hold=.5 at=me &
+@look me libai/R
 @cam me~libai near
 : 他吹吹墨，得意得很。我凑过去看。
 我: “独酌无相亲”？
 李白: 怎么样？
+@look me libai
 我: 我明明在这儿啊。
+@rest libai
+@prop jian to gd_me~gd_lb:.6+0,.47,0 300
+@act libai shake_sit 1.2 &
 @if flag.c2_sun
   李白: 你不算。写个晒得少、不会老的，没人信。要说是我编的。
 @else
   李白: 你不算。你是不会老的，写了没人信。人家要说，李白编的。
 @end
+@act libai pointup_sit 1.8 &
 李白: 所以月亮，影子，和我。
 @cam libai close
 @if flag.c2_first
@@ -1321,6 +1495,8 @@
   @heart jing 1
   李白: 是啊。十八年才跟上来。
 @set c2_shadow
+@prop jian off
+@look me none
 @know c2_shadow
 @memo libai c2_shadow
 @codex a_yuexia
