@@ -499,7 +499,7 @@
 @cam wangwei side
 王维: 十九岁，还是二十岁，有人带我去见一位贵人。
 王维: 他们叫我换身衣裳，扮成乐工，抱着琵琶进去。
-@cam ww hands
+@cam wangwei near
 王维: 我弹了[[一支曲子|c_yulunpao]]。
 @cam me near
 我: 弹得好吗？
@@ -508,7 +508,7 @@
 王维: 好到弹完了，才有人想起来问，你还会不会写诗。
 @cam wangwei close hold
 王维: 后来我常想。他们取的是那几卷诗呢，还是那身衣裳。
-@cam ww hands
+@cam qin3 near
 : 竹叶落在琴上。他没有拂。
 ? 听着，等他说下去
   @set wang_confide listen

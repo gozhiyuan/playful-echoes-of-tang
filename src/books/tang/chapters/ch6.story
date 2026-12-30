@@ -2621,12 +2621,22 @@
   李白: 后来每回遇上难处，我就想：哦，这就是他不肯说的那个。
   李白: 这么一想，就好像有人陪着。
 @end
+@pose libai idle
+@goto libai me+.12,0,.62 speed=.9 face=me
+@pose libai sit
 @cam libai~me mid
 李白: 三十四年了，我一直想，那是谁。
-@cam libai hands
+@hand me me+-.06,.5,.5 9000 &
+@hand libai me+-.06,.45,.52 5200 &
+@wait 500
+@cam libai~me hands
 @plate c6_palm
 : 他拉过我的手，翻过来，就着火光看。
+@cam libai~me mid
 李白: 早上那根桩子上的手印，比我的小一圈。
+@hand me me+-.06,.5,.5 4000 &
+@hand libai me+-.06,.56,.51 2600 &
+@cam libai~me hands
 : 他把自己的手按上来，又拿开。
 李白: 跟你的，一般大。
 @if flag.leave_word
@@ -2705,8 +2715,10 @@
   @novel 夜里江声很大。火快灭的时候他睡着了，睡相很差，占了大半块干地方。我坐着守火。
 @end
 @look me none
-@goto cat libai+.45,0,.55
-@cam cat mid
+@goto cat libai+.45,0,.55 now
+@pose cat sleep
+@cam cat near
+@wait 500
 : 火低下去了。墨团在他脚边盘成一团。
 李白|smile: 走之前叫我一声。你每回都不叫。
 > 该走了。纸边已经从江面上漫过来了。
