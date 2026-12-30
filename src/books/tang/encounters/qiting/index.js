@@ -15,6 +15,11 @@ export default {
   id: 'qiting', title: '旗亭画壁', poet: '王昌龄', year: '开元中，某年冬', place: 'changan', unlock: 'reach.ch5', lead: { ch: 'ch2', hear: '胡姬说，墙上三道杠，是写诗的打赌划的。', miss: '酒肆墙上有三道杠，你没问是谁划的。' }, back: { road: 'x_qiting_know', text: '那天，你没有问过那个梳双鬟的。' }, card: 'x_qiting_dao',
   blurb: '三个没钱的诗人躲在屏风后头，赌唱曲的姑娘会唱谁的诗。只有你知道谁赢。', models: { ...MODELS },
   dye: { qt_zhang: ['#5c6b52', '#8a5a34'], qt_gao: ['#8d8f94', '#4a4038'], qt_gaolao: ['#5d4470', '#c9a24e'], qt_ji1: ['#c9776a', '#e2b15a'], qt_ji3: ['#7f9a86', '#c8553a'], qt_yue: ['#6b5a7a', '#3a3034'], qt_bing: ['#8a7f6a', '#5a4a3c'] },
+  props: {
+    x_pao: (T, N) => N.mesh([[.36, .035, .28, '#8d8f94'], [.345, .03, .27, '#9a9ca1'], [.335, .03, .262, '#85878d']].map(([a, b, c, color], i) => N.box(a, b, c, { color, pos: [(i - 1) * .004, .018 + i * .032, 0], rot: [0, (i - 1) * .03, 0], jitter: .06 })).concat([N.box(.03, .008, .27, { color: '#4a4038', pos: [.02, .101, 0] }), N.box(.1, .01, .06, { color: '#6d6f76', pos: [-.09, .1, .09], rot: [0, .5, 0] })])),
+    x_san: (T, N) => N.mesh([[0, 0, 0], [.018, .003, .008], [-.012, .003, .015]].map(([x, y, z]) => N.part(new T.TorusGeometry(.0095, .0042, 4, 14).rotateX(Math.PI / 2).scale(1, .5, 1), { color: '#a07a3c', pos: [x, y, z] }))),
+    x_qian: (T, N) => N.mesh([[-.045, -.045], [.045, -.045], [-.045, .045], [.045, .045]].flatMap(([x, z], i) => [...Array(6)].map((_, j) => N.cyl(.031, .031, .01, { color: j % 2 ? '#a07a3c' : '#8a6a36', pos: [x + (j * 7 + i) % 3 * .0015, .006 + j * .011, z] }, 12)))),
+  },
   scenes: { x_qiting: () => import('./scene.js') },
   def: {
     id: 'qiting', no: '外传', title: '旗亭画壁', sub: '开元中 · 某年冬 · 长安', scene: 'x_qiting', variant: null, spawn: 'start', time: 'day', weather: 'none', music: 'none', story, start: 'qt_start', reads: ['c2_liang'], models: [...new Set(Object.values(M))],
@@ -33,6 +38,10 @@ export default {
       { id: 'donkey', name: '驴', model: 'donkey', at: 'donkey', pose: 'idle', era: 732, wander: 0 },
       ...at('gaolao', '高适', M.gaolao, [['keep_gao', 'idle', 'flag.qt_paper && !flag.qt_seen', 'qt_gao2', 764], ['late_gao', 'idle', '', '', 764]]),
       ...at('niangzi', '掌柜娘子', M.niangzi, [['keep', 'idle', '', '', 764]]), ...at('qt_bing', '老兵', M.bing, [['bing', 'sit', 'flag.qt_paper && !flag.qt_seen', 'qt_bing', 764], ['bing', 'sit', '', '', 764]]), ...at('shu', '抄书人', M.shu, [['shu', 'write', 'flag.qt_paper && !flag.qt_seen', 'qt_shu', 764], ['shu', 'write', '', '', 764]]),
+    ],
+    props: [
+      { id: 'qt_hu', at: 's_seat+-.25,0,.1', if: `${MID} && !${F}`, model: 'wjug' }, { id: 'qt_pao', at: 's_seat+.3,0,.05', if: `${MID} && !${F}`, model: 'x_pao' },
+      { id: 'qt_wan', at: 'shuang/R', if: `${MID} && !${P2}`, model: 'bowl' }, { id: 'qt_bing1', at: 'qt_bing/R', if: 'flag.qt_paper && !flag.qt_seen', model: 'bread' },
     ],
     hotspots: [
       { id: 'sit', at: 's_seat', r: 1.7, label: '到火盆边坐下', node: 'qt_sit', era: 732, if: 'flag.qt_in && !flag.qt_sat' },

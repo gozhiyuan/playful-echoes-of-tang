@@ -51,8 +51,9 @@
 @face me gate_c
 : 一扇旧门，虚掩着。
 崔护: 我想好了，说三句。一，路过。二，口渴。三，叨扰。
-@act cuihu think 1.2
+@hand cuihu cuihu/L R rub=.04 stay 2400 &
 : 他小声背了一遍。
+@hand cuihu none
 @act cuihu knock 1 &
 @wait 400
 @api gate 1 1.8 &
@@ -76,7 +77,9 @@
 @act me reach 1.1
 @sfx water
 @prop zcup at me/R model=cup
+@cam cuihu~me mid
 @goto me me_c
+@cam cuihu~me hands
 @pass zcup me cuihu
 : 水是我倒的。后来他跟人说，是她端来的。
 @prop zcup off
@@ -84,9 +87,11 @@
 @pose cuihu sit
 @sfx clink
 @cam zuo near
+@act cuihu startle .9 &
 : 他坐下去的时候，底下有个东西响了一声。他没好意思挪。
 @cam tao near
 @look shiyi cuihu
+// 不演：嘴抿着是含着枝子，枝子在 scene.js 里跟着头走
 : 她抿着嘴，眼睛一眨不眨，看着他。
 @cam zuo near
 崔护: 她在看我。
@@ -105,7 +110,15 @@
 
 ## zh_empty
 @cam zuo near
+@prop zcup at cuihu/L model=cup
+@pose cuihu sit
+@cam cuihu hands
+@hand cuihu cuihu+-.08,.95,.36 L stay 2600 &
+@hand cuihu cuihu/L R rub=.05 stay 2600 &
+@look cuihu cuihu/L
 : 杯子空了。他把杯子翻过来看了看。
+@cam zuo near
+@look cuihu none
 @if flag.zh_refill
   崔护: 这杯子，比看着大。
   @road x_zhuang_refill
@@ -124,21 +137,36 @@
 : 他坐过的地方，有一把刀。
 @goto me me_tree
 @cam tao near
-@act shiyi wipe 1.2
+@hand shiyi shiyi/H L stay 600
 @set zh_twout true
+@prop zzhi at shiyi/L model=x_zhi3
+@hand shiyi shiyi+.05,1.12,.3 L rub=.06 stay 2600 &
 : 她从嘴里拿出来三根小树枝，一根一根，在袖子上擦干。
 姑娘: 刀给我。
 > 她会说话。
 姑娘: 他坐了我半天了。
+@goto me seat_s
+@face me seat
 @act me pickup 1
 @set zh_knife
-@pass zknife me shiyi model=knife
+@prop zknife at me/R model=knife
+@goto me me_tree
+@goto me shiyi d=.95
+@cam me~shiyi hands
+@prop zzhi off
+@prop zknife to shiyi/L 600
+@cam tao near
 ? 你一直看他，是看这个？
   姑娘: 我看他什么时候起来。
 ? 你怎么不说？
   姑娘: 嘴里含着接头。风一吹就干，干了就死。
-@prop zknife off
+@cam jie near
+@hand shiyi graft+.1,.08,.05,y L rub=.06 stay 1800 &
+@sfx paper
+@wait 900
 : 她在枝子上削了一刀，合上，吹了吹。搭着的那只手还是没有松。
+@hand shiyi graft R stay
+@prop zknife off
 姑娘: 刚合上的口子，一松就错开。错开就白接了。
 @codex x_zh_jie
 姑娘: 他考什么的？
@@ -168,10 +196,15 @@
 @set zh_twout false
 : 她已经把剩下的两根又含回嘴里了。
 崔护: 扶哪儿？
+@look shiyi graft
+@act shiyi nod .9 &
 : 她拿眼睛指了指。
+@look shiyi none
 @face cuihu shiyi
 @hand cuihu graft R stay
 @cam jie near
+@prop zma at shiyi/L model=x_ma
+@hand shiyi graft LR rub=.07 stay &
 : 她腾出手来，绕麻皮。一圈，两圈。绳头从底下穿回来，再塞进去，拽紧。
 > 这个结我没有见过。我多看了两眼。
 @wait 900
@@ -180,6 +213,7 @@
 @wait 1300
 @cg none
 @image x_taozhi
+@prop zma off
 @hand shiyi none
 姑娘: 唔。
 崔护: 什么？
@@ -206,9 +240,11 @@
   : 我只“嗯”了一声。
 @goto cuihu cui_gate
 @wait 500
-@prop zcup at cuihu/R model=cup
+@prop zcup to cuihu/R 300
+@look cuihu cuihu/R
 @cam cuihu hands
 : 他低下头，看自己的手。杯子还在手里。
+@look cuihu none
 @emote cuihu ！
 我: 还回去？
 崔护: 说什么？
@@ -242,8 +278,12 @@
 我: 是新的。中了？
 崔护: 中了。……我在墙上蹭过两回了，还是新。
 我: 杯子带了？
-@act cuihu pat 1
+@prop zbao at cuihu/R model=bundle scale=.34
+@cam cuihu hands
+@hand cuihu cuihu/R L stay 1500 &
 崔护: 包了三层。
+@cam cuihu~me mid
+@prop zbao off
 我: 话呢？
 崔护: 想了一年，想好了五句。
 @if again
@@ -314,6 +354,8 @@
 @cam lu back
 : 车走远了。花瓣掉了一路。
 @wait 1100
+@cam cuihu near
+@hand cuihu cuihu/L R rub=.05 stay 2400 &
 : 他把手伸进袖子里，摸了摸，停住了。
 崔护: 杯子。
 ? 追上去。
@@ -337,6 +379,8 @@
 : 锁。从外头挂上的。
 @if flag.zh_called
   崔护: 她说了，锁着。
+  @cam men left
+  @act cuihu push 1.2 &
   : 他还是伸手推了推。
 @else
   @wait 700
@@ -375,12 +419,14 @@
   @wait 1200
   崔护: 给谁的？
   我: 没有别人来。
+  @hand cuihu cuihu/L R stay 2400 &
   : 他把手伸进袖子，握着那只杯子。没有拿出来。
 ? 树上多了一枝白的。是你扶过的那枝。
   @set zh_say 'branch'
   崔护: 活了？
   我: 活了。还挂了块牌子，上头写着“客扶”。
   崔护: 客。
+  @act cuihu nod 1.1 &
   : 他点了点头，像是领了一个官。
 ? 里头没有人。
   @set zh_say 'none'
@@ -413,6 +459,7 @@
   ? 不说。
     @set zh_kept
     : 他要是知道了，今天晚上就不用睡了。
+    @goto me me+0,0,.35
     : 我把那片花瓣踩住了。
 @end
 -> zh_write
@@ -423,9 +470,17 @@
 崔护: 对。我有。
 @goto cuihu cui_gate
 @face cuihu door_c
-@cam door near
-: 没有砚台。他把那只杯子拿出来，解开三层布，在里头化了墨。
 @goto me gate_l+1.5,0,1.2
+@prop zbao at cuihu/L model=bundle scale=.34
+@cam cuihu hands
+@hand cuihu cuihu/L R rub=.06 stay 1300
+@prop zbao off
+@prop zcup at cuihu/L model=cup
+@prop zbi at cuihu/R model=brush
+@hand cuihu cuihu/L R rub=.04 stay 2600 &
+: 没有砚台。他把那只杯子拿出来，解开三层布，在里头化了墨。
+@prop zbi off
+@cam door near
 @act cuihu write 4 &
 @api ink 0 14 230
 : 左边那扇门上。“去年今日此门中，人面桃花相映红。”
@@ -463,6 +518,7 @@
 @if flag.zh_say=='branch'
   我: 不是依旧。多了一枝。
   崔护: “桃花多了一枝笑春风。”九个字。
+  @hand cuihu door_c rub=.2 stay 1800 &
   : 他在门上比了比。
   崔护: 挤不下。
 @elif flag.zh_say=='cup'
@@ -478,17 +534,27 @@
 崔护: 她认得字么？
 我: 不知道。
 崔护: 那就不落了。认得的，不用我落。
-@act cuihu crouch 1.2 &
-@prop zcup at cuihu/R model=cup
-@prop zcup to sill 700
 @cam kan near
-: 他把杯子放在门槛上。走出去十几步，又回来，把杯口转了半圈，再走。
+@pose cuihu crouch
+@prop zcup to cuihu/R 200
+@hand cuihu sill 600
+@prop zcup to sill 300
+@pose cuihu idle
+@goto cuihu cui_out
+@wait 300
+@goto cuihu cui_gate
+@pose cuihu crouch
+@hand cuihu sill 600
+@prop zcup at sill model=cup rot=180
+@pose cuihu idle
+: 他把杯子放在门槛上。走出去几步，又回来，把杯口转了半圈，再走。
 @codex x_zh_benshi
 @sfx drum
 @wait 1100
 @cam cuihu~me mid
 : 城那边，鼓响了。
 崔护: 关门鼓。八百下。
+@hand cuihu cuihu+.12,.95,.2 LR rub=.05 stay 2400 &
 : 他算了算路，把袍子撩起来，掖在腰里。
 @codex x_zh_gu
 崔护: 你不走？
@@ -540,17 +606,25 @@
 @pass zcup shiyi cuihu
 @cam tao two
 @act cuihu drink 1.6
+@act cuihu drink 1.6 &
 : 他喝了一口。喝第二口，杯子里一点也没少。
+@prop zcup to cuihu/L 300
 老韦: 走了！苗等着栽！
+@cam men side
+@goto shiyi cart_h+-1.1,0,.2
+@face shiyi cart_h
+@hand shiyi shiyi+0,.85,.5 LR rub=.08 stay 5000 &
 姑娘: 有根绳子松了，我再捆一捆。
 : 绳子没有松。
 老韦: 捆好没有？
+@hand shiyi shiyi+.05,1,.55 R rub=.2 stay 3600 &
 姑娘: 我数一数。四十棵。
 @wait 700
 : 她数到四十，又从头数了一遍。
 姑娘: 鸡还没有喂。
 : 鸡看着她。它刚吃过。
 > 去年是他不肯走。今年换了人。
+@goto shiyi shi_tree
 @cam bai near
 崔护: 白的那枝，是我扶的？
 姑娘: 嗯。
@@ -584,12 +658,19 @@
 @set zh_wrote
 @poem x_zhuang
 @codex x_zh_yi
-@prop zcup to sill 700
+@prop zcup to cuihu/R 200
+@pose cuihu crouch
+@prop zcup to sill 600
+@pose cuihu idle
 姑娘: 那我走了。我走了，你就不算骗人了。
 @cam dusk two
 崔护: 我也回城。
 老韦: 回城就推车。
+@goto cuihu cart_h+0,0,-1
+@face cuihu cart_h
+@act cuihu push 2 hold=.5 &
 : 新袍子，去推车。
+@rest cuihu
 @api gate 0 0
 @codex x_zh_benshi
 @api cart go 30 1.2
@@ -631,12 +712,17 @@
 
 ## zh_dusk_read
 老韦: 谁把字写我门上了？
-@act laowei wipe 1
+@goto laowei gate
+@face laowei door_c
+@hand laowei laowei/H L stay 1000 &
 : 他往袖口上吐了口唾沫。
+@hand laowei door_c L 900 &
 姑娘: 别擦。
 @goto shiyi shi_door
 @face shiyi door_c
+@goto laowei lao_h &
 @cam dusk door
+@hand shiyi door_c+.05,.05,.12,y rub=.2 stay 4200 &
 : 她凑近了认。手指头跟着走，不挨着门。
 @cg x_zh_men
 姑娘: 去年……今日……此门中。
@@ -734,6 +820,7 @@
 ? 跟她问问这首诗。
   @ask x_zhuang
 ? 不问了。
+  // 不演：是接下来要做的事，还没有推
   : 天快黑了。她还得把车推进去。
 @codex x_zh_ming
 -> zh_end
@@ -742,7 +829,11 @@
 @cam dusk door
 @act shiyi pickup 1
 @prop zcup to shiyi/R 400
+@cam shiyi near
+@hand shiyi shiyi+.06,1.5,.32 stay 2800 &
+@look shiyi shiyi/R
 : 她把门槛上那只杯子捡起来，对着天光看。里头是黑的。
+@look shiyi none
 姑娘: 他拿它干什么了？
 我: 化墨。
 姑娘: 洗不出来了。
@@ -759,9 +850,16 @@
 @goto me me_tree
 @cam tag near
 @if flag.zh_tag=='崔护扶'
+  @prop zknife at shiyi/R model=knife
+  @goto shiyi shi_b
+  @hand shiyi pai LR rub=.03 stay 3600 &
+  @wait 900
   @api tag 崔护扶
   : 她把那块木牌翻过来，拿刀尖重新刻。三个字，“护”字刻得最深。
+  @prop zknife off
 @else
+  @goto shiyi shi_b
+  @hand shiyi pai rub=.06 stay 2600 &
   : 她把那块木牌擦了擦。还是那两个字，“客扶”。
 @end
 @image x_beishui
@@ -771,6 +869,7 @@
 : 我后来又路过几回。
 : 右边那扇门，开开合合，门轴换过两根。左边那扇，一直关着。
 @wait 1200
+// 不演：这是书里的说法，画面里是空门
 : 再后来，有人把这件事写进书里。说他第三回来，她已经想他想死了。他一哭，她又活了。
 : 写书的人没有来问过她。她那几天在给葱分根。
 @codex x_zh_hun
