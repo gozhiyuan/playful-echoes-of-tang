@@ -35,7 +35,7 @@ export default {
     // 前景
     { id: 'w1', art: 'baidi/f_branch', x: 3, z: 2.4, y: 5.4, h: 2.8, sway: .5, blur: 1.2 }, { id: 'w2', art: 'baidi/f_reeds', x: 10.4, z: 2.6, dy: -1.3, h: 2, sway: 1, blur: 1.2 }, { id: 'w3', art: 'baidi/f_branch', x: 57, z: 2.4, y: 5, h: 2.8, sway: .5, blur: 1.2, flip: 1 }],
   words: [], items: {},
-  cg: { c3_cup: { focus: [.5, .55] }, c3_deer: { focus: [.5, .5], how: 'pan' }, c3_moss: { focus: [.5, .6], focusP: [.5, .5] }, c3_zhuli: { focus: [.55, .5], focusP: [.5, .5], how: 'pull' }, c3_seat: { focus: [.5, .6], focusP: [.3, .5, .7] } },
+  cg: { c3_cup: { focus: [.5, .5], focusP: [.6, .5, .4] }, c3_deer: { focus: [.5, .5], how: 'pan' }, c3_moss: { focus: [.5, .6], focusP: [.5, .5] }, c3_zhuli: { focus: [.55, .5], focusP: [.5, .5], how: 'pull' }, c3_seat: { focus: [.5, .6], focusP: [.3, .5, .7] } },
   // 声音：走着就轻，站住才有。静坐：越坐越静，鸟、松、溪一层层退，静到听见花落在苔上；光走到脚边时才有一点琴（light）。应了声，山就乱一阵，这些全没了。
   sound({ g, x, k, w, panel: p, fog, mode: M, quiet }) {
     const c01 = (x) => Math.min(1, Math.max(0, x));

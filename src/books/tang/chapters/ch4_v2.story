@@ -407,7 +407,7 @@
 @end
 
 ## ch4_pawn
-@goto me horse+-2.2,0,0
+@goto me horse+-1.9,0,-.95
 @cam wineboy~me near
 沽酒童子: 先说好，不赊。
 我: 我还没开口呢。
@@ -425,15 +425,23 @@
 @act horse toss &
 : 棚里那匹马打了个响鼻。青白相间，鬃毛剪成五瓣，每瓣扎了绳。
 沽酒童子: 那匹[[五花马|c_wuhuama]]倒是行。
-@goto libai horse+1.8,0,0 now
+@goto libai horse+-1.2,0,.3 now face=horse
+@prop hu at libai/R model=wjug
 @look libai me
+@face me libai
+@cam me~libai near
 李白: 牵走！
-@cam libai side
+@cam libai mid
 : 李白不知什么时候站在后头，手里还拎着那只空壶。
 @cam libai near
 李白: 马是天子赐的。天子都不要我了，我还留着他的马？
 @cam libai~horse near
+@hand horse libai/L chew &
+@look libai horse
+@wait 800
 : 那马伸过头来，把他的袖子含在嘴里嚼。他让它嚼了一会儿。
+@hand horse none
+@look libai none
 @cam wineboy near
 沽酒童子: 马，换九坛。
 @cam libai near

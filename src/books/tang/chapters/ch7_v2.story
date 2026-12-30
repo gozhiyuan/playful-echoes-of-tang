@@ -497,7 +497,13 @@
 @elif hour<=0
   : 案上摊开了几十张纸。天光不够了，字都沉在纸里。
 @else
+  @goto liyangbing desk now face=desk_me
+  @pose liyangbing sit
+  @goto me desk_me
+  @face me desk
   @cam desk mid
+  @prop yz at liyangbing/R model=draft
+  @act liyangbing give 1.6 hold=.5 &
   : 案上摊开几十张纸。李阳冰把手伸得老远，像拎着一条鱼。
   李阳冰: 这个“阳”，右边怎么只剩个日头？
   ? 坐下来，一起理。
@@ -508,10 +514,15 @@
 @end
 
 ## ch7_copy
+@prop yz off
 @hour
 @set c7_copy
 @road r7_copy
-@goto me desk_b
+@goto liyangbing desk now face=desk_me
+@pose liyangbing sit
+@goto me desk_me
+@face me desk
+@pose player sit
 @cam desk~desk_b near
 李阳冰: 这个“难”，左边哪儿去了？还有这个“万”……
 李阳冰|surprise: 一万的万！一共就给人家留了三笔！
@@ -522,7 +533,9 @@
   李阳冰: ……你们这一门，是穷出来的。
 ? 好多年以后，人人都这么写。
   李阳冰: 那我可得死得早些。
+@prop yz at liyangbing/R model=draft
 李阳冰: 话说回来，这个“万”，古印里倒真有[[这么刻的|a_jianti]]。
+@prop yz to desk+-.35,.02,.45,y 600 arc=.02
 : 他把那张纸轻轻放平。
 李阳冰: 每个字，末一笔都按得这么重。
 小满: 不按住，它跑了怎么办？
@@ -553,13 +566,19 @@
     李白: 别。叫人看见，以为我服了。
   ? 您服不服？
     李白: 服。别写下来。
+  @prop xz at xiaoman/R model=draft
+  @hand xiaoman desk+.1,.03,0,y 1500 &
+  @wait 700
+  @prop xz to desk+.1,.03,0,y 400 arc=.02
   : 小满把那张纸放回去，压在最底下。
+  @prop xz off
 @end
 -> ch7_mingzhi
 
 // 藏诗：哭晁卿衡。上元夜陪晁衡看过月亮的人才碰得到
 ## ch7_heng
-@goto me desk_b
+@goto me desk_me
+@face me desk
 @cam xiaoman near
 小满: 师父，有一首，我拿不准收不收。
 : 她把一张纸转过来，推到我跟前。
@@ -2020,7 +2039,8 @@
 ## ch7_preface
 @if !flag.c7_preface
   @set c7_preface
-  @goto me desk_b
+  @goto me desk_me
+@face me desk
   @cam liyangbing near
   : 他在给诗集写序。写到“公又疾亟”四个字，笔停在那里。
   李阳冰: 他把稿子塞给我的时候，说，叔父，你字好，你来写。

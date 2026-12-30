@@ -78,6 +78,8 @@
 ## ch5_knife
 @goto me slab d=.8
 @cam slab near
+@act me crouch 2.2 &
+@wait 500
 : 一块石板，边沿太干净了。我刚弯下腰，脖子上就凉了一下。
 @show xiaoman slab_x
 @goto xiaoman me+.08,0,-.62 now face=me

@@ -69,6 +69,14 @@ export class Beast {
   ears(a, k, dt) {
     const E = this.E ||= ['L', 'R'].map((s) => this.a.bone('ear_' + s)); if (!E[0] || !E[1]) return; this.ea = (this.ea || 0) + (a * k - (this.ea || 0)) * soft(9, dt); this.ek = (this.ek || 0) + (k - (this.ek || 0)) * soft(9, dt); if (this.ek < .02) return; const w = this.a.kind === 'cat' ? .5 : .8; q0.setFromAxisAngle(UP, clamp(-.9, .9, this.ea * w)); for (const e of E) { e.parent.getWorldQuaternion(q1); q2.copy(q1).invert(); e.quaternion.premultiply(q2.multiply(q0).multiply(q1)); }
   }
+  /** 伸嘴够过去：脖子带着头，嘴唇真的碰到那样东西；chew 是含着嚼。N = { f(t) 目标, on, chew } 由 stage 的 @hand 给 */
+  nose(N, dt) {
+    const a = this.a, B = this.NB ||= ['head', 'neck2', 'neck'].map((n) => a.bone(n)).filter(Boolean), hd = B[0]; if (!hd) return a._nose = null; const jaw = this.jaw === undefined ? this.jaw = a.root.getObjectByName('jaw') || null : this.jaw; if (jaw) this.j0 ||= jaw.quaternion.clone(); if (N.alive && !N.alive()) N.on = false;
+    N.k = (N.k || 0) + ((N.on ? 1 : 0) - (N.k || 0)) * soft(N.on ? 3.4 : 4.5, dt); if (!N.on && N.k < .01) { if (jaw) jaw.quaternion.copy(this.j0); return a._nose = null; } if (!N.f(T)) { N.on = false; return; }
+    a.root.updateMatrixWorld(true); const tip = this.lips ||= lipsOf(a.root, hd), t = T.clone(); hd.localToWorld(A.copy(tip)); t.lerpVectors(A, t, N.k * N.k * (3 - 2 * N.k)); t.y += N.chew ? Math.sin(N.t = (N.t || 0) + dt * 5.2) * .008 * N.k : 0;
+    for (let i = 0; i < 8; i++) for (const [j, b] of B.entries()) { hd.localToWorld(A.copy(tip)); b.getWorldPosition(P); A.sub(P).normalize(); F.copy(t).sub(P).normalize(); q0.setFromUnitVectors(A, F); q2.identity().slerp(q0, j ? .55 : .3); b.parent.getWorldQuaternion(q1); b.quaternion.premultiply(q1.clone().invert().multiply(q2).multiply(q1)); b.updateMatrixWorld(true); }
+    if (jaw && N.chew) jaw.quaternion.copy(this.j0).multiply(q0.setFromEuler(EU.set((.10 + .09 * Math.sin(N.t)) * N.k, 0, 0)));
+  }
   reset() { for (const l of this.L) { l.off.set(0, 0, 0); l.on = null; l.gy = undefined; } this.v1 = undefined; }
   /** 站久了自己找点事做：点头、甩头、刨蹄、低头啃两口。剧本在用它、背上有人时只做小的 */
   whim(dt, world) {
@@ -101,3 +109,5 @@ export class Rider {
   }
 }
 const UP = V(0, 1, 0);
+/** 嘴唇在头骨坐标里的位置：摆正时头上最靠前的那一小撮点 */
+function lipsOf(root, hd) { let best = null; root.traverse((m) => { if (!m.isSkinnedMesh || best) return; const i = m.skeleton.bones.indexOf(hd); if (i < 0) return; const g = m.geometry.attributes, inv = m.skeleton.boneInverses[i], L = []; for (let v = 0; v < g.position.count; v++) for (let c = 0; c < 4; c++) if (g.skinIndex.getComponent(v, c) === i && g.skinWeight.getComponent(v, c) > .5) { L.push(V().fromBufferAttribute(g.position, v).applyMatrix4(m.bindMatrix)); break; } if (!L.length) return; L.sort((a, b) => b.z - a.z); const top = L.slice(0, Math.max(3, L.length * .04 | 0)); best = top.reduce((s, p) => s.add(p), V()).divideScalar(top.length).applyMatrix4(inv); }); return best || V(0, .3, .1); }

@@ -735,6 +735,8 @@
 -> ch2_du_end
 
 ## ch2_du_mid
+@prop dbk at dufu/L model=benzi
+@look dufu dufu/L
 : 他手里一个小本子，翻开着。上头记的是灯：谁家的，几盏，灭了几盏。
 我: 记这个做什么？
 杜甫: 明天就收了。总得有人记得挂过。
@@ -747,6 +749,8 @@
 ? 长安没那么好。
   @heart hao 1
   杜甫: 我知道。我就是想让它亲口跟我说。
+@prop dbk off
+@look dufu none
 
 // 藏诗：江南逢李龟年。第二遍才有
 ## ch2_gui
