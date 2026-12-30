@@ -9,7 +9,7 @@ export class SilkFace {
   /** 这副身子是不是这一路的 */
   static of(root) {
     let face, cloth; const all = []; root.traverse((o) => { const d = o.isSkinnedMesh && o.morphTargetDictionary; if (!d) return; if ('Blink' in d) face = o; if ('sit' in d) all.push(cloth = o); }); if (!face) return null;
-    const f = new SilkFace(); f.f = face; f.c = all; f.cloth = !!cloth; f.lid = root.getObjectByName('lids'); f.lz = f.lid?.position.z || 0; f.ly = f.lid?.position.y || 0; const go = () => f.tick(performance.now()); (cloth || face).onBeforeRender = go; if (cloth) face.onBeforeRender = go; return f;
+    const f = new SilkFace(); f.f = face; f.c = all; f.cloth = !!cloth; f.lid = root.getObjectByName('lids'); f.lz = .085; f.ly = .093; /* 动作里写的是绝对位置，零点照动作集的骨架，不照这副脸的 */ const go = () => f.tick(performance.now()); (cloth || face).onBeforeRender = go; if (cloth) face.onBeforeRender = go; return f;
   }
   constructor() { this.expr = 'normal'; this.pose = ''; this.k = { Blink: 0, Smile: 0, Concern: 0, Speak: 0 }; this.next = 1500 + Math.random() * 3000; this.shut = 0; this.mouth = 0; this.talkT = 0; this.up = []; this.mo = []; }
   set(e) { this.expr = e || 'normal'; }
