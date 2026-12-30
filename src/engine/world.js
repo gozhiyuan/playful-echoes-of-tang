@@ -53,7 +53,7 @@ export class World {
   /** 走一小步，撞上就顺着滑。先按墙和柱子的法线把人推出来（滑得匀、不抖），边界和高台再用转角度的办法试 */
   tryMove(p, dx, dz, r = .3) {
     const ok = (x, z) => this.canStep(p, x, z, r);
-    if (this.blocked(p.x, p.z, r - .02)) { /* 卡住自救 */ for (let k = 1; k < 30; k++) for (let a = 0; a < 12; a++) { const x = p.x + Math.cos(a * .524) * k * .15, z = p.z + Math.sin(a * .524) * k * .15; if (!this.blocked(x, z, r)) { p.x = x; p.z = z; p.y = this.heightAt(x, z); return true; } } }
+    if (this.blocked(p.x, p.z, r - .02)) { /* 卡住自救：先近处细找；揭到另一个年代、那边整片不能站的，再往远处找 */ for (const [st, n, m] of [[.15, 30, 12], [.4, 75, 24]]) for (let k = 1; k < n; k++) for (let a = 0; a < m; a++) { const t = a * 6.2832 / m, x = p.x + Math.cos(t) * k * st, z = p.z + Math.sin(t) * k * st; if (!this.blocked(x, z, r) && (st < .2 || this.legRoom({ x, z }, 8, r) >= 8)) { p.x = x; p.z = z; p.y = this.heightAt(x, z); return true; } } }
     if (ok(p.x + dx, p.z + dz)) { p.x += dx; p.z += dz; p._sl = 0; return true; } const len = Math.hypot(dx, dz); if (len < 1e-6) return false;
     { const q = this.pushOut(p.x + dx, p.z + dz, r + .002), mx = q[0] - p.x, mz = q[1] - p.z, m = Math.hypot(mx, mz), k = m > len && !(m < len + .05 && this.blocked(p.x, p.z, r)) ? len / m : 1; /* 剧本把人停在椅子边上，差一两厘米算压着：一步一步蹭永远蹭不出来，这时一次推出去 */ if (mx * dx + mz * dz > len * len * .02 && ok(p.x + mx * k, p.z + mz * k)) { p.x += mx * k; p.z += mz * k; return true; } }
     const side = p._sl || 1; for (let a = .2; a < 1.5; a += .16) for (const s of [side, -side]) { const c = Math.cos(a), x = (dx * c - dz * Math.sin(a * s)) * c, z = (dx * Math.sin(a * s) + dz * c) * c; if (ok(p.x + x, p.z + z)) { p.x += x; p.z += z; p._sl = s; return true; } }
