@@ -8,12 +8,13 @@ export default {
   blurb: '他来讨过一杯水。第二年再来，门锁着。', models: { cuihu: { stand: 'peidi' }, cuihu_new: { stand: 'peidi' }, shiyi: { stand: 'teagirl' }, laowei: { stand: 'villager_m' } }, dye: { cuihu: ['#8d8a7a', '#4a4038'], cuihu_new: ['#4f7f9a', '#2d2a30'], shiyi: ['#a86a4a', '#5f7a5a'], laowei: ['#6b6f62', '#4a3a2c'] }, scenes: { x_zhuang: () => import('./scene.js') },
   props: {
     x_zhi3: (T, N) => N.mesh([-1, 0, 1].flatMap((i) => [N.tube([[i * .012, -.07, 0], [i * .014, 0, .004 * i], [i * .022, .08, .006]], [.0045, .004, .003], { color: i ? '#7d5f48' : '#8a6d52' }, 5), N.ball(.006, { color: '#8fae6a', pos: [i * .018, .035 + i * .01, .006], scale: [.7, 1.5, .7] }, 1)])),
+    x_suo: (T, N) => N.mesh([N.part(new T.BoxGeometry(.15, .07, .045), { color: '#7d6a4a', pos: [0, -.04, 0] }), N.tube([[-.055, 0, 0], [-.055, .05, 0], [0, .075, 0], [.055, .05, 0], [.055, 0, 0]], [.009, .009, .009, .009, .009], { color: '#5b5048' }, 6)]),
     x_ma: (T, N) => N.mesh([N.part(new T.TorusGeometry(.034, .009, 5, 16), { color: '#c9b587' }), N.part(new T.TorusGeometry(.031, .007, 5, 16).rotateY(.4), { color: '#b7a06f' }), N.tube([[.034, 0, 0], [.05, -.07, .01], [.04, -.15, 0]], [.004, .004, .003], { color: '#c9b587' }, 4)]),
   },
   def: {
     id: 'zhuang', no: '外传', title: '题都城南庄', sub: '贞元十一年 · 清明 · 长安城南', scene: 'x_zhuang', variant: null, spawn: 'start', time: 'day', weather: 'none', music: 'none', story, start: 'zh_start', models: ['cuihu', 'cuihu_new', 'shiyi', 'laowei'], cat: false,
     v2: {
-      eras: [795, 796], eraNames: { 795: '去年清明', 796: '今年清明' }, cg: { x_zh_tao: { art: 'cg/x_zh_tao', focus: [.42, .45], how: 'push' }, x_zh_hua: { art: 'cg/x_zh_hua', focus: [.5, .5], how: 'pan' }, x_zh_men: { art: 'cg/x_zh_men', focus: [.45, .45], how: 'pull' } },
+      eras: [795, 796], eraNames: { 795: '去年清明', 796: '今年清明' }, cg: {},
       sound: ({ g }) => { const f = g.state.flags; return { amb: f.zh_home ? { cricket: .16, river_near: 0, wind: .14 } : { birds: .3, wind: .16 }, mus: f.zh_wrote ? ['kongshan', { base: .35 }] : f.zh_wrote || g.modeOn === 'x_zh_wall' ? ['kongshan', { base: .22 }] : null }; },
     },
     actors: [

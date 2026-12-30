@@ -17,6 +17,6 @@ export default async function run(ctx) {
     if (!res && (d < -13 || t > 70)) { res = 'pass'; done(); }
   });
   if (import.meta.env?.DEV) g._bot = () => ({ open: step >= 3 && !res });
-  try { await end; } finally { g._bot = null; stop(); ui.interact(null); L.dispose(); cui.play('idle', .2); }
+  try { await end; } finally { g._bot = null; stop(); ui.interact(null); L.dispose(); cui.play('idle', .2); const q = cui.pos; w.shots['che far'] = [[q.x - 2.4, 1.85, q.z + 1.1], [Math.max(C.x, q.x + 8), 1.15, C.z], 30]; } // 从他肩后头看车走远
   return res === 'call' ? 'call' : 'pass';
 }

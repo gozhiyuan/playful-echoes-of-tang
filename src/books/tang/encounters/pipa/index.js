@@ -11,6 +11,13 @@ const ready = 'flag.pp_lamp && flag.pp_wine', alone = 'flag.pp_first && !flag.pp
 export default {
   id: 'pipa', title: '琵琶行', poet: '白居易', year: '元和十一年（816）秋', place: 'xunyang', unlock: 'reach.ch5', lead: { ch: 'ch1', hear: '庐山底下，江那边，有人拨了三两下弦。', miss: '你走以后，江那边有人拨了三两下弦。' }, back: { road: 'x_pipa_first', text: '那天晚上，你没有先上她的船。' }, card: 'x_sixian',
   blurb: '送客的船上只有一支难听的笛子。江心里有人弹琵琶，一喊就停。', models: M, scenes: { x_pipa: () => import('./scene.js') },
+  props: { // 一块干净的布、七文钱、抛上台的一匹红绡、绢上别的名字、买盐的口袋
+    x_pp_bu: (T, N) => { const g = new T.PlaneGeometry(1, .24, 14, 12), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const u = p.getX(i) * 2, v = .5 - p.getY(i) / .24, w = .02 + .08 * Math.min(1, v * 1.5) ** .7; p.setXYZ(i, u * w, -v * .24 + .03 * v * Math.cos(u * 2.4), .024 * Math.sin(u * 5.5 + v) * Math.min(1, v * 2)); } g.computeVertexNormals(); const m = N.mesh([N.part(g, { color: '#f3eee0' })], { cast: true }); m.material = N.solidMat({ side: T.DoubleSide }); return m; },
+    x_pp_qian: (T, N) => N.mesh([[0, 0], [.012, .014], [-.012, .018], [.009, -.018], [-.011, -.012], [.013, -.026], [0, .03]].flatMap(([x, z], i) => [N.cyl(.0125, .0125, .0024, { color: i % 2 ? '#a5793c' : '#8c6a38', pos: [x, .001 + (i % 3) * .0024, z] }, 14), N.box(.006, .0028, .006, { color: '#3a2a1c', pos: [x, .001 + (i % 3) * .0024, z], rot: [0, i, 0] })])),
+    x_pp_xiao: (T, N) => N.mesh([N.cyl(.07, .07, .5, { color: '#c2402f', rot: [0, 0, Math.PI / 2] }, 12), N.cyl(.073, .073, .05, { color: '#efe0b8', rot: [0, 0, Math.PI / 2] }, 12), N.box(.46, .3, .008, { color: '#d2503c', pos: [0, -.16, .062], rot: [.2, 0, 0] })]),
+    x_pp_ming: (T, N) => N.mesh([[-.19, .02, .1, .3], [0, .035, .16, -.12], [.18, .01, .12, .22]].flatMap(([x, y, z, r], i) => [N.box(.075, .004, .19, { color: '#f4ebd3', pos: [x, y, z], rot: [.35, r, 0] }), ...[-.055, -.005, .045].map((k, j) => N.box(.034 + (i + j) % 2 * .012, .003, .03, { color: '#2c2624', pos: [x + Math.sin(r) * k, y + .004 - k * .34, z + Math.cos(r) * k], rot: [.35, r + (j - 1) * .2, 0] }))])),
+    x_pp_yan: (T, N) => N.mesh([N.ball(.1, { color: '#d9d0ba', scale: [1, 1.15, .85], pos: [0, -.17, 0] }, 2), N.cyl(.05, .03, .07, { color: '#d9d0ba', pos: [0, -.03, 0] }, 9), N.cyl(.034, .034, .016, { color: '#8a5a3c', pos: [0, -.055, 0] }, 9)]),
+  },
   def: {
     id: 'pipa', no: '外传', title: '琵琶行', sub: '元和十一年 · 秋 · 江州浔阳江', scene: 'x_pipa', variant: null, spawn: 'start', time: 'night', weather: 'none', music: 'none', story, start: 'pp_start', models: [...new Set(Object.values(M))],
     v2: {
