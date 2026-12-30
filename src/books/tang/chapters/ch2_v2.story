@@ -553,23 +553,54 @@
 @hour
 @goto me seat face=hezhizhang
 @pose player sit
+@goto huji hz+-1.3,0,1.3 face=hezhizhang &
 @cam hezhizhang~me mid
+@wait 700
 胡姬: 贺监，三坛了。上回的也没结。
+@act hezhizhang shake_sit 1.4 &
 贺知章: 我堂堂秘书监，还能赖你的账？
+@cam huji mid
+@act huji scold 1.6 &
 胡姬: 上回您也是这么说的。
-@cg c2_turtle push 9000
+@cam hezhizhang near
+@hand hezhizhang hezhizhang/B 1700 &
+@wait 1300
+@prop gui at hezhizhang/R model=turtle
+@act hezhizhang give_sit 1.2 at=seat &
+@wait 450
+@prop gui to hz+-.15,.42,.85 220 arc=.08
+@sfx tap
 : 他低头跟腰带较了会儿劲，解下一只小[[金龟|a_jingui]]，拍在桌上。
+@cg c2_turtle push 9000
 贺知章: 押这个！
+@cg none
+@cam huji near
+@act huji take 1.2 at=hezhizhang &
+@wait 500
+@prop gui to huji/R 260
+@wait 700
+@hand huji huji/H 2200 &
+@wait 500
 : 胡姬拿起来，先咬了一口。
 胡姬: ……这我找不开。
+@cam hezhizhang~me mid
 贺知章: 谁叫你找了？拿酒来！
 @image jingui
-@cg none
+@prop gui off
+@act huji nod 1 &
+@goto huji hz+-3.8,0,2.3 &
 @cam hezhizhang near
 贺知章: 我等李白。叫宫里喊去了，写牡丹。正月里写牡丹！
 贺知章: 我头一回见他，看了他半篇诗，手抖。我说你是天上犯了事，[[谪下来的|a_zhexian]]。
 贺知章|smile: 他点点头，说有可能。
+@prop tan at huji/R model=wjug
+@goto huji hz+-1.3,0,1.3 face=hezhizhang &
+@cam hezhizhang~me mid
 贺知章: 干等没意思。你来一句，我接一句。接不上，我把胡子押给你。
+@act huji give 1.2 at=hezhizhang &
+@wait 450
+@prop tan to hz+-.3,.45,1.25 260 arc=.05
+@goto huji hz+-3.8,0,2.3 &
 ? 拔剑惊星落。
   @set my_verse 拔剑惊星落
   @heart hao 1
@@ -582,15 +613,29 @@
   @set my_verse 踏雪寻灯去
   @heart qing 1
   贺知章|laugh: 呼童扫月来！扫一簸箕，给李白送去！
-@set c2_duel
 @set c2_hz_win
 贺知章: 你这一句留下。七娘，拿笔，我写墙上！
+@pose hezhizhang idle
+@prop bi at hezhizhang/R model=brush
+@cam hz near
+@goto hezhizhang hz+2.55,0,1 face=hz+3.6,0,1.3
 我: 写谁的名字？
+@look hezhizhang me
 贺知章: 就写“小友”。没名字的句子，人人当是自己写的。
+@look hezhizhang none
 @memo hezhizhang c2_verse
 @road c2_he
-@act hezhizhang write 2 &
+@act hezhizhang write 2.6 &
+@sfx brush_write
+@wait 1900
+@set c2_duel
+@wait 900
+@prop bi off
+@goto hezhizhang hz face=seat &
 : 他写完，酒劲上来，声音低了下去。
+@goto hezhizhang hz face=seat
+@pose hezhizhang sit
+@cam hezhizhang~me near
 贺知章: 我是四明人。出来的时候头发是黑的，话是土的。
 贺知章: 如今头发白了，话还是土的。
 ? 想回去吗？
@@ -605,8 +650,10 @@
 ? 给他添上酒。
   贺知章: 别老盯着我。我还没走呢。
   @heart jing 1
+@prop tan off
 @prop gj at hezhizhang/R model=gourd
-@act hezhizhang give 1.4 at=me &
+@act hezhizhang give_sit 1.4 at=me &
+@wait 500
 @prop gj to me/R 300 arc=.04
 贺知章: 我撑不住了。这壶你替我带给他，东头，花多的院子。
 贺知章: 跟他说，这是拿乌龟换的，喝慢点。

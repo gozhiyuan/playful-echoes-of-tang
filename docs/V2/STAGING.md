@@ -1,0 +1,40 @@
+# 一段话怎么演出来
+
+先列出还在“站着说”的段落，再一场一场看、一场一场改：
+
+```bash
+node tools/sparse.mjs 60                    # 话多动作少的段落，最闷的排前面
+# 逐句截图：从某一段开始放，每句话拍一张，拼成一张图
+ERA=743 HOUR=5 TIME=dusk BODY=m NODE_PATH=/opt/node22/lib/node_modules \
+  node tools/node_look.cjs 出.jpg ch2 ch2_he_sit seat "c2_free" 24 100
+#      章 段落 玩家站的点位 旗子(逗号隔开，可写 a=b) 最多几句 每次选第几项(一位一次)
+node tools/act_check.mjs ch2                # 词里写了动作、台上没动的
+```
+- 端口用 `URL=http://localhost:5190`（默认）。人不在画面里，多半是 `ERA`、`HOUR` 或旗子没给对：看 `chN_v2.js` 里那个人的 `if:`。
+- `TIME` 不写就是黎明。
+
+## 原则
+1. 词里说到的动作、东西、声音，画面里都得有。先动，后说。一拍不超过 6 秒。
+2. 动作出自这个人、这件事，不是每句挥一下手。听的人也在场：点头、转头、停下手里的活。
+3. 手里有活最好：酿酒的在滤酒，补衣裳的在补。话说到要紧处，手停了，这就是戏。
+4. 安静的段落可以不动。一处停顿、一个转头，胜过三个手势。不必让数字好看。
+5. 一段话超过六句，镜头至少换一次：两人 → 说话的人近 → 听的人 → 手里的东西。
+6. 不改诗文，不改史料。旁白和画面对不上时，能补画面就补画面，补不了才改旁白。
+
+## 常用写法（全表见 docs/CONTRACT.md）
+```
+@goto huji hz+-1.3,0,1.3 face=hezhizhang &   偏移是照那个点的朝向算的：左右,高,前后（前是正）
+@act 人 动作 [秒] [at=看谁] [hold=.45] &      坐着的人用带 _sit 的动作；@rest 人 放下
+@hand 人 人/H 2200 &                         手到自己嘴边；人/B 怀里；也可以是道具名、点位+偏移
+@prop 名 at 人/R model=turtle                 东西在手里；@prop 名 to 点位+0,.42,.9 260 arc=.08 放到桌上
+@prop 名 to 别人/R 300                        递过去；@prop 名 off 收起。每样东西用完要收
+@look 人 me / @look 人 none    @emote 人 ！    @wait 500    @sfx tap
+@cam 人 near|mid|hands    @cam 甲~乙 near|mid  @cam 点位 wide|near（场景里自己定的机位）
+@pose 人 sit|idle|write…                      长久的姿势；走动以前先 idle，走回来再 sit
+```
+- `take`/`give` 这类一次性的动作要放完才接下一个，不然后一个会被冲掉（中间 `@wait 700`）。
+- 送完东西的人让她走开，不然下一个镜头里挡在前头。
+- 新道具写在 `src/books/tang/props.js`，并在 `chN_v2.js` 的 `items: [...]` 里登记；新点位要在 `points: [...]` 和对应的 `scrolls/*.js` 里都登记。
+
+## 改完
+`node tools/test/run.mjs 剧本`（几秒）；`node tools/test/shots.mjs ch2 --land --seeds=1 --secs=20 --hard`（半分钟，不许有“不许有”）；再跑一遍 `node_look`，自己看图。

@@ -1,0 +1,4 @@
+import fs from 'node:fs';
+const d=new URL('../src/books/tang/chapters/',import.meta.url).pathname,R=[];
+for(const f of fs.readdirSync(d).filter(x=>/_v2\.story$|ch4b\.story|ch6\w*\.story/.test(x)&&!/ch6_v1/.test(x))){let n=null;const push=()=>{if(n&&n.say>=7)R.push({f,...n,r:n.st/n.say})};for(const l of fs.readFileSync(d+f,'utf8').split('\n')){const m=/^## (\S+)/.exec(l);if(m){push();n={id:m[1],say:0,st:0,cam:0,pr:0};continue}if(!n)continue;const t=l.trim();if(/^@(act|goto|prop|hand|pose|emote|look|pass|ride)\b/.test(t))n.st++;if(/^@(cam|cg|cine)\b/.test(t))n.cam++;else if(/^(:|>|[\u4e00-\u9fa5·]{1,6}(\|\w+)?:)/.test(t))n.say++;}push()}
+R.sort((a,b)=>(a.r-b.r)||(b.say-a.say));for(const r of R.slice(0,+process.argv[2]||45))console.log(r.f.replace('.story',''),r.id,'话'+r.say,'动作'+r.st,'镜头'+r.cam);

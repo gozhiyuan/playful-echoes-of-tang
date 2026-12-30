@@ -1108,12 +1108,24 @@
 @warp player cup
 @pose me sit
 @pose wangwei sit
+@prop zz1 at ww~cup:.4+0,.36,0 model=douzhou
+@prop zz2 at ww~cup:.63+0,.36,0 model=douzhou
+@prop jd at ww~cup:.5+.05,.37,0 model=jiangdie
+@prop la1 at ww~cup:.46+.3,.35,0 model=zhu
+@prop la2 at ww~cup:.54+-.27,.35,0 model=zhu
 @fade clear 900
-@cam wangwei~me near
+@cam cup hands
 : 晚饭是干蕨，豆粥，一碟盐渍的姜。碗筷摆得很正。他坐在主位上，陪我。
+@cam wangwei~me near
+@act wangwei give_sit 1.4 at=me &
 王维: 山居简慢。
+@cam peidi mid
+@act peidi point 1.6 at=ww~cup &
 裴迪: 他今天点了两支蜡烛！平时就一支！
+@cam wangwei near
 王维: 有客。
+@cam wangwei~me near
+@act me nod_sit 1.2 &
 : 他问我路上冷不冷，长安的房价如何，喜不喜欢吃姜。每一句都问得恰到好处。
 > 我忽然有点想念下午。下午他一句也没问。
 @road c3_guest
@@ -1169,11 +1181,31 @@
 王维: 贾君会写字么。
 我: 会写。不会作诗。
 王维: 会写字就行。
+@prop zz1 off
+@prop zz2 off
+@prop jd off
+@prop la2 off
+@prop la1 at ww~cup:.46+.3,.35,0 model=zhu
+@prop mo at wangwei/R model=inkstick
+@act wangwei give_sit 1.6 at=me &
+@wait 600
+@prop mo to me/R 320 arc=.04
 @item wang_ink 1
 : 半锭墨。用过的那头磨成了斜的，另一头还有模子压的花。
 王维: 山里潮，放着也是裂。
-: 他在桌上铺开一张纸，把灯往我这边推了一寸，自己去看窗外了。
+@prop zhi at wangwei/L model=sheet
+@prop zhi to ww~cup:.6+0,.37,0 420 arc=.04
+@sfx paper_unfold
+@hand wangwei la1 900 &
+@wait 420
+@prop la1 to ww~cup:.62+.27,.35,0 500 arc=0
+@pose wangwei idle
+@goto wangwei ww+-1.6,0,.4 &
+: 他在石桌上铺开一张纸，把蜡烛往我这边推了一寸，自己转过去看山了。
+@prop mo off
 @compose ch3
+@prop zhi off
+@prop la1 off
 @if flag.verse_ch3
   @cam wangwei near
   : 他看完了，看了比四句长得多的工夫。

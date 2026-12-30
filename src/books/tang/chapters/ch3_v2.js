@@ -54,7 +54,7 @@ export default {
     points: ['deer_b', 'deer_c', 'start', 'stream', 'bridge', 'pine', 'pine_m', 'pine_seat', 'path', 'zhuli', 'cup', 'ww', 'hut', 'window', 'listen', 'qin', 'monk', 'fence', 'gate3', 'woodcutter', 'tracks', 'peidi', 'peidi_n', 'deer', 'seat_l', 'stone', 'seat_r', 'notch'],
     panels: ['valley', 'zhuli', 'luzhai', 'moss'],
     cg: ['c3_cup', 'c3_zhuyu', 'c3_deer', 'c3_moss', 'c3_zhuli', 'c3_seat'],
-    items: [],
+    items: ['zhu', 'douzhou', 'jiangdie', 'sheet', 'inkstick'],
   },
   // 听山：when 是先后。say=自己过去的声音；ask=等人应一声的声音（应了，光就往回缩一缩）；ans=应了以后的回话
   lines: {
