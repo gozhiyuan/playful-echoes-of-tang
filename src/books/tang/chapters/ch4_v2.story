@@ -557,10 +557,12 @@
 : 那马伸过头来，把他的袖子含在嘴里嚼。他让它嚼了一会儿。
 @hand horse none
 @look libai none
+@goto libai horse+-2.1,0,.55 face=wineboy speed=1.1 &
 @cam wineboy near
 沽酒童子: 马，换九坛。
 @cam libai near
 李白: 不够。故人二十年来一回。
+@prop hu to libai+.42,.0,.05 500
 @hand libai libai/B 1500 &
 : 他低头看了看自己身上。
 @cam me near
@@ -603,18 +605,36 @@
 @set c4_wine
 @codex c_qiu
 @item newwine 12
-@cam libai mid
+@act libai wipe 1.6 &
+@wait 700
+@cam wineboy near
 @act wineboy think 2 &
+@wait 900
+@wear libai libai_mid
+@prop qiu at libai/L model=downvest
+@hand libai libai+-.2,1.22,.4 L rub=.05 stay 1200 &
+@look libai libai/L
+@cam libai mid
 : 他脱得很慢。脱下来抖了抖，飘出一根毛，他伸手接住了。
 @cam libai near
 李白: 对了，里头有你一样东西。
-@cam libai hands
-@act wineboy give 1.6 &
+@hand libai libai/L R 1100
+@prop slip at libai/R model=receipt scale=1.25
+@hand libai libai+.1,1.18,.36 R stay 1200 &
+@look libai libai/R
+@cam libai near
 : 他从内兜里摸出一张纸片，巴掌长，两指宽，叠得四四方方。折痕都快断了。
 @item receipt 1
 @cam libai near
 李白: 起先上头有字，小得很，横着的。一年比一年淡。
 李白: 等我想着该抄下来，已经没有了。
+@goto me libai d=.85 face=libai
+@look libai me
+@act me take 1.3 &
+@prop slip to me/R 320 arc=.03
+@hand libai none
+@hand me me+.08,1.2,.34 R stay 900 &
+@look me me/R
 @cam me near
 : 是张超市小票。热敏纸，放久了就会褪成白的。
 @cam libai~me near
@@ -633,13 +653,21 @@
   @heart qing 1
   @bond libai 3
   : 他把那根鸭毛别在了自己衣带上。
+@prop slip off
+@hand me none
+@look me none
+@look libai none
 @novel 李白拿那匹五花马换了九坛酒，又拿我的羽绒服换了三坛。他坚持说那是千金裘，卖酒的孩子坚持说那是鸭。脱下来之前，他从内兜里掏出一张纸还给我，二十年，叠得方方正正。那是一张超市小票，字早就褪光了，他一直以为上头写着什么要紧的话。
+@prop qiu to wineboy/R 420 arc=.05
+@hand libai none
 @cam wineboy~libai near
 沽酒童子: 十二坛。这匹马叫什么？
 李白: 你问它。
 @cam horse mid
 : 他说完就往堂上走。那匹马跟了两步，让缰绳拽住了。
-@move libai sl
+@move libai sl &
+@prop hu off
+@wait 1200
 @if flag.c4_lamb
   > 酒有了，肉有了。
 @end

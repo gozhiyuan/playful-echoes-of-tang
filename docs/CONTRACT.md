@@ -26,7 +26,7 @@
 命令：
 `@set flag [值=true]` `@bond libai 5` `@heart hao 1` `@item 名id [n]`（负数移除）`@image cardId`（获得意象）`@codex id` `@poem id`（诗入诗卷）
 `@cine id` 播动画｜`@duel id` 结果 result='win'|'lose'｜`@mode id` 玩法模式 result 由模式决定｜`@fill blankId` 打开补白选卡，结果写 flag.<blankId>=cardId 并在场景里画出来
-`@move actor point [run]`（等待走到；后缀 `&` 不等待）`@warp actor point[+右,上,前] [face=谁]` `@face actor actor2|point[+右,上,前]` `@pose actor 动作` `@show actor` `@hide actor` `@player point`
+`@move actor point [run]`（等待走到；后缀 `&` 不等待）`@warp actor point[+右,上,前] [face=谁]` `@wear actor 模型`（当场换一身，位置和手里的东西不动） `@face actor actor2|point[+右,上,前]` `@pose actor 动作` `@show actor` `@hide actor` `@player point`
 `@cam actor|point [near|mid|wide|low|over]` `@cam free` `@fade black|paper|clear [ms]` `@wait ms` `@time day|dusk|night|dawn` `@weather none|snow|rain|petal|ash|leaves` `@music id|none` `@sfx id` `@shake`
 `@paint point 半径 [ms]` 在某处晕开颜色｜`@paintall [ms]`｜`@unpaint [ms]`
 `@chapter ch2` 时间一跳，进入下一章｜`@nameentry`｜`@ending end_guren`
