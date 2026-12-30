@@ -1,0 +1,20 @@
+"""说话却一直没有大像的人，每人只要平常的一张。python more.py face"""
+from sheets import *
+CAP="a black gauze futou cap, close-fitting and soft, no brim at all, two soft ribbons hanging behind"
+KNOT=lambda c:f"a plain {c} cloth headwrap tied tightly round the head"
+# 石生照人物表：卖胡饼的，断了半截眉毛
+heads('face','mo_a_f',[
+ ('m','a Tang palace envoy aged thirty-five, smooth well-fed oval face, thin arched brows, half-lowered eyes, neat thin black moustache, '+CAP+', dark brick-red robe with a flat round neckline','polite, a little haughty, mouth closed'),
+ ('b','a Tang stable boy aged ten, thin sun-browned face, big ears, bright round eyes, chapped cheeks, '+KNOT('faded brown')+', ochre-yellow coarse cross-collar robe','shy and attentive, mouth closed'),
+ ('m','a young Tang sesame-bread baker aged twenty-six, clearly a man, square honest face, strong jaw, thick eyebrows, one of the eyebrows cut short to half its length by an old scar, completely clean-shaven, black hair in a plain topknot, no cap, grey-brown robe with a flat round neckline','sincere, listening, mouth closed'),
+ ('m','a Tang old farmer aged sixty, broad kind weathered wrinkled face, short white stubble beard and white moustache, '+KNOT('grey-green')+', grey-green coarse cross-collar robe','warm and simple, a small kind smile, mouth closed')],3)
+heads('face','mo_b_f',[
+ ('m','a Tang copyist scholar aged forty, very lean long pale face, hollow cheeks, tired narrow eyes, thin black moustache and thin chin beard, one small smudge of black ink on his cheek, '+CAP+', blue-grey robe with a flat round neckline','absorbed, slightly puzzled, mouth closed'),
+ ('m','a Tang gatekeeper aged fifty-five, heavy square face, bags under the eyes, deep lines beside the mouth, short grizzled beard, '+KNOT('black')+', dark brown coarse cross-collar robe','impatient, one eyebrow raised, mouth closed')],4)
+# 小周：_f 就是现在这位（圆眼镜、短发），补一张平常神情；_m 是同一件外套的男同事
+heads('face','mo_xz_f',[
+ ('f','the young woman in the reference picture, same face, same short black bob with a fringe, same thin round glasses, russet-red down jacket with a pale grey fleece collar, brown striped scarf','friendly, a small smile, mouth closed'),
+ ('m','a present-day young Chinese man aged twenty-seven, clearly a man, friendly open face, strong straight jaw, thick eyebrows, short cropped modern black hair cut close above the ears, clean-shaven, thin round glasses, russet-red down jacket with a pale grey fleece collar, brown striped scarf','friendly, a small smile, mouth closed')],3,'present-day China, the year 2024')
+for o in J:
+    if o['id']=='mo_xz_f':o.update(ref=['out/c8_xz_f.png'],refw=640)
+if __name__=='__main__':dump()

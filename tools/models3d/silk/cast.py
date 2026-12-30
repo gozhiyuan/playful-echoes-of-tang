@@ -41,7 +41,7 @@ CAST={
  'villager_f':D(face='xiaoman_adult',hairdo='low',col=D(robe='#8b7a6a',skirt='#6b7568',trim='#75665a')),
  'child':D(face='w8_douzi',hairdo='top',bun=.8,headk=1.36,col=D(robe='#7d8f96',trim='#66777e')),
  'monk':D(face='fq_master',hairdo='bald',col=D(robe='#8b7a62',trim='#5f5344')),
- 'monk_boy':D(hairdo='bald',stubble=.45,headk=1.36,col=D(robe='#cdbd86',trim='#8d9197')),
+ 'monk_boy':D(hairdo='bald',stubble=.22,headk=1.36,col=D(robe='#cdbd86',trim='#8d9197')),
  'soldier_tang':D(face='bx_wu',hat='kit',beard=SHORT),
  'soldier_rebel':D(hat='wrap',hatc='#4b4338',col=D(robe='#5c4a3c')),
  # 第一章
@@ -64,7 +64,7 @@ CAST={
  'weiba_young':D(hairdo='top',col=D(robe='#8d7a64',trim='#746350')),
  'w8_ajiu':D(hairdo='low',col=D(robe='#a5b7a9',skirt='#8b9f94',trim='#8aa093')),
  'w8_dalang':D(hairdo='top',bun=.85,col=D(robe='#7f7160',trim='#695d4e')),
- 'w8_douzi':D(hairdo='bald',stubble=.35,headk=1.40,col=D(robe='#7e7f78',trim='#686962')),
+ 'w8_douzi':D(hairdo='bald',stubble=.22,headk=1.40,col=D(robe='#7e7f78',trim='#686962')),
  # 外传
  'cuihu':D(hairdo='top',col=D(robe='#86837d')),
  'cuihu_new':D(hairdo='top',col=D(robe='#56687a')),
@@ -86,7 +86,7 @@ CAST={
  'qt_shuang':D(hairdo='twin',tie='#a83a34',hang=True,col=D(robe='#6a2a35',skirt='#5b2430',trim='#c79a78')),
  'qt_niangzi':D(hairdo='low',col=D(robe='#46597d',skirt='#3f4a63',trim='#394a6b')),
  'qt_zhang':D(hat='wrap',hatc='#5f4c40',col=D(robe='#463a38',trim='#332a29')),
- 'qt_bing':D(hat='band',hatc='#4e3a30',hairdo='top',hair='#aaa7a2',beard=(.30,.24,.04),col=D(robe='#813f3c',trim='#5f2e2c')),
+ 'qt_bing':D(brim=-.010,hat='band',hatc='#4e3a30',hairdo='top',hair='#aaa7a2',beard=(.30,.24,.04),col=D(robe='#813f3c',trim='#5f2e2c')),
  'qt_shu':D(face='cuihu',hat='futou_plain',col=D(robe='#5f7a80',trim='#4c646a')),
  'qt_yue':D(face='boqin_adult',hat='wrap',hatc='#3a5a62',col=D(robe='#4a6b72',trim='#3a565c')),
  'qt_ji1':D(face='tealady',hairdo='top',tie='#c8553a',col=D(robe='#c9776a',skirt='#a5524a',trim='#e2b15a')),
