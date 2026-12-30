@@ -141,6 +141,7 @@ const P = {
   douzhou: (T, N) => mesh(T, N, [[cy(T, .075, .038, .055, 18, true), '#dfe2d8'], [cy(T, .04, .042, .01, 14).translate(0, -.03, 0), '#c9cdc0'], [cy(T, .067, .067, .004, 18).translate(0, .012, 0), '#a8795a'], [cy(T, .003, .002, .2, 5).rotateZ(1.5708).translate(.0, .03, .012), '#6d4d36'], [cy(T, .003, .002, .2, 5).rotateZ(1.5708).rotateY(.05).translate(.0, .03, -.004), '#6d4d36']]),   // 一碗豆粥，筷子架在碗上
   jiangdie: (T, N) => mesh(T, N, [[cy(T, .075, .05, .016, 18), '#dfe2d8'], ...Array.from({ length: 7 }, (_, i) => [new T.IcosahedronGeometry(.014, 0).scale(1.5, .5, .9).rotateY(i * 1.3).translate(Math.sin(i * 2.4) * .032, .013, Math.cos(i * 2.4) * .032), i % 2 ? '#d9a86c' : '#c98d5a'])]),
   lamp_: (T, N) => wordLamp(T, N, ''), torch: (T, N) => { const g = new T.Group(); g.add(mesh(T, N, [[cy(T, .016, .022, .6), '#6d4d36'], [cy(T, .034, .024, .1).translate(0, .32, 0), '#4a3428']]), mesh(T, N, [[ball(T, .05, 1, 1.7, 1).translate(0, .43, 0), '#ffb14a'], [ball(T, .028, 1, 1.8, 1).translate(.02, .5, 0), '#ffe08a']], { emissive: 1, line: 0 })); return g; },
+  /* 招牌灯：贾淳替她写的“灯” */ lamp_deng: (T, N) => wordLamp(T, N, '灯', { r: .2, h: .38 }),
   lamp_wrong: (T, N) => wordLamp(T, N, '大下大平', { r: .19, h: .38, one: 1 }), lamp_right: (T, N) => wordLamp(T, N, '天下太平', { r: .19, h: .38 }),
   ...Object.fromEntries([...'人月家'].flatMap((c) => [['lamp_' + c, (T, N) => wordLamp(T, N, c)], ['word_' + c, (T, N) => page(T, N, .26, .26, (x, w, h) => vtext(x, c, w / 2, h * .52, w * .8, 0))]])),
   word_blank: (T, N) => page(T, N, .26, .26, () => { }),

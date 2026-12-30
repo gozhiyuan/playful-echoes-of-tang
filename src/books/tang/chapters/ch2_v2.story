@@ -147,13 +147,15 @@
 @set _stroke deng
 @mode stroke
 @prop bi off
-@goto xiaoman pole+.9,0,-.5 &
-@goto laoru pole+-1.7,0,-.7 face=pole &
-@goto me pole+-.3,0,-.9 face=pole
-@hand me pole h=1.5 1600 &
-@cam me~laoru mid
+@goto xiaoman pole+.3,0,-.75 face=pole &
+@goto me pole+-.45,0,.4 face=pole
+@prop zhaopai at pole+-.17,1.72,-.13 rot=-128 model=lamp_deng
+@cam pole mid
+@hand me pole+-.17,1.55,-.05 1800 &
+@goto laoru pole+-1.45,0,1.7 face=pole &
 : 火字边，加一个丁。挂上去，那位老先生又踱了回来。
-@face laoru me
+@goto laoru pole+-1.45,0,1.7 face=pole
+@cam laoru near
 @act laoru scold 1.8 at=pole &
 老儒: “灯”字怎么瘦成这样？[[俗字|a_jianti]]！误人子弟！
 @face xiaoman laoru
@@ -199,6 +201,7 @@
   @cam pole mid
   @hand me pole h=1.1 1600 &
   > 就看一眼。看一眼不算动手。
+@prop zhaopai off
 @era 757
 @music none
 @cg c2_ruin still 9000
@@ -220,6 +223,7 @@
 > 至德二载。我背过这个年号。十四年以后。
 @wait 900
 小满: 师父？
+@prop zhaopai at pole+-.17,1.72,-.13 rot=-128 model=lamp_deng
 @era 743
 @music changan
 : 灯火声一下子灌进耳朵里，热的。
@@ -314,8 +318,14 @@
 @goto xiaoman lantern+-.8,0,0
 @cam lantern low
 : 灯楼最底下一圈，左边数，头两个钩子都有主了。
-@act me hug 2.4 &
+@cam lantern lift
+@pose me hug
+@warp xiaoman me+.05,.62,.3 face=lantern+0,0,3
+@act xiaoman pointup 3.4 &
 : 我把她抱起来。她把自己那盏挂在第三个，拿一根红绳缠了三道。
+@pose me idle
+@warp xiaoman lantern+-.8,0,0 face=me
+@cam xiaoman~me mid
 小满: 五万盏，就我这盏戳了个洞。昨天猫戳的。
 我: 那正好认。
 小满: 你说，皇帝看得见吗？
@@ -807,6 +817,7 @@
 @goto me wall_me
 @cam wallb wide
 : 街边一堵[[贴榜的墙|c2_bang]]。去年的榜还在，雨淋得字都化了。
+@act dufu point 4 at=wallb &
 : 有个瘦高的年轻人站在底下，一个名字一个名字地看。看得很慢。
 @image jiubang
 > 三十出头。衣裳洗得发白，领口扣得很严。
@@ -821,7 +832,10 @@
   @road c2_du
   @memo dufu c2_shy
   @heart jing 1
+  @cam wallb wide
+  @act dufu nod 1.6 &
   : 我站在卖灯的后头。他看完最后一行，往后退一步，朝那堵墙点了点头。
+  @look dufu me
   : 临走他往我这边看了一眼。没看脸，看的是鞋。
   > 等他认得我，还要一年半。我不急。
   @hide dufu
