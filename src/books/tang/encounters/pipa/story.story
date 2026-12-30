@@ -363,7 +363,7 @@
 @cam play near
 @pose ppnu sit
 @api pipa hold
-@prop zhi at ppnu/R model=note scale=.32
+@prop zhi at ppnu/R model=iou_slip scale=.7
 @look ppnu ppnu/R
 : 有一根轴是松的。底下垫着张纸，折得很小。她抽出来看了看，又垫回去。
 @look ppnu none
@@ -388,6 +388,7 @@
 @wait 2000
 吹笛的孩子: 有人在说悄悄话。
 @look chuan none
+@prop jiu at table+.4,-.02,.25,y model=wine_zi
 @cam desk near
 @act bai write 2.6 &
 : 白居易蘸着酒，在桌上写字。嘈嘈，切切。
@@ -621,7 +622,7 @@
   : 他想了想，还是写了。写得比前头三个字小。
 ? “名字就别写了吧。”
   新进士: 也是。她又不认得我。
-  @prop qt at young/R model=note scale=.5
+  @prop qt at young/R model=iou_slip
   : 他把纸折起来。
   @prop qt off
   新进士: 认得字就够了。
@@ -636,7 +637,7 @@
 @api lute stop
 @cam girl slip cut
 @hold me none
-@pass zhi me girl model=note
+@pass zhi me girl model=iou_slip
 小姑娘: 这是什么？
 我: 缠头。
 @look girl girl/R
@@ -727,12 +728,20 @@
 -> pp_open
 
 ## pp_open
+@prop jiu at table+.4,-.02,.25,y model=wine_zi
 @cam stand near
 : 她把轴拧松，抽出那张纸，递给他。
 @set pp_out
-@pass zhi ppnu bai model=note
+@pass zhi ppnu bai model=iou_slip
 @api lute one
 @cam bai near
+@prop zhi off
+@if flag.pp_name
+  @prop ban at table+.02,-.018,.26,y model=iou_half
+@else
+  @prop ban at table+.02,-.018,.26,y model=iou_half0
+@end
+@cam ban near
 @sfx paper_unfold
 : 折得太久了。一打开，断成两半。
 @if flag.pp_name
@@ -746,8 +755,8 @@
   @wait 1000
   白居易: 这字不像我的。
 @end
-@cam desk near
 @act ppnu point 1.2
+@cam ban near
 : 她指了指桌上。他蘸着酒写了一个晚上，还没有干。两个“一”字，都往上翘。
 @cam bai near
 @wait 900
@@ -761,7 +770,7 @@
 白居易: 你怎么不早说？
 她: 你一上来就报官衔。我想，再听听。
 @cam bai near
-@look bai bai/R
+@look bai table
 : 他把两半纸拼在一起，拼了很久。
 @look bai none
 白居易: 我还。
@@ -791,6 +800,7 @@
 
 ## pp_ask
 @prop zhi off
+@prop ban off
 @cam bai near
 白居易: 去年在鹦鹉洲，也有个人，夜里唱完了哭。我问她，她什么也不说。
 @codex x_pp_yewen
@@ -1001,6 +1011,7 @@
 吹笛的孩子: 她说我第二天，她第二天的时候，邻居搬走了。
 
 ## pp_end
+@prop jiu off
 @cam shore wide
 @face bai boy
 白居易: 你那笛子，再吹一个。
