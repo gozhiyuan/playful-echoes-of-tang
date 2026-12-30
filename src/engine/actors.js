@@ -10,6 +10,7 @@ import { splitBoots, wearBoots } from './boots.js';
 import { legsOf, measureGait, pace, settle, lift, mendHem, robeOf, drape } from './gait.js';
 import { grips } from './hands.js';
 import { arms } from './arms.js';
+import { SilkFace } from './silk.js';
 const loader = new GLTFLoader(), cache = new Map();
 export const ANIMALS = ['cat', 'deer', 'horse', 'monkey', 'crow', 'crane', 'donkey'];
 // ---------- 人物表与画质档：名字 → 文件 ----------
@@ -42,7 +43,7 @@ const fetchGLB = (id) => { if (!cache.has(id)) cache.set(id, loadBytes(file(base
 /** 换场景时放掉用不着的人物：显存里每人约 8 MB 贴图，手机上攒不得。再要时从浏览器缓存取 */
 export function evict(keep) { const K = new Set(['anims_human', ...keep.map(real)]); for (const [id, p] of [...cache]) if (!K.has(id)) { cache.delete(id); p.then((g) => g?.scene.traverse((o) => { if (!o.isMesh) return; o.geometry.dispose(); const m = o.material; if (m.map) { m.map.dispose(); m.map.source?.data?.close?.(); } m.dispose(); o.skeleton?.dispose(); })); } }
 export const preload = (ids, tick) => { const L = [...new Set(ids.map(real))]; let n = 0; return Promise.all(L.map((id) => fetchGLB(id).then((g) => { tick?.(++n / L.length); return g; }))); };
-export async function loadModel(id0) { const id = real(id0), g = await fetchGLB(id); if (g) { const root = skClone(g.scene), face = Face.of(root); wearBoots(root, () => !root.userData.barefoot); /* 要在 Face 之后：脸和衣摆会换网格的回调 */ return { root, clips: g.animations, own: g.own, face }; } const m = new THREE.Mesh(new THREE.CapsuleGeometry(.25, id === 'cat' ? .1 : 1.1), paintMat({ color: '#b98' })); m.position.y = .8; m.castShadow = true; const r = new THREE.Group(); r.add(m); return { root: r, clips: [], missing: true }; }
+export async function loadModel(id0) { const id = real(id0), g = await fetchGLB(id); if (g) { const root = skClone(g.scene), face = SilkFace.of(root) || Face.of(root); wearBoots(root, () => !root.userData.barefoot); /* 要在 Face 之后：脸和衣摆会换网格的回调 */ return { root, clips: g.animations, own: g.own, face }; } const m = new THREE.Mesh(new THREE.CapsuleGeometry(.25, id === 'cat' ? .1 : 1.1), paintMat({ color: '#b98' })); m.position.y = .8; m.castShadow = true; const r = new THREE.Group(); r.add(m); return { root: r, clips: [], missing: true }; }
 /** 有没有这个模型文件（清单在构建时由 models/ 目录生成） */
 export const hasModel = (id) => MODELS.has(CAST[id]?.file || id);
 export async function loadProp(id) { const g = await fetchGLB('prop_' + id); return g ? g.scene.clone() : new THREE.Group(); }
