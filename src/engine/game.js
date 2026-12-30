@@ -1,4 +1,5 @@
 // 游戏主控：循环、存档、章节、剧情命令、交互、入神、猫、玩法模式
+import { petting, pet } from './pets.js';
 import { score } from './near.js'; import { overhear } from './calls.js'; import { slim } from './slim.js';
 import * as THREE from 'three';
 import { World } from './world.js';
@@ -69,6 +70,7 @@ export class Game {
     for (const h of ch.hotspots || []) { const q = w.points[h.at]; if (!q || !this.has(h.if) || (h.era != null && h.era !== w.era)) continue; const key = `_hs_${ch.id}_${h.id}`; if (h.once && this.state.flags[key]) continue; const d = Math.hypot(q.x - p.x, q.z - p.z); if (h.auto) { if (d < (h.r || 3) && this._auto !== key) { this._auto = key; if (h.once) this.state.flags[key] = true; this.start(h.node); return; } if (d >= (h.r || 3) && this._auto === key) this._auto = null; continue; } cand(d, h.r || 2.6, { label: h.label, run: () => { if (h.once) this.state.flags[key] = true; (this._seen ||= new Set()).add(key); this.start(h.node, q); }, kind: 'spot', goal: this.goal?.at === h.at, seen: this._seen?.has(key), pri: h.pri, at: q }); }
     for (const [id, a] of w.actors) { if (id === 'player') { a.look = null; continue; } if (!w.here(a)) continue; const d = Math.hypot(a.pos.x - p.x, a.pos.z - p.z); a.look = null; a.regard = d < (a.regard ? 5.6 : 4.6) && a.g.visible ? eyes(this.pl) : null; const e = a.entry; if (a.g.visible) noticed(this, a, d); if (e?.talk && a.g.visible && !a.path) cand(d, 2.9, { label: e.name || this.book.cast[id]?.name || id, talk: 1, kind: 'man', goal: this.goal?.actor === id, at: a.pos, run: () => this.start(e.talk, null, a) }); }
     const c = this.cat; if (c && !c.entry?.talk && c.g.visible && !(w.v2 && !this.has(this.chapter.petIf || '1'))) cand(Math.hypot(c.pos.x - p.x, c.pos.z - p.z), 1.5, { label: '摸摸墨团', at: c, kind: 'cat', run: () => this.petCat() });
+    petting(this, cand); // 摸摸牲口（pets.js）
     const cn = w.crowdNear?.(p.x, p.z, 1.6); if (cn) cand(cn.d, 1.6, { label: '搭话 · ' + cn.name, kind: 'crowd', run: () => this.bark(cn.name, cn.say(), 3400) }); // 路人闲话（crowd.js）
     if (w.touch || ch.touch) (w._touch ||= new Touch(this, w, ch)).near(p, cand); // 上手（touch.js）
     if (!this.near || !best || this.near.label !== best.label) this.ui.interact(best ? (best.talk ? '与' + best.label + '说话' : best.label) : null); this.near = best; this.pl.regard = attend(this, best);
@@ -77,7 +79,7 @@ export class Game {
   }
   gazeDist(z) { const q = this.world.points[z.at]; return q ? Math.hypot(q.x - this.pl.pos.x, q.z - this.pl.pos.z) : 1e9; }
   interact() { if (!this.playing || this.runner.busy || this.locks || this.paused || this.gazing || !this.near) return; const n = this.near; this.ui.interact(null); this.near = null; n.run(); }
-  petCat() { this.state.cats++; this.audio.sfx('cat_purr', .8); const c = this.cat; c.stop(); c.faceTo(this.pl.pos.x, this.pl.pos.z); c.basePose = 'sit'; c.once('rub'); c.pet = 4; this.pl.faceTo(c.pos.x, c.pos.z); const L = ['墨团眯起眼睛。手上沾了一点墨。', '它的背是温的，像刚研开的墨。', '墨团打了个哈欠。你闻到一点松烟味。', '它把下巴搁在你手背上，停了三息，走了。', '掌心留下一个浅灰的爪印，过一会儿自己淡了。']; this.ui.toast(L[(this.state.cats - 1) % L.length]); if (this.state.cats === 9) { this.ui.toast('墨团好像终于承认你了。'); this.state.flags.cat_friend = true; } }
+  petCat() { this.state.cats++; const c = this.cat; c.stop(); c.faceTo(this.pl.pos.x, this.pl.pos.z); pet(this, c, 'cat'); const L = ['墨团眯起眼睛。手上沾了一点墨。', '它的背是温的，像刚研开的墨。', '墨团打了个哈欠。你闻到一点松烟味。', '它把下巴搁在你手背上，停了三息，走了。', '掌心留下一个浅灰的爪印，过一会儿自己淡了。']; this.ui.toast(L[(this.state.cats - 1) % L.length]); if (this.state.cats === 9) { this.ui.toast('墨团好像终于承认你了。'); this.state.flags.cat_friend = true; } }
   // ---------- 猫引路 ----------
   updateCat(dt) {
     const c = this.cat, p = this.pl; if (!c || !p || c.scripted || !c.g.visible) return; if (c.pet > 0) { c.pet -= dt; return; } this._ct = (this._ct || 0) - dt; const d = Math.hypot(c.pos.x - p.pos.x, c.pos.z - p.pos.z); if (d > 26) { this.catNear(); return; } c.speed = d > 7 ? 3.4 : p.running ? 2.9 : 2.1; if (this._ct > 0) return; this._ct = .5; const w = this.world; let t; const g = this.goalP;

@@ -72,6 +72,11 @@ export function fooTouch(w, { height }) {
 - 至少留一样，隔很久才兑现（竹叶船：早上在江滩放，夜里在下游捡）。
 - 史实照旧进 `add.codex`，标史／疑／演，用 `t.g.giveCodex(id)` 给。
 
+## 牲口不用写
+
+马、驴、鹿走近就能摸（`src/engine/pets.js`），不用登记：没人骑、没在走、剧情没给它写 `talk` 就行。人自己走到脖子边上，手掌照着皮肉的弧度顺两把，够不着就弯腰；一推摇杆就放手。
+驴第一回躲，鹿头两回不让碰。摸过几回在 `flag.t_pet_horse` `t_pet_donkey` `t_pet_deer`，剧情条件里直接写。猫的在 `petCat`（game.js），也是这一套手。
+
 ## 查
 
 ```

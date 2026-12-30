@@ -189,7 +189,11 @@ def body(kit,o):
     big=[p for p in L if p.tag=='robe']
     if 'robe' not in col:   # 甲胄照原样，红蓝压一压
         for p in L:
-            if p.tag!='skin':m=p.C.mean(1,keepdims=True);p.C=p.C+(m-p.C)*.30
+            if p.tag!='skin':m=p.C.mean(1,keepdims=True);p.C=p.C+(m-p.C)*(.12 if 'cloth' in col else .30)
+        for p in L:   # 甲的底下是袍子（cloth），甲片自己一个颜色（plate）
+            m=np.median(p.C,0);red=m[0]>m[1]*1.7 and m[0]<.62;dark=m.max()<.30 and p.P[:,1].mean()>.8
+            if p.tag in('robe','sleeve','collar') and red and 'cloth' in col:dye(p,col['cloth'])
+            elif p.tag in('robe','belt') and dark and 'plate' in col:dye(p,col['plate'])
     if 'robe' in col:
         g0=max(big,key=lambda p:len(p.P));up=g0.P[:,1]>o.get('waist',1.0);two='skirt' in col;m0=np.median(g0.C[up],0);same=lambda p:np.abs(np.median(p.C,0)/max(1e-3,np.median(p.C,0).max())-m0/max(1e-3,m0.max())).max()<.16
         for p in big:
@@ -228,7 +232,7 @@ def robe_of(who):
     a=np.asarray(Image.open(HERE.parents[2]/f'public/assets/art/face/{who}_normal.webp').convert('RGBA'))/255.;h,w=a.shape[:2];q=np.concatenate([a[int(h*.70):int(h*.86),int(w*x):int(w*y)].reshape(-1,4) for x,y in((.14,.32),(.68,.86))]);q=q[q[:,3]>.95][:,:3];return np.median(q,0)
 def make(id,a):
     r={**cast.CAST.get(id,{})};kit=Kit(Path(a.kit)/f"{r.get('base',id)}.glb");J=kit.joints;ix={n:i for i,n in enumerate(J)};who=r.get('face',id);r['col']={**r.get('col',{})}
-    if 'robe' not in r['col'] and hat_free(r):r['col']['robe']=robe_of(who)
+    if 'robe' not in r['col'] and 'cloth' not in r['col'] and hat_free(r):r['col']['robe']=robe_of(who)
     L=body(kit,r);front=Image.open(Path(a.face)/f"front_{who}.png");F,tex,info=face(kit,front,{**r,'_skin':skin_of(who)});skin=info['skin'];info.update(head=ix['head'],beard=ix['beard']);dz=info['dz']
     # 头发：整壳另做；戴甲戴笠的帽子用原包里的
     hc=info['hc'];H=[];hat=r.get('hat');bald=r.get('hairdo')=='bald';o=skullfit(info,r,hat);px=info['px']
@@ -326,5 +330,5 @@ if __name__=='__main__':
         if a.try_face:r['face']=a.try_face
         if not (Path(a.face)/f"front_{r.get('face',id)}.png").exists():print('缺正面图',id);continue
         kit,cl,fl,tex,info=make(id,a);c=join(cl,['sit','kneel']);tex=strands(tex);f=join(fl,mimic.KEYS);n0=len(c['F'])+len(f['F'])
-        for suf,t,jn in [('',a.tris,61)]+([('@lo',6200,31)] if a.lo else []):
+        for suf,t,jn in [('',r.get('tris',a.tris),61)]+([('@lo',6200,31)] if a.lo else []):
             C=slim(c,int(t*.5));G=slim(f,int(t*.5),1.2);p=Path(a.out)/f'{id}{suf}.glb';z=save(p,kit,C,G,tex if not suf else np.asarray(Image.fromarray((np.clip(tex,0,1)*255).astype('u1')).resize((256,320),Image.LANCZOS))/255.,jn,src='Silk 3.2 kit body + front portrait from approved art');print(id+suf,n0,'→',len(C['F'])+len(G['F']),'面',len(C['P'])+len(G['P']),'点 %.0fKB'%(z/1024),flush=True)

@@ -61,7 +61,7 @@ export function empty(h) { h.item = h.want = h.obj = h.twist = null; }
 // ---------- 胳膊 ----------
 const A = V(), B = V(), C = V(), T = V(), D = V(), E = V(), N = V(), W = V(), X = V(), qa = Q(), qb = Q(), qc = Q(), q1 = Q(), q2 = Q(), qy = Q(), UP = V(0, 1, 0);
 /** 一只胳膊的三节；量一次 */
-const armFor = (a, h) => { if (h.up) return h; const b = (n) => a.bone(n + h.side); h.up = b('upperarm_'); h.fo = b('forearm_'); a.g.updateMatrixWorld(true); h.up.getWorldPosition(A); h.fo.getWorldPosition(B); h.hand.getWorldPosition(C); h.l1 = A.distanceTo(B); h.l2 = B.distanceTo(C); h.out = h.side === 'L' ? 1 : -1; return h; };
+export const armFor = (a, h) => { if (h.up) return h; const b = (n) => a.bone(n + h.side); h.up = b('upperarm_'); h.fo = b('forearm_'); a.g.updateMatrixWorld(true); h.up.getWorldPosition(A); h.fo.getWorldPosition(B); h.hand.getWorldPosition(C); h.l1 = A.distanceTo(B); h.l2 = B.distanceTo(C); h.out = h.side === 'L' ? 1 : -1; return h; };
 /** 手腕到 t（世界坐标），k 份；肘朝下略朝外，原来肘在哪儿照顾一半 */
 export function bend(a, h, t, k, down = .5) {
   h.up.getWorldPosition(A); h.fo.getWorldPosition(B); h.hand.getWorldPosition(C); T.copy(C).lerp(t, k); D.subVectors(T, A); const L = clamp(Math.abs(h.l1 - h.l2) + .05, (h.l1 + h.l2) * .985, D.length()); D.normalize(); T.copy(A).addScaledVector(D, L);
@@ -70,9 +70,9 @@ export function bend(a, h, t, k, down = .5) {
   q1.setFromUnitVectors(W.subVectors(B, A).normalize(), X.subVectors(E, A).normalize()); W.subVectors(C, B).applyQuaternion(q1).normalize(); q2.setFromUnitVectors(W, X.subVectors(T, E).normalize()); h.up.parent.getWorldQuaternion(qa); h.up.getWorldQuaternion(qb).premultiply(q1); h.fo.getWorldQuaternion(qc).premultiply(q1).premultiply(q2); h.up.quaternion.copy(qa.invert().multiply(qb)); h.fo.quaternion.copy(qb.invert().multiply(qc)); h.up.updateWorldMatrix(false, true);
 }
 /** 手朝向 q（世界），k 份 */
-const turnTo = (h, q, k) => { h.fo.getWorldQuaternion(qa).invert(); qa.multiply(q); h.hand.quaternion.slerp(qa, k); h.hand.updateWorldMatrix(false, true); };
+export const turnTo = (h, q, k) => { h.fo.getWorldQuaternion(qa).invert(); qa.multiply(q); h.hand.quaternion.slerp(qa, k); h.hand.updateWorldMatrix(false, true); };
 /** 人的坐标里“指尖朝 f、拇指侧朝 t” → 手骨的朝向（未乘人的转身） */
-const facing = (h, f, t) => { const F = V(...f).normalize(), T = V(...t); T.addScaledVector(F, -T.dot(F)).normalize(); const N = h.side === 'R' ? V().crossVectors(T, F) : V().crossVectors(F, T); return Q().setFromRotationMatrix(new THREE.Matrix4().makeBasis(F, N, V().crossVectors(F, N))).multiply(Q().setFromRotationMatrix(h.basis).invert()); };
+export const facing = (h, f, t) => { const F = V(...f).normalize(), T = V(...t); T.addScaledVector(F, -T.dot(F)).normalize(); const N = h.side === 'R' ? V().crossVectors(T, F) : V().crossVectors(F, T); return Q().setFromRotationMatrix(new THREE.Matrix4().makeBasis(F, N, V().crossVectors(F, N))).multiply(Q().setFromRotationMatrix(h.basis).invert()); };
 /** 嘴在头骨坐标里的位置：说话那个形态键动得最厉害的地方。没有就按老模型的 */
 export function mouthOf(root) { let r = null; root.traverse((o) => { const d = o.isSkinnedMesh && o.morphTargetDictionary; if (r || !d || !('Speak' in d)) return; const G = o.geometry; if (G.userData.mouth) { r = G.userData.mouth; return; } const M = G.morphAttributes.position?.[d.Speak], P = G.attributes.position, i0 = o.skeleton.bones.findIndex((b) => b.name === 'head'); if (!M || i0 < 0) return; const s = V(); let w = 0, z = -9; m4.multiplyMatrices(o.skeleton.boneInverses[i0], o.bindMatrix); for (let i = 0; i < M.count; i++) { const e = M.getX(i) ** 2 + M.getY(i) ** 2 + M.getZ(i) ** 2; if (e < 1e-6) continue; A.fromBufferAttribute(P, i).applyMatrix4(m4); s.addScaledVector(A, e); w += e; z = Math.max(z, A.z); } if (w) { s.multiplyScalar(1 / w); s.z = Math.max(s.z, z - .012); r = G.userData.mouth = s; } }); return r || V(0, .03, .112); }
 /** 这张脸的嘴比老模型的嘴偏了多少（笛子跟着挪） */
