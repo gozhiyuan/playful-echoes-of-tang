@@ -514,21 +514,21 @@
     @cam stall zhuo cut hold
     @goto me xm_zuo+0,0,0 now face=stall_me
     @pose player sit
-    @show villager_m xm_ke
-    @prop c5_wen at villager_m/R model=coin
+    @show c5_maike xm_ke
+    @prop c5_wen at c5_maike/R model=coin
     @cam stall mai cut hold
-    @goto villager_m xm_mai face=me
-    @hand villager_m xm_qian R stay &
+    @goto c5_maike xm_mai face=me
+    @hand c5_maike xm_qian R stay &
     @wait 900
     @prop c5_wen to xm_qian 200
     : 来了个买灯的。我收了八文，搁在她手边。
-    @hand villager_m none
+    @hand c5_maike none
     @wait 400
-    @act villager_m point &
+    @act c5_maike point &
     @wait 500
     @act me shake
     : 又来了一个。我说，不还价。
-    @hide villager_m
+    @hide c5_maike
     @cam stall zhuo cut hold
     : 收摊的时候，铜钱码了三摞。她睡得很沉，肩膀让灯照着，是暖的。
     @pose player idle

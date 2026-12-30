@@ -22,6 +22,7 @@ export default {
     { id: 'soldier', name: '守街的兵', model: 'soldier_rebel', at: 'soldier', pose: 'idle', era: 757, if: DAY, talk: 'ch5_soldier', wander: 0 },
     { id: 'guard', name: '军士', model: 'soldier_rebel', at: 'gate_x', pose: 'idle', era: 757, if: 'false', wander: 0 }, // 只由剧本 @show 出来：搜信、搜门的那个
     // 743 正月十六
+    { id: 'c5_maike', name: '买灯的', model: 'villager_m', at: 'xm_ke', era: 743, if: 'false', wander: 0 },
     { id: 'xm_c', name: '十岁的小满', model: 'xiaoman_child', at: 'xm_zhuo', pose: 'sit', era: 743, talk: 'ch5_wait', wander: 0 },
     { id: 'huji', name: '胡姬', model: 'huji', at: 'huji', pose: 'idle', era: 743, talk: 'ch5_o_huji', wander: 0 },
   ],
@@ -67,10 +68,10 @@ export default {
     { id: 's5_wood', title: '第三个钩子', if: DAY + ' && !flag.lantern_wood && hour>0', done: 'flag.lantern_wood', text: '灯楼里头还是好木头。这件事得先问小满。', at: 'cl_go' },
   ],
   needs: {
-    points: ['huabi', 'start', 'pole', 'slab', 'slab_x', 'lantern', 'stall', 'stall_me', 'toys', 'huji', 'stove', 'wallb', 'dufu', 'wall_me', 'soldier', 'letter', 'peidi', 'garden', 'gate', 'gate_s', 'gate_me', 'gate_k', 'gate_x', 'cl_in', 'cl_up', 'cl_x', 'cl_go', 'go_dufu', 'cl_box', 'cl_d', 'cl_k1', 'cl_k2', 'cl_k3', 'cl_fire', 'xm_zhuo', 'xm_me', 'xm_lt', 'xm_rt', 'xm_deng'],
+    points: ['huabi', 'start', 'pole', 'slab', 'slab_x', 'lantern', 'stall', 'stall_me', 'toys', 'huji', 'stove', 'wallb', 'dufu', 'wall_me', 'soldier', 'letter', 'peidi', 'garden', 'gate', 'gate_s', 'gate_me', 'gate_k', 'gate_x', 'cl_in', 'cl_up', 'cl_x', 'cl_go', 'go_dufu', 'cl_box', 'cl_d', 'cl_k1', 'cl_k2', 'cl_k3', 'cl_fire', 'xm_zhuo', 'xm_me', 'xm_lt', 'xm_rt', 'xm_deng', 'xm_tiao', 'xm_bian', 'xm_zuo', 'xm_mai', 'xm_ke', 'xm_qian'],
     panels: ['cellar'],
     cg: [],
-    items: ['lamp_xm_off', 'phone', 'lamp', 'jiuqi', 'whistle', 'hook', 'knife', 'liuzhi', 'book', 'benzi', 'letterbag', 'letter', 'coin', 'basket', 'sheet', 'inkstick', 'draft', 'babe', 'charcoal', 'timber', 'wadui', 'bundle', 'lantern', 'hairpin', 'zan_fa', 'cao_shi', 'xin_tan'],
+    items: ['lamp_xm_off', 'phone', 'lamp', 'jiuqi', 'whistle', 'hook', 'knife', 'liuzhi', 'book', 'benzi', 'letterbag', 'letter', 'coin', 'zitiao', 'basket', 'sheet', 'inkstick', 'draft', 'babe', 'charcoal', 'timber', 'wadui', 'bundle', 'lantern', 'hairpin', 'zan_fa', 'cao_shi', 'xin_tan'],
   },
   // 惊鸟：when = start 开头｜near 头一只抬头｜flush 惊起一回｜torch 火把转过来｜last 快到了
   lines: {
