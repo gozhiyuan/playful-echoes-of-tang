@@ -48,6 +48,7 @@ export default {
       { id: 'd2', at: 'x_d2', r: 3.4, label: '寺门', node: 'tq_door2', if: 'flag.tq_night && !flag.tq_d2' },
       { id: 'd3', at: 'x_gate_out', r: 3, label: '圆墙门', node: 'tq_door3', if: 'flag.tq_night && !flag.tq_d3a' },
     ],
+    props: [{ id: 'tq_zhou', at: 'monk/R', if: 'flag.tq_night && !flag.tq_end', model: 'broom' }],
     gazes: [{ image: 'x_suniao', at: 'x_tree', y: 2.6, range: 30, must: true, if: 'flag.tq_fly && !flag.tq_listen', node: 'tq_got_bird' }],
     goals: [
       { if: '!flag.tq_night', text: '街上来了一头不看路的驴', at: 'x_tq_ride' },

@@ -20,7 +20,7 @@
 @goto donkey x_tq_ride &
 @wait 1700
 @cam x_tq_ride wide
-@wait 1300
+@goto donkey x_tq_ride
 @cam jiadao full
 @act jiadao push 1.4
 @act jiadao knock 1.6
@@ -68,7 +68,9 @@
 @warp donkey x_crash_dk
 @cam jiadao mid
 @act jiadao standup
-: 他从地上爬起来，帽子歪着，手还举在半空。
+@act jiadao knock hold=.35 &
+: 他从地上爬起来，手还举在半空。
+@rest jiadao
 @goto g3a jiadao d=1.3
 @act g3a scold
 差役: 大胆！京兆尹的仪仗你也敢冲！
@@ -82,9 +84,9 @@
 @cam hanyu low
 @look hanyu jiadao
 韩愈: 什么推，什么敲？
-@cam jiadao~hanyu near
 @goto g3a x_row3a &
 @goto jiadao x_crash_han face=hanyu
+@cam jiadao mid
 贾岛: 我得了两句。“鸟宿池边树，僧推月下门。”
 @act jiadao push 1.2
 贾岛: 又想，不如“敲”。
@@ -109,11 +111,14 @@
 @cam hanyu near
 @rest hanyu
 韩愈: ……你叫什么？
-@act jiadao bow
+@cam jiadao mid
+@act jiadao bow &
 贾岛: 贾岛。
 韩愈: 牵驴的那个呢？
 我: 贾淳。
 @if flag.x_yanmen_done
+  @look hanyu me
+  @wait 400
   : 他低下头，看了我一会儿。
   韩愈: 洛阳。你替我展过一卷诗。
   我: 您记性真好。
@@ -137,9 +142,10 @@
 @end
 @cam hanyu mid
 韩愈: 我管长安四十件案子一天，件件有人证物证。你这一件，两样都没有。
-@act hanyu give
-@prop pass at hanyu/R model=letter
-@prop pass to me/L 700 arc=.5
+@goto me hanyu+.95,0,.35 speed=2.4 face=hanyu
+@cam hanyu~me hands
+@pass pass hanyu me model=letter
+@cam hanyu mid
 韩愈: 今晚[[街鼓|x_tq_curfew]]响过，你们拿着这个，坊门随便走。
 韩愈: 找几扇真的门，推一推，敲一敲。听明白了，来告诉我。
 @act me bow
@@ -294,9 +300,11 @@
 @sfx step_wood
 @wait 1300
 : 我手刚搭上去，门就自己开了。没闩。
+@prop tq_zhou at monk/R model=broom
 @cam monk full
-@act monk nod
+@act monk row 3 &
 : 院里一个老僧在扫叶子。叶子不多，他扫得很慢。
+@act monk nod
 @goto monk x_d2 d=1.5
 @cam monk~me mid
 老僧: 门没闩。推就是了。
@@ -318,6 +326,7 @@
   @emote jiadao 怒
   贾岛: 你——
   @goto monk jiadao d=.9
+  @prop tq_zhou at monk/L model=broom
   @cam monk~jiadao near
   @act monk pat
   老僧|smile: 嗯。是长出来了。
@@ -333,18 +342,21 @@
   我: 师父，天黑，是不好认。
   @act monk nod
   老僧: 是。老了，见谁都像他。
+  @prop tq_zhou at monk/L model=broom
   @prop deng at monk/R model=lantern
   @goto monk jiadao d=1
+  @cam monk~jiadao hands
+  @pass deng monk jiadao
   @cam monk~jiadao near
-  @act monk give
-  @prop deng to jiadao/R 600 arc=.15
   老僧: 路黑，施主拿着。不用还。
   @wait 500
   老僧: 要还，也不用敲门。
   @act jiadao bow_deep
-  : 贾岛提着那盏灯，手一直在抖。灯影就在墙上一直抖。
   @prop deng off
   @hold jiadao lantern
+  @tremble jiadao .06
+  : 贾岛提着那盏灯，手一直在抖。灯影就在墙上一直抖。
+  @tremble jiadao none
 @goto monk x_d2in &
 @wait 700
 @cam jiadao mid
@@ -510,9 +522,14 @@
 贾岛: “月下”，还是“月里”？
 @emote hanyu 汗
 @cam donkey near
+@prop tq_gw at hanyu/L model=letter
+@wait 500
+@prop tq_gw to donkey+0,1.02,.95 600 arc=.1
 @act donkey eat 4.8 &
 : 驴停下来，把韩愈袖子里的公文抽出来一角，嚼了。
-@wait 1300
+@wait 900
+@prop tq_gw off
+@wait 400
 @cam x_end_me wide
 @act me wave 1.6
 > 他们走远了。那两只手，还在比划。

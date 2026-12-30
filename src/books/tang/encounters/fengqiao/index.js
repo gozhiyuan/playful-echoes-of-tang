@@ -6,6 +6,7 @@ const M = { zhang: 'peidi', boatman: 'boatman', snore: 'villager_m', niang: 'vil
 addArt({
   x_yeban(b) { const { g } = b; b.wash([[0, 0], [300, 0], [300, 420], [0, 420]], '#1c2738', .82, 3); g.save(); g.strokeStyle = 'rgba(242,220,166,.5)'; for (let i = 0; i < 7; i++) { g.lineWidth = 2.4 - i * .26; g.globalAlpha = .85 - i * .1; g.beginPath(); g.ellipse(150, 176, 62 + i * 34, 20 + i * 15, 0, 0, 7); g.stroke(); } g.globalAlpha = 1; g.fillStyle = '#54624f'; g.beginPath(); g.moveTo(122, 176); g.bezierCurveTo(130, 158, 124, 92, 150, 88); g.bezierCurveTo(176, 92, 170, 158, 178, 176); g.closePath(); g.fill(); g.strokeStyle = 'rgba(214,206,160,.6)'; g.lineWidth = 2; for (const y of [120, 150, 164]) { g.beginPath(); g.moveTo(129, y); g.quadraticCurveTo(150, y + 6, 171, y); g.stroke(); } g.fillStyle = '#121826'; g.beginPath(); g.moveTo(70, 336); g.quadraticCurveTo(150, 362, 232, 334); g.quadraticCurveTo(214, 366, 150, 368); g.quadraticCurveTo(92, 366, 70, 336); g.fill(); g.beginPath(); g.ellipse(150, 336, 42, 20, 0, Math.PI, 0); g.fill(); g.fillStyle = '#ffce7a'; g.beginPath(); g.arc(206, 326, 4.5, 0, 7); g.fill(); g.restore(); b.soft(b.blob(206, 326, 26, 26, .2), '#e6a552', .4, 16); },
 });
+const piao = (T, N, dou) => { const g = [N.part(new T.LatheGeometry([[0, -.062], [.04, -.056], [.068, -.03], [.076, 0], [.071, 0], [.063, -.028], [.037, -.05], [0, -.055]].map((q) => new T.Vector2(...q)), 18).translate(0, 0, .19), { color: '#c4a468' }), N.cyl(.012, .017, .2, { color: '#b3935a', pos: [0, .004, .03], rot: [Math.PI / 2, 0, 0] }, 7)]; if (dou) for (let i = 0; i < 16; i++) { const a = i * 2.4, r = .013 * Math.sqrt(i); g.push(N.ball(.012, { color: i % 3 ? '#d9b45c' : '#c79f48', pos: [Math.cos(a) * r, -.018, .19 + Math.sin(a) * r] }, 1)); } return N.mesh(g); };
 export default {
   id: 'fengqiao', title: '枫桥夜泊', poet: '张继', year: '天宝十五载（756）前后', place: 'suzhou', unlock: 'reach.ch5', lead: { ch: 'ch5', hear: '姓陈的捎话说，苏州半夜还有人敲钟。', miss: '有人从苏州捎了话来，你走了才到。' }, back: { road: 'x_fengqiao_stay', text: '那天夜里，你没有留在船上。' }, card: 'x_yeban',
   blurb: '一船人都睡了，有一个没有。半夜，对岸有人敲钟。', models: { fq_zhang: { stand: M.zhang }, fq_boy: { stand: 'child' }, fq_master: { stand: 'monk' } }, dye: { fq_zhang: ['#5f7388', '#23262e'] }, scenes: { x_fengqiao: () => import('./scene.js') },
@@ -44,7 +45,10 @@ export default {
       { id: 'back', at: 'land', r: 2.4, label: '解开划子', node: 'fq_back', era: 756, if: 'flag.fq_rang && !flag.fq_home' },
       { id: 'stele', at: 'stele', r: 2.6, label: '碑', node: 'fq_stele', era: 1083, if: 'flag.fq_bet && !flag.fq_over' },
     ],
-    props: [{ id: 'fq_bowl1', at: 'beans', if: '', model: 'bowl', scale: 1.7 }, { id: 'fq_bowl2', at: 'beans+.32,.06,.1,y', if: '', model: 'bowl', scale: 1.7 }],
+    props: [
+      ...['R', 'L'].map((h) => ({ id: 'fq_mu' + h, at: 'granny/' + h, if: '!flag.fq_clap && !flag.fq_home', model: 'bangzi' })), { id: 'fq_wa', at: 'niang/L', if: '', model: 'babe', scale: .85 },
+      { id: 'fq_xie', at: 'ladle_c+-.55,-.42,1.25,y', if: '!flag.fq_home', model: 'shoes', scale: .62 }, { id: 'fq_bei', at: 'ladle_c+-1.5,-.42,1.7,y', if: '!flag.fq_home', model: 'beidie' },
+      { id: 'fq_bowl1', at: 'beans', if: '', model: 'bowl', scale: 1.7 }, { id: 'fq_bowl2', at: 'beans+.32,.06,.1,y', if: '', model: 'bowl', scale: 1.7 }],
     gazes: [],
     goals: [
       { if: '!flag.fq_met', text: '黑' }, { if: '!flag.fq_ladle || !flag.fq_clap || !flag.fq_crow', text: '站住，听。哪几样在响？' }, { if: '!flag.fq_ring', text: '回船上告诉他', at: 'zhang_me', actor: 'zhang' },
@@ -54,6 +58,15 @@ export default {
     sides: [
       { id: 'x_fq_s1', title: '每九下，停一下', if: 'flag.fq_s1', done: 'flag.fq_awake', text: '卖漆的打鼾有数。等河上都静了，再去听一回。', at: 'snore_me' },
     ],
+  },
+  // 小道具：葫芦瓢（bean=1 里头盛着黄豆）、敲鱼的木头、一颗黄豆、刁斗、鱼
+  props: {
+    piao: (T, N) => piao(T, N, 0), piao_dou: (T, N) => piao(T, N, 1),
+    bangzi: (T, N) => N.mesh([N.cyl(.021, .024, .27, { color: '#8a6a48', jitter: .2 }, 9), N.cyl(.019, .019, .275, { color: '#b99768' }, 9)]),
+    dou1: (T, N) => N.mesh([N.ball(.017, { color: '#d9b45c' }, 2)]),
+    diaodou: (T, N) => N.mesh([N.part(new T.LatheGeometry([[0, 0], [.085, .006], [.1, .05], [.1, .1], [.094, .1], [.092, .05], [.075, .016], [0, .012]].map((q) => new T.Vector2(...q)), 18).translate(0, -.1, -.34), { color: '#6c5f4a' }), N.cyl(.011, .013, .3, { color: '#5a4e3c', pos: [0, -.02, -.12], rot: [Math.PI / 2, 0, 0] }, 7), ...[0, 2.1, 4.2].map((a) => N.cyl(.008, .006, .06, { color: '#5a4e3c', pos: [Math.sin(a) * .06, -.125, -.34 + Math.cos(a) * .06] }, 5))]),
+    beidie: (T, N) => N.mesh([0, 1, 2].map((i) => N.box(.62 - i * .02, .075, .42 - i * .015, { color: ['#6f7a74', '#8b8672', '#7a6f63'][i], pos: [0, .04 + i * .078, 0], rot: [0, (i - 1) * .04, 0], jitter: .2 }))),
+    yu: (T, N) => N.mesh([N.ball(.05, { color: '#aeb9be', scale: [.5, 1, 2.4] }, 2), N.ball(.03, { color: '#8a979e', scale: [.25, 1.5, .9], pos: [0, 0, -.13] }, 1)]),
   },
   modes: { x_fq_pole: () => import('./pole.js'), x_fq_bell: () => import('./bell.js') },
   trials: { x_fq_pole: { title: '摸黑过河', place: 'suzhou', scene: 'x_fengqiao', variant: null, at: 'skiff', time: 'night', weather: 'none', desc: '月亮沉了。跟着钟声，把小划子撑到寺门口。', stars: ['到了', '没碰着几回苇子', '一回也没碰着'], unit: '回', low: true, unlock: 'flag.x_fengqiao_done' } },

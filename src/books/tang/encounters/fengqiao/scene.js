@@ -80,10 +80,10 @@ export default {
     const game = w.app, E = ears(w, game, { modes: ['x_fq_pole'] }); w.ear = E; const PO = () => game.pl;
     const crows = birds(w, Array.from({ length: 11 }, (_, i) => [-9 + Math.cos(i * 2.4) * (1 + i * .13), 6.2 + (i * 7 % 5) * .42, 13.4 + Math.sin(i * 2.4) * (1 + i * .12)]), { color: '#17171d', size: 1.6 }); for (const b of crows.list) { w.scene.remove(b.g); w.layers[0].g.add(b.g); }
     E.source({ id: 'ladle', cond: '!flag.fq_ladle && !flag.fq_quiet', every: 2.6, steady: 1, make: (e) => { ladle.k = 1; e.emit('knock', { at: { x: 13.1, z: 5.9 }, vol: .75, rate: 1.35, far: 42, color: '#d9c08c', reach: 30 }); } });
-    E.source({ id: 'clap', cond: '!flag.fq_clap && !flag.fq_quiet', every: 5.2, make: (e, s) => { for (let i = 0; i < 3; i++) setTimeout(() => w.scene && e.emit('hit_wood', { at: fish.position, vol: .9, rate: .8, far: 58, color: '#ffb877', reach: 40 }), i * 330); } });
+    E.source({ id: 'clap', cond: '!flag.fq_clap && !flag.fq_quiet', every: 5.2, make: (e, s) => { if (!game.runner.busy) w.actors.get('granny')?.once?.('clap', { sec: 1.1 }); for (let i = 0; i < 3; i++) setTimeout(() => w.scene && e.emit('hit_wood', { at: fish.position, vol: .9, rate: .8, far: 58, color: '#ffb877', reach: 40 }), i * 330); } });
     E.source({ id: 'crow', cond: '!flag.fq_crow && !flag.fq_quiet', every: 6.4, make: (e) => e.emit('crow', { at: { x: -9, z: 13.4 }, vol: .6, far: 46, color: '#9fb4d6', reach: 32 }) });
     E.source({ id: 'bell', cond: 'flag.fq_ring && !flag.fq_boat && !flag.fq_stayed', every: 10, steady: 1, make: () => { if (!game.runner.busy) API.toll(game, 1); } }); let sn = 0; E.source({ id: 'snore', cond: '!flag.fq_ring', every: 4.6, steady: 1, make: (e) => { sn++; if (sn % 10 === 0) return; e.emit(E.snore(62, .5), { at: { x: 1.8, z: 5.2 }, vol: .55, far: 17, color: '#b9a7c9', reach: 12, w: .22 }); } });
-    const fishTo = V(-21.5, 0, 4.2); let moon = 0, moonTo = 0, mt = 0, flash = 0, held = null;
+    const fishTo = V(-21.5, 0, 4.2); let fishSp = .5; let moon = 0, moonTo = 0, mt = 0, flash = 0, held = null;
     const strikeAt = { x: BX, z: BZ }; const flashL = w.lamp(BX, 9, BZ + 3, 62, '#e9d3a0', 0, true);
     const API = w.api = {
       /** 撞一下钟。k 轻重。返回响的那一刻 */
@@ -91,6 +91,8 @@ export default {
       /** 隔着水听见的一声：不看撞木，只有声和纹 */
       toll(g, n = 1, gap = 5200) { n = +n; const one = () => { if (!w.scene) return; pull = 1; hit = () => { E.emit('bell', { at: strikeAt, vol: 1, far: 170, color: '#f2dca6', w: .75, reach: 150, k: 1.1, rate: .82 }); flash = 1; }; }; one(); for (let i = 1; i < n; i++) setTimeout(one, i * +gap); },
       hold(v) { held = v; }, wake(g, id, on = '1') { if (lights[id]) lights[id].on = on !== '0'; }, wakeAll(g, on = '1') { for (const i of ['niang', 'snore', 'village', 'far1', 'far2']) lights[i].on = on !== '0'; }, moon(g, k = 1) { moonTo = +k; if (g?.fast) moon = moonTo; }, crows() { crows.fly(); E.off('crow'); for (let i = 0; i < 7; i++) setTimeout(() => w.scene && E.emit(i % 3 ? 'crow' : 'flock', { at: { x: -9 + i * 2 - 4, z: 13 - i }, vol: .8, far: 70, color: '#9fb4d6', reach: 45 }), i * 260); }, knock(g, at = 'ladle_c', id = 'knock', rate = 1) { const q = game.stage.at(at); if (q) E.emit(id, { at: q, vol: .9, far: 80, rate: +rate, color: '#ffcf8f', reach: 55 }); }, stele(g, cun) { w.steleDraw?.(cun === 'cun'); },
+      /** 渔婆的船从客船旁边划过去 */
+      fishBy() { if (w.scene) { fish.position.set(9.5, 0, -.6); fishTo.set(-16, 0, -2.4); fishSp = 1.5; } },
       skiffTo(g, x = 3.2, z = 1, a = -90) { skiff.position.set(+x, 0, +z); skiff.rotation.y = +a * Math.PI / 180; pole.visible = false; }, async panel(id) { w.jump(id); }, sync: null,
     };
     Object.assign(w, { skiff, pole, fishBoat: fish, lights, bellAt: V(BX, BY + 1.36, BZ), logG: log });
@@ -105,7 +107,7 @@ export default {
       ladle.k = Math.max(0, (ladle.k || 0) - dt * 2.2); ladle.rotation.z = ladle.tied ? .5 : Math.sin(t * 2.4) * .16 + ladle.k * .5 * Math.sin(ladle.k * 9); ladle.position.y = ladle.tied ? 1.24 : .92;
       if (w.skiffIdle !== false) { skiff.position.y = Math.sin(t * 1.1) * .025; skiff.rotation.z = Math.sin(t * .8) * .02; }
       // 渔火慢慢地挪
-      { const d = fishTo.clone().sub(fish.position); d.y = 0; const L = d.length(); if (L > .1) { fish.position.addScaledVector(d, Math.min(1, dt * .5 / L)); fish.rotation.y += wrap(Math.atan2(d.x, d.z) - fish.rotation.y) * Math.min(1, dt * .5); } fish.position.y = Math.sin(t * .9 + 2) * .03; fish.updateMatrixWorld(true); const a = w.actors.get('granny'); if (a) { const p = fish.localToWorld(V(0, .1, -.1)); a.fly = true; a.pos.copy(p); a.yaw = a.targetYaw = fish.rotation.y + .5; } w.points.fish.x = fish.position.x; w.points.fish.z = fish.position.z; w.shots['fish near'] = [[fish.position.x + 3.9, 1.75, fish.position.z - 3], [fish.position.x, .95, fish.position.z], 40]; lights.fish.move(); }
+      { const d = fishTo.clone().sub(fish.position); d.y = 0; const L = d.length(); if (L > .1) { fish.position.addScaledVector(d, Math.min(1, dt * fishSp / L)); fish.rotation.y += wrap(Math.atan2(d.x, d.z) - fish.rotation.y) * Math.min(1, dt * .5); } fish.position.y = Math.sin(t * .9 + 2) * .03; fish.updateMatrixWorld(true); const a = w.actors.get('granny'); if (a) { const p = fish.localToWorld(V(0, .1, -.1)); a.fly = true; a.pos.copy(p); a.yaw = a.targetYaw = fish.rotation.y + .5; } w.points.fish.x = fish.position.x; w.points.fish.z = fish.position.z; w.shots['fish near'] = [[fish.position.x + 3.9, 1.75, fish.position.z - 3], [fish.position.x, .95, fish.position.z], 40]; lights.fish.move(); }
       for (const o of Object.values(lights)) { const v = o.on && w.era === Y0 && w.timeName !== 'day' ? (w.timeName === 'dawn' ? .35 : 1) : 0; o.k += (v - o.k) * Math.min(1, dt * 1.6); const vis = o.k > .02; o.core.visible = o.halo.visible = o.ref.visible = vis; o.L.on = vis ? o.k : 0; if (vis) { o.halo.material.uniforms.uK.value = .5 * o.k; o.ref.material.uniforms.uK.value = .5 * o.k; } }
     });
   },

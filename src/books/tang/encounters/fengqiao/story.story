@@ -30,7 +30,8 @@
   : 我挨着船帮坐下。船晃了一下，谁也没醒。
   @memo zhang x_fengqiao_foot
 ? 踩一下左边那块板
-  @act me nod 1
+  @act me stumble 1 &
+  @wait 250
   @sfx creak
   @emote zhang ！
   : “嘎——”。整条船翻了一个身。
@@ -98,15 +99,26 @@
 > 敲了半夜门的，是个瓢。
 : 舱里有床叠好的被子，还有一双小孩的鞋。人不知道哪儿去了。
 ? 把绳子收短，系牢
-  @act me crouch 1.6
+  @goto me ladle_c+-.55,-.42,.85,y now
+  @hand me ladle_c+0,-.1,0,y LR stay 1700 &
+  @wait 900
   @set fq_ladle_how 'tie'
   : 收短了两寸。人要是回来，一伸手还摸得着。
 ? 把瓢取下来，带着
-  @act me reach 1.4
+  @goto me ladle_c+-.55,-.42,.85,y now
+  @hand me ladle_c+0,-.1,0,y stay
   @set fq_ladle_how 'take'
+  @prop fq_piao at me/R model=piao
+  @hand me none
+  @cam me near
+  @wait 700
+  @hand me me/B 900
+  @prop fq_piao off
   : 我把它揣在怀里。瓢底还留着一点水，凉的。
   > 借用一晚。
 @set fq_ladle
+@cam ladle_c near
+@goto me ladle face=ladle_c now
 @sfx clink
 @api moon .3
 @wait 900
@@ -120,8 +132,10 @@
 : 我压着嗓子喊。压着嗓子喊，跟没喊差不多。
 渔婆: 谁？
 我: 您能不能轻点儿？那边一船人在睡觉。
-@act granny scold 1.4
+@act granny shake 1
 渔婆: 鱼也在睡觉。我敲，就是不让它睡。
+@act granny clap 1.4 &
+@wait 250
 @api knock fishlight hit_wood .8
 : 三下。水底下有东西慌慌张张地跑。
 渔婆: 它一慌，就往网里钻。跟人一样。
@@ -132,29 +146,50 @@
   @set fq_ev_fish
 ? “就歇一会儿，行么？”
   渔婆: 歇一会儿，明早没有鱼。没有鱼，我歇得可就长了。
+@look granny zhang
+@act granny think 1 &
 : 她朝那条黑着的客船看了一眼。
 渔婆: 谁睡不着？
 我: 一个读书的。姓张。
 ? “那您歇他这一觉。”
   @set fq_clap_how 'stop'
   渔婆: ……行。就他这一觉。
-  @act granny shake 1
+  @hand granny granny+0,.2,.38 LR stay
+  @prop fq_muR to granny+-.1,.09,.36 500 arc=.02 &
+  @prop fq_muL to granny+.1,.09,.36 500 arc=.02
+  @hand granny none
   : 她把木头搁下了。搁得很轻，像怕它自己响。
 ? “我替您敲。敲完早点收。”
   @set fq_clap_how 'help'
-  @act me clap 2
+  @prop fq_m1 at me/R model=bangzi
+  @prop fq_m2 at me/L model=bangzi
+  @cam me near
+  @act me clap 2 &
+  @wait 300
   @api knock clap hit_wood .9
   @wait 380
   @api knock clap hit_wood .8
   @wait 380
   @api knock clap hit_wood 1
   : 我在岸上捡了两块木头。敲了三十来下，胳膊酸了。
+  @prop fq_m1 off
+  @prop fq_m2 off
+  @cam fish near
   渔婆|laugh: 你敲得像要债的。鱼倒信了。
+  @act granny pickup 1.6 &
+  @fx splash granny+.5,.1,.9 1
+  @sfx splash
   : 网一提，白花花地响。她够了，收了。
 ? “您往河心挪一挪？”
   @set fq_clap_how 'move'
   渔婆: 河心没有鱼。河心只有钟。
-  : 话是这么说，她还是撑了一篙。灯一点一点往外走。
+  @prop fq_muR off
+  @prop fq_muL off
+  @prop fq_lu at granny/R model=oar_old
+  @pose granny row
+  : 话是这么说，她还是摇了两下橹。灯一点一点往外走。
+  @pose granny sit
+  @prop fq_lu off
 @set fq_clap
 @image x_yuhuo
 @api moon .65
@@ -164,7 +199,9 @@
 @cam crow look
 : 树上黑乎乎的，一团一团。有一团在叫。叫一声，停一停，像忘了词。
 ? 拍一下手
+  @cam me mid
   @act me clap .8
+  @cam crow look
   @set fq_crow_how 'clap'
   @wait 500
   : 飞了一只。
@@ -172,9 +209,16 @@
   @wait 900
   : 然后是剩下的那十只。
 ? 扔个土块上去
-  @act me throw
+  @prop fq_tu at me/R model=pebble scale=1.6
+  @cam me mid
+  @act me throw at=crow_c &
+  @wait 640
+  @prop fq_tu to crow_c 700 arc=.6 &
+  @wait 250
+  @cam crow look
   @set fq_crow_how 'clod'
   @wait 500
+  @prop fq_tu off
   : 没打着它。打着了它邻居。
   @api crows
   @wait 900
@@ -197,6 +241,8 @@
 @cam me mid
 > 我蹲下，假装是一截树根。
 @wait 1400
+@cam niang near
+@hand niang niang/L rub=.03 stay 2600 &
 : 她哼了两句，孩子不哭了。乌鸦换了个地方，也不叫了。
 @pose me idle
 @set fq_crow
@@ -217,7 +263,9 @@
 ## fq_snore
 @cam snore near
 @if flag.fq_awake
-  : 他打得很匀。我替他掖了掖被角。
+  @goto me snore_me face=snore
+  @hand me snore/B 1800 &
+  : 他打得很匀。我替他掖了掖衣裳。
   打鼾的客人: ……多谢。
 @elif flag.fq_s1 && flag.fq_quiet
   -> fq_snore2
@@ -227,13 +275,15 @@
   > 停的那一下，像在听什么。
   @set fq_s1
   ? 捏一下他的鼻子
-    @act me reach 1
+    @goto me snore_me face=snore
+    @hand me snore/H 1500
     : 鼾声停了。过了一会儿，从别的地方冒了出来。
     @wait 700
     打鼾的客人: 别捏。
     : 眼睛没睁。
     @set fq_pinch
   ? 由他打
+    @goto me zhang_me
     : 我走开两步，他打得更卖力了。
 @end
 @cam free
@@ -244,8 +294,13 @@
 打鼾的客人: 睡了。
 我: 睡着的人不说“睡了”。
 @wait 1300
+@pose snore sit
+@emote snore 睁眼
+@look snore zhang
+@wait 600
+@look snore boatman
 : 他睁开一只眼睛，看看左右。
-@act snore talk_sit 1.4
+@look snore me
 打鼾的客人: 小声点。我一停，他们就都醒了。
 我: 你是装的？
 打鼾的客人: 逃出来这一路，夜里最怕静。一静，人人都在听。
@@ -253,7 +308,11 @@
 @wait 900
 我: 那你自己呢？
 打鼾的客人: 天亮睡。天亮就用不着我了。
-: 他把眼睛闭上，咳了一声，接着打。
+@look snore none
+@act snore cough 1.2
+@pose snore sleep
+@emote snore 闭眼
+: 他咳了一声，把眼睛闭上，接着打。
 @set fq_awake
 @set x_fq_snorer
 @codex x_fq_night
@@ -264,9 +323,12 @@
 ## fq_door_n
 @cam village near
 : 三间草房。锅还在灶上，锅里是雨水。
+@goto me village_w+0,0,-.35 face=village_w+0,0,2
+@act me push 1.6
 : 我推了推中间那扇门。没推动。
 > 空村子的门，怎么是从里头闩上的？
 @wait 900
+@goto me village+-1,0,-2.4 speed=1.5 &
 : 我把手收回来，走开了。走得很响，好让里头听见我走了。
 @set fq_door
 @heart qing 1
@@ -362,22 +424,26 @@
 守桥的兵: 封桥。
 我: 枫树的枫？
 守桥的兵: 封起来的封。……还有枫树的枫？
-@act soldier think 1.8
+@face soldier crow
+@wait 700
 : 他扭头看了看岸上那些树。看了好一会儿。
+@face soldier me
 守桥的兵|smile: 那敢情好。守了两年，我一直当它是骂人的。
 @codex x_fq_bridge
 我: 你听见钟了么？
 守桥的兵: 当值，什么也不听。……九十了吧。响满了我换岗。
 @wait 800
-@look soldier crow
+@act soldier point 1.2 at=skiff
 守桥的兵: 桥底下有条小划子，寺里的。没人看着。
+@face soldier crow
+@wait 500
 : 他把脸转过去，看枫树。
 守桥的兵: 我也没看着。
-@look soldier none
 @set fq_bridge_ok
 @cam free
 
 ## fq_skiff
+@cam skiff mid
 : 一条小划子，一根篙。对岸什么也没有，只有黑。
 @set fq_boat
 @set fq_spill
@@ -393,8 +459,11 @@
 @wait 700
 : 石埠上有东西往下滚。嗒，嗒，掉进水里。
 @cam me near
-@act me pickup 1.2
+@act me pickup 1.4
+@prop fq_dou1 at me/R model=dou1
+@cam me hands
 : 我捡起来一颗。是黄豆。
+@prop fq_dou1 off
 @cam free
 
 ## fq_boy1
@@ -402,13 +471,18 @@
 : 钟亭里一盏灯。一个小和尚蜷在台基边上，睡着了。
 : 脚边两只碗。一只空的，一只扣着。
 @goto me boy d=1.3
-@cam beans near
+@cam boy near
 @act me pat 1
-小和尚|surprise: 没睡！我没睡！
 @pose boy idle
 @emote boy ！
+小和尚|surprise: 没睡！我没睡！
 小和尚: 几下了？
+@look boy beans
+@cam beans near
+@wait 600
+@act boy startle 1 &
 : 他低头看见碗，脸一下子白了。
+@look boy none
 @cam me~boy near
 小和尚|sad: 豆子。
 我: 拿豆子数的？
@@ -428,19 +502,20 @@
   @set fq_count 'liu'
   @set fq_want 9
   小和尚: 九十三，加六……
-  : 他掰手指头。手指头不够，借了我的。
+  @call fq_bai
   小和尚: 还差九下。
 ? “七下。”
   @set fq_count 'qi'
   @set fq_want 8
   小和尚: 九十三，加七……一百！
+  @act boy cheer 1.4 &
   : 他高兴坏了。整数好算。
   小和尚: 还差八下。
 ? “八下。”
   @set fq_count 'ba'
   @set fq_want 7
   小和尚: 九十三，加八……
-  : 他掰手指头。手指头不够，借了我的。
+  @call fq_bai
   小和尚: 还差七下。
 ? “没数。”
   @set fq_count 'none'
@@ -448,15 +523,24 @@
   @wait 900
   小和尚: 你也没数。
   我: 我也没数。
+  @look me beans
+  @look boy beans
   : 我们俩对着那只空碗，站了一会儿。
+  @look me none
+  @look boy none
   小和尚: 那就……敲到不亏心为止。
 @if flag.fq_ladle_how=='take'
-  @act me give 1.2
+  @prop fq_piao at me/R model=piao
+  @cam me~boy hands
+  @pass fq_piao me boy
   : 碗磕了个口子，豆子往外漏。我把怀里那只瓢给了他。
+  @cam boy near
   小和尚|smile: 这个好。这个翻不了。
   @set fq_gave
 @end
 @cam bell side
+@prop fq_piao off
+@act boy point 1.2 at=bell_c
 小和尚: 你敲。我胳膊不是我的了。
 我: 敲给谁听的？
 小和尚: 没人听。都睡了。
@@ -466,6 +550,15 @@
 @wait 1100
 @mode x_fq_bell
 -> fq_rung
+
+## fq_bai
+@cam me~boy hands
+@act boy think 1.2
+@act me give hold=.5 &
+@hand boy me/R stay 2400 &
+: 他掰手指头。手指头不够，借了我的。
+@rest me
+@cam me~boy near
 
 ## fq_rung
 @set fq_rang
@@ -482,10 +575,15 @@
 ## fq_more
 : 绳子还在我手里。最后那一声正在过河，还没走到头。
 ? 松手
+  @goto me bell face=bell_c
+  @hand me bell_c+0,-.36,2.6,y
   : 我把撞木扶稳，等它自己停。
+  @hand me none
   -> fq_boysleep
 ? 再敲一下
-  @act me push
+  @goto me bell face=bell_c
+  @act me push &
+  @wait 350
   @api strike 1
   @if flag.fq_n==107
     @set fq_n 108
@@ -521,10 +619,14 @@
 @cam free
 
 ## fq_master_n
+@goto me master d=1.4
 @cam pillar near
 @face me master
+@hand master bell_c+1.77,-.72,1.77,y r=.12
 : 柱子后头站着个老和尚，一只手掌贴着木头。
 我: 师父，吵着您了？
+@hand master master/H 900
+@act master shake 1.2 &
 : 他指指自己的耳朵，摇摇头。
 @wait 700
 老和尚: 响么？
@@ -533,23 +635,34 @@
 : 我使劲点头。怕他看不清，又点了一回。
 老和尚: 那就好。
 老和尚: 敲了四十年，后二十年没听见过。夜夜问那孩子，响么。他说响，我就去睡。
-@act master reach 1.4
+@goto master me d=.85
+@cam master~me hands
+@act me give hold=.5 &
+@hand master me/R rub=.02 stay &
+@wait 900
 : 他拉过我的手，在掌心里慢慢写了个数。
 @if flag.fq_n==107
   : 一百零七。
   > 他是拿手掌数的。一下也没漏。
   @wait 900
+  @hand master me/R LR stay
   : 他没有别的话，只把我的手指头合上，像还我一样东西。
+  @hand master none
+  @rest me
+  @cam pillar near
   ? 回去补一下
-    @goto me bell
+    @goto me bell face=bell_c
     @cam bell near
-    @act me push
+    @act me push &
+    @wait 350
     @api strike 1
     @wait 1600
     @set fq_n 108
     @set fq_fixed
     @cam pillar near
+    @hand master bell_c+1.77,-.72,1.77,y r=.12
     : 他的手掌在柱子上停了一会儿，拿下来了。
+    @hand master none
     老和尚|smile: 好。
   ? 不补了
     我: 少一下，要紧么？
@@ -566,6 +679,8 @@
   @wait 700
   老和尚|smile: 也好。
 @end
+@hand master none
+@rest me
 @set fq_master
 @road x_fengqiao_master
 @heart jing 1
@@ -573,7 +688,11 @@
 
 ## fq_back
 @if !flag.fq_master
+  @cam me mid
+  @act me crouch 1.6
+  @look me bell
   : 我解开划子。钟亭那边，柱子后头好像站着个人。
+  @look me none
   ? 先回去看看
     @fade black 500
     @warp me bell
@@ -598,6 +717,8 @@
 @api skiffTo 3.2 1 -90
 @api moon 1
 @time dawn
+@pose me sit
+@prop fq_lu off
 @if flag.fq_n==107
   @cam dawn wide cut
   @warp me zhang_me
@@ -633,10 +754,18 @@
 张继: 鸡叫了。
 ? “是我数错了。”
   我: 末了那几下是我敲的。我数错了。
+  @act me give hold=.5 &
+  @cam me~zhang hands
   @emote zhang ！
   : 他看着我的手。手心有两个水泡。
+  @rest me
 ? 把手藏到身后
+  @hand me me+-.12,.35,-.14 LR stay &
+  @cam me~zhang mid
+  @look zhang me
   : 他还是看见了。两个水泡，很新。
+  @hand me none
+@cam zhang close
 @act zhang shake 1
 张继|smile: 不怪你。敲满了，我就睡着了。睡着了，谁写？
 -> fq_poem
@@ -644,15 +773,20 @@
 ## fq_d108
 @road x_fengqiao_108
 @memo zhang x_fengqiao_n108
-@emote boatman ！
+@call fq_xu
+@cam boatman near
+@hand boatman boatman/H stay &
 船家: 嘘——
 : 船家醒了，站在船尾，拿一根指头竖在嘴上。
 @cam zhang close
 : 张继坐着坐着，歪在船帮上，睡着了。
 船家: 上船五夜，头一回。
-@cam open wide
+@cam snore near
+@act snore beckon 1.4
+@hand snore snore/H rub=.05 stay 1800 &
 : 一船人都醒了，谁也不出声。卖漆的比划着跟人借梳子。
 @cam niang near
+@hand niang niang/L stay
 : 邻船的娘子捂着孩子的嘴。孩子没哭。她也捂着。
 @cam zhang close
 : 他手底下压着一张纸，墨是新的。
@@ -663,12 +797,24 @@
 张继: 末了那八下，手生。
 -> fq_poem
 
+## fq_xu
+// 天亮，他睡着了：纸压在他手底下
+@prop fq_paper at zhang+.3,.02,.42 model=sheet
+@hand zhang fq_paper stay &
+
 ## fq_dstay
+@call fq_xu
+@cam boatman near
+@hand boatman boatman/H stay &
 船家: 嘘——
 : 船家站在船尾，拿一根指头竖在嘴上。一船人都醒了，谁也不出声。
 @cam niang near
+@hand niang niang/L stay
 : 邻船的娘子捂着孩子的嘴。孩子没哭。她也捂着。
-@cam soldier near
+@prop fq_dd at soldier/R model=diaodou
+@goto soldier plank+4.6,0,1 now
+@cam plank wide cut
+@goto soldier plank+.9,0,.5 speed=1.1 &
 : 桥开了。守桥的换了岗，拎着刁斗往回走，走到咱们船边，踮起了脚。
 @cam zhang close
 : 张继歪在船帮上睡着，手底下压着一张纸，墨是新的。
@@ -680,16 +826,22 @@
 ## fq_d109
 @road x_fengqiao_109
 @memo zhang x_fengqiao_n109
+@pose zhang write
 : 张继盘着腿坐着，正拿船帮当桌子，写什么。
 @cam zhang close
+@pose zhang sit
+@prop fq_paper at zhang/L model=sheet
 张继: 多了。
 我: 什么多了？
 张继: 一百零八下，是敲给庙里的。我数得清楚。后头又来一下。
 @wait 900
 张继: 那一下，是给谁的？
 ? “给你的。”
-  @wait 900
+  @wait 600
+  @act zhang bow hold=.4 &
+  @fx breath zhang/L .5
   : 他低头吹墨，吹了很久。墨早干了。
+  @rest zhang
   张继|smile: 收着了。
 ? “手滑。”
   张继|smile: 滑得好。
@@ -697,9 +849,17 @@
 -> fq_poem
 
 ## fq_poem
-@prop fq_paper at zhang_me+.9,.62,.25 model=letter scale=1.5
-@act me take 1.2
-@prop fq_paper to me/R 700 arc=.12
+@if flag.fq_n==108
+  @hand me fq_paper stay
+  @prop fq_paper at me/R model=sheet
+  @hand me none
+@else
+  @prop fq_paper at zhang/R model=sheet
+  @cam zhang~me hands
+  @pass fq_paper zhang me
+@end
+@cam me near
+@look me none
 : 我拿过来看。字小，挤在一起，像船舱里的人。
 @prop fq_paper off
 @cam river wide
@@ -729,7 +889,9 @@
   : 我只是小声说了一句。没想到他答了。
   张继: 知道。
   我: 那你怎么不写？
-  @wait 1300
+  @wait 700
+  @face zhang river
+  @wait 600
   : 他翻了个身。我以为他不说了。
 @else
   我: 敲钟的是我。
@@ -760,10 +922,21 @@
   张继: 知道有个人跟他一样，就够了。再多一个，就吵了。
 @end
 @wait 900
+@api fishBy
+@prop fq_lu at granny/R model=oar_old
+@pose granny row
 @cam dawn wide
 @if flag.fq_clap_how=='stop'
+  @wait 2600
+  @act granny beckon 1.4 &
   : 渔婆从旁边划过去，篓子是空的。她看看船上，比了个“睡着没有”的手势。
 @elif flag.fq_clap_how=='help'
+  @wait 2600
+  @prop fq_yu1 at granny/L model=yu
+  @prop fq_yu1 to zhang_me+-.2,.05,.55 700 arc=1.1
+  @prop fq_yu2 at granny/L model=yu
+  @prop fq_yu2 to zhang_me+-.45,.05,.4 700 arc=1.1
+  @sfx creak
   : 渔婆从旁边划过去，扔上来两条鱼。鱼在船板上跳，左边那块板又叫了。
 @else
   : 渔婆从旁边划过去，篓子里有半篓。她说河心原来也有鱼。
@@ -779,6 +952,9 @@
 @end
 @pose me idle
 @set fq_poemed
+@pose granny sit
+@prop fq_lu off
+@prop fq_dd off
 @cam free
 
 ## fq_ask
@@ -795,6 +971,7 @@
   @ask x_fengqiao
   -> fq_ask_end
 ? 让他睡
+  @hand me zhang/F 2000 &
   : 我把他那只脚往里挪了挪，免得再让人踩着。
   -> fq_ask_end
 
@@ -813,6 +990,7 @@
 @time night
 @era 1083 0
 @warp me song_me
+@prop fq_tan at song_a~song_b:.5+0,.02,.1 model=jar scale=.55
 @cam song wide cut
 @fade clear 1700
 @wait 900
@@ -826,6 +1004,9 @@
 圆脸客人: 你睡过？
 瘦客人: ……我也是头一回来。
 @wait 700
+@look song1 me
+@look song2 me
+@wait 500
 : 两个人一起转过来看我。
 圆脸客人: 这位朋友，你说。半夜到底有没有钟？
 -> fq_ev
@@ -833,8 +1014,11 @@
 ## fq_ev
 ? “有。我敲过。” {if !flag.fq_e1 && flag.fq_rang}
   @set fq_e1
-  @act me give 1.2
+  @act me give hold=.5 &
+  @cam me hands
   : 我把手心摊开。两个水泡，还没破。
+  @rest me
+  @cam song table
   瘦客人: 物证。
   圆脸客人|laugh: 他喝得比我还早。
   -> fq_ev
@@ -866,9 +1050,13 @@
 @wait 1200
 瘦客人|smile: 酒。
 圆脸客人: 慢着。万一它就响一下呢。
-@fade black 900
+@cam song1 near
+@act song1 nod 1.6 &
 : 他真的数了起来。数到后来，不出声了，嘴唇还在动。
+@fade black 900
+@wait 500
 @fade clear 1200
+@cam song table
 @goto song_monk song_side
 @if flag.fq_n==107
   圆脸客人: 一百零七？别处都是一百零八。
@@ -877,8 +1065,10 @@
   @wait 900
   寺僧: 后来就把那一下留着。谁没睡，谁自己敲。
   @wait 1300
-  : 瘦客人拿指节，在船帮上轻轻碰了一下。
-  @api knock song_a knock
+  @hand song2 song2+-.3,.1,.36 stay 1600 &
+  @wait 450
+  @api knock song_b knock
+  : 瘦客人拿指节，在船板上轻轻碰了一下。
   圆脸客人: ……一百零八。
 @elif flag.fq_stayed
   圆脸客人: 怎么敲到九十三，歇了一大口气？
@@ -900,8 +1090,12 @@
   寺僧: 记在没睡的人账上。
 @end
 @if flag.fq_gave
-  : 他腰里挂着一只葫芦瓢，瓢里是黄豆。
+  @prop fq_piao2 at song_monk/R model=piao_dou
+  @cam song_monk near
+  @act song_monk give hold=.45 &
+  : 他手里托着一只葫芦瓢，瓢里是黄豆。
   寺僧: 数钟用的。瓢换过好几只了。头一只是谁给的，没人知道。
+  @rest song_monk
 @end
 @set fq_bet
 @codex x_fq_temple
@@ -974,8 +1168,12 @@
 : 河上一点声音也没有。没有人动。可是这一回，我知道谁醒着。
 @wait 1500
 @cam fish near
+@prop fq_m1 at granny/R model=bangzi
+@prop fq_m2 at granny/L model=bangzi
+@act granny clap .8 &
+@wait 250
 @api knock fishlight hit_wood .8
-@wait 900
+@wait 700
 : 渔婆那边，木头响了一下。
 @wait 900
 @cam village near
@@ -991,6 +1189,7 @@
 @wait 900
 @cam niang near
 @api wake niang
+@hand niang niang/L rub=.05 stay 3000 &
 : 邻船的娘子拍着孩子。拍一下，算一下。
 @api knock niang_c knock .6
 @wait 1400
@@ -1002,16 +1201,22 @@
 张继: 一百……零七。
 @wait 1500
 张继: 还差一下。
+@look zhang me
+@cam me~zhang mid
 : 他看着我。
 ? 敲一下船板
-  @act me knock 1
+  @hand me me+-.32,.1,.36 stay 1500 &
+  @wait 450
   @api knock zhang_me knock .7
   @wait 900
   : 左边那块。它叫了一声。谁也没骂我。
 ? 看着他
   @wait 1200
-  : 他伸出手，指节在船帮上碰了一下。轻得只有我听见。
+  @cam zhang near
+  @hand zhang zhang+-.32,.1,.36 stay 1800 &
+  @wait 450
   @api knock zhang knock .9
+  : 他伸出手，指节在船板上碰了一下。轻得只有我听见。
 @wait 1500
 张继: 一百零八。
 @wait 1300
@@ -1019,8 +1224,12 @@
 我: 都没睡。
 @wait 1200
 张继|smile: 那我睡了。
+@prop fq_m1 off
+@prop fq_m2 off
 @pose zhang sleep
 @wait 1200
+@goto me zhang_me+.35,0,-.2 speed=.8
+@pose me sit
 : 说睡就睡了。我往旁边让了让，省得他踩着我的脚。
 @set fq_stayed
 @set fq_n 108
