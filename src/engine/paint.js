@@ -59,22 +59,26 @@ const TEXFRAG = `
         #ifdef USE_PT2
         {vec3 ln=abs(normalize(vLN));vec2 q=(ln.y>.6?vLP.xz:ln.x>ln.z?vLP.zy:vLP.xy)/uPS;vec3 pb=pow(max(pBase,0.),vec3(.4545));float mx=max(pb.r,max(pb.g,pb.b)),sa=(mx-min(pb.r,min(pb.g,pb.b)))/max(mx,.01),gy=smoothstep(.3,.24,sa),st=smoothstep(.52,.62,mx)*smoothstep(.3,.4,sa)*smoothstep(.78,.84,pb.g/max(pb.r,.01));if(vKd>1.5){st=1.;gy=0.;}
         vec3 t=mix(mix(texture2D(uPA,q).rgb,texture2D(uPC,q).rgb,st),texture2D(uPB,q*.8).rgb,gy);if(vKd>2.5){gy=.3;vec2 tn=normalize(vec2(-vLN.z,vLN.x)+1e-5);t=texture2D(uPD,(ln.y>.6?vLP.xz:vec2(dot(vLP.xz,tn),vLP.y))/2.1).rgb;}float l=dot(t,vec3(.3,.59,.11));c*=mix(vec3(1.),mix(vec3(l),t,.45)*2.,uPK*(1.-.55*gy*smoothstep(.62,.8,mx)));}   // 粉墙、灰泥上的石花淡一些
+        #endif
+        #ifdef USE_CLOTH   // 衣料：近看有斜纹的织法和丝缕的粗细，跟着衣裳自己的坐标走，远了自然看不见
+        {vec3 ln=abs(normalize(vLN));vec2 q=ln.y>.6?vLP.xz:ln.x>ln.z?vLP.zy:vLP.xy;float cd=distance(cameraPosition,vWP);
+        c*=1.+.055*(1.-smoothstep(1.1,3.2,cd))*sin((q.x+q.y)*1500.)+.30*(1.-smoothstep(5.,14.,cd))*(texture2D(uNoise,q*vec2(5.5,.8)).r*.6+texture2D(uNoise,q*vec2(.8,5.5)+.4).g*.4-.5);}
         #endif`;
 /** 笔触材质：Lambert 光照 → 三段晕染 + 纸雾 + 留白。opts: color,map,vertexColors,side,alphaTest,transparent,wind(摆动幅度),line(0..1 折痕墨线),wash(颜料斑驳),strata(竖皴),emissive(自发光 0..1),skin(少阴影) */
 export function paintMat(o = {}) {
-  const { foliage = false, wind = 0, line = 1, wash = 1, strata = 0, emissive = 0, soft = 0, fur = 0, tex = strata >= .45 ? 'cliff' : strata > .2 ? 'ground' : o.vertexColors && !o.map && !o.foliage && !o.transparent && !o.emissive && line > 0 ? 'made' : null, ...rest } = o;
-  const m = new THREE.MeshLambertMaterial(rest), ts = TEXSET[tex]; if (ts) m.defines = { ...m.defines, [ts[5] ? 'USE_PT2' : 'USE_PT']: 1 }; if (fur) m.defines = { ...m.defines, USE_FUR: 1 };
+  const { foliage = false, wind = 0, line = 1, wash = 1, strata = 0, emissive = 0, soft = 0, fur = 0, cloth = 0, tex = strata >= .45 ? 'cliff' : strata > .2 ? 'ground' : o.vertexColors && !o.map && !o.foliage && !o.transparent && !o.emissive && line > 0 ? 'made' : null, ...rest } = o;
+  const m = new THREE.MeshLambertMaterial(rest), ts = TEXSET[tex]; if (ts) m.defines = { ...m.defines, [ts[5] ? 'USE_PT2' : 'USE_PT']: 1 }; if (fur) m.defines = { ...m.defines, USE_FUR: 1 }; if (cloth) m.defines = { ...m.defines, USE_CLOTH: 1 };
   if (rest.transparent) { m.blending = THREE.CustomBlending; m.blendSrc = THREE.SrcAlphaFactor; m.blendDst = THREE.OneMinusSrcAlphaFactor; m.blendSrcAlpha = THREE.ZeroFactor; m.blendDstAlpha = THREE.OneFactor; }
   m.userData.u = { uWash: { value: wash }, uStrata: { value: strata }, uEmis: { value: emissive }, uLineK: { value: line }, uWindA: { value: wind }, uSoft: { value: soft }, ...(fur && { uFur: { value: fur } }), ...(ts && { uPA: ptex(ts[0]), uPB: ptex(ts[1]), uPC: ptex(ts[2]), ...(ts[6] && { uPD: ptex(ts[6]) }), uPS: { value: ts[3] }, uPK: { value: ts[4] } }) };
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, uni(), m.userData.u);
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;varying vec3 vWN;uniform float uTime,uWindA,uWind;\n#ifdef USE_PT2\nvarying vec3 vLP,vLN;varying float vKd;\n#endif\n#ifdef USE_FUR\nvarying vec3 vLP,vLN;\n#endif')
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;varying vec3 vWN;uniform float uTime,uWindA,uWind;\n#ifdef USE_PT2\nvarying vec3 vLP,vLN;varying float vKd;\n#endif\n#if defined(USE_FUR)||defined(USE_CLOTH)\nvarying vec3 vLP,vLN;\n#endif')
       .replace('#include <begin_vertex>', `#include <begin_vertex>
         vec3 ip=vec3(0.);
         #ifdef USE_PT2
           vLP=position;vLN=normal;vKd=uv.x;
         #endif
-        #ifdef USE_FUR
+        #if defined(USE_FUR)||defined(USE_CLOTH)
           vLP=position;vLN=normal;
         #endif
         #ifdef USE_INSTANCING
@@ -87,7 +91,7 @@ export function paintMat(o = {}) {
           wpp=instanceMatrix*wpp;
         #endif
         vWP=(modelMatrix*wpp).xyz;vWN=inverseTransformDirection(transformedNormal,viewMatrix);`);
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;varying vec3 vWN;uniform float uWash,uStrata,uEmis,uLineK,uSoft;\n#ifdef USE_PT2\nvarying vec3 vLP,vLN;varying float vKd;\n#endif\n#if defined(USE_PT)||defined(USE_PT2)\nuniform sampler2D uPA,uPB,uPC,uPD;uniform float uPS,uPK;\n#endif\n#ifdef USE_FUR\nvarying vec3 vLP,vLN;uniform float uFur;\n#endif\n' + PAINT_FNS)
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;varying vec3 vWN;uniform float uWash,uStrata,uEmis,uLineK,uSoft;\n#ifdef USE_PT2\nvarying vec3 vLP,vLN;varying float vKd;\n#endif\n#ifdef USE_CLOTH\nvarying vec3 vLP,vLN;\n#endif\n#if defined(USE_PT)||defined(USE_PT2)\nuniform sampler2D uPA,uPB,uPC,uPD;uniform float uPS,uPK;\n#endif\n#ifdef USE_FUR\nvarying vec3 vLP,vLN;uniform float uFur;\n#endif\n' + PAINT_FNS)
       .replace('#include <alphatest_fragment>', '#include <alphatest_fragment>\n vec3 pBase=diffuseColor.rgb;diffuseColor.rgb=vec3(1.);')
       .replace('#include <opaque_fragment>', `
         vec3 wn=normalize(vWN)*faceDirection;
@@ -123,7 +127,7 @@ ${TEXFRAG}${foliage ? `
       .replace('#include <normal_fragment_begin>', foliage ? THREE.ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0', '1.0') : '#include <normal_fragment_begin>')
       .replace('#include <tonemapping_fragment>', '').replace('#include <colorspace_fragment>', '').replace('#include <fog_fragment>', '');
   };
-  m.customProgramCacheKey = () => 'paint3' + (rest.transparent ? 't' : '') + (foliage ? 'f' : '') + (fur ? 'h' : '') + (ts ? (ts[5] ? 'q' : 'p') : '');
+  m.customProgramCacheKey = () => 'paint3' + (rest.transparent ? 't' : '') + (foliage ? 'f' : '') + (fur ? 'h' : '') + (ts ? (ts[5] ? 'q' : 'p') : '') + (cloth ? 'c' : '');
   return m;
 }
 /** 自定义 shader 材质（水、瀑布、粒子等），自动注入全局 uniform 与 PAINT_FNS */

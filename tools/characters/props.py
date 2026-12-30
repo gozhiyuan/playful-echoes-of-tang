@@ -16,7 +16,7 @@ def cup():
     for prof,cc,s in ((O,'#8fb8a8',1),(I,'#d8e6da',1)):
         r=np.array(prof); P=np.stack([np.stack([np.sin(a)*q[0],np.full(21,q[1]),np.cos(a)*q[0]],-1) for q in r]); N=gridnormals(P,True); c=lin(mix(hexc(cc)*.75,cc,np.linspace(0,1,len(r))))[:,None]*np.ones(P.shape); 
         if prof is O: c[-2:]=lin(hexc('#c79a4b'))
-        out=(N[3]*P[3]*[1,0,1]).sum()>0 if prof is O else (N[1,:,1].mean()<0); b.m.grid(P,(0,0),c,'r',flip=not out,N=N)
+        N[np.abs(N).sum(-1)<1e-6]=[0,-1 if prof is O else 1,0]; out=(N[3]*P[3]*[1,0,1]).sum()>0 if prof is O else (N[1,:,1].mean()<0); b.m.grid(P,(0,0),c,'r',flip=not out,N=N)   # 轴心那一点没有法线，不补的话杯底是黑的
     P=np.stack([np.zeros((21,3))+[0,.043,0],np.stack([np.sin(a)*.036,np.full(21,.043),np.cos(a)*.036],-1)]); b.m.grid(P,(0,0),lin(hexc('#e9d9a0')),'r',N=np.zeros(P.shape)+[0,1,0]); return b
 def jar():
     b=P_('prop_jar'); lathe(b,[(.0,.0),(.085,.0),(.125,.07),(.145,.16),(.130,.25),(.075,.300),(.070,.325),(.082,.335),(.080,.345),(.0,.347)],lambda x:mix('#4a2d20','#9a6238',ss(.15,.75,x)),22,26); lathe(b,[(.0,.350),(.090,.345),(.094,.325),(.086,.300),(.084,.298)],'#b5392a',18,10); lathe(b,[(.079,.305),(.089,.309),(.080,.314)],'#d8c08a',16,5)

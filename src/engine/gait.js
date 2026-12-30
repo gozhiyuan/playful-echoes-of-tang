@@ -83,3 +83,19 @@ export function drape(R, G, yaw, dt) {
   const set = (p, m) => { p.a = Math.max(m, p.a * Math.exp(-dt * 9)); if (p.a < .004) { p.a = 0; return; } p.b.parent.getWorldQuaternion(qa); p.b.quaternion.premultiply(qb.copy(qa).invert().multiply(q1.setFromAxisAngle(P.set(-BK.z, 0, BK.x), p.a)).multiply(qa)); };
   for (const i of [0, 1]) need[i] = push(R.B, i); const s = [R.L ? push(R.L, 0) : 0, R.R ? push(R.R, 1) : 0]; set(R.B, Math.max(...need)); if (R.L) set(R.L, s[0]); if (R.R) set(R.R, s[1]);
 }
+// ---------- 短衣 ----------
+/** 短衣（下摆在膝盖上下）的四片：迈步时大腿会从前片里顶出来，得让布跟着腿掀。穿长袍的、没有衣摆骨头的返回 null。r 大腿连裤子多粗 */
+export function apronOf(root, legs) {
+  if (!legs || robeOf(root)) return null; const P = {}; for (const s of 'FBLR') { const b = root.getObjectByName('skirt_' + s); if (!b) return null; P[s] = { b, a: 0 }; } let low = 9, r = 0; root.updateMatrixWorld(true); const v = V(), hip = legs.L[0].th.getWorldPosition(V()), kn = legs.L[0].sh.getWorldPosition(V()), y0 = root.getWorldPosition(V()).y;
+  root.traverse((o) => { if (!o.isSkinnedMesh) return; const G = o.geometry; let c = G.userData.apron; if (!c) { c = G.userData.apron = { low: 9, r: 0 }; const N = o.skeleton.bones.map((b) => /^skirt_/.test(b.name) ? 1 : b.name === 'thigh_L' ? 2 : 0); if (!N.includes(1)) return; M4.copy(o.skeleton.boneInverses[0]).premultiply(o.skeleton.bones[0].matrixWorld).multiply(o.bindMatrix); for (let i = 0; i < G.attributes.position.count; i++) { const t = N[domi(G.attributes.skinIndex, G.attributes.skinWeight, i)]; if (!t) continue; v.fromBufferAttribute(G.attributes.position, i).applyMatrix4(M4); if (t === 1) c.low = Math.min(c.low, v.y); else if (v.y < hip.y - .1) c.r = Math.max(c.r, Math.abs(v.z - hip.z)); } } low = Math.min(low, c.low); r = Math.max(r, c.r); });
+  if (low > 8 || low - y0 < .25 * legs.k) return null; const k = legs.k; P.r = clamp(.06 * k, .13 * k, r || .085 * k) + .012 * k; for (const s of 'FBLR') { const p = P[s].b.getWorldPosition(V()); P[s].end = P[s].b.worldToLocal(V(p.x, low, p.z + (s === 'F' ? .06 : s === 'B' ? -.06 : 0) * k)); } P.knee = kn.y; return P;
+}
+/** 前片、后片让腿顶起来，两侧跟着自己那条腿走 */
+export function apron(P, G, yaw, dt, on) {
+  BK.set(Math.sin(yaw), 0, Math.cos(yaw)); const fall = Math.exp(-dt * 10);
+  for (const s of 'FBLR') {
+    const p = P[s], dir = s === 'B' ? -1 : 1, side = s === 'L' ? 0 : s === 'R' ? 1 : -1; let m = 0; p.b.getWorldPosition(A); T.copy(p.end); p.b.localToWorld(T).sub(A); const len = T.length(), now = Math.atan2(T.dot(BK) * dir, -T.y);
+    if (on) for (let i = 0; i < 2; i++) { if (side >= 0 && side !== i) continue; const l = G.L[i]; l.th.getWorldPosition(H); l.sh.getWorldPosition(K); if (side >= 0) { D.subVectors(K, H); const th = Math.atan2(D.dot(BK), -D.y) * .85; m = Math.sign(th) * Math.max(0, (th - now) * Math.sign(th)); continue; } for (let q = 3; q <= 11; q++) { E.lerpVectors(H, K, q / 10).sub(A); const f = E.dot(BK) * dir, d = Math.hypot(f, E.y); if (d > len + P.r || E.y > -.02) continue; m = Math.max(m, Math.atan2(f, -E.y) + Math.asin(Math.min(.95, P.r / Math.max(d, .06))) - now); } }
+    m = clamp(-1.1, 1.25, m); p.a = Math.abs(m) >= Math.abs(p.a) || m * p.a < 0 ? p.a + (m - p.a) * (1 - Math.exp(-dt * 30)) : m + (p.a - m) * fall; if (Math.abs(p.a) < .004) { p.a = 0; continue; } p.b.parent.getWorldQuaternion(qa); N.set(BK.z, 0, -BK.x); p.b.quaternion.premultiply(qb.copy(qa).invert().multiply(q1.setFromAxisAngle(N, -p.a * dir)).multiply(qa));
+  }
+}

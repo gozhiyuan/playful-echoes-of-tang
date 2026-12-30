@@ -73,7 +73,7 @@ export default {
   },
   models: ['prop_qin', 'granny', 'child'],
   add: {
-    models: { cui: { file: 'granny' }, monk_boy: { file: 'child' } },   // 还没有这两位的模型，先请人顶着
+    models: { cui: { stand: 'granny' }, monk_boy: { stand: 'child' } },   // 还没有这两位的模型，先请人顶着
     cards: {
       zhuying: { name: '竹影', cat: 'mu', mood: 'jing', ch: 3, hidden: false, desc: '一竿一竿绿起来，绿到他袖子边上，停住。' },
       renyu: { name: '人语', cat: 'ren', mood: 'qi', ch: 3, hidden: false, desc: '山把吵架声还了回来，丢了几个字。' },
