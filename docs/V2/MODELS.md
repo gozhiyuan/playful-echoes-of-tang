@@ -25,3 +25,21 @@
 - 上台阶时长袍偶尔夹到腿；躺下时衣摆偏硬，脚露在外头。
 - 细杆子（钓竿、伞柄）上拇指尖差一厘米左右。
 - 小孩是大人身子缩小的，不是真的孩子身形；今天的人衣服也是用唐装身子改的。两样都已向用户开口要新素材。
+
+## 改完模型的质检（tools/models3d/qa）
+
+机位、光、分辨率、随机种子都写死，改前改后才比得。需要 `npm run dev` 开着，Python 装 `opencv-python`、`numpy`。
+
+```bash
+mkdir -p out/qa_old && git show HEAD:public/assets/models/<人>.glb > out/qa_old/<人>.glb                       # 旧模型
+node tools/models3d/qa/shoot.cjs out/qa before <人,人> --kit http://localhost:5173/out/qa_old/              # URL=网址 可换端口
+node tools/models3d/qa/shoot.cjs out/qa after <人,人>
+python tools/models3d/qa/qa.py out/qa after --before before                                                # 每人一张 sheet.jpg
+```
+
+- 每张成品图配一张分色图（一块材质一个平涂色）。脚本在分色图上找两样：**碎块**（一块材质从另一块里露出来，多半穿模）和**小洞**（看得见背景；胳膊和身子之间的空当也算，要用眼睛分）。
+- 轮廓重合度只比改前改后，不拿来比插画：姿势和比例不同，越“像”越可能改歪。
+- `--holdout` 是三个留着验收的角度（傍晚低角度走路、夜里俯拍喝酒、清早跪坐），平时改的时候不看。
+- 一轮只看一张拼图，最多四轮。有别的角度变坏就撤掉，不靠挪机位、挡东西过关。
+
+2026-12-30 全员 105 人过了一遍。修好：樵夫、石匠、江边的人、拾遗、小满（成年）五个人卷起的袖子，胳膊比袖管粗，肘下多一圈断袖。还在：短褐盘腿坐下，衣摆和裤子之间露一条地面（补过裆片，会从衣褶里透出来，撤了）；平阳的辫梢碰进胸口一点。

@@ -172,10 +172,12 @@ def body(kit,o):
                 ax=b-a;ln=np.linalg.norm(ax);ax=ax/ln;t=(Q-a)@ax/ln;c=a+np.outer(np.clip(t,-.5,1.5),ax*ln);r=Q-c;on=(t<1) if lo==0 else (t>=1e-9)
                 if lo==0:
                     k0=puff*(.86 if short else 1);k=np.interp(t,[-.6,0,.35,.75,1.],[1,k0+.05,k0,k0+.03,k0+.08])
-                    if p.tag=='skin':k=np.ones_like(k)
+                    if p.tag=='skin':k=np.full_like(k,.52) if short else np.ones_like(k)   # 卷袖子的：袖管里那截胳膊要比袖管细，不然从袖子里撑出来，肘下多出一圈断袖
                     Q=np.where((on)[:,None],c+r*k[:,None],Q)
                 elif p.tag=='sleeve':
                     k=np.interp(t,[0,.5,1.1],[puff+.08,.93,1.]);Q=np.where((on)[:,None],c+r*k[:,None],Q)
+                elif p.tag=='skin' and short:
+                    k=np.interp(t,[0,.10,.24],[.52,.72,1.]);Q=np.where((on)[:,None],c+r*k[:,None],Q)
             p.P=Q*[s,1,1]
         if p.tag in('sleeve','robe','collar'):
             x=np.abs(p.P[:,0]);y=p.P[:,1];p.P[:,1]-=slope*sm(.045,.17,x)*sm(1.16,1.30,y)
