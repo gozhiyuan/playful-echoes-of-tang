@@ -6,6 +6,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(H
 const AV = process.argv.slice(2), has = (k) => AV.includes('--' + k), opt = (k, d) => { const i = AV.indexOf('--' + k); return i < 0 ? d : AV[i + 1]; }, git = (...a) => execFileSync('git', a).toString().trim();
 // 哪些文件动了，就要重看哪一段
 const WHEN = {
+  '26_Bring_The_Wine': /ch4_v2|songshan/, '27_Fly_Over_Lake': /ch4b|tianmu/, ...Object.fromEntries(['31_Side_Tuiqiao', '32_Side_Jiangxue', '33_Side_Yeyu', '34_Side_Qiting', '35_Side_Huanghe', '36_Side_Yanmen', '37_Side_Fengqiao', '38_Side_Pipa', '39_Side_Xuetao', '40_Side_Zhuang'].map((k) => [k, new RegExp('encounters/' + k.slice(8).toLowerCase())])),
   '01_Exploration': /scenes\/|engine\/(world|eras|nature|touch|paint)|places\.js/, '02_Character_Movement': /engine\/(world|actors|retarget)|ui\/input|platform\/pad|models\//,
   '03_Core_Gameplay': /tang\/modes\/|trials/, '04_Dialogue': /chapters\/.*\.story|ui\/(index|v2|expr)|art\/face\//, '05_Hidden_Discovery': /roads|memos|engine\/touch|HIDDEN/, '06_Poetry_Composition': /src\/compose\//,
   '07_Poetic_Cinematic': /tang\/cinema|engine\/(cinema|painted)|audio\/cine/, '08_Mobile_Gameplay': /ui\/|platform\/|engine\/world/, '09_Personalized_Experience': /src\/(novel|studio)\/|roads|memos/, '10_Side_Story': /tang\/encounters\//,
