@@ -9,7 +9,7 @@ export default {
   scroll: 'wangchuan', scene: 'wangchuan', world: '3d', variant: null, spawn: 'start', time: 'day', weather: 'fog', music: 'none', battery: 24,
   start: 'ch3_start', paint: 'full', hours: 4, composePoet: 'wangwei', letters: ['wangwei', 'peidi'], juan: { to: 72 },
   actors: [
-    { id: 'wangwei', name: '王维', model: 'wangwei', at: 'ww', pose: 'back', era: 744, if: '!flag.c3_met_wang', talk: 'ch3_wangwei', wander: 0 },
+    { id: 'wangwei', name: '王维', model: 'wangwei', at: 'ww', pose: 'sit', era: 744, if: '!flag.c3_met_wang', talk: 'ch3_wangwei', wander: 0 },
     { id: 'wangwei', name: '王维', model: 'wangwei', at: 'ww', pose: 'sit', era: 744, talk: 'ch3_wangwei', wander: 0 },
     { id: 'peidi', name: '裴迪', model: 'peidi', at: 'peidi', pose: 'crouch', era: 744, if: 'flag.c3_met_wang', talk: 'ch3_peidi', wander: 0 },
     { id: 'woodcutter', name: '樵夫', model: 'woodcutter', at: 'woodcutter', pose: 'idle', era: 744, if: 'flag.c3_peidi', talk: 'ch3_woodcutter', wander: 0 },
@@ -54,7 +54,7 @@ export default {
     points: ['deer_b', 'deer_c', 'start', 'stream', 'bridge', 'pine', 'pine_m', 'pine_seat', 'path', 'zhuli', 'cup', 'ww', 'hut', 'window', 'listen', 'qin', 'monk', 'fence', 'gate3', 'woodcutter', 'tracks', 'peidi', 'peidi_n', 'deer', 'seat_l', 'stone', 'seat_r', 'notch'],
     panels: ['valley', 'zhuli', 'luzhai', 'moss'],
     cg: ['c3_cup', 'c3_zhuyu', 'c3_deer', 'c3_moss', 'c3_zhuli', 'c3_seat'],
-    items: ['zhu', 'douzhou', 'jiangdie', 'sheet', 'inkstick'],
+    items: ['zhu', 'douzhou', 'jiangdie', 'sheet', 'inkstick', 'teapot', 'scroll', 'knife', 'purse', 'sapling', 'zhuyu', 'broom', 'qin'],
   },
   // 听山：when 是先后。say=自己过去的声音；ask=等人应一声的声音（应了，光就往回缩一缩）；ans=应了以后的回话
   lines: {

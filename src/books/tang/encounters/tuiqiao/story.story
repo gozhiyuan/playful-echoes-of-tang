@@ -302,7 +302,7 @@
 : 我手刚搭上去，门就自己开了。没闩。
 @prop tq_zhou at monk/R model=broom
 @cam monk full
-@act monk row 3 &
+@act monk sweep 3 &
 : 院里一个老僧在扫叶子。叶子不多，他扫得很慢。
 @act monk nod
 @goto monk x_d2 d=1.5

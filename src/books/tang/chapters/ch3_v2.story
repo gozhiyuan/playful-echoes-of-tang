@@ -49,23 +49,33 @@
 
 ## ch3_wang_meet
 @cam wangwei mid
+@prop hu3 at wangwei/R model=teapot
+@act wangwei give_sit 3 hold=.5 at=cup &
+@sfx pour
 : 竹子中间坐着一个人，背对着我，正往两只杯子里倒水。
+@rest wangwei
 王维: 贾君。
 : 他没有回头。
 我: 你怎么知道是我？
 王维: 山里的人，走路都比你慢。
+@prop hu3 off
 @pose wangwei sit
 @goto me cup
 @pose me sit
+@act wangwei bow_sit 1.4 at=me &
 @cam wangwei~me near
 王维|smile: 去年上元一别。贾君气色如旧。
 @wait 900
 王维: ……太如旧了。
+@act wangwei give_sit 1.8 at=me &
+@wait 700
 > 换个人就要追问了。他只是把第二只杯子往我这边推了一寸。
 @cg c3_cup push 7000
 ? 把水喝了
   @set c3_q1
   @heart jing 1
+  @act me drink_sit 2.2 &
+  @wait 900
   : 水是凉的，有一点竹叶味。喝完，杯底还沉着一小片光。
   @wait 1500
   : 他没说话。我也没想出什么要说的。
@@ -96,9 +106,12 @@
 @quote 王维: 你走得太快了。山来不及长出来。
 @sfx echo
 裴迪: 摩诘兄——！它又跑啦——！
+@look wangwei peidi
 @cam wangwei near
 王维: 裴迪在找一头鹿。从早上找到现在。
+@look wangwei me
 我: 要我帮他找鹿？
+@act wangwei shake_sit 1.2 &
 王维: 帮我找裴迪。
 王维: 鹿认得路。他不认得。
 > 他说得很客气，但我听出来，他今天已经被喊了四十几声“摩诘兄”。
@@ -200,15 +213,19 @@
 @elif !flag.c3_peidi_talk1
   @set c3_peidi_talk1
   @cam peidi near
+  @prop juan at peidi/L model=scroll
   裴迪: 他要把这山谷里二十处景，一处写一首。叫我也写。
   裴迪: 同一个题目，他一首我一首，抄在一起传出去。你懂这是什么滋味吗？
   ? “像跟李白一起上台喝酒。”
     @set c3_lq
+    @act peidi startle 1 at=me &
     裴迪|laugh: 你跟他喝过？……不行，先说完我的。
   ? “那你还写？”
     裴迪|smile: 写啊！一千个人看他的，总有一个翻错页，看见我的。
     > 我修过一册[[《辋川集》|c_wangchuanji]]的明刻本。他的诗在每一页的左边。真有。
   裴迪: 就差“鹿柴”这一首。我得先看见鹿。没看见怎么写？
+  @prop juan off
+  @act peidi angry 1.2 &
   裴迪: 他说没看见也能写。那是他！
 @else
   @cam peidi near
@@ -240,6 +257,7 @@
   裴迪|smile: 他跟我提过你！提了一句！他提人很少满一句的！
 @end
 裴迪: 我是裴迪，关中裴迪，写诗的。没听过没关系，他也这么安慰我。
+@act peidi pointup 2 &
 裴迪: 你看见鹿没有？这么高，角这么长，今天早上就在这儿——
 @cam woodcutter near
 樵夫: 是羊。
@@ -249,7 +267,9 @@
 裴迪|sad: 辛伯，你见过长角的羊？
 樵夫: ……你没见过？
 : 裴迪张着嘴，合不上。
+@act peidi point 1.6 at=tracks &
 裴迪: 它方才往左跑了！
+@act woodcutter point 1.6 at=fence &
 樵夫: 往右。我在这山里四十年。
 @cam me near
 @look peidi me
@@ -259,6 +279,7 @@
   @set c3_side left
   @heart hao 1
   裴迪|laugh: 听见没有！两票！
+  @act woodcutter sad 1.4 &
   樵夫: 那是我挂在树上的午饭。
   // 不演：跑的一段镜头不跟，直接说结果
   : 我们三个跑到左边。是他的午饭。
@@ -266,6 +287,7 @@
   @set c3_side right
   @heart qing 1
   : 右边是个陡坡，裴迪第一个下去的，坐着下去的。
+  @act peidi dust 1.8 &
   裴迪: 我没事！就是裤子有事！
 ? “会不会根本就没有鹿？”
   @set c3_side none
@@ -274,11 +296,17 @@
   樵夫: 城里来的。
   裴迪: 城里来的。
 ? 不说话，竖起一根手指让他们听
+  @cam me near
+  @act me pointup 3 hold=.5 &
+  @wait 900
+  @cam peidi~woodcutter mid
   @set c3_side hush
   @heart jing 1
   : 风从坡下上来。松针落在松针上。
   : 裴迪忍了大约五个数。
+  @rest me
   裴迪: ……你们听见什么了？
+  @act woodcutter point 1.2 at=peidi &
   樵夫: 听见你。
 @cam peidi wide
 : 山谷把每句话都还了回来，还的时候少了几个字。
@@ -348,6 +376,7 @@
 @elif !flag.c3_pine
   @set c3_pine asked
   樵夫: 你是居士的朋友，我问你个事。
+  @act woodcutter point 1.6 at=pine &
   樵夫: 坡下那棵老松，他每个月给我一百文，叫我别砍。
   樵夫: 我本来就没想砍。那树空的，烧起来净是烟。
   樵夫: 可是钱我收了三年了。我心里不踏实。他图什么？
@@ -361,8 +390,14 @@
   @wait 900
   樵夫: ……老太太歇脚的。
   樵夫: 那他给我钱做什么？这种事，说一声不就完了！
-  @act woodcutter give 2 &
+  @prop qd at woodcutter/R model=purse
+  @act woodcutter give 3 hold=.5 &
+  @hand woodcutter woodcutter/R 1800 &
+  @cam woodcutter hands
   : 他把腰里的钱袋解下来，数了数，又系回去，又解下来。
+  @rest woodcutter
+  @prop qd off
+  @cam woodcutter near
   樵夫: 三年，三千六百文。我花了一头驴。
   樵夫: 驴我不能退。往后的，叫他别给了。
 @elif flag.c3_pine=='done'
@@ -385,6 +420,8 @@
   -> ch3_ask_libai
 ? “坡下那棵松，为什么花钱不让砍？” {if flag.c3_pine=='asked'}
   @set c3_pine known
+  @cam wangwei near
+  @act wangwei think_sit 2.4 &
   : 他想了一会儿怎么说。我看得出来，他想找一个听上去风雅些的理由。
   王维: 家母每旬[[上山礼佛|d_muqin]]。
   王维: 走到那棵树，刚好要歇一次。
@@ -395,9 +432,13 @@
   王维: 好。
   -> ch3_go_moss
 ? “你这儿真静。” {if !flag.c3_spent}
+  @act wangwei pointup_sit 1.6 &
   王维: 贾君等一等。
+  @cam wangwei side
+  @wait 1400
   : 我们等了大约三口气。
   裴迪: 摩诘兄——！我的鞋——！
+  @act wangwei nod_sit 1 &
   王维|smile: ……现在静了。
   @cam free
 ? “没事，我再站站。”
@@ -407,12 +448,19 @@
 ## ch3_ask_libai
 @cam wangwei near
 王维: 听说了。[[赐金放还|c_cijin]]。
+@pose wangwei play
+@prop qin3 at wangwei+0,.24,.34 model=qin
+@hand wangwei wangwei+.25,.3,.34 2600 &
+@cam ww hands
 : 他把琴弦一根一根地松下来。
+@pose wangwei sit
+@cam wangwei side
 王维: 春天的事。他走的那日，我在当值。
 @if flag.silence=='mediated'
   王维: 吹笛子那位，换气的地方不对。该停的地方他不停。
   王维|smile: ……很好听。
   我: 你知道是谁？
+  @look wangwei none
   王维: 贾君，那天墙很高。
   > 他一个字也没有承认。
 @elif flag.silence=='asked'
@@ -420,14 +468,18 @@
   王维: 只听过名字的人，忽然来城门口送他，他会奇怪的。
 @else
   我: 你们俩同年生，同在长安，朋友都是同一拨。从来没说过话？
+  @act wangwei nod_sit 1.2 &
   王维: 点过头。
+  @look wangwei fence
   王维: 山也是这样。挨得太近，就只看见石头了。
 @end
+@prop qin3 off
 @cam free
 
 ## ch3_confide
 @hour 1
 @pose wangwei play
+@prop qin3 at wangwei+0,.24,.34 model=qin
 @goto me cup
 @pose me sit
 @music none
@@ -437,7 +489,7 @@
 @cam wangwei side
 王维: 十九岁，还是二十岁，有人带我去见一位贵人。
 王维: 他们叫我换身衣裳，扮成乐工，抱着琵琶进去。
-@cam wangwei hands
+@cam ww hands
 王维: 我弹了[[一支曲子|c_yulunpao]]。
 @cam me near
 我: 弹得好吗？
@@ -446,7 +498,7 @@
 王维: 好到弹完了，才有人想起来问，你还会不会写诗。
 @cam wangwei close hold
 王维: 后来我常想。他们取的是那几卷诗呢，还是那身衣裳。
-@cam wangwei hands
+@cam ww hands
 : 竹叶落在琴上。他没有拂。
 ? 听着，等他说下去
   @set wang_confide listen
@@ -468,8 +520,13 @@
 ? 不说话，给他的杯子添上水
   @set wang_confide silent
   @heart jing 1
+  @prop hu3 at me/R model=teapot
+  @cam wangwei~me mid
+  @act me give_sit 3 hold=.5 at=cup &
   @sfx pour
   : 水声很小，在这里显得很大。
+  @rest me
+  @prop hu3 off
   @wait 1500
   @cam wangwei side
   王维: ……内人从前也这样。
@@ -489,6 +546,8 @@
   : 他说得很和气。我听出来，客人该起身了。
 ? “你平时一个人，都做些什么？”
   王维: 平时？
+  @cam wangwei near
+  @act wangwei think_sit 2 &
   : 他认真想了想。
   王维: 等客人走。
   @wait 900
@@ -497,7 +556,10 @@
   @wait 1800
   : 有一只虫子爬上琴，走过七根弦，下去了。一声也没有。
   ? 该走了。跟他说一声
+    @pose me idle
+    @act me bow 1.2 at=wangwei &
     我: 那我先——
+    @act wangwei nod_sit 1 &
     王维: 嗯。
   ? 再坐一会儿
     @wait 2400
@@ -508,11 +570,16 @@
     @heart jing 2
     @memo wangwei c3_still
     @bond wangwei 3
+    @cam wangwei near
+    @look wangwei cup
+    @wait 1100
+    @look wangwei me
     : 他看了看杯子，又看了看我，什么也没说。
     > 我也不知道我们刚才干成了什么。好像是干成了。
 @pose me idle
 @pose wangwei sit
 @music wangchuan
+@prop qin3 off
 -> ch3_tick
 
 ## ch3_pine
@@ -620,6 +687,7 @@
 @cg none
 @cam cui~me near
 : 她不知道什么时候回来的，站在我后头，没有拿蒲团。
+@act cui point 1.6 at=pine_seat &
 老夫人: 那一枝是老大。
 老夫人: 他十七岁那年，一个人在京里。家里过节，四个弟弟都插上了，我手里多出一枝。
 老夫人: 过些日子，他捎回来一首诗。老二念给我听的。
@@ -650,8 +718,15 @@
   我: 是写给您的。
   老夫人: 嗯。
 @act cui pickup &
+@prop zy at cui/R model=zhuyu
+@wait 700
+@act cui give 1.6 at=me &
+@act me take 1.6 at=cui &
+@wait 600
+@prop zy to me/R 260
 : 她弯下腰，把搁在一边的那枝拿起来，没有并过去，放进了我手里。
 老夫人: 你从外头来的。过节，也没有人数你吧。
+@prop zy off
 @hide cui
 : 她夹着蒲团上山去了。这回一样东西也没有忘。
 @poem c3_jiuri
@@ -721,9 +796,14 @@
 @end
 
 ## ch3_bamboo_done
+@prop zb at me/R model=sapling
 @pose me crouch
+@cam me mid
+@sfx dig
+@wait 900
+@prop zb off
 @sfx plant
-@wait 1200
+@wait 900
 @pose me idle
 @cam wangwei near
 王维: 种下了？
@@ -743,6 +823,8 @@
   > 这也叫[[鹿柴|c_luzhai]]？拦得住谁。
 @else
   @cam fence mid
+  @goto me fence d=1.1
+  @hand me fence h=1 1600 &
   : 栅栏门开了太久，已经不会关了。门轴上的苔有一指厚。
   裴迪: 我早上关了一回，他又来打开了。没说我，就是打开了。
   裴迪: 你说他到底要鹿，还是不要鹿？
@@ -751,7 +833,15 @@
     @set leave_gap shut
     @road c3_gate_shut
     @heart hao 1
+    @prop dz at me/R model=knife
+    @pose me crouch
+    @sfx dig
+    @wait 1300
+    @pose me idle
+    @prop dz off
+    @act me push 1.2 &
     : 我刮了苔，削了轴，垫了一片竹子。门关上的时候，“嗒”的一声。
+    @act peidi cheer 1.4 &
     裴迪|laugh: 关上了！它再来，就走不了了！
     @wait 900
     裴迪: ……可是它现在在外头啊。
@@ -761,7 +851,11 @@
     @set leave_gap open
     @road c3_gate_open
     @heart qi 1
+    @act me push 1.6 &
+    @sfx creak
+    @wait 1200
     : 我把门板抬下来，靠在树上。口子敞着，风从中间过。
+    @act peidi startle 1 &
     裴迪|surprise: 你怎么拆了！
     我: 他想开着。你想它来。这样都行。
     裴迪: ……你等等，我算算这里头谁吃亏了。
@@ -805,6 +899,7 @@
     : 进来的小路没有了。满谷都是竹子，密得侧着身才过得去。
     : 小和尚在竹子里喊：香客往这边！往那边是溪！
     @wait 700
+    @sfx splash
     : 扑通一声。
     小和尚: ……都说了那边是溪。
   @end
@@ -827,11 +922,15 @@
 @cam monk near
 @if !flag.c3_o1
   @set c3_o1
+  @prop sz at monk_boy/R model=broom scale=.82
+  @act monk_boy sweep 6 &
   : 小和尚十来岁，扫帚比他高。他扫一下，竹叶落两片。
+  @look monk_boy me
   我: 这么扫，扫得完吗？
   小和尚: 扫不完。扫完了就得去背经。
   我: 王维在吗？
   小和尚: 王施主在长安当官。这庄子[[舍给寺里|c3_shizhuang]]了。
+  @act monk_boy point 1.6 at=stone &
   小和尚: 他隔些日子来一回。来了也不进屋，往林子里头一坐，天黑才出来。
   ? “他好不好？”
     小和尚: 头发全白了。听说前两年吃了场官司，他弟弟拿自己的官，把他换回来的。
@@ -839,7 +938,9 @@
     小和尚: 他给我糖吃。算好吧？
   ? “他坐着干什么？”
     小和尚: 我也问过。他说，坐着。
+    @act monk_boy laugh 1.4 &
     小和尚: 我跟着坐了一回。睡着了。醒来身上盖着他的袍子。
+  @look monk_boy none
 @elif !flag.c3_o2
   @set c3_o2
   小和尚: 你是来看诗的吧？来这儿的都念那一首，空山不见人。
@@ -1239,10 +1340,12 @@
 @end
 
 ## ch3_farewell
-@goto wangwei bridge+-.6,0,2.4 now
+@goto wangwei bridge+-.4,0,5 now
 @pose wangwei idle
+@goto wangwei bridge+-.4,0,1.5 face=me &
 @cam wangwei~me near
-: 他送到桥头。衣裳换过了，是见客的那一身。
+: 他送到桥头。走得很慢，我站着等了他一会儿。
+@wait 600
 @if flag.wang_confide=='ask'
   王维: 贾君那句话，我想了一夜。
   王维: 是。后悔的。
@@ -1256,18 +1359,31 @@
   我: 下回我坐着。
   王维: 好。
 @end
+@pose peidi idle
+@goto peidi bridge+1,0,6 now
+@goto peidi bridge+.75,0,1.9 run face=me
 @call ch3_rumour
 @call ch3_empty_talk
+@cam wangwei~me near
+@act wangwei point 1.4 at=bridge &
 王维: 我送贾君一程。
 ? 好。走慢点。
   @heart jing 1
   王维|smile: 贾君头一天，可不是这么走的。
 ? 不用送了。
   王维: 客人是要送的。
+@pose me idle
+@goto wangwei bridge+.1,0,-2.5 face=bridge+0,0,-5 &
+@goto me bridge+0,0,-4.7 face=bridge
+@cam wangwei~me mid
 : 他真的送了一程，送到柳树底下。
 @if memo.c3_jiu
   @call ch3_qin
 @end
+@cam wangwei~me mid
+@act wangwei bow 2.6 at=me &
+@wait 700
+@act me bow 1.6 at=wangwei &
 : 他作了个揖。揖得很深，很标准。
 > 他也这样送过别人。那一回，他多倒了一杯酒。
 @cine x_weicheng
@@ -1314,9 +1430,11 @@
 
 ## ch3_rumour
 @cam peidi near
+@act peidi cheer 1.6 &
 裴迪: “你是下一句”。他昨天说我是下一句！
 裴迪|smile: 你说这算不算夸我？算吧？我想了一夜，算。
 @if flag.c3_side=='hush'
+  @act peidi pointup 1.6 &
   裴迪: 你竖那根手指头，我昨晚试了。数到七！
 @elif flag.c3_side=='left'
   裴迪: 我还是觉得在左边。你也投了左边的！
@@ -1388,11 +1506,19 @@
   我: 那首诗里，令堂找着一个字，说是写她的。
   我: “亲”。
   @if flag.ww_friend=='friend'
-    @act wangwei give 1.6 &
+    @prop hu3 at wangwei/R model=teapot
+    @act wangwei give 3 hold=.5 &
+    @cam wangwei hands
     @sfx pour
     : 壶嘴没有停。水满了，溢出来一点。他没有去擦。
+    @rest wangwei
+    @prop hu3 off
+    @cam wangwei near
   @else
+    @act wangwei reach 2.4 hold=.5 &
     : 他正折一枝柳，折到一半，手停了。柳枝弹了回去。
+    @rest wangwei
+    @cam wangwei near
   @end
   @wait 900
   王维: 她……几时找着的？
@@ -1433,6 +1559,8 @@
   @end
 ? 不坐了，替他把落叶拂掉
   @heart qing 1
+  @goto me seat_r d=.8
+  @hand me stone h=.45 2200 &
   : 左边扫干净了。右边的叶子，我留了一片。
 @cam stone wide
 @wait 1500

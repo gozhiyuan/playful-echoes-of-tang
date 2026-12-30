@@ -99,7 +99,7 @@ const P = {
   quilt_on: (T, N) => wrapped(T, N, (x, y) => y > .08 ? '#d8c9a8' : '#7a4a3c'), jiuqi: (T, N) => wrapped(T, N, (x, y, z) => y < -.74 ? '#c9b07a' : Math.abs(x) < .1 && z < 0 && y < -.2 && y > -.45 ? '#e2d3ac' : '#9c4a36'),   // 旧酒旗也这么裹
   quilt: (T, N) => { const g = new T.SphereGeometry(1, 16, 8, 0, 7, 0, 1.6).scale(.34, .4, .32), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const a = Math.atan2(p.getX(i), p.getZ(i)), k = 1 + Math.sin(a * 7) * .06 * (1 - p.getY(i) / .4); p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k); } g.computeVertexNormals(); return mesh(T, N, [[g, '#9a5a46']]); },
   // 扫帚 / 砚 / 墨 / 笛 / 马克杯 / 镊子 / 赦书
-  broom: (T, N) => mesh(T, N, [[new T.CylinderGeometry(.013, .015, 1.25, 7).translate(0, .1, 0), '#9a7a4e'], [new T.ConeGeometry(.12, .42, 9).translate(0, -.66, 0), '#c2a35e'], [new T.TorusGeometry(.045, .01, 5, 10).rotateX(Math.PI / 2).translate(0, -.5, 0), '#7c5a40']]),
+  broom: (T, N) => mesh(T, N, [[new T.CylinderGeometry(.0112, .013, 1.3, 7).translate(0, .99, 0), '#9a7a4e'], [new T.ConeGeometry(.13, .44, 9).scale(1, 1, .5).translate(0, .22, 0), '#c2a35e'], [new T.TorusGeometry(.04, .01, 5, 10).rotateX(Math.PI / 2).translate(0, .4, 0), '#7c5a40']]),
   inkstone: (T, N) => mesh(T, N, [[new T.BoxGeometry(.13, .028, .19), '#3d3f45'], [new T.CylinderGeometry(.045, .045, .004, 16).scale(1, 1, 1.4).translate(0, .015, .012), '#17171a']]),
   inkstick: (T, N) => mesh(T, N, [[new T.BoxGeometry(.028, .014, .085), '#1e1d20'], [new T.BoxGeometry(.029, .015, .012).translate(0, 0, -.02), '#c9a24a']]),
   flute: (T, N) => mesh(T, N, [[new T.CylinderGeometry(.012, .013, .44, 8).rotateX(Math.PI / 2), '#a98f4e'], ...[0, 1, 2, 3, 4].map((i) => [new T.IcosahedronGeometry(.0045, 0).translate(0, .012, .02 + i * .032), '#2b2622']), ...[-.2, .2, -.06].map((z) => [new T.TorusGeometry(.013, .003, 4, 10).translate(0, 0, z), '#7a2f24'])]),
@@ -163,6 +163,7 @@ const P = {
   phone_off: (T, N) => mesh(T, N, [[new T.BoxGeometry(.082, .012, .165), '#22252b'], [new T.BoxGeometry(.072, .002, .15).translate(0, .006, 0), '#0c0d10']]),
   bookbox: (T, N) => mesh(T, N, [[bx(T, .36, .44, .22).translate(0, -.14, -.12), '#7a583c'], [bx(T, .4, .03, .26).translate(0, .1, -.12), '#8c6747'], [bx(T, .4, .03, .26).translate(0, -.37, -.12), '#5d4230'], ...[-.12, .12].map((x) => [bx(T, .035, .5, .235).translate(x, -.13, -.12), '#3f4d63']), [bx(T, .1, .14, .01).translate(0, -.12, -.235), '#efe4c8']]),
   // 树苗：一根筷子，两片叶子；根上裹着湿草
+  zhuyu: (T, N) => mesh(T, N, [[cy(T, .004, .007, .3, 6).translate(0, .08, 0), '#6b4a34'], ...[[.03, .2, 0], [-.03, .22, .01], [0, .245, -.02], [.02, .16, .025], [-.025, .17, -.02], [.012, .225, .025]].map(([x, y, z]) => [ball(T, .017).translate(x, y, z), '#b5342a']), ...[[1, .12, .4], [-1, .15, -.6], [1, .19, 2]].map(([s, y, r]) => [new T.SphereGeometry(1, 8, 5).scale(.016, .004, .045).translate(0, 0, .045).rotateX(-.3).rotateY(s * 1.4 + r).translate(0, y, 0), '#5f7a3c'])]),   // 一枝茱萸，红果子
   sapling: (T, N) => mesh(T, N, [[cy(T, .005, .008, .46, 6).translate(0, .16, 0), '#7a6247'], [ball(T, .045, 1, .9, 1).translate(0, -.07, 0), '#8f7f55'], ...[[1, .36, .5], [-1, .3, -.7]].map(([s, y, r]) => [new T.SphereGeometry(1, 8, 5).scale(.028, .005, .055).translate(0, 0, .055).rotateX(-.4).rotateY(s * 1.4 + r).translate(0, y, 0), '#7fa04c'])]),
   // 没写字的纸灯（剧本里直接叫 lamp）
   lamp: (T, N) => wordLamp(T, N, ''),
@@ -172,16 +173,35 @@ const P = {
   hook: (T, N) => mesh(T, N, [[new T.TorusGeometry(.032, .006, 6, 16, 4.2).rotateZ(-.6), '#3d3b3c'], [cy(T, .006, .006, .07, 6).translate(.03, .05, 0), '#3d3b3c'], [new T.TorusGeometry(.011, .006, 5, 10).rotateX(Math.PI / 2).translate(.03, .05, 0), '#b23a2c'], [cy(T, .003, .003, .08, 5).rotateZ(.3).translate(.05, .02, .004), '#b23a2c']]),
   // 白瓷碟里半碗黑米饭
   ricebowl: (T, N) => mesh(T, N, [[cy(T, .085, .05, .024, 20, true), '#eceee6'], [cy(T, .052, .054, .008, 18).translate(0, -.012, 0), '#dfe2d8'], [ball(T, .05, 1, .55, 1).translate(0, .004, 0), '#3a2f33'], ...Array.from({ length: 9 }, (_, i) => [ball(T, .006, 1, .7, 1.7).translate(Math.cos(i * 2.4) * .03, .026, Math.sin(i * 2.4) * .03), '#5a474c'])]),
+  // 盖在腿上的被子：坐着的人盘着腿，被面从腰下铺过膝头，前沿搭出榻边。摆在人脚下那一点，朝向同人
+  quilt_lap: (T, N) => { const g = new T.PlaneGeometry(1, 1, 26, 22), p = g.attributes.position, c = new Float32Array(p.count * 3), C = ['#7d4a3e', '#c9b48c', '#8f5a48'].map((h) => new T.Color(h)); for (let i = 0; i < p.count; i++) { const u = p.getX(i) * 2, v = .5 - p.getY(i), a = Math.abs(u), z0 = .1 - .26 * a ** 1.6, s = z0 + v * .86, z = Math.min(s, .47 + .02 * Math.sin(u * 7)), dn = Math.max(0, s - .47), k = Math.max(0, 1 - a ** 2.6), up = (.27 - .1 * Math.max(0, z)) * k + .016, fold = .014 * Math.sin(u * 11 + z * 5) * (.4 + v) + .008 * Math.sin(z * 23 + u * 4); p.setXYZ(i, u * (.6 - dn * .1), dn ? Math.max(.02, up * .72 + fold) - dn * 1.05 : up + fold, z + dn * .16); const q = C[v < .13 ? 1 : Math.floor((u + 1) * 7) % 2 ? 0 : 2]; c.set([q.r, q.g, q.b], i * 3); } g.setAttribute('color', new T.BufferAttribute(c, 3)); g.computeVertexNormals(); const o = new T.Group(), m = new T.Mesh(g, N.solidMat({ side: T.DoubleSide })); m.castShadow = true; o.add(m); return o; },
+  // 背后垫的三个枕头：摞成一堆，往后斜着
+  pillows: (T, N) => mesh(T, N, [[0, .09, 0, .05, '#cbbf9f'], [.03, .23, -.03, -.09, '#b9a98a'], [-.02, .37, -.07, .07, '#d6cbb0']].map(([x, y, z, r, c]) => [new T.SphereGeometry(1, 16, 10).scale(.27, .085, .15).rotateZ(r).rotateX(-.16).translate(x, y, z), c])),
+  // 抱在怀里的书箱（同一只，换个拿法）：挂在 人/B，箱子在身前，手托着底
+  bookbox_f: (T, N) => { const g = new T.Group(), m = P.bookbox(T, N); m.position.set(0, -.12, .42); g.add(m); return g; },
   // 一枝柳：细枝垂下来，两边小叶子
   liuzhi: (T, N) => { const q = [], c = new T.QuadraticBezierCurve3(new T.Vector3(0, -.05, 0), new T.Vector3(0, .34, .06), new T.Vector3(0, .02, .42)); q.push([new T.TubeGeometry(c, 14, .004, 5), '#7a6a3e']); for (let i = 1; i < 13; i++) for (const s of [-1, 1]) { const p = c.getPoint(i / 13); q.push([new T.SphereGeometry(1, 6, 4).scale(.007, .002, .036).translate(0, 0, .034).rotateX(.7).rotateY(s * .7).translate(p.x, p.y, p.z), i % 2 ? '#93b552' : '#a9c765']); } return mesh(T, N, q); },
   // 一把韭菜，草绳扎着
   chives: (T, N) => mesh(T, N, [...Array.from({ length: 16 }, (_, i) => { const a = i * 2.4, r = .004 + (i % 4) * .004; return [new T.BoxGeometry(.006, .24 + (i % 5) * .02, .002).translate(0, .13, 0).rotateZ(Math.cos(a) * .16).rotateX(Math.sin(a) * .16).translate(Math.cos(a) * r, 0, Math.sin(a) * r), i % 3 ? '#4f8a3c' : '#6aa24b']; }), [cy(T, .018, .02, .05, 8).translate(0, -.005, 0), '#eef0dc'], [new T.TorusGeometry(.02, .004, 5, 10).rotateX(Math.PI / 2).translate(0, .05, 0), '#c2a35c']]),
   // 石匠的凿子：铁杆、砸开花的顶
   chisel: (T, N) => mesh(T, N, [[cy(T, .011, .011, .2, 7), '#6d7276'], [new T.BoxGeometry(.03, .05, .007).translate(0, -.12, 0), '#9aa2a4'], [cy(T, .018, .013, .018, 8).translate(0, .105, 0), '#565b5e']]),
-  // 一段绳：绕两圈，垂一截
-  rope: (T, N) => mesh(T, N, [[new T.TorusGeometry(.07, .011, 6, 16).rotateX(1.3), '#4d4034'], [new T.TorusGeometry(.062, .011, 6, 16).rotateX(1.8).rotateY(.4), '#5a4b3c'], [cy(T, .011, .011, .5, 6).translate(.06, -.26, .02), '#4d4034']]),
+  // 樵夫的斧子：木柄，铁头，刃口磨亮了
+  futou: (T, N) => mesh(T, N, [[cy(T, .014, .017, .56, 8), '#8a6a4c'], [new T.BoxGeometry(.034, .062, .075).translate(0, .235, .012), '#565b5e'], [new T.CylinderGeometry(.052, .036, .062, 4, 1).rotateY(Math.PI / 4).scale(.36, 1, 1).translate(0, .235, .068), '#6d7276'], [new T.BoxGeometry(.006, .086, .016).translate(0, .235, .103), '#c3cacb']]),
+  // 指头上的一点雪
+  snowbit: (T, N) => mesh(T, N, [[ball(T, .014, 1.2, .7, 1), '#f7fafd'], [ball(T, .009).translate(.011, .004, .006), '#ffffff']]),
+  // 石生背回来的炉子：半人高的泥炉，藤筐背带还在上头；炉膛边糊着一张信
+  stove_b: (T, N) => { const g = new T.Group(), l = P.granny_letter(T, N); g.add(mesh(T, N, [[cy(T, .2, .25, .52, 16).translate(0, .28, 0), '#b98a62'], [new T.TorusGeometry(.165, .045, 8, 20).rotateX(Math.PI / 2).translate(0, .55, 0), '#a87850'], [cy(T, .15, .15, .02, 16).translate(0, .53, 0), '#3a2f2a'], [bx(T, .13, .1, .06).translate(.02, .12, .225), '#3a2f2a'], ...[.2, .42].map((y) => [new T.TorusGeometry(.232 - y * .06, .012, 5, 20).rotateX(Math.PI / 2).translate(0, y, 0), '#7d5a40'])])); l.rotation.set(Math.PI / 2 - .08, 0, 0); l.scale.setScalar(.8); l.position.set(.0, .34, .238); g.add(l); return g; },
+  // 掀了盖的茶壶，和它的盖
+  teapot_open: (T, N) => mesh(T, N, [[ball(T, .1, 1, .8, 1), '#6d5a4a'], [cy(T, .014, .022, .12, 8).rotateZ(-.9).translate(.115, .035, 0), '#6d5a4a'], [new T.TorusGeometry(.045, .01, 6, 14, 3.6).rotateZ(1.35).translate(-.1, .01, 0), '#4f4037'], [cy(T, .046, .046, .006, 14).translate(0, .073, 0), '#2f2620']]),
+  hugai: (T, N) => mesh(T, N, [[ball(T, .052, 1, .34, 1), '#7a6654'], [ball(T, .015).translate(0, .024, 0), '#4f4037']]),
+  // 芦花鸡：灰底白斑，红冠子
+  hen: (T, N) => mesh(T, N, [[ball(T, .12, .82, .8, 1.2).translate(0, .2, 0), '#8d8a86'], [cy(T, .035, .062, .15, 8).rotateX(.35).translate(0, .3, .12), '#a3a09a'], [ball(T, .042).translate(0, .385, .15), '#b0aca4'], [new T.ConeGeometry(.014, .04, 6).rotateX(1.57).translate(0, .38, .2), '#d9a24a'], ...[-.02, .005, .028].map((z, i) => [ball(T, .015, .5, 1.2, 1).translate(0, .428 - i * .004, .14 + z), '#c0392b']), [ball(T, .012, .6, 1.2, .8).translate(0, .35, .185), '#c0392b'], ...[-1, 0, 1].map((q) => [new T.BoxGeometry(.014, .15, .07).rotateX(-.7).rotateY(q * .3).translate(q * .03, .3, -.15), q ? '#5d5a58' : '#74716d']), ...[-1, 1].flatMap((q) => [[ball(T, .08, .28, .62, 1.1).translate(q * .085, .21, -.01), '#75726e'], [cy(T, .007, .008, .11, 5).translate(q * .045, .06, .01), '#d9a24a'], [new T.BoxGeometry(.05, .008, .07).translate(q * .045, .006, .025), '#d9a24a'], [ball(T, .006).translate(q * .036, .395, .17), '#231f1e']]), ...Array.from({ length: 22 }, (_, i) => [ball(T, .012, 1.3, .7, .5).translate(Math.cos(i * 2.4) * .095, .2 + ((i * 7) % 11 - 4) * .013, ((i * 5) % 13 - 6) * .018), '#d9d6cf'])]),
+  // 揉到一半的面团
+  dough: (T, N) => mesh(T, N, [[ball(T, .06, 1.15, .7, 1), '#efe2c2'], [ball(T, .03, 1.2, .7, 1).translate(.04, .02, .02), '#f4ead0']]),
   // 底朝天的空酒壶：提着壶底往下倒
   wjug_dao: (T, N) => { const g = new T.Group(), m = P.wjug(T, N); m.rotation.x = Math.PI; g.add(m); return g; },
+  // 一段绳：绕两圈，垂一截
+  rope: (T, N) => mesh(T, N, [[new T.TorusGeometry(.07, .011, 6, 16).rotateX(1.3), '#4d4034'], [new T.TorusGeometry(.062, .011, 6, 16).rotateX(1.8).rotateY(.4), '#5a4b3c'], [cy(T, .011, .011, .5, 6).translate(.06, -.26, .02), '#4d4034']]),
   note_up: (T, N) => mesh(T, N, [[bx(T, .1, .085, .003), '#f2dc8a'], ...[-.018, .002, .022].map((y, i) => [bx(T, i ? .07 : .045, .005, .001).translate(i ? 0 : -.012, y, .002), '#3b3a40'])]),
 };
 P.cake ||= P.bread; // 剧本里两种叫法

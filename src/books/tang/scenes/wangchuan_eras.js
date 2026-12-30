@@ -50,6 +50,8 @@ export function wangchuanEras(w, { height, st, path, path2, path3, wy }) {
   { const [x, z] = onStone(3.35, 6.6), g = F.tallTree(5, { h: 15, color: '#7f9f6c', bark: '#74624f', r0: .42, crown: .5 }); w.add(N.mesh(g, N.foliageMat(), { pos: [x, height(x, z) - .1, z] })); w.circle(x, z, .5, 5); }
   // 竹石：扁，够坐两个人
   { const g = N.rock(33, { sy: .36, top: '#aab890', mid: '#a7a694', base: '#837d6c', detail: 4 }); g.scale(1.75, 1.2, 1.25); g.rotateY(28 * D2); w.add(N.mesh(g.translate(QX, height(QX, QZ) + .02, QZ), N.rockMat())); w.deck({ x: QX, z: QZ, w: 2.3, d: 1.5, deg: 28, y: height(QX, QZ) + .34 }); }
+  // 桥头送人的那棵柳
+  { const x = 1.6, z = 18.4, g = N.tree('willow', 11, { h: 5.6 }); w.add(N.mesh(g, N.foliageMat(), { pos: [x, height(x, z) - .1, z] })); w.circle(x, z, .35); }
   // 桥和汀步两边挡一挡：只从两头上下。不挡的话，走进水里贴着桥边，会以为自己已经在桥上
   { const an = Math.atan2(6.5, 8.7), sn = Math.sin(an), cs = Math.cos(an); for (const e of [-1.12, 1.12]) w.box(cs * e, 12.3 - sn * e, .1, 12.6, an / D2, .3); let cx = 13; const z = -11.2; for (let x = 8; x < 19; x += .1) if (st.dist(x, z) < st.dist(cx, z)) cx = x; for (const e of [-.98, .98]) w.box(cx, z + e, 7.6, .1, 0, .3); }
   // 桥下的小船，没有桨
@@ -59,7 +61,7 @@ export function wangchuanEras(w, { height, st, path, path2, path3, wy }) {
   const cup = (x, y, z, o = {}) => at(mk([N.cyl(.055, .036, .075, { color: o.color || '#e6ebdf', pos: [0, .037, 0], rot: [o.down ? Math.PI : 0, 0, 0] }, 12), ...(o.down ? [] : [N.cyl(.047, .047, .004, { color: '#9fc0b4', pos: [0, .066, 0] }, 12)])]), x, z, y);
   // 竹里馆的壳：同一座屋，年纪不同
   const fy = height(HX, HZ) + .28; w.ceils.push({ x: HX, z: HZ, hw: 3.8, hd: 3.2, deg: HD, y: fy + 2.0 });
-  { const k = new A.Kit(w); k.put(A.pc({ s: [N.box(7, .5, 5.6, { color: '#b4ab95', pos: [0, .03, 0], jitter: .2 }), N.box(6.6, .06, 5.2, { color: '#bd9668', pos: [0, .28, 0], jitter: .25 }), N.box(2.2, .16, .6, { color: '#c4bda9', pos: [0, .08, 3.05] })], deck: [{ x: 0, z: 0, w: 7, d: 5.6, y: .3 }, { x: 0, z: 3.05, w: 2.4, d: .7, y: .16 }] }), HX, HZ, HD); k.put(A.fence({ l: 4, seed: 5 }), 27.4, 13.4, 24); k.put(A.stonelantern(), 27.7, 11.2); k.flush(); }
+  { const k = new A.Kit(w); k.put(A.pc({ s: [N.box(7, .5, 5.6, { color: '#b4ab95', pos: [0, .03, 0], jitter: .2 }), N.box(6.6, .06, 5.2, { color: '#bd9668', pos: [0, .28, 0], jitter: .25 }), N.box(2.2, .16, .6, { color: '#c4bda9', pos: [0, .08, 3.05] })], deck: [{ x: 0, z: 0, w: 7, d: 5.6, y: .3 }, { x: 0, z: 3.05, w: 2.4, d: .7, y: .16 }] }), HX, HZ, HD); k.put(A.fence({ l: 4, seed: 5 }), 27.4, 13.4, 24); k.put(A.stonelantern(), 25.7, 13.1); k.flush(); }
   const inHut = (k) => (q, lx, lz, d = 0, dy = 0, o = {}) => { const [x, z] = hut(lx, lz); k.put(q, x, z, HD + d, { y: fy + dy, ...o }); };
   const furnish = (put) => { put(A.bed({ w: 1.15, l: 2, quilt: '#a9b7a0' }), -2, -.9); put(A.table({ w: 1.3, d: .55 }), 1.1, -.5); put(A.scrolls(4, 2), 1.4, -.5, 90, .36); put(A.brazier({ s: .55 }), .1, .9, 0, 0); put([N.cyl(.13, .1, .16, { color: '#8c8f86', pos: [0, .08, 0] }, 10), N.cyl(.02, .03, .26, { color: '#b9b7a8', pos: [.05, .2, 0], rot: [0, 0, -.4] }, 6)], 2.35, .95, 0, .42); put([N.box(.5, .42, 1.3, { color: '#8a6446', pos: [0, .21, 0] })], 2.35, .7); };
   // 几竿新竹：直的，叶子在上头
@@ -191,6 +193,7 @@ function shots(w, { s, h, sh, near, onStone, hut, fy, top }) {
   sh('start wide', [5.6, 65.5, 4.6], [-.6, 34, 3.4], 50);
   sh('zhuli wide', [22.6, 12.8, 3.1], [33.6, 4, 1.5], 50); sh('path wide', [11.4, 18.6, 2.6], [20.5, 13.2, 1.9], 48);
   s['hut near'] = [H3(-1.15, 2.95, 1.5), H3(.55, -1, .82), 60]; s['window near'] = [H3(6.2, 2.7, 1.1), H3(3.7, .1, .35), 40]; s['window wide'] = [H3(8.6, 6.8, 2.2), H3(2.4, 0, 2.6), 52];
+  s['ww hands'] = [h(31.05, 8.05, .98), h(29.55, 7.15, .3), 36];
   s['cup hands'] = [h(31.3, 7.1, 1.05), h(30.05, 8.35, .35), 34];
   sh('stream mid', [9.6, 15.2, 1.7], [2.6, 10.8, .1], 46);
   sh('peidi wide', [-4.6, -23.6, 3], [-12.6, -30.6, 1.2], 48); sh('fence wide', [-3.2, -16.2, 3.3], [-14.6, -22.6, 1], 48); sh('fence mid', [-6.4, -17.4, 1.9], [-13.2, -21.8, .8], 44); sh('fence near', [-8.2, -18.9, 1.45], [-12.6, -21.6, .75], 42); sh('tracks near', [-7.6, -23.7, 1.25], [-9.1, -25.3, 0], 40);

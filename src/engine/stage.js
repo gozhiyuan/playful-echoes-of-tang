@@ -42,14 +42,19 @@ export class Stage {
   num(a, k, d) { const x = a.find((t) => t.startsWith(k + '=')); return x ? +x.slice(k.length + 1) : d; }
   // @act 人 动作 [秒] [hold|hold=.4 停在动作的 40% 处不动] [at=位置] [&]
   async act(a, amp) {
-    const g = this.g, act = g.actor(a[0]); if (!act) return; if (g.fast) return; const sec = +(a.find((x) => /^[\d.]+$/.test(x)) || 0) || undefined, hk = +(a.find((x) => x.startsWith('hold=')) || '').slice(5) || 0, hold = !!hk || a.includes('hold'), to = a.find((x) => x.startsWith('at=')); if (to) { const q = this.at(to.slice(3)); if (q?.x !== undefined) act.faceTo(q.x, q.z); } if (!amp) this.quiet(); act.path = null; act._talk = 0; act._hold = hold; act.scripted = true; if (a[1] === 'write' && !LOWP.test(act.basePose)) a[1] = this.penOn(act, to?.slice(3)); if (a[1] === 'write_wall') this.wallHand(act); const p = act.once(a[1], { sec: hk ? 60 : sec, hold }).then(() => { if (!hold) act._hold = false; }); if (hk) { /* 停在动作的某一刻 */ const c = act.act; if (c) await new Promise((res) => { let n = 0; const f = (dt) => { n += dt; if (act.act !== c || c.time >= hk * c.getClip().duration || n > 6) { g.ticks.delete(f); if (act.act === c) c.paused = true; res(); } }; if (amp) res(); g.ticks.add(f); }); return; } if (!amp) await p;
+    const g = this.g, act = g.actor(a[0]); if (!act) return; if (g.fast) return; const sec = +(a.find((x) => /^[\d.]+$/.test(x)) || 0) || undefined, hk = +(a.find((x) => x.startsWith('hold=')) || '').slice(5) || 0, hold = !!hk || a.includes('hold'), to = a.find((x) => x.startsWith('at=')); if (to) { const q = this.at(to.slice(3)); if (q?.x !== undefined) act.faceTo(q.x, q.z); } if (!amp) this.quiet(); act.path = null; act._talk = 0; act._hold = hold; act.scripted = true; if (a[1] === 'write' && !LOWP.test(act.basePose)) a[1] = this.penOn(act, to?.slice(3)); if (a[1] === 'write_wall') this.wallHand(act); if (a[1] === 'sweep') this.sweepHands(act); const p = act.once(a[1], { sec: hk ? 60 : sec, hold }).then(() => { if (!hold) act._hold = false; }); if (hk) { /* 停在动作的某一刻 */ const c = act.act; if (c) await new Promise((res) => { let n = 0; const f = (dt) => { n += dt; if (act.act !== c || c.time >= hk * c.getClip().duration || n > 6) { g.ticks.delete(f); if (act.act === c) c.paused = true; res(); } }; if (amp) res(); g.ticks.add(f); }); return; } if (!amp) await p;
   }
-  /** 站着的人写字：对着一面墙（at=墙）就举手往墙上写；左手有本子就捧着写；都没有才跪下去写 */
+  /** 站着的人写字：对着一面墙（at=墙）就举手往墙上写；左手里有本子就捧着写；都没有才跪下去写 */
   penOn(act, at) { if (at && !this.g.actor(at)) return 'write_wall'; return [...this.props.values()].some((p) => p.q?.actor === act && p.q.hand === 'L') ? 'write_stand' : 'write'; }
   /** 往墙上写：手举到眼前，一竖行一竖行往下走，写满一行往左挪 */
   wallHand(act) {
     const t0 = performance.now(), side = { R: (T) => { const t = (performance.now() - t0) / 1000, row = 1.7, k = (t % row) / row, col = Math.floor(t / row) % 3, lift = k > .86 ? .1 : 0, f = .52 - lift, o = .2 - col * .09 + Math.sin(t * 9) * .018, y = (act.eye || 1.5) + .06 - Math.min(1, k / .86) * .34 + Math.sin(t * 13) * .012, s = Math.sin(act.yaw), c = Math.cos(act.yaw); T.set(act.pos.x + s * f - c * o, act.pos.y + y, act.pos.z + c * f + s * o); return true; } };
     act._arm = { side, k: act._arm?.k || 0, lean: 0, on: true, alive: () => act.pose === 'write_wall' && act.g.parent };
+  }
+  /** 扫地：两只手一上一下握着扫帚，左一下右一下（扫帚自己用 @prop … at 人/R model=broom 给） */
+  sweepHands(act) {
+    const t0 = performance.now(), k = (act.eye || 1.5) / 1.5, at = (T, o, f, y) => { const s = Math.sin(act.yaw), c = Math.cos(act.yaw); T.set(act.pos.x + (s * f - c * o) * k, act.pos.y + y * k, act.pos.z + (c * f + s * o) * k); return true; }, w = () => Math.sin((performance.now() - t0) / 1000 * 3.1);
+    act._arm = { side: { R: (T) => at(T, .1 + w() * .2, .34, .84), L: (T) => at(T, .02 + w() * .07, .27, 1.1) }, k: act._arm?.k || 0, lean: 0, on: true, alive: () => act.pose === 'sweep' && act.g.parent };
   }
   // @bark 人 话   浮一句，不停下来等：放在一段的末尾，人已经能走了，话还在耳朵边上
   bark(a) { if (!this.g.fast) { const t = a.slice(1).join(' '); this.g.bark(a[0], t, linger(t)); } }
