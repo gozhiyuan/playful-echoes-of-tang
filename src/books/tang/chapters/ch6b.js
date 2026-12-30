@@ -11,6 +11,7 @@ export default {
     { id: 'dufu', name: '杜甫', model: 'dufu_old', at: 't_du', pose: 'sit', era: 759, if: H, talk: 'w8_du', wander: 0 },
     { id: 'dufu', name: '杜甫', model: 'dufu_old', at: 'door_du', pose: 'idle', era: 759, if: 'flag.w8_in', talk: 'w8_du', wander: 0 },
     { id: 'dufu', name: '杜甫', model: 'dufu_old', at: 'tree', pose: 'idle', era: 759, talk: 'w8_du', wander: 0 },
+    { id: 'shouma', name: '瘦马', model: 'x_horse_xt', at: 'road', pose: 'idle', era: 759, if: '!flag.w8_in', talk: 'w8_du', wander: 0 },   // 他牵来的那匹
     { id: 'weiba', name: '卫八', model: 'weiba', at: 'door_in', pose: 'hold', era: 759, if: `${M} && ${S}`, talk: 'w8_wei', wander: 0 },
     { id: 'weiba', name: '卫八', model: 'weiba', at: 't_wei', pose: 'sit', era: 759, if: `flag.w8_in && ${S}`, talk: 'w8_wei', wander: 0 },
     { id: 'dalang', name: '大郎', model: 'w8_dalang', at: 'post_b', pose: 'idle', era: 759, if: `${N} && ${S}`, talk: 'w8_dalang', wander: 0 },
@@ -48,8 +49,8 @@ export default {
     { id: 's_39', title: '二十年前', if: `flag.w8_39 && !${M}`, done: 'flag.leave_jiu', text: '那一层，两个年轻人在争一块地种什么。', at: 'bed' },
   ],
   needs: {
-    points: ['start', 'tree', 'door', 'door_me', 'door_du', 'door_in', 'wall', 'eaves', 'eaves_me', 'bed', 'bed_me', 'bed_kid', 'bed_du', 'post', 'post_me', 't_wei', 't_du', 't_me', 'mat', 'cot', 'inn_me', 'paper', 'maple', 'dream_me'],
-    panels: ['inn', 'dream'], cg: ['w8_lamp', 'w8_table', 'w8_door', 'w8_dream'], items: ['letter', 'lantern', 'bowl', 'cup', 'cape', 'knife', 'chives', 'shoes', 'sheet', 'quilt'],
+    points: ['start', 'tree', 'door', 'door_me', 'door_du', 'door_in', 'wall', 'eaves', 'eaves_me', 'bed', 'bed_me', 'bed_kid', 'bed_du', 'post', 'post_me', 't_wei', 't_du', 't_me', 'mat', 'cot', 'inn_me', 'paper', 'maple', 'dream_me', 'dream_du', 'road'],
+    panels: ['inn', 'dream'], cg: ['w8_lamp', 'w8_table', 'w8_door', 'w8_dream'], items: ['letter', 'lantern', 'bowl', 'cup', 'cape', 'knife', 'chives', 'shoes', 'sheet', 'quilt', 'stick'],
   },
   lines: { jiu: [
     { when: 'first', t: '留一寸。剪到根，它就不长了。' }, { when: 'good', t: '这一把齐。' }, { when: 'high', t: '剪高了。阿娘要说你手松。' },

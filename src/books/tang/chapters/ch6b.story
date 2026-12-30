@@ -12,15 +12,26 @@
 : 春天，雨。天刚黑透。
 > 从白帝城出来，我以为该到当涂了。画没有翻到那一页。
 > 乾元二年。还是这一年，隔着一千多里。
+@goto shouma tree+1.5,0,.5 now face=tree+2.2,0,3
+@hand dufu dufu+.24,1.1,.2 L stay &
 @cam tree mid
 : 路边一棵槐树底下站着个人，衣裳湿透了，牵着一匹比他还瘦的马。
+@goto me dufu d=1.4
+@wait 500
+@look dufu me
 @cam dufu near
 杜甫: 贾兄。
+@cam dufu~me mid
 杜甫: 我一犯难，你就从哪儿冒出来。
 ? 你又瘦了。
+  @look dufu shouma
   杜甫: 马也瘦了。我们俩商量好的。
 ? 怎么不去敲门？
+  @look dufu door
+  @wait 600
   杜甫: 正在想。
+@look dufu none
+@hand dufu none
 @cam free
 @novel 他站在一棵槐树底下淋雨，前头十几步就有一扇门。我问他怎么不敲。他说正在想。我后来才晓得，那扇门他想了二十年，到了跟前，还要再想一想。
 
@@ -38,16 +49,21 @@
 @end
 
 ## w8_du_tree
+@goto shouma tree+1.5,0,.5 now face=tree+2.2,0,3
+@goto me dufu d=1.4
 @cam dufu~me near
 杜甫: 我从洛阳回华州。天黑了，前头没有店。
 杜甫: 这一家，二十年前[[姓卫，排行第八|w8_weiba]]。如今姓什么，我不晓得。
 杜甫: 这一趟出来，我敲过六扇门。开了三扇。
 > 他说的不是门。
 @set w8_asked
+@look dufu door
+@cam dufu~me mid
 @act dufu wipe 2.2 &
 : 他抬手抹了一把脸上的雨，还是没有动。
 > 那扇门旧得发黑。不知道二十年前是什么样子。
 : （按住“揭”，看看二十年前）
+@look dufu none
 @peel on
 @cam free
 
@@ -762,6 +778,9 @@
 -> w8_bye
 
 ## w8_bye
+@look dufu weiba
+@look weiba dufu
+@cam dufu~weiba mid
 : 两个人站在门口。谁也不说“下回”。
 > 史书上没有下回。
 ? 替他们说：下回见。
@@ -779,13 +798,19 @@
   卫八|laugh: 你别说！你上回一说，就是二十年！
   @act dufu laugh 1.8 &
   : 杜甫也笑了。笑着笑着，两个人都去看那座山。
+@look dufu none
 @cg w8_door pull 6000
 @cam door wide
+@goto dufu door_du+0,0,-3.2 speed=1.5
+@face dufu weiba
+@act weiba wave 1.8 &
+@wait 900
 @goto dufu tree speed=1.5
 @face dufu weiba
 : 杜甫走出去二十来步，回头。又走，又回头。
 @cam weiba mid
 : 第三回，卫八还在，灯也还提着。
+@look weiba none
 @cg none
 @bond dufu 3
 @road w8_bye
@@ -834,17 +859,26 @@
   : 我把手往袖子里缩了缩。
 ? 窗台上那三封信，怎么没写地方？
   @call w8_dixiong
-@hand dufu dufu+-.1,.3,.5 1400 &
+@prop ch at dufu/R model=stick
+@look dufu dufu+-.25,-.3,.7
+@hand dufu dufu+-.2,.05,.62 R 2600 &
 : 他往火里添了一根柴，添得很小心，像在添钱。
+@prop ch off
+@look dufu me
 杜甫: 贾兄，他来过了。
 我: 谁？
 杜甫: 太白。连着两夜，在梦里。
+@look dufu inn_door
 杜甫: 他进门不坐，老看外头。说，来一趟不容易，江上风大，怕翻船。
 杜甫: 他从前哪里会说“不容易”。
+@look dufu none
 @wait 900
 杜甫: 死了的，哭一场，也就过去了。活不见人的，天天要从头想一遍。
+@look dufu me
 杜甫: 今夜你别走。他要是再来，你替我看看，是人，是梦。
 ? 我不走。
+  @look dufu none
+  @pose player sit
   @act dufu nod 1
   @prop xz at cot+0,.01,.62 model=shoes
   @hand dufu xz LR stay
@@ -897,7 +931,12 @@
 ## w8_dreaming
 @fade black 1200
 @panel dream
+@pose player idle
 @warp player dream_me
+@goto me maple+2.2,0,2.2 now face=maple
+@look dufu none
+@goto dufu dream_du now face=maple
+@pose dufu sit
 @set w8_dream
 @show libai maple
 @fade clear 1400
@@ -905,8 +944,12 @@
 : 一片枫树林，青得发黑。再过去是关塞，一点灯也没有。
 : 月亮落得很低，照着一根屋梁。这儿没有屋子，只有那根梁。
 @cam libai near
+@look libai dufu
 李白: 子美，不能久坐。
+@cam dufu~libai mid
 杜甫: 你手上不是还有枷么？怎么出来的？
+@look libai me
+@cam libai mid
 : 李白没有答。他看见了我，也没有觉得奇怪。
 @cam libai near
 @cg w8_dream push 6500
@@ -914,6 +957,9 @@
 @image luoyue
 @cg none
 ? 看他的鞋。
+  @look me libai+0,.05,.1
+  @look libai libai+0,.05,.2
+  @cam libai~me mid
   : 湿的，沾着青苔。
   李白: 来得急，没挑路。
 ? 问他：江上怎么样？
@@ -924,18 +970,30 @@
   李白: 贾兄，我是他梦里的。
   李白: 他不知道的，我也不知道。你倒是知道。
   : 他看着我，等着。
+@look me none
+@look libai none
 @goto libai libai+0,0,.9 speed=1.2
-@hand libai libai/H 2200 &
+@cam libai near
+@hand libai libai+-.17,1.62,.05 R rub=.03 2200 &
 : 他走了两步，拿手挠了挠头发，全白了。
+@look dufu libai
+@cam dufu~libai mid
+@act dufu reach 1.8 &
 杜甫: 再坐一会儿。
 李白: 每回都是你留，我走。换一回吧。
+@face libai maple+0,0,-4
 : 他没有走成。是梦先走了。
 @fade black 1200
 @panel inn
 @warp player inn_me
+@pose player sit
+@look dufu none
+@warp dufu cot
+@pose dufu sit
 @fade clear 1200
 @cam dufu near
 : 杜甫坐在黑地里。月光从屋梁上斜下来，照着对面一块空地方。
+@look dufu paper+0,.2,0
 杜甫: 第三夜了。
 杜甫: 来得这样勤，我反倒怕。活着的人，哪有空天天来。
 @cam dufu~me near
@@ -947,6 +1005,7 @@
 @elif flag.parting=='kept'
   杜甫: 石门那天，你一直在看自己的手。你那时候就有话。
 @end
+@look dufu me
 杜甫: 你走的地方多。他……有没有消息？
 ? 有。他三月里就遇赦了。
   -> w8_li_told
@@ -959,6 +1018,7 @@
 @set c6b_li told
 @road w8_told
 : 他坐着，一动不动，像怕一动，这句话就洒了。
+@wait 900
 杜甫: 你见着他了？
 我: 见着了。白帝城，坐船往回走，一路在吐。
 @if flag.c6_t_dufu
@@ -975,6 +1035,7 @@
   : 他笑了，拿袖子挡着脸，肩膀一抖一抖的。
   杜甫: 那是他。梦里那个，太稳当了。
 @end
+@look dufu none
 杜甫: 你的话我信。……可是他没有写信来。
 ? 他当你还在长安。
   杜甫: 是。我搬了四回，他一回也不晓得。
@@ -1007,6 +1068,7 @@
 我: 冷。
 @look me none
 @hand me none
+@pose player idle
 @goto me dufu d=.9
 @cam dufu~me near
 @pass qt dufu me model=quilt
@@ -1026,6 +1088,8 @@
 
 ## w8_write
 @prop qt off
+@pose player idle
+@look dufu none
 @goto dufu paper d=.55
 @pose dufu write
 @cam paper near
