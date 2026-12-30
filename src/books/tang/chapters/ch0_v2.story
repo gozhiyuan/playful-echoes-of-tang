@@ -252,7 +252,7 @@
 : 那滴墨不见了。桌上蹲着一只猫，湿漉漉的，一步一个墨印。
 我: ……你别往画心上踩。
 @cam desk low hold
-@goto cat scroll speed=.5 &
+@goto cat inkdrop+-.6,0,0 speed=.5 &
 @plate c0_cat
 : 它看了我一眼，踩了过去。白纸陷下去，像踩进雪里。
 @hide cat 700

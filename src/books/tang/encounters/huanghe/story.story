@@ -631,8 +631,8 @@
 李白: 写得真好。
 @wait 1200
 @face libai me
-@goto jiang gap_w speed=2.2 &
 李白: 这话别传出去。
+@goto jiang gap_w speed=2.2 &
 @cam que near
 : 就剩头一句那两个字。那两个捡不回来，在长史肚子里。
 @prop hh_moz at jiang/R model=mozi
