@@ -10,6 +10,7 @@
 //   src       来路与授权，发行清点用（docs/ASSET_PIPELINE.md）
 export default {
   // 还没有自己模型的人：先借身形相近的
+  shitou: { stand: 'child' }, miaohai: { stand: 'child' },
   boqin: { stand: 'child' },
   boqin_bear: { stand: 'child' },
   pingyang: { stand: 'xiaoman_child' },
@@ -24,6 +25,7 @@ export default {
 
 // 借身子的人各穿各的：模型名 → [衣料色, 腰带色]。自己的模型一到，这里就不管用了（actors.js dyed）
 export const dye = {
+  shitou: ['#94785a', '#5b4a3a'], miaohai: ['#7f8c55', '#6a5236'],
   mason: ['#8d8f8c', '#5a4a3c'], laolu: ['#6f7a5a'], boqin: ['#c98f4a', '#7a4a36'], boqin_bear: ['#c98f4a', '#7a4a36'], pingyang: ['#c9776a', '#7f9a86'],
   weizichun: ['#4a5f86', '#2d2a30'], envoy: ['#8a3f3a', '#2d2a30'], shisheng: ['#7a7468', '#6a4636'], groom: ['#a5764a', '#54463a'], zongshi: ['#8a92a0'],
   cui: ['#b9ada0'], monk_boy: ['#b7955c', '#8a6a42'], cornseller: ['#5a86a8'], wineboy: ['#b5633f', '#4a5a6a'], kid_now: ['#d9625a', '#f0e6d0'], tourist_f: ['#d88a5a'], tourist_m: ['#6f8a5a', '#4a5568'],

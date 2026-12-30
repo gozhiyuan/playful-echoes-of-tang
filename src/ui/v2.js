@@ -5,6 +5,8 @@ import { h, btn, enter, leave, sleep, CN, seal } from './dom.js'; import { first
 export function install(UI) {
   const P = UI.prototype;
   P.firstMoves = function (dt, pl) { firstMoves(this, dt, pl); };
+  /** 这会儿用不用新脸面（大像、宣纸对话框）：V2 的地方都用；早先写的几篇外传场景还是旧的，标了 look:'v2' 也用 */
+  P.fresh = function () { const g = this.game; return !!g?.world?.v2 || g?.chapter?.look === 'v2'; };
   P.v2 = function (on) { this.el.classList.toggle('v2', !!on); if (!on) { this.peelEl?.classList.remove('in'); this.hourEl?.classList.remove('in'); this.eraEl?.classList.remove('in'); } };
   // ---------- 揭：按住撕开一角，按到底就过去；松手就落回 ----------
   P.peelBtn = function (on, names) {
@@ -27,6 +29,6 @@ export function install(UI) {
   // ---------- 他会记得 ----------
   P.memo = function (who, m) { const e = h('div.memo', { role: 'status' }, h('i'), h('span', { text: `${who}会记得` }), m.short && h('em', { text: m.short })); this.unlockEl.append(e); enter(e); setTimeout(() => leave(e, 900), 3600); return true; };
   // ---------- 大像：长卷章节用插画，没有就退回 V1 的 ----------
-  const url = P.portraitPath; P.portraitPath = function (id, expr) { return this.game?.world?.v2 ? `art/face/${id}_${expr || 'normal'}.webp` : url.call(this, id, expr); };
-  const pt = P.portrait; P.portrait = function (id, expr) { const s = !!this.game?.world?.v2; if (s !== this._ps) { this._ps = s; this.pf.clear(); } const r = pt.call(this, id, expr); if (!s || !id || !this.game.state?._x) return r; /* 外传的人还没有新像，先用旧的 */ const old = (x) => new Promise((ok) => { const im = new Image(); im.onload = () => ok(im.src); im.onerror = () => x === 'normal' ? ok(null) : old('normal').then(ok); setPic(im, url.call(this, id, x)); }); return r.then((u) => u || old(expr || 'normal')); };
+  const url = P.portraitPath; P.portraitPath = function (id, expr) { return this.fresh() ? `art/face/${id}_${expr || 'normal'}.webp` : url.call(this, id, expr); };
+  const pt = P.portrait; P.portrait = function (id, expr) { const s = this.fresh(); if (s !== this._ps) { this._ps = s; this.pf.clear(); } const r = pt.call(this, id, expr); if (!s || !id || !this.game.state?._x) return r; /* 外传的人还没有新像，先用旧的 */ const old = (x) => new Promise((ok) => { const im = new Image(); im.onload = () => ok(im.src); im.onerror = () => x === 'normal' ? ok(null) : old('normal').then(ok); setPic(im, url.call(this, id, x)); }); return r.then((u) => u || old(expr || 'normal')); };
 }

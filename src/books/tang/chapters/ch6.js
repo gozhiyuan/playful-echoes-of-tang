@@ -87,7 +87,7 @@ export default {
     { id: 'boatman_y', name: '船工', model: 'boatman_young', at: 'boatman', pose: 'idle', era: 725, talk: 'ch6_y_boatman', wander: 0 },
     { id: 'fogman', name: '船头的人', model: 'libai_young', at: 'rock_w', pose: 'idle', era: 725, if: 'false', wander: 0 }, // 只由剧本 @show：雾里那条船的船头。名字故意跟台词里的“雾里的人”不一样，免得跳出大像
     { id: 'tealady', name: '茶棚娘子', model: 'tealady', at: 'tea', pose: 'idle', era: 725, talk: 'ch6_y_tea', wander: 0 },
-    { id: 'child', name: '卖苗的孩子', model: 'child', at: 'child', pose: 'sit', era: 725, talk: 'ch6_y_child', wander: 0 },
+    { id: 'child', name: '卖苗的孩子', model: 'miaohai', at: 'child', pose: 'sit', era: 725, talk: 'ch6_y_child', wander: 0 },
     { id: 'mason', name: '石匠', model: 'mason', at: 'steps', pose: 'sit', era: 725, talk: 'ch6_y_mason', wander: 0 },
   ],
   hotspots: [
@@ -194,7 +194,7 @@ export default {
       boatman_y: { name: '船工', model: 'boatman_young', portrait: 'boatman_young', alive: '虚构', fict: true, codex: false, bio: '年轻时候的老艄公。二十出头，牙是齐的，骂人的话已经定稿了。他有件事不肯让人知道。' },
       tealady: { name: '茶棚娘子', model: 'tealady', portrait: 'tealady', alive: '虚构', fict: true, bio: '虚构。在白帝城下支茶棚。男人下江去了，说十月回来，没说哪一年。旁人叫她寡妇，她说没见着人，不算。' },
       teagirl: { name: '茶棚丫头', model: 'teagirl', portrait: 'teagirl', alive: '虚构', fict: true, codex: false, bio: '虚构。茶一文，钱搁碗底下。她是谁家的孩子，要看三十四年前有没有人去扶那根柱子。' },
-      child_miao: { name: '卖苗的孩子', model: 'child', portrait: 'child', alive: '虚构', fict: true, codex: false },
+      child_miao: { name: '卖苗的孩子', model: 'miaohai', portrait: 'miaohai', alive: '虚构', fict: true, codex: false },
       mason: { name: '石匠', model: 'mason', portrait: 'mason', alive: '虚构', fict: true, codex: false },
       guard: { name: '守城的汉子', model: 'soldier_tang', portrait: 'soldier_tang', alive: '虚构', fict: true, codex: false },
     },

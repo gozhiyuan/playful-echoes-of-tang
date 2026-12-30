@@ -29,7 +29,7 @@ export default {
   id: 'tuiqiao', title: '推敲', poet: '贾岛', year: '约元和、长庆间（811—823）', place: 'changan', unlock: 'reach.ch3', lead: { ch: 'ch4', hear: '一个和尚站在玻璃门外，不敲，也不推。', miss: '你走以后，有个和尚还站在玻璃门外。' }, card: 'x_yuexiamen',
   blurb: '一头驴冲进了京兆尹的仪仗。驴背上的人在推一扇看不见的门。', models: M,
   def: {
-    id: 'tuiqiao', no: '外传', title: '推敲', sub: '元和还是长庆 · 秋 · 长安', scene: 'changan', variant: 'sheng', spawn: 'x_tq_me', time: 'day', weather: 'leaves', music: 'changan', story, start: 'tq_start', setup, models: Object.values(M),
+    id: 'tuiqiao', no: '外传', look: 'v2', title: '推敲', sub: '元和还是长庆 · 秋 · 长安', scene: 'changan', variant: 'sheng', spawn: 'x_tq_me', time: 'day', weather: 'leaves', music: 'changan', story, start: 'tq_start', setup, models: Object.values(M),
     actors: [
       { id: 'donkey', name: '驴', model: M.donkey, at: 'x_tq_far', if: '!flag.tq_night || flag.tq_end' },
       { id: 'jiadao', name: '贾岛', model: M.jiadao, at: 'x_n_jia', if: 'flag.tq_night && !flag.tq_d1menu', talk: 'tq_jia' },

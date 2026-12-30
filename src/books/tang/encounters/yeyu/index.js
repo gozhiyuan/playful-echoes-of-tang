@@ -25,7 +25,7 @@ export default {
   id: 'yeyu', title: '夜雨寄北', poet: '李商隐', year: '大中年间（847—858）', place: 'gorge', unlock: 'reach.ch7', lead: { ch: 'ch6', hear: '白帝城的积雨里，映着一扇点蜡烛的窗。', miss: '石阶的积雨里有一扇窗，你没有低头。' }, card: 'x_xichuang',
   blurb: '漏雨的亭子里有人写信。信上问归期，他写的是归期以后。', models: M,
   def: {
-    id: 'yeyu', no: '外传', title: '夜雨寄北', sub: '大中年间 · 秋 · 巴山', scene: 'gorge', variant: null, spawn: 'x_yy_in', time: 'night', weather: 'rain', music: 'none', story, start: 'yy_start', setup, models: Object.values(M),
+    id: 'yeyu', no: '外传', look: 'v2', title: '夜雨寄北', sub: '大中年间 · 秋 · 巴山', scene: 'gorge', variant: null, spawn: 'x_yy_in', time: 'night', weather: 'rain', music: 'none', story, start: 'yy_start', setup, models: Object.values(M),
     actors: [
       { id: 'li', name: '李商隐', model: M.li, at: 'x_yy_li', pose: 'sit', if: '', talk: 'yy_li' },
       ...['she', 'friend'].map((k) => ({ id: 'ta_' + k, name: '那个人', model: M[k], at: 'x_yy_ta', pose: 'sit', if: `flag.yy_future && flag.x_yy_guess=='${k}'` })),

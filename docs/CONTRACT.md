@@ -113,6 +113,7 @@ ch7 jiangyue江月(shui,qi) guyan孤雁(tian,qing) kongbei空杯(ren,jing) dapen
 
 ### 外传包的补充约定（encounters）
 - 包还可以带：`models:{…}`（文档用）、`card`（舆图上的小图）、`cinema:{x_id:{title,poem}}` + `films:{x_id:()=>import('./film.js')}`（自己的诗影，剧情里 `@cine x_id`）。
+- `def.look:'v2'`：场景还是旧的外传（推敲、江雪、夜雨寄北），对话框和大像也用新的（`ui.fresh()`）。带 `def.v2` 的不用写。
 - `def.setup(w, game)`：场景建好、人物进场之前调用一次，可 `w.point(名,x,z,朝向,y?)` 加点、`w.add(mesh)` 加布景、`w.onUpdate((t,dt)=>{})`、`w.lamp(…)`、`w.circle/box(…)`。`def.models:['liuzongyuan',…]` 预加载。
 - `encounters/_kit.js`：`addPoints` `onFlags`（每次 @set 之后同步布景）`doorLeaves`（能推开的门）`birds`（惊鸟）`swingBar`（力道盘）`polyline` `sounds`（现合成的狗叫、滴水），并转出 modes/_fx.js 的全部小工具。
 - `@leave` 结束外传回到主线（主线里写了无效）。`@ride 人 坐骑|none [鞍高]` 骑上去/下来；坐骑可以照常 `@goto`，人跟着走。

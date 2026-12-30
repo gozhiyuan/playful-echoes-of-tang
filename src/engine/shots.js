@@ -93,7 +93,7 @@ function yieldTo(g, a) { const c = g.world.cam; if (c.mode !== 'shot' || !talky(
 /** 摆好以后：盯着谁，和“人走开了照原话重选”用的那句话 */
 const done = (g, who, re) => { const c = g.world.cam; if (who[0]?.a && who[0].how === '头') yieldTo(g, who[0].a); watch(g.world, who); c.re = re || null; c.both = 0; c.hold = 0; c.ots = c.solo = null; splice(g); };
 /** 说话人这会儿有没有大像摆在旁边（有的话三维里就该拍两个人，不必再凑近拍一张脸） */
-export function bust(g, id) { if (!id) return 0; const B = g._bust ||= {}; if (g._bw !== !!g.world?.v2) { g._bw = !!g.world?.v2; for (const k in B) delete B[k]; } if (!(id in B)) { B[id] = 0; (g._bp ||= {})[id] = Promise.resolve(g.ui.portrait?.(id, 'normal')).then((u) => { if (u) B[id] = 1; }, () => 0); } return B[id]; }
+export function bust(g, id) { if (!id) return 0; const B = g._bust ||= {}; const v = !!g.ui.fresh?.(); if (g._bw !== v) { g._bw = v; for (const k in B) delete B[k]; } if (!(id in B)) { B[id] = 0; (g._bp ||= {})[id] = Promise.resolve(g.ui.portrait?.(id, 'normal')).then((u) => { if (u) B[id] = 1; }, () => 0); } return B[id]; }
 /** 头一回开口的人，大像取没取来还不知道：等一小会儿，不然机位先按没有大像摆，再改就是跳一下 */
 export const know = (g, id) => { if (bust(g, id) || !id) return; const p = g._bp?.[id]; return p && Promise.race([p, new Promise((r) => setTimeout(r, 350))]); };
 /** 两个人说话：横屏两个人都在画里（one：只凑近拍说话的）；竖屏太窄，从听的人肩后看过去 */

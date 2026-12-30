@@ -51,7 +51,7 @@ export default {
   cast: {
     bai: { name: '白居易', model: M.bai, portrait: 'baijuyi', alive: '772—846', side: 'pipa', bio: '字乐天，太原人。二十九岁中进士，四十四岁上书得罪了人，贬到江州做司马。司马有俸禄，没有事做。他写了一首很长的诗，说有一天晚上，他哭得最多。' },
     ppnu: { name: '她', model: M.pipa, portrait: 'pipanu', alive: '不详', side: 'pipa', bio: '长安人，家在虾蟆陵。会弹琵琶，会看账。诗里没有写她的名字。她说别写。' },
-    ke: { name: '客人', model: M.ke, portrait: 'pp_ke', side: 'pipa', bio: '那条船是他的。一船人坐在上头，他走不了。' }, boy: { name: '吹笛的孩子', model: M.boy, portrait: M.boy, side: 'pipa', bio: '吹到第二天。昨天比今天难听。' }, chuan: { name: '船夫', model: M.chuan, portrait: M.chuan, side: 'pipa', bio: '会唱两支山歌，会学水獭。' }, shan: { name: '老师傅', model: M.shan, portrait: M.shan, alive: '贞元年间', side: 'pipa', bio: '教坊里弹琵琶的。不在她前头弹了。' }, girl: { name: '小姑娘', model: M.girl, portrait: M.girl, alive: '贞元年间', side: 'pipa', bio: '十三岁。手指头磨破两个。' }, young: { name: '新进士', model: M.young, portrait: M.young, alive: '贞元十六年', side: 'pipa', bio: '十七个人里头最小的一个。身上有七文钱。' },
+    ke: { name: '客人', model: M.ke, portrait: 'pp_ke', side: 'pipa', bio: '那条船是他的。一船人坐在上头，他走不了。' }, boy: { name: '吹笛的孩子', model: M.boy, portrait: 'pp_boy', side: 'pipa', bio: '吹到第二天。昨天比今天难听。' }, chuan: { name: '船夫', model: M.chuan, portrait: M.chuan, side: 'pipa', bio: '会唱两支山歌，会学水獭。' }, shan: { name: '老师傅', model: M.shan, portrait: M.shan, alive: '贞元年间', side: 'pipa', bio: '教坊里弹琵琶的。不在她前头弹了。' }, girl: { name: '小姑娘', model: M.girl, portrait: M.girl, alive: '贞元年间', side: 'pipa', bio: '十三岁。手指头磨破两个。' }, young: { name: '新进士', model: M.young, portrait: M.young, alive: '贞元十六年', side: 'pipa', bio: '十七个人里头最小的一个。身上有七文钱。' },
   },
   memos: {
     x_pipa_hush: { who: 'bai', short: '那段静，有人守着', line: '最好的那一段，一个音也没有。' }, x_pipa_broke: { who: 'bai', short: '银瓶真的掉了', line: '银瓶乍破。人家问我怎么想出来的，我说听来的。' },

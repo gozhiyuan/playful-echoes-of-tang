@@ -26,7 +26,7 @@
 | ch6b_卫八家的饭 | 6b 卫八 | kneeling at the table, steam, rice bowls |
 | ch7_当涂_伯禽回来 / 月下长桌 | 7 Dangtu, 762 | hand on the back, old face, bedside sitting |
 | ch8_尾声_带回来的东西 | Epilogue | book, scroll, page legibility |
-| x_* | Eleven side stories | one short sample each; costume and period accuracy per poem |
+| x_* | Eleven side stories, one short sample each | costume and period accuracy per poem. x_推敲, x_江雪 and x_夜雨寄北 still use older scenery than the rest |
 
 ## Known problems, no need to report / 已经知道的毛病
 

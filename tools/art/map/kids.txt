@@ -1,0 +1,2 @@
+tri_a_f face face pp_boy_normal,monk_normal,soldier_tang_normal --cols 3
+kid_a_f face face shitou_normal,miaohai_normal --cols 2

@@ -91,7 +91,7 @@ export class UI {
     const end = () => { clearTimeout(lp); if (this._held) this.fast = false; }; addEventListener('pointerup', end); addEventListener('pointercancel', end);
     T.addEventListener('click', e => { if (e.target.closest('button')) return; if (this._held) { this._held = false; return; } this.advance?.(); });
   }
-  charInfo(who, isPlayer) { const c = this.book_.cast?.[who] || Object.values(this.book_.cast || {}).find(x => x.name === who); if (isPlayer) return { id: this.game?.world?.v2 ? this.game.playerModel() : 'player_' + (this.state.player?.body === 'f' ? 'f' : 'm') }; return c ? { ...c, id: c.portrait || c.model || who } : { id: who }; }
+  charInfo(who, isPlayer) { const c = this.book_.cast?.[who] || Object.values(this.book_.cast || {}).find(x => x.name === who); if (isPlayer) return { id: this.fresh() ? this.game.playerModel() : 'player_' + (this.state.player?.body === 'f' ? 'f' : 'm') }; return c ? { ...c, id: c.portrait || c.model || who } : { id: who }; }
   portraitPath(id, expr) { return `portraits/${id}_${expr || 'normal'}.webp`; }
   // 依次尝试 表情 → normal；都缺则返回 null。结果缓存
   portrait(id, expr = 'normal', near = false) { if (this.book_?.cast?.[id]?.portrait === null && id !== 'cat') return Promise.resolve(null); const k = id + '_' + expr; if (this.pf.has(k)) return this.pf.get(k); const p = new Promise(res => { if (!id) return res(null); const im = new Image(); im.onload = () => res(im.src); im.onerror = () => { const o = { smile: 'laugh', laugh: 'smile' }[expr]; expr === 'normal' ? res(null) : this.portrait(id, o && !near ? o : 'normal', !!o && !near).then(res); }; /* 没有微笑先用笑，没有笑先用微笑 */ setPic(im, this.portraitPath(id, expr)); }); this.pf.set(k, p); return p; }

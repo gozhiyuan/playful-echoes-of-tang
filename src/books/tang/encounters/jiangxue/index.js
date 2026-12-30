@@ -24,7 +24,7 @@ export default {
   id: 'jiangxue', title: '江雪', poet: '柳宗元', year: '元和二年（807）冬', place: 'yongzhou', unlock: 'reach.ch4', lead: { ch: 'ch3', hear: '王维的经案上，半幅雪江。船上没有人。', miss: '那间小屋你没进去。桌上有半幅画。' }, card: 'x_guzhou',
   blurb: '永州下雪了。人不敢出门，狗在骂天，江上有一个人。', models: M,
   def: {
-    id: 'jiangxue', no: '外传', title: '江雪', sub: '元和二年 · 冬 · 永州', scene: 'caishi', variant: null, spawn: 'start', time: 'day', weather: 'snow', music: 'none', story, start: 'jx_start', setup, models: Object.values(M), cat: true,
+    id: 'jiangxue', no: '外传', look: 'v2', title: '江雪', sub: '元和二年 · 冬 · 永州', scene: 'caishi', variant: null, spawn: 'start', time: 'day', weather: 'snow', music: 'none', story, start: 'jx_start', setup, models: Object.values(M), cat: true,
     actors: [
       { id: 'granny', name: '阿婆', model: M.granny, at: 'x_jx_granny', if: '!flag.jx_morning', talk: 'jx_granny' },
       { id: 'liu', name: '柳宗元', model: M.liu, at: 'x_jx_door', if: 'flag.jx_morning' },

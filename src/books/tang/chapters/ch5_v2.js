@@ -5,7 +5,7 @@ const DAY = 'flag.c5_read && !flag.c5_night', IN = 'flag.c5_night && !flag.c5_da
 export default {
   ready: true, id: 'ch5', no: '第五章', title: '春望', sub: '至德二载 · 春 · 长安',
   scroll: 'changan', world: '3d', eras: [757, 743], scene: 'changan', variant: 'ruin', spawn: 'start', time: 'day', weather: 'none', music: 'none', battery: 8,
-  models: ['xiaoman_adult', 'dufu_old', 'child', 'peidi', 'soldier_rebel', 'xiaoman_child', 'huji'],
+  models: ['xiaoman_adult', 'dufu_old', 'child', 'shitou', 'peidi', 'soldier_rebel', 'xiaoman_child', 'huji'],
   start: 'ch5_start', paint: 'full', hours: 4, composePoet: 'dufu', letters: ['dufu', 'xiaoman'], juan: { to: 108 },
   actors: [
     { id: 'xiaoman', name: '小满', model: 'xiaoman_adult', at: 'gate_k', pose: 'idle', era: 757, if: 'flag.c5_dufu_gone', talk: 'ch5_leave', wander: 0 },
@@ -13,7 +13,7 @@ export default {
     { id: 'dufu', name: '杜甫', model: 'dufu_old', at: 'gate_s', pose: 'idle', era: 757, if: 'flag.c5_song && !flag.c5_dufu_gone', talk: 'ch5_dufu', wander: 0 },
     { id: 'dufu', name: '杜甫', model: 'dufu_old', at: 'cl_d', pose: 'sit', era: 757, if: IN, talk: 'ch5_dufu', wander: 0 },
     { id: 'dufu', name: '杜甫', model: 'dufu_old', at: 'dufu', pose: 'sit', era: 757, if: 'flag.c5_met_xiaoman && ' + OUT, talk: 'ch5_dufu', wander: 0 },
-    { id: 'shitou', name: '石头', model: 'child', at: 'cl_k2', pose: 'sit', era: 757, if: 'flag.c5_met_xiaoman && !flag.c5_dufu_gone', talk: 'ch5_kids', wander: 0 },
+    { id: 'shitou', name: '石头', model: 'shitou', at: 'cl_k2', pose: 'sit', era: 757, if: 'flag.c5_met_xiaoman && !flag.c5_dufu_gone', talk: 'ch5_kids', wander: 0 },
     { id: 'ajiu', name: '阿九', model: 'child', at: 'cl_k3', pose: 'sit', era: 757, if: 'flag.c5_met_xiaoman && !flag.c5_dufu_gone', talk: 'ch5_ajiu', wander: 0 },
     { id: 'douya', name: '豆芽', model: 'w8_douzi', at: 'cl_k4', pose: 'sit', era: 757, if: 'flag.c5_met_xiaoman && !flag.c5_dufu_gone', talk: 'ch5_kids', wander: 0 },   // 最小的，裹在酒旗里
     { id: 'xiaodou', name: '小豆', model: 'ym_tong', at: 'cl_deep', pose: 'crouch', era: 757, if: "flag.cellar=='deep' && flag.c5_met_xiaoman && !flag.c5_dufu_gone", talk: 'ch5_kids', wander: 0 },   // 第十四个，墙上划掉的那个名字；挖得深他才在
@@ -99,6 +99,7 @@ export default {
       dengjia: { name: '灯架', cat: 'ren', mood: 'hao', ch: 5, hidden: true, desc: '外头是炭，里头还是黄的。它本来就是拿来亮的。' },
     },
     cast: {
+      shitou: { name: '石头', model: 'shitou', portrait: 'shitou', alive: '虚构', fict: true, codex: false, bio: '虚构。他爹在潼关。信里说，过年回来。' },
       xm_c: { name: '十岁的小满', model: 'xiaoman_child', portrait: 'xiaoman_child', alive: '虚构', fict: true, codex: false, bio: '虚构。正月十六那天夜里，在摊子上等人，等睡着了。' },
     },
     codex: {
