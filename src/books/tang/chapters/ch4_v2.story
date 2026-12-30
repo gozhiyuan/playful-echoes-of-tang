@@ -309,7 +309,7 @@
   @bond libai 7
   @if flag.c1_jacket=='care'
     李白: 你那年说，山上冷，你拿着。
-    李白: 我就想，什么时候不冷了，再还你。
+    李白|serious: 我就想，什么时候不冷了，再还你。
   @else
     李白: 离宫那天也穿着。[[高力士|d_lishi]]摸了一把，问我是什么皮子。
     李白: 我说，云的。这个不赐，是我自己的。
@@ -379,7 +379,7 @@
   @wait 900
   : 他把空壶贴在耳朵上，摇了两下。
   @look libai me
-  李白: 你看我像不像丢了官的人？
+  李白|serious: 你看我像不像丢了官的人？
   ? “像丢了官，还像捡了钱。”
     @bond libai 3
     @act libai laugh 1.6 &
@@ -395,7 +395,7 @@
     @look libai none
     @cam libai near
     李白: 我在长安写了三年牡丹。
-    李白: 牡丹很好看。可是贾淳，三年。
+    李白|serious: 牡丹很好看。可是贾淳，三年。
     @cam libai hands
     @prop bei at libai/R model=jiuzhan
     @hand libai libai/R L rub=.03 2600 &
@@ -432,7 +432,7 @@
   @cam me~libai near
   我: 他很敬你。
   @look libai none
-  李白: 我知道。所以我每天早上起来，先想想今天别丢人。
+  李白|serious: 我知道。所以我每天早上起来，先想想今天别丢人。
   @look libai me
   李白|laugh: 一般想到中午。
 @elif flag.told_line
@@ -549,7 +549,7 @@
 @cam libai mid
 : 李白不知什么时候站在后头，手里还拎着那只空壶。
 @cam libai near
-李白: 马是天子赐的。天子都不要我了，我还留着他的马？
+李白|serious: 马是天子赐的。天子都不要我了，我还留着他的马？
 @cam libai~horse near
 @hand horse libai/L chew &
 @look libai horse
@@ -561,7 +561,7 @@
 @cam wineboy near
 沽酒童子: 马，换九坛。
 @cam libai near
-李白: 不够。故人二十年来一回。
+李白|serious: 不够。故人二十年来一回。
 @prop hu to libai+.42,.0,.05 500
 @hand libai libai/B 1500 &
 : 他低头看了看自己身上。
@@ -626,8 +626,8 @@
 : 他从内兜里摸出一张纸片，巴掌长，两指宽，叠得四四方方。折痕都快断了。
 @item receipt 1
 @cam libai near
-李白: 起先上头有字，小得很，横着的。一年比一年淡。
-李白: 等我想着该抄下来，已经没有了。
+李白|serious: 起先上头有字，小得很，横着的。一年比一年淡。
+李白|serious: 等我想着该抄下来，已经没有了。
 @goto me libai d=.85 face=libai
 @look libai me
 @act me take 1.3 &
@@ -638,11 +638,11 @@
 @cam me near
 : 是张超市小票。热敏纸，放久了就会褪成白的。
 @cam libai~me near
-李白: 写的什么？要紧吗？
+李白|serious: 写的什么？要紧吗？
 ? “牛奶，面包，一包猫粮。”
   @set c4_slip milk
   @heart qi 1
-  李白: ……二十年，我以为是天书。
+  李白|serious: ……二十年，我以为是天书。
   李白|laugh: 好。好！神仙也喂猫！
 ? “我也忘了。”
   @set c4_slip forgot
@@ -973,8 +973,8 @@
 @cam pine wide
 @act libai draw &
 : 他握住剑柄，脚蹬着树，往外拔。松针落了我们一头。
-李白: ……它不肯。
-李白: 十五岁学的剑。从前真[[杀过人|c_renxia]]。
+李白|serious: ……它不肯。
+李白|serious: 十五岁学的剑。从前真[[杀过人|c_renxia]]。
 : 他说这话的时候没有笑。然后又笑了。
 李白|laugh: 也可能没有！我喝多了，跟谁都这么说！
 : 剑身上映着一条河，弯弯曲曲的，在动。
@@ -982,9 +982,9 @@
 @heart hao 1
 @bond libai 4
 李白: 钉上去那天，我说，等有用得着我的地方，我来拿。
-李白: 四十七天了。
+李白|serious: 四十七天了。
 我: 再等等？
-李白: 让它等。树比我有耐心。
+李白|serious: 让它等。树比我有耐心。
 @memo libai c4_sword
 @road c4_sword
 @move libai sl
@@ -1300,7 +1300,7 @@
   李白: 你教过我，拿不准的时候，看看鞋朝哪边。
   李白: 出宫那天我看了。朝外。
 @elif flag.told_yong=='no'
-  李白: 庐山那回你有句话没说。憋了二十年，还没熟？
+  李白|serious: 庐山那回你有句话没说。憋了二十年，还没熟？
   我: 没熟。
   李白: 那就再焖着。
 @end
@@ -1389,7 +1389,7 @@
 @look libai none
 @cam libai~me near
 @act libai shiver 2.2 &
-李白: 冷了。二十年没觉得秋天冷。
+李白|serious: 冷了。二十年没觉得秋天冷。
 @if flag.c4_coat=='keep'
   李白: 你说留着，我没听。……你别得意。
 @elif flag.c4_coat=='sell'
@@ -1406,9 +1406,9 @@
 : 风把他的鬓角掀起来。里头有一根白的。
 @look libai me
 @hand libai libai/H L 1500 &
-李白: 看见了？
+李白|serious: 看见了？
 @look libai table
-李白: 子美上个月就看见了。他没说。他那个人，不说的时候，脸上写得最清楚。
+李白|serious: 子美上个月就看见了。他没说。他那个人，不说的时候，脸上写得最清楚。
 @look libai me
 @cam libai~me near
 李白: 你给我拔了。
@@ -1439,8 +1439,8 @@
   @bond libai 3
   @hand libai libai/H L stay
   @cam terrace bin hold
-  李白: 就一根？
-  李白: 雪也是从一片开始下的。
+  李白|serious: 就一根？
+  李白|serious: 雪也是从一片开始下的。
 @image baifa
 @memo libai c4_hair
 @hand libai none
@@ -1458,7 +1458,7 @@
 李白|serious: 你来一阵，走一阵。每回看我，都像在看一样快要没有的东西。
 @cam libai near
 @look libai me
-李白: 贾淳。你知道后来的事，是不是？
+李白|serious: 贾淳。你知道后来的事，是不是？
 @cam terrace wide
 @wait 1000
 > 河在下面响。
@@ -1485,16 +1485,16 @@
 @look me river
 我: 再过十年，会有一场大乱。从北边来。洛阳先丢，然后是长安。
 @cam libai near
-李白: 死人吗。
+李白|serious: 死人吗。
 我: 死人。
 @look libai me
-李白: 多少。
+李白|serious: 多少。
 @cam me near
 @look me me+0,.3,.7
 > 史书上有数字。户部的册子，前后差了三千多万。我张了两次嘴。
 我: ……很多。
 @cam libai~me near
-李白: 拦得住吗？
+李白|serious: 拦得住吗？
 @act me shake 1.2 &
 我: 拦不住。我想过。
 @prop bei to terrace+.55,.01,.35 240 arc=.03
@@ -1502,23 +1502,23 @@
 @cam libai~me mid
 @pose libai idle
 @wait 300
-李白: 我可以上书——
+李白|serious: 我可以上书——
 @wait 700
 @pose libai sit
 @look libai none
 : 他自己停住了。去年春天，他刚从那扇门里被客客气气地请出来。
 @look libai me
-李白: 那你今晚还喝得下？
+李白|serious: 那你今晚还喝得下？
 @cam me near
 @prop bei to me/R 320 arc=.04
 @act me drink 1.8
 我: 所以我今晚才喝。
 @cam libai near
 @look libai table
-李白: 别告诉子美。他会去算的。
+李白|serious: 别告诉子美。他会去算的。
 @wait 600
 @look libai none
-李白: 他会一个一个地算。
+李白|serious: 他会一个一个地算。
 @novel 我全说了。十年以后，从北边来，洛阳，长安。他问死人吗，我说死人，他问多少，我说很多。我没敢说数字。他想上书，话说一半自己停住了，因为他去年刚被请出来。后来他叫我别告诉杜甫。他说，他会一个一个地算。
 -> ch4_remember
 
@@ -1527,20 +1527,20 @@
 @look me libai
 我: 你的诗，都在。
 @look libai me
-李白: 都在？
+李白|serious: 都在？
 我: 都在。
 > 其实只剩十分之一。我做这一行的，我比谁都清楚。
 @cam libai near
 @look libai none
 @act libai drink 1.8 &
 : 他没有马上高兴。他把这两个字放在嘴里，像尝一口酒。
-李白: 你说的是诗在。
+李白|serious: 你说的是诗在。
 @look libai me
 李白|smile: 没说人。
 @look me me+0,.3,.7
 我: ……
 @cam libai~me near
-李白: 行了。你这个人，不会只撒一半的谎。
+李白|serious: 行了。你这个人，不会只撒一半的谎。
 @hand libai me/B 1500 &
 : 他拍了拍我的背，倒像是在安慰我。
 @novel 我只说了一句：你的诗都在。他听完没有马上高兴，说，你说的是诗在，没说人。我接不上话，他反过来拍了拍我的背。其实我连那一句也没说老实。他的诗，后来十成里只剩一成。我是修书的，这个数我记得比自己的生日还牢。
@@ -1550,8 +1550,8 @@
 @cam libai~me near
 @look me me+-.15,.4,.35
 @look libai me
-李白: 贾淳。
-李白: 你一说谎，就看自己的手。
+李白|serious: 贾淳。
+李白|serious: 你一说谎，就看自己的手。
 @cam me near
 @hand me me/F 2600 &
 @wait 500
@@ -1560,8 +1560,8 @@
 @look me libai
 李白|laugh: 庐山那回就这样！
 @look libai none
-李白: 好。你不说，就是不好。不好的事，早一天知道，就多难受一天。
-李白: 你替我省了好些天。
+李白|serious: 好。你不说，就是不好。不好的事，早一天知道，就多难受一天。
+李白|serious: 你替我省了好些天。
 @novel 他问我知不知道后来的事，我说不知道。他说，你一说谎就看自己的手。我把手藏起来，已经晚了。他倒没有再问，只说，不好的事早一天知道，就多难受一天，你替我省了好些天。
 -> ch4_remember
 
@@ -1577,7 +1577,7 @@
 李白: 那我问个小的。
 @hand libai terrace+-.42,.62,.5 rub=.03 stay &
 @cam libai~me near
-李白: 会有人记得我吗？
+李白|serious: 会有人记得我吗？
 @look me libai
 @cam libai side
 : 他没有看我。他一只手抠着栏杆上的木刺，像个等着分糖的孩子，又怕被人看出来。
@@ -1624,7 +1624,7 @@
 @cam terrace wide
 : 月亮从河那头出来了，很大，黄的，还没洗干净。
 @cam me~libai near
-李白: 它倒是谁都见过。它记得谁？
+李白|serious: 它倒是谁都见过。它记得谁？
 : 酒劲上来了。我舌头有点大，月亮有两个。
 @act me pointup 1.8 &
 我: 我哪知道。你替我问问月亮吧。
@@ -1674,10 +1674,10 @@
 @fade clear 1200
 @cam libai mid
 : 他唱完了，还站在凳子上，不知道怎么下来。
-李白: 贾淳。扶我一把。
+李白|serious: 贾淳。扶我一把。
 @pose libai sit
 @ask c4_jiangjinjiu
-李白: ……这杯是谁的？
+李白|serious: ……这杯是谁的？
 : 没有人应。他把那杯也喝了，趴下，一口气就睡着了。
 @pose libai sleep
 @pose cenxun sleep
@@ -1939,7 +1939,7 @@
 @bond libai 5
 @bond dufu 5
 @if flag.c4_leg || knows.c4_leg
-  李白: 什么？
+  李白|surprise: 什么？
   我: 昨天那只羊。还剩一条腿。
   @act dufu write 2.2 &
   : 杜甫把本子翻开，一页一页找到昨天。
@@ -1987,7 +1987,7 @@
   @wait 520
   @prop shizi to libai+0,-2,17 900 arc=2.4 &
   : 他往河里扔石子。河太远了，扔下去要数到七，才没有声音。
-  李白: 你听见响没有？
+  李白|serious: 你听见响没有？
   我: 没有。
   李白: 我也没有。再来一个。
   ? 陪他扔
@@ -2013,7 +2013,7 @@
     @prop shizi to libai+0,-2,17 900 arc=2.4 &
     : 他扔一颗，说一个地方。扬州。洞庭。金陵。碎叶。
     李白: [[碎叶|d_suiye]]太远，那颗没扔到。
-  李白: 贾淳。你早上那句，不是为了羊。
+  李白|serious: 贾淳。你早上那句，不是为了羊。
   我: 是为了羊。
 @else
   李白: 嘘。我什么都没干。别打断我。
@@ -2093,7 +2093,7 @@
 @hand libai dufu/L stay &
 @wait 600
 : 李白伸手，把那一页按住了。
-李白: 今日不记。
+李白|serious: 今日不记。
 李白: 你天天记，歇一天。今日是白来的。
 @wait 1200
 @hand libai none
@@ -2129,7 +2129,7 @@
   : 还是那两块石头，还是那两条路。这回，我没有理由了。羊吃完了。
 @end
 @if flag.truth=='told'
-  李白: 杜二。十年以后，别住在长安。
+  李白|serious: 杜二。十年以后，别住在长安。
   杜甫: 为什么？
   李白: 贵。
 @end
@@ -2146,11 +2146,11 @@
 @face me shimen+0,0,2
 @cam shimen mid
 : 最后一点酒，三只杯子，一人半杯都不到。
-李白: “[[飞蓬|d_feipeng]]各自远。”
+李白|serious: “[[飞蓬|d_feipeng]]各自远。”
 @act me toast &
 @act dufu toast &
 @act libai toast &
-李白: “且尽手中杯。”
+李白|serious: “且尽手中杯。”
 @act me drink 1.4 &
 @act dufu drink 1.4 &
 @act libai drink 1.4
@@ -2179,7 +2179,7 @@
 @look libai me
 : 他看着我，等我笑。我没有笑。
 @hand libai libai/R L rub=.03 stay &
-李白: 谁先死？
+李白|serious: 谁先死？
 我: 不是死。就是……再没碰上。
 李白: 就这样？
 我: 就这样。
@@ -2200,10 +2200,10 @@
 @wait 500
 : 他把杜甫的包袱解下来，重新捆了一遍。捆得很难看，也捆得很慢。
 杜甫: 太白兄，天不早了。
-李白: 就好。
+李白|serious: 就好。
 @cam libai near
 @wait 700
-李白: 就好。
+李白|serious: 就好。
 @hand libai none
 @pose libai idle
 @prop bfz off
@@ -2222,7 +2222,7 @@
 @wait 500
 我: 眼睛里进了沙子。
 @cam libai near
-李白: 山上哪来的沙子。
+李白|serious: 山上哪来的沙子。
 : 他看了我一眼。看得有点久。
 @memo libai c4_kept
 -> ch4_cups
@@ -2349,27 +2349,27 @@
 @wait 1200
 @goto libai sm_r
 @cam libai back
-李白: 他回头没有？
+李白|serious: 他回头没有？
 @cam me near
 我: 回了三次。
 @cam libai back hold
-李白: 我就知道。
+李白|serious: 我就知道。
 @if flag.parting=='told' && !flag.c4_told_du
   : 他脸朝着石头，一直没有转过来。
   我: 你怎么不看？最后一眼了。
   @wait 1200
   @cam libai side
-  李白: 我看了，他就走不成了。
-  李白: 他走不成，就不是最后一回了，是不是？
+  李白|serious: 我看了，他就走不成了。
+  李白|serious: 他走不成，就不是最后一回了，是不是？
   @cam me near
   我: ……
   @cam libai near
-  李白: 我想过。刚才捆包袱的时候，想了三遍。
-  李白: 他家里等着他呢。
+  李白|serious: 我想过。刚才捆包袱的时候，想了三遍。
+  李白|serious: 他家里等着他呢。
 @else
   我: 你怎么不看？
   @cam libai side
-  李白: 我看了，他就走不成了。
+  李白|serious: 我看了，他就走不成了。
   @cam libai near
   李白|smile: 明年又不是见不着。
   ? “嗯。明年。”
@@ -2391,11 +2391,11 @@
     @cam shimen wide
     : 山把那两个字送出去很远，又送回来。没有人答。
     @cam libai back
-    李白: ……饼有六个，他一个也没给自己留。
+    李白|serious: ……饼有六个，他一个也没给自己留。
 @end
 @if flag.truth=='told'
   @cam libai~me mid
-  李白: 十年是吧。
+  李白|serious: 十年是吧。
   李白: 那还能喝不少。
 @elif flag.truth=='half'
   @cam libai~me mid
@@ -2403,7 +2403,7 @@
   我: 我说的。
 @else
   @cam libai~me mid
-  李白: 贾淳，你下回来，早一点。
+  李白|serious: 贾淳，你下回来，早一点。
   李白: 别老是等我又老了一截才来。
 @end
 @if flag.c4_slip=='milk'
@@ -2411,7 +2411,7 @@
 @elif flag.c4_slip=='forgot'
   李白: 那张纸，哪天想起来写的什么，告诉我一声。
 @elif flag.c4_slip=='keep'
-  李白: 那张纸收好。要紧。
+  李白|serious: 那张纸收好。要紧。
 @end
 @goto libai sm_r+1.2,0,-.8 &
 @wait 1800
@@ -2455,9 +2455,9 @@
 @cam libai~me near
 我: ……你不是走了吗？
 李白: 走了。又绕回来了。
-李白: 他看不见了吧？
+李白|serious: 他看不见了吧？
 我: 看不见了。
-李白: 那我看看。
+李白|serious: 那我看看。
 @cam libai side hold
 @face libai west
 @wait 900
@@ -2466,36 +2466,36 @@
 : 他这才把脸转向西边。路上什么也没有。
 @wait 1800
 @cam libai near
-李白: 我送[[孟夫子|c4_huanghelou]]，也是这么站着。在黄鹤楼。
-李白: 船看不见了，我就看帆。帆小得像片指甲。
-李白: “故人西辞黄鹤楼，烟花三月下扬州。”
-李白: “孤帆远影碧山尽，唯见长江天际流。”
+李白|serious: 我送[[孟夫子|c4_huanghelou]]，也是这么站着。在黄鹤楼。
+李白|serious: 船看不见了，我就看帆。帆小得像片指甲。
+李白|serious: “故人西辞黄鹤楼，烟花三月下扬州。”
+李白|serious: “孤帆远影碧山尽，唯见长江天际流。”
 @face libai me
 ? 你站了多久？
-  李白: 没数。等我想起来要走，楼上都点灯了。
+  李白|serious: 没数。等我想起来要走，楼上都点灯了。
 ? 后来还见着没有？
   李白: 那会儿谁想这个。扬州又不远。
-  李白: 他前几年没了。
+  李白|serious: 他前几年没了。
 ? 考试常考这一句：他看见了什么。
-  李白: 你们怎么答的？
+  李白|serious: 你们怎么答的？
   我: 长江。
   李白|laugh: 谁要看长江！
 @cam libai near
-李白: 贾淳，你替我看看，那条路上还有什么。
+李白|serious: 贾淳，你替我看看，那条路上还有什么。
 ? 一棵树，一只鸟。
 ? 有朵云，往西走。
 ? 什么也没有。
-李白: “唯见”。
-李白: 就是都找过了。
+李白|serious: “唯见”。
+李白|serious: 就是都找过了。
 @wait 1400
-李白: 那回我敢看到底，总觉得还要见的。
-李白: 今天不敢。
+李白|serious: 那回我敢看到底，总觉得还要见的。
+李白|serious: 今天不敢。
 @hand libai libai/B L 1200 &
 @wait 500
 @goto libai sm_r+.9,0,-1.1
 @cam libai back
 : 他把包袱往肩上提了提，走出去两步，又停住。
-李白: 你别跟他说。
+李白|serious: 你别跟他说。
 @goto libai sm_r+1.8,0,-3 &
 @wait 1500
 @hide libai

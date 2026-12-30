@@ -126,7 +126,7 @@ export class Game {
   }
   speakAnim(a, expr, text = '') {
     for (const o of this.world.actors.values()) if (o !== a && o._talk) { o._talk = 0; o.play(o.basePose); } if (a.path || !['idle', 'sit', 'kneel', 'carry'].includes(a.basePose) || a._hold) return; const has = (n) => a.clips?.[n] || a.clips?.[n + '_sit']; const n = this._sayN = (this._sayN || 0) + 1; a._talk = n;
-    const loop = has('talk2') ? ['talk', 'talk2', 'talk3'][(text.length + n) % 3] : 'talk'; const g = { laugh: 'laugh', sad: 'sad', surprise: 'startle', drunk: 'toast', serious: 'nod' }[expr] || (/^(不|没|哪)/.test(text) ? 'shake' : /^(好|对|是|嗯|行)/.test(text) ? 'nod' : /[！!]$/.test(text) && n % 2 ? 'scold' : null); a.face?.(expr || 'normal');
+    const loop = has('talk2') ? ['talk', 'talk2', 'talk3'][(text.length + n) % 3] : 'talk'; const g = { laugh: 'laugh', sad: 'sad', surprise: 'startle', drunk: 'toast' }[expr] || (/^(不|没|哪)/.test(text) ? 'shake' : /^(好|对|是|嗯|行)/.test(text) ? 'nod' : /[！!]$/.test(text) && n % 2 && expr !== 'serious' ? 'scold' : null); a.face?.(expr || 'normal');
     if (g && has(g) && (g === 'laugh' || a._lg !== g)) { a._lg = g; a.once(g, { sec: g === 'laugh' ? 1.6 : undefined }).then(() => { if (a._talk === n && !a.path) a.play(loop); }); } else { a._lg = null; a.play(loop); }
     const o = a === this.pl ? this.talkTo : this.pl; if (o && o !== a && !o.path && o.basePose === 'idle' && !o._once && n % 3 === 0 && o.clips?.nod) setTimeout(() => { if (!o.path && !o._once && !o._talk && o.basePose === 'idle') o.once('nod'); }, 900);
   }

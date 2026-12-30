@@ -452,7 +452,7 @@
 @act libai throw &
 李白: 救过鞋，就是朋友了。朋友得有个名字。
 @hand libai me/L 1400 &
-李白: 这是什么皮子？雨打不透的？
+李白|surprise: 这是什么皮子？雨打不透的？
 @cam me near
 @act me think 1.6 &
 我: 假……假的吧。
@@ -463,12 +463,12 @@
 李白|laugh: 贾淳！好名字！
 ? 不是，我叫{name}。 {if name!='贾淳'}
   : 瀑布正好轰地一声。
-  李白: 什么？
+  李白|surprise: 什么？
   我: 我叫——
   李白|smile: 贾淳嘛，听见了！淳，酒味厚也。你爹会起名字。
 ? ……你怎么知道的？ {if name=='贾淳'}
   : 瀑布正好轰地一声。
-  李白: 什么？
+  李白|surprise: 什么？
   我: 我本来就叫——
   李白|smile: 贾淳嘛，听见了！淳，酒味厚也。你爹会起名字。
   > 我爸确实会起名字。
@@ -562,7 +562,7 @@
   @set c1_fall high
   @heart jing 1
   李白: 你走了那么远的路，就为了说这个？
-  李白: ……不过也是。真的很高。飞流，直下……
+  李白|serious: ……不过也是。真的很高。飞流，直下……
 @pose libai idle
 @cam falls_look wide
 @goto libai libai+0,0,-1.1 back
@@ -687,7 +687,7 @@
 老李白: 这是说，我不行，我先躲躲。绢驮回去，马也驮回去。
 @cam envoy near
 使者: 殿下说了，还会再来请的。
-老李白: 来喝茶，行。
+老李白|serious: 来喝茶，行。
 @hide envoy
 @hide horse7
 @cam porch wide
@@ -721,7 +721,7 @@
 李白|surprise: 拿只鞋拿这么久？……贾兄，你头上怎么有雪？
 @hand me me/H 1300 &
 : 我摸了一把。真是雪，化在手心里。
-李白: 才入秋。
+李白|serious: 才入秋。
 ? 山上掉下来的。
   @heart jing 1
   李白: 山上也没有。……你这人，藏雪。
@@ -733,7 +733,7 @@
 ? 我去了一趟冬天。
   @set c1_xue dong
   @heart qi 1
-  李白: 远不远？
+  李白|serious: 远不远？
   我: 就在这块石头底下。
   李白|laugh: 你比我还会说。
 @image toushang
@@ -860,7 +860,7 @@
   -> ch1_which
 @elif flag.leave_ch1 && !flag.c1_roam_b
   @set c1_roam_b
-  李白: 你在那块空地上折腾什么呢？
+  李白|serious: 你在那块空地上折腾什么呢？
   @if flag.leave_ch1=='pine'
     我: 种棵树。
     李白: 你下山以后，谁给它浇水？
@@ -899,7 +899,7 @@
   : 他不动了。
   李白|surprise: ……我舌头呢？
   我: 这种是涩的，要放软了才能吃。
-  李白: 你怎么不早说！
+  李白|surprise: 你怎么不早说！
   ? 你没问。
     : 他瞪着我，把剩下的也吃完了。
     李白: 扔了可惜。它长了一年呢。
@@ -937,7 +937,7 @@
       @wait 1200
       : 又过了一会儿。他嘴唇在动。
       ? 问他：念什么呢？
-        李白: 没念什么。
+        李白|serious: 没念什么。
         : 他把嘴闭上了。
         @pose me idle
         @goto libai libai now
@@ -1369,7 +1369,7 @@
 @show libai_o porch
 @cam libai_o mid
 @emote libai_o ？
-老李白: ……谁扫的？
+老李白|surprise: ……谁扫的？
 宗氏: 不是我。我腰疼。
 : 他探头看了看路，又看了看山。山上一个脚印也没有。
 @act libai_o bow 1.8 &
@@ -1610,16 +1610,16 @@
   @set c1_tu zi
   @heart jing 1
   李白: 我？我图它自己跑出来。跟我没什么关系。
-  李白: ……有一点关系。
+  李白|serious: ……有一点关系。
 @cam libai near
-李白: 我爹是做买卖的。这样的出身，[[考不了功名|a_shangren]]。
-李白: 所以我得写得特别好。好到他们没法假装没看见。
+李白|serious: 我爹是做买卖的。这样的出身，[[考不了功名|a_shangren]]。
+李白|serious: 所以我得写得特别好。好到他们没法假装没看见。
 @cam libai close
 李白|sad: 可要是写得特别好，还是没人看见呢？
 @wait 1000
 ? 喂马的都会背。 {if flag.c1_second}
   @heart qing 1
-  李白: 什么喂马的？
+  李白|surprise: 什么喂马的？
   我: ……我随便说说。
   李白|smile: 喂马的好。喂马的不会假装。
 ? （这个问题我知道答案。只有他不知道。）
@@ -1629,7 +1629,7 @@
   @heart hao 1
   李白: 你说得轻巧。
   李白|smile: ……也对。反正也不会干别的。
-李白: 算了，不说这个。最后一句就在天上，我闻见了。它不肯下来。
+李白|serious: 算了，不说这个。最后一句就在天上，我闻见了。它不肯下来。
 -> ch1_verse
 
 // 白天没写的，夜里他再问一次
@@ -1753,13 +1753,13 @@
 @cam h7_wei near
 韦子春: 殿下有兵，有船。缺一个人，告诉天下，这船是去做什么的。
 @if flag.c1_tu=='ji'
-  老李白: 从前有人跟我说，写诗，图个有人记得。
+  老李白|serious: 从前有人跟我说，写诗，图个有人记得。
   韦子春: 那就写一首有人记得的。
 @elif flag.c1_tu=='gao'
   老李白: 从前有人跟我说，写诗，图个高兴。
   韦子春: 那是太平年月。
 @elif flag.c1_tu=='zi'
-  老李白: 诗是它自己跑出来的，跟我没什么关系。
+  老李白|serious: 诗是它自己跑出来的，跟我没什么关系。
   韦子春: 有一点关系。
 @else
   老李白: 找个会写字的。
@@ -1825,7 +1825,7 @@
 : 宗氏过去摆正。过了一会儿，又是一只朝里，一只朝外。
 @cam h7_li mid
 宗氏: 去不去，先睡觉。
-老李白: 嗯。
+老李白|serious: 嗯。
 : 灯没有灭。
 > 后来的事，书上有。我把那一页按住了，没翻。
 @image caotang
@@ -1865,7 +1865,7 @@
   @plate c1_yinhe
   李白: 水？……是水。水从哪儿来的？
 @elif flag.c1_yi=='star'
-  李白: 星？……是星。那我脸上湿的是什么？
+  李白|surprise: 星？……是星。那我脸上湿的是什么？
 @else
   李白: 不知道！对，就是这个，不知道！
 @end
@@ -1894,7 +1894,7 @@
 我: ……
 李白: 是我的。它有我的味道。你是从哪儿把它背来的？
 ? 很远的地方。那儿的小孩都会。
-  李白: 都会？
+  李白|surprise: 都会？
   我: 掉门牙的都会。
   @face libai ledge_edge
   @hand libai libai/H rub=.02 2200 &
@@ -2023,7 +2023,7 @@
 @pose libai sit
 @pose me sit
 @cam libai near
-李白: 贾兄。我作诗以前，你去哪儿了？
+李白|serious: 贾兄。我作诗以前，你去哪儿了？
 我: 没去哪儿。
 @fx snow me/H .5
 @cam libai~me near
@@ -2038,9 +2038,9 @@
   @wait 500
   @prop xue off
   : 他又拿指头蘸了一点，放进嘴里。
-  李白: 还是真的。……你那边，是冬天？
+  李白|serious: 还是真的。……你那边，是冬天？
 @else
-  李白: 今天第二回了。……你那边，是冬天？
+  李白|serious: 今天第二回了。……你那边，是冬天？
 @end
 @prop xue off
 @look libai ledge_edge
@@ -2060,7 +2060,7 @@
 @look libai none
 我: 也在这座山上。下着雪。你头发白了。
 @hand libai libai/H L 1600 &
-李白: 我头发白了，还有人请？
+李白|serious: 我头发白了，还有人请？
 我: 请了三回。
 ? 你别去。
   @set c1_yong_w dont
@@ -2076,14 +2076,14 @@
 李白|smile: 那他们一定很看得起我。
 @if flag.c1_yong_w=='dont'
   我: 你听见后半句没有？
-  李白: 听见了，别去。前半句我也听见了。
+  李白|serious: 听见了，别去。前半句我也听见了。
 @else
   我: 我说的是，我不知道那是好事还是坏事。
   李白: 有人请，还能是坏事？
 @end
 @look libai libai/F
 @hand libai libai/F LR stay &
-李白: 贾兄，我二十五了。还没人请过我一回。
+李白|serious: 贾兄，我二十五了。还没人请过我一回。
 @cam me near
 @look me libai
 > 我是想在坑边插块牌子。他看见的是：那儿有个坑，专门给他挖的。
@@ -2091,7 +2091,7 @@
 @look libai none
 @cam libai~me near
 @hand libai libai/B R stay &
-李白: 我记着了。我留神。……三回，是吧？
+李白|serious: 我记着了。我留神。……三回，是吧？
 @memo libai c1_yong_yes
 @novel 我告诉他了。我说很多年以后有人来请你，三回，别去。我以为我说的是“别去”，他听见的是“三回”。他二十五岁，在瀑布底下坐了三天，除了阿婆的酒账，还没有人请过他。我那句话本来是块挡路的石头，他捡起来，擦了擦，揣进怀里了。
 -> ch1_after
@@ -2100,7 +2100,7 @@
 @set told_yong hint
 @road c1_yong_hint
 @heart jing 1
-李白: 鞋怎么了？
+李白|serious: 鞋怎么了？
 我: 看看它朝哪边。
 李白: ……你这人说话，像庙里的签。
 @hand libai libai/F 1500 &
@@ -2109,7 +2109,7 @@
   李白: 我就一只。
   我: 往后会有两只的。
 @end
-李白: 记住了。三回，看鞋。
+李白|serious: 记住了。三回，看鞋。
 @if flag.c1_shoes
   @hand libai xie2 1400 &
   @wait 600
@@ -2117,7 +2117,7 @@
   @cam libai~me hands
   @wait 500
 @end
-李白: 要是一只朝里，一只朝外呢？
+李白|serious: 要是一只朝里，一只朝外呢？
 @cam me near
 > 我没说过这个。
 我: ……那就先睡觉。
@@ -2130,7 +2130,7 @@
 @set told_yong no
 @road c1_yong_no
 @heart qing 1
-李白: 哦。
+李白|serious: 哦。
 @hand libai me/B 1300 &
 @wait 700
 @prop xue at libai/R model=snowbit
@@ -2140,10 +2140,10 @@
 @prop xue off
 @look libai me
 @look me me/R
-李白: 你撒谎的时候，看自己的手。
+李白|serious: 你撒谎的时候，看自己的手。
 @hand me me/F LR stay &
 我: ……
-李白: 不问了。要是好事，你早憋不住了。
+李白|serious: 不问了。要是好事，你早憋不住了。
 @look libai none
 @hand libai libai+0,.72,.42 LR r=.15 stay &
 @wait 500
@@ -2189,16 +2189,16 @@
 @cam hearth wide hold
 @if flag.told_yong=='yes'
   宗氏: 还不睡？
-  老李白: 有个人早跟我说过，会来三回。
+  老李白|serious: 有个人早跟我说过，会来三回。
   宗氏: 他还说什么了？
   @if flag.c1_yong_w=='dont'
-    老李白: 说别去。
+    老李白|serious: 说别去。
     宗氏: 那就别去。
   @else
-    老李白: 说他也不知道，是好是坏。
+    老李白|serious: 说他也不知道，是好是坏。
     宗氏: 那就是没说。
   @end
-  老李白: 可他说有三回。我等这三回，等了三十一年。
+  老李白|serious: 可他说有三回。我等这三回，等了三十一年。
   @hand zongshi lamp7 1600 &
   @wait 500
   : 宗氏把灯拨亮了一点。
@@ -2206,7 +2206,7 @@
   @pose libai_o crouch
   @look libai_o shoes7
   : 老李白弯着腰，在看火边那两只鞋。
-  老李白: 三回，看鞋。一只朝里，一只朝外。……他怎么知道的？
+  老李白|serious: 三回，看鞋。一只朝里，一只朝外。……他怎么知道的？
   宗氏: 谁？
   老李白: 他说，那就先睡觉。
   // 不演：灯暗下去以后的事
@@ -2214,10 +2214,10 @@
   : 他真的躺下了。过了一会儿，又坐了起来。
 @else
   宗氏: 想什么呢？
-  老李白: 从前有个朋友，有句话没跟我说。
+  老李白|serious: 从前有个朋友，有句话没跟我说。
   宗氏: 什么话？
-  老李白: 没说嘛。我猜了三十一年，猜的都是好事。
-  老李白: 今天晚上，头一回猜着别的。
+  老李白|serious: 没说嘛。我猜了三十一年，猜的都是好事。
+  老李白|serious: 今天晚上，头一回猜着别的。
 @end
 @cam porch wide
 : 天快亮了。鸡没有叫，雪太厚。
@@ -2303,7 +2303,7 @@
   @bond libai 2
   @act libai think 1.6 &
   : 他本来在笑，听了这句，反而不笑了。
-  李白: ……出来这一年，你是头一个问我冷不冷的。
+  李白|serious: ……出来这一年，你是头一个问我冷不冷的。
 @memo libai c1_jacket
 @act libai take 1.2 at=me &
 @wait 600

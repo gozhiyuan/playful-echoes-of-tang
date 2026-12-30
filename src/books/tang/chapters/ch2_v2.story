@@ -1259,7 +1259,7 @@
   @memo libai c2_age
   @wait 700
   @cam libai near
-  李白: ……那你昨天，过得好长。
+  李白|serious: ……那你昨天，过得好长。
 @if flag.told_line
   @cam libai~me near
   李白: 他们问我，“疑是银河落九天”怎么想的。我说一个姓贾的背给我听的。都说我谦虚。
@@ -1343,12 +1343,12 @@
   @prop zhan to gd_me~gd_lb:.42+-.3,.47,0 280 arc=.05
   : 我把那只缺口的酒盏摆上。缺口转到外头，就看不出来。
   @look libai zhan
-  李白: ……你还留着。
+  李白|serious: ……你还留着。
   我: 对我来说，没几天。
 @end
 @look libai none
 @prop bei at libai/R model=cup
-李白: 贾兄。我现在什么都有了。
+李白|serious: 贾兄。我现在什么都有了。
 @cam libai near
 @act libai wave_sit 2 &
 李白: 皇帝给我[[调过一碗汤|d_tiaogeng]]。拿着勺，就这么调。
@@ -1369,7 +1369,7 @@
 @end
 @cam libai near
 @act libai think_sit 2 &
-李白: 今晚出宫，经过一口水缸，往里看了一眼。你猜我看见什么？
+李白|serious: 今晚出宫，经过一口水缸，往里看了一眼。你猜我看见什么？
 @if flag.c2_parrot
   我: 陛下圣明。
   @cam libai near
@@ -1381,7 +1381,7 @@
 @end
 ? 你在庐山的时候，没人听你也喊。
   @heart hao 1
-  李白: 那时候我嗓子真好。
+  李白|serious: 那时候我嗓子真好。
   李白|smile: ……现在也不坏。
 ? 鹦鹉不赊账。你欠阿婆四壶酒。
   @heart qi 1
@@ -1428,12 +1428,12 @@
   @cam libai~me mid
   李白: 谁家的？弹半截，存心叫人睡不着。
   ? 告诉他：后一半，等人接。
-    李白: 等谁？
+    李白|serious: 等谁？
     @cam me near
     我: 等个会吹笛子的。
     @cam libai near
     @wait 900
-    李白: 你别告诉我是谁。
+    李白|serious: 你别告诉我是谁。
     @prop bei off
     @face libai gd_lb+-6,0,-1
     @wait 700
@@ -1458,7 +1458,7 @@
     @bond wangwei 3
     @codex a_geqiang
     @face libai gd_me
-    李白: ……他等我了。
+    李白|serious: ……他等我了。
     @act me nod_sit 1 &
     我: 嗯。
     @look libai none
@@ -1473,7 +1473,7 @@
     @look libai none
     @act libai drink_sit 2 &
     @wait 1300
-    李白: 可惜了。
+    李白|serious: 可惜了。
 @end
 -> ch2_dance
 
@@ -1598,7 +1598,7 @@
 小满: 有。天上挂着那个，昨天卖剩的。
 @goto xiaoman gd_gate run &
 @cam libai~me near
-李白: ……这个写得比我好。
+李白|serious: ……这个写得比我好。
 @hide xiaoman
 李白: 影子从来不答话的。你今天话这么多，写下来。
 我: 我不会。
@@ -1614,7 +1614,7 @@
   @ask c2_yuexia
 ? 不问了。喝完它。
   : 壶底还有两口。他一口，我一口。
-李白: 贾兄。下回别隔十八年。
+李白|serious: 贾兄。下回别隔十八年。
 : 我没敢应声。
 @pose libai sleep
 @wait 900

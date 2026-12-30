@@ -42,7 +42,7 @@
   李白: 我问他去过没有。他说没有。
 ? 刚从长安出来，又走？
   李白: 出长安那年，皇上赏了一包金子，叫我回家。
-  李白: 家我回过了。金子也没了。
+  李白|serious: 家我回过了。金子也没了。
 @act libai think 2.6 &
 李白: 又有个越地来的，说他们那儿有座[[天姥山|tm_tianmu]]。云一亮，山就在；云一暗，山就没了。
 李白: 这个我信。他说着说着，自己也拿不准了。
@@ -145,7 +145,7 @@
 ? 你慢点！
   @heart qing 1
   我: 慢点！底下是缸！
-  李白: 什么缸？
+  李白|surprise: 什么缸？
   我: ……没什么。
 @fade paper 450
 @set m_flew
@@ -199,13 +199,13 @@
     @memo libai tm_he_told
     李白|serious: 梦里说的话，不作数。
     @wait 900
-    李白: ……他刚才没喝我的酒。
+    李白|serious: ……他刚才没喝我的酒。
     贺知章: 不喝了。喝了又要赊账。
   ? 去越地的时候，早点去看他。
     @set tm_he hint
     @memo libai tm_he_hint
     李白: 自然。头一个就去。
-    李白: ……你说“早点”的时候，没看我。
+    李白|serious: ……你说“早点”的时候，没看我。
   ? （什么也不说）
     @set tm_he kept
     @memo libai tm_he_kept
@@ -744,7 +744,7 @@
 @cam xian wide
 @plate tm_gate
 : 里头没有顶，也没有底。青的，一直青下去。日头和月亮都在，谁也不碍着谁。
-李白: ……
+李白|serious: ……
 > 他没有喊。我头一回见他看见好东西不喊。
 @cam xian wide
 @image nichang
@@ -785,8 +785,8 @@
   @cam libai close
   : 他仰着脸，光照得他眼睛发亮。二十五岁那年看瀑布，也是这个样子。
 @cam libai~me mid
-李白: 贾兄，我不回去了。
-李白: 他们说我是那上头掉下来的。你看，是真的。
+李白|serious: 贾兄，我不回去了。
+李白|serious: 他们说我是那上头掉下来的。你看，是真的。
 李白|smile: 这儿没有人叫我等着。没有人叫我写牡丹。
 ? 掀开一角，让他看底下。
   @set tm_end saw
@@ -803,19 +803,19 @@
   @cam bed wide cut
   : 榻边上，两个孩子靠着睡着了。一个披着蓑衣，一个手里攥着袜子。
   @wait 1400
-  李白: ……
-  李白: 那头熊，是他啊。
+  李白|serious: ……
+  李白|serious: 那头熊，是他啊。
   @era 1
 ? 太白，这是梦。
   @set tm_end said
   @memo libai tm_said
   李白|sad: 我知道。
-  李白: 你别说出来。说出来就——
+  李白|serious: 你别说出来。说出来就——
 ? （不说话，陪他站着）
   @set tm_end stay
   @memo libai tm_stay
   : 我们站了很久。没有时辰，所以我也不知道有多久。
-  李白: 你怎么不劝我？
+  李白|serious: 你怎么不劝我？
   我: 你又不是不知道。
   : 他笑了一下。远处有一只鸡，这回是真的到时辰了。
 @sfx rooster
@@ -852,7 +852,7 @@
 @image zhenxi
 @wait 900
 @cam bed mid
-李白: 云呢？
+李白|serious: 云呢？
 @pose pingyang carry
 @prop med at pingyang/R model=bowl
 平阳: 什么云？喝药。
@@ -888,7 +888,7 @@
     我: 月亮是缸里的。熊披着蓑衣。龙在灶上，加了三钱柴胡。
     @look libai bed_kid
     : 他慢慢转过头去。榻边上，蓑衣底下露着一截小腿。
-    李白: ……怪不得。
+    李白|serious: ……怪不得。
     李白: 我还想，这熊怎么吼两声，歇一歇，还打嗝。
   ? 不说。让他留着天姥山。
     @set tm_kept
@@ -905,8 +905,8 @@
 @pose libai sit
 @act libai sad 2.6 &
 @cam libai near
-李白: 弯过了。
-李白: 在长安弯了三年。弯到后来，它自己会弯，不用我使唤。
+李白|serious: 弯过了。
+李白|serious: 在长安弯了三年。弯到后来，它自己会弯，不用我使唤。
 李白|serious: 有一天我照镜子，看见它弯着，屋里没有人。
 : 院子里静了一下。连鸡都没有动。
 @novel 隔壁老鲁劝他别走，去太守那儿弯个腰，说两句软话，年底就有米。他说弯过了，在长安弯了三年。弯到后来，它自己会弯，不用他使唤。有一天照镜子，看见它弯着，屋里没有人。
@@ -917,7 +917,7 @@
 @prop tp at bed_up+0,.03,.5,y model=sheet
 @cam libai near
 @pose libai write
-李白: 世间行乐亦如此，古来万事东流水。
+李白|serious: 世间行乐亦如此，古来万事东流水。
 : 他写得很快，像怕那点云从笔尖上跑了。
 @goto cat bed_arm+.5,0,-1.5 speed=1 &
 @goto boqin bed_arm &
@@ -928,7 +928,7 @@
 @act libai think 2.6 &
 : 笔停住了。
 @quote 伯禽: 阿爷，你几时回？
-李白: ……别君去兮，何时还？
+李白|serious: ……别君去兮，何时还？
 @pose libai write
 @wait 600
 : 他把这一句原样写了上去。底下空着，半天没有动。
@@ -968,7 +968,7 @@
 : 没有人笑。李白也没有答出来。
 @cam libai near
 : 他低头，把最后一句写完了。笔按得很重，纸都透了。
-李白: 安能摧眉折腰事权贵，使我不得开心颜！
+李白|serious: 安能摧眉折腰事权贵，使我不得开心颜！
 @pose libai sit
 @poem tm_tianmu
 @codex tm_bie

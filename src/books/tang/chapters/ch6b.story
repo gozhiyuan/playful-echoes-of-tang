@@ -948,7 +948,7 @@
 : 月亮落得很低，照着一根屋梁。这儿没有屋子，只有那根梁。
 @cam libai near
 @look libai dufu
-李白: 子美，不能久坐。
+李白|serious: 子美，不能久坐。
 @cam dufu~libai mid
 杜甫: 你手上不是还有枷么？怎么出来的？
 @look libai me
@@ -969,12 +969,12 @@
   @cam libai~me mid
   李白: 来得急，没挑路。
 ? 问他：江上怎么样？
-  李白: 浪大。你叫他别来找我，他不会凫水。
+  李白|serious: 浪大。你叫他别来找我，他不会凫水。
 ? 你说句准话。你好不好？ {if again}
   @road w8_liasked
   @memo dufu w8_dreamli
-  李白: 贾兄，我是他梦里的。
-  李白: 他不知道的，我也不知道。你倒是知道。
+  李白|serious: 贾兄，我是他梦里的。
+  李白|serious: 他不知道的，我也不知道。你倒是知道。
   : 他看着我，等着。
 @look me none
 @look libai none
@@ -986,7 +986,7 @@
 @cam dufu~libai mid
 @act dufu reach 1.8 &
 杜甫: 再坐一会儿。
-李白: 每回都是你留，我走。换一回吧。
+李白|serious: 每回都是你留，我走。换一回吧。
 @face libai maple+0,0,-4
 : 他没有走成。是梦先走了。
 @fade black 1200

@@ -102,7 +102,7 @@ export class Actor {
   /** 按语义名取骨头（hips spine chest neck head upperarm_L … foot_R）；规整过的外来模型也是这些名字 */
   bone(n) { return this.root?.getObjectByName(n) || null; }
   /** 神情：normal smile laugh sad surprise drunk serious。normal 时由动作自带的神情接管（哭、惊、笑） */
-  face(expr) { this._expr = expr || 'normal'; this.live?.set(this._expr); }
+  face(expr) { this._expr = expr || 'normal'; this.live?.set(this._expr === 'cold' && this.live.cloth === undefined ? 'serious' : this._expr); }
   /** 语义动作 → 实际用的那段 */
   resolve(name) { const seat = !this.beast && SEAT.has(this.basePose); if (seat && UPPER.has(name) && !this.clips[name + '_sit'] && this.clips[name] && this.clips.sit) this.clips[name + '_sit'] = onSeat(this.clips[name], this.clips.sit); if (/_stand$/.test(name) && !this.clips[name] && this.clips.idle && this.clips[name.slice(0, -6)]) this.clips[name] = onSeat(this.clips[name.slice(0, -6)], this.clips.idle, name); /* 站着写、站着吹：上身照旧，腿是站着的 */ let n = name; if (seat && this.clips[name + '_sit']) n = name + '_sit'; else if (this.remap[name] && this.clips[this.remap[name]]) n = this.remap[name]; return [n, this.clips[n] || this.clips[FALL[name] + (seat ? '_sit' : '')] || this.clips[FALL[name]] || this.clips[FALL[FALL[name]]] || this.clips.idle || Object.values(this.clips)[0]]; }
   /** 走路类动作的两段（走、跑）和它们的步态 */

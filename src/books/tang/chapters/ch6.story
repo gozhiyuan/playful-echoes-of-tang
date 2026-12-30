@@ -91,14 +91,14 @@
 ? 我以为你在去[[夜郎|z_yelang]]的路上。
   @heart jing 1
   @bond libai 1
-  李白: 是在去夜郎的路上。走到这儿，路没了。
-李白: 牢里四个月，你也没来看我一眼。
+  李白|serious: 是在去夜郎的路上。走到这儿，路没了。
+李白|serious: 牢里四个月，你也没来看我一眼。
 @wait 600
-李白: ……不说了。
+李白|serious: ……不说了。
 @pose libai hold
 李白|serious: 你先别说话。替我念个东西。
 : 他从怀里摸出一张纸。折痕已经磨毛了，对着光能透过来。
-李白: 我念了四十几遍。我念的不作数。我念什么都像诗。
+李白|serious: 我念了四十几遍。我念的不作数。我念什么都像诗。
 @pose me read
 -> ch6_pardon
 
@@ -131,8 +131,8 @@
   我: “一切放免。”
 ? 停在这儿，看着他。
   @set c6_slow
-  李白: ……你存心的。
-  李白: 四十几遍，每回念到这儿，我都怕底下那句改了。
+  李白|serious: ……你存心的。
+  李白|serious: 四十几遍，每回念到这儿，我都怕底下那句改了。
   @wait 900
   我: 没改。“一切放免。”
 @pose me idle
@@ -152,7 +152,7 @@
 ? 你不信？
   @set c6_xin no
   @heart qi 1
-  李白: 上回也说没事了。我出了牢门，还没住热一张床，又判了长流。
+  李白|serious: 上回也说没事了。我出了牢门，还没住热一张床，又判了长流。
   李白|smile: 所以这回，我先笑着。笑错了再说。
 ? （把纸折好，放回他手里）
   @set c6_xin fold
@@ -163,12 +163,12 @@
 @pose libai idle
 @cam libai~me near
 我: 为什么[[忽然放人|z_sheshu]]？
-李白: 关中大旱。皇帝着急，把犯人放了，跟老天赔个不是。
+李白|serious: 关中大旱。皇帝着急，把犯人放了，跟老天赔个不是。
 @cam libai near
 李白|laugh: 我这辈子求过多少人啊。最后救我的，是不下雨。
 @if flag.truth=='told'
   李白|normal: 你在黄河边跟我说过，天下要大乱。
-  李白: 我后来天天等你说错。等了十年。
+  李白|serious: 我后来天天等你说错。等了十年。
   我: ……对不起。
   李白|smile: 赔什么礼。你又不是写的人，你是抄的人。
 @elif flag.truth=='half'
@@ -1347,7 +1347,7 @@
 @cam libai near
 李白: 贾兄，我跟你说句实话。
 李白|serious: 接了赦书，我没敢笑。先看了看后头有没有人。
-李白: 笑，是后来补的。
+李白|serious: 笑，是后来补的。
 ? 现在没人。不笑也行。
   @heart qing 1
   @bond libai 3
@@ -1419,15 +1419,15 @@
 @act libai point 1.6 &
 李白: 水边那块石头，你看见没有？上头有个字。
 @if flag.leave_word=='等'
-  李白: 我那天就停在它旁边。
-  李白: 差人拿着赦书跑下来，喊我的名字。我正看着那个“等”。
+  李白|serious: 我那天就停在它旁边。
+  李白|serious: 差人拿着赦书跑下来，喊我的名字。我正看着那个“等”。
   @cam libai near
-  李白: 我心想，还等什么？……就等着了。
+  李白|serious: 我心想，还等什么？……就等着了。
 @elif flag.leave_word=='归'
-  李白: 我那天就停在它旁边。看了一夜，没认出来。
+  李白|serious: 我那天就停在它旁边。看了一夜，没认出来。
   李白: 天亮差人来了，念完，我回头再看它，忽然就认得了。
   @cam libai near
-  李白: 归。少了一多半，还是个归。
+  李白|serious: 归。少了一多半，还是个归。
 @else
   李白: 我那天就停在它旁边。上水，船沉得要命。
   李白: 差人念完，我一回头，水正好齐着它。
@@ -1703,7 +1703,7 @@
 @pose me sit
 @cam libai~me mid
 @cam libai near
-李白: 你说，我要是走慢了，会不会有人追上来，说念错了？
+李白|serious: 你说，我要是走慢了，会不会有人追上来，说念错了？
 ? 不会。我念的，我认得字。
   @heart hao 1
   李白|smile: 盖印的人也认得字。
@@ -1713,7 +1713,7 @@
 ? （不说话，陪他坐着）
   @heart jing 1
   : 江水从左边来，往右边去。看久了，是我们在动。
-李白: 昨夜我没睡。睡着了，怕醒。
+李白|serious: 昨夜我没睡。睡着了，怕醒。
 @bond libai 2
 @pose libai idle
 @pose me idle
@@ -1780,7 +1780,7 @@
   : 他又喝了一口，没再问。
 ? 有人替你存的。
   @heart qing 1
-  李白: 谁会存给我？那时候没人认得我。
+  李白|serious: 谁会存给我？那时候没人认得我。
   李白: 那我替他喝了。
 ? 少喝点，要坐船。
   @heart qi 1
@@ -1814,7 +1814,7 @@
 @cam libai near
 @if flag.fog_line=='zhongjian'
   : 李白的脚停在半空。
-  李白: ……这句，我听过。
+  李白|serious: ……这句，我听过。
 @elif flag.c6_swim_talk
   > 这回我听着，不像骂人。
 @else
@@ -1866,8 +1866,8 @@
   李白: 来的时候，上水。有块石头像头[[黄牛|z_huangniu]]。有人嘱咐过我，别看它。
   李白: 我就闭着眼过。三天。闭着眼，更慢。
 @else
-  李白: 来的时候，上水。有块石头像头[[黄牛|z_huangniu]]，我看了它三天三夜。
-  李白: 早上开船，它在那儿。晚上靠岸，它还在那儿。头发就是那几天白的。
+  李白|serious: 来的时候，上水。有块石头像头[[黄牛|z_huangniu]]，我看了它三天三夜。
+  李白|serious: 早上开船，它在那儿。晚上靠岸，它还在那儿。头发就是那几天白的。
 @end
 @pass rp libai me model=rope
 @cam me~libai hands
@@ -1893,9 +1893,9 @@
 @cam libai~me near
 李白: 你看见没有？第三天傍晚，它才往后挪了那么一点。
 @cam libai side
-李白: 我坐在船上，一步没走。拉的是他们，白的是我。
+李白|serious: 我坐在船上，一步没走。拉的是他们，白的是我。
 @cam libai near
-李白: “[[三朝又三暮|c6_shangxia]]，不觉鬓成丝。”
+李白|serious: “[[三朝又三暮|c6_shangxia]]，不觉鬓成丝。”
 @cam libai close
 李白: 写完了，看看水里，还真是。
 @cam boatman mid
@@ -1948,7 +1948,7 @@
 @prop jar_float at boat+2.4,-.3,.6 model=wjug float
 @cam jar_float near
 : 回水湾里漂着个坛子，口朝天，慢慢地转。
-李白: 捞它！
+李白|surprise: 捞它！
 @goto me libai+-.1,0,-.55 now face=libai
 @pose libai idle
 @act libai reach 2.4 at=jar_float &
@@ -2009,7 +2009,7 @@
 @set c6_uppass
 : 两条船错开，也就一眨眼。
 @cam libai close
-李白: ……他到黄牛滩，还有三天。
+李白|serious: ……他到黄牛滩，还有三天。
 @prop boat_up off
 @pose libai sit
 -> ch6_wide
@@ -2032,7 +2032,7 @@
 @prop gg at libai/R model=ginger
 : 他把姜从嘴里拿出来，握在手里。
 @prop gg off
-李白: 听。
+李白|serious: 听。
 @cam boat face hold
 : 猿还在叫。可是已经在后头了，一声比一声薄。
 李白: 朝辞——
@@ -2140,13 +2140,13 @@
 李白: 家里的。
 我: 什么？
 李白: 水。上头下来的。我小时候喝的就是它。
-李白: 头一回出来，也是走到这儿，[[荆门|c6_jingmen]]。两边的山一下子没了，我有点慌。
+李白|serious: 头一回出来，也是走到这儿，[[荆门|c6_jingmen]]。两边的山一下子没了，我有点慌。
 李白: 那时候年轻，慌也不肯说。写了八句，写得很大。
 李白: “渡远荆门外，来从楚国游。山随平野尽，江入大荒流。”
 李白: “月下飞天镜，云生结海楼。”
 : 他朝江那边抬了抬下巴。
-李白: 末了两句，是跟它说的。
-李白: “仍怜故乡水，万里送行舟。”
+李白|serious: 末了两句，是跟它说的。
+李白|serious: “仍怜故乡水，万里送行舟。”
 ? “过了白帝城，再往西，是你小时候的家。”
   @set c6_home said
   @heart qing 1
@@ -2293,19 +2293,19 @@
 @hand libai none
 @wait 600
 @cam libai near
-李白: 早上那句话，你没接。
+李白|serious: 早上那句话，你没接。
 我: 你在牢里，我没来。
 @look libai fire
 @act libai nod 1.2 &
-李白: 嗯。
+李白|serious: 嗯。
 ? 我来不了。
-  李白: 我知道。
+  李白|serious: 我知道。
   @look libai me
   李白|smile: 我就是想有个人可以怪。
 ? 对不起。
   @look libai me
   @act libai shake 1.5 &
-  李白: 别。我就你一个能怪的，你一认错，我就没人了。
+  李白|serious: 别。我就你一个能怪的，你一认错，我就没人了。
 @look libai none
 @prop gun off
 @memo libai c6_blame
@@ -2318,14 +2318,14 @@
 @cam libai near
 李白|surprise: 你见着他了？在哪儿？
 我: 长安。困在城里，后来走出来了，穿着一双破麻鞋，去了凤翔。
-李白: 他托你说什么？
+李白|serious: 他托你说什么？
 @cam me near
 我: 他说，石门那天你没有回头，他知道的。
 我: 他说，你背挺得那么直，一看就是忍着。
 @cam libai mid
 @act libai sad 4 &
 : 李白的背慢慢弯下去一点。
-李白: ……他那个人。
+李白|serious: ……他那个人。
 @if flag.one_more_day
   我: 多出来的那天，他听你的，没有记。所以他天天想一遍，怕忘了。
   李白|sad: 早知道，就让他记了。
@@ -2342,12 +2342,12 @@
   @cam libai mid
   : 那张纸在嵩山的草里滚过，叫我折了十四年。他凑近火，一个字一个字地看。
   @cam libai near
-  李白: “痛饮狂歌空度日，飞扬跋扈[[为谁雄|d_feiyang]]。”
+  李白|serious: “痛饮狂歌空度日，飞扬跋扈[[为谁雄|d_feiyang]]。”
   @wait 1200
   李白: 他骂我呢。
   我: 他不敢给你看。
   李白|smile: 有什么不敢。骂得好。
-  李白: ……为谁雄。这个人，那会儿就看出来了，也不说一声。
+  李白|serious: ……为谁雄。这个人，那会儿就看出来了，也不说一声。
   @hand libai libai/B 800
   @prop dp off
   : 他把纸折好，没有还给我。
@@ -2405,7 +2405,7 @@
     @act libai cough 2
   @else
     我: 抄诗的姑娘自己放进去的。她抄了好些年。
-    李白: 你见着她，替我赔个不是。叫她白费了笔墨。
+    李白|serious: 你见着她，替我赔个不是。叫她白费了笔墨。
   @end
   @bond libai 4
   @set c6_told_burn
@@ -2463,29 +2463,29 @@
 李白: 他派人上庐山，请了我三回。三回！
 @if flag.told_yong=='yes'
   李白: 你二十五岁那年就告诉过我。
-  李白: 我光记住有人请，忘了问后头。
+  李白|serious: 我光记住有人请，忘了问后头。
 @elif flag.told_yong=='hint'
   @hand libai libai/F LR 5200 &
   @wait 500
-  李白: 你叫我看鞋。我看了。一只朝里，一只朝外。
-  李白: 我把朝里那只，也转过来了。
+  李白|serious: 你叫我看鞋。我看了。一只朝里，一只朝外。
+  李白|serious: 我把朝里那只，也转过来了。
 @elif flag.told_yong=='no'
   @look libai me/R
   @hand me me/B LR 2600 &
-  李白: 你当年瞒了我一句话，你的手知道。
-  李白: 瞒就瞒了。说了我也会去。
+  李白|serious: 你当年瞒了我一句话，你的手知道。
+  李白|serious: 瞒就瞒了。说了我也会去。
 @end
 @look libai fire
 @hand libai libai/B 3200 &
 @wait 500
-李白: 我想，总算有件事，非我不可了。
+李白|serious: 我想，总算有件事，非我不可了。
 @fx spark fire .4
 @wait 700
 李白|sad: 其实换谁都行。他们缺一个会写诗的。
 我: 后悔吗？
 @cam libai~me near
 @look libai me
-李白: 坐牢的时候后悔。出来又忘了。
+李白|serious: 坐牢的时候后悔。出来又忘了。
 @hand libai libai/H 2600 &
 @wait 500
 李白|smile: 我这个人，不长记性，只长头发。
@@ -2532,7 +2532,7 @@
 @elif flag.c6_xin=='no'
   李白: 早上你不信，我也没信。这会儿我有点信了。
 @else
-  李白: 那张赦书真断了。断在你折的那一道上。
+  李白|serious: 那张赦书真断了。断在你折的那一道上。
 @end
 @cam libai back
 : 他拿着那张纸走到水边。纸上剩二十八个字，东一个，西一个。
@@ -2549,7 +2549,7 @@
 @cam libai near
 我: 一日还？老丈说还得两天。
 李白|smile: 他算的是船。我心里只走了一日。
-李白: 来的时候，每一里我都认得。回去，一里也不想认得了。
+李白|serious: 来的时候，每一里我都认得。回去，一里也不想认得了。
 @quote 李白: 他算的是船。我心里只走了一日。
 @novel 他吐了一路。这件事诗里没有写。诗里也没有写老艄公，没有写那碗姜汤，没有写有人死死拽着他的腰带，没有写擦肩过去的那条船。都是我帮他扔的，一样一样，扔进水里。扔到最后剩二十八个字，船才走得那么轻。
 ? 有几个字，想问问你。
@@ -2570,8 +2570,8 @@
 @cam fire near
 : 火只剩一点红。
 @cam libai side
-李白: 有件事，我没跟人说过。
-李白: 二十五岁那年，出蜀，也从那个码头过。雾大，什么都看不见。
+李白|serious: 有件事，我没跟人说过。
+李白|serious: 二十五岁那年，出蜀，也从那个码头过。雾大，什么都看不见。
 @cam libai near
 李白: 我就喊了一嗓子：前头是什么地方？
 @wait 1000
@@ -2579,7 +2579,7 @@
 @if flag.fog_line=='jiangling'
   李白: 有个人应我：江陵，一千二百里。
   @cam libai near
-  李白: 我后来到哪儿都想问他，还有多少里。再没有人告诉过我。
+  李白|serious: 我后来到哪儿都想问他，还有多少里。再没有人告诉过我。
   李白|smile: 今天写“千里”，把他那二百抹了。他要是知道，得心疼。
   @cam me near
   我: 他不心疼。
@@ -2588,8 +2588,8 @@
   @cam libai near
   李白: 我气了好几年。我才出门，他说我会回来。
   @cam libai side
-  李白: 后来在牢里，我把这句话想起来了。
-  李白: 我想，他说会回来。那就是说，还出得去。
+  李白|serious: 后来在牢里，我把这句话想起来了。
+  李白|serious: 我想，他说会回来。那就是说，还出得去。
 @elif flag.fog_line=='zhongjian'
   李白: 有个人应我：水急，坐中间。
   @cam libai near
@@ -2601,31 +2601,31 @@
   李白: 我就信了，去了。逢人问我去哪儿，我都这么说。
   李白|smile: 他少说了两个字。很远。
 @elif flag.fog_line=='name'
-  李白: 有个人喊我：李白。
+  李白|serious: 有个人喊我：李白。
   @cam libai near
-  李白: 那时候，天底下还没有人认得我。
-  李白: 我后来不想写了，就想想那一声。总不能叫他喊错了人。
+  李白|serious: 那时候，天底下还没有人认得我。
+  李白|serious: 我后来不想写了，就想想那一声。总不能叫他喊错了人。
 @elif flag.fog_line=='huangniu'
   李白: 有个人应我：前头有块石头像黄牛，下回上水，别看它。
   @cam libai near
   李白: 我笑了一路。谁还上水啊。
-  李白: 去年冬天，差人押着我，过黄牛滩。我想起来了。
+  李白|serious: 去年冬天，差人押着我，过黄牛滩。我想起来了。
   @cam libai close
   李白|smile: 我把眼睛闭上了。心里说，听你的。
 @else
-  李白: 没有人应我。
-  李白: 可我听见他喘气了。
+  李白|serious: 没有人应我。
+  李白|serious: 可我听见他喘气了。
   @cam libai near
-  李白: 有个人在那儿，不肯告诉我。我想，那准是不好说。
+  李白|serious: 有个人在那儿，不肯告诉我。我想，那准是不好说。
   @cam libai side
-  李白: 后来每回遇上难处，我就想：哦，这就是他不肯说的那个。
+  李白|serious: 后来每回遇上难处，我就想：哦，这就是他不肯说的那个。
   李白: 这么一想，就好像有人陪着。
 @end
 @pose libai idle
 @goto libai me+.12,0,.62 speed=.9 face=me
 @pose libai sit
 @cam libai~me mid
-李白: 三十四年了，我一直想，那是谁。
+李白|serious: 三十四年了，我一直想，那是谁。
 @hand me me+-.06,.5,.5 9000 &
 @hand libai me+-.06,.45,.52 5200 &
 @wait 500
@@ -2633,12 +2633,12 @@
 @plate c6_palm
 : 他拉过我的手，翻过来，就着火光看。
 @cam libai~me mid
-李白: 早上那根桩子上的手印，比我的小一圈。
+李白|serious: 早上那根桩子上的手印，比我的小一圈。
 @hand me me+-.06,.5,.5 4000 &
 @hand libai me+-.06,.56,.51 2600 &
 @cam libai~me hands
 : 他把自己的手按上来，又拿开。
-李白: 跟你的，一般大。
+李白|serious: 跟你的，一般大。
 @if flag.leave_word
   李白: 石头上那个字，也缺胳膊。
 @end
@@ -2651,8 +2651,8 @@
 ? 是我。
   @set c6_confess yes
   @bond libai 4
-  李白: ……我就知道。
-  李白: 不对。我不知道。我是盼着它是。
+  李白|serious: ……我就知道。
+  李白|serious: 不对。我不知道。我是盼着它是。
 ? 你认错人了。
   @set c6_confess no
   @bond libai 3
@@ -2661,16 +2661,16 @@
 ? 你找他做什么？
   @set c6_confess ask
   @bond libai 3
-  李白: 不做什么。就想告诉他一声，我过来了。
+  李白|serious: 不做什么。就想告诉他一声，我过来了。
   我: ……他听见了。
 @cam libai near
 @if flag.fog_line=='silent'
   李白: 庐山底下，你爬上来，先喘了一阵。我就觉得耳熟。
 @else
-  李白: 庐山底下你一开口，我就觉得耳熟。
+  李白|serious: 庐山底下你一开口，我就觉得耳熟。
 @end
 @cam libai close hold
-李白: 没敢问。怕你说不是。
+李白|serious: 没敢问。怕你说不是。
 @quote 李白: 三十四年了，我一直想，那是谁。
 @if flag.fog_line=='silent'
   @novel 他说那年雾里没有人应他，可是他听见那个人喘气。他说往后每回遇上难处，就想，哦，这就是他不肯说的那个。我修书的时候遇到缺字，不补，留一个空框，旁边注：原缺。没想过有人会对着空框，看三十四年。
@@ -2689,7 +2689,7 @@
 > 那块姜，天没黑他就偷偷扔进江里了。我看见的。
 @look me libai
 李白|normal: 贾兄，你别看我，看水。
-李白: 你看人的时候，有时候像在算日子。别算。
+李白|serious: 你看人的时候，有时候像在算日子。别算。
 @look me fire
 ? 好，不算。
   @heart hao 1
@@ -2740,7 +2740,7 @@
   : 他没睁眼，举起一只手晃了晃。
   李白|smile: 下回，早点来。
   @if flag.c6_confess
-    李白: ……你也没有更早的了。
+    李白|serious: ……你也没有更早的了。
   @end
   @bond libai 1
   @novel 我叫了他。他没有睁眼，举起一只手晃了晃，赶蚊子似的。“下回，早点来。”他说。纸从江上漫过来，先没了对岸的山，再没了船，最后没了火。那只手是最后不见的。
