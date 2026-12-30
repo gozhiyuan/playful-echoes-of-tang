@@ -2,7 +2,8 @@
 import story from './story.story?raw';
 import { addArt } from '../../../../ui/cardart.js';
 import { onFlags, polyline } from '../_kit.js';
-const M = { cen: 'liuzongyuan', wu: 'cenxun', chen: 'woodcutter', gen: 'chaoheng', bing: 'soldier_tang', cook: 'villager_m', pipa: 'huji', horse: 'x_horse_bx' };   // 都是借来的模型，换人只改这里
+const M = { cen: 'bx_cen', wu: 'bx_wu', chen: 'bx_chen', gen: 'bx_gen', bing: 'bx_bing', cook: 'bx_cook', pipa: 'bx_pipa', horse: 'x_horse_bx' };   // 换人只改这里
+const MODELS = { bx_chen: { stand: 'woodcutter' }, bx_bing: { stand: 'soldier_tang' }, bx_pipa: { clips: { play: 'pipa' } } };   // 前两位的模型没到，先借人；她弹的是琵琶，不是琴
 async function setup(w, g) {
   const S = w.bx, api = (w.api ||= {}); S.models = M; let snow = -1, look = 0, first = true;
   const { LAY } = await import('./scene.js'), { crowd } = await import('../../../../engine/crowd.js'), P = (d, r) => [-14 + Math.sin(d * Math.PI / 180) * r, 12 + Math.cos(d * Math.PI / 180) * r], sit = (d, r, act, type = 'guard') => { const [x, z] = P(d, r); return [x, z, d + 180, true, { type, act, y: S.hall.y0 + .09, fix: true }]; };
@@ -30,7 +31,7 @@ addArt({
 const day = '!flag.bx_night', morn = 'flag.bx_dawn && !flag.bx_feast', feast = 'flag.bx_feast && !flag.bx_gate', gate = 'flag.bx_gate';
 export default {
   id: 'baixue', title: '白雪歌', poet: '岑参', year: '天宝十三载（754）八月', place: 'luntai', unlock: 'reach.ch5', lead: { ch: 'ch2', hear: '米七娘说，过轮台，八月里一夜就白了。', miss: '米七娘来的路上见过雪，你没有问她。' }, back: { road: 'x_baixue_stay', text: '雪上还有马蹄印的时候，你就转身了。' }, card: 'x_mayin',
-  blurb: '八月下雪了。有个人要回家，有个人要写诗，墨冻住了。', models: M,
+  blurb: '八月下雪了。有个人要回家，有个人要写诗，墨冻住了。', models: { ...MODELS },
   scenes: { x_luntai: () => import('./scene.js') },
   def: {
     id: 'baixue', no: '外传', title: '白雪歌送武判官归京', sub: '天宝十三载 · 八月 · 轮台', scene: 'x_luntai', variant: null, spawn: 'start', time: 'day', weather: 'none', music: 'none', story, start: 'bx_start', setup, models: Object.values(M), cat: true,

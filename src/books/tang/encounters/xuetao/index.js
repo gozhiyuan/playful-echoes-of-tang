@@ -3,7 +3,7 @@ import story from './story.story?raw';
 import { addArt } from '../../../../ui/cardart.js';
 import { onFlags } from '../_kit.js';
 import { sheet, thTex, unpack, DYE } from './fx.js';
-const M = { xue: 'granny', boy: 'boatman_young', niu: 'soldier_tang', li: 'chaoheng', ma: 'x_horse_xt' };   // 都是借来的模型，换人只改这里；大像另有其人（face），图没到就不摆
+const M = { xue: 'xt_xue', boy: 'xt_boy', niu: 'xt_niu', li: 'xt_li', ma: 'x_horse_xt' };   // 换人只改这里；大像另有其人（face），图没到就不摆
 const POEM = ['平临云鸟八窗秋', '壮压西川四十州', '诸将莫贪羌族马', '最高层处见边头'];
 async function setup(w, g) {
   const S = w.xt, T = w.THREE, api = (w.api ||= {}), F = () => g.state.flags, [TX, TZ] = S.LAY.tower, FY = S.LAY.floorY, { crowd } = await import('../../../../engine/crowd.js');

@@ -26,7 +26,6 @@ CAST={
  'chaoheng':D(hat='futou_plain',hath=.85,col=D(robe='#2f5444')),
  'hanyu':D(hat='futou',beard=FULL,bush=.018,fat=.20,col=D(robe='#24594a')),
  'jiadao':D(hat='wrap',hatc='#5f5f66',col=D(robe='#77747c',trim='#5f5d66')),
- 'liuzongyuan':D(face='liuzongyuan_suoli',hat='futou_plain',beard=SHORT,col=D(robe='#7f6d57',trim='#3f4b60')),
  'liuzongyuan_suoli':D(hat='douli',beard=SHORT,col=D(robe='#7f6d57',trim='#3f4b60')),
  'lishangyin':D(hairdo='top',col=D(robe='#5d5f6f',trim='#37374a')),
  # 船家茶棚
