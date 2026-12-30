@@ -1000,8 +1000,9 @@
   @set c3_deer called
   @heart hao 1
   我: 裴迪！在这儿！
-  @act deer alert .7 &
-  @wait 600
+  @act deer alert .7
+  @goto deer deer+-6,0,-7 run &
+  @wait 1100
   @hide deer
   : 它一跳就没了。树枝晃了三下。
   裴迪: ……什么在那儿？你在哪儿？我在哪儿？

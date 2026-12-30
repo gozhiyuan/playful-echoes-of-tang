@@ -491,6 +491,7 @@
 @sfx horse
 @cam horse mid
 @fx breath horse+0,1.5,1.3 2
+@act horse toss &
 : 棚里那匹马打了个响鼻。毛色青白相间，鬃毛剪成五瓣，每瓣扎了绳。
 沽酒童子: 那匹[[五花马|c_wuhuama]]倒是行。
 李白: 牵走！

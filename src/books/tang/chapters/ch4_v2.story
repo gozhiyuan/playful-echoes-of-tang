@@ -422,6 +422,7 @@
   沽酒童子: 认识。所以不赊。
 @sfx horse
 @cam horse mid
+@act horse toss &
 : 棚里那匹马打了个响鼻。青白相间，鬃毛剪成五瓣，每瓣扎了绳。
 沽酒童子: 那匹[[五花马|c_wuhuama]]倒是行。
 @goto libai horse+1.8,0,0 now
