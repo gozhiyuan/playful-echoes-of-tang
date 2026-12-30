@@ -4,6 +4,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as skClone } from 'three/addons/utils/SkeletonUtils.js';
 import { paintMat } from './paint.js';
 import { A, grab, gunzip, json } from './asset.js';
+import { packOf } from './pack.js';
 import { host } from '../platform/index.js';
 import { normalize, fitClips, ownClips } from './retarget.js';
 import { splitBoots, wearBoots } from './boots.js';
