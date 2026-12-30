@@ -606,10 +606,22 @@
 @end
 
 ## ch5_xm_day
-@cam xiaoman mid
+@goto me cl_x+-1.25,0,-.1 face=xiaoman
+@face xiaoman me
+@pose xiaoman sit
+@prop lan at xiaoman+-.1,0,.6 model=basket
+@prop tan at xiaoman+-.1,.14,.6 model=charcoal
+@pose player sit
+@wait 500
+@cam xiaoman~me mid
+@hand xiaoman lan+0,.3,0 R rub=.06 stay &
 @if flag.c5_wait && !flag.c5_wait_told
   @set c5_wait_told
+  @wait 900
+  @hand xiaoman none
+  @look xiaoman me
   小满: 师父，我一直有件事想不通。
+  @cam xiaoman near
   小满: 你走的第二天，我守着摊子等你，等睡着了。
   @if flag.c5_wait=='wick'
     小满: 醒来天亮了，灯还亮着。那点油，烧不了一夜的。
@@ -624,28 +636,49 @@
   ? ……是啊。
     @heart jing 1
     : 她看着我。看了一会儿，把脸转过去数炭。
+    @look xiaoman none
+    @hand xiaoman lan+0,.3,0 R rub=.06 stay &
     小满: 我就问问。
   ? 是我。
     @heart qing 1
     @wait 900
     小满: ……你怎么不叫醒我。
+    @cam xiaoman~me mid
+    @look xiaoman none
+    @hand xiaoman lan+0,.3,0 R rub=.06 stay &
     : 我答不上来。她也没有真的在等。
   @bond xiaoman 4
 @elif again && knows.c5_cold && !flag.c5_early
   @set c5_early
   @road c5_early
   我: 小豆抱过来，放在里头。脚先搓热。
+  @hand xiaoman none
+  @look xiaoman me
   小满: 还没冷呢。
   我: 会的。后半夜。
+  @prop bao at xiaoman/B model=babe
+  @pass bao xiaoman me
+  @hand me me+0,.42,.26 LR stay &
   : 她没有问我怎么知道。她把小豆抱过来，塞进我怀里，自己去找布。
 @else
+  @wait 700
   小满: 炭还是那一层。数了也不会多。
 @end
 ? 灯楼上的木头，拆几根能烧一夜。 {if !flag.lantern_wood && hour>0}
+  @hand xiaoman none
+  @hand me none
+  @prop bao off
+  @prop lan off
+  @prop tan off
   -> ch5_wood
 ? 那孩子怎么老捂着嘴？ {if !flag.c5_ajiu}
   @set c5_ajiu
+  @hand xiaoman none
+  @look xiaoman ajiu
+  @look me ajiu
+  @cam ajiu mid
   小满: 阿九。来的那天就不说话。不是哑巴，我听过他说梦话。
+  @cam shitou near
   石头: 他从前有个泥哨子，会学鸟叫。跑的时候丢了。
 ? 写假信那个，一匹绢？ {if !flag.c5_fake}
   @set c5_fake
@@ -653,19 +686,48 @@
   我: 写了？
   小满: 写了。没收绢。饭管饱，鞋收到了。
 ? 天黑吧。今晚就守在这儿。
+  @hand xiaoman none
+  @hand me none
+  @look xiaoman none
+  @prop bao off
+  @prop lan off
+  @prop tan off
+  @pose xiaoman idle
+  @pose player idle
   -> ch5_dusk_ask
 ? 我再上去看看。
+  @hand xiaoman none
+  @look xiaoman me
   小满: 小心鸟。
+@look xiaoman none
+@look me none
+@hand xiaoman none
+@hand me none
+@prop bao off
+@prop lan off
+@prop tan off
+@pose xiaoman idle
+@pose player idle
 @cam free
 
 ## ch5_wood
-@cam xiaoman near
+@goto me cl_x+-1.25,0,-.1 face=xiaoman
+@face xiaoman me
+@pose player sit
+@pose xiaoman sit
+@wait 600
+@look xiaoman none
+@prop zh at xiaoman+0,.14,.36 model=draft
+@hand xiaoman xiaoman+.1,.2,.36 L stay &
+@hand xiaoman xiaoman+-.1,.24,.38 R r=.07 stay &
+@cam xiaoman~me mid
 : 她没有马上说话。她在订纸，一针，又一针。
 @if flag.c2_hung
   小满: 最底下一层，左边数第三个钩子，是我的。你抱我挂上去的。
 @else
   小满: 我那盏灯，挂过最底下一层。左边数第三个。
 @end
+@hand xiaoman none
 ? 那就不拆了。
   @heart qing 1
   小满: 拆。
@@ -673,10 +735,15 @@
   @heart jing 1
   @wait 900
   小满: 拆吧。
+@look xiaoman me
 小满: 它本来就是拿来亮的。
 ? 走，一起去。（一个时辰）
   @hour
   @fade black 500
+  @prop zh off
+  @look xiaoman none
+  @pose xiaoman idle
+  @pose player idle
   @player lantern
   @goto xiaoman lantern+1.1,0,.5 now face=lantern
   @fade clear 600
@@ -701,6 +768,10 @@
   @novel 我和小满拆了灯楼。上元夜它有二十丈高，挂着五万盏灯，其中一盏上的字是我徒弟写的。外面烧成了炭，里头的木头还是黄的。我一根一根往下卸，每一根都看了看是谁做的。做得真好。
 ? 先想想别的办法。
   小满: 嗯。
+@prop zh off
+@look xiaoman none
+@pose xiaoman idle
+@pose player idle
 @cam free
 
 ## ch5_dusk_ask
@@ -735,16 +806,27 @@
 @elif flag.c5_stash || flag.c2_warn
   -> ch5_coal
 @else
+  @goto cat stove+-.72,.27,1.45,y now face=stove+-1.75,0,1.5
   : 酒肆塌了。瓦堆上蹲着一只黑猫，低头闻一条瓦缝，像是那底下应该有点什么。
 @end
 
 ## ch5_coal
+@goto cat stove+-.72,.27,1.45,y now face=stove+-1.75,0,1.5
+@goto me stove+-1.75,0,1.5 face=stove+-.75,0,1.5
+@cam me mid
 : 黑猫蹲在瓦堆上，低头闻一条瓦缝。
 ? 扒开瓦片。（一个时辰） {if hour>0}
   @hour
-  @act me crouch 2.4
+  @goto cat stove+-.9,0,2.5 &
+  @pose player crouch
+  @hand me stove+-1.2,.24,1.5,y LR r=.07 stay &
+  @cam me mid cut
   @sfx dig
+  @wait 1500
   : 我扒到指甲劈了一个。灶台压塌了，后头斜着一只篓。
+  @prop lou at stove+-1.3,.02,1.15,y model=basket
+  @prop tan at stove+-1.3,.16,1.15,y model=charcoal
+  @hand me lou+0,.2,0 LR rub=.03 stay &
   @if flag.c2_warn && !flag.c5_stash
     : 半篓炭，一点没烧着。木牌上刻着：往西了。炭留给卖灯的丫头。
     > 她数到了第十二年。她真走了。
@@ -752,6 +834,11 @@
     : 半篓炭，一点没烧着。木牌上记着账，头一行：贺监，金龟一只，不找。
     > 老头。这回算你请的。
   @end
+  @hand me none
+  @pose player idle
+  @prop lou off
+  @prop tan off
+  @cam free
   @item charcoal 1
   @road c5_coal
   @heart qi 1
@@ -760,6 +847,7 @@
   : 猫在那条瓦缝上坐下来，像是替谁占着位子。
 ? 等会儿再来。
   : 猫看了我一眼，又低下头去闻。
+@cam free
 
 ## ch5_dig
 @cam pole near
@@ -822,11 +910,19 @@
 @elif flag.c5_willow && !flag.c5_liu
   -> ch5_liu
 @elif flag.c5_kid1
+  @look shitou shitou+-.1,.05,.42
+  @hand shitou shitou+-.1,.05,.42 R r=.06 stay &
+  @cam shitou near
+  @wait 900
   石头: “鞋”字好难。我先写个“革”，剩下那半明天写。
+  @hand shitou none
+  @look shitou none
+  @cam free
 @else
   @set c5_kid1
   石头: 小满姐说你教过她三样东西。
   我: 哪三样？
+  @act shitou think 1.6 &
   石头: 写字，不还价，还有灯油要省着用。
   > 后两样不是我教的。
 @end
@@ -895,21 +991,44 @@
 
 // 藏诗：逢入京使。信袋的夹层里
 ## ch5_ben
+@pose player sit
+@prop xd at me+0,.16,.36 model=letterbag
+@hand me me+0,.24,.36 LR rub=.04 stay &
 @cam cl_k1 mid
 : 胡老卒的信袋，油布缝的，空了。底下还硬着一块。
 ? 拆开看看。
   @set c5_ben
-  @act me crouch 1.6 &
+  @prop xd to me+.62,0,.05 400 arc=.12 &
+  @prop bz at me+0,.2,.4 model=benzi
+  @hand me me+.13,.2,.4 L stay &
+  @hand me me+-.13,.22,.4 R stay &
+  @cam me hands
   : 夹层里一个巴掌大的本子，用别人扔掉的公文，翻过来订的。
   > 他不识几个字。画了人，画了马，旁边歪歪扭扭注两个字。
+  @hand me me+-.03,.23,.4 R r=.05 stay &
   : “张家女，平安。”“赵队正，平安。”“卖柴的，平安。”
   > 没有纸笔的人，就托他带一句话。他怕忘，都记下来了。
+  @hand me none
+  @cam cl_k1 mid
+  @look me xiaoman
   @wait 900
+  @look me none
+  @hand me me+.13,.2,.4 L stay &
+  @hand me me+-.12,.22,.42 R stay &
+  @sfx page
+  @cam me hands
   : 最前头几页黄得厉害。有一页画着两匹马，头对着头。
   : “岑书记。无纸笔。平安。”
   > 这个人，杜甫认得。
+  @hand me none
+  @prop bz off
 ? 放着吧。人都不在了。
+  @hand me none
+  @prop xd to me+0,.02,.6 500 arc=.12
   : 我把信袋翻过来，口朝下，搁在箱子上。
+@prop xd off
+@hand me none
+@pose player idle
 @cam free
 
 ## ch5_box
@@ -1083,45 +1202,71 @@
 
 ## ch5_sol_write
 @hour
-@goto me soldier d=.9
+@goto me soldier d=1.1
+@face soldier me
 @pose player write
+@prop pp at me+-.05,.14,.42 model=sheet
+@pose soldier crouch
+@cam soldier~me mid
+@look soldier pp
 守街的兵: 我娘在幽州。我姓田，排第五。出来的时候，说是去打猎。
 ? 写你平安，叫她别惦记。
   @set c5_soldier safe
   @heart qing 1
+  @look soldier me
   守街的兵: 对，对。平安。再写一句，说我长高了。
 ? 你想说实话吗？
   @set c5_soldier real
   @heart hao 1
+  @wait 900
+  @look soldier none
   守街的兵: ……写，娘，我不想打猎了。
   : 我照着写了，念了一遍。
   @act soldier nod 1.2
   : 他点点头，又叫我把那句划掉。
+  @look soldier pp
   守街的兵: 别划太黑。
 @pose player idle
-@pass pp me soldier model=sheet
+@pose soldier idle
+@look soldier none
+@prop pp to me/R 300
+@wait 320
+@pass pp me soldier
+@look soldier soldier/R
 守街的兵: 你这字，怎么少笔画？
 我: 我师门都这么写。
 @hand soldier soldier/B 1200 &
 守街的兵: 好。省墨。
 @prop pp off
+@look soldier none
 @road c5_tian
 @novel 我替一个叛军写了封家信。他十六七岁，姓田，幽州人，出门的时候别人告诉他是去打猎。我写的时候一直在想潼关那封信，想石头他爹。
 
 // ── 杜甫，天黑以前 ──
 ## ch5_du_day
-@cam dufu mid
+@goto me wall_me
+@face me dufu
+@prop bb at dufu/L model=benzi
+@hand dufu dufu/L R rub=.02 stay &
+@cam wall_me near
 @if flag.c5_yueye
   杜甫: 贾兄，回去吧。天要冷了。
 @elif !flag.c5_du1
   @set c5_du1
+  @wait 700
+  @hand dufu none
+  @look dufu me
   杜甫: 有太白兄的消息没有？
   ? 没有。
     @heart jing 1
     杜甫: 有人说他上了永王的船。船头风大，他一定站在船头。
   ? 他会回来的。
     @heart qing 1
+    @look dufu none
+    @hand dufu dufu/L R rub=.03 stay &
+    @sfx brush
     杜甫: 你说会，我就先记下。记在后头，等着勾。
+    @hand dufu none
     @memo dufu c5_gou
 @else
   杜甫: 第二十四户，问着了。姓陈，往南走了，有人看见。
@@ -1129,10 +1274,16 @@
   @lead fengqiao
 @end
 ? 坐下，陪他一会儿。（一个时辰） {if hour>0 && !flag.c5_yueye}
+  @prop bb off
+  @hand dufu none
   -> ch5_yueye
 ? 信袋夹层里，有个小本子。 {if flag.c5_ben && !flag.c5_kou}
+  @prop bb off
+  @hand dufu none
   -> ch5_kou
 ? 有封信是给你的。十一年前的。 {if flag.sq_letter=='carry' && !flag.c5_sq}
+  @prop bb off
+  @hand dufu none
   -> ch5_sq
 ? 墙上还有二十四户？ {if hour<1 || flag.c5_yueye}
   @if !flag.x_seen_fengqiao && !flag.x_fengqiao_done
@@ -1140,9 +1291,16 @@
     杜甫: 捎话回来，说苏州半夜还有人敲钟，敲得他睡不着。
     @lead fengqiao
   @end
+  @hand dufu none
+  @look dufu wallb
   杜甫: 有几户，怕是问不着了。先空着，不划掉。
 ? 我去别处看看。
+  @hand dufu none
+  @look dufu me
   杜甫: 草里走。
+@prop bb off
+@hand dufu none
+@look dufu none
 @cam free
 
 ## ch5_yueye
@@ -1869,11 +2027,17 @@
 
 ## ch5_leave
 @goto me xiaoman d=1.2
+@prop fee at xiaoman/L model=lamp
 @cam xiaoman~me mid
+@look xiaoman gate_k+1.6,1.2,1.4
+@act xiaoman beckon 1.8 &
 : 孩子们一个一个往回走。她数到最后一个，没有跟上去。
+@look xiaoman me
 小满: 你要走了。
 我: 你怎么知道？
+@look xiaoman me+0,.05,.1
 小满: 你站的样子。脚尖朝外。十岁那年我就看见了。
+@look xiaoman me
 ? 跟我走。出城，往南。
   @set xiaoman_leave urge
   @heart hao 1
@@ -1885,8 +2049,10 @@
   @end
   小满: 你每回都是来了，做一件好事，走了。
   小满: 好事做完，剩下的日子是我过。
+  @look xiaoman fee
   @wait 900
   : 她说完自己愣住了，像是不小心打翻了什么。
+  @look xiaoman me
   小满: ……灯给你。拿着。
 ? 你留下，是想好了的？
   @set xiaoman_leave stay
@@ -1896,10 +2062,15 @@
   : 她等了等，等我劝她。我没有劝。
   小满: ……你倒是变了点。
 @memo xiaoman c5_light
-@prop fee at xiaoman/R model=lamp
-@act xiaoman give 1.4 at=me &
-@prop fee to me/R 300 arc=.03
+@prop fee to xiaoman/R 200
+@wait 220
+@pass fee xiaoman me
+@hand me me+-.12,1.1,.34 R stay &
+@look me fee
 : 一盏灯，很小，糊得很匀，还没有点。上头一个字，墨没干透：“{word}”。
+@wait 500
+@look me none
+@hand me none
 @prop fee off
 @item xiaoman_lamp 1
 小满: 纸是边角料，没字的。别心疼。
@@ -1918,6 +2089,8 @@
 @end
 @quote 小满: 那我尽量别长太快。
 : 白从街那头漫过来，漫过灯楼，漫过草。
+@look xiaoman none
+@act xiaoman wipe 2.4 &
 : 她没有挥手，拿袖子擦了一下脸，擦得满脸是灰。
 @if flag.c5_whistle_given
   : 身后有鸟叫了两声。我知道是谁。

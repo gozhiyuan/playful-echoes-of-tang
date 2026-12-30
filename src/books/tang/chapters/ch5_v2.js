@@ -25,6 +25,9 @@ export default {
     { id: 'xm_c', name: '十岁的小满', model: 'xiaoman_child', at: 'stall', pose: 'sleep', era: 743, talk: 'ch5_wait', wander: 0 },
     { id: 'huji', name: '胡姬', model: 'huji', at: 'huji', pose: 'idle', era: 743, talk: 'ch5_o_huji', wander: 0 },
   ],
+  props: [
+    { id: 'wadui', model: 'wadui', at: 'stove+-.75,0,1.5', if: 'era==757' },   // 酒肆塌下来的瓦堆，猫蹲在上头
+  ],
   hotspots: [
     { id: 'pole', at: 'pole', r: 1.6, era: 757, label: '刻字的竹圈', node: 'ch5_pole', if: '!flag.c5_song' },
     { id: 'slab', at: 'slab', r: 1.6, era: 757, label: '石板', node: 'ch5_slab', if: '!flag.c5_song' },
@@ -67,7 +70,7 @@ export default {
     points: ['huabi', 'start', 'pole', 'slab', 'slab_x', 'lantern', 'stall', 'stall_me', 'toys', 'huji', 'stove', 'wallb', 'dufu', 'wall_me', 'soldier', 'letter', 'peidi', 'garden', 'gate', 'gate_s', 'gate_me', 'gate_k', 'gate_x', 'cl_in', 'cl_up', 'cl_x', 'cl_go', 'go_dufu', 'cl_box', 'cl_d', 'cl_k1', 'cl_k2', 'cl_k3'],
     panels: ['cellar'],
     cg: ['c5_street', 'c5_knife', 'c5_read', 'c5_wait', 'c5_burn', 'c5_pin', 'c5_spring', 'c5_gate', 'c5_liu'],
-    items: ['phone', 'lamp', 'jiuqi', 'whistle', 'hook', 'knife', 'liuzhi', 'book', 'benzi', 'letterbag', 'letter', 'coin', 'basket', 'sheet', 'inkstick', 'draft', 'babe', 'charcoal', 'timber', 'bundle', 'lantern', 'hairpin'],
+    items: ['phone', 'lamp', 'jiuqi', 'whistle', 'hook', 'knife', 'liuzhi', 'book', 'benzi', 'letterbag', 'letter', 'coin', 'basket', 'sheet', 'inkstick', 'draft', 'babe', 'charcoal', 'timber', 'wadui', 'bundle', 'lantern', 'hairpin'],
   },
   // 惊鸟：when = start 开头｜near 头一只抬头｜flush 惊起一回｜torch 火把转过来｜last 快到了
   lines: {
