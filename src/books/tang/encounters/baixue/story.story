@@ -562,7 +562,7 @@
 @goto wu horse+.5,0,.72 now face=horse+0,0,.72
 @hand wu horse+.02,1.42,.72 LR stay &
 @goto me horse_c+-2.03,0,-2.19 now face=wu
-@cam snow wide hold
+@cam horse_c wide hold
 @wait 700
 : 马槽边上有个影子，抱着马脖子。
 我: 武判官？
