@@ -66,7 +66,7 @@ CAST={
  'w8_dalang':D(hairdo='top',bun=.85,col=D(robe='#7f7160',trim='#695d4e')),
  'w8_douzi':D(hairdo='bald',stubble=.22,headk=1.40,col=D(robe='#7e7f78',trim='#686962')),
  # 外传
- 'cuihu':D(hairdo='top',col=D(robe='#86837d')),
+ 'cuihu':D(smile=.35,hairdo='top',col=D(robe='#86837d')),
  'cuihu_new':D(hairdo='top',col=D(robe='#56687a')),
  'shiyi':D(hairdo='top',col=D(robe='#8c4f41',skirt='#6f7a5c',trim='#74402f')),
  'laowei':D(smile=.12,hat='wrap',hatc='#7f8a6e',hair='#a5a29c',beard=FULL,bush=.013,knot=1,col=D(robe='#7d8570',trim='#687059')),
@@ -77,7 +77,7 @@ CAST={
  'xt_boy':D(face='qboy',hairdo='top',tie='#a07048',col=D(robe='#7f624a',trim='#66503c')),
  'pp_bai':D(face='baijuyi',hat='futou',hair='#aaa8a5',beard=(.26,.16,.03),col=D(robe='#7f9ba4')),
  'pp_pipa':D(face='pipanu',hairdo='top',col=D(robe='#aabd9f',skirt='#8ea58c',trim='#b8994c')),
- 'pp_ke':D(hat='futou',col=D(robe='#ae9f82')),
+ 'pp_ke':D(smile=.25,hat='futou',col=D(robe='#ae9f82')),
  'pp_shan':D(hairdo='top',hair='#d9d7d2',beard=LONG,col=D(robe='#3f5f8e',trim='#23283a')),
  'qt_zhi':D(smile=.12,hat='futou_out',beard=(.36,.42,.06),bush=.016,fat=.16,col=D(robe='#b5802f')),
  'qt_chl':D(hat='cap',beard=(.08,.34,.12),fat=.14,col=D(robe='#64846a')),

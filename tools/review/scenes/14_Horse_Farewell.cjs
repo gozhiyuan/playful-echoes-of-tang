@@ -1,0 +1,6 @@
+// 雪里送人：牵着马走一段，他上马，走远。看马的步子、缰绳、上马、骑着走、蹄印
+const enter = require('./_enter.cjs');
+module.exports = { title: '14 雪里送马', max: 60, start: '起点：调试直接进外传《白雪歌》“东门外”那一段，台词快翻到出门为止，之后全是真按键', shows: '跟着武判官和马在雪里走：马的步子和蹄印、人牵马、转到侧面看、他上马、骑着走远。',
+  setup: async (p) => { await enter({ ch: 'ch6' })(p); await p.evaluate(() => { const g = __game, k = Object.values(g.book.encounters || g.book.packs || {}).find((x) => (x.id || x.def?.id || '').endsWith('baixue')), F = { bx_met: 1, bx_desk: 1, bx_night: 1, bx_dawn: 1, bx_saw: 1, bx_wind: 1, bx_snow: 1, bx_woke: 1, bx_feast: 1, bx_ink: 1, bx_say: 'self' }; g.runner.halt?.(); g.ui.endTalk(); g.ui.chapterCard = async () => {}; g.explore({ ...k.def, start: 'bx_gate', spawn: 'gate_me', flags: { ...k.def.flags, ...F } }); }); await p.waitForFunction('__game.state._x&&__game.world&&__game.pl&&!__game._loading'); },
+  run: async (R) => { const go = async (T) => { const e = R.t + T; while (R.t < e) { await R.walk('wu', { near: 2.3, mode: true, max: Math.min(3, e - R.t) }); await R.sec(.25); } };
+    await R.read({ max: 70, hold: .05, stop: '__game.modeOn' }); await R.sec(1.5); await R.g(() => { __game.world.cam.dist = 4.6; }); await R.roll(); await go(11); R.log('转到侧面看马'); await R.look(-330, 0, 2.5); await R.sec(1.5); await R.look(330, 0, 1.6); await go(24); R.log('他上马走了'); await R.sec(14); } };

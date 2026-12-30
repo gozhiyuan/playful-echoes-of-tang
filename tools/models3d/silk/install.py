@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 H=Path(__file__).resolve().parent;R=H.parents[2];sys.path.insert(0,str(H));import cast
 from faces import WOMEN,GIRLS
 K=Path(os.environ.get('SILK_KIT','/tmp/claude-0/s/473412459574/scratchpad/silk32'));M=R/'public/assets/models';O=K/'fin'
-ids=sys.argv[1:] or [k for k,r in cast.CAST.items() if (K/f"face/raw/front_{r.get('face',k)}.png").exists()]
+ids=[k for k,r in cast.CAST.items() if k in sys.argv[1:] or r.get('face') in sys.argv[1:]] if sys.argv[1:] else [k for k,r in cast.CAST.items() if (K/f"face/raw/front_{r.get('face',k)}.png").exists()]
 O.mkdir(exist_ok=True)
 def one(b):r=subprocess.run([sys.executable,'-W','ignore',str(H/'forge.py'),*b,'--lo','--out',str(O)],capture_output=True,text=True);return r.stdout+('' if r.returncode==0 else r.stderr[-900:])
 n=3;print(*ThreadPoolExecutor(n).map(one,[ids[i::n] for i in range(n) if ids[i::n]]),sep='')

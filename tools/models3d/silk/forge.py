@@ -241,6 +241,8 @@ def make(id,a):
             z=P[:,2]-dz;ln=np.sin(np.arctan2(P[:,0],z)*70)*.5+np.sin(P[:,0]*900+P[:,1]*500)*.5;lim=o['eye']+.050+.105*sm(.0,.075,-z-.015)+.004*ln;k=(sm(-.006,.006,lim-P[:,1])*sm(-.008,.010,.045-z+.004*ln))[:,None];return C*(1-k)+hexc(r['hair'])*(.92+.12*ln)[:,None]*k
         sc=skin*np.array([.99,.965,.95]);st=r.get('stubble',0);H+=skull(o,ix['head'],sc,.09,under=info['fp'],rough=0,lift=.0004,front=front_hair,stub=lambda P,C:ring(P,C)*(1-st*.55*sm(0,.03,np.linalg.norm(P-np.r_[0,o['eye'],.1+dz],axis=1)-.10)[:,None]*(1-hexc(r.get('hair','#221f24')))))
     else:H+=skull(o,ix['head'],hc,.09,under=info['fp'],front=front_hair if hat is None or hat=='band' else None)
+    if hat in('futou','futou_out','futou_plain','cap','wrap'):   # 帽子底下的头发收一收，不许从帽顶钻出来
+        for p in H:t=sm(o['yb']+.012,o['yb']+.032,p.P[:,1]);p.P[:,0]*=1-.09*t;p.P[:,2]=o['zc']+(p.P[:,2]-o['zc'])*(1-.09*t);p.P[:,1]-=(p.P[:,1]-o['yb'])*.22*t;p.fix()
     h1,h2=ix['hair'],ix['hair2'];hd=r.get('hairdo','top');kit.scale=[r['scale']]*3 if 'scale' in r else kit.scale;bc=hc*1.15;hk=dict(tie=hexc(r.get('tie') or r['ribbon']) if r.get('tie') or r.get('ribbon') else (.32,.14,.12))
     if hat in('futou','futou_out','futou_plain'):H+=futou(o,ix['head'],h1,h2,hexc(r.get('hatc','#23232b')),r.get('hath',1.),ties={'futou':'down','futou_out':'out','futou_plain':'none'}[hat])
     elif hat=='cap':H+=cap(o,ix['head'],hexc(r.get('hatc','#201f27')),r.get('hath',1.))
