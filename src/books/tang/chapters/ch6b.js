@@ -55,7 +55,7 @@ export default {
     { when: 'first', t: '留一寸。剪到根，它就不长了。' }, { when: 'good', t: '这一把齐。' }, { when: 'high', t: '剪高了。阿娘要说你手松。' },
     { when: 'deep', t: '剪到根了……那一丛，明年得歇着。' }, { when: 'last', t: '窗纸上，两个人影都不动了。' }, { when: 'end', t: '剪了还长。人怎么不长？' } ] },
   add: {
-    models: { weiba: { file: 'villager_m' }, weiba_young: { file: 'player_m_tang' }, w8_dalang: { file: 'villager_m' }, w8_ajiu: { file: 'villager_f' }, w8_douzi: { file: 'child' } },   // 新模型画好以前先用这些顶着
+    models: { weiba: { stand: 'villager_m' }, weiba_young: { stand: 'player_m_tang' }, w8_dalang: { stand: 'villager_m' }, w8_ajiu: { stand: 'villager_f' }, w8_douzi: { stand: 'child' } },   // 新模型画好以前先用这些顶着
     cards: {
       yizhandeng: { name: '一盏灯', cat: 'ren', mood: 'qing', ch: 6, hidden: false, desc: '两个人隔着它，你看我，我看你。头发先被照见。' },
       chunjiu: { name: '春韭', cat: 'mu', mood: 'qing', ch: 6, hidden: false, desc: '下着雨才嫩。留一寸，明年还长。' },

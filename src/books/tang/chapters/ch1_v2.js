@@ -117,7 +117,7 @@ export default {
   },
   add: {
     // 还没做模型的人，先借别人的身子。做好了把 glb 放进 models/，删掉对应这一行
-    models: { zongshi: { file: 'villager_f' }, weizichun: { file: 'villager_m' }, envoy: { file: 'villager_m' }, groom: { file: 'child' }, shisheng: { file: 'villager_m' }, horse7: { file: 'horse' } },
+    models: { zongshi: { stand: 'villager_f' }, weizichun: { stand: 'villager_m' }, envoy: { stand: 'villager_m' }, groom: { stand: 'child' }, shisheng: { stand: 'villager_m' }, horse7: { file: 'horse' } },
     cards: {
       xiancha: { name: '咸茶', cat: 'ren', mood: 'jing', ch: 1, hidden: false, desc: '姜，盐，葱。咽下去，山就绿了。' },
       shixie: { name: '湿鞋', cat: 'ren', mood: 'hao', ch: 1, hidden: false, desc: '底子透光。从蜀中到这儿，三千里，一脚踢进潭里。' },

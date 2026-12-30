@@ -89,7 +89,7 @@ export default {
     ],
   },
   add: {
-    models: { libai_coat: { file: 'libai_mid' }, wineboy: { file: 'child' }, cornseller: { file: 'villager_f' }, kid_now: { file: 'xiaoman_child' }, tourist_m: { file: 'player_m' }, tourist_f: { file: 'xiaoman_adult' } },   // 还没有这几位的模型，先请人顶着
+    models: { libai_coat: { stand: 'libai_mid' }, wineboy: { stand: 'child' }, cornseller: { stand: 'villager_f' }, kid_now: { stand: 'xiaoman_child' }, tourist_m: { stand: 'player_m' }, tourist_f: { stand: 'xiaoman_adult' } },   // 还没有这几位的模型，先请人顶着
     cards: {
       luoyu: { name: '落羽', cat: 'ren', mood: 'qi', ch: 4, hidden: false, desc: '他一转身就飘出两根。他说是鹤。' },
       chuanbei: { name: '传杯', cat: 'ren', mood: 'hao', ch: 4, hidden: false, desc: '一只杯子绕着桌子走，走到后来，只剩两个人。' },
