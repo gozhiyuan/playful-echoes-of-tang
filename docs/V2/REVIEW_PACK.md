@@ -51,7 +51,7 @@
 | 项 | 现在 |
 |---|---|
 | 分支 | `v2`（V1 在 `main`，没有动过） |
-| 能玩的链接 | 公测版，全书（e896047）：https://claude.ai/artifact/WPTg7KM63P5GFU75DwPd6L 。录像比它早，录自各行写的提交 |
+| 能玩的链接 | 公测版，全书（8df47b1）：https://claude.ai/artifact/WPTg7KM63P5GFU75DwPd6L 。录像比它早，录自各行写的提交 |
 
 ## 这一轮改了什么
 
