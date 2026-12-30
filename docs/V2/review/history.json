@@ -1135,5 +1135,262 @@
     "errors": []
    }
   ]
+ },
+ {
+  "sha": "b3450b1",
+  "date": "2026-12-30T21:29",
+  "note": "每章都有切片；三篇外传换新画像",
+  "clips": [
+   {
+    "id": "01_Exploration",
+    "title": "01 探索",
+    "file": "01_Exploration.mp4",
+    "secs": 42.5,
+    "size": 20795351,
+    "sha": "b3450b1",
+    "peak": 0.581,
+    "shows": "白帝城码头一带自由走动：转镜头看四周，走一段坡，按住 F 揭到三十四年前，再揭回来，走近东西看提示。",
+    "notes": [
+     [
+      21.1,
+      "按住 F 揭"
+     ]
+    ],
+    "errors": []
+   },
+   {
+    "id": "03_Core_Gameplay",
+    "title": "03 核心玩法：拉纤",
+    "file": "03_Core_Gameplay.mp4",
+    "secs": 60,
+    "size": 20381088,
+    "sha": "b3450b1",
+    "peak": 0.914,
+    "shows": "跟纤夫一起拉船过黄牛滩：绳子绷紧的那一下按键，早了晚了都有反应；太阳从清早走到傍晚。故意按错两回。",
+    "notes": [
+     [
+      3.2,
+      "故意按晚"
+     ],
+     [
+      11,
+      "故意按早"
+     ]
+    ],
+    "errors": []
+   },
+   {
+    "id": "11_Opening",
+    "title": "11 开场",
+    "file": "11_Opening.mp4",
+    "secs": 57.4,
+    "size": 9119384,
+    "sha": "b3450b1",
+    "peak": 0.402,
+    "shows": "序章头一分钟：雪夜的修复室，走到书桌前，润纸，小周的电话按了免提，手里一边刷一边听。",
+    "notes": [],
+    "errors": []
+   },
+   {
+    "id": "12_Father_Son",
+    "title": "12 伯禽回来",
+    "file": "12_Father_Son.mp4",
+    "secs": 57.5,
+    "size": 10956079,
+    "sha": "b3450b1",
+    "peak": 0.516,
+    "shows": "当涂雪天，李白的儿子抱着药进门。三个选项里挑“把榻边的位子让给他”：台词、走位、李白抬手拍他的背。",
+    "notes": [],
+    "errors": []
+   },
+   {
+    "id": "14_Horse_Farewell",
+    "title": "14 雪里送马",
+    "file": "14_Horse_Farewell.mp4",
+    "secs": 54.9,
+    "size": 44315430,
+    "sha": "b3450b1",
+    "peak": 0.305,
+    "shows": "跟着武判官和马在雪里走：马的步子和蹄印、人牵马、转到侧面看、他上马、骑着走远。",
+    "notes": [
+     [
+      11,
+      "转到侧面看马"
+     ],
+     [
+      40.6,
+      "没走到 wu"
+     ],
+     [
+      40.9,
+      "他上马走了"
+     ]
+    ],
+    "errors": []
+   },
+   {
+    "id": "24_Same_Hand",
+    "title": "24 一般大的手",
+    "file": "24_Same_Hand.mp4",
+    "secs": 54.1,
+    "size": 14441291,
+    "sha": "b3450b1",
+    "peak": 0.422,
+    "shows": "五十九岁的李白说起三十四年前雾里的那一嗓子，挪过来拉住我的手，跟自己的比了比。看两个人伸手、手碰手、猫盘下来。",
+    "notes": [],
+    "errors": []
+   },
+   {
+    "id": "26_Bring_The_Wine",
+    "title": "26 嵩山夜宴",
+    "file": "26_Bring_The_Wine.mp4",
+    "secs": 26,
+    "size": 5901694,
+    "sha": "b3450b1",
+    "peak": 0.482,
+    "shows": "元丹丘家的酒席散到露台上，李白、杜甫、岑勋都在。看几个人同桌的坐姿、眼神、手里的酒。",
+    "notes": [],
+    "errors": []
+   },
+   {
+    "id": "27_Fly_Over_Lake",
+    "title": "27 梦里飞过镜湖",
+    "file": "27_Fly_Over_Lake.mp4",
+    "secs": 26.8,
+    "size": 6700146,
+    "sha": "b3450b1",
+    "peak": 0.497,
+    "shows": "李白的梦：两个人踩着月光飞过镜湖，落地时水边有个老头在钓月亮。",
+    "notes": [],
+    "errors": []
+   },
+   {
+    "id": "34_Side_Qiting",
+    "title": "34 外传《旗亭画壁》",
+    "file": "34_Side_Qiting.mp4",
+    "secs": 23.5,
+    "size": 4092594,
+    "sha": "b3450b1",
+    "peak": 0.576,
+    "shows": "雪天的旗亭酒楼，王昌龄、高适、王之涣围着火盆烤手，商量打赌。",
+    "notes": [],
+    "errors": []
+   },
+   {
+    "id": "35_Side_Huanghe",
+    "title": "35 外传《黄鹤楼》",
+    "file": "35_Side_Huanghe.mp4",
+    "secs": 23,
+    "size": 4749188,
+    "sha": "b3450b1",
+    "peak": 0.573,
+    "shows": "李白坐在台阶上不肯上楼，问墙上崔颢那首还在不在。",
+    "notes": [],
+    "errors": []
+   },
+   {
+    "id": "36_Side_Yanmen",
+    "title": "36 外传《雁门太守行》",
+    "file": "36_Side_Yanmen.mp4",
+    "secs": 22.8,
+    "size": 4012517,
+    "sha": "b3450b1",
+    "peak": 0.574,
+    "shows": "洛阳，李贺把诗卷投到韩愈门房。墙根已经有一堆没人看的卷子。",
+    "notes": [],
+    "errors": []
+   },
+   {
+    "id": "37_Side_Fengqiao",
+    "title": "37 外传《枫桥夜泊》",
+    "file": "37_Side_Fengqiao.mp4",
+    "secs": 28.8,
+    "size": 3819580,
+    "sha": "b3450b1",
+    "peak": 0.747,
+    "shows": "苏州城外，半夜，一条夜航船。睡不着的张继叫我坐下。",
+    "notes": [],
+    "errors": []
+   },
+   {
+    "id": "39_Side_Xuetao",
+    "title": "39 外传《筹边楼》",
+    "file": "39_Side_Xuetao.mp4",
+    "secs": 22.8,
+    "size": 3796325,
+    "sha": "b3450b1",
+    "peak": 0.616,
+    "shows": "筹边楼刚盖好，薛涛和李德裕在八面窗子中间说话。",
+    "notes": [],
+    "errors": []
+   },
+   {
+    "id": "40_Side_Zhuang",
+    "title": "40 外传《题都城南庄》",
+    "file": "40_Side_Zhuang.mp4",
+    "secs": 29,
+    "size": 6744634,
+    "sha": "b3450b1",
+    "peak": 0.576,
+    "shows": "清明，都城南边，崔护走了十五里路，走到一户开着桃花的人家门口。",
+    "notes": [],
+    "errors": []
+   }
+  ]
+ },
+ {
+  "sha": "9f1d43a",
+  "date": "2026-12-30T21:29",
+  "note": "每章都有切片；三篇外传换新画像",
+  "clips": [
+   {
+    "id": "31_Side_Tuiqiao",
+    "title": "31 外传《推敲》",
+    "file": "31_Side_Tuiqiao.mp4",
+    "secs": 22.8,
+    "size": 7465506,
+    "sha": "9f1d43a",
+    "peak": 0.606,
+    "shows": "贾岛骑着驴比划“推”和“敲”，撞进了京兆尹的仪仗。",
+    "notes": [],
+    "errors": []
+   },
+   {
+    "id": "32_Side_Jiangxue",
+    "title": "32 外传《江雪》",
+    "file": "32_Side_Jiangxue.mp4",
+    "secs": 23.5,
+    "size": 6906512,
+    "sha": "9f1d43a",
+    "peak": 0.584,
+    "shows": "大雪，江上一条船一个人。端着汤在岸上喊柳宗元。",
+    "notes": [],
+    "errors": []
+   },
+   {
+    "id": "33_Side_Yeyu",
+    "title": "33 外传《夜雨寄北》",
+    "file": "33_Side_Yeyu.mp4",
+    "secs": 23.6,
+    "size": 5847780,
+    "sha": "9f1d43a",
+    "peak": 0.572,
+    "shows": "巴山夜雨，李商隐在灯下等信。",
+    "notes": [],
+    "errors": []
+   },
+   {
+    "id": "38_Side_Pipa",
+    "title": "38 外传《琵琶行》",
+    "file": "38_Side_Pipa.mp4",
+    "secs": 22.8,
+    "size": 5526755,
+    "sha": "9f1d43a",
+    "peak": 0.666,
+    "shows": "浔阳江上，琵琶女坐下拧轴，白居易在听。看手指和琴。",
+    "notes": [],
+    "errors": []
+   }
+  ]
  }
 ]
