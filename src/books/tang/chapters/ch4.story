@@ -56,7 +56,7 @@
   @heart qi 1
   杜甫: 酒，米，盐，灯油。还有太白兄说过的话。
   杜甫: 分开记的。前头是花出去的，后头是挣回来的。
-  @prop acc at dufu+0,.62,.42 model=ledger
+  @prop acc at dufu+0,.62,.42 model=benzi
   @prop acc to dufu~me+0,.85,0 500 arc=.05
   我: 挺好。我叫贾淳。
   @prop acc off
@@ -136,7 +136,7 @@
     @bond dufu 2
     杜甫: 圣人[[赐的金子|c_cijin]]，他从长安出来，走到洛阳就散光了。
     杜甫: 他说[[千金散尽|d_qianjin]]，还会回来的。
-    @prop acc at dufu+0,.62,.42 model=ledger
+    @prop acc at dufu+0,.62,.42 model=benzi
     @act dufu give hold=.4 &
     @prop acc to dufu~me+0,.95,0 500 arc=.05
     @cam dufu~me hands
@@ -1537,7 +1537,7 @@
   @cam dufu near
   @goto me dufu d=1
   杜甫: 记全了。我怕他明日一早自己都忘了。
-  @prop nb at dufu+0,.46,.45 model=ledger
+  @prop nb at dufu+0,.46,.45 model=benzi
   @act dufu give 1.5 at=me &
   @wait 500
   @cam dufu~me near
@@ -1696,7 +1696,7 @@
 @face libai dufu
 @prop packD to dufu+.45,0,.1 500 arc=.1
 @pose dufu idle
-@prop nb at dufu/L model=ledger
+@prop nb at dufu/L model=benzi
 @cam dufu hands
 @act dufu think 5 &
 @wait 900
@@ -1877,7 +1877,7 @@
 @prop m2 off
 @prop m3 off
 @wait 1500
-@prop nb at dufu+0,.3,.5 model=ledger
+@prop nb at dufu+0,.3,.5 model=benzi
 @cam dufu near
 @pose dufu write
 : 吃完了，杜甫翻开本子，舔了舔笔。
@@ -1896,7 +1896,7 @@
 @cam dufu near
 @rest libai
 @goto libai libai+-.35,0,-.5 now face=dufu
-@prop nb at dufu/L model=book
+@prop nb at dufu/L model=benzi
 @pose dufu sit
 @act dufu dust 1.4 &
 @wait 700

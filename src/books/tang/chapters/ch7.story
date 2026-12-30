@@ -1773,7 +1773,7 @@
 : 月光铺在桌上，每只杯子里都有一个。没有谁的影子落单。
 @cam banquet wide
 @cam libai~dufu near
-@prop led at dufu/L model=ledger
+@prop led at dufu/L model=benzi
 @act dufu pickup 1.2 &
 @wait 700
 @act dufu write 3 &

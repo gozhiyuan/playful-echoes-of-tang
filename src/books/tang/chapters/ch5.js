@@ -29,7 +29,7 @@ export default {
     { id: 'ash', at: 'cellar_a+.3,.4,1.6', if: 'flag.c5_cold && !flag.burned && !flag.c5_fire && !flag.c5_dawn' },
     { id: 'babe', at: 'cellar_a+0,.3,.3', if: 'flag.c5_cold && !flag.c5_dawn' },
     { id: 'flame', at: 'cellar_a+.3,.44,1.6', if: '(flag.burned || flag.c5_fire) && !flag.c5_dawn' },
-    { id: 'bkD', model: 'ledger', at: 'dufu+0,.32,.42', if: '!flag.c5_letters' },
+    { id: 'bkD', model: 'benzi', at: 'dufu+0,.32,.42', if: '!flag.c5_letters' },
   ],
 
   hotspots: [

@@ -365,7 +365,7 @@
   @sfx crow
   @act dufu startle 1.2 &
   @prop bkD off
-  @prop bk2 at dufu/L model=book
+  @prop bk2 at dufu/L model=benzi
   : 他一哆嗦，合上了本子。
   @wait 1000
   杜甫: ……没事。是鸟。
@@ -1953,7 +1953,7 @@
 杜甫: 我方才数的。南边那几座，都在。
 @wait 2500
 @prop hp off
-@prop nb at dufu+0,.3,.45 model=ledger
+@prop nb at dufu+0,.3,.45 model=benzi
 @cam nb near
 @act dufu pickup 1.4 &
 : 本子翻到最后，还剩半页空白。
@@ -2031,7 +2031,7 @@
 @cam shitou~kid1 near
 杜甫: 石头。双儿。阿九。大头。小豆……
 @look dufu none
-@prop nb at dufu/L model=ledger
+@prop nb at dufu/L model=benzi
 @cam xiaoman~dufu near
 @act dufu write 1.2 &
 : 十三个名字，他一个没漏。念完，在本子上点了一点。
@@ -2114,7 +2114,7 @@
     @act soldier pointup 1.8 &
     : 竹骨上有一条很细的胶缝。
   @else
-    @prop nb at soldier/L model=ledger
+    @prop nb at soldier/L model=benzi
     @act soldier dust 1.8 &
     : 他翻开杜甫的本子。一页一页，全是人名。
   @end
@@ -2147,7 +2147,7 @@
   @prop bz at soldier/L model=bread scale=1.3
   @act soldier dust 1.4
   @prop bz to soldier+.3,.03,.5 400 arc=.1 &
-  @prop nb at soldier/R model=ledger
+  @prop nb at soldier/R model=benzi
   @act soldier shake 1.2 &
   @wait 500
   @prop nb to soldier+.35,.03,.6 400 arc=.1

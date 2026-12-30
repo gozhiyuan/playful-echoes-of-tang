@@ -36,7 +36,7 @@ export default {
     // 前景
     { id: 'w1', art: 'baidi/f_branch', x: 17.6, z: 2.4, y: 5.6, h: 2.6, sway: .5, blur: 1.2 }, { id: 'w2', art: 'baidi/f_reeds', x: 40.6, z: 2.6, dy: -1.3, h: 1.9, sway: 1.1, blur: 1.2, era: 745 }],
   words: [], items: {},
-  cg: { c4_river: { focus: [.5, .45] }, c4_cup: { focus: [.45, .55] }, c4_hair: { focus: [.5, .5], focusP: [.33, .5, .62] }, c4_night: { focus: [.5, .55], focusP: [.5, .55, .2] }, c4_part: { focus: [.5, .55], focusP: [.51, .55], how: 'pull' }, c4_kong: { focus: [.5, .55], focusP: [.51, .55], how: 'pull' }, c4_crack: { focus: [.5, .55] } },
+  cg: { c4_river: { focus: [.5, .45] }, c4_cup: { focus: [.52, .55], focusP: [.45, .5, .55] }, c4_hair: { focus: [.5, .5], focusP: [.33, .5, .62] }, c4_night: { focus: [.5, .55], focusP: [.5, .55, .2] }, c4_part: { focus: [.5, .55], focusP: [.51, .55], how: 'pull' }, c4_kong: { focus: [.5, .55], focusP: [.51, .55], how: 'pull' }, c4_crack: { focus: [.5, .55] } },
   // 声音：河只在 745 有，揭开就没了：2026 年听见的是人、小喇叭，和山下的公路。玩法 beimoting：杯子越空，河越响。
   sound({ x, k, w, mode: M, quiet }) {
     const c01 = (x) => Math.min(1, Math.max(0, x));

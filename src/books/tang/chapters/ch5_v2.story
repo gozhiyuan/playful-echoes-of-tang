@@ -223,7 +223,7 @@
 @end
 
 ## ch5_du_meet
-@prop bb at dufu/L model=book
+@prop bb at dufu/L model=benzi
 @cam dufu wide
 : 断墙底下坐着一个老人，膝上摊着个本子。
 @hand dufu dufu/H 2600 &
@@ -1143,7 +1143,7 @@
 ? 想家了？
   杜甫: 嗯。
   @look dufu none
-  @prop bb at dufu/L model=book
+  @prop bb at dufu/L model=benzi
   @hand dufu dufu/L R 2200 &
   : 他低头去翻本子，翻了几页，都是别人家的名字。
   @heart qing 1
@@ -1176,7 +1176,7 @@
 @goto me wall_me+0,0,.7
 @pose player sit
 @cam wall_me near
-@pass kb me dufu model=book
+@pass kb me dufu model=benzi
 @hand dufu dufu/R L &
 : 他接过去，先看本子是怎么订的。
 杜甫: 跟我一个毛病。
@@ -1656,7 +1656,7 @@
 ? 你那首里，有几个字我想问问。
   @ask c5_chunwang
 ? 天快亮了，走吧。
-  @prop bb at dufu/L model=book
+  @prop bb at dufu/L model=benzi
   @hand dufu dufu/L R 2000 &
   : 他把本子合上，拿草绳捆了两道。
   @prop bb off
@@ -1779,7 +1779,7 @@
     @hand soldier soldier+-.12,1.45,.36 stay
     : 他举起那盏灯，竹骨上有一条很细的胶缝。
   @else
-    @pass gl dufu soldier model=book
+    @pass gl dufu soldier model=benzi
     @hand soldier soldier/R L
     : 他翻开杜甫的本子。一页一页，全是人名。
   @end
@@ -1798,7 +1798,7 @@
 @else
   @show guard gate_x
   @goto guard gate_s d=.85 now
-  @prop gl at guard/R model=book
+  @prop gl at guard/R model=benzi
   @hand guard guard/R L
   @cam guard~dufu near
   : 饼一个一个掰开，本子抖了三遍，又去拆他的发髻。

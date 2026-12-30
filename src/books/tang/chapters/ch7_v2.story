@@ -2284,7 +2284,7 @@
   : 一个，两个，三个。都在。连猫也在，占了一张凳子。
 : 月光铺在桌上，每只杯子里都有一个。
 @hand dufu dufu/B 700
-@prop nb at dufu/L model=book
+@prop nb at dufu/L model=benzi
 @hand dufu dufu/H 1100 &
 @cam dufu hands
 : 杜甫摸出本子，舔了舔笔。
