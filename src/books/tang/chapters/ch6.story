@@ -1405,6 +1405,8 @@
 @set c6_word_talk
 @goto me libai d=1.05
 @cam libai~me near
+@look libai rock
+@act libai point 1.6 &
 李白: 水边那块石头，你看见没有？上头有个字。
 @if flag.leave_word=='等'
   李白: 我那天就停在它旁边。
@@ -1422,12 +1424,16 @@
   李白: 老丈说这叫“好走石”。我说，早说啊。
 @end
 @bond libai 2
+@look libai none
 李白: 刻的人是个急性子。该有的笔画，没给够。
 @look libai me
 @cam me near
 李白: 跟你写字，一个毛病。
+@look me rock
 : 我看水。水没有要帮我的意思。
 @memo libai c6_word
+@look me none
+@look libai none
 @cam free
 
 // ───────── 五、雾里的一句话 ─────────

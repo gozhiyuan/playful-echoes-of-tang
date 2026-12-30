@@ -883,19 +883,35 @@
 
 ## ch7_dapeng
 @goto me bedside
+@prop dp at me/R model=draft
+@pass dp me libai
+@hand libai libai+.12,.4,.32 L stay &
+@look libai dp
 @cam libai near
+@wait 900
 : 他低头看了一眼。
 李白: 谁叫你翻的。
+@look libai me
 李白: ……我二十几岁，在江陵，碰见一个老道士，说我有[[仙风道骨|d_xianfeng]]。
 李白: 我高兴坏了，回去写了一篇赋，说我是大鹏。
+@prop dp to libai+-.05,.45,.38 250
+@hand libai libai+.55,.95,.1 L 1500 &
+@hand libai libai+-.55,.95,.1 R 1500 &
 李白|laugh: 一翅膀[[九万里|d_dapeng]]！写得那个长啊。
+@look libai dp
+@hand libai dp+0,.05,0 R rub=.03 2000 &
 李白|normal: 这个是它的尾巴。那篇有头没尾，欠了快四十年。
+@cam libai near
 ? “中天摧兮”……是摔下来了？
+  @look libai me
   李白: 飞到半当中，没力气了。你往下看，还有一句：余风激兮万世。
   李白|smile: 它掉下来了，风还在刮。
 ? 九万里也不短了。
   李白|laugh: 对！你会说话！中天，也是天！
 @image dapeng
+@prop dp off
+@hand libai none
+@look libai none
 @item dapeng_gao -1
 @set c7_dapeng
 @road r7_dapeng
@@ -1031,8 +1047,15 @@
 小满: 在蜀中。听说种了菜，养了鸡，头发没剩几根了。
 @cam libai near
 : 李白没接，叫我念。
+@look me lt
+@hand me me+-.05,1.2,.34 LR stay &
+@cam me near
 我: “不见李生久，佯狂真可哀。世人皆欲杀，吾意独怜才。……”
 我: “……[[匡山|d_kuangshan]]读书处，头白好归来。”
+@look me none
+@hand me none
+@cam libai near
+@hand libai libai+.16,.74,.04 L rub=.03 1800 &
 李白: 我头上，他只见过一根白的。
 我: 剩下的他会算。
 李白|smile: 是。他那个人，什么都算得清楚。
@@ -1243,17 +1266,28 @@
 @if !flag.c7_26kids
   @set c7_26kids
   : 一队小学生，黄帽子。老师起了个头，三十几个人一起背。
+  @act pupil1 nod 2.4 &
+  @act pupil3 nod 2.4 &
   孩子们: 床——前——明——月——光——
+  @act pupil cheer 1.8 &
   : 有一个总比别人慢半拍，喊得最响。
+  @look pupil me
+  @look me pupil
   我: 这句原来是“看月光”。
   小学生: 考试考哪个？
+  @wait 700
   我: ……“明”。
   小学生|laugh: 那就“明”。
   > 他说得对。
 @else
+  @look pupil me/H
+  @act pupil point 1.6 &
   小学生|surprise: 你这个头发是真的吗？
+  @hand me me/B L 1200 &
   我: 真的。衣裳是借的。
 @end
+@look pupil none
+@look me none
 @cam free
 
 ## ch7_26_pine
@@ -2086,13 +2120,21 @@
 @goto me rock
 @cam moon wide
 @wait 900
+@look me rock+0,-.4,-6
 : 月亮在江心。不太圆，还差一点。
 : 江水一动，它就散成一片碎银子。一停，又慢慢拢回来。
 > 一千三百年以后我也看过它。隔着双层玻璃，看过一眼，就去关窗了。
 @image jiangyue
 @set c7_moon
+@prop zh at me/R model=cup
+@hand me me/R L stay &
+@cam me mid
+@look me zh
 > 他要我看仔细。看是带不回去的。我把盏子拿出来了。
 ? 舀一盏，端回去给他。
+  @prop zh off
+  @hand me none
+  @look me none
   @mode moon
   @set c7_cupmoon
   @if result=='win'
@@ -2102,9 +2144,14 @@
   @end
 ? 不舀。站在这儿，替他看完。
   @heart jing 1
+  @prop zh off
+  @hand me none
+  @cam moon wide
+  @look me rock+0,-.4,-6
   @wait 1200
   : 矶石上的雪没有人踩过。我把它从头到尾看仔细，像看一张要还给人家的画。
 @novel 我拿他的盏子去江边舀月亮。水要等它静，手也要静。端着往回走的那段路，我一直低着头看盏里。脚底下一会儿是雪，一会儿好像是石板，我没有顾上看。
+@look me none
 @cam free
 
 ## ch7_lastnight
@@ -2416,10 +2463,15 @@
   @set c7_preface
   @goto me desk_me
 @face me desk
+  @pose player sit
   @cam liyangbing near
+  @act liyangbing write 3 &
   : 他在给诗集写序。写到“公又疾亟”四个字，笔停在那里。
+  @look liyangbing me
   李阳冰: 他把稿子塞给我的时候，说，叔父，你字好，你来写。
   李阳冰: 他从来没夸过我的字。
+  @look liyangbing none
+  @act liyangbing write 3 &
   : “当时著述，[[十丧其九|c_shisangqijiu]]，今所存者，皆得之他人焉。”
   @if flag.burned
     > 十丧其九。有一箱去了哪儿，我是知道的。
@@ -2429,22 +2481,27 @@
     > 小满那几箱，往后也还是会散。不是今天。今天它们都在屋里。
   @end
   @if flag.c7_keep
-    李阳冰: 那壶酒。他……尝出来没有？
+    @look liyangbing me
+  李阳冰: 那壶酒。他……尝出来没有？
     ? 没有。他说是好酒。
       @act liyangbing nod 1.2 &
       : 他点了点头。
       李阳冰: 那就好。
       @memo liyangbing c7_shui
     ? 他说您半夜趴在雪里，多不容易。
+      @look liyangbing lampb
       : 他没有说话，把脸转到窗子那边去了。
       李阳冰: ……这个人。这个人。
   @end
+  @look liyangbing me
   李阳冰: 你姓贾。诗集里要不要提令尊一笔？
   我: 不用。
   李阳冰: 也好。他自己的事，都写在诗里了。
 @else
   : 他在抄清稿。每一个“太白”，都写得比别的字慢。
 @end
+@look liyangbing none
+@pose player idle
 @cam free
 
 ## ch7_cup
@@ -2490,9 +2547,12 @@
 @goto me wash_b
 @image canmo
 @cam xiaoman near
-@prop ys at xiaoman/R model=inkstone
-@hand xiaoman xiaoman+-.05,.1,.42 LR stay
+@hand xiaoman wash+-.1,.34,.68,y LR rub=.04 stay &
+@fx ink wash+-.1,.33,.7,y .3
+@pose xiaoman crouch
 : 小满蹲在水边洗砚台。墨化进江里，一缕一缕，走得很慢。
+@wait 700
+@look xiaoman me
 小满: 师父。
 @cam xiaoman close
 : 她没有哭。眼睛是肿的，已经洗过脸了。
@@ -2513,6 +2573,7 @@
 @cam xiaoman near
 小满: 他笑。他说，“别信诗里写的。”
 @cam xiaoman side
+@look xiaoman none
 小满: 收回来的诗，拢共还不到一成。
 小满: 余下的，在谁家墙上，在哪个和尚的柜子里，在谁肚子里。
 @cam xiaoman near
@@ -2523,8 +2584,10 @@
 ? 路上不太平。
   小满: 哪年太平过。
 @cam xiaoman near
+@look xiaoman me
 小满: 师父，我算过。两个人问，能快一半。
 @cam xiaoman side hold
+@look xiaoman wash+-.1,.33,.7,y
 小满: ……我就是说说。
 @cam me near
 > 我修了十年别人剩下的东西。每回都晚到一千年。
@@ -2592,6 +2655,9 @@
 ## ch7_return
 @cam xiaoman~me near
 我: 小满，我得回去。
+@hand xiaoman none
+@pose xiaoman idle
+@look xiaoman me
 小满: 我知道。
 ? 有样东西在等人修。我不揭开它，就什么都没有了。
   小满: 那你快去。纸不等人。
@@ -2599,6 +2665,10 @@
   小满|smile: 师父，我一个人行了二十年了。
 小满: 还没写好。写好了，我想办法给你。
 小满: 我不送了。送人的诗我抄得太多，没一首管用。
+@look xiaoman none
+@goto xiaoman wash+-.4,0,-2.6 speed=1.2
+@face xiaoman me
+@act xiaoman wave 1.6 &
 : 她走出去几步，又回过头来，很大声地说：
 小满: 师父！{word}字，我一天也没写错过！
 @if flag.c7_lun
