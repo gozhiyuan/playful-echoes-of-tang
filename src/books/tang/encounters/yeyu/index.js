@@ -10,7 +10,7 @@ function setup(w, game) {
     x_yy_in: [-15.2, 26.2, 75], x_yy_edge: [x - .6, z + 1.9, 180], x_yy_edge2: [x - 1.5, z + 1.2, 140], x_yy_me: [x - 1.28, z, 90], x_yy_li: [x + 1.28, z, 270], x_yy_ta: [x - 1.28, z, 90], x_yy_desk: [x, z - .1, 0, y], x_yy_candle: [x + .5, z - .28, 0, y + .34],
     x_yy_out: [x - 3.6, z + 4.6, 140], x_yy_pool: [sx, sz, q * 57.3 - 180], x_yy_poolc: [...POOL, q * 57.3, 17.2], x_yy_vat: [-16.1, 37.6, 220], x_yy_vatc: [-17, 36.6, 40, 17.4], x_yy_draft: [x - 1.5, z - 1.1, 215], x_yy_draftc: [x - 1.9, z - 1.8, 30, y], x_yy_leave: [-14.6, 28.6, 10],
   });
-  Object.assign(w.shots ||= {}, { 'x_yy_desk wide': [[-13.6, 19.1, 38.7], [-13.4, 18.15, 33.4], 46], 'x_yy_desk mid': [[-11.7, 18.55, 37], [-13.5, 18, 33.7], 46], 'x_yy_poolc over': [[-7, 19.7, 35], [-9.2, 17.25, 29.7], 42], 'x_yy_yuan wide': [[-19.8, 19.1, 24.6], [-13.6, 18.1, 31.6], 48] });
+  Object.assign(w.shots ||= {}, { 'x_yy_desk wide': [[-13.6, 19.1, 38.7], [-13.4, 18.15, 33.4], 46], 'x_yy_desk mid': [[-11.7, 18.55, 37], [-13.5, 18, 33.7], 46], 'x_yy_desk near': [[-13.3, 18.95, 35.75], [-13.3, 17.72, 34], 40], 'x_yy_draft near': [[-13.55, 18.8, 32.3], [-14.9, 18.3, 33], 42], 'x_yy_poolc over': [[-7, 19.7, 35], [-9.2, 17.25, 29.7], 42], 'x_yy_yuan wide': [[-19.8, 19.1, 24.6], [-13.6, 18.1, 31.6], 48] });
   w.lamp(x + .5, y + .95, z - .28, 6.5, '#ffb866', 1.25);
   // 漏雨声：将来那一头没有雨，就停
   const au = sounds(game); let dt0 = 1, quiet = false; (w.api ||= {}).yyDrip = () => au.drip(4, .2); w.onUpdate((t, dt) => { if ((dt0 -= dt) < 0) { dt0 = .5 + Math.random() * .9; if (!quiet && !game.modeOn && !game.paused) au.drip(Math.random() * 5 | 0, .05); } });
@@ -20,6 +20,7 @@ function setup(w, game) {
 addArt({
   x_xichuang(b) { const { g } = b; b.wash([[0, 0], [300, 0], [300, 420], [0, 420]], '#26323f', .78, 3); b.soft(b.blob(168, 262, 120, 120, .2), '#e6a552', .55, 34); g.save(); g.fillStyle = 'rgba(246,226,176,.88)'; g.fillRect(74, 92, 152, 178); g.strokeStyle = 'rgba(58,38,30,.9)'; g.lineWidth = 7; g.strokeRect(74, 92, 152, 178); g.lineWidth = 2.6; g.beginPath(); for (let i = 1; i < 6; i++) { g.moveTo(74 + i * 25.4, 92); g.lineTo(74 + i * 25.4, 270); } for (let i = 1; i < 6; i++) { g.moveTo(74, 92 + i * 29.6); g.lineTo(226, 92 + i * 29.6); } g.stroke(); g.fillStyle = '#efe2c6'; g.fillRect(143, 296, 13, 62); g.fillStyle = '#ffd46a'; g.beginPath(); g.ellipse(149, 284, 6, 14, 0, 0, 7); g.fill(); g.strokeStyle = 'rgba(205,220,228,.35)'; g.lineWidth = 1.2; g.beginPath(); for (let i = 0; i < 46; i++) { const X = (i * 67) % 300, Y = (i * 113) % 400; g.moveTo(X, Y); g.lineTo(X - 5, Y + 24); } g.stroke(); g.restore(); },
 });
+const xin = (N, L) => N.mesh([N.box(.21, .004, .29, { color: '#f1e7cf' }), ...L.flatMap((n, c) => Array.from({ length: n }, (_, i) => N.box(.016 + (i * 5 + c) % 3 * .003, .002, .018, { color: '#3a332e', pos: [.075 - c * .046, .003, -.115 + i * .034] })))]);
 export default {
   id: 'yeyu', title: '夜雨寄北', poet: '李商隐', year: '大中年间（847—858）', place: 'gorge', unlock: 'reach.ch7', lead: { ch: 'ch6', hear: '白帝城的积雨里，映着一扇点蜡烛的窗。', miss: '石阶的积雨里有一扇窗，你没有低头。' }, card: 'x_xichuang',
   blurb: '漏雨的亭子里有人写信。信上问归期，他写的是归期以后。', models: M,
@@ -30,9 +31,9 @@ export default {
       ...['she', 'friend'].map((k) => ({ id: 'ta_' + k, name: '那个人', model: M[k], at: 'x_yy_ta', pose: 'sit', if: `flag.yy_future && flag.x_yy_guess=='${k}'` })),
     ],
     props: [
-      { id: 'yy_cd', at: 'x_yy_candle', if: '', model: 'x_candle' }, { id: 'yy_letter', at: 'x_yy_desk+0,.41,0', if: '!flag.yy_met', model: 'letter', scale: 1.3 },
+      { id: 'yy_cd', at: 'x_yy_candle', if: '', model: 'x_candle' }, { id: 'yy_letter', at: 'x_yy_desk+0,.41,0', if: '!flag.yy_leak', model: 'xin0', scale: 1.3 },
       ...[[-.55, .1], [-.3, -.2], [.12, .2], [.42, .12], [-.62, -.22]].map(([a, b], i) => ({ id: 'yy_b' + i, at: `x_yy_desk+${a},.4,${b}`, if: '!flag.yy_leak', model: 'bowl' })), { id: 'yy_cup1', at: 'x_yy_desk+-.35,.41,.05', if: 'flag.yy_look || flag.yy_future', model: 'cup' }, { id: 'yy_cup2', at: 'x_yy_desk+.4,.41,.05', if: 'flag.yy_future', model: 'cup' },
-      ...[[-.2, .5], [.3, .35], [.05, .8]].map(([a, b], i) => ({ id: 'yy_p' + i, at: `x_yy_draftc+${a},.02,${b}`, if: '!flag.yy_draft', model: 'draft', rot: i * 50 })),
+      ...[[-.2, .5], [.3, .35], [.05, .8]].map(([a, b], i) => ({ id: 'yy_p' + i, at: `x_yy_draftc+${a},.02,${b}`, if: '!flag.yy_draft', model: 'zhituan', rot: i * 50 })),
     ],
     hotspots: [
       { id: 'pool', at: 'x_yy_pool', r: 2.6, label: '池水', node: 'yy_pool', if: 'flag.yy_look && !flag.yy_pool' }, { id: 'vat', at: 'x_yy_vat', r: 2.6, label: '缸', node: 'yy_vat', if: 'flag.yy_look && !flag.yy_vat' }, { id: 'draft', at: 'x_yy_draft', r: 1.9, label: '纸团', node: 'yy_draft', if: 'flag.yy_look && !flag.yy_draft' },
@@ -43,7 +44,12 @@ export default {
     ],
     sides: [],
   },
-  props: { x_candle: (T, N) => { const g = new T.Group(); g.add(N.mesh([N.cyl(.1, .12, .03, { color: '#4a3d35', pos: [0, .015, 0] }, 14), N.cyl(.022, .026, .3, { color: '#e9d9b4', pos: [0, .17, 0] }, 10)]), N.mesh([N.ball(.026, { color: '#ffd878', scale: [.75, 1.9, .75], pos: [0, .37, 0] }, 2)], N.solidMat({ emissive: 1 }))); return g; } },
+  props: {
+    // 信纸：xin0 只写了五个字，xin1 写满四行；剪烛花的剪子；揉掉的纸
+    xin0: (T, N) => xin(N, [5]), xin1: (T, N) => xin(N, [7, 7, 7, 7]),
+    jianzi: (T, N) => N.mesh([...[-1, 1].flatMap((s) => [N.box(.012, .125, .004, { color: '#8d9496', pos: [s * .007, .1, s * .002], rot: [0, 0, s * .11] }), N.box(.009, .07, .005, { color: '#4a4644', pos: [s * .013, .012, s * .002], rot: [0, 0, s * -.32] }), N.part(new T.TorusGeometry(.021, .0045, 6, 14), { color: '#4a4644', pos: [s * .026, -.036, 0] })]), N.cyl(.005, .005, .012, { color: '#c9b27a', pos: [0, .042, 0], rot: [Math.PI / 2, 0, 0] }, 8)]),
+    zhituan: (T, N) => { const g = new T.IcosahedronGeometry(.062, 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = 1 + .22 * Math.sin(x * 97 + y * 61) * Math.cos(z * 83 - y * 47); p.setXYZ(i, x * k, y * k * .8 + .045, z * k); } g.computeVertexNormals(); return N.mesh([N.part(g, { color: '#e9dfc4', jitter: .12 })]); },
+    x_candle: (T, N) => { const g = new T.Group(); g.add(N.mesh([N.cyl(.1, .12, .03, { color: '#4a3d35', pos: [0, .015, 0] }, 14), N.cyl(.022, .026, .3, { color: '#e9d9b4', pos: [0, .17, 0] }, 10)]), N.mesh([N.ball(.026, { color: '#ffd878', scale: [.75, 1.9, .75], pos: [0, .37, 0] }, 2)], N.solidMat({ emissive: 1 }))); return g; } },
   modes: { x_leak: () => import('./leak.js') },
   trials: { x_leak: { title: '接漏', place: 'gorge', scene: 'gorge', variant: null, at: 'start', time: 'night', weather: 'rain', desc: '屋顶漏了五处，碗只有一只。别让雨落在信上。', stars: ['接到雨小', '花了不到七处', '几乎没湿'], unit: '处', low: true, unlock: 'flag.x_yeyu_done' } },
   cast: { li: { name: '李商隐', model: M.li, portrait: M.li, alive: '约813—约858', side: 'yeyu', bio: '字义山，号玉谿生。一辈子在别人幕府里写公文，走了很多地方，写信问他哪天回去的人总也等不到。诗写得极美，也极不肯说清楚。许多首索性就叫《无题》。' } },

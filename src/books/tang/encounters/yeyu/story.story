@@ -25,8 +25,12 @@
 ## yy_meet
 @set yy_met true
 @goto me x_yy_edge face=li
+@cam x_yy_desk near
+@hand li yy_b3 stay
+@prop yy_b3 to x_yy_desk+.2,.4,.24 600 arc=.03 &
+@hand li x_yy_desk+.2,.44,.24,y stay 1500 &
+: 不是敲碗，是漏雨。桌上好几只碗，他一个人把它们挪来挪去。
 @cam li~me mid
-: 不是敲碗，是漏雨。桌上七八只碗，他一个人在碗中间挪来挪去。
 @act li startle
 李商隐: 别站那儿。
 @goto me x_yy_edge2 face=li
@@ -44,9 +48,10 @@
 @act li cough
 李商隐: ……雨大。
 > 好几句话，他没有一句是答我的。
-@cam li~me hands
+@cam x_yy_desk near
 @look me x_yy_desk
 : 桌上铺着一张信纸。开头五个字：君问归期，未……第六个字还没写。
+@cam li~me mid
 我: 有人问您哪天回去？
 @act li think 1.6
 李商隐: 问了三封信了。
@@ -60,7 +65,7 @@
 -> yy_letter
 
 ## yy_letter
-@prop yy_letter at x_yy_desk+0,.41,0 model=letter scale=1.3
+@prop yy_xin at x_yy_desk+0,.41,0 model=xin0 scale=1.3
 @warp me x_yy_me
 @pose me sit
 @pose li sit
@@ -112,12 +117,13 @@
 我: 回去以后怎么样？
 @act li pointup
 李商隐: 回去以后，有一扇西窗，窗下有一支蜡烛。
-@prop yy_scis at li/R model=tongs
-: 他拿起剪子，去剪烛花。
+@prop yy_scis at li/R model=jianzi
 @cam li~x_yy_candle hands
-@act li give
+@hand li x_yy_candle+0,.38,0,y r=.2 stay 2600 &
+: 他拿起剪子，去剪烛花。
 @sfx clink
-@fx spark x_yy_candle+0,.72,0 .6
+@fx spark x_yy_candle+0,.4,0 .6
+@wait 500
 -> yy_fold1
 
 ## yy_fold1
@@ -192,7 +198,7 @@
 @set yy_w1 true
 @goto me x_yy_pool face=x_yy_poolc
 @cam x_yy_poolc over
-@act me crouch 1.6 &
+@act me crouch 2.6 &
 @api yyDrip &
 : 池边四级石阶。水正往上走，走得很慢，可是不停。
 @wait 1500
@@ -207,10 +213,17 @@
 @set yy_vat true
 @goto me x_yy_vat face=x_yy_vatc
 @cam x_yy_vatc near
-@act me pat
+@hand me x_yy_vatc h=.82 r=.3
 @sfx drum
 : 声音是从这儿来的。一口倒扣的大缸，雨打在上头，像有人在里面敲门。
 > 诗里写夜雨，都爱写打芭蕉。
+@hand me none
+@cam me full
+@face me x_yy_poolc
+@wait 700
+@face me x_yy_in
+@wait 700
+@face me x_yy_draftc
 > 我转了一圈。这院子里没有芭蕉。
 @if flag.yy_pool && flag.yy_draft
 > 都看过了。回去告诉他。
@@ -221,8 +234,8 @@
 @set yy_draft true
 @goto me x_yy_draft face=x_yy_draftc
 @act me pickup
-@prop yy_d1 at me/R model=draft
-@cam me hands
+@prop yy_d1 at me/R model=sheet
+@cam x_yy_draft near
 : 架子底下一团一团的纸。我展开一张：“三月”，划了。
 : “端午”，划了。“中秋”，划了。“腊月，路若不冻”，划了两道。
 @act me think 1.4
@@ -243,10 +256,13 @@
 @act me nod
 我: 看清了。
 李商隐: 那我接着剪。你在旁边，小声提我。
-@prop yy_scis at li/R model=tongs
-@act li give
+@prop yy_scis at li/R model=jianzi
+@cam li~x_yy_candle hands
+@hand li x_yy_candle+0,.38,0,y r=.2 stay 1800 &
+@wait 700
 @sfx clink
-@fx spark x_yy_candle+0,.72,0 .6
+@fx spark x_yy_candle+0,.4,0 .6
+@wait 400
 @unpaint 1300
 @weather none
 @set yy_future true
@@ -268,11 +284,12 @@
   李商隐: 水漫过岸，鞋都漂起来了。
   那个人: 你坐在亭子里，鞋怎么漂的？
   @emote li 汗
-@cam li near
+@cam li~x_yy_candle hands
+@hand li x_yy_candle+0,.38,0,y r=.2 stay 2600 &
 : 烛花又长了，火苗矮下去。他伸手剪了一下。
-@act li give
-@fx spark x_yy_candle+0,.72,0 .6
+@fx spark x_yy_candle+0,.4,0 .6
 @sfx clink
+@cam li near
 那个人: 雨打在什么上头？
 ? “芭蕉。”
   我: （芭蕉。）
@@ -341,9 +358,10 @@
 -> yy_poem
 
 ## yy_poem
-@act li write 3 &
+@cam li near
+@hand li yy_xin stay
+@prop yy_xin at x_yy_desk+.36,.41,.12 model=xin0 scale=1.3 rot=90
 @pose li write
-@cam x_yy_desk mid
 : 他把信纸转过来，不划了，一口气往下写。
 @cam li side
 李商隐: 君问归期未有期，
@@ -358,6 +376,7 @@
 李商隐: 却话巴山夜雨时。
 @poem x_yeyu
 @pose li sit
+@prop yy_xin at x_yy_desk+.36,.41,.12 model=xin1 scale=1.3 rot=90
 @act me think 1.4
 我: 先生，[[“巴山夜雨”写了两遍|x_yy_twice]]。二十八个字，重了四个。
 李商隐: 修书的毛病。
@@ -366,10 +385,12 @@
 李商隐|smile: 不是一场雨。
 @emote me …
 > 我把那四个字又看了一遍。确实不是一场。
-@prop yy_letter to li/R 700 arc=.2
-@act li dust
-: 他把信折好。折了三折，没有封。
 @cam li near
+@hand li yy_xin stay
+@prop yy_xin at li/L model=xin1 scale=1.1
+@hand li li/L stay 1500
+@prop yy_xin at li/L model=letter
+: 他把信折好。折了三折，没有封。
 @look li me
 @wait 700
 李商隐: 你是从后头来的吧。
@@ -404,23 +425,25 @@
   李商隐: 没写，就还没有剪完。
   @act li nod
 @cam li~me hands
-@prop yy_letter at li/R model=letter scale=1.3
-@act li give
-@prop yy_letter to me/R 700 arc=.12
-@act me take
+@prop yy_xin at li/R model=letter
+@pass yy_xin li me
 李商隐: 往北的船，天亮开。劳驾。
 我: 收信的人写谁？
 @wait 600
 李商隐: 写“北”。他们认得。
 @image x_xichuang
-@cam x_yy_yuan wide
 @pose me idle
+@cam me near
+@hand me me/B 900
+@prop yy_xin off
+@cam x_yy_yuan wide
 @goto me x_yy_leave face=li
-@prop yy_letter off
-@act me wave 1.4 &
+@act me wave 1.4
+@prop yy_scis at li/R model=jianzi
 @cam li full
+@hand li x_yy_candle+0,.38,0,y r=.2 stay 2600 &
 : 我走到雨里，回头看。他又剪了一下烛花。
-@fx spark x_yy_candle+0,.72,0 .6
+@fx spark x_yy_candle+0,.4,0 .6
 @sfx clink
 @wait 700
 @cam x_yy_desk wide

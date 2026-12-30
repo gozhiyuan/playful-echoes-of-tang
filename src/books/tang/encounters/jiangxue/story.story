@@ -13,7 +13,7 @@
 @cam free
 @goto me x_jx_look face=hut
 @cam me side
-@act me knock &
+@act me wave &
 我: 有人吗——？
 @wait 900
 : 没有人答应。连个脚印都没有。
@@ -46,6 +46,8 @@
 阿婆: 天上掉下来的，还不晓得是谁家的。
 @cam granny full
 @act granny pickup
+@cam granny near
+@hand granny granny/H stay 1600 &
 : 她弯下腰，拈了一点，放进嘴里。
 @act granny think 1.4
 阿婆: 不咸。
@@ -64,9 +66,7 @@
 @prop soup at granny/R model=bowl
 @goto granny me d=1
 @cam granny~me hands
-@act granny give
-@prop soup to me/R 700 arc=.12
-@act me take
+@pass soup granny me
 @fx breath me/R 1
 阿婆: 姜汤。跑就洒，慢就凉，起风就站住。
 阿婆: 碗是我嫁过来那年的。记着。
@@ -81,6 +81,7 @@
 
 ## jx_shore
 @set jx_here true
+@prop soup at me/L model=bowl
 @goto me x_jx_shore face=liu
 @cam x_jx_far wide
 : 江上什么也没有。看久了，才看出有一条船。
@@ -101,7 +102,8 @@
 @emote me ？
 我: 什么三十五？
 @pose liu sit
-@hold liu fishrod
+@hold liu none
+@prop jx_rod at liu/L model=fishrod
 @look liu me
 柳宗元: 我三十五。
 @act me stumble &
@@ -115,14 +117,14 @@
 @pose me sit
 : 船晃了三晃。他斗笠上的雪滑下来半边，掉进江里，没有声音。
 @prop soup at me/R model=bowl
-@cam liu~me near
-@act me give
-@prop soup to liu/R 700 arc=.1
-@act liu take
+@cam liu~me hands
+@pass soup me liu
+@act liu drink hold=.45 &
+@cam liu near
 @if flag.jx_heat>=3
 @fx breath liu/R 1.4
 柳宗元|surprise: ……烫的。
-: 他两只手捧着，没有喝，先把脸凑到热气里。
+: 他一只手端着，没有喝，先把脸凑到热气里。
 @elif flag.jx_heat>=2
 @fx breath liu/R .8
 柳宗元: 还热着。
@@ -132,6 +134,7 @@
 我: 路上风大。
 柳宗元: 走这么远，凉的也算热的。
 @end
+@rest liu
 @cam liu near
 @if flag.jx_dogs
 柳宗元: 岸上的狗，还在骂雪？
@@ -144,11 +147,9 @@
 @end
 @wait 500
 柳宗元: 你替我拿一会儿竿。我腾不出手。
-@prop soup off
-@cam liu~me near
-@hold liu none
-@act liu give
-@act me take
+@cam liu~me hands
+@prop jx_rod to me/R 700 arc=.05
+@prop jx_rod off
 @hold me fishrod
 @set jx_drink true
 @cam me near
@@ -163,12 +164,17 @@
 @warp me x_jx_boat_me
 @pose me sit
 @pose liu sit
+@prop soup at liu/R model=bowl
+@hold me fishrod
 @cam liu~me mid cut
 @if flag.jx_fish
+@cam me near
 : 一条鱼。跟我的手指头差不多长。
-@prop fish1 at me/R model=smallfish
-@act me give
-@prop fish1 to liu/L 500 arc=.15
+@prop fish1 at me/L model=smallfish
+@cam me hands
+@wait 1100
+@cam liu~me hands
+@prop fish1 to liu/L 700 arc=.05
 @cam liu near
 @act liu think 1.4
 柳宗元: 它也是从上游下来的。
@@ -206,22 +212,23 @@
   : 我们一起看着北边。北边也是白的。
   @wait 1400
   柳宗元: 汤里姜放多了。
+  @cam liu near
+  @act liu wipe &
   : 他用袖子擦了擦脸。姜是放多了。
-  @act liu wipe
 ? “那碗汤，分她一口吧。”
   @set x_jx_sit 'pour'
   @heart qing 1
   我: 汤还有。分她一口吧。
   @look liu me
   @wait 700
-  @cam liu hands
-  @prop soup at liu/R model=bowl
-  @act liu bow
+  @cam liu side
+  @hand liu x_jx_wat+0,.35,1.5,y stay
   @sfx pour
   @fx breath x_jx_wat 1.4
   : 他把剩下的半碗，慢慢倒进江里。水面上冒了一小团白气，往北漂了一点，散了。
+  @hand liu none
+  @cam liu near
   柳宗元: 她怕冷。来这里，没赶上过雪。
-  @prop soup off
 @codex x_jx_mother
 @cam liu near
 @act liu cough
@@ -318,10 +325,10 @@
 @prop soup off
 @hold me none
 @time dusk
+@goto me granny d=1.5 now
+@cam granny~me mid cut
 @wait 600
 @fade clear 1400
-@goto me granny d=1.5
-@cam granny~me mid
 阿婆: 喝了没有？
 我: 喝了。
 阿婆: 碗呢？
@@ -366,7 +373,7 @@
 : 第二天早上，雪停了。
 @weather none
 @wait 700
-@prop soup2 at liu/R model=bowl
+@prop soup2 at liu/L model=bowl
 @cam x_jx_door near
 @act liu knock
 @wait 900
