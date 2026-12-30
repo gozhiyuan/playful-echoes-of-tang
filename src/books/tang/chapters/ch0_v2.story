@@ -126,8 +126,21 @@
   : 最上面那格放着我的失败作品。小周贴了张条：“教训”。
   @if !flag.c0_hu
     @set c0_hu
+    @act me take at=shelf
+    @prop cs at shelf+.02,1.14,.36 model=cshu rot=180
+    @hand me cs LR r=.08 stay
+    @cam shelf hands
     : 旁边一只碎酒壶，青黄釉，长沙窑的。隔壁组寄放的，拼了三年，还缺一片。
+    @cam shelf pot
+    @prop cs at shelf+.02,1.14,.36 model=cshu rot=115
+    @hand me none
+    @hand me shelf+.02,1.05,.36 R r=.05 stay
+    @sfx tap
     : 肚子上写着字，转到缺口，断了：“君生我未生，我生——”
+    @prop cs to shelf+.02,1.14,.55 500
+    @hand me none
+    @prop cs off
+    @cam me near
     > 不归我管。我把它往里推了推。
   @end
 @end
@@ -153,6 +166,8 @@
 @if !flag.c0_blink
   ? 关一下灯，歇歇眼。
     @set c0_blink
+    @cam lamp hands
+    @hand me lamp_on 900
     @api lamp off
     @sfx tap
     @cam inkdrop near
@@ -168,6 +183,8 @@
     : 走的时候记得关。
 @else
   ? 再关一次。
+    @cam lamp hands
+    @hand me lamp_on 900
     @api lamp off
     @sfx tap
     @cam inkdrop near

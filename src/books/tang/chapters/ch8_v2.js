@@ -17,7 +17,7 @@ export default {
     { if: '!flag.c8_scroll', text: '看看桌上的手卷', at: 'm_desk' }, { if: '!flag.c8_peel', text: '把剩下的命纸揭完', at: 'm_desk' }, { if: '!flag.c8_book', text: '去书架上，查一个字', at: 'm_shelf' },
   ],
   sides: [],
-  needs: { points: ['m_desk', 'm_desk_me', 'm_phone', 'm_book', 'm_window', 'm_lamp', 'm_shelf', 'm_shelf_me', 'm_door', 'm_door_in', 'm_chair', 'm_desk_b'], panels: ['m_desk', 'm_shelf'], cg: ['c8_full', 'c8_moon', 'c8_hu'], items: ['phone', 'book', 'mug', 'cup', 'note'] },
+  needs: { points: ['m_desk', 'm_desk_me', 'm_phone', 'm_book', 'm_window', 'm_lamp', 'm_shelf', 'm_shelf_me', 'm_door', 'm_door_in', 'm_chair', 'm_desk_b', 'm_kshu', 'm_kjuan', 'm_kxin'], panels: ['m_desk', 'm_shelf'], cg: ['c8_full', 'c8_moon', 'c8_hu'], items: ['phone', 'book', 'mug', 'cup', 'note', 'tashu', 'juan_wo', 'juan_bai'] },
   add: {
     codex: {
       c8_hu: { title: '壶上的诗', type: '疑', text: '长沙窑在今湖南长沙铜官一带，盛于中晚唐，工匠把民间流传的诗句写在瓷壶上。同一首“君生我未生”在好几件壶上见过，字句略有出入，都没有作者名。清人编《全唐诗》的时候，它们还在土里。今人补编唐诗，把它收进去了。', src: '长沙窑出土瓷器题诗，据通行介绍，没有对到考古报告；这一只缺片的壶是虚构' },

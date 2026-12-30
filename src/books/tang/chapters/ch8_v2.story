@@ -299,15 +299,26 @@
 
 ## ch8_keeps
 @set c8_kdone
-@cam m_book near
+@goto me m_book
+@cam m_kshu near
 @if flag.c8_dream
   : 外婆的书旁边，多了一本线装的书。昨晚没有。
+  @hand me m_kshu 1600
+  @set c8_h_shu
+  @prop kb at m_kshu y=0 model=tashu
+  @sfx paper
   : 前头几页有字，还配了图。越往后，字越少，后来就全是白的。
   > 第一句是：“那年冬天我三十出头，在西安修古书。”
+  @cam m_kshu face
   > 我没有写过书。
   ? 收进抽屉。
+    @prop kb to me/R 500
+    @act me reach
     : 抽屉里有个地方，大小正好。
+    @prop kb off
   ? 就摊在桌上。
+    @cam m_kshu near
+    @sfx paper
     : 风从窗缝里进来，把它翻回了第一页。
   @cam free
 @else
@@ -319,38 +330,65 @@
 ## ch8_keeps_look
 ? 翻开那本书。 {if !flag.c8_k1}
   @set c8_k1
+  @cam m_kshu near
+  @hand me m_kshu 1400
+  @set c8_h_shu
+  @prop kb at m_kshu y=0 model=tashu
   @sfx paper
   : 第一句是：“那年冬天我三十出头，在西安修古书。”
+  @cam m_kshu face
   > 我没有写过书。
+  @cam m_kshu near
+  @hand me m_kshu r=.12 2600 &
   : 往后翻，每一夜都在，哪天说了什么，没说什么，都在。还配了图。
   > 图里那个人，肩膀画得也太塌了。
+  @prop kb off
+  @set c8_h_shu false
   -> ch8_keeps_look
 ? 解开小手卷。 {if !flag.c8_k2}
   @set c8_k2
+  @cam m_kshu near
+  @hand me m_kjuan LR r=.1 1500
+  @set c8_h_juan
+  @sfx paper
   @if flag.verse_ch1 || flag.verse_ch2 || flag.verse_ch3 || flag.verse_ch4 || flag.verse_ch5 || flag.verse_c6 || flag.verse_ch7
+    @prop kj at m_kjuan model=juan_wo
     : 是我的诗。一句一句，都还记得是在哪儿接上的。
     > 有两处不通。他说过，别改。
     @if flag.verse_ch7_off
       : 末一首旁边，有一行小字。
       : “{f:verse_ch7_best}”，一作“{f:verse_ch7_mis}”。
+      @cam m_kshu face
       > 我校过几千个“一作”。头一回知道，另外那个字是怎么来的。
     @end
   @else
+    @prop kj at m_kjuan model=juan_bai
     : 一卷白纸，裁好了，裱好了，连轴头都装上了。
+    @cam m_kshu face
     > 有人给我留了地方。
   @end
+  @prop kj off
+  @set c8_h_juan false
   -> ch8_keeps_look
 ? 看看那叠信。 {if !flag.c8_k3}
   @set c8_k3
+  @cam m_kshu near
+  @hand me m_kxin 1200
+  @cam m_kshu face
+  @act me read 12 &
   : 收信人写的都是“贾兄”。有一封写的是“师父”。
   @if flag.w8_in
     : 有一封是包盐的纸，字很用力，开头是“阿叔”。
   @end
   > 没有贴邮票。
+  @rest me
   -> ch8_keeps_look
 ? 捆好，放回去。
+  @cam m_kshu near
+  @hand me m_kxin LR r=.06 1600
   @cam free
 ? 让它们晾着。
+  @cam m_kshu near
   : 光照过来，纸边上浮着一层细毛。
   @cam free
 
@@ -370,6 +408,7 @@
 ## ch8_door
 @if flag.x_zhuang_done
   : 门背后挂着一块小木牌，黑得发亮，字磨得只剩半边。
+  @act me reach 2 at=m_door &
   @if flag.x_zhuang_cui
     : 摸得出来，头一个字上头有座山。
     > 崔。她刻得深。
