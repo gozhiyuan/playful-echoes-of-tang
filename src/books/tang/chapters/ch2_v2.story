@@ -183,15 +183,20 @@
 // ───────── 二、起翘 ─────────
 
 ## ch2_edge
-@goto me pole d=.6
-@cam pole near
-@act xiaoman pointup 2 &
+@goto me pole+-.4,0,.42 face=pole &
+@goto xiaoman pole+.3,0,-.5 face=pole
+@cam pole mid
+@act xiaoman pointup 3 &
+@hand me pole h=1.3 stay &
 : 她踮着脚挂灯。我替她扶住竹竿。
+@cam pole near
 : 指甲底下，有什么翘起来一线。
 ? （按平它）
+  @cam pole mid
   @hand me pole h=1.1 1600 &
   : 按平了。一松手，又翘起来。跟庐山那块石头一样。
 ? （顺着往上掀一线）
+  @cam pole mid
   @hand me pole h=1.1 1600 &
   > 就看一眼。看一眼不算动手。
 @era 757
@@ -199,11 +204,14 @@
 @cg c2_ruin still 9000
 @wait 1200
 : 声音没了。
+@cg none
+@cam pole mid
 : 竹竿还在我手里，旧了，裂了。灯没有了，剩一个竹圈。
+@cam lantern wide
 : 街上一个人也没有。草从石板缝里长出来，长过了我的腰。
 @wait 1200
 : 灯楼烧得只剩架子。架子上停着乌鸦，坐得很满。
-@cg none
+@hand me none
 @cam pole near
 : 竹圈上拿刀刻了一个字，“{word}”。末一笔按得很重，收不住，划到了圈子外头。
 > 她还在写。
@@ -1017,19 +1025,36 @@
 @hour
 @goto me ww_me face=wangwei
 @pose player sit
+@hand wangwei ww+-.35,.52,.5 L 2600 &
 @cam wangwei near
 : 墙外是五万盏灯。墙里头，他把最低那根弦松了半圈。
+@look wangwei me/R
 王维: 您的手，是修东西的手。
+@look wangwei none
+@cam ww mid
+@look me me/R
 我: 您怎么知道？
+@look me none
 王维: 进门先看墙上哪里裂了。
+@pose wangwei play
+@cam ww mid
+@wait 3200
+@pose wangwei sit
+@hand wangwei ww+.14,.82,.44 R 6000 &
+@cam wangwei near
 : 他弹到一半，停了。手还悬着。
+@cam ww mid
 我: 后头呢？
 王维: 后头得有人接。
-@cam wangwei~chaoheng mid
+@face chaoheng me
+@act chaoheng point 2 at=peony &
+@cam chaoheng near
 晁衡|smile: 墙那边住着个会吹笛子的。他弹半支，弹了一个月了，人家在宫里，听不见。
+@cam me near
 我: 墙那边是李白。
 @cam wangwei near
 @wait 900
+@look wangwei gd_lb
 王维: 听过这个名字。
 @set silence asked
 @codex a_silence
@@ -1048,11 +1073,16 @@
   @set c2_half
   @heart jing 1
   王维: 多谢。
+@look wangwei me
 @image qiangqin
 @memo wangwei c2_half
 @bond wangwei 3
+@cam ww mid
 我: 我叫贾淳。
+@act wangwei nod 1 &
+@cam wangwei near
 王维: 贾君。辋川秋天好。人少。
+@look wangwei none
 @pose player idle
 @cam free
 

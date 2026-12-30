@@ -37,7 +37,7 @@ const hash = (x, z) => { const s = Math.sin(x * 12.9898 + z * 78.233) * 43758.54
 export async function changanEras(w, def) {
   const { N } = w, ch5 = w.eras[0] === 757, E = {}, crowds = { 743: [], 757: [] };
   const facade = (era) => {
-    const f = Object.create(w), po = era === 757; f.v2 = false; f.points = {}; f.updaters = []; f.crowdNear = null; f.litK = 1; for (const k of KEYS) f[k] = [];
+    const f = Object.create(w), po = era === 757; f.root = w; f.v2 = false; f.points = {}; f.updaters = []; f.crowdNear = null; f.litK = 1; for (const k of KEYS) f[k] = [];
     for (const [n, [x, z, d]] of Object.entries(PT)) f.points[n] = { x, z, yaw: d * D2R };
     Object.defineProperty(f, 'isNight', { get: () => po ? ch5 && w.timeName === 'night' : true }); Object.defineProperty(f, 'timeName', { get: () => po ? (ch5 ? w.timeName : 'day') : 'night' });
     f.circle = (x, z, r, h = 3) => { if (f.own || !(gone(x, z) || (po && inPit(x, z)) || (r < .6 && nearPt(x, z, .8 + r)))) w.circle.call(f, x, z, r, h); };
@@ -196,10 +196,10 @@ function signLamp(w, S) {
 /** 机位：键是“名字 景别”，竖屏另给的加“@”；[相机],[看向],视角 */
 function shots(w) {
   const S = w.shots = {}, s = (k, a, b, f = 40) => { S[k] = [a, b, f]; };
-  s('start wide', [1.9, 1.5, 47.4], [-.6, 4.4, 20], 50); s('stall near', [-.4, 1.5, 25.75], [3.1, 1.12, 26.5], 40); s('stall wide', [-.9, 1.6, 25.5], [3, 1.05, 26.4], 42); s('stall sign', [1.1, 1.3, 26.0], [3.1, 1.1, 26.5], 36); s('stall side', [2.5, 1.5, 24.2], [2.75, 1.08, 26.4], 44); s('pole near', [1.9, 1.9, 27.8], [3.4, 2.35, 29.9], 34); s('slab near', [-3.7, 1.55, 26.2], [-5.9, .15, 24.1], 38);
+  s('start wide', [1.9, 1.5, 47.4], [-.6, 4.4, 20], 50); s('stall near', [-.4, 1.5, 25.75], [3.1, 1.12, 26.5], 40); s('stall wide', [-.9, 1.6, 25.5], [3, 1.05, 26.4], 42); s('stall sign', [1.1, 1.3, 26.0], [3.1, 1.1, 26.5], 36); s('stall side', [2.5, 1.5, 24.2], [2.75, 1.08, 26.4], 44); s('pole near', [1.9, 1.9, 27.8], [3.4, 2.35, 29.9], 34); s('pole mid', [.3, 1.35, 26.9], [3.1, 1.55, 29.1], 46); s('slab near', [-3.7, 1.55, 26.2], [-5.9, .15, 24.1], 38);
   s('lantern wide', [-3.4, 1.3, 2.2], [.6, 7.4, -13], 58); s('lantern low', [2.7, .95, -2.9], [-.7, 2.6, -7.8], 46);
   s('hz near', [-27.3, 1.95, -3.7], [-30.1, 1.7, -5.15], 44); s('stage wide', [-13, 1.5, -2.2], [-20, 1.9, -6.2], 50); s('wallb wide', [18, 1.7, -24.6], [19, 1.4, -33], 46); s('wallb near', [17.4, 1.6, -30], [20.1, 1.5, -32.6], 40); s('dufu wide', [15.4, 1.35, -34.6], [19.6, 1.55, -28.8], 46); s('wall_me near', [16.55, 1.8, -31.6], [18.45, .62, -29.3], 42); s('letter mid', [17.2, 1.25, -41.8], [19.6, .7, -44.6], 42);
-  s('ww wide', [29.8, 1.5, 34.2], [36.4, 1.7, 38.8], 44); s('peony near', [30, 1.5, 32.4], [32.4, .55, 35], 38); s('garden wide', [42.4, 1.7, 33.6], [49.6, 1.7, 39.4], 48); s('garden mid', [45.4, 1.6, 35.2], [48.9, .6, 37.6], 40); s('palace mid', [52.2, 1.5, 35.8], [68, 6.4, 35.4], 52);
+  s('ww wide', [29.8, 1.5, 34.2], [36.4, 1.7, 38.8], 44); s('ww mid', [31.7, 1.4, 40.6], [35.1, .8, 38.4], 42); s('peony near', [30, 1.5, 32.4], [32.4, .55, 35], 38); s('garden wide', [42.4, 1.7, 33.6], [49.6, 1.7, 39.4], 48); s('garden mid', [45.4, 1.6, 35.2], [48.9, .6, 37.6], 40); s('palace mid', [52.2, 1.5, 35.8], [68, 6.4, 35.4], 52);
   w.point('huabi', -29.2, -5.4, 270); s('huabi near', [-28.35, 1.72, -4.7], [-30.1, 1.2, -5.42], 40); s('huabi wide', [-25.3, 1.72, -5.35], [-29.6, 1.1, -5.6], 46);
   s('drum mid', [-51.4, 1.4, 5.4], [-55.6, 1.95, .6], 46); s('gate wide', [-48.4, 1.9, 9.6], [-60.8, 3.1, 6.4], 48); s('soldier mid', [18.4, 1.6, -20.6], [16, 1.35, -23], 36); s('peidi mid', [25.8, 1.45, 33.4], [23.4, .85, 35.6], 40);
   s('cl_x near', [30.7, -4.6, 58.7], [30, -4.95, 60.5], 50); s('cl_x wide', [27.9, -4.45, 59.8], [32.6, -5.3, 56.4], 64); s('cl_box near', [32.1, -4.5, 55.5], [30, -5.45, 54.4], 50); s('cl_k1 mid', [31.8, -4.75, 58], [34, -5.4, 55.8], 46); s('cl_k2 mid', [31.4, -4.7, 57.6], [33.9, -5.4, 59.3], 46);
