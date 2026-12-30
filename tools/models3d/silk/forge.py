@@ -82,6 +82,8 @@ def face(kit,front,o):
     if o.get('hat') in(None,'band','scarf'):   # 发际线以上照画上的来：画里是头发的地方留着，别处补成发色
         hc=skin if o.get('hairdo')=='bald' else hexc(o['hair']) if 'hair' in o else cand;gy,gx=np.mgrid[:512,:512]/512.;e=Lb[[127,356]];ey=e[:,1].mean();cx=c[0];hw=abs(e[1,0]-e[0,0])/2;bgc=np.median(px[4:40,4:40].reshape(-1,3),0);dh=np.abs(px-hc).max(2);ds=np.abs(px-skin).max(2);db=np.abs(px-bgc).max(2)
         rr=np.hypot((gx-cx)/(hw*1.02),(gy-ey)/((ey-Lb[10,1])*1.0));isface=1-sm(.98,1.10,rr);from scipy.ndimage import label;lb=label(db<=np.minimum(dh,ds))[0];out_=np.isin(lb,[v for v in np.unique(np.r_[lb[2],lb[:200,2],lb[:200,-3]]) if v]);hairy=np.asarray(Image.fromarray(((~out_)*255).astype('u1')).filter(ImageFilter.GaussianBlur(1.5)))/255.;up=1-sm(ey-.03,ey+.01,gy);keep=(np.clip(isface+hairy*(rr<1.62),0,1) if o.get('hairdo')!='bald' else 1-sm(.92,1.30,rr))[...,None];tex2=px*keep+hc*(1-keep);tex=tex2*up[...,None]+tex*(1-up[...,None])
+        if o.get('clean'):   # 鬓角几笔碎发：头发壳子没盖到的地方，补成皮肤
+            kc=(sm(o['clean'],o['clean']+.07,rr)*sm(.50,.66,np.abs(gx-cx)/hw)*(1-sm(ey-.015,ey+.02,gy))*(1-sm(1.32,1.4,rr)))[...,None];tex=tex*(1-kc)+skin*np.array([1.,.985,.97])*kc;jag=.012*np.sin(gy*260)+.008*np.sin(gy*610+1);xs=np.abs(gx-cx)/hw;hh=np.clip((ey-gy)/(ey-Lb[10,1]),0,1.3);kt=(sm(-.012,.018,xs+jag-(.93-.20*hh**1.5))*(1-sm(ey-.035,ey-.012,gy))*(1-sm(1.32,1.4,rr)))[...,None];tex=tex*(1-kt)+hc*kt
     else:hc=hexc(o.get('hair','#221f24'))
     tex=np.clip(tex*np.array([1.0,.95,.89]),0,1);skin=np.clip(skin*np.array([1.0,.95,.89]),0,1);hc=np.clip(hc*np.array([1.0,.95,.89]),0,1);tex[:20,:20]=1
     fp.U=np.clip(U,.002,.998);fp.C[:]=1;fp.tag='face'
