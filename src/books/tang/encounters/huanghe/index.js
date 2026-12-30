@@ -35,7 +35,7 @@ export default {
       { id: 'win_s', at: 'win_s', r: 1.5, label: '推开南边的窗', node: 'hh_win_s', era: 760, if: 'flag.hh_dui && !flag.hh_sdone && !flag.hh_pin' },
       { id: 'gap', at: 'gap', r: 1.3, label: '补那两个字', node: 'hh_gap', era: 760, if: 'flag.hh_pin && !flag.hh_bu' },
     ],
-    props: [{ id: 'hh_bi', at: 'libai/R', if: '!flag.hh_ban', model: 'brush' }],
+    props: [{ id: 'hh_bi', at: 'libai/R', if: '!flag.hh_ban', model: 'brush' }, { id: 'hh_shi', at: 'li', if: '!flag.hh_up', model: 'shi_shi' }, { id: 'hh_hu', at: 'li+.52,.1,.3,y', if: '!flag.hh_up', model: 'wjug' }, { id: 'hh_wan', at: 'jiang/L', if: '!flag.hh_up', model: 'bowl' }, { id: 'hh_tong', at: 'tong', if: '!flag.hh_let', model: 'huitong' }, { id: 'hh_tong', at: 'tong2', if: 'flag.hh_let', model: 'huitong' }],
     gazes: [],
     goals: [
       { if: '!flag.hh_met', text: '台阶上坐着一个人', at: 'li_me', actor: 'libai' }, { if: '!flag.hh_saw', text: '上楼，看那首诗还在不在', at: 'wall_me' }, { if: '!flag.hh_up', text: '下去告诉他', actor: 'libai', at: 'li_me' }, { if: '!flag.hh_dui', text: '到窗口去', actor: 'libai', at: 'li_w' }, { if: '!flag.hh_pin', text: '开开窗，或者跟他说句话', actor: 'libai', at: 'li_w' }, { if: '!flag.hh_bu', text: '还缺两个字', at: 'gap' }, { if: '', text: '天黑了' },
@@ -46,6 +46,11 @@ export default {
   props: {
     bi_ping: (T, N) => N.mesh([N.cyl(.0055, .0055, .2, { color: '#a98a55', rot: [0, 0, Math.PI / 2], pos: [0, .008, 0] }, 8), N.cyl(.0085, .0015, .045, { color: '#26221f', rot: [0, 0, Math.PI / 2], pos: [-.122, .009, 0] }, 8)]),
     qiangpi: (T, N) => N.mesh([N.box(.15, .11, .022, { color: '#d9d0bb', rot: [0, 0, .2], jitter: .3 }), N.box(.09, .07, .024, { color: '#cfc4aa', pos: [.06, .05, 0], rot: [0, 0, -.4], jitter: .3 }), ...[[-.03, .02, .5], [.02, -.01, -.4], [.0, .03, 1.3]].map(([x, y, a]) => N.box(.05, .011, .026, { color: '#2a2521', pos: [x, y, 0], rot: [0, 0, a] }))]),
+    // 湿石头：他坐的那一块是干的，四周一圈水印；灰桶；抹子（柄在后头）；一串钱
+    shi_shi: (T, N) => N.mesh(Array.from({ length: 13 }, (_, i) => { const a = (i / 12 - .5) * 3.5, r = .78 + (i % 3) * .34; return N.part(new T.CircleGeometry(.34 + (i * 7 % 4) * .05, 14).rotateX(-Math.PI / 2).scale(1.15, 1, .8), { color: i % 2 ? '#7d7768' : '#8a8374', pos: [Math.sin(a) * r, .008 + i * .0012, Math.cos(a) * r], jitter: .1 }); })),
+    huitong: (T, N) => N.mesh([N.cyl(.2, .16, .34, { color: '#80603f', pos: [0, .17, 0] }, 12), N.cyl(.175, .175, .02, { color: '#f0ebde', pos: [0, .335, 0] }, 12), ...[.08, .27].map((y) => N.cyl(.187 + y * .06, .184 + y * .06, .025, { color: '#5b4330', pos: [0, y, 0] }, 12)), N.part(new T.TorusGeometry(.19, .011, 6, 16, Math.PI).rotateX(.95), { color: '#6b5036', pos: [0, .33, 0] })]),
+    mozi: (T, N) => N.mesh([N.cyl(.013, .015, .12, { color: '#6b4a32', rot: [Math.PI / 2, 0, 0], pos: [0, 0, -.06] }, 7), N.box(.075, .008, .17, { color: '#8d9490', pos: [0, -.012, .1] }), N.box(.06, .012, .09, { color: '#f0ebde', pos: [0, .0, .12], jitter: .1 })]),
+    qianchuan: (T, N) => N.mesh([...Array.from({ length: 9 }, (_, i) => N.part(new T.TorusGeometry(.0105, .005, 5, 14).rotateX(Math.PI / 2 + (i % 2 ? .12 : -.1)), { color: i % 2 ? '#9a7a45' : '#8a6c3c', pos: [0, -.03 - i * .009, 0] })), N.cyl(.002, .002, .16, { color: '#7a3b2c', pos: [0, -.05, 0] }, 4)]),
     wen2: (T, N) => N.mesh([[-.012, 0], [.014, .004]].map(([x, y]) => N.part(new T.TorusGeometry(.0088, .0042, 5, 18).rotateX(Math.PI / 2).scale(1, .5, 1), { color: '#9a7a45', pos: [x, y, 0] }))),
   },
   modes: { x_hh_dui: () => import('./dui.js'), x_hh_pin: () => import('./pin.js') },

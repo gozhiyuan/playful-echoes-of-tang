@@ -121,7 +121,6 @@
 @prop lp at weiba/L model=lantern
 @hand weiba weiba+.12,1.25,.3 L stay &
 @cam door near
-@cg w8_lamp push 6500
 : 门开了。两个人隔着一盏灯，你看我，我看你。
 @image yizhandeng
 卫八: 你找谁？
@@ -135,7 +134,6 @@
 ? 先让他进屋吧。
   卫八: 对，对。你看我。
   : 他嘴上说着，脚没有动，还在看。
-@cg none
 @quote 卫八: 你怎么淋成这样。
 @show dalang wall
 @cam wall mid
@@ -285,14 +283,16 @@
 -> w8_meal
 
 ## w8_meal
+@set w8_ate
 @warp player t_me
-@cg w8_table pull 6500
+@pose me sit
+@cam table near cut
+@wait 1500
 : 热气一上来，谁的头发是什么颜色，都看不清了。
 @image huangliang
 女人的声音: 米不够，[[掺了黄米|w8_huangliang]]。将就吃。
 杜甫: 香。
 卫八: 他从前在我家，也是这个字。我娘天天等着听第二个。
-@cg none
 @cam douzi near
 豆子: 阿伯吃三碗了。
 @cam table wide
@@ -799,7 +799,6 @@
   @act dufu laugh 1.8 &
   : 杜甫也笑了。笑着笑着，两个人都去看那座山。
 @look dufu none
-@cg w8_door pull 6000
 @cam door wide
 @goto dufu door_du+0,0,-3.2 speed=1.5
 @face dufu weiba
@@ -807,11 +806,12 @@
 @wait 900
 @goto dufu tree speed=1.5
 @face dufu weiba
+@cam tree mid
+@act dufu wave 1.6 &
 : 杜甫走出去二十来步，回头。又走，又回头。
 @cam weiba mid
 : 第三回，卫八还在，灯也还提着。
 @look weiba none
-@cg none
 @bond dufu 3
 @road w8_bye
 @poem w8_weiba
@@ -952,10 +952,8 @@
 @cam libai mid
 : 李白没有答。他看见了我，也没有觉得奇怪。
 @cam libai near
-@cg w8_dream push 6500
 : 月光照在他脸上，亮得看不清。
 @image luoyue
-@cg none
 ? 看他的鞋。
   @look me libai+0,.05,.1
   @look libai libai+0,.05,.2

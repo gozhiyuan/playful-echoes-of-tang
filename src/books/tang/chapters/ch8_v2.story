@@ -433,14 +433,13 @@
 
 // 藏诗：长沙窑的酒壶。序章里翻过架子第二层的人才看得见
 ## ch8_hu
-@goto me m_pot_me
-@cg c8_hu push 9000
+@goto me m_pot_me+.85,0,.1 face=m_pot
+@cam m_pot near
 : 寄放的那只酒壶，不知道谁挪到了窗光底下。
 : 缺的那片还缺着。字倒是看得比夜里清楚。
 > “[[君生我未生|c8_hu]]，我生君已老。君恨我生迟，我恨君生——”
 : 缺口就在这儿。
 > 一千多年前，窑上的人把这四句写在壶肚子上，好多卖几文钱。
-@cg none
 @cam me near
 @if flag.c8_dream
   > 说的是谁和谁，我一时想不起来。
@@ -538,9 +537,8 @@
   @novel 第二十卷，《把酒问月》。题目底下有一行小字，是他自己注的：“故人贾淳令予问之。”后人的注只有一句，贾淳，生平不详。黄河边上我随口托过他一件事，说完就忘了。
 @end
 @wait 1200
-@cg c8_moon pull 7000
+@cam m_window wide
 @wait 2600
-@cg none
 @cine c7_wenyue
 @poem c7_wenyue
 @codex z_jiachun
@@ -754,9 +752,8 @@
 : 后人的注只有一句：贾淳，生平不详。
 @wait 1800
 @prop vol off
-@cg c8_moon pull 7000
+@cam m_window wide
 @wait 2600
-@cg none
 @cine c7_wenyue
 @poem c7_wenyue
 @codex z_jiachun

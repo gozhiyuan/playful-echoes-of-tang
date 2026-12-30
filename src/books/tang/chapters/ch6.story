@@ -103,7 +103,7 @@
 -> ch6_pardon
 
 ## ch6_pardon
-@cg c6_pardon push 6000
+@cam libai near
 @image shezhi
 : 起头几行是官话，绕了三个弯。要紧的在末尾。
 ? 往下念。
@@ -134,7 +134,6 @@
   李白: 四十几遍，每回念到这儿，我都怕底下那句改了。
   @wait 900
   我: 没改。“一切放免。”
-@cg none
 @pose me idle
 @cam libai near
 李白: 末了那四个字。再来一遍。
@@ -576,14 +575,13 @@
 ? 再坐一会儿。
   @wait 1500
   : 太阳挪过一根柱子。她忘了我在这儿。
-@cg c6_song pan 7000
+@cam tealady near
 茶棚娘子: “巴水急如箭，巴船去若飞。”
 : 说不上调子，跟说话差不多轻。碗一只一只扣过来。
 茶棚娘子: “十月三千里，郎行几岁归。”
 @wait 1200
 > 这首我修过。集子上写着：李白，[[《巴女词》|c6_banu]]。
 > 集子上没写，是谁先唱的。
-@cg none
 @cam tealady~me near
 茶棚娘子|surprise: 你还在啊？
 我: 在。
@@ -1331,13 +1329,11 @@
 @image dashu
 @goto me tree_seat face=libai
 @pose me sit
-@cam libai wide
-@cg c6_tree pan 7000
+@cam libai mid
 : 他坐在树根上。叶子落在他头上，他不掸。
 李白: 这棵树怪。春天掉叶子。
 我: 兴许种它的人是春天来的。
 李白: 那人够急的，不肯等到秋天。
-@cg none
 @cam libai near
 李白: 贾兄，我跟你说句实话。
 李白|serious: 接了赦书，我没敢笑。先看了看后头有没有人。
@@ -1484,10 +1480,9 @@
 @act fogman recite 7 &
 @cam fogman mid
 雾里的人: “[[夜发清溪向三峡|c6_emei]]，思君不见下渝州！”
-@cg c6_fog push 9000
+@cam fogman wide
 : 一条船从白里出来。船头站着个人，看不清脸，腰上横着一把剑。
 > 剑是新的。后来他说，切过一回瓜。
-@cg none
 @cam me near
 > 二十五岁。他还不认识我。庐山，要等到秋天。
 @if flag.t_c6_watch_sail
@@ -1593,11 +1588,9 @@
 @sfx oar
 @look me fogman
 @wait 2600
-@cg c6_fogpass pull 8000
 : 船过去了。先没了人，再没了剑，最后没了声音。
 @wait 1500
 @api fogboat off
-@cg none
 @cam me near
 @if flag.fog_line=='huilai' || flag.fog_line=='silent'
   > 我站在原地，把后头的话咽了回去。
@@ -2010,12 +2003,11 @@
 -> ch6_wide
 
 ## ch6_wide
-@cg c6_wide pan 9000
+@cam boat far
 @music none
 : 两岸忽然退开了。江面宽得没有边，水声也没了。
 @wait 1500
 : 谁也不说话。耳朵里还在响。
-@cg none
 @cam libai~me near
 李白: 刚才那块黄牛石头，你看见没有？
 我: 没有。太快了。
@@ -2615,7 +2607,7 @@
 @end
 @cam libai~me mid
 李白: 三十四年了，我一直想，那是谁。
-@cg c6_palm push 9000
+@cam libai hands
 : 他拉过我的手，翻过来，就着火光看。
 李白: 早上那根桩子上的手印，比我的小一圈。
 : 他把自己的手按上来，又拿开。
@@ -2644,7 +2636,6 @@
   @bond libai 3
   李白: 不做什么。就想告诉他一声，我过来了。
   我: ……他听见了。
-@cg none
 @cam libai near
 @if flag.fog_line=='silent'
   李白: 庐山底下，你爬上来，先喘了一阵。我就觉得耳熟。

@@ -2,7 +2,7 @@
 import story from './story.story?raw';
 import { addArt } from '../../../../ui/cardart.js';
 import { onFlags } from '../_kit.js';
-import { STRIPS, strip, bag, M } from './fx.js';
+import { STRIPS, strip, bag, longScroll, M } from './fx.js';
 // 都是借来的身子：文件一到（models/<名>.glb），stand 自动让位；大像另有其人（face），图没到就不摆
 const MODELS = { ym_he: { stand: 'libai_young' }, ym_tong: { stand: 'child' }, ym_mu: { stand: 'granny' }, ym_men: { stand: 'villager_m' } };
 const POEM = ['黑云压城城欲摧', '甲光向日金鳞开', '角声满天秋色里', '塞上燕脂凝夜紫', '半卷红旗临易水', '霜重鼓寒声不起', '报君黄金台上意', '提携玉龙为君死'];
@@ -32,12 +32,15 @@ export default {
   id: 'yanmen', title: '雁门太守行', poet: '李贺', year: '元和三年（808）秋', place: 'luoyang', unlock: 'reach.ch6', card: 'x_heiyun', back: { road: 'x_yanmen_hou', text: '那句“我不愿意去”，她还没有听过。' },
   blurb: '有个人骑着瘦驴，写一张，往后扔一张。书童扭了脚，你替他接。', models: { ...MODELS }, dye: { ym_he: ['#77838f', '#3f4652'], ym_tong: ['#8a7355', '#5a4636'], ym_mu: ['#5b6b80', '#8a7f6a'], ym_men: ['#6f6250', '#3f3a36'] },
   props: { x_zhe: (T, N) => N.mesh([N.box(.045, .014, .036, { color: '#ece0c4' }), N.box(.04, .01, .03, { color: '#dccdaa', pos: [.004, .011, .002], rot: [0, .16, .06] })]), x_shizi: (T, N) => N.mesh([N.ball(.034, { color: '#d9782f', scale: [1, .8, 1] }, 2), N.cyl(.014, .02, .008, { color: '#6c6a3e', pos: [0, .026, 0] }, 5)]),
-    x_guan: (T, N) => N.mesh([N.part(new T.LatheGeometry([[.01, 0], [.14, 0], [.2, .16], [.16, .34], [.12, .38], [.14, .4], [.11, .38], [.13, .3]].map((q) => new T.Vector2(...q)), 16).translate(0, -.2, 0), { color: '#8a6a4e' })]), x_nang: (T, N) => bag({ N }), x_tiao: () => strip(null, '提携玉龙为君死', { W: .15, H: .5 }), x_tiaoren: () => strip(null, '天上掉下来一个人', { W: .15, H: .5 }) },
+    x_guan: (T, N) => N.mesh([N.part(new T.LatheGeometry([[.01, 0], [.14, 0], [.2, .16], [.16, .34], [.12, .38], [.14, .4], [.11, .38], [.13, .3]].map((q) => new T.Vector2(...q)), 16).translate(0, -.2, 0), { color: '#8a6a4e' })]), x_nang: (T, N) => bag({ N }), x_tiao: () => strip(null, '提携玉龙为君死', { W: .15, H: .5 }), x_tiaokong: () => strip(null, '', { W: .15, H: .5 }),
+    // 摊在膝盖上的卷子：七句，末尾空着一行；解下来的带子
+    x_juankai: (T, N, g) => { const G = new T.Group(), S = longScroll(['雁门太守行', ...POEM.slice(0, 6), '', ''].map((t, i) => ({ t: i === 2 ? `甲光向${g?.state?.flags.ym_ri === 'yue' ? '月' : '日'}金鳞开` : t, s: i ? 44 : 36, y: i ? 58 : 100 }))), rod = [-1, 1].map((s) => N.cyl(.017, .017, .31, { color: '#e6d9b8', pos: [s * .3, 0, 0] }, 10)); S.m.scale.set(.6, .28, 1); S.u.uG.value = .2; G.add(S.m, N.mesh([...rod, ...[-1, 1].map((s) => N.cyl(.008, .008, .37, { color: '#5b3a2c', pos: [s * .3, 0, 0] }, 7))])); G.rotation.x = -1.05; const O = new T.Group(); O.add(G); return O; },
+    x_daizi: (T, N) => { const L = [[-.34, .0, -.1], [-.22, .004, .02], [-.08, .006, -.03], [.06, .004, .04], [.19, .004, .05], [.25, -.03, .13], [.27, -.17, .15]]; return N.mesh([...L.slice(1).map((b, i) => { const a = L[i], d = b.map((v, k) => v - a[k]), g = new T.BoxGeometry(.04, .01, Math.hypot(...d) + .02); g.lookAt(new T.Vector3(...d)); return N.part(g, { color: i % 2 ? '#b0793f' : '#a56f38', pos: a.map((v, k) => (v + b[k]) / 2), jitter: .06 }); }), N.box(.055, .02, .05, { color: '#e0c070', pos: [-.33, .008, -.1] })]); }, x_tiaoren: () => strip(null, '天上掉下来一个人', { W: .15, H: .5 }) },
   scenes: { x_changgu: () => import('./scene.js') },
   def: {
     id: 'yanmen', no: '外传', title: '雁门太守行', sub: '元和三年 · 秋 · 昌谷到洛阳', scene: 'x_changgu', variant: null, spawn: 'start', time: 'day', weather: 'none', music: 'none', story, start: 'ym_start', setup, models: Object.values(M),
     v2: {
-      cg: { x_ym_deng: { art: 'cg/x_ym_deng', focus: [.5, .5], how: 'still' }, x_ym_dai: { art: 'cg/x_ym_dai', focus: [.5, .45], how: 'push' } },
+      cg: {},
       sound: ({ p, st }) => { const f = st.flags, n = f.ym_ye && !f.ym_zao, luo = f.ym_luo && !f.ym_hui, dz = p ? Math.abs(p.z - 17) : 20; return { amb: { stream: luo ? 0 : Math.max(.05, .5 - dz * .02) * (n ? .6 : 1), wind_cloth: luo || n ? 0 : f.ym_jie ? .14 : .3, cricket: n ? .4 : 0, bamboo: luo ? .24 : 0, grass_birds: f.ym_hui || f.ym_zao && !luo ? .16 : 0 }, mus: f.ym_end ? ['kongshan', { base: .5, light: .4 }] : null }; } },
     actors: [
       P('ym_lv', '驴', M.lv, '', 'he0', '!flag.ym_jie'), P('ym_lv', '驴', M.lv, '', 'h_lv', LUO), P('ym_lv', '驴', M.lv, '', 'lv0', 'flag.ym_jie', { talk: 'ym_lv_n' }),

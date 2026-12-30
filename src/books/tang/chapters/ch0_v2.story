@@ -250,13 +250,14 @@
 @cam cat near
 : 那滴墨不见了。桌上蹲着一只猫，湿漉漉的，一步一个墨印。
 我: ……你别往画心上踩。
-@cg c0_cat push 6000
+@cam desk near
+@face cat m_desk
+@goto cat desk speed=.5 &
 : 它看了我一眼，踩了过去。白纸陷下去，像踩进雪里。
 @hide cat
 > 职业病。我第一个念头是，得把它捞出来。
 @fade paper 1200
 @novel 后来有人问我，当时怕不怕。没来得及。一只墨点变的猫走进了我修的画里，我去捞它，手腕先没进去，然后是袖子。最后看见的是那盏台灯。我想，坏了，灯没关。
-@cg none
 @cine c0_open
 @illus c0_open
 @chapter ch1

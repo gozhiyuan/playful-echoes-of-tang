@@ -16,10 +16,18 @@
 @prop ym_tie to me+.02,1.52,.17 1300 arc=.25
 : 一张纸条飘过来，贴在我脸上。
 @hand me me/H 700
-@prop ym_tie at me/R model=x_tiaoren
+@prop ym_tie at me+0,1.2,.36 model=x_tiaoren
+@hand me me+0,1.0,.36 LR stay &
+@look me ym_tie
+@cam ym_tie jin
+@wait 500
 > 上头写着：天上掉下来一个人。
 > 底下还画了一个，脚朝上。
 @wait 700
+@prop ym_tie at me/R model=x_tiaoren
+@hand me none
+@look me none
+@act lihe write 2.4 &
 @cam he0 near
 : 前头有匹驴，瘦得能数。驴背上那个人也差不多，手里的笔还没有收。
 @cam lihe~me mid
@@ -33,35 +41,71 @@
   @hand me me/H L 1600 &
   : 我摸了一把。没有土。
 @prop ym_tie off
+@goto me tong_me speed=2.4 &
 @cam batong mid
-@hand batong batong/F L stay &
+@hand batong batong/F L rub=.04 stay &
 : 路边坐着个孩子，抱着一只脚，怀里还有一只破口袋。
+@look batong me
 巴童: 你会跑吗？
 我: 会。
 巴童: 那给你。
 @cam batong~me hands
 @pass ym_kou batong me
-@cam me near
+@hand me me+-.1,1.12,.36 R stay 2600 &
+@look me me/R
+@cam me hands
+@wait 400
 : 口袋是锦的。早先是。
-@prop ym_kou off
+@look me none
 @codex x_ym_nang
+@cam batong~me mid
+@hand batong batong+-.3,.95,-.12 R 900 &
 巴童: 他想到一句，写了就往后扔。我在后头接。
 我: 他不回头？
+@prop ym_fei at lihe/R model=x_tiaokong
+@cam lihe full cut
+@act lihe throw &
+@wait 520
+@sfx paper
+@prop ym_fei to lihe+.7,.05,-1.3 900 arc=.6 &
+@wait 900
+@cam batong near cut
+@hand batong batong/F L rub=.04 stay &
 巴童: 从来不回头。我扭了脚，喊了他三声，他写了三张。
-@wait 500
+@prop ym_fei off
+@wait 300
 ? 口袋底下有个窟窿
+  @hand me me/R L stay &
+  @look me me/R
+  @cam me hands
+  @wait 600
   巴童: 有。你跑快了，它漏。你捏住它，你又跑不快。
+  @look me none
+  @cam batong~me mid
   我: 怎么不补？
+  @act batong shake 1 &
   巴童: 他说，漏掉的，都是该漏的。
 ? 他要是掉下来呢
+  @look batong lihe
+  @cam batong near
   巴童: 那你接他。他比口袋轻。
+@look batong none
+@hand me none
 @codex x_ym_he
 @look lihe city
-@cam lihe near
+@look me city
+@cam city he cut
+@wait 700
 : 他看着那座城。城很小。云很大。
+@look me none
 @look lihe none
+@cam lihe near cut
+@hand lihe ym_lv+0,1.12,.5,y L stay 900 &
 李贺: 走。
+@look ym_lv lihe
 : 他是跟驴说的。
+@prop ym_kou off
+@look ym_lv none
 @novel 我刚站稳，脸上就贴了一张纸条，上头写着，天上掉下来一个人，底下还画了一个，脚朝上。写的人骑在一匹瘦驴上，头也不回。他的书童扭了脚，把口袋塞给我，说他写一张扔一张，你在后头接。口袋底下有个窟窿。
 -> ym_jie_n
 
@@ -73,8 +117,14 @@
 @time dusk
 @api mise
 @warp me gate
+@prop ym_kou at me/L model=x_nang scale=.9
 @cam gate wide
 : 到了。一道篱笆，一棵柿子树，三间草屋。
+@goto me batong d=1
+@face batong me
+@hand batong me/L R stay 1200 &
+@cam batong~me mid
+@wait 500
 @if flag.ym_n>=11
   巴童: 你比我强。你别跟他说。
 @elif flag.ym_n>=6
@@ -82,7 +132,9 @@
 @else
   巴童: 这口袋，今天轻。
 @end
+@hand batong batong/F L rub=.05 2200 &
 : 巴童是抄近路回来的。单脚跳，也比驴快。
+@prop ym_kou off
 @cam free
 @novel 他看见什么就写什么。城墙上压着黑云，他写一张。一竿子鱼晒出金光，他写一张。孩子吹牛角叫牛，酒家的旗子湿了卷上去一半，村口的鼓潮了敲不响，都是一张。我在后头跑，跑快了口袋漏，捏住了又跑不快。快和稳，只能要一样。
 
@@ -298,7 +350,7 @@
 李母: 这张，写的什么？
 : 是他最后写的那张。“提携玉龙为君死。”
 > 七个字。她不识字，可是她数过。
-@cg x_ym_deng still 9000
+@cam limu~me near
 ? 照着念
   @set ym_wen 'nian'
   @set x_yanmen_wen 'nian'
@@ -344,7 +396,6 @@
   @wait 1100
   @codex x_ym_bailou
   @road x_yanmen_hou
-@cg none
 @wait 800
 @cam limu near
 @hand limu limu/R L stay 2600 &
@@ -433,7 +484,12 @@
 李贺: 韩愈。
 李贺: 前头投了六家。都收了，没有下文。
 我: 兴许是还没看。
+@cam lihe near
+@hand lihe lihe+-.05,.92,.4 R rub=.03 stay 1700 &
+@look lihe lihe/R
+@wait 300
 李贺: 有一家看了。拿去盖酱菜坛子，大小正好。
+@look lihe none
 @novel 早上那张纸不见了。他掀了砚台，掀了灯，没有问人。他母亲在灶前头搅锅，也没有回头。口袋上的窟窿已经补好了，补得很密，谁看了都知道不会再漏。他说，那就是补以前漏的。这一家人说话，都是这么说的。
 -> ym_luo
 
@@ -450,28 +506,45 @@
 : 第三天傍晚。洛阳，韩愈家。门开着半扇。
 @goto lihe h_he now
 @face lihe menfang
+@prop ym_juan at lihe/R model=scroll
+@prop ym_bu at menfang/L model=ledger
+@prop ym_mb at menfang/R model=brush
 @cam menfang~lihe mid
 门房: 投卷子的？放那儿。
 @look menfang h_heap
 @act menfang nod 1 &
 : 他拿下巴指了指墙根。
 @look menfang none
+@look lihe h_heap
 @cam h_heap near
 : 墙根有一堆卷子。凳子短了一条腿，底下垫着两卷，高矮正合适。
+@look lihe none
+@cam menfang~lihe mid
 门房: 姓什么，叫什么，父亲名讳。
 李贺: 李贺。父亲名晋肃。
 @cam menfang near
-@prop ym_bu at menfang/L model=book
-@prop ym_mb at menfang/R model=brush
-@hand menfang menfang/H stay 1500 &
+@hand menfang menfang/H stay 1300 &
+@wait 700
 : 门房舔了舔笔。
+@wait 600
+@look menfang menfang/L
+@hand menfang menfang+.12,1.16,.3 R rub=.03 stay &
+@cam menfang near
+@wait 700
 门房: 晋肃。晋……进……
 @wait 900
+@hand menfang none
+@look menfang none
 门房: 没事。念着顺嘴。
 @codex x_ym_hui
-@cam lihe near
+@look lihe h_heap
+@hand lihe lihe+0,1.08,.3 LR stay &
+@cam lihe hands
+@wait 700
 : 李贺没有把卷子放下。他看着凳子腿。
-@wait 900
+@cam lihe mid
+@wait 700
+@look lihe none
 : 外头有车马声。韩愈送客回来了，一边走一边解带子。
 @goto me h_yard+-1.15,0,-.9 now
 @cam h_ru wide hold
@@ -481,8 +554,13 @@
 韩愈: 谁也别跟我说话。我说了一天了。
 @wait 1200
 @goto hanyu h_yard
+@hand hanyu hanyu+0,.98,.16 LR rub=.04 stay &
+@wait 900
+@hand hanyu none
+@look hanyu me
 @goto hanyu h_yard+0,0,-.8 back
 : 他从我跟前走过去，又退回来一步。
+@look hanyu none
 @face hanyu me
 @cam hanyu~me mid
 韩愈: 我们见过？
@@ -490,15 +568,29 @@
   > 见过。在长安，他骑着马，我牵着一匹驴，撞的。
 @end
 我: 还没有。
+@hand me me+-.05,1.1,.4 R stay &
+@hand hanyu me/R R stay &
+@look hanyu me/R
+@look me me/R
+@cam hanyu~me hands
+@wait 500
 韩愈: 那你手上这道印子，像是牵过什么。
+@look hanyu none
+@look me none
+@hand hanyu none
+@hand me none
+@cam hanyu~me mid
 @if flag.x_tuiqiao_done
   我: 驴。以后牵的。
 @else
   我: 驴。这两天的事。
 @end
-@wait 900
+@wait 700
+@hand hanyu hanyu/H R rub=.03 stay 1500 &
+@cam hanyu near
 韩愈: 我太困了，听不懂。
 ? 把卷子从李贺手里拿过来，递上去
+  @hand lihe lihe+0,1.1,.3 LR stay &
   @goto me lihe d=.95
   @cam lihe~me hands
   @hand me lihe/R stay
@@ -515,9 +607,11 @@
   @pass ym_juan lihe me
   @face lihe h_lv
   : 李贺不开口。他把卷子往我怀里一塞，转过去看竹子。
-@goto me hanyu d=1.3
+@goto me hanyu d=1.1
 @cam hanyu~me mid
+@hand me me+-.05,1.12,.4 LR stay 1800 &
 韩愈: 你是哪个门里的？算了。进来，替我拿着，我就看一眼。
+@goto hanyu h_out speed=1.6 &
 > 我就这么当了一回门人。
 @fade black 700
 @set ym_nei true
@@ -526,9 +620,18 @@
 @pose hanyu sit
 @warp me h_in
 @prop ym_juan at me/R model=scroll
+@prop ym_dai at hanyu+.12,.17,.36,y model=x_daizi
+@prop ym_bu off
+@prop ym_mb off
+@look hanyu ym_dai
 @cam h_han wide
 @fade clear 900
 : 他坐在榻上，带子已经解了，搭在膝盖上。
+@look hanyu none
+@hand me ym_dai+0,.35,.5 LR stay 1500 &
+@emote hanyu 闭眼
+@wait 700
+@emote hanyu 睁眼
 韩愈: 你放。我看。我要是闭上眼睛，那是在想。
 @novel 门房问父亲名讳，写的时候在嘴里念了两遍，晋，进，说念着顺嘴。没有人当回事。韩愈送客回来，困得站不住，看了我半天，问我们见过没有。我说还没有。我替他展卷子，他一边看一边解带子，那意思是，看完这一眼就睡。
 -> ym_zhan_n
@@ -538,10 +641,16 @@
 @mode x_ym_zhan
 @warp hanyu h_han
 @pose hanyu sit
-@warp me h_in
+@warp me h_zuo
 @warp lihe h_zhu
 @pose lihe idle
+@prop ym_dai at hanyu+.12,.17,.36,y model=x_daizi
+@prop ym_jk at hanyu+0,.52,.5,y model=x_juankai rot=180
+@hand hanyu hanyu+0,.46,.44,y LR stay &
+@look hanyu ym_jk
+@emote hanyu 睁眼
 @cam h_han near
+@wait 500
 : 他睁着眼睛。两只都睁着。
 @if flag.ym_ri=='yue'
   韩愈: 黑云底下，哪来的月亮？
@@ -550,14 +659,26 @@
   韩愈: 黑云底下，哪来的日头？
   我: 有一道缝。
 @end
-韩愈: 你去过？
-我: 我接过。
-@wait 900
+@look hanyu me
 @cam hanyu~me mid
+韩愈: 你去过？
+@hand me me+0,1.15,.4 LR stay 1300 &
+我: 我接过。
+@wait 700
+@look hanyu ym_jk
+@hand hanyu ym_jk+.16,.04,.02,y R rub=.03 stay &
+@cam ym_jk near
+@wait 500
 韩愈: 底下呢？
+@cam hanyu~me mid
+@act me shake 1 &
 我: 没了。
+@look hanyu me
+@cam hanyu near
 韩愈: 鼓都敲不响了，他停在这儿？
-@wait 1100
+@hand hanyu none
+@look hanyu none
+@wait 900
 @cam h_yard wide
 : 院子里有人开口。声音不大，背对着我们，像是跟竹子说的。
 @act lihe recite 3
@@ -566,27 +687,51 @@
 李贺: 提携玉龙为君死。
 @wait 2000
 @cam h_han near
-@cg x_ym_dai push 8000
+@look hanyu ym_dai
+@hand hanyu ym_dai R rub=.12 stay &
+@wait 700
+@cam hanyu hands
 : 韩愈低头找带子。找着了，往身上系。
+@prop ym_dai off
+@prop ym_jk off
+@look hanyu none
 @warp hanyu h_stand
 @pose hanyu idle
-@act hanyu dust 1.4 &
+@cam hanyu near
+@goto me h_side now
+@face me hanyu
+@cam h_stand near cut
+@look hanyu hanyu+0,.9,.3
+@hand hanyu hanyu+0,.98,.15 LR rub=.03 stay 2600 &
+@wait 600
 : 系错了一个孔。他没有管。
+@look hanyu none
+@hand hanyu none
+@prop ym_juan at hanyu/L model=scroll
+@face hanyu h_yard
+@act hanyu give 1.3 at=h_yard &
+@wait 400
 韩愈: 请。
-@cg none
 @poem x_yanmen
 @codex x_ym_jiedai
 @codex x_ym_nian
 @wait 900
 @goto lihe h_in
-@goto me h_side now
 @face hanyu lihe
 @cam hanyu~lihe mid
+@act lihe bow 1.4 at=hanyu
 韩愈: 多大了？
 李贺: 十九。
+@hand hanyu hanyu/L R stay &
+@look hanyu hanyu/L
+@cam hanyu near
 韩愈: 易水，黄金台，雁门。这三处不挨着。
+@look hanyu none
+@hand hanyu none
+@cam hanyu~lihe mid
 李贺: 嗯。
 韩愈: 你去过哪一处？
+@cam lihe near
 李贺: 福昌县城。
 @codex x_ym_di
 @wait 1100
@@ -600,12 +745,21 @@
 @end
 @wait 1000
 @cam hanyu~lihe mid
+@hand hanyu hanyu/L R rub=.05 stay 1600 &
 韩愈|laugh: 谢恩的话，先写好了。
+@act hanyu pat 1.6 at=lihe &
 韩愈: 去考进士。考上了，就有了。
 @if flag.x_tuiqiao_done
   > 他这个人，见谁都劝人去考。
 @end
+@prop ym_bu at menfang/L model=ledger
 @cam menfang near
+@look menfang menfang/L
+@hand menfang menfang/L R stay 900 &
+@wait 700
+@prop ym_bu at menfang/L model=book
+@sfx page
+@look menfang none
 : 门口，门房把那本簿子合上，嘴里又念了一遍。
 门房: 晋……进……
 ? 他父亲的名字，有人会拿来说事
@@ -615,19 +769,54 @@
   我: 父亲叫晋肃，儿子就不能考进士。
   @wait 1000
   韩愈: 那父亲要是叫仁，儿子就不能做人了？
-  @wait 500
-  @goto hanyu h_han+1.3,0,.95
+  @emote hanyu ！
+  @wait 700
+  @prop ym_hb at h_han+1.05,-.4,.1,y model=brush rot=90
+  @goto hanyu h_han+.9,0,.95
+  @hand hanyu ym_hb R stay 700
+  @prop ym_hb at hanyu/R model=brush
+  @cam hanyu near
   : 他自己愣了一下，回头找笔。
+  @act hanyu write 2.2 &
+  @cam hanyu hands
+  @wait 500
   韩愈: 这句别丢。
   @road x_yanmen_hui
 ? 没有说
   > 我一个外人。说了，也不见得有人听。
+@prop ym_bu off
+@prop ym_hb off
+@prop ym_juan off
+@goto lihe h_in+0,0,-.5 now face=h_stand
+@goto hanyu h_stand now face=h_yard
+@goto me h_side now face=lihe
+@prop ym_jiu at menfang/R model=wjug
+@prop ym_dl at menfang/L model=lantern
+@goto menfang h_yard now face=h_stand
 @cam h_out wide
+@goto menfang h_stand+.3,0,2.1 speed=1.7
+@act hanyu wave 1.2 &
+@wait 700
+@face menfang h_gate
+@goto menfang h_yard speed=2.2 &
 : 灯点上了。韩愈叫人拿酒，又叫人别拿酒，拿饭。
+@prop ym_jiu off
+@prop ym_dl off
+@prop ym_fan at lihe/L model=ricebowl
+@hand lihe lihe+.04,1.08,.34 LR stay &
+@goto menfang h_men now
+@face lihe me
+@cam lihe near cut
 李贺: 你先回去吧。驴认得路。
 李贺: 跟我母亲说，吃了。两碗。
+@look me ym_fan
+@cam lihe hands
 我: 你一口还没动。
+@look me none
+@cam lihe near
+@hand lihe lihe/H L stay 1400 &
 李贺: 这就动。
+@prop ym_fan off
 @if flag.ym_shuo
   @novel 我多了一句嘴，说有人会拿他父亲的名字说事。韩愈说，那父亲叫仁，儿子就不能做人了？说完回头找笔。后来他真写了一篇，写得很有道理。有道理，也没有用上。这个我没有告诉他们。那天晚上饭是热的。
 @else

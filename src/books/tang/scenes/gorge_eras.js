@@ -80,6 +80,7 @@ export function gorgeEras(w, { A, C: beach, hA, hC, TOP, shore }) {
     if (D.n++) { const d = b.position.clone().sub(o); for (const k of ['pos', 'look', 'tgt', 'sp', 'sl']) if (w.cam[k]) w.cam[k].add(d); w.camera.position.add(d); }   // 镜头跟着船走
   };
   w.onUpdate(step);
+  w.onUpdate(() => { if (!D) return; const b = R.boat.position; w.shots['boat far'] = [[b.x + 4.5, b.y + 9, b.z + 17], [b.x - .6, b.y + 3.4, b.z - 30], 50]; }); // 出峡：升到半空，看船在一大片水上
   // 上水船（@prop boat_up）：贴着左岸迎面过来，到了跟前并着走一会儿，剧本写下 c6_uppass 就落到后头去。船在走，所以每帧照我们的船摆
   let UP = null; w.onUpdate((t, dt) => { const p = D && w.app.stage?.props?.get('boat_up'); if (!p) { UP = null; return; } if (UP?.p !== p) UP = { p, f: 26 }; const go = w.app.state.flags.c6_uppass; UP.f += go ? -9 * dt : (3 - UP.f) * Math.min(1, dt * 1.1);
     const s = D.s + UP.f, l = R.line(D.s) * .35 - Math.min(9.5, R.hw(s) - 2.5), x = R.x(s) + l, y = R.h(s, l, t), b = R.boat.position; p.o.position.set(x, y - .35, OZ - s); w.shots['boat_up near'] = [[b.x + 1, b.y + 1.9, b.z - 3], [x, y + 1.4, OZ - s - 2.6], 36]; w.shots['boat_up wide'] = [[b.x + 3.4, b.y + 2.6, b.z + 2.4], [x, y + 1.3, OZ - s], 46]; });
