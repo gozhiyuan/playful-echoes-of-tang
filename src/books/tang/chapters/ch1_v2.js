@@ -43,7 +43,7 @@ export default {
   // 鞋：漂在潭里，后来晾在石头上。读档重进也得在
   props: [{ id: 'shoe', at: 'shoe_w', if: 'flag.c1_met && !flag.c1_shoe', model: 'shoe', float: true }, { id: 'shoe', at: 'slab', if: 'flag.c1_shoe && !flag.c1_qiao', model: 'shoe' },
     // 樵夫手里的斧子、脚边一捆柴；夜里石台上，他脱下来那两只鞋
-    { id: 'futou', at: 'woodcutter/R', model: 'futou' }, { id: 'chai', at: 'wood+.45,.03,-.95', if: '!flag.c1_sc || flag.c1_sc=="none"', model: 'firewood', rot: 40 },
+    { id: 'futou', at: 'woodcutter/R', model: 'futou' }, { id: 'chai', at: 'wood+.45,.03,-.95', if: "!flag.c1_sc || flag.c1_sc=='none'", model: 'firewood', rot: 40 },
     { id: 'xie1', at: 'ledge_b+-.42,.01,.55', if: 'flag.c1_shoes && flag.c1_dusk && !flag.c1_dawn', model: 'shoe', rot: 8 }, { id: 'xie2', at: 'ledge_b+-.58,.01,.6', if: 'flag.c1_shoes && flag.c1_dusk && !flag.c1_dawn', model: 'shoe', rot: -12 }],
   hotspots: [
     { id: 'cat1', at: 'cat1', r: 1.6, label: '墨团', node: 'ch1_cat1', if: 'flag.c1_cat==1', auto: true },

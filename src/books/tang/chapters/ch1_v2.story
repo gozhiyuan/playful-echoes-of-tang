@@ -1813,10 +1813,15 @@
 @elif flag.leave_ch1=='cup'
   : 窗台上那只缺口的盏里，酒满着。没有人喝。
 @end
-@goto zongshi shoes7+.55,0,.1 now face=shoes7
+@goto zongshi h7_zong now face=shoes7
 @cam shoes7 near
 : 火边两只鞋，一只朝里，一只朝外。
-@act zongshi crouch 1.6 &
+@cam h7_li near
+@goto zongshi shoes7+.55,0,.1 speed=1.1
+@face zongshi shoes7
+@act zongshi crouch 1.6
+@goto zongshi h7_zong speed=1.1 &
+@cam shoes7 near
 : 宗氏过去摆正。过了一会儿，又是一只朝里，一只朝外。
 @cam h7_li mid
 宗氏: 去不去，先睡觉。
