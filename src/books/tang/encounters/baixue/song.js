@@ -47,6 +47,7 @@ export default async function run(ctx) {
   const stop = ctx.tick((dt) => {
     t += dt; const p = me.pos; if (g.auto && ph < 2) { const q = at(Math.max(6, s - 2)); p.set(q.x + 1.2, w.heightAt(q.x, q.z), q.z + 1.2); }
     if (ph === 0) { // 并排走
+      { const c = w.cam, r = at(s + 2.5); if (g.pl.moving && c.idle > 1.2 && g.settings.camAuto !== false) { const d = Math.atan2(Math.sin(r.yaw + Math.PI - c.yaw), Math.cos(r.yaw + Math.PI - c.yaw)); c.yaw += d * Math.min(1, dt * .8); } } /* 路是弯的：一直往前推，镜头顺着路慢慢带过去，人不会走丢了马 */
       const q = at(s), d = Math.hypot(p.x - q.x, p.z - q.z), ahead = (p.x - q.x) * Math.sin(q.yaw) + (p.z - q.z) * Math.cos(q.yaw), go = (d < 5.4 || ahead > 0) && s < PART + .5; const v = g.auto ? 6 : go ? clamp(.8, 2.5, 1.25 + ahead * .25) : 0; s += v * dt; const a = at(s); put(ho, a, .55, v); put(wu, a, -.62, v); if (v === 0) { wu.targetYaw = Math.atan2(p.x - wu.pos.x, p.z - wu.pos.z); wait += dt; } else wait = 0; if (s >= PART && d > 9 && ti < T.length) ti = T.length;
       if (s - last > .72) { last = s; const c = { ...a, x: a.x + Math.cos(a.yaw) * .55, z: a.z - Math.sin(a.yaw) * .55 }; hoof(c); print(a, 1, -.62 + (side > 0 ? .11 : -.11), .2); }
       talk -= dt * (v > 0 || s >= PART ? 1 : .25); if (talk < 0 && ti < T.length && !S.askT) { const c = T[ti++]; if (c[0] === '我') say('me', c.slice(2)); else say('wu', c); talk = 2 + c.length * .1; }
