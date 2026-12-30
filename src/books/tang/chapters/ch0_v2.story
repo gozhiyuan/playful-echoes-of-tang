@@ -212,6 +212,7 @@
   @set c0_fray
   : 手快了，边上扯毛了一小块。日志上得写我的名字。
 @end
+@plate c0_lift
 : “别信诗里写的。去见他们。”
 > 简体字。
 ? 先查墨色。
@@ -253,6 +254,7 @@
 @cam desk near
 @face cat m_desk
 @goto cat desk speed=.5 &
+@plate c0_cat
 : 它看了我一眼，踩了过去。白纸陷下去，像踩进雪里。
 @hide cat
 > 职业病。我第一个念头是，得把它捞出来。

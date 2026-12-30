@@ -360,6 +360,7 @@
 @set xt_niu true
 @api mise
 @cam niu near
+@plate x_xt_ying
 : 牛虞候站了一会儿，把手里的册子合上了。
 @hand niu niu/L R 900
 @hand niu niu/H 1800 &
@@ -489,6 +490,7 @@
 @wait 600
 @cam xue hands
 @hand xue xue+0,.62,.4 L rub=.03 stay 9000 &
+@plate x_xt_song
 薛涛|sad: 对面来了个羌人，牵着马。看了看我的脚，就把马给我了。
 @cam xue near
 @look xue desk+.6,.3,2.4
@@ -899,6 +901,7 @@
 @goto xue lou_xue now
 @warp me lou_west
 @cam xue near
+@plate x_xt_ma
 薛涛: 别说。我听见了。
 @codex x_xt_fang
 @heart hao 1

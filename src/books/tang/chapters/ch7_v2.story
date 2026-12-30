@@ -964,6 +964,7 @@
 @pass rb me libai
 @cam libai hands
 @image diaohu
+@plate c7_xun
 李白: 那天借住在她家。七十来岁，姓荀。家里什么也没有。
 李白: 隔壁有个姑娘在舂米，咚，咚，天那么冷，舂了一夜。
 @cam libai near
@@ -1199,6 +1200,7 @@
 @know peanut
 @image banhuasheng
 @cam offer near
+@plate c7_offer
 : 墓前摆着一排酒瓶。最边上一瓶白酒，刚拧开。半包花生。
 @cam driver near
 送货的: 本来是一整包。等装货等了俩钟头，我吃了半包。
@@ -2312,6 +2314,7 @@
 @face me river
 @cam river back
 @act libai talk2 3 &
+@plate c7_river
 : 他背对着我坐着，偏着头，跟江上说着什么。听不清。说一句，停一停。
 @look libai moon
 : 停的那一会儿，像是真有谁在答他。
@@ -2320,6 +2323,7 @@
 @wait 1400
 @goto me rock_b &
 @cam river cup cut
+@plate c7_cup
 : 石头上搁着那只盏子。缺了口的那一边，转在外头。
 : 盏子空了。月光照在里头。
 @cam river wide
@@ -2370,6 +2374,7 @@
 @hide libai
 @cam beam wide cut
 @fade clear 1600
+@plate c7_light
 : 灯灭了。屋里却很亮。
 : 床前白了一片。
 @pose player idle
@@ -2722,6 +2727,7 @@
 @warp player banq_seat
 @pose player sit
 @cam table far cut
+@plate c7_table
 : 白纸没有把我送回去。
 : 白纸中间有一张长桌，桌上全是月光。没有江，没有屋子，没有年份。
 > 这一段，哪本书上都没有。

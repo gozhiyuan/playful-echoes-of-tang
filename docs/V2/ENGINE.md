@@ -18,6 +18,7 @@ x 向右为正，单位米；z 是前后（-1.2 靠里，+1.2 靠外），人只
 - `@cg <图id> [push|pull|pan|still] [毫秒]` 插画特写铺满全屏（有景深的慢推）；`@cg none` 收起。对白照常压在上面。
   - 长卷：书里登记过 `rolls[id]` 的（《大唐》是 `c8_full`，见 `src/books/tang/fulljuan.js`），不去找图，按这一局的旗标现拼一条，从右端开始看。`@cg to <幅名> [毫秒] [放大]` 移到那一幅（放大时对着玩家站的地方），`@cg to all [毫秒]` 从右到左走一遍。这一局没有的幅，写了也不动。
 - `@panel <id>` 直接切到某一幅。
+- `@plate 图id`：屏幕上不放图，只把 `art/cg/图id.webp` 记进成书当插图。剧情演成三维以后，原来的插画用它留在书里；放在那一拍的第一句前面。
 - `@memo 人 记忆id` 他记得这件事（books/tang/memos.js：`记忆id:{who, line:'他会怎么说', letter:'写进给你的信里的一句'}`）。条件：`memo.记忆id`。
 - `@road 路id` 走过这条路；卷末把没走过的列成淡墨（books/tang/roads.js：`路id:{ch, text, hint}`）。条件：`road.路id`。
 - `@hour [n]` 花掉 n 个时辰（默认 1）；剩余 `hour`。

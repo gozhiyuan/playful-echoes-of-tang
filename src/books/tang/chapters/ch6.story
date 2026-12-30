@@ -105,6 +105,7 @@
 ## ch6_pardon
 @cam libai near
 @image shezhi
+@plate c6_pardon
 : 起头几行是官话，绕了三个弯。要紧的在末尾。
 ? 往下念。
   我: “[[天下见禁囚徒|c6_zhe]]——”
@@ -578,6 +579,7 @@
   @wait 1500
   : 太阳挪过一根柱子。她忘了我在这儿。
 @cam tealady near
+@plate c6_song
 茶棚娘子: “巴水急如箭，巴船去若飞。”
 : 说不上调子，跟说话差不多轻。碗一只一只扣过来。
 @prop c6_xi off
@@ -1337,6 +1339,7 @@
 @goto me tree_seat face=libai
 @pose me sit
 @cam libai mid
+@plate c6_tree
 : 他坐在树根上。叶子落在他头上，他不掸。
 李白: 这棵树怪。春天掉叶子。
 我: 兴许种它的人是春天来的。
@@ -1488,6 +1491,7 @@
 @cam fogman mid
 雾里的人: “[[夜发清溪向三峡|c6_emei]]，思君不见下渝州！”
 @cam fogman wide
+@plate c6_fog
 : 一条船从白里出来。船头站着个人，看不清脸，腰上横着一把剑。
 > 剑是新的。后来他说，切过一回瓜。
 @cam me near
@@ -1595,6 +1599,7 @@
 @sfx oar
 @look me fogman
 @wait 2600
+@plate c6_fogpass
 : 船过去了。先没了人，再没了剑，最后没了声音。
 @wait 1500
 @api fogboat off
@@ -2015,6 +2020,7 @@
 @cam boat far cut
 @fade clear 900
 @music none
+@plate c6_wide
 : 两岸忽然退开了。江面宽得没有边，水声也没了。
 @wait 1500
 : 谁也不说话。耳朵里还在响。
@@ -2618,6 +2624,7 @@
 @cam libai~me mid
 李白: 三十四年了，我一直想，那是谁。
 @cam libai hands
+@plate c6_palm
 : 他拉过我的手，翻过来，就着火光看。
 李白: 早上那根桩子上的手印，比我的小一圈。
 : 他把自己的手按上来，又拿开。

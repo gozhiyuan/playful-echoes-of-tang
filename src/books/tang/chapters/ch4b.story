@@ -58,6 +58,7 @@
 : 墨团跳上榻，在他胸口踩了两圈，趴下，一只爪子按在他眉心上。
 > 画自己起了一角。
 > 从前往底下揭，揭出来的是年头。这一回，底下是一个人正在做的梦。
+@plate tm_layers
 > 不对。梦在上头，院子在底下。
 @set tm_sleep
 @goto me lake_me now
@@ -132,6 +133,7 @@
 @api fly
 @wait 2400
 @image jinghuyue
+@plate tm_fly
 : 我们就这么过了湖。没有船，没有翅膀，也没有人问凭什么。
 @api look back
 : 月亮照着他，影子在底下跟着跑，跑得比他还高兴。
@@ -282,6 +284,7 @@
 @time dawn
 @cam sea wide cut
 @fade clear 1100
+@plate tm_sun
 : 爬到一半，云薄了。海就在脚底下，太阳刚从里头出来，还湿着。
 @image qingyunti
 @sfx rooster
@@ -739,12 +742,14 @@
 @image shifei
 @time dusk
 @cam xian wide
+@plate tm_gate
 : 里头没有顶，也没有底。青的，一直青下去。日头和月亮都在，谁也不碍着谁。
 李白: ……
 > 他没有喊。我头一回见他看见好东西不喊。
 @cam xian wide
 @image nichang
 @novel 院门一开，他梦里的山也塌了半边，石门从当中裂开。有人下来了，穿着彩虹，骑着风，密密麻麻，像地里的麻。老虎在弹瑟，只会一个音。李白仰着脸，没有喊。我头一回见他看见好东西不喊。
+@plate tm_xian
 : 有人下来了。穿着彩虹，骑着风。一个，两个，密密麻麻，像地里的麻。
 : 一头老虎在弹瑟，只会一个音。铮。
 @if flag.tm_he_seen
@@ -815,6 +820,7 @@
   : 他笑了一下。远处有一只鸡，这回是真的到时辰了。
 @sfx rooster
 @cam xian wide
+@plate tm_wake
 : 光一下子没了。人、马、彩虹、老虎，像水泼在沙子上。
 @fade paper 700
 @pose libai sit

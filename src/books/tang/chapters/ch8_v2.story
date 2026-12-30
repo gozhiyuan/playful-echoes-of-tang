@@ -435,6 +435,7 @@
 ## ch8_hu
 @goto me m_pot_me+.85,0,.1 face=m_pot
 @cam m_pot near
+@plate c8_hu
 : 寄放的那只酒壶，不知道谁挪到了窗光底下。
 : 缺的那片还缺着。字倒是看得比夜里清楚。
 > “[[君生我未生|c8_hu]]，我生君已老。君恨我生迟，我恨君生——”
@@ -538,6 +539,7 @@
 @end
 @wait 1200
 @cam m_window wide
+@plate c8_moon
 @wait 2600
 @cine c7_wenyue
 @poem c7_wenyue
@@ -753,6 +755,7 @@
 @wait 1800
 @prop vol off
 @cam m_window wide
+@plate c8_moon
 @wait 2600
 @cine c7_wenyue
 @poem c7_wenyue

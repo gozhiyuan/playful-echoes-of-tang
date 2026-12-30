@@ -11,6 +11,7 @@
 @music changan
 @cam start sky cut
 @wait 1600
+@plate c2_lamps
 : 满街的灯。我掉在人堆里，先挨了一脚。
 卖糖的: 眼睛呢！看灯也得看人！
 @cam start wide
@@ -102,6 +103,7 @@
 ? 人
   @set xiaoman_word '人'
   @heart hao 1
+  @plate c2_word
   小满: 就两笔？你糊弄我。
   我: 两笔最难。少一笔就倒了，得互相撑着。
   @act xiaoman write 2.6 &
@@ -205,6 +207,7 @@
 @music none
 @cam lantern sky cut
 @wait 1200
+@plate c2_ruin
 : 声音没了。
 @cam pole mid
 : 竹竿还在我手里，旧了，裂了。灯没有了，剩一个竹圈。
@@ -525,6 +528,7 @@
 @wait 900
 @cam huabi near
 @cam huabi near
+@plate c2_huabi
 : 三道刀痕，齐胸高，让酒气熏黑了。两道挨着，一道在旁边。
 胡姬: 打赌划的。十多年了。
 胡姬: 那天下小雪，三个写诗的坐这儿，赊的账。来了四个唱曲的姑娘。
@@ -654,6 +658,7 @@
 @sfx tap
 : 他低头跟腰带较了会儿劲，解下一只小[[金龟|a_jingui]]，拍在桌上。
 @cam gui near
+@plate c2_turtle
 贺知章: 押这个！
 @cam huji near
 @act huji take 1.2 at=hezhizhang &
@@ -847,6 +852,7 @@
 @act dufu shake 1.4 &
 : 我把饼掰开。他看看饼，又看看我，往两边看了看有没有别人。
 @cam dufu near
+@plate c2_dufu
 杜甫: 兄台认得我？
 我: 不认得。买多了。
 @act dufu take 1.2 at=me &
@@ -1436,6 +1442,7 @@
     @act libai flute 60 &
     @wait 1600
     @cam garden moon
+    @plate c2_wall
     : 他从袖子里摸出笛子，对着墙吹。第三段快了半拍。
     @wait 1800
     : 琴等了他半拍，跟上来了。
@@ -1486,6 +1493,7 @@
 @cam garden wide
 李白: 来，来，都别客气。
 @cam garden shadow
+@plate c2_three
 : 月亮在他背后。地上，他的影子旁边，是我的影子。
 > 他四十三，我还是那天。影子倒看不出谁老。
 李白: 我跳，你别跟着我。你跟着它。
@@ -1629,6 +1637,7 @@
 @prop deng at xiaoman/R model=dengchuan scale=.72
 @cam gd_gate lane cut
 @goto xiaoman gd_x+0,0,1.5 speed=1.5 &
+@plate c2_bye
 : 巷子那头，一串灯晃过来。小满把没卖掉的灯，全点着了提在手里。
 @if flag.c2_dark
   小满: 卖不完的，提回去省得黑。……你别又问我怕不怕。

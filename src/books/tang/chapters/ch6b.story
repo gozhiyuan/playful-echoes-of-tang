@@ -121,6 +121,7 @@
 @prop lp at weiba/L model=lantern
 @hand weiba weiba+.12,1.25,.3 L stay &
 @cam door near
+@plate w8_lamp
 : 门开了。两个人隔着一盏灯，你看我，我看你。
 @image yizhandeng
 卫八: 你找谁？
@@ -288,6 +289,7 @@
 @pose me sit
 @cam table near cut
 @wait 1500
+@plate w8_table
 : 热气一上来，谁的头发是什么颜色，都看不清了。
 @image huangliang
 女人的声音: 米不够，[[掺了黄米|w8_huangliang]]。将就吃。
@@ -808,6 +810,7 @@
 @face dufu weiba
 @cam tree mid
 @act dufu wave 1.6 &
+@plate w8_door
 : 杜甫走出去二十来步，回头。又走，又回头。
 @cam weiba mid
 : 第三回，卫八还在，灯也还提着。
@@ -952,6 +955,7 @@
 @cam libai mid
 : 李白没有答。他看见了我，也没有觉得奇怪。
 @cam libai near
+@plate w8_dream
 : 月光照在他脸上，亮得看不清。
 @image luoyue
 ? 看他的鞋。

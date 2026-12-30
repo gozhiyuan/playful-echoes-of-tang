@@ -652,6 +652,7 @@
 白头发的人: 现在你一声不吭，我倒没词了。
 > 这个指着水骂人的手势，我一盏茶以前刚见过。
 @cam libai_o close
+@plate c1_two
 > 是他。一边嘴角还是比另一边高。头发全白了。
 : 屋里有人喊。
 @cam porch wide
@@ -1704,6 +1705,7 @@
 @cam h7_eye near cut
 @wait 900
 @cam wall near
+@plate c1_wall
 : 我凑到窗纸的破洞跟前。墙上全是纸，灯底下那张最旧。
 @if flag.verse_ch1
   : 那张纸有葱味。隔着三十一年，我还是觉得有葱味。
@@ -1768,6 +1770,7 @@
 韦子春: 非你不可。
 @music none
 @cam h7_li near
+@plate c1_third
 : 灯芯爆了一下。
 ? （数他不说话的工夫）
   : 数到十一。他还是没有说话。
@@ -1854,6 +1857,7 @@
 @music none
 @cam libai near
 @if flag.c1_yi=='water'
+  @plate c1_yinhe
   李白: 水？……是水。水从哪儿来的？
 @elif flag.c1_yi=='star'
   李白: 星？……是星。那我脸上湿的是什么？
@@ -2306,6 +2310,7 @@
 李白|surprise: 它会咬人！
 @cam libai mid
 @goto libai me+1.5,0,.9 speed=.7 &
+@plate c1_jacket
 > 诗仙。穿着我的羽绒服。像一只刚学会走路的鹅。
 @if flag.leave_ch1=='shoe'
   : 脚上一只布鞋，一只草鞋。草鞋是樵夫给的。
