@@ -31,10 +31,8 @@ if __name__=='__main__':
     for i in a:
         if i=='anims':
             import anims; C={k:anims.bake(f,d,k not in anims.ONCE) for k,(f,d) in anims.C.items()}; print('anims_human',export(f'{OUT}/anims_human.glb',None,SKEL,clips=C,name='anims_human')//1024,'KB',flush=True); manifest({'anims_human':dict(clips={k:d for k,(f,d) in anims.C.items()},bones=BONES,speed=anims.SPEED)})
-        elif i=='animals' or i in ('cat','deer','horse','monkey','crow','crane','donkey'):
-            import animals; r=animals.build(None if i=='animals' else [i]); sp=dict(cat=dict(walk=.21,run=1.24),deer=dict(walk=.66,run=3.6),horse=dict(walk=.77),donkey=dict(walk=.52))
-            for k in r: r[k]['speed']=sp.get(k,{}); r[k].update(dict(horse=dict(seat=[0,1.19,-.02]),donkey=dict(seat=[0,.84,-.03])).get(k,{}))
-            manifest(r)
+        elif i=='animals' or i in ('cat','monkey','crow','crane') or i.split('_')[0] in ('horse','donkey','deer'):
+            import animals,hoofed; L=[*animals.ALL,*hoofed.KIND] if i=='animals' else [i]; manifest({**animals.build([k for k in L if k in animals.ALL]),**hoofed.build([k for k in L if k in hoofed.KIND])}) # 步速是照步子算出来的，不用手写
         elif i=='props':
             import props; r=props.build(); manifest({'props':{k[5:]:v for k,v in r.items()}})
         else: manifest(one(i))
