@@ -1967,10 +1967,15 @@
 ## ch7_phone_rec
 @act me give 1.4 at=libai &
 @wait 500
-@prop ph to bed+.42,.04,-.1,y 320 arc=.03
-@cam libai near
+@prop ph to bed+.8,.13,.12,y 320 arc=.03
+@hand me none
+@cam bed near
 @look libai ph
+@wait 500
+@prop ph at bed+.8,.13,.12,y model=phone_rec
+@sfx tap
 : 我把它搁在他枕头边上，按了一下。一个红点亮起来。
+@cam libai near
 李白: 你那块东西怎么亮着？
 我: 它在听。
 @look libai me
@@ -1982,7 +1987,8 @@
 : 他好像又说了句什么。灯花正好爆了一下，我没听清。
 @fx spark lampb+0,.45,0,y .3
 @wait 500
-@prop ph at bed+.42,.04,-.1,y model=phone_off
+@cam bed near
+@prop ph at bed+.8,.13,.12,y model=phone_off
 @look libai none
 : 屏幕黑了。
 > 也不知道它听见了没有。
@@ -2007,6 +2013,7 @@
 
 // 没放录音，错的那个字由小满带进来
 ## ch7_phone_xm
+@pose xiaoman idle
 @warp xiaoman lampb_x
 @face xiaoman lampb
 @prop you at xiaoman/R model=wjug scale=.8

@@ -1060,8 +1060,9 @@
 
 ## w8_li_kept
 @set c6b_li kept
-@hand me me+0,1.02,.32 LR stay
-@look me me+0,.9,.4
+@pose player sit
+@hand me me+0,.56,.34 LR stay
+@look me me+0,.02,.3
 @cam me hands
 : 我看着自己的手。
 杜甫: 你手怎么了？
@@ -1090,7 +1091,7 @@
 @prop qt off
 @pose player idle
 @look dufu none
-@goto dufu paper d=.55
+@goto dufu paper face=paper+0,0,2
 @pose dufu write
 @cam paper near
 : 他爬起来，把灯芯剪短了一点，省油。然后写。
@@ -1100,9 +1101,9 @@
 @look dufu none
 @poem w8_meng1
 @codex w8_meng
-@hand dufu dufu+.2,.36,.45 L 1600 &
+@hand dufu paper+.36,.46,.6,y L 1600 &
 : 帘子那头咳了一声。他把灯往那边挪了挪。
-@cam dufu near
+@cam paper mid
 杜甫: 还有一首。
 : 他写得慢，写一句，听一听，像有人在边上说，他在记。
 杜甫: “千秋万岁名，寂寞身后事。”
@@ -1131,6 +1132,8 @@
 ## w8_letter
 @pose dufu sit
 @goto me dufu d=.9
+@face dufu me
+@pose player sit
 @cam dufu~me near
 @prop lt at dufu/R model=letter
 @hand dufu dufu/R L &

@@ -39,7 +39,7 @@ const GRIPS = {
   inkstick: { at: [.088, .046, .02], grip: [0, 0, -.022], z: [-.18, -.2, .95], y: [.3, .95, .2], sd: SHAPE.box(.014, .007, .042, [0, 0, 0]), on: [0, 1, 2, 4], idle: H.string, op: [.5, 1.5] },
   bo: { at: [.078, .012, .035], grip: [0, .08, 0], y: [-.15, -.98, .05], x: [.35, -.1, -.93], sd: SHAPE.box(.003, .07, .014, [0, .07, 0]), on: [4], idle: H.pick, op: [-.4, .8] },
 };
-for (const [a, b] of [['phone_on', 'phone'], ['phone_off', 'phone'], ['ricebowl', 'bowl'], ['jiuzhan', 'cup'], ['pardon', 'sheet'], ['poem_luzhai', 'sheet']]) GRIPS[a] ||= GRIPS[b];
+for (const [a, b] of [['phone_on', 'phone'], ['phone_off', 'phone'], ['phone_rec', 'phone'], ['ricebowl', 'bowl'], ['jiuzhan', 'cup'], ['pardon', 'sheet'], ['poem_luzhai', 'sheet']]) GRIPS[a] ||= GRIPS[b];
 /** 没写拿法的东西：量一量长短厚薄，照样子猜一个。细长的攥、扁的捏边、小的托在掌心、大的提着顶。衣裳、娃娃、要背要扛的不猜 */
 const NOT = /^(jacket|cape|puffer|babe|timber|bookbox|firewood|qin)$/, bx = new THREE.Box3(), mr = new THREE.Matrix4(), SHEET = { p: [.1, -.2, .27], f: [.78, .3, .5], t: [-.35, .9, .1] }, UPARM = { p: [.08, -.25, .28], f: [.38, .06, .92], t: [-.92, .12, .38] };
 export function guess(id, o) {
