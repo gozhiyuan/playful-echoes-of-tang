@@ -959,8 +959,12 @@
 ? 看他的鞋。
   @look me libai+0,.05,.1
   @look libai libai+0,.05,.2
-  @cam libai~me mid
+  @prop moss at maple model=shoe_moss
+  @cam maple feet
+  @wait 300
   : 湿的，沾着青苔。
+  @prop moss off
+  @cam libai~me mid
   李白: 来得急，没挑路。
 ? 问他：江上怎么样？
   李白: 浪大。你叫他别来找我，他不会凫水。
@@ -1052,7 +1056,12 @@
 @heart qi 1
 杜甫: 你在绕。
 杜甫: 绕，就是有话。有话不说……那就不是坏话。
-: 他的背慢慢松下来，靠在了墙上。
+@cam dufu mid
+@look dufu dufu+0,.1,.6
+@hand dufu dufu+0,.36,.34 LR 2600 &
+@wait 500
+: 他的背慢慢松下来，两只手落到膝盖上。
+@look dufu me
 > 坏消息，人是绕不出这个样子的。他听得出来。
 杜甫: 行了。你不用说。我就当他鞋湿，是过河过的。
 @memo dufu w8_half

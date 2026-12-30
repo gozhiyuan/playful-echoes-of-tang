@@ -157,6 +157,8 @@ const P = {
   tongs: (T, N) => mesh(T, N, [-1, 1].map((q) => [cy(T, .006, .008, .5, 6).rotateZ(q * .06).translate(q * .014, 0, 0), '#3a3836'])),
   // ---- 辋川 ----
   ink: (T, N) => mesh(T, N, [[bx(T, .032, .075, .014), '#24221f'], [bx(T, .02, .03, .016).translate(0, .012, 0), '#b9964a']], { line: .25 }),
+  // 梦里那双湿鞋：鞋面几点青苔，脚下一摊水
+  shoe_moss: (T, N) => { const q = []; let i = 0; for (const s of [-1, 1]) for (const [x, y, z, r] of [[-.035, .062, .1, .02], [.02, .05, .14, .024], [.045, .03, .06, .018], [-.05, .028, .13, .016], [.0, .085, .055, .014]]) q.push(N.ball(r, { color: i++ % 2 ? '#3f4d2c':'#4c5a33', pos: [s * .1 + x, y, z], scale: [1.5, .4, 1.1], jitter: .35 }, 1)); const g = new T.Group(); g.add(new T.Mesh(N.merge(q), N.sharedMat())); const w = new T.Mesh(new T.CircleGeometry(.23, 9).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: '#20222a', transparent: true, opacity: .34, depthWrite: false })); w.scale.set(1.15, 1, .8); w.position.set(0, .012, .06); g.add(w); return g; },
   poem_luzhai: (T, N) => page(T, N, .2, .3, (x, w, h) => ['空山不见人', '但闻人语响', '返景入深林', '复照青苔上'].forEach((s, i) => vtext(x, s, w * (.83 - i * .22), h * .16, w * .15, h * .165)), { bg: '#f1ead8', k: 900 }),
   purse: (T, N) => mesh(T, N, [[ball(T, .05, 1, .95, .8), '#8a5a3c'], [cy(T, .034, .018, .035).translate(0, .055, 0), '#8a5a3c'], [new T.TorusGeometry(.02, .005, 5, 12).rotateX(Math.PI / 2).translate(0, .044, 0), '#c9ab6b']]),
   ash: (T, N) => mesh(T, N, [[new T.SphereGeometry(1, 16, 6, 0, 7, 0, 1.6).scale(.34, .15, .34), '#8d8a84'], ...[0, 1, 2, 3].map((i) => [new T.IcosahedronGeometry(.03, 0).translate(Math.sin(i * 1.9) * .17, .1, Math.cos(i * 1.9) * .17), i % 2 ? '#3a3633' : '#a9a69f'])]),
