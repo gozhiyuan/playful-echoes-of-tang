@@ -2341,9 +2341,15 @@
 ## ch7_night_bed
 李白: 也好。外头冷。
 李白: 那你把榻挪到窗子跟前。我不去了，让它自己来。
+@goto me window face=sill
+@hand me sill+0,.3,0,y 2600 &
+@sfx paper
+@cam bed mid
 : 我把窗子支开一道缝。外头还没有光过来。
+@goto me bedside &
 @cam libai near
 李白: 你坐下。跟我说说，你们那儿的夜里，什么样子？
+@pose player sit
 ? 很亮。亮得看不见银河。
   李白: 那可惜了。那你们看什么？
   我: 看手里那种会亮的石头。中秋的时候，人人都往里头装一个月亮。
