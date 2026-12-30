@@ -79,7 +79,7 @@ export class Face {
   }
 }
 let MAN = null; const manifest = () => MAN || (MAN = json('models/manifest.json').then((m) => m || (MAN = null, {})));
-const HELD = { read: 'letter', write: 'brush', drink: 'cup', drink_sit: 'cup', toast: 'cup', fish: 'fishrod', swordform: 'sword', draw: 'sword', pipa: 'pipa+bo', pipa_fast: 'pipa+bo', pipa_still: 'pipa+bo', pipa_split: 'pipa+bo', pipa_hold: 'pipa', pipa_veil: 'pipa', flute: 'flute' }; // 'a+b' = 两样一起拿
+export const HELD = { read: 'letter', write: 'brush', drink: 'cup', drink_sit: 'cup', toast: 'cup', fish: 'fishrod', swordform: 'sword', draw: 'sword', pipa: 'pipa+bo', pipa_fast: 'pipa+bo', pipa_still: 'pipa+bo', pipa_split: 'pipa+bo', pipa_hold: 'pipa', pipa_veil: 'pipa', flute: 'flute' }; // 'a+b' = 两样一起拿
 // ---------- 动作层 ----------
 // 剧本和玩法只说语义动作名（idle walk run sit talk …）。名字 → 这副模型的哪一段：先看人物表 clips / manifest 的对照，再看同名，再看 FALL 里的替身，最后站着。
 /** 走路类：地速决定步频步幅，走与跑按速度混合 */
