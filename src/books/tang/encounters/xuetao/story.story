@@ -359,10 +359,8 @@
 ## xt_kept
 @set xt_niu true
 @api mise
-@cg x_xt_ying still 6000
 @cam niu near
 : 牛虞候站了一会儿，把手里的册子合上了。
-@cg none
 @hand niu niu/L R 900
 @hand niu niu/H 1800 &
 牛虞候|surprise: 今天这光，真晃眼。
@@ -489,12 +487,16 @@
 薛涛|sad: 我二十来岁，往松州走过一趟。罚的。
 薛涛: 走到第六天，脚烂了。押送的说，歇吧，歇够了接着走。
 @wait 600
-@cg x_xt_song pull 11000
+@cam xue hands
+@hand xue xue+0,.62,.4 L rub=.03 stay 9000 &
 薛涛|sad: 对面来了个羌人，牵着马。看了看我的脚，就把马给我了。
+@cam xue near
+@look xue desk+.6,.3,2.4
 薛涛: 一句话也没说。说了我也不懂。
 薛涛: 那马自己认得路。到了地方，我一下来，它掉头就回去了。
 @wait 1100
-@cg none
+@hand xue none
+@look xue me
 薛涛: 后来我写诗，求人放我回来。写了苦，写了冷，写了不敢。
 薛涛: 没写马。
 我: 为什么？
@@ -896,10 +898,8 @@
 @wait 2600
 @goto xue lou_xue now
 @warp me lou_west
-@cg x_xt_ma push 7000
 @cam xue near
 薛涛: 别说。我听见了。
-@cg none
 @codex x_xt_fang
 @heart hao 1
 @fade paper 1400
