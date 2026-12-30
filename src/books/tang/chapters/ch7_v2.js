@@ -81,7 +81,7 @@ export default {
     points: ['angler', 'start', 'path', 'pine', 'pine_dig', 'yangbing', 'bing', 'porch', 'guard', 'bottles', 'bei', 'stove', 'desk', 'desk_me', 'desk_b', 'bedside', 'lampb', 'lampb_x', 'beam', 'bed', 'window', 'sill', 'tomb', 'offer', 'driver', 'kids', 'gu', 'wash', 'wash_b', 'rock', 'rock_b', 'moon', 'banq_me', 'table'],
     panels: ['dream'],
     cg: ['c7_xun', 'c7_offer', 'c7_light', 'c7_river', 'c7_cup', 'c7_table'],
-    items: ['phone', 'wjug', 'cup', 'broom', 'ricebowl', 'letter', 'draft', 'bottle26', 'inkstone', 'lamp', 'bundle', 'lantern', 'bowl', 'book', 'benzi', 'stick', 'bookbox', 'bookbox_f', 'cape', 'pillows', 'phone_on', 'phone_off', 'brush', 'ink', 'sheet'],
+    items: ['lamp_xm', 'lamp_xm_off', 'phone', 'wjug', 'cup', 'broom', 'ricebowl', 'letter', 'draft', 'bottle26', 'inkstone', 'lamp', 'bundle', 'lantern', 'bowl', 'book', 'benzi', 'stick', 'bookbox', 'bookbox_f', 'cape', 'pillows', 'phone_on', 'phone_off', 'brush', 'ink', 'sheet'],
   },
   // 玩法 moon（把月亮盛进盏里端回来）里的随口话
   lines: { stroke: { ch7_dusk: { ch: '集', miss: ['小满：跑了！师父，它跑了！', '小满：按住呀。'] } }, moon: [

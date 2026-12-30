@@ -42,13 +42,26 @@
 
 ## ch2_lesson
 @goto me stall_me
-@cam xiaoman mid
+@face laoru stall
+@face xiaoman laoru
+@cam stall near
 : 灯摊后头站着个小姑娘，十岁上下，下巴抬得比灯还高。
+@act xiaoman point 2 at=laoru &
 小满: 能照亮就行。你念那么多书，念出来的亮，照得见路吗？
+@act laoru startle 1.2 &
 老儒: 你、你这小童……
+@act xiaoman beckon 1.4 at=laoru &
+@cam xiaoman near
 小满: 不买别挡灯。
+@goto laoru laoru+0,0,-4 &
+@face xiaoman stall+-.5,0,.7
+@hand xiaoman stall+-.5,1.2,.7 R 1500 &
+@wait 350
+@set c2_deng 'in'
+@cam stall wide
 : 人散了。她把那盏灯转了半圈，有字的一面朝里。
 @face xiaoman me
+@cam xiaoman~me near
 小满: 你也来笑的？笑一回，两文。
 ? 挺好的，什么都大。
   @heart qi 1
@@ -64,13 +77,23 @@
   小满|surprise: 你有钱吗？
   : 我摸遍全身，摸出半包纸巾。
   小满: 就知道。
-@act me point 1.6 at=pole &
+@goto me stall+-1.2,0,1 face=xiaoman
+@set c2_deng 'out'
+@prop bi at xiaoman/R model=brush
+@pass bi xiaoman me
+@cam stall side
+@act me write 5 at=stall+-.5,0,.7 &
 @sfx brush
 : 我借她的笔。一个“大”上加一横，一个“大”底下点一点。
+@set c2_deng 'ok'
+@goto me stall+-1.7,0,.07 face=stall+-.5,0,.7
+@cam stall sign
 : 天下太平。
-@cam xiaoman near
-@act xiaoman think 1.8 &
+@goto xiaoman stall+.1,0,.75 face=stall+-.5,0,.7
+@look xiaoman stall+-.5,1.2,.7
 : 她凑过去，鼻尖都要碰到墨了。
+@look xiaoman me
+@cam xiaoman~me near
 小满: 就这么两下，它就不可笑了？
 我: 就这么两下。
 小满: 你再教我一个。就一个。我不认得，你挑。
@@ -111,7 +134,9 @@
 @else
   我: 不用那么使劲。
 @end
+@hand xiaoman me/R R 1500 &
 小满: 不按住，它跑了怎么办？
+@look xiaoman me
 小满: 你叫什么？
 我: 贾淳。
 > 说完自己愣了一下。顺嘴了。
@@ -121,13 +146,24 @@
 @sfx brush
 @set _stroke deng
 @mode stroke
-@goto me pole d=.8
+@prop bi off
+@goto xiaoman pole+.9,0,-.5 &
+@goto laoru pole+-1.7,0,-.7 face=pole &
+@goto me pole+-.3,0,-.9 face=pole
+@hand me pole h=1.5 1600 &
+@cam me~laoru mid
 : 火字边，加一个丁。挂上去，那位老先生又踱了回来。
+@face laoru me
+@act laoru scold 1.8 at=pole &
 老儒: “灯”字怎么瘦成这样？[[俗字|a_jianti]]！误人子弟！
+@face xiaoman laoru
+@cam xiaoman near
 小满: 我师父就这么写的。
+@face me xiaoman
+@cam me~xiaoman near
 我: 谁是你师父？
 小满: 你啊。教了四个字了。
-@prop fee at xiaoman/R model=lamp
+@prop fee at xiaoman/R model=lamp_xm
 @act xiaoman give 1.4 at=me &
 @prop fee to me/R 300 arc=.03
 @item xiaodeng 1

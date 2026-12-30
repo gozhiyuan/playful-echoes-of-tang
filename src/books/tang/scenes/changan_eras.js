@@ -9,6 +9,7 @@ import * as FE from './_festival.js';
 import { SHOPS } from './changan.js';
 import { applyTime, TIMES } from '../../../engine/paint.js';
 import { paper } from '../../../engine/card.js';
+import PROPS from '../props.js';
 const KEYS = ['circles', 'boxes', 'decks', 'lamps', 'ceils'], D2R = Math.PI / 180, F = (s) => `flag.${s}`, DEEP = "flag.cellar=='deep'";
 /** 点位：[x, z, 朝向]。两层共用 */
 const PT = {
@@ -172,7 +173,7 @@ export async function changanEras(w, def) {
     // 榜墙巷和寺里的草：757 长到人腰
     w.inEra(757, () => { const G = (n, seed, x0, x1, z0, z1, s0, s1, col, h) => { const r = N.mulberry(seed), pl = []; for (let g = 0; pl.length < n && g < n * 9; g++) { const x = x0 + r() * (x1 - x0), z = z0 + r() * (z1 - z0); if (R.blocked(x, z, .15) || nearPt(x, z, .75) || bare(x, z) || N.fbm(x * .5, z * .5, 2) < .34) continue; pl.push([x, S.hf(x, z) - .04, z, r() * 6.28, s0 + r() * (s1 - s0)]); } if (pl.length) w.scatter(N.grassGeo(col, h), N.foliageMat(), pl, { cast: false }); }; const mob = w.app.mobile ? .6 : 1; G(420 * mob, 71, 14.6, 20, -47, -28, .55, 1, '#8fb05e', 1.05); G(150 * mob, 72, 14.6, 20, -58, -46, .7, 1.2, '#a3b968', 1.05); G(330 * mob, 73, 16.2, 38, 27.8, 49, .35, .75, '#97b562', 1); G(240 * mob, 74, 39.6, 60, 27.6, 49, .4, .8, '#a0bb66', .95); G(120 * mob, 75, -60, -50, 0, 14, .5, .9, '#a8b468', .9); }); }
   changanTouch(w, { ch5, ring: S.ring });
-  shots(w); w.navDirty = true;
+  signLamp(w, S); shots(w); w.navDirty = true;
   // ---------- 接口 ----------
   // 目标点跟着人走：cl_go 在街上指石板、下了地窖指小满；go_dufu 在街上指杜甫、在地窖里指梯子
   { const mk = (k, out, inn) => { const g = w.points[k] = { ...w.points[out] }; w.onUpdate(() => { const p = w.app.pl?.pos, u = p && p.y < -2.6 && inCl(p.x, p.z, 1), t = w.points[u ? inn : out], a = !u && w.actors.get(out)?.pos || t; g.x = a.x; g.z = a.z; g.y = a.y; g.yaw = t.yaw; }); }; mk('cl_go', 'slab', 'cl_x'); mk('go_dufu', 'dufu', 'cl_up'); }
@@ -183,10 +184,19 @@ export async function changanEras(w, def) {
     sync(fl) { const on = ch5 ? 'late' : fl.c2_drank ? 'off' : 'on'; if (on === fk) return; fk = on; if (on === 'on') { S.api.setFestival(true); S.litK = 1; return; } S.api.setFestival(false); S.litK = .85; if (on === 'late') crowds[743].forEach((c) => c.set(true)); },
   };
 }
+/** 小满那盏写错字的灯：挂在摊前一副竹架上，743 年一直在。c2_deng = 没有（字朝外）| 'in'（转过去，字朝里）| 'ok'（改成“天下太平”，往后路过都看得见） */
+function signLamp(w, S) {
+  const { N } = w, T = w.THREE, X = 2.85, Z = 26.55, y = S.hf(X, Z), rod = (a, b, r) => { const A = new T.Vector3(...a), B = new T.Vector3(...b), g = new T.CylinderGeometry(r, r * 1.1, A.distanceTo(B), 7), q = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), B.clone().sub(A).normalize()); g.applyQuaternion(q); g.translate((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); return N.part(g, { color: '#a08a4e' }); };
+  w.inEra(743, (G) => {
+    const g = new T.Group(); g.position.set(X, y, Z); g.add(N.mesh([rod([.42, 0, 0], [.36, 1.62, 0], .018), rod([.42, 0, 0], [.62, 0, .22], .014), rod([.42, 0, 0], [.62, 0, -.22], .014), rod([.4, .5, 0], [.62, 0, .22], .01), rod([.4, .5, 0], [.62, 0, -.22], .01), rod([.44, 1.5, 0], [-.06, 1.56, 0], .013)], N.solidMat({ line: .6 })));
+    const h = new T.Group(); h.position.set(0, 1.2, 0); g.add(h); const bad = PROPS.lamp_wrong(T, N), good = PROPS.lamp_right(T, N); h.add(bad, good); G.add(g); let a = -Math.PI / 2;
+    w.onUpdate((dt) => { if (w.era !== 743) return; const F = w.app.state?.flags || {}, k = F.c2_lesson ? 'ok' : F.c2_deng, to = -Math.PI / 2 + (k === 'in' ? Math.PI : 0); a += (to - a) * Math.min(1, dt * 3.2); h.rotation.y = a + Math.sin(performance.now() / 1700) * .05; bad.visible = k !== 'ok'; good.visible = k === 'ok'; });
+  });
+}
 /** 机位：键是“名字 景别”，竖屏另给的加“@”；[相机],[看向],视角 */
 function shots(w) {
   const S = w.shots = {}, s = (k, a, b, f = 40) => { S[k] = [a, b, f]; };
-  s('start wide', [1.9, 1.5, 47.4], [-.6, 4.4, 20], 50); s('stall near', [1.7, 1.75, 23.6], [4.6, 1.35, 26.2], 40); s('pole near', [1.9, 1.9, 27.8], [3.4, 2.35, 29.9], 34); s('slab near', [-3.7, 1.55, 26.2], [-5.9, .15, 24.1], 38);
+  s('start wide', [1.9, 1.5, 47.4], [-.6, 4.4, 20], 50); s('stall near', [-.4, 1.5, 25.75], [3.1, 1.12, 26.5], 40); s('stall wide', [-.9, 1.6, 25.5], [3, 1.05, 26.4], 42); s('stall sign', [1.1, 1.3, 26.0], [3.1, 1.1, 26.5], 36); s('stall side', [2.5, 1.5, 24.2], [2.75, 1.08, 26.4], 44); s('pole near', [1.9, 1.9, 27.8], [3.4, 2.35, 29.9], 34); s('slab near', [-3.7, 1.55, 26.2], [-5.9, .15, 24.1], 38);
   s('lantern wide', [-3.4, 1.3, 2.2], [.6, 7.4, -13], 58); s('lantern low', [2.7, .95, -2.9], [-.7, 2.6, -7.8], 46);
   s('hz near', [-27.3, 1.95, -3.7], [-30.1, 1.7, -5.15], 44); s('stage wide', [-13, 1.5, -2.2], [-20, 1.9, -6.2], 50); s('wallb wide', [18, 1.7, -24.6], [19, 1.4, -33], 46); s('wallb near', [17.4, 1.6, -30], [20.1, 1.5, -32.6], 40); s('dufu wide', [15.4, 1.35, -34.6], [19.6, 1.55, -28.8], 46); s('wall_me near', [16.55, 1.8, -31.6], [18.45, .62, -29.3], 42); s('letter mid', [17.2, 1.25, -41.8], [19.6, .7, -44.6], 42);
   s('ww wide', [29.8, 1.5, 34.2], [36.4, 1.7, 38.8], 44); s('peony near', [30, 1.5, 32.4], [32.4, .55, 35], 38); s('garden wide', [42.4, 1.7, 33.6], [49.6, 1.7, 39.4], 48); s('garden mid', [45.4, 1.6, 35.2], [48.9, .6, 37.6], 40); s('palace mid', [52.2, 1.5, 35.8], [68, 6.4, 35.4], 52);

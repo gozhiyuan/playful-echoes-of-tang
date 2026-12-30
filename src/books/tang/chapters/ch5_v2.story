@@ -2027,7 +2027,7 @@
 
 ## ch5_leave
 @goto me xiaoman d=1.2
-@prop fee at xiaoman/L model=lamp
+@prop fee at xiaoman/L model=lamp_xm_off
 @cam xiaoman~me mid
 @look xiaoman gate_k+1.6,1.2,1.4
 @act xiaoman beckon 1.8 &

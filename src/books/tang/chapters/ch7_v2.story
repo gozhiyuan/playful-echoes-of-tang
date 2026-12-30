@@ -319,7 +319,7 @@
   小满: 那年地窖浅，孩子们都是坐着睡。有几个到现在，躺下反而睡不着。
 @end
 @if flag.buried_lamp
-  @prop dengl at xiaoman/R model=lantern
+  @prop dengl at xiaoman/R model=lamp_xm_off
   @cam xiaoman near
   小满: 埋下的那盏灯，我带来了。路上没舍得点。
   @prop dengl off
@@ -2254,7 +2254,7 @@
 李白|smile: 你早说呀。我鞋都穿好了。
 : 左右穿反了。
 @if item.xiaoman_lamp || flag.buried_lamp
-  @prop ld at me/R model=lantern
+  @prop ld at me/R model=lamp_xm
   @hand me me+-.16,1.12,.26 stay
   @cam me near
   : 我提着小满那盏灯。灯上的“{word}”字在雪地上晃。
