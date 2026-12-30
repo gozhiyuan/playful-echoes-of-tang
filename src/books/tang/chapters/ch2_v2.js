@@ -61,7 +61,7 @@ export default {
     points: ['huabi', 'start', 'stall', 'stall_me', 'pole', 'lantern', 'slab', 'slab_x', 'huji', 'hz', 'seat', 'stage', 'dufu', 'wallb', 'wall_me', 'shisheng', 'ww', 'ww_me', 'ch', 'peony', 'garden', 'palace', 'gd_me', 'gd_lb', 'gd_gate', 'gd_x', 'cl_in', 'cl_d', 'cl_up', 'cl_deep', 'cl_x'],
     panels: ['cellar'],
     cg: ['c2_lamps', 'c2_word', 'c2_ruin', 'c2_huabi', 'c2_turtle', 'c2_dufu', 'c2_wall', 'c2_three', 'c2_bye'],
-    items: ['lamp_xm', 'phone', 'lamp', 'cake', 'gourd', 'benzi', 'turtle', 'wjug', 'brush', 'jiuzhan', 'cup', 'flute', 'sheet', 'bowl', 'knife'],
+    items: ['lamp_xm', 'lamp_deng', 'phone', 'lamp', 'cake', 'gourd', 'benzi', 'turtle', 'wjug', 'brush', 'jiuzhan', 'cup', 'flute', 'sheet', 'bowl', 'knife'],
   },
   // 对影：when 是第几段。1 月在东 2 月当头 3 月偏西（越跳越乱）
   lines: {

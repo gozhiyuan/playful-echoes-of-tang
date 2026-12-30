@@ -57,6 +57,7 @@ const P = {
   // 羽毛 / 一根白发 / 石子 / 单张纸 / 小票
   feather: (T, N) => mesh(T, N, [[new T.SphereGeometry(1, 8, 4).scale(.022, .004, .07), '#fbfaf4'], [new T.CylinderGeometry(.002, .003, .17, 4).rotateX(Math.PI / 2), '#e4dcc8']]),
   whitehair: (T, N) => mesh(T, N, [[new T.TorusGeometry(.12, .0035, 4, 14, 1.9), '#ffffff']]),
+  /* 溪里捡的，一道白圈 */ pebble_ring: (T, N) => mesh(T, N, [[new T.IcosahedronGeometry(.032, 2).scale(1.25, .72, 1), '#7f7c74'], [new T.TorusGeometry(.0305, .0032, 6, 26).scale(1.0, .74, 1).rotateY(Math.PI / 2).translate(.008, 0, 0), '#efe9da']], { line: .5 }),
   pebble: (T, N) => mesh(T, N, [[new T.IcosahedronGeometry(.035, 1).scale(1.2, .7, 1), '#8d8778']]),
   sheet: (T, N) => { const g = new T.PlaneGeometry(.2, .28, 4, 6).rotateX(-Math.PI / 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, Math.sin(p.getZ(i) * 9) * .012); g.computeVertexNormals(); return mesh(T, N, [[g, '#f3ead3'], ...[-2, -1, 0, 1, 2].map((i) => [new T.BoxGeometry(.008, .002, .19).translate(i * .032, .015, 0), '#4a4440'])]); },
   receipt: (T, N) => mesh(T, N, [[new T.BoxGeometry(.055, .003, .11), '#f7f5ee'], [new T.BoxGeometry(.056, .004, .002), '#d8d3c6']]),

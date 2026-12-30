@@ -2713,6 +2713,7 @@
 @end
 
 ## ch7_table
+@warp player banq_seat
 @pose player sit
 @cg c7_table pull 6500
 : 白纸没有把我送回去。
@@ -2725,43 +2726,53 @@
 杜甫: 贾兄，坐这边。这张凳子不晃，我试过了。
 小满: 灯钱算我的。今晚一共点了……算了，数不清，都是师父一路捡来的。
 : 她十岁，脚够不着地。
-@cam libai~wangwei near
+@cam table duo
 : 桌子那一头，两个人并排坐着，中间隔了一只杯子。谁也没有看谁。
 王维: 那晚的笛子，第三段快了半拍。
 李白: 听出来了。你的琴等了我。
 @if flag.ww_friend=='friend'
   李白: 你托贾兄带话，说我吹得太快。
+  @cam table duo
   王维: 我说的是第三段。
-  @cam me near
+  @look libai me
+  @look wangwei me
+  @wait 500
   : 两个人一起转过头来看我。
+  @look libai none
+  @look wangwei none
 @end
 @cam hezhizhang near
 贺知章|surprise: 你们两个认得？
-@cam libai~wangwei near
+@cam table duo
 李白: 不认得。
 王维: 今日初见。
 @cam libai near
 李白|laugh: 你先！
 @cam wangwei near
 王维|smile: ……年长者先。
-@cam libai~wangwei near
+@cam table duo
 李白: 我们俩同岁！
 王维: 所以我说了，等于没说。
-@cam libai~dufu near
+@cam table two
 杜甫: 太白兄。
-@cam dufu hands
+@look dufu libai
+@prop dj at dufu/R model=cup
+@hand dufu dufu+.02,.66,.4 R stay 900 &
+@cam dufu near
 : 杜甫手里的酒太满，不敢动。
 @cam libai near
 李白: 石门那回，我——
 @cam dufu near
 杜甫: 我知道。
+@cam table two
 李白: 你知道什么？
 杜甫: 背挺得那么直。
 @cam libai near
+@look libai dufu
 李白|laugh: ……瘦了，你。
 @cam dufu close
 杜甫: 是。
-@cam libai~dufu near
+@cam table two
 李白|smile: 又是写诗写的。
 杜甫|laugh: ……是。
 @if flag.c7_reply
@@ -2783,14 +2794,17 @@
 ? （数一数，人齐了没有）
   : 一个，两个，三个。都在。连猫也在，占了一张凳子。
 : 月光铺在桌上，每只杯子里都有一个。
+@prop dj off
+@hand dufu none
+@look libai none
 @hand dufu dufu/B 700
 @prop nb at dufu/L model=benzi
 @hand dufu dufu/H 1100 &
-@cam dufu hands
+@cam dufu near
 : 杜甫摸出本子，舔了舔笔。
 @cam dufu near
 杜甫: ……又是白来的？
-@cam libai~dufu mid
+@cam table two
 李白|smile: 白来的。
 @hand dufu dufu+0,.1,.5 L stay 700
 @prop nb to dufu+0,.02,.55 260 arc=.02
@@ -2806,18 +2820,28 @@
 ## ch7_shi
 @goto me bedside
 @cam libai~me near
-@act me give 1.4 &
+@prop qs at me/R model=pebble_ring
+@hand me libai/L R 1600 &
+@hand libai libai+.06,.62,.4 L 2600 &
+@wait 700
+@prop qs to libai/L 300 arc=.02
 : 我从袖子里摸出一块石头，搁在他手心里。
 李白: 哪儿捡的？
 我: 摩诘门前的溪里。
+@hand libai libai/L R 3200 &
+@look libai libai/L
+@cam libai near
 : 他把石头翻过来，又翻过去。白的那一圈，拿拇指走了一遍。
 李白: 圆的。
 @wait 500
+@look libai me
 李白|smile: 归我了。
 我: 那是我捡的。
 李白: 我拿它压纸。他那个人，压得住。
 @set c7_shi
 @bond libai 1
+@look libai none
+@prop qs off
 @cam desk near
 : 石头搁在案上。风从门缝进来，稿子一张也没动。
 @cam free
