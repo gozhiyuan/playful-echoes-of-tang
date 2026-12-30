@@ -32,7 +32,7 @@ def ball(c,r,bone,color,n=16,m=10,lean=0,shade=.25,tag=''):
     u=np.linspace(0,np.pi,m);a=np.linspace(0,2*np.pi,n,endpoint=False);P=[];C=[]
     for t in u:
         y=np.cos(t);q=np.sin(t);P.append(np.c_[np.sin(a)*q*r[0],np.full(n,y*r[1]),np.cos(a)*q*r[2]+lean*y]+c);st=(1-shade*.5+shade*.5*np.cos(a*6+t*2))*(1-.25*(1-y)/2);C.append(np.outer(st,color))
-    return Part(np.concatenate(P),grid(m,n,flip=True)[:,::-1],np.clip(np.concatenate(C),0,1),bone=bone,tag=tag)
+    p=Part(np.concatenate(P),grid(m,n,flip=True)[:,::-1],np.clip(np.concatenate(C),0,1),bone=bone,tag=tag);p.S=np.c_[np.tile(np.abs(np.linspace(-1,1,n)),m)*1.2,np.repeat(np.linspace(.05,.95,m),n)] if tag=='hair' else None;return p
 def ribbon(path,w,bones,color,tag='',normal=(0,0,1)):
     """一条带子：path (k,3)，w 每处半宽，bones [(骨头, 从第几段起)]。两面都看得见（材质双面）"""
     path=np.asarray(path,float);k=len(path);d=nrm(np.gradient(path,axis=0));s=nrm(np.cross(d,normal));w=np.broadcast_to(w,(k,))[:,None];th=nrm(np.cross(s,d))*.0022
@@ -49,7 +49,7 @@ def tube(path,r,color,J,W,n=8,tag='',twist=0):
     path=np.asarray(path,float);k=len(path);d=nrm(np.gradient(path,axis=0));ref=np.array([0,0,1.]);P=[];r=np.broadcast_to(r,(k,));a=np.linspace(0,2*np.pi,n,endpoint=False);C=[]
     for i in range(k):
         s=nrm(np.cross(d[i],ref+[.01,.02,0]));t=np.cross(d[i],s);P.append(path[i]+np.outer(np.cos(a),s)*r[i]+np.outer(np.sin(a),t)*r[i]);C.append(np.outer(.8+.2*np.cos(a*2+i*twist),color))
-    F=grid(k,n);JJ=np.repeat(J,n,0);WW=np.repeat(W,n,0);return Part(np.concatenate(P),F,np.clip(np.concatenate(C),0,1),JJ,WW,tag=tag)
+    F=grid(k,n);JJ=np.repeat(J,n,0);WW=np.repeat(W,n,0);p=Part(np.concatenate(P),F,np.clip(np.concatenate(C),0,1),JJ,WW,tag=tag);p.S=np.c_[np.tile(np.abs(np.linspace(-1,1,n)),k)*.8,np.repeat(np.linspace(.03,.97,k),n)] if tag=='hair' and k>6 else None;return p
 # ---------- 帽子头巾 ----------
 def futou(o,head,h1,h2,col,h=1.,knob=True,ties='down',band=True):
     """幞头：罗巾裹着巾子，前低后高往前倾一点，脑后两脚垂下（ties: down 垂 / out 翘 / none）"""
@@ -105,11 +105,12 @@ def skull(o,head,color,hw,front=None,seed=2,rough=1.,lift=.0025,stub=None,under=
         R.append(P);lum.append((1+.10*rough*g*sm(0,.25,t))*(.86+.14*sm(0,.2,t)))
     P=np.concatenate(R);l=np.concatenate(lum);F=grid(m,n);p=Part(P,F,np.clip(np.outer(l,color),0,1),bone=head,tag='scalp')
     if ((p.N*(P-c)).sum(1)).mean()<0:p.F=p.F[:,::-1];p.fix()
-    if stub is not None:p.C=np.clip(stub(P,p.C),0,1)
+    p.S=np.c_[np.tile(np.abs(np.linspace(-1,1,n)),m)*2.6,np.repeat(np.linspace(0,1,m),n)]
+    if stub is not None:p.C=np.clip(stub(P,p.C),0,1);p.S=None
     if front is None:return [p]
     uv,ok=front(P,p.N);f=ok[p.F].all(1)
     if not f.any():return [p]
-    a=Part(P,p.F[~f],p.C,N=p.N.copy(),bone=head,tag='scalp');b=Part(P,p.F[f],(1,1,1),N=p.N.copy(),bone=head,U=uv,tag='scalp');return [a,b]
+    a=Part(P,p.F[~f],p.C,N=p.N.copy(),bone=head,tag='scalp');a.S=p.S;b=Part(P,p.F[f],(1,1,1),N=p.N.copy(),bone=head,U=uv,tag='scalp');return [a,b]
 # ---------- 头发 ----------
 def bun_top(o,head,col,tie=(.35,.12,.10),r=1.,pin=None,back=0.):
     c=np.array([0,o['top']+.013*r-back*.5,o['zc']-.045-back]);L=[ball(c,(.031*r,.030*r,.031*r),head,col,18,11,.004,.35,'hair')]

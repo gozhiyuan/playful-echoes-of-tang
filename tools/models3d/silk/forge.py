@@ -12,7 +12,7 @@ from scipy.sparse.csgraph import connected_components
 from scipy.interpolate import RBFInterpolator,LinearNDInterpolator,NearestNDInterpolator
 from head import *
 from core import GLB
-import cast
+import cast,mimic
 to_s=lambda c:np.where(c<=.0031308,c*12.92,1.055*np.maximum(c,1e-9)**(1/2.4)-.055)
 hexc=lambda h:np.array([int(h[i:i+2],16) for i in(1,3,5)])/255. if isinstance(h,str) else np.asarray(h,float)
 # ---------- 读 ----------
@@ -83,7 +83,7 @@ def face(kit,front,o):
         hc=skin if o.get('hairdo')=='bald' else hexc(o['hair']) if 'hair' in o else cand;gy,gx=np.mgrid[:512,:512]/512.;e=Lb[[127,356]];ey=e[:,1].mean();cx=c[0];hw=abs(e[1,0]-e[0,0])/2;bgc=np.median(px[4:40,4:40].reshape(-1,3),0);dh=np.abs(px-hc).max(2);ds=np.abs(px-skin).max(2);db=np.abs(px-bgc).max(2)
         rr=np.hypot((gx-cx)/(hw*1.02),(gy-ey)/((ey-Lb[10,1])*1.0));isface=1-sm(.98,1.10,rr);hairy=np.asarray(Image.fromarray(((np.minimum(dh,ds)<db)*255).astype('u1')).filter(ImageFilter.GaussianBlur(1.5)))/255.;up=1-sm(ey-.03,ey+.01,gy);keep=(np.clip(isface+hairy*(rr<1.62),0,1) if o.get('hairdo')!='bald' else 1-sm(.92,1.30,rr))[...,None];tex2=px*keep+hc*(1-keep);tex=tex2*up[...,None]+tex*(1-up[...,None])
     else:hc=hexc(o.get('hair','#221f24'))
-    tex=np.clip(tex*np.array([1.0,.955,.90]),0,1);skin=np.clip(skin*np.array([1.0,.955,.90]),0,1);hc=np.clip(hc*np.array([1.0,.955,.90]),0,1);tex[:20,:20]=1
+    tex=np.clip(tex*np.array([1.0,.95,.89]),0,1);skin=np.clip(skin*np.array([1.0,.95,.89]),0,1);hc=np.clip(hc*np.array([1.0,.95,.89]),0,1);tex[:20,:20]=1
     fp.U=np.clip(U,.002,.998);fp.C[:]=1;fp.tag='face'
     for e in ears:e.P[:,0]*=rt*(1+fat*.72);e.P[:,1]+=np.median(D[:,1]);e.U=None;q=e.C*0+1;sh=.86+.14*np.clip(e.N[:,2]*.5+np.abs(e.N[:,0])*.6,0,1);e.C=np.clip(skin*np.array([1.0,.93,.90])*sh[:,None],0,1);e.tag='skin'
     hatv=None
@@ -108,7 +108,7 @@ def skullfit(info,r,hat):
                 w=info['px'][max(0,v-2):v+3,max(0,u-2):u+3].reshape(-1,3).mean(0)*np.array([1.,.955,.90])
                 if np.abs(w-(info['hc'] if not hat else np.array([.2,.19,.2]))).max()<np.abs(w-info['skin']).max():kk=max(1.0,g)+.035;break
         ks.append(kk)
-    ks[0]=min(ks[0],ks[1]+.02);ks=np.convolve(np.r_[ks[0],ks,ks[-1]],[.25,.5,.25],'valid') if not hat else np.array(ks)+.06;hl=X(c+(L[[10,338,297,332,284,251]]-c)*ks[:,None]);s=fp.P[:,2]>-.03+dz;from scipy.spatial import cKDTree
+    ks[0]=min(ks[0],ks[1]-.02);ks=np.convolve(np.r_[ks[0],ks,ks[-1]],[.25,.5,.25],'valid') if not hat else np.array(ks)+.06;hl=X(c+(L[[10,338,297,332,284,251]]-c)*ks[:,None]);s=fp.P[:,2]>-.03+dz;from scipy.spatial import cKDTree
     hl[0,0]=0;hl[:,0]=np.abs(hl[:,0]);tr=cKDTree(np.abs(fp.P[s][:,[0]])*[1]+0 if 0 else np.c_[np.abs(fp.P[s][:,0]),fp.P[s][:,1]]);z=[fp.P[s][i,2].max() for i in tr.query(hl,k=5)[1]];H=np.c_[hl,np.array(z)+.0012];e=[q for q in info['ears'] if q.P[:,0].mean()>0][0].P;a,b=e.min(0),e.max(0);xe=np.median(e[:,0])
     side=[[xe-.004,b[1]+.010,b[2]+.006],[xe-.003,b[1]+.009,(a[2]+b[2])/2],[xe-.004,b[1]-.004,a[2]-.002],[xe-.006,(a[1]+b[1])/2,a[2]-.010],[xe-.012,a[1]-.004,a[2]-.022]];nape=a[1]-.024
     yb=max(1.52,H[0,1]-.012);d=info.get('hatv')
@@ -232,7 +232,7 @@ def make(id,a):
         for p in kit.parts(kit.meshes[[k for k in kit.meshes if k not in('Jiang_Face','Silk_Neck_Sleeves') and not k.endswith('_mesh')][0]]):
             if p.dom=='head' and p.P[:,1].min()>1.495 and len(p.P) not in(75,72,192,1888):p.tag='hat';p.P[:,0]*=o['w'];H.append(p)
     def front_hair(P,N):
-        uv=info['mod2img'](P[:,:2]);iy=np.clip((uv[:,1]*512).astype(int),0,511);ix_=np.clip((uv[:,0]*512).astype(int),0,511);c=px[iy,ix_];return np.clip(uv,.002,.998),(N[:,2]>.30)&(P[:,1]>o['eye']+.025)&(uv[:,1]>.01)
+        uv=info['mod2img'](P[:,:2]);iy=np.clip((uv[:,1]*512).astype(int),0,511);ix_=np.clip((uv[:,0]*512).astype(int),0,511);c=px[iy,ix_];return np.clip(uv,.002,.998),(N[:,2]>.30)&(P[:,1]>o['eye']+.025)&(uv[:,1]>.01)&(np.hypot((uv[:,0]-info['Lb'][OVAL].mean(0)[0])/(abs(info['Lb'][356,0]-info['Lb'][127,0])/2*1.02),(uv[:,1]-info['Lb'][[127,356],1].mean())/(info['Lb'][[127,356],1].mean()-info['Lb'][10,1]))<r.get('pic',1.24))
     if bald:
         sc=skin*np.array([.99,.965,.95]);st=r.get('stubble',0);H+=skull(o,ix['head'],sc,.09,under=info['fp'],rough=0,lift=.0004,front=front_hair,stub=lambda P,C:C*(1-st*.55*sm(0,.03,np.linalg.norm(P-np.r_[0,o['eye'],.1+dz],axis=1)-.10)[:,None]*(1-hexc(r.get('hair','#221f24')))))
     else:H+=skull(o,ix['head'],hc,.09,under=info['fp'],front=front_hair if hat is None or hat=='band' else None)
@@ -256,6 +256,7 @@ def make(id,a):
     if r.get('beard'):H.append(beard(info,r['beard'],r))
     for p in H+F:
         if p.U is None:pass
+    mk_=mimic.build(info['fp'],info);info['fp'].P+=info['fp'].T['Smile']*r.get('smile',0)*.45;H+=mk_
     # 头略放大（画像的头身比），整个头往下坐一点，脖子不再细长
     s=r.get('headk',1.10);pv=np.array([0,1.375,dz-.02]);drop=r.get('drop',.014)
     for p in H+F:
@@ -267,16 +268,25 @@ def make(id,a):
         if getattr(p,'fixn',0):p.N=nrm(normals(p.P,p.F)*np.sign((normals(p.P,p.F)*p.N).sum(1).mean()))
     cloth=[p for p in L if p.tag not in('neck','skin')];flesh=[p for p in L if p.tag in('neck','skin')]+H+F
     return kit,cloth,flesh,tex,info
+BAND=.8   # 贴图上面八成是脸，下面两成是发丝
+def strands(tex):
+    """贴图底下接一条发丝：顺着纵向，深浅不一，带几根墨线（颜色靠顶点色）"""
+    rng=np.random.default_rng(7);h,w=128,512;x=np.arange(w);l=np.ones(w)
+    for f,a in((9,.05),(23,.07),(57,.08),(110,.07)):l+=a*np.sin(x/w*2*np.pi*f+rng.uniform(0,6))
+    l+=rng.normal(0,.055,w);L=np.tile(l,(h,1));y=np.linspace(0,1,h)
+    for _ in range(64):
+        c=rng.uniform(0,w);a,b=sorted(rng.uniform(-.1,1.1,2));b=max(b,a+.35);dr=rng.normal(0,5);q=c+dr*np.sin(y*3+rng.uniform(0,3));k=((y>a)&(y<b))*rng.uniform(.18,.42)*np.sin(np.clip((y-a)/(b-a),0,1)*np.pi)**.5;d=np.abs((x[None]-q[:,None]+w/2)%w-w/2);L*=1-k[:,None]*np.clip(1.25-d,0,1)
+    L=np.clip(L*.92,.35,1.);return np.concatenate([tex,np.repeat(L[...,None],3,2)],0)
 def join(ps,tn):
-    P=[];N=[];C=[];U=[];J=[];W=[];F=[];T={k:[] for k in tn};n=0
+    P=[];N=[];C=[];U=[];J=[];W=[];F=[];T={k:[] for k in tn};n=0;K=[]
     for p in ps:
-        m=len(p.P);P.append(p.P);N.append(p.N);C.append(p.C);U.append(p.U if p.U is not None else np.full((m,2),8/512));J.append(p.J);W.append(p.W);F.append(p.F+n);n+=m
+        m=len(p.P);K.append(np.full(m,getattr(p,'keep',0)));P.append(p.P);N.append(p.N);C.append(p.C);U.append((p.U*[1,BAND] if p.U is not None else np.c_[.004+.992*np.abs(((p.S[:,0]+1)%2)-1),BAND+.004+(1-BAND-.008)*np.clip(p.S[:,1],0,1)] if getattr(p,'S',None) is not None else np.full((m,2),8/512)*[1,BAND]));J.append(p.J);W.append(p.W);F.append(p.F+n);n+=m
         for k in tn:T[k].append(p.T.get(k,np.zeros((m,3))))
-    c=np.concatenate;return dict(P=c(P),N=nrm(c(N)),C=c(C),U=c(U),J=c(J),W=c(W),F=c(F),T={k:c(v) for k,v in T.items()})
+    c=np.concatenate;return dict(P=c(P),N=nrm(c(N)),C=c(C),U=c(U),J=c(J),W=c(W),F=c(F),K=c(K),T={k:c(v) for k,v in T.items()})
 def slim(M,tris,uvw=0):
     import meshoptimizer as mo
-    P=M['P'].astype('f4');at=[M['N']*.35,M['C']*.5]+([M['U']*uvw] if uvw else [])+[t*6 for t in M['T'].values()];at=np.concatenate(at,1).astype('f4');_,inv=np.unique(np.c_[P.round(5),M['N'].round(1),M['C'].round(2),M['U'].round(3)],axis=0,return_index=True,return_inverse=True)[1:];ix=_[inv.ravel()][M['F']].astype('u4').ravel();dst=np.zeros_like(ix);z=ctypes.c_size_t;k=mo.simplify_with_attributes(dst,ix,P,at,np.ones(at.shape[1],'f4'),index_count=z(len(ix)),vertex_count=z(len(P)),vertex_positions_stride=z(12),vertex_attributes_stride=z(at.shape[1]*4),attribute_count=z(at.shape[1]),target_index_count=z(tris*3),target_error=ctypes.c_float(.05));F=dst[:k].reshape(-1,3);u,inv=np.unique(F,return_inverse=True);o=dict(M);o['F']=inv.reshape(-1,3)
-    for q in('P','N','C','U','J','W'):o[q]=M[q][u]
+    P=M['P'].astype('f4');at=[M['N']*.35,M['C']*.5]+([M['U']*uvw] if uvw else [])+[t*6 for t in M['T'].values()];at=np.concatenate(at,1).astype('f4');_,inv=np.unique(np.c_[P.round(5),M['N'].round(1),M['C'].round(2),M['U'].round(3)],axis=0,return_index=True,return_inverse=True)[1:];ix=_[inv.ravel()][M['F']].astype('u4').ravel();dst=np.zeros_like(ix);z=ctypes.c_size_t;k=mo.simplify_with_attributes(dst,ix,P,at,np.ones(at.shape[1],'f4'),index_count=z(len(ix)),vertex_count=z(len(P)),vertex_positions_stride=z(12),vertex_attributes_stride=z(at.shape[1]*4),attribute_count=z(at.shape[1]),target_index_count=z(tris*3),target_error=ctypes.c_float(.05),vertex_lock=(M['K']>0).astype('u1'));F=dst[:k].reshape(-1,3);u,inv=np.unique(F,return_inverse=True);o=dict(M);o['F']=inv.reshape(-1,3)
+    for q in('P','N','C','U','J','W','K'):o[q]=M[q][u]
     o['T']={q:t[u] for q,t in M['T'].items()};return o
 def save(path,kit,cloth,flesh,tex,joints=61,src=''):
     g=GLB();j=g.j;j['asset']['generator']='echoes-of-tang silk forge';j['extensionsUsed']=j['extensionsRequired']=['KHR_mesh_quantization'];root=g.node(name=path.stem,children=[],**({'scale':kit.scale} if kit.scale else {}));j['scenes'][0]['nodes']=[root];bn={}
@@ -305,6 +315,6 @@ if __name__=='__main__':
         r=cast.CAST.get(id,{})
         if a.try_face:r['face']=a.try_face
         if not (Path(a.face)/f"front_{r.get('face',id)}.png").exists():print('缺正面图',id);continue
-        kit,cl,fl,tex,info=make(id,a);c=join(cl,['sit','kneel']);f=join(fl,['Blink','Smile','Concern','Speak']);n0=len(c['F'])+len(f['F'])
+        kit,cl,fl,tex,info=make(id,a);c=join(cl,['sit','kneel']);tex=strands(tex);f=join(fl,mimic.KEYS);n0=len(c['F'])+len(f['F'])
         for suf,t,jn in [('',a.tris,61)]+([('@lo',6200,31)] if a.lo else []):
-            C=slim(c,int(t*.5));G=slim(f,int(t*.5),1.2);p=Path(a.out)/f'{id}{suf}.glb';z=save(p,kit,C,G,tex if not suf else np.asarray(Image.fromarray((np.clip(tex,0,1)*255).astype('u1')).resize((256,256),Image.LANCZOS))/255.,jn,src='Silk 3.2 kit body + front portrait from approved art');print(id+suf,n0,'→',len(C['F'])+len(G['F']),'面',len(C['P'])+len(G['P']),'点 %.0fKB'%(z/1024),flush=True)
+            C=slim(c,int(t*.5));G=slim(f,int(t*.5),1.2);p=Path(a.out)/f'{id}{suf}.glb';z=save(p,kit,C,G,tex if not suf else np.asarray(Image.fromarray((np.clip(tex,0,1)*255).astype('u1')).resize((256,320),Image.LANCZOS))/255.,jn,src='Silk 3.2 kit body + front portrait from approved art');print(id+suf,n0,'→',len(C['F'])+len(G['F']),'面',len(C['P'])+len(G['P']),'点 %.0fKB'%(z/1024),flush=True)
