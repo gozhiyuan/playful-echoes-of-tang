@@ -21,6 +21,7 @@ const RULES = [
   [/^audio\/v2\/(amb_[a-z])/, '$1'],
   [/^audio\/v2\/(ir)_/, '$1'],
   [/^audio\/sfx\//, 'sfx0'],
+  [/^audio\/voice\//, 'voice0'],             // 三段童声
   [/^audio\/cine\/\w+\.json$/, 'cine'],
   [/^audio\/studio\/journey_c(\d)\w*_(zh|en)\.mp3$/, 'narr_$1_$2'], // 我的电影：一章的旁白、后来补的句子、外篇，总是一起念
 ];
