@@ -7,7 +7,7 @@ import { songshanTouch } from './_songshan_touch.js';
 const D2 = Math.PI / 180, CR = [38.9, -47.2], TB = [4, -.75];   // 有缝的那块石头；席
 export function songshanPoints(w) {
   const p = (n, x, z, d, y) => w.point(n, x, z, d, y);
-  p('west', 21.6, -64.8, 240); p('start', 31.4, -55.6, 18); p('shimen', 34.1, -43.2, 180); p('sm_l', 32.2, -45.3, 90); p('sm_r', 35.7, -45, 270); p('crack', 37.1, -46.2, 118);
+  p('west', 21.6, -64.8, 240); p('west_a', 33.2, -52.6, 190); p('west_b', 30.4, -57.4, 215); p('west_c', 27.6, -60.6, 225); p('start', 31.4, -55.6, 18); p('shimen', 34.1, -43.2, 180); p('sm_l', 32.2, -45.3, 90); p('sm_r', 35.7, -45, 270); p('crack', 37.1, -46.2, 118);
   p('desk_me', 31.9, -37.6, 262); p('desk', 29.7, -38, 82); p('dufu', 28.1, -38.2, 82); p('corn', 28.8, -38.25, 82); p('kid', 35.6, -40, 215); p('kid_sign', 36.9, -41.2, 235); p('desk_b', 30.7, -36, 200);
   p('boy', 30.6, 8.2, 60); p('horse', 33.2, 6.4, 80); p('horse_b', 36, 5.6, 262);
   p('sl', 4, -2.3, 0); p('seat_me', 3.4, 1.3, 172); p('table', .6, 2.5, 140); p('sd', 6.75, -1.8, 292); p('sc', 6.5, .8, 246); p('sy', 1.1, -.8, 90); p('sy_d', 6.15, 1.6, 246); p('stele', 4.2, 4.4, 180); p('tour1', 6.6, 1.6, 190); p('tour2', -24.4, -3.9, 262);
@@ -120,6 +120,9 @@ export function songshanEras(w, { height, edge, north, base }) {
       g.add(leaf(1, 0)); at(g, -17.1, 5.35, TY, -Math.PI / 2); G.add(g); const L2 = (a) => { const h = new T.Group(); h.add(leaf(-1, a)); return at(h, -17.1, 5.35, TY, -Math.PI / 2); }; void L2; G.add(w.when('!flag.x_tuiqiao_done', L2(0), 2026), w.when('flag.x_tuiqiao_done', L2(-1.25), 2026)); w.box(-17.1, 5.35, 2, 2.2, 0, 2.4); }
     k.put(A.stonelantern({ lit: false }), 9.6, 13); k.flush({ halos: false }); void W;
     // 石头缝里的杯子：还在。窄了一点，积着雨水
+    // 盏里积的雨水：水里有一小块天，一晃一晃的；最底下那只让灰埋了半截
+    const tian = (dx, dy, c) => { const m = new T.Mesh(new T.CircleGeometry(.049, 24).rotateX(-Math.PI / 2), w.rawMat({ vert: VP, frag: `void main(){vec2 p=(vUv-.5)*2.;float t=uTime*1.7;p+=.05*vec2(sin(p.y*9.+t),cos(p.x*8.-t*1.2));float s=smoothstep(.72,.6,length(p-vec2(.16,.1)));float y=smoothstep(.34,.2,length((p-vec2(.3,.18))*vec2(.7,1.5)));vec3 k=mix(vec3(.27,.36,.4),vec3(.68,.83,.9),s);k=mix(k,vec3(.98,.97,.92),y*s);k+=.12*smoothstep(.05,0.,abs(length(p)-.86));gl_FragColor=vec4(k*.86,.0);}` })); const g = new T.Group(); m.position.y = .0822; g.add(m); return w.when(c, crackAt(g, dx, dy), 2026); }, FLIP = "flag.parting=='told' && !flag.c4_told_du";
+    G.add(tian(.066, .004, ''), tian(-.068, 0, `!(${FLIP})`), tian(0, .085, "flag.leave_cup!='keep'"), crackAt(mk([N.ball(.05, { color: '#a2937b', pos: [.066, .008, .012], scale: [1.35, .62, 1.05], jitter: .3 }, 2), N.ball(.035, { color: '#94866f', pos: [.012, .003, .04], scale: [1.5, .4, 1], jitter: .3 }, 2)], { cast: false }), 0, 0));
     G.add(slit(.85)); G.add(crackAt(cupG({ c: '#8f9688', w: '#a9c4d2' }), .066, .004), w.when("flag.parting=='told' && !flag.c4_told_du", crackAt(cupG({ c: '#949583', down: 1 }), -.068, 0), 2026), w.when("!(flag.parting=='told' && !flag.c4_told_du)", crackAt(cupG({ c: '#949583', w: '#a9c4d2' }), -.068, 0), 2026), w.when("flag.leave_cup!='keep'", crackAt(cupG({ c: '#8a9396', w: '#a9c4d2' }), 0, .085), 2026));
   });
   // ---------- 李白身上那件羽绒服：穿了二十年，补过 ----------
@@ -131,6 +134,10 @@ export function songshanEras(w, { height, edge, north, base }) {
   sh('start wide', [29.6, -61.2, 3.4], [34, -46, 3.4], 50); s['shimen wide'] = [H3(33.6, -34.6, 3.5), [34.4, height(34, -46) + 1.7, -50], 50]; s['shimen mid'] = [H3(33.9, -39.4, 1.9), H3(34, -45.4, 1.35), 46]; s['crack mid'] = [[cp.x + cn.x * 1.9 + .5, cp.y + .35, cp.z + cn.z * 1.9 + .25], [cp.x, cp.y + .08, cp.z], 40]; s['crack wide'] = [[cp.x + cn.x * 3.6 + 1.3, cp.y + .55, cp.z + cn.z * 3.6 + .6], [cp.x + cn.x * .8, cp.y - .1, cp.z + cn.z * .8], 46]; sh('corn mid', [31.6, -36.6, 2.0], [28.8, -38.2, 1.3], 42); sh('desk near', [30.75, -38.75, 1.65], [29.85, -38.33, .9], 40); sh('desk mid', [31.7, -36.6, 1.5], [29.6, -38.1, .45], 40);
   s['table wide'] = [[.35, HY + 2.0, 4.1], [4.5, HY + .62, -1.1], 54]; s['sl near'] = [[5.35, HY + 1.4, -1.25], [3.95, HY + .3, -2.6], 46]; s['table mid'] = [[2.2, HY + 1.5, 2.6], [4, HY + .5, -.9], 40]; s['stele wide'] = [[.4, HY + 1.9, 11.4], [4.6, HY + 1.75, -1], 50]; sh('furnace mid', [17.9, -5, 1.9], [21.8, -9.4, 1.1], 46);
   sh('pine mid', [-10.6, 17, 1.9], [-16.6, 20, 1.5], 48); sh('pine wide', [-7.4, 14, 3], [-17, 20, 1.8], 50); s['corner mid'] = [[-22.6, TY + 1.8, 2.4], [-26, TY + .3, 5.4], 48]; s['terrace wide'] = [[-20.6, TY + 2.35, 3.7], [-29.5, TY + .85, -2.6], 52]; s['door26 wide'] = [[-22.6, TY + 1.75, 2.7], [-17.9, TY + 1.3, 5.2], 46]; s['hall wide'] = s['table wide'];
+  // 整屏插画换下来的几处：河从天边来、西去的路、灯底下、缝里的盏子
+  s['river wide'] = [[-13, HY + 10, 11], [-400, -8, -48], 46]; s['west wide'] = [H3(35.2, -41.6, 3.2), H3(27.6, -60, .4), 40]; s['west kong'] = [H3(34, -49.6, 5.6), H3(24, -63, -.6), 46];
+  s['sl bei'] = [[2.95, HY + 1.02, -1.0], [3.98, HY + .62, -2.2], 40]; s['sd wide'] = [[2.7, HY + 1.5, 1.9], [6.5, HY + .6, -1.7], 50]; s['crack jin'] = [[cp.x + cn.x * .74 + .04, cp.y + .27, cp.z + cn.z * .74 + .02], [cp.x + cn.x * .06, cp.y - .17, cp.z + cn.z * .06], 32];
+  s['terrace fa'] = [[-26.15, TY + 1.24, -1.22], [-27.6, TY + 1.12, -1.98], 40]; s['terrace bin'] = [[-27.75, TY + 1.05, -1.05], [-26.95, TY + .86, -2.3], 36];
   w.def.panels = { shimen: 'shimen', tang: 'table', lutai: 'corner' };
 }
 /** 我垫的七块石头：很丑，但是稳 */

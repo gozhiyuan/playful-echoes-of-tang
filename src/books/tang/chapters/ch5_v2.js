@@ -22,7 +22,7 @@ export default {
     { id: 'soldier', name: '守街的兵', model: 'soldier_rebel', at: 'soldier', pose: 'idle', era: 757, if: DAY, talk: 'ch5_soldier', wander: 0 },
     { id: 'guard', name: '军士', model: 'soldier_rebel', at: 'gate_x', pose: 'idle', era: 757, if: 'false', wander: 0 }, // 只由剧本 @show 出来：搜信、搜门的那个
     // 743 正月十六
-    { id: 'xm_c', name: '十岁的小满', model: 'xiaoman_child', at: 'stall', pose: 'sleep', era: 743, talk: 'ch5_wait', wander: 0 },
+    { id: 'xm_c', name: '十岁的小满', model: 'xiaoman_child', at: 'xm_zhuo', pose: 'sit', era: 743, talk: 'ch5_wait', wander: 0 },
     { id: 'huji', name: '胡姬', model: 'huji', at: 'huji', pose: 'idle', era: 743, talk: 'ch5_o_huji', wander: 0 },
   ],
   props: [
@@ -67,10 +67,10 @@ export default {
     { id: 's5_wood', title: '第三个钩子', if: DAY + ' && !flag.lantern_wood && hour>0', done: 'flag.lantern_wood', text: '灯楼里头还是好木头。这件事得先问小满。', at: 'cl_go' },
   ],
   needs: {
-    points: ['huabi', 'start', 'pole', 'slab', 'slab_x', 'lantern', 'stall', 'stall_me', 'toys', 'huji', 'stove', 'wallb', 'dufu', 'wall_me', 'soldier', 'letter', 'peidi', 'garden', 'gate', 'gate_s', 'gate_me', 'gate_k', 'gate_x', 'cl_in', 'cl_up', 'cl_x', 'cl_go', 'go_dufu', 'cl_box', 'cl_d', 'cl_k1', 'cl_k2', 'cl_k3'],
+    points: ['huabi', 'start', 'pole', 'slab', 'slab_x', 'lantern', 'stall', 'stall_me', 'toys', 'huji', 'stove', 'wallb', 'dufu', 'wall_me', 'soldier', 'letter', 'peidi', 'garden', 'gate', 'gate_s', 'gate_me', 'gate_k', 'gate_x', 'cl_in', 'cl_up', 'cl_x', 'cl_go', 'go_dufu', 'cl_box', 'cl_d', 'cl_k1', 'cl_k2', 'cl_k3', 'cl_fire', 'xm_zhuo', 'xm_me', 'xm_lt', 'xm_rt', 'xm_deng'],
     panels: ['cellar'],
-    cg: ['c5_street', 'c5_knife', 'c5_read', 'c5_wait', 'c5_burn', 'c5_pin', 'c5_spring', 'c5_gate', 'c5_liu'],
-    items: ['lamp_xm_off', 'phone', 'lamp', 'jiuqi', 'whistle', 'hook', 'knife', 'liuzhi', 'book', 'benzi', 'letterbag', 'letter', 'coin', 'basket', 'sheet', 'inkstick', 'draft', 'babe', 'charcoal', 'timber', 'wadui', 'bundle', 'lantern', 'hairpin'],
+    cg: [],
+    items: ['lamp_xm_off', 'phone', 'lamp', 'jiuqi', 'whistle', 'hook', 'knife', 'liuzhi', 'book', 'benzi', 'letterbag', 'letter', 'coin', 'basket', 'sheet', 'inkstick', 'draft', 'babe', 'charcoal', 'timber', 'wadui', 'bundle', 'lantern', 'hairpin', 'zan_fa', 'cao_shi', 'xin_tan'],
   },
   // 惊鸟：when = start 开头｜near 头一只抬头｜flush 惊起一回｜torch 火把转过来｜last 快到了
   lines: {
@@ -83,6 +83,14 @@ export default {
     ],
   },
   add: {
+    props: {
+      // 掉在草里的铜簪子，缠着一根白头发
+      zan_fa: (T, N) => N.mesh([N.cyl(.0045, .0085, .2, { color: '#d3a052', rot: [Math.PI / 2, 0, 0], pos: [0, .02, 0] }, 8), N.ball(.017, { color: '#e6bd6c', pos: [0, .02, .105] }, 1), N.tube([[-.07, .012, -.06], [-.015, .034, -.03], [.015, .006, -.005], [-.015, .034, .015], [.015, .012, .035], [.05, .03, .06], [.1, .01, .02]], [.0016, .0018, .0018, .0018, .0018, .0016, .001], { color: '#ffffff' }, 5)], N.sharedMat(), { cast: false }),
+      // 箱盖上摊开的信：长短厚薄都不一样
+      xin_tan: (T, N) => N.mesh([N.box(.86, .05, .5, { color: '#a37e56', pos: [0, .2, 0] }), N.box(.78, .18, .42, { color: '#8a6846', pos: [0, .09, 0] }), ...[[-.31, -.1, .2], [-.13, -.12, -.1], [.05, -.11, .06], [.23, -.12, -.16], [.35, .02, .3], [-.3, .11, -.15], [-.1, .1, .12], [.1, .11, -.05]].map(([x, z, a], i) => [N.box(.11, .008, .19, { color: ['#f1e6cc', '#e8d8b4', '#f5ecd6'][i % 3], pos: [x, .23 + i * .0012, z], rot: [0, a, 0] }), N.box(.02, .003, .11, { color: '#3a322b', pos: [x, .236 + i * .0012, z], rot: [0, a, 0] })]).flat()], N.sharedMat()),
+      // 一小丛湿草，叶尖上挂着水
+      cao_shi: (T, N) => N.mesh(Array.from({ length: 16 }, (_, i) => { const a = i * 2.4, r = .03 + (i % 5) * .035, x = Math.cos(a) * r, z = Math.sin(a) * r, h = .1 + (i * 7 % 6) * .022, q = .05 + (i % 3) * .03, c = Math.cos(a), s = Math.sin(a); return [N.tube([[x, 0, z], [x + c * q * .4, h * .7, z + s * q * .4], [x + c * q, h, z + s * q]], [.0055, .0045, .001], { color: ['#7fa05a', '#93b266', '#6b8d50'][i % 3] }, 4), ...(i % 3 ? [] : [N.ball(.006, { color: '#eaf4f4', pos: [x + c * q, h - .004, z + s * q] }, 1)])]; }).flat(), N.sharedMat()),
+    },
     cards: {
       mingce: { name: '名册', cat: 'ren', mood: 'qing', ch: 5, hidden: false, desc: '四十七户，问着了二十三户。剩下的写在墙上。' },
       chunxue: { name: '春雪', cat: 'tian', mood: 'qing', ch: 5, hidden: false, desc: '三月的雪。落在草上，像谁把灰撒匀了。' },

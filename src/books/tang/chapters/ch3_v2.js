@@ -51,10 +51,10 @@ export default {
     { id: 's3_pine', title: '一百文', if: "flag.c3_pine=='asked' || flag.c3_pine=='known'", done: "flag.c3_pine=='done'", text: '樵夫收了三年钱，不砍一棵不想砍的树。去问问为什么。', at: 'pine' },
   ],
   needs: {
-    points: ['deer_b', 'deer_c', 'start', 'stream', 'bridge', 'pine', 'pine_m', 'pine_seat', 'path', 'zhuli', 'cup', 'ww', 'hut', 'window', 'listen', 'qin', 'monk', 'fence', 'gate3', 'woodcutter', 'tracks', 'peidi', 'peidi_n', 'deer', 'seat_l', 'stone', 'seat_r', 'notch'],
+    points: ['deer_b', 'deer_c', 'start', 'stream', 'bridge', 'pine', 'pine_m', 'pine_seat', 'path', 'zhuli', 'cup', 'ww', 'hut', 'window', 'listen', 'qin', 'monk', 'fence', 'gate3', 'woodcutter', 'tracks', 'peidi', 'peidi_n', 'deer', 'seat_l', 'stone', 'seat_r', 'notch', 'cup2', 'deer_a', 'deer_s', 'deer_x'],
     panels: ['valley', 'zhuli', 'luzhai', 'moss'],
-    cg: ['c3_cup', 'c3_zhuyu', 'c3_deer', 'c3_moss', 'c3_zhuli', 'c3_seat'],
-    items: ['zhu', 'douzhou', 'jiangdie', 'sheet', 'inkstick', 'teapot', 'scroll', 'knife', 'purse', 'sapling', 'zhuyu', 'putuan', 'broom', 'qin'],
+    cg: [],
+    items: ['zhu', 'douzhou', 'jiangdie', 'sheet', 'inkstick', 'teapot', 'scroll', 'knife', 'purse', 'sapling', 'zhuyu', 'zhuyu_zhi', 'putuan', 'broom', 'qin'],
   },
   // 听山：when 是先后。say=自己过去的声音；ask=等人应一声的声音（应了，光就往回缩一缩）；ans=应了以后的回话
   lines: {
@@ -73,6 +73,11 @@ export default {
   },
   models: ['prop_qin', 'granny', 'child'],
   add: {
+    props: (() => {
+      // 平放在松针上的茱萸：梗、叶子、一簇红果子
+      const zhi = (N, x, a, k = 1) => { const c = Math.cos(a), s = Math.sin(a), P = (u, v, y = 0) => [x + (u * c + v * s) * k, .014 + y, (v * c - u * s) * k]; return [N.tube([P(0, .13), P(.004, .02, .006), P(-.004, -.12, .004)], [.0045, .004, .003], { color: '#6b4a34' }, 6), ...[[1, .05], [-1, .01], [1, -.04], [-1, -.075]].map(([q, v], i) => N.ball(.03, { color: i % 2 ? '#5f7f3e' : '#4d6d36', pos: P(q * .03, v), rot: [0, a + q * .9, 0], scale: [.42, .14, 1.15] }, 2)), ...[[0, -.115], [.017, -.1], [-.016, -.098], [.007, -.083], [-.012, -.128], [.02, -.122]].map(([u, v], i) => N.ball(.0125, { color: i % 2 ? '#c5301f' : '#a82a20', pos: P(u, v, .008 + (i % 3) * .005) }, 2))]; };
+      return { zhuyu_zhi: (T, N) => N.mesh(zhi(N, 0, .12), N.sharedMat()) };
+    })(),
     models: { cui: { stand: 'granny' }, monk_boy: { stand: 'child' } },   // 还没有这两位的模型，先请人顶着
     cards: {
       zhuying: { name: '竹影', cat: 'mu', mood: 'jing', ch: 3, hidden: false, desc: '一竿一竿绿起来，绿到他袖子边上，停住。' },

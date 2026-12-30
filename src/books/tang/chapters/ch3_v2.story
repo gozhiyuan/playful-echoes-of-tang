@@ -69,26 +69,36 @@
 王维: ……太如旧了。
 @act wangwei give_sit 1.8 at=me &
 @wait 700
+@cam cup2 jin
+@hand wangwei cup2 R r=.03 stay &
+@wait 600
+@api cup 1
+@sfx clink
 > 换个人就要追问了。他只是把第二只杯子往我这边推了一寸。
-@cg c3_cup push 7000
+@hand wangwei none
 ? 把水喝了
   @set c3_q1
   @heart jing 1
+  @cam wangwei~me near
+  @api cup 2
   @act me drink_sit 2.2 &
   @wait 900
+  @plate c3_cup
   : 水是凉的，有一点竹叶味。喝完，杯底还沉着一小片光。
   @wait 1500
   : 他没说话。我也没想出什么要说的。
   @memo wangwei c3_cup
 ? “我刚才听见有人吵架。”
   @heart qi 1
+  @cam wangwei~me near
   王维: 哦。
   王维: 那是我请来清静清静的客人。
 ? “你这山是怎么回事？走一步没一步。”
   @heart hao 1
+  @cam wangwei~me near
   王维: 山一直在这里。
   王维: 是你一直在走。
-@cg none
+@api cup 1
 -> ch3_wang_slow
 
 ## ch3_wang_slow
@@ -675,6 +685,11 @@
 
 ## ch3_jiu
 @goto me pine_m+0,0,.85 face=pine_m
+@prop zy2 at pine_m+-.02,.035,.1 model=zhuyu_zhi
+@prop zy3 at pine_m+.08,.035,.1 model=zhuyu_zhi
+@prop zy4 at pine_m+.18,.035,.09 model=zhuyu_zhi
+@prop zy5 at pine_m+.28,.035,.1 model=zhuyu_zhi
+@prop zy1 at pine_m+-.33,.035,.12 model=zhuyu_zhi
 @cam me near
 @act me pickup 1.6
 @set c3_jiu
@@ -683,20 +698,24 @@
 @act me shake 1.4 &
 : 我抖了两下。底下压着几枝红果子，摆得整整齐齐。
 > 茱萸。再过几天就是重阳。
-@cg c3_zhuyu push 8000
+@goto me pine_m+.35,0,1.05 now face=pine_m
+@look me pine_m
+@cam pine_m jin cut
+@plate c3_zhuyu
 : 四枝并排。还有一枝，搁在一拃开外。
 @wait 1200
 @prop pt off
 @set c3_ptn
-@warp me pine_seat
 @show cui pine_m
 @pose cui idle
-@warp cui pine_seat+.35,0,1.7 face=me
+@warp cui pine_m+.1,0,2.6 face=me
 @look me cui
-@cg none
 @cam cui~me near
 : 她不知道什么时候回来的，站在我后头，没有拿蒲团。
-@act cui point 1.6 at=pine_seat &
+@goto cui pine_m+-.75,0,.95 face=pine_m
+@face me cui
+@cam cui~me near
+@act cui point 1.6 at=zy1 &
 老夫人: 那一枝是老大。
 老夫人: 他十七岁那年，一个人在京里。家里过节，四个弟弟都插上了，我手里多出一枝。
 @cam cui near
@@ -731,13 +750,14 @@
   老夫人: 问了，他要脸红的。四十好几的人了。
 ? 他就是写给您的。
   老夫人: 你又不是他。
-  @act cui pickup 1.4 at=pine_seat
+  @act cui pickup 1.4 at=pine_m
   : 她把蒲团拿起来，又放下了。
   老夫人: 你再说一遍。
   我: 是写给您的。
   @act cui nod &
   老夫人: 嗯。
-@act cui pickup &
+@hand cui zy1 R 900
+@prop zy1 off
 @prop zy at cui/R model=zhuyu
 @wait 700
 @act cui give 1.6 at=me &
@@ -746,7 +766,7 @@
 @prop zy to me/R 260
 : 她弯下腰，把搁在一边的那枝拿起来，没有并过去，放进了我手里。
 老夫人: 你从外头来的。过节，也没有人数你吧。
-@act cui pickup 1.4 at=pine_seat
+@act cui pickup 1.4 at=pine_m
 @set c3_ptn false
 @prop pt at cui/L model=putuan
 @goto cui pine_m+2,0,6 &
@@ -754,6 +774,10 @@
 : 她夹着蒲团上山去了。这回一样东西也没有忘。
 @prop zy off
 @prop pt off
+@prop zy2 off
+@prop zy3 off
+@prop zy4 off
+@prop zy5 off
 @hide cui
 @poem c3_jiuri
 @codex c3_jiuri
@@ -1112,6 +1136,8 @@
 ## ch3_deer
 @pose wangwei sit
 @pose me sit
+@goto cat seat_r+-1.15,0,-.5 now
+@pose cat sit
 @cam wangwei~me near
 裴迪: ……没有……这边也没有……
 樵夫: ……羊……
@@ -1142,12 +1168,24 @@
   @set c3_q5
   @heart jing 2
   : 它吃完那一丛，又吃了旁边一丛。
-  @cg c3_deer pan 7000
+  @look me deer
+  @look wangwei deer
+  @cam deer_a lai hold
+  @goto deer deer_a speed=1.5 &
+  @wait 2600
+  @plate c3_deer
   : 然后它从我们中间走了过去。
+  @cam deer_s jin cut hold
+  @goto deer deer_s speed=.9
+  @act deer alert .9 &
   : 我闻到它了。湿的，热的，有一点草汁味。
+  @goto deer deer_x speed=1.1 &
+  @wait 1500
+  @look wangwei none
+  @look me wangwei
   : 裴迪还在山那边喊。我和王维谁也没有告诉他。
   @hide deer
-  @cg none
+  @look me none
   @memo wangwei c3_kept
 @wait 900
 -> ch3_light
@@ -1157,12 +1195,16 @@
 @cam stone wide
 : 这时候，光来了。
 @image fanjing
-@cg c3_moss push 8000
+@cam stone lin hold
+@api guang 1
+@plate c3_moss
 : 太阳已经落到山后头，又从山缺口那儿折回来一线，贴着地，穿过整座林子。
+@cam stone tai hold
 : 走到我们脚边，停在青苔上。
 @wait 1800
+@cam wangwei~me near
 王维: ……就是这个。
-@cg none
+@api guang none
 @cine c3_luzhai
 @poem c3_luzhai
 @set c3_poem
@@ -1170,6 +1212,7 @@
 @novel 我们什么也没干。起先我嫌自己吵，后来把自己忘了。裴迪找了一整天的那头鹿从林子里走出来吃草。然后有一道光，从山的缺口折回来，低低地穿过整座林子，落在青苔上。王维说：就是这个。我才明白，他一下午，也许好几年，坐在这里等的就是这么一小会儿。
 @time dusk
 @music wangchuan
+@rest cat
 -> ch3_after_poem
 
 ## ch3_after_poem
@@ -1263,6 +1306,7 @@
 @pose me idle
 @warp wangwei qin
 @pose wangwei play
+@prop gq at wangwei+0,.3,.4 model=qin
 @fade clear 900
 @cam me mid
 : 晚饭他没有招呼我。锅里有粥，碗在架子上，自己盛。
@@ -1280,13 +1324,23 @@
 ? 就站在竹子外头听
   @set c3_zhuli
   @heart jing 2
-  @cg c3_zhuli pull 9000
+  @cam listen yin cut hold
+  @sfx qin
+  @plate c3_zhuli
   : 竹子很密，看不见人。琴一声，停很久，他长长地呼一口气，像吹哨子，又不成调。
+  @cam qin xiang cut hold
+  @api yue 1
   @wait 1800
   : 月亮从竹子缝里下来，一格一格的，先照到琴，再照到他。
+  @api yue 2
+  @cam qin xiao hold
+  @look wangwei wangwei+0,2.6,3
+  @fx breath wangwei/H 1.4
+  @wait 1200
   > “[[独坐幽篁里|c3_zhuliguan]]，弹琴复长啸。深林人不知，明月来相照。”
+  @look wangwei none
+  @cam me mid
   > 深林人不知。我站在这儿，一动也没敢动。
-  @cg none
   @road c3_zhuli
   @poem c3_zhuliguan
   @wait 1200
@@ -1563,11 +1617,12 @@
 @warp monk_boy stone+2.7,0,1.1 face=me
 @cam stone near
 @if flag.ww_friend=='friend'
-  @cg c3_seat push 9000
+  @cam stone zuo hold
+  @plate c3_seat
   : 石头左边磨得发亮，是十四年坐出来的。
+  @cam stone near hold
   : 右边的苔很厚，绿得发黑。没有人坐过，一回也没有。
   @wait 900
-  @cg none
   @cam monk_boy~me near
   @act monk_boy shake &
   小和尚: 右边不让坐。王施主说，有人。

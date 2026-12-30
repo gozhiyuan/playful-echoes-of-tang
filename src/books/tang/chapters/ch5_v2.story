@@ -11,12 +11,13 @@
 @peel off
 @time day
 @music none
-@cg c5_street still 9000
+@cam start gao hold
+@plate c5_street
 : 我认得这条街。
 @wait 1200
+@cam start cao hold
 : 上回来的时候，人挤得脚不沾地。有个卖糖的踩了我一脚，还回头骂我。
 : 草从石板缝里长出来，长过了我的腰。
-@cg none
 @cam lantern wide
 : 灯楼还站着，烧得只剩一副架子。架子上停着乌鸦，坐得很满。
 @image hanya
@@ -86,7 +87,7 @@
 @prop kn at xiaoman/R model=knife
 @hand xiaoman me+-.16,1.42,-.06 stay &
 @cam me~xiaoman near
-@cg c5_knife still 9000
+@plate c5_knife
 小满: 手。举起来。
 @hand me me+0,1.62,.24 LR stay
 : 我把手举起来。那把刀很稳。
@@ -119,7 +120,6 @@
   : 她等了一会儿，把刀收了，拿袖子在我脸上抹了一把。
   小满: 你脸上有灰。
   : 她袖子上的灰更多。
-@cg none
 @prop kn off
 @hand xiaoman none
 @cam xiaoman near
@@ -375,9 +375,10 @@
 @show dufu
 @fade clear 800
 @prop lt at dufu/L model=letterbag
-@cam dufu~me mid
-@cg c5_read pull 11000
+@prop xt at dufu+0,0,.72 model=xin_tan
+@cam cl_d wide hold
 @hand dufu dufu+0,.34,.3 LR 1500 &
+@plate c5_read
 : 我把信摊在箱盖上。孩子们都不说话。他没有伸手，先把手擦了擦。
 @if flag.c5_caught
   我: 原来有十七封。叫他们烧了八封。
@@ -405,7 +406,7 @@
 @cam dufu near
 杜甫: 没有信，就是没有坏消息。
 杜甫: 有时候夜里听见敲门，[[我倒怕是信来了|c_fanwei]]。
-@cg none
+@prop xt off
 @prop lt at dufu/R model=letter
 @hand dufu dufu/R L
 @cam dufu mid
@@ -445,16 +446,24 @@
 @set c5_first743
 @music changan
 @goto me stall_me now
-@cg c5_wait push 12000
+@look me lantern
+@cam start wide hold
+@plate c5_wait
 : 灯。满街的灯。
 @wait 1200
+@cam me back hold
 : 正月十六。昨天夜里，我刚从这儿走。
-@cam xm_c mid
+@look me none
+@hand xm_c xm_lt R stay
+@hand xm_c xm_rt L stay
+@face me xm_c
+@cam stall zhuo cut hold
 // 不演：她本来就趴着
 : 人散得差不多了。小满趴在摊子上，脸压着胳膊，睡着了。
+@cam stall jin cut hold
 : 摊上点着一盏灯。灯底下压着一张纸，歪歪扭扭写了一行：“师父，我一会儿就醒。”
 @wait 1500
-@cg none
+@cam me near
 > 她等的是我。
 > 十四年以后，就在那块石板边上，她刚拿刀指过我。
 @cam free
@@ -464,27 +473,34 @@
 @if flag.c5_wait
   : 她还睡着。灯亮着。我没有再走近。
 @else
-  @goto me stall_me
+  @goto me xm_me
+  @hand xm_c xm_lt R stay
+  @hand xm_c xm_rt L stay
   @prop qn at xm_c/R model=coin
-  @cam xm_c near
+  @cam stall jin hold
   : 她手里攥着个铜钱，攥得很紧。灯芯烧短了，火一跳一跳的。
   ? 把灯芯拨亮。不叫她。
     @set c5_wait wick
     @heart jing 1
-    @hand me me~xm_c:.7 h=.95 1500
+    @hand me xm_deng 1500
     : 我挑起灯芯，添了油，把火拢圆了。够烧到天亮。
     : 她动了一下，没有醒。
   ? 叫醒她。
     @set c5_wait wake
     @hand me xm_c/B 1400
+    @cam stall zhuo hold
     @heart qing 1
     我: 小满。
+    @api xing 1
+    @look xm_c me
     十岁的小满: ……师父？
     我: 嗯。
     十岁的小满: 我梦见你走了。
     @wait 900
     我: 睡吧。
     十岁的小满: 那你看着点摊子。八文，不还价……
+    @look xm_c none
+    @api xing 0
     : 她又睡着了。明天她会当这是做梦。
   ? 坐在她旁边，守一会儿。（一个时辰） {if hour>0}
     @hour
@@ -934,20 +950,20 @@
 @hand me me/B 700
 @prop lz at me/R model=liuzhi
 @act me give 2 at=shitou &
-@cam me hands
+@cam me near
 : 我把柳枝拿出来。底下黑，过了一会儿他们才看清。
-@cg c5_liu push 9000
 @cam shitou near
+@plate c5_liu
 石头: ……外头绿了？
 > 他们是去年夏天下来的。没有人告诉过他们，已经是春天了。
 @goto me shitou d=.85
 @pass lz me shitou
-@cam shitou~ajiu near
+@goto me cl_k1 &
+@cam cl_k2 chuan hold
 @goto ajiu shitou d=.75
 @pass lz shitou ajiu
 @hand ajiu ajiu/R L &
 : 一只手一只手地传。谁也没有揪叶子，都是摸一摸，递给下一个。
-@cg none
 @pass lz ajiu shitou
 @cam shitou near
 石头: 这么细，谁剪的？
@@ -1611,11 +1627,12 @@
 -> ch5_unburned
 
 ## ch5_burn
+@api huo 0
 @set burned
 @prop xd off
 @goto xiaoman cl_box d=.6
 @hand xiaoman cl_box h=.62 stay
-@cam cl_box near
+@cam cl_box ren hold
 : 小满的手按在箱盖上，没有用力，就是搁着。
 > 一片虫蛀的残页，指甲盖那么大，我能趴着补三天。我没有烧过一张。
 杜甫: 等一等。
@@ -1625,18 +1642,25 @@
 @prop dp at dufu/R model=draft
 : 他从怀里摸出一叠纸。字很小，写得很用力。
 杜甫: 诗是给人写的。先烧我的。
-@cg c5_burn push 12000
-@goto me cl_fire d=.75
-@prop dp to cl_fire 900 arc=.2
+@goto me cl_fire+-1.3,0,-.9 now face=cl_fire
+@cam cl_fire jin hold
+@goto dufu cl_fire d=.8
+@hand dufu cl_fire R h=.72 1700 &
+@wait 800
+@prop dp to cl_fire+0,.55,0 420 arc=.03
+@api huo 1
 @sfx fire
-@fx spark cl_fire 2
-@cam cl_x wide
+@fx spark cl_fire+0,.7,0 2
+@wait 900
+@cam cl_fire hai hold
+@plate c5_burn
 : 火起来了。很亮。孩子们的脸一张一张从黑里浮出来。
+@cam cl_x wide hold
 : 一叠纸烧不了多久。
 @prop dp off
-@goto me cl_box+.75,0,.8 now face=cl_box
+@goto me cl_box+.8,0,-.15 now face=cl_box
 @hand xiaoman cl_box LR h=.62 stay
-@cam cl_box near
+@cam cl_box ren hold
 : 小满把第三口箱子推到我面前。签上写着：李白。
 小满: 师父，你来。我抄的，我下不去手。
 > 他传世的九百多首，我都认得。这一首，没见过。第二首也没有。第三首也没有。
@@ -1670,7 +1694,6 @@
   小满: “阳”字这儿，我写坏了，本来想重抄的。
 @prop s4 off
 @bond xiaoman 4
-@cg none
 -> ch5_three
 
 ## ch5_three
@@ -1772,8 +1795,17 @@
 @tremble dufu .04
 : 是鸟。
 @tremble dufu none
-@cg c5_pin push 10000
-@hand dufu dufu/H L stay 2600 &
+@cam dufu jin hold
+@hand dufu dufu/H L 1700 &
+@wait 1700
+@prop cs1 at dufu+.44,0,.4 model=cao_shi
+@prop cs2 at dufu+-.12,0,.42 model=cao_shi
+@prop cs3 at dufu+.36,0,.66 model=cao_shi
+@prop dz at dufu+.14,1.02,.14 model=zan_fa
+@prop dz to dufu+.17,.025,.5 620
+@look dufu dufu+.17,0,.5
+@cam wall_me zan cut hold
+@plate c5_pin
 : 他抬手去扶簪子。扶住了，松手，它又滑下来，掉进草里。
 @if flag.c4_hairpin
   > 有一年他说，姑母嫌这孩子头发太多，费簪子。
@@ -1781,6 +1813,7 @@
 ? 帮他找。
   @heart qing 1
   @goto me dufu+0,0,.62 face=dufu
+  @prop dz off
   @prop zz at me/R model=hairpin
   @look dufu dufu+0,.1,.35
   @hand me dufu/H stay
@@ -1788,7 +1821,8 @@
   : 他低下头，让我替他簪。头发很少，很软。我试了三次。
 ? （坐到他旁边，一起找）
   @goto me wall_me+0,0,.7
-  @hand me dufu+.1,.06,.55 1800
+  @hand me dufu+.17,.06,.5 1800
+  @prop dz off
   @hand dufu dufu/H L stay 2600 &
   @cam dufu near
   @heart jing 1
@@ -1797,20 +1831,20 @@
 @hand me none
 @look dufu none
 @image zanzi
-@cg none
 @bond dufu 3
 @memo dufu c5_pin
 @cam dufu~me mid
 杜甫: 贾兄。山还在。
 杜甫: 我方才数的。南边那几座，都在。
 : 本子翻到最后，还剩半页空白。
-@cg c5_spring still 6000
-@wait 900
-@cg none
+@cam wallb hua hold
+@fx petal wallb+0,1.6,2.4 .4
+@wait 2600
 @cine c5_chunwang
 @poem c5_chunwang
 @illus c5_chunwang
 @set c5_song
+@plate c5_spring
 : 他写完了，吹干，改了一个字，又改回去。
 > 李白的诗里有一个影子，王维的诗里有一座假装没人的山。
 > 这一首，我从头到尾找了一遍。都是真的。
@@ -1850,6 +1884,7 @@
 
 ## ch5_gate
 @fade paper 800
+@weather mist
 @show xiaoman
 @warp dufu gate
 @warp xiaoman gate_k
@@ -2004,19 +2039,23 @@
     @prop gl off
     : 军士把簪子揣进了怀里。杜甫拔了根草，把头发绾上。
 @end
-@cg c5_gate pull 11000
-@cam gate wide
-@goto dufu gate+0,0,7 speed=1.2 &
+@weather fog
+@cam gate wu hold
+@goto dufu gate+.6,0,2.6 speed=1.4
+@goto dufu gate+.6,0,7 speed=1.1 &
+@plate c5_gate
 : 雾里只听得见草鞋的声音，一下轻，一下重。
-@rest dufu
+@goto dufu gate+.6,0,7 speed=1.3
 @face dufu me
 : 停了一次。他回头了，我看不清脸。
 @wait 1500
-@cg none
+@goto dufu gate+.6,0,13 speed=1.2 &
+@wait 1800
 @hide dufu
 @hide guard
 @prop gl off
 @look me none
+@weather none
 @set c5_dufu_gone
 @codex c_jinguangmen
 @novel 杜甫在一个有雾的早上，从金光门出了城。他回了一次头。他要走三百里山路去凤翔，脚上是一双开了口的麻鞋。后来他写自己见到天子的样子，两只袖子都露着胳膊肘。他没有写鞋。

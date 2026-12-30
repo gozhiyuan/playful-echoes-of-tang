@@ -16,11 +16,11 @@ export const avenue = (x, z) => { const dx = x - SX, dz = z - SZ, s = dx * LX + 
 /** 点位要在种树以前登记，树才会让开 */
 export function wangchuanPoints(w) {
   const p = (n, x, z, d, y) => w.point(n, x, z, d, y), s = (n, l, f, d = SY) => { const [x, z] = onStone(l, f); p(n, x, z, d); };
-  p('path', 17.2, 14.9, 100); p('zhuli', 25, 11.1, 108); p('listen', 22.6, 14.3, 158); p('cup', 30.6, 9.4, 205); p('ww', 29.4, 6.9, 92); p('qin', QX, QZ, 118);
+  p('path', 17.2, 14.9, 100); p('zhuli', 25, 11.1, 108); p('listen', 22.6, 14.3, 158); p('cup', 30.6, 9.4, 205); p('ww', 29.62, 7.2, 92); p('qin', QX, QZ, 118);
   p('hut', ...hut(0, 4.5), 118); p('window', ...hut(4.9, .5), 208); p('monk', 32, 1.6, 230); p('peidi_n', ...hut(-.6, -.2), HD);
   p('fence', -9.3, -19.8, 262); p('gate3', ...pen(GA), 80); p('tracks', -8.9, -25.4, 240); p('peidi', -12.3, -30.4, 20); p('woodcutter', -8.6, -31.6, 285); p('deer_b', -19.6, -21.2, 60); p('deer_c', -14.6, -24.4, 95);
   p('pine_m', 36.1, -41.1, -12); p('pine_seat', 38.7, -41, 8); p('pine', 34.6, -38.6, 145);
-  s('seat_l', 1.02, .3); s('seat_r', -1.02, .3); s('stone', 0, 2.5); s('deer', .7, 9.6, SY - 180 + 25); s('notch', -.4, 15.6);
+  s('seat_l', 1.02, .3); s('seat_r', -1.02, .3); s('stone', 0, 2.5); s('deer', .7, 9.6, SY - 180 + 25); s('notch', -.4, 15.6); s('deer_a', 0, 2.1, SY - 180); s('deer_s', 0, -.05, SY - 180); s('deer_x', .5, -7, SY - 180); p('cup2', 30.02, 8, 205, null);
 }
 const BW = "flag.leave_bamboo=='window'", BP = "flag.leave_bamboo=='path'", GO = "flag.leave_gap=='open'", GS = "flag.leave_gap=='shut'", FR = "flag.ww_friend=='friend'";
 export function wangchuanEras(w, { height, st, path, path2, path3, wy }) {
@@ -79,9 +79,11 @@ export function wangchuanEras(w, { height, st, path, path2, path3, wy }) {
   // ================= 744 =================
   w.inEra(744, (G) => {
     const k = kitIn(G), put = inHut(k); k.put(A.hut({ w: 5.8, d: 4.4, h: 2.55, open: true, seed: 3, straw: '#d3b878', wood: '#a27850' }), HX, HZ, HD, { y: fy }); furnish(put); put(A.mat(), 1.1, -1.2);
-    k.put(A.mat({ color: '#cdbb82', edge: '#6e8a5a' }), 29.4, 6.9, 40); k.put(A.mat({ color: '#cdbb82', edge: '#6e8a5a' }), 30.6, 9.4, 205); k.put(A.brazier({ s: .6 }), 28.3, 8.6); k.put(A.jar({ s: .9 }), ...hut(-2.9, 2.5)); k.put(A.logs(7, { l: 1 }), ...hut(-3.95, .6), HD + 90); k.put(A.logs(12), -6.6, -33.4, 40); k.flush();
+    k.put(A.mat({ color: '#cdbb82', edge: '#6e8a5a' }), 29.62, 7.2, 40); k.put(A.mat({ color: '#cdbb82', edge: '#6e8a5a' }), 30.6, 9.4, 205); k.put(A.brazier({ s: .6 }), 28.3, 8.6); k.put(A.jar({ s: .9 }), ...hut(-2.9, 2.5)); k.put(A.logs(7, { l: 1 }), ...hut(-3.95, .6), HD + 90); k.put(A.logs(12), -6.6, -33.4, 40); k.flush();
     G.add(at(mk([N.ball(.15, { color: '#4b4a4d', pos: [0, .13, 0], scale: [1, .8, 1] }, 2), N.tube([[.12, .15, 0], [.22, .2, 0], [.26, .26, 0]], [.03, .02, .014], { color: '#4b4a4d' }, 6), N.tube([[-.1, .2, 0], [0, .34, 0], [.1, .2, 0]], [.012, .012, .012], { color: '#6a5a48' }, 5)]), 28.3, 8.6, height(28.3, 8.6) + .32, .6));   // 炭盆上的壶
-    G.add(cup(TX - .14, ty + .335, TZ - .12), cup(TX + .16, ty + .335, TZ + .12));
+    const c2 = cup(TX - .17, ty + .335, TZ - .24); G.add(cup(TX + .16, ty + .335, TZ - .18), c2); w.points.cup2.x = TX - .15; w.points.cup2.z = TZ - .2; w.points.cup2.y = ty + .37;
+    // 第二只杯子往这边推一寸；拿起来喝的时候石桌上就没有它
+    { let to = 0, k = 0; w.api = { ...(w.api || {}), cup(g, n) { const v = +n; c2.visible = v < 2; if (v < 2) to = v; if (g?.fast) k = to; } }; w.onUpdate((t, dt) => { k += Math.max(-dt * .8, Math.min(dt * .8, to - k)); const e = smooth(0, 1, k); c2.position.x = TX - .17 + e * .09; c2.position.z = TZ - .24 + e * .16; }); }
     // 架子：杯子三只，一只倒扣在布上
     const [sx, sz] = hut(2.45, -.75), hy = fy; G.add(at(mk([N.box(.34, .04, 1.1, { color: '#9a7250', pos: [0, 1.06, 0] }), N.box(.34, .04, 1.1, { color: '#9a7250', pos: [0, .62, 0] }), N.box(.3, .012, .22, { color: '#7c93a0', pos: [0, 1.085, .32] })]), sx, sz, hy, HA)); for (const [d, dn] of [[-.36, 0], [-.12, 0], [.32, 1]]) { const [x, z] = hut(2.45, -.75 + d); G.add(cup(x, hy + 1.085, z, { down: dn })); }
     // 琴：不弹的时候搁在案上；他弹的时候案上就空了
@@ -97,7 +99,7 @@ export function wangchuanEras(w, { height, st, path, path2, path3, wy }) {
     G.add(patch(-8.9, -25.4, 1.9, 1.35, '#7d6a52', 3)); G.add(hoofs(Array.from({ length: 13 }, (_, i) => [-9.6 + (i < 7 ? i * .13 : .82 + Math.sin(i * 3) * .16), -24.7 - (i < 7 ? i * .13 : .74 + Math.cos(i * 2.2) * .18) - (i > 10 ? (i - 10) * .3 : 0), 2.4 + Math.sin(i) * .3, 1.35])));
     { const q = []; for (let i = 0; i < 16; i++) { const x = -10 + (i % 8) * .32, z = -26.05 + (i / 8 | 0) * .26 + (i % 2) * .16, y = height(x, z) + .04; q.push(N.ball(.05, { color: '#5d4c3b', pos: [x, y, z], rot: [0, i < 8 ? 1.6 : -1.5, 0], scale: [.8, .1, 2.2] }, 1)); } G.add(mk(q, { cast: false })); }
     // 蒲团
-    for (const [f, x, z] of [['!flag.c3_jiu', 36.1, -41.1], ['flag.c3_ptn', 39.45, -40.05]]) G.add(w.when(f, at(mk([N.cyl(.36, .4, .12, { color: '#c8ad6e', pos: [0, .06, 0], jitter: .3 }, 18), N.cyl(.2, .2, .02, { color: '#b4965a', pos: [0, .125, 0] }, 14)]), x, z), 744));
+    for (const [f, x, z] of [['!flag.c3_jiu', 36.1, -41.1], ['flag.c3_ptn', 37.05, -40.3]]) G.add(w.when(f, at(mk([N.cyl(.36, .4, .12, { color: '#c8ad6e', pos: [0, .06, 0], jitter: .3 }, 18), N.cyl(.2, .2, .02, { color: '#b4965a', pos: [0, .125, 0] }, 14)]), x, z), 744));
     // 石头：一整块的苔
     G.add(mossStone(N, '744'));
   });
@@ -175,11 +177,15 @@ function light(w, { height, N, T, smooth, top }) {
   const dayS = F.shafts([[-20, -30, 3.2], [-11, -40, 2.6], [-27, -46, 3], [-3, -31, 2.2], [-15, -23, 2.8], [28.5, 5, 2.2], [35, 9, 2], [23.4, 9, 1.8], [18, 14, 1.8], [31.5, 1.5, 2]].map(([x, z, wd]) => [[x - 7, height(x, z) + 14, z + 7], [x, height(x, z) - .2, z], wd, .8]), { color: '#fff3cf', gain: .32 }); w.add(dayS);
   // 夜里竹石那边的月光
   const moon = F.shafts([[26.4, 4.2, 2.2], [28.4, 6, 1.4], [24.6, 6.6, 1.6]].map(([x, z, wd]) => [[x - 7, height(x, z) + 11, z - 9], [x, height(x, z) - .2, z], wd, .9]), { color: '#b9d2ef', gain: .3 }); w.add(moon);
+  // 竹里馆那一夜：月亮从竹子缝里下来，先照到琴（1），再照到他（2）
+  const yue = w.lamp(QX + .55, height(QX, QZ) + 1.35, QZ - .25, 2.6, '#cfe2ff', 1, false), gl = F.shafts([[-.3, .1, .34], [.05, -.2, .26], [.4, .15, .3]].map(([a, b, wd]) => [[QX + .3 + a - 3.4, height(QX, QZ) + 6.2, QZ + b - 4.4], [QX + .3 + a, height(QX, QZ) + .3, QZ + b], wd, .9]), { color: '#d4e4fb', gain: .42 }); w.add(gl); yue.on = gl.on = 0; let yt = 0, yk = 0; w.api = { ...(w.api || {}), yue(g, n) { yt = +n; } };
+  w.onUpdate((t, dt) => { yk += Math.max(-dt * .8, Math.min(dt * .45, (w.isNight ? yt : 0) - yk)); const a = Math.min(1, yk), b = Math.max(0, yk - 1); yue.on = a * (.75 + b * .5); gl.on = a; yue.p.set(QX + .6 - b * .1, height(QX, QZ) + 1 + b * .75, QZ - .3 + b * .1); });
   const pool = w.lamp(...(() => { const [x, z] = onStone(0, .9); return [x, top + 1.1, z]; })(), 5.2, '#ffc06a', .62, false), run = w.lamp(SX, top + 1, SZ, 6.5, '#ffbf72', .5, false); pool.on = run.on = 0;
-  const api = { p: null, on: null, at: .3, k: 0, hold: .3, head: () => uH.value }; w.api = { ...(w.api || {}), light: api, stone: { x: SX, z: SZ, yaw: SA, top, at: onStone } }; let still = 0; const last = new T.Vector3(), C = new T.Vector3(SX, top, SZ);
+  const api = { p: null, on: null, at: .3, k: 0, hold: .3, head: () => uH.value }; w.api = { ...(w.api || {}), light: api, guang(g, n) { gp = isNaN(+n) ? null : +n; if (gp == null) api.p = null; } /* 剧本叫光走过来：@api guang 1，用完 none */, stone: { x: SX, z: SZ, yaw: SA, top, at: onStone } }; let gp = null; let still = 0; const last = new T.Vector3(), C = new T.Vector3(SX, top, SZ);
   w.onUpdate((t, dt) => {
     dt = Math.max(0, Math.min(.1, dt || 0)); const dusk = w.timeName === 'dusk', g = w.app, f = g.state?.flags || {}, pl = g.pl?.pos; if (pl) { const mv = last.distanceTo(pl) > .02; last.copy(pl); still = mv ? Math.max(0, still - dt * 2) : still + dt; }
     // 自己走：黄昏里，人在石头附近站住了它才肯过来；鹿走了以后它就到了；诗写完，它慢慢退回去
+    if (gp != null) api.p = Math.min(gp, (api.p ?? api.at) + dt * .28);
     const by = pl && pl.distanceTo(C) < 13, gone = f.c3_poem && !f.c3_last_on, to = api.p ?? (gone ? .12 : f.c3_last_on ? 1 : f.c3_deer ? 1 : api.hold > .3 ? api.hold : by ? Math.min(.95, .3 + still / 55) : .3);
     api.at += Math.max(-dt * .12, Math.min(dt * (api.p != null ? 9 : f.c3_last_on ? .035 : .085), to - api.at)); const want = api.on ?? (dusk ? (gone ? .28 : 1) : 0); api.k += (want - api.k) * Math.min(1, dt * 1.4);
     const H = lerpH(api.at); uH.value = H; uOn.value = api.k; for (const m of beams) { const d = m.s - H; m.on = api.k * (d < -1.6 ? 0 : (.3 + .7 * Math.exp(-Math.pow(Math.max(0, d) / 5.5, 2))) * smooth(-1.6, .8, d)); }
@@ -199,6 +205,12 @@ function shots(w, { s, h, sh, near, onStone, hut, fy, top }) {
   sh('peidi wide', [-4.6, -23.6, 3], [-12.6, -30.6, 1.2], 48); sh('fence wide', [-3.2, -16.2, 3.3], [-14.6, -22.6, 1], 48); sh('fence mid', [-6.4, -17.4, 1.9], [-13.2, -21.8, .8], 44); sh('fence near', [-8.2, -18.9, 1.45], [-12.6, -21.6, .75], 42); sh('tracks near', [-7.6, -23.7, 1.25], [-9.1, -25.3, 0], 40);
   sh('pine mid', [31.8, -33.2, 2.5], [37, -41.6, 2.1], 50); sh('pine near', [35.2, -34.4, 1.7], [37.7, -40.6, 1.1], 46);
   s['stone wide'] = [o3(-1.5, -6.4, 1.9), o3(.15, 5, .35), 44]; s['stone near'] = [o3(-2.3, 2.6, 1.25), o3(.15, -.05, -.1), 42]; s['deer mid'] = [o3(.1, -2.75, 1.4), o3(.3, 9.6, .62), 30];
+  s['cup2 jin'] = [h(30.98, 8.35, .95), h(29.92, 7.86, .4), 40];
+  sh('pine_m jin', [36.62, -40.5, .62], [36.07, -41.06, .02], 36);
+  s['deer_a lai'] = [o3(0, -3.3, 1.35), o3(.1, 5, .1), 42]; s['deer_s jin'] = [o3(-.35, 3.7, .7), o3(0, .1, .62), 40];
+  s['stone lin'] = [o3(-.2, .5, .5), o3(.1, 9, .15), 46]; s['stone tai'] = [o3(.35, 1.9, .5), o3(-.05, .45, -.05), 38];
+  s['stone zuo'] = [o3(1.5, 2, .95), o3(.95, .25, 0), 38]; s['stone you'] = [o3(-1.1, 1.9, .75), o3(-.95, .1, 0), 40];
+  sh('listen yin', [20.16, -3.9, 1.7], [26.4, 4.2, 1], 40); sh('qin xiang', [27.9, 3.15, 1.35], [26.75, 4, .72], 38); sh('qin xiao', [28.5, 6.6, .95], [26.3, 4.1, 1.55], 46);
   const g = (n, f) => Object.defineProperty(s, n, { configurable: true, enumerable: true, get: f });
   // 坐在石头上的两个人：从光来的那边看他们的脸
   g('wangwei~me near', () => near('wangwei', 'seat_l', 1.6) && near('me', 'seat_r', 1.6) ? [o3(-.9, 3.9, .75), o3(.05, .2, .72), 34] : undefined);

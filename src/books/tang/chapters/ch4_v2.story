@@ -1004,11 +1004,16 @@
 @cam free
 
 ## ch4_got_huanghe
+@cam river wide hold
 : 河从天边直接掉下来，黄的，不带一点商量。
-@cg c4_river push 8000
+@look me river
+@cam me near
+@fx breath me/H 1.2
+@plate c4_river
 : 我站的地方很高，可是风把水汽吹到了我脸上。
 > 地图上没有它。去他的地图。
-@cg none
+@look me none
+@cam free
 
 ## ch4_got_qiufeng
 : 风从坡底下上来，草一层一层地趴下，又一层一层地起来。
@@ -1334,14 +1339,22 @@
 @end
 : 先是元丹丘不接了。然后是岑勋。杜甫的头点了两点，笔还拿着。
 : 杯子只在我和李白之间走。
-@cam libai near
-@cg c4_cup push 9000
+@cam me~libai near
+@pass bei me libai model=jiuzhan
+@hand libai none
+@look libai libai+-.05,.62,.42
+@cam sl bei hold
+@plate c4_cup
 : 又到他手里。他接过去，没有再传。
 @wait 1600
 : 拍子停了。
 @wait 1000
-@cg none
+@look libai none
+@hand libai none
 李白: ……今天这杯子，走得真快。
+@pose libai idle
+@cam table wide
+@goto libai terrace speed=1.4 &
 : 他站起来，出去了。
 @novel 我们把一只杯子传了一晚上。规矩是不许停。起先五个人，人人都在喊，喊得房梁上往下掉灰。后来睡了一个，又睡了一个，杯子到我手里的次数越来越多。最后它停在李白那里。没有人喊停，也没有人罚他。
 @goto libai terrace now
@@ -1387,7 +1400,8 @@
 我: 去要回来？
 @act libai shake 1.2 &
 李白: 不要。当了就是当了。
-@cam libai near
+@prop bfb at libai/H model=baifa_bin
+@cam terrace bin hold
 @fx leaf terrace+.2,.9,.4 .5
 : 风把他的鬓角掀起来。里头有一根白的。
 @look libai me
@@ -1404,19 +1418,32 @@
   @bond libai 3
   @hand me libai/H 1500 &
   @wait 1100
-  @cg c4_hair push 8000
+  @prop bfb off
+  @prop bf at me/R model=baifa_si
+  @hand me libai+.2,.8,.5 700 &
+  @hand libai me/R L 700
+  @prop bf to libai/L 260
+  @hand me none
+  @face libai river
+  @hand libai libai+.14,.98,.46 L stay
+  @look libai libai+.14,1.02,.6
+  @cam terrace fa hold
+  @plate c4_hair
   : 很细，很轻。他接过去，对着太阳看。
   李白: 早上还是黑的。
+  @hand libai none
+  @prop bf off
 ? “留着吧。就一根。”
   @set c4_hair kept
   @heart jing 1
   @bond libai 3
-  @cg c4_hair push 8000
+  @hand libai libai/H L stay
+  @cam terrace bin hold
   李白: 就一根？
   李白: 雪也是从一片开始下的。
 @image baifa
 @memo libai c4_hair
-@cg none
+@hand libai none
 @look libai none
 @look me none
 @cam me~libai near
@@ -1670,11 +1697,13 @@
 ## ch4_night_first
 @set c4_dufu_night
 @set c4_oil 0
-@cam dufu~me near
-@cg c4_night push 9000
+@goto me sd+1.15,0,.25 face=sd
+@pose me sit
+@cam sd wide hold
+@plate c4_night
 : 灯油快没了。睡着三个，醒着两个。
 @image candeng
-@cg none
+@cam dufu~me near
 杜甫: 记全了。我怕他明日一早，自己都忘了。
 : 每一个字都清清楚楚。连李白打了个嗝的地方，都空了一格。
 @if flag.c4_ledger=='gold'
@@ -2300,14 +2329,24 @@
 @wait 600
 : 我低头，系得好好的。再抬头，他已经转过身去了。
 @look me none
-@goto dufu west &
-@cg c4_part pull 11000
-@wait 1500
+@cam west wide hold
+@goto dufu west_a
+@face dufu me
+@wait 900
+@goto dufu west_b &
+@plate c4_part
 : 他回了头。走一段，又回了一次头。
+@goto dufu west_b
+@face dufu me
+@wait 1100
+@goto dufu west_c
+@face dufu me
+@hand dufu dufu/H L 2600 &
 : 第三次走得太远，看不清脸了，只看见他抬手扶了一下簪子。
+@goto dufu west &
+@wait 2200
 @hide dufu
 @wait 1200
-@cg none
 @goto libai sm_r
 @cam libai back
 李白: 他回头没有？
@@ -2419,14 +2458,19 @@
 李白: 他看不见了吧？
 我: 看不见了。
 李白: 那我看看。
-@cg c4_kong pull 11000
+@cam libai side hold
+@face libai west
+@wait 900
+@cam west kong hold
+@plate c4_kong
 : 他这才把脸转向西边。路上什么也没有。
 @wait 1800
+@cam libai near
 李白: 我送[[孟夫子|c4_huanghelou]]，也是这么站着。在黄鹤楼。
 李白: 船看不见了，我就看帆。帆小得像片指甲。
 李白: “故人西辞黄鹤楼，烟花三月下扬州。”
 李白: “孤帆远影碧山尽，唯见长江天际流。”
-@cg none
+@face libai me
 ? 你站了多久？
   李白: 没数。等我想起来要走，楼上都点灯了。
 ? 后来还见着没有？
@@ -2508,16 +2552,15 @@
   : 灰底下有一点青色，圆的。
   卖玉米的: 杯子。说是唐朝的。
 卖玉米的: 要取，就得把石头劈了。没舍得。
-@if flag.leave_cup=='keep'
-  @cg c4_crack2 push 12000
-@else
-  @cg c4_crack push 12000
-@end
+@hand me none
+@cam crack jin hold
 @wait 1800
 @if flag.leave_cup=='keep'
+  @plate c4_crack2
   : 两只。挤在一边，像是给谁留了个空。
   : 我怀里那只，还是凉的。
 @else
+  @plate c4_crack
   : 三只，挨在一块儿。
 @end
 @if flag.parting=='told' && !flag.c4_told_du
@@ -2527,7 +2570,6 @@
 @end
 @wait 1800
 > 明年来取。谁先到，谁先喝。
-@cg none
 @cam kid~me near
 小孩: 岑夫子，丹丘生……
 : 他又卡在这儿了。

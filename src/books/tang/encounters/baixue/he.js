@@ -14,6 +14,7 @@ export default async function run(ctx) {
   const box = L.add('bxh'), P = document.createElement('div'), Y = document.createElement('div'); P.className = 'bxh-p'; Y.className = 'bxh-y'; Y.innerHTML = '<i></i><div class="bxh-b"><b></b></div><div class="bxh-c"></div>'; box.append(P, Y); const cap = Y.lastChild;
   const ch = [...TXT].map((c) => { if (c === '\n' || c === '　') { P.append(c); return null; } const s = document.createElement('span'); if (c === '口') s.className = 'lump'; else s.textContent = c; if (c === '山') s.className = 'x'; s.dataset.c = c; P.append(s); return s; }).filter(Boolean);
   const cen = g.actor('cen'), me = ctx.player.actor; ctx.player.lock(true); ui.interact('呵气'); requestAnimationFrame(() => box.classList.add('in')); L.tip('按住，朝砚台呵气', 5); ctx.hint('墨要化着，字才写得下去'); const say = (s, ms = 2400) => { if (cen) L.say('cen', s, { at: cen, dy: 1.25, ms }); };
+  { const V = (p) => new w.THREE.Vector3(...p), q = w.shots['he near']; w.shot(V(q[0]), V(q[1]), q[2], 3); w.cut(); } // 帐子里近看，不然镜头退到帐外去
   const stop = ctx.tick((dt) => {
     t += dt; const want = g.auto ? (was ? ink < .92 && br > .06 : ink < .55 && br > .5) : input.buttons.has('interact'); const on = want && br > .02 && tail < 0; if (on && !was) snd.hiss(900, .4, .9, .5); was = on;
     gust -= dt; if (gust < 0) { gust = 9 + Math.random() * 4; blow = 1.8; snd.hiss(420, .6, 1.8, .7); L.tip('帘子又掀开了', 1.6); } if (blow > 0) blow -= dt;

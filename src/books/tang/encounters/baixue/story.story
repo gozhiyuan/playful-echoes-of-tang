@@ -175,7 +175,9 @@
 @look cen me
 @prop yan to cen+-.17,.46,.5 400
 @hand cen none
+@cam desk wide
 岑参: 来得好。会写字？
+@act me nod .8 &
 我: 会。
 岑参: 会呵气吗？
 @prop yan off
