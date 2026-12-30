@@ -13,6 +13,8 @@ def seat(f):return subprocess.run(['node',str(R/'tools/models3d/reseat.mjs'),str
 fs=[f'{i}{s}.glb' for i in ids for s in('','@lo')]
 for f,r in zip(fs,ThreadPoolExecutor(3).map(seat,fs)):
     if r.returncode or not (M/f).exists():print('坐姿没烘上',f,r.stderr[-300:])
+from tidy import tidy
+for f in fs:tidy(M/f)
 man=json.load(open(M/'manifest.json'))
 for i in ids:
     b=(M/f'{i}.glb').read_bytes();l=struct.unpack_from('<I',b,12)[0];j=json.loads(b[20:20+l]);sc=(j['nodes'][j['scenes'][0]['nodes'][0]].get('scale') or [1])[0];ac=j['accessors'];hi=max(ac[p['attributes']['POSITION']]['max'][1] for m in j['meshes'] for p in m['primitives']);r=cast.CAST[i]

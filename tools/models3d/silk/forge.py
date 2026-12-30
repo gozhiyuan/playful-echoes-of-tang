@@ -66,7 +66,7 @@ def face(kit,front,o):
     # 骨相：颧骨、脸颊的宽窄也带动侧面
     hw=lambda L,i,j:abs(L[i,0]-L[j,0]);rt=1+(hw(Lb,234,454)*k/hw(La,234,454)-1)*st
     fat=o.get('fat',0);fy=np.interp(fp.P[:,1],[1.375,1.41,1.455,1.50,1.55],[.7,1.,.95,.45,0]);fp.P[:,0]*=1+fat*fy;fp.P[:,1]-=.012*fat/.2*np.interp(fp.P[:,1],[1.375,1.42],[1,0]) if fat else 0;side=1-sm(-.075+dz,.035+dz,fp.P[:,2]);fp.P[:,0]*=1+(rt-1)*side
-    px=np.asarray(im)/255.;at=lambda i:np.median(px[int(np.clip(Lb[i,1]*512,5,506))-4:int(np.clip(Lb[i,1]*512,5,506))+5,int(np.clip(Lb[i,0]*512,5,506))-4:int(np.clip(Lb[i,0]*512,5,506))+5].reshape(-1,3),0);skin=np.median([at(i) for i in(50,280,205,425,101,330,151)],0);
+    px=np.asarray(im)/255.;at=lambda i:np.median(px[int(np.clip(Lb[i,1]*512,5,506))-4:int(np.clip(Lb[i,1]*512,5,506))+5,int(np.clip(Lb[i,0]*512,5,506))-4:int(np.clip(Lb[i,0]*512,5,506))+5].reshape(-1,3),0);skin=np.median([at(i) for i in(151,9,101,330,108,337,175)],0);
     sp=o.get('_skin')
     if sp is not None:rt_=np.clip(1+(sp/skin-1)*.52,.70,1.04);lum=1-sm(.0,.55,np.abs(px-skin).max(2));lum=np.asarray(Image.fromarray((lum*255).astype('u1')).filter(ImageFilter.GaussianBlur(2)))/255.;px=np.clip(px*(1-(1-rt_)*lum[...,None]),0,1);skin=skin*rt_
     skin=hexc(o['skin']) if 'skin' in o else skin
@@ -81,7 +81,7 @@ def face(kit,front,o):
     q=px[4:max(12,int(Lb[10,1]*512)),int(Lb[127,0]*512):int(Lb[356,0]*512)].reshape(-1,3);q=q[q.mean(1)<.32];q=q[q.mean(1)<np.percentile(q.mean(1),70)] if len(q) else q;cand=np.median(q,0)*1.05+.010 if len(q)>300 else hexc('#221f24')
     if o.get('hat') in(None,'band'):   # 发际线以上照画上的来：画里是头发的地方留着，别处补成发色
         hc=skin if o.get('hairdo')=='bald' else hexc(o['hair']) if 'hair' in o else cand;gy,gx=np.mgrid[:512,:512]/512.;e=Lb[[127,356]];ey=e[:,1].mean();cx=c[0];hw=abs(e[1,0]-e[0,0])/2;bgc=np.median(px[4:40,4:40].reshape(-1,3),0);dh=np.abs(px-hc).max(2);ds=np.abs(px-skin).max(2);db=np.abs(px-bgc).max(2)
-        rr=np.hypot((gx-cx)/(hw*1.02),(gy-ey)/((ey-Lb[10,1])*1.0));isface=1-sm(.98,1.10,rr);hairy=np.asarray(Image.fromarray(((np.minimum(dh,ds)<db)*255).astype('u1')).filter(ImageFilter.GaussianBlur(1.5)))/255.;up=1-sm(ey-.03,ey+.01,gy);keep=(np.clip(isface+hairy*(rr<1.62),0,1) if o.get('hairdo')!='bald' else 1-sm(.92,1.30,rr))[...,None];tex2=px*keep+hc*(1-keep);tex=tex2*up[...,None]+tex*(1-up[...,None])
+        rr=np.hypot((gx-cx)/(hw*1.02),(gy-ey)/((ey-Lb[10,1])*1.0));isface=1-sm(.98,1.10,rr);from scipy.ndimage import label;lb=label(db<=np.minimum(dh,ds))[0];out_=np.isin(lb,[v for v in np.unique(np.r_[lb[2],lb[:200,2],lb[:200,-3]]) if v]);hairy=np.asarray(Image.fromarray(((~out_)*255).astype('u1')).filter(ImageFilter.GaussianBlur(1.5)))/255.;up=1-sm(ey-.03,ey+.01,gy);keep=(np.clip(isface+hairy*(rr<1.62),0,1) if o.get('hairdo')!='bald' else 1-sm(.92,1.30,rr))[...,None];tex2=px*keep+hc*(1-keep);tex=tex2*up[...,None]+tex*(1-up[...,None])
     else:hc=hexc(o.get('hair','#221f24'))
     tex=np.clip(tex*np.array([1.0,.95,.89]),0,1);skin=np.clip(skin*np.array([1.0,.95,.89]),0,1);hc=np.clip(hc*np.array([1.0,.95,.89]),0,1);tex[:20,:20]=1
     fp.U=np.clip(U,.002,.998);fp.C[:]=1;fp.tag='face'
@@ -102,11 +102,11 @@ def skullfit(info,r,hat):
     for q in L[[10,338,297,332,284,251]]:
         kk=k
         if hat not in('kit','douli') and r.get('hairdo')!='bald':
-            for g in np.arange(.98,1.42,.01):
+            for g in np.arange(.98 if hat else .84,1.42,.01):
                 u,v=((c+(q-c)*g)*512).astype(int)
                 if not(0<=u<512 and 3<=v<512):break
                 w=info['px'][max(0,v-2):v+3,max(0,u-2):u+3].reshape(-1,3).mean(0)*np.array([1.,.955,.90])
-                if np.abs(w-(info['hc'] if not hat else np.array([.2,.19,.2]))).max()<np.abs(w-info['skin']).max():kk=max(1.0,g)+.035;break
+                if np.abs(w-(info['hc'] if not hat else np.array([.2,.19,.2]))).max()<np.abs(w-info['skin']).max():kk=max(1.0 if hat else .84,g)+(.035 if hat else .02);break
         ks.append(kk)
     ks[0]=min(ks[0],ks[1]-.02);ks=np.convolve(np.r_[ks[0],ks,ks[-1]],[.25,.5,.25],'valid') if not hat else np.array(ks)+[.06,.06,.05,.02,-.05,-.08];hl=X(c+(L[[10,338,297,332,284,251]]-c)*ks[:,None]);s=fp.P[:,2]>-.03+dz;from scipy.spatial import cKDTree
     hl[0,0]=0;hl[:,0]=np.abs(hl[:,0]);tr=cKDTree(np.abs(fp.P[s][:,[0]])*[1]+0 if 0 else np.c_[np.abs(fp.P[s][:,0]),fp.P[s][:,1]]);z=[fp.P[s][i,2].max() for i in tr.query(hl,k=5)[1]];H=np.c_[hl,np.array(z)+.0012];e=[q for q in info['ears'] if q.P[:,0].mean()>0][0].P;a,b=e.min(0),e.max(0);xe=np.median(e[:,0])
@@ -218,7 +218,9 @@ def crease(p,it=2):
 hat_free=lambda r:r.get('hat')!='kit'
 def skin_of(who):
     """肤色：从画像上半截取（画正面图时常会变白）"""
-    a=np.asarray(Image.open(HERE.parents[2]/f'public/assets/art/face/{who}_normal.webp').convert('RGBA'))/255.;h,w=a.shape[:2];q=a[int(h*.08):int(h*.52)].reshape(-1,4);q=q[q[:,3]>.95][:,:3];r,g,b=q.T;m=(r>g*1.06)&(g>b*1.0)&(r>.32)&(r-b>.07)&(r-b<.55);return np.median(q[m],0) if m.sum()>400 else None
+    a=np.asarray(Image.open(HERE.parents[2]/f'public/assets/art/face/{who}_normal.webp').convert('RGBA'))/255.;h,w=a.shape[:2];q=a[int(h*.08):int(h*.52)].reshape(-1,4);q=q[q[:,3]>.95][:,:3];r,g,b=q.T;m=(r>g*1.06)&(g>b*1.0)&(r>.32)&(r-b>.07)&(r-b<.55);
+    if m.sum()<=400:return None
+    s=np.median(q[m],0);return np.minimum(s,s[0]*np.array([1.,.875,.80]))   # 淡彩画像偏冷，搬到脸上像敷粉，暖一点
 def robe_of(who):
     """衣色：从画像的肩上、袖上取"""
     a=np.asarray(Image.open(HERE.parents[2]/f'public/assets/art/face/{who}_normal.webp').convert('RGBA'))/255.;h,w=a.shape[:2];q=np.concatenate([a[int(h*.70):int(h*.86),int(w*x):int(w*y)].reshape(-1,4) for x,y in((.14,.32),(.68,.86))]);q=q[q[:,3]>.95][:,:3];return np.median(q,0)
