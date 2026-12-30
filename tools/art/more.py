@@ -17,6 +17,9 @@ heads('face','mo_hu_f',[('m',HUS+", the man in the reference picture with exactl
 # 小周：跟已有的 sad / surprise 是同一个人
 XZ='the young woman in the reference picture, exactly the same face, same short black bob with a fringe, same thin round glasses whose thin arms run straight back to the ear, same orange-red down jacket with a pale grey fleece collar, same brown checked scarf'
 heads('face','mo_xz_f',[('f',XZ,'calm and friendly, listening, mouth closed, dry cheeks'),('f','the same young woman again, '+XZ,'a warm smile with closed lips, eyes slightly narrowed, dry cheeks')],3,'present-day China, the year 2024')
+# 床前那一片白：矮榻，不是带枕头的西式床；光放在画面当中偏上，底下留给对话框
+MOON="Quiet interior of a small room in Tang dynasty China at night, seen straight on from a little above the floor. In the upper half of the picture, against an earthen wall, a long low wooden sitting couch only knee-high, with no headboard and no posts, a thin straw mat and a thrown-back plain indigo quilt on it, nobody there; behind it a small window with plain vertical wooden bars. Exactly in the middle of the picture, on the packed-earth floor in front of the couch, lies one bright white patch of moonlight striped by the shadows of the bars, shining like fresh frost. The whole bottom third of the picture is empty dark floor. No western bed, no pillow, no glass."
+for n in(11,12,13):cg('c7_moon%d'%n,MOON,n)
 for o in J:
     if o['id']=='mo_hu_f':o.update(ref=['out/hu_ref.png'],refw=512);o['prompt']=o['prompt'].replace('turned three-quarters towards the left','facing us almost straight on, both eyes and both cheeks fully visible, nothing covering the face')
     if o['id']=='mo_xz_f':o.update(ref=['out/c8_xz_f.png'],refw=640)

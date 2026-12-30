@@ -26,7 +26,7 @@
 命令：
 `@set flag [值=true]` `@bond libai 5` `@heart hao 1` `@item 名id [n]`（负数移除）`@image cardId`（获得意象）`@codex id` `@poem id`（诗入诗卷）
 `@cine id` 播动画｜`@duel id` 结果 result='win'|'lose'｜`@mode id` 玩法模式 result 由模式决定｜`@fill blankId` 打开补白选卡，结果写 flag.<blankId>=cardId 并在场景里画出来
-`@move actor point [run]`（等待走到；后缀 `&` 不等待）`@warp actor point` `@face actor actor2|point[+右,上,前]` `@pose actor 动作` `@show actor` `@hide actor` `@player point`
+`@move actor point [run]`（等待走到；后缀 `&` 不等待）`@warp actor point[+右,上,前] [face=谁]` `@face actor actor2|point[+右,上,前]` `@pose actor 动作` `@show actor` `@hide actor` `@player point`
 `@cam actor|point [near|mid|wide|low|over]` `@cam free` `@fade black|paper|clear [ms]` `@wait ms` `@time day|dusk|night|dawn` `@weather none|snow|rain|petal|ash|leaves` `@music id|none` `@sfx id` `@shake`
 `@paint point 半径 [ms]` 在某处晕开颜色｜`@paintall [ms]`｜`@unpaint [ms]`
 `@chapter ch2` 时间一跳，进入下一章｜`@nameentry`｜`@ending end_guren`
@@ -83,6 +83,7 @@ ch7 jiangyue江月(shui,qi) guyan孤雁(tian,qing) kongbei空杯(ren,jing) dapen
 - `@prop 名 at 位置 [model=模型] [scale=] [rot=度] [float]` 放道具（画片还可以写 `lean=往右斜几度 grip=握在几成高`，长东西别挡脸）；`@prop 名 to 位置 [毫秒] [arc=抛高] [&]` 移动/抛/递（目标是手就落进手里）；`@prop 名 off` 收走。道具模型：public/assets/models/prop_<id>.glb 或 books/tang/props.js 的程序化模型。
 - `@bark 人 话`（`@bark - 话` 不写名字）：浮一句，不停下来等，人能接着走。放在段落末尾。章节里的 `calls` 是同一种字，走到哪儿响到哪儿，见 `src/engine/calls.js`
 - `@hand 人 位置|none [L|LR] [h=离地米] [r=东西半径] [near=站多远] [rub=来回抹的半幅，米] [stay] [毫秒] [&]` 手真的放到那样东西上：太远先走过去，低就蹲下，够不着探身。位置写法同 `@prop`，也可以是人身上：`人/R` `人/L` 手、`人/B` 肩背（自己的就是怀里）、`人/H` 脸、`人/F` 脚。叠在 `@act`、坐姿上都行；一直搁着，到 `none`、走开或这一段演完，写了毫秒就到时收回。搁着手时 `@cam 人 hands` 拍的就是那只手。`node tools/act_check.mjs [章]` 列出“说了没演”的线索。
+- 站着写字、吹笛、扫地：`@act 人 write at=墙边的点` 自动用 `write_wall`（举手往墙上写）；左手拿着本子用 `write_stand`；都没有才跪着写。站着吹笛 `flute_stand`，拿扫帚 `sweep`。怎么把一段话排成戏见 [V2/STAGING.md](V2/STAGING.md)
 - `@hand 马 位置|none [chew] [毫秒] [&]` 牲口没有手，就伸嘴：脖子带着头够过去，嘴唇碰到那样东西；`chew` 含着嚼。例：`@hand horse libai/L chew stay`。
 - `@pass 道具 甲 乙 [model=]` 递东西：甲伸手，乙伸手接，东西真的换手，演完再说话。
 - `@hold 人 道具|none` 长期拿着。`@look 人 位置|none` 只转头看。`@emote 人 ！|？|…|♪|怒|汗|笑|泪` 头顶一笔墨；`@emote 人 闭眼` / `睁眼` 只动眼皮（坐着睡着用）。
