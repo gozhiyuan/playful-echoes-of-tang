@@ -512,14 +512,15 @@
 沽酒童子: 马，换九坛。
 @act wineboy point 1.2 at=horse &
 李白: 不够。故人二十年来一回。
-@goto libai wineboy d=1.0
+@goto wineboy horse+-3.1,0,3 face=libai &
+@goto libai horse+-2.2,0,3.4 face=wineboy
 @cam libai mid
 @act libai dust 1.6 &
 @wait 500
 : 他低头看了看自己身上。
 @wait 1500
 李白: ……这件，换多少？
-@prop pot to horse+-1.4,.02,2.6 400 &
+@prop pot to horse+-1.9,.02,3 400 &
 ? “别。这个你留着。”
   @set c4_coat keep
   @heart qing 1

@@ -156,6 +156,8 @@
 @image x_lvbei
 @novel 我在长安街上牵过一头驴。驴背上的人姓贾，跟我同姓，一只手推一下，一只手敲三下，推敲的那扇门谁也看不见。京兆尹的队伍有三节，我们躲过了第一节，躲过了第二节。第三节是写在书上的，躲不过。韩愈勒着马想了很久，想得太阳换了一边，差役一个接一个坐到了地上。那天下午，长安最宽的一条街，被一个动词堵住了。
 @fade black 900
+@ride hanyu none
+@warp hanyu x_han_wait
 @set tq_night true
 @time night
 @weather none

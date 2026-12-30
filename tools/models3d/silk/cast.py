@@ -86,7 +86,7 @@ CAST={
  'qt_shuang':D(hairdo='twin',tie='#a83a34',hang=True,col=D(robe='#6a2a35',skirt='#5b2430',trim='#c79a78')),
  'qt_niangzi':D(hairdo='low',col=D(robe='#46597d',skirt='#3f4a63',trim='#394a6b')),
  'qt_zhang':D(hat='wrap',hatc='#5f4c40',col=D(robe='#463a38',trim='#332a29')),
- 'qt_bing':D(brim=-.010,hat='band',hatc='#4e3a30',hairdo='top',hair='#aaa7a2',beard=(.30,.24,.04),col=D(robe='#813f3c',trim='#5f2e2c')),
+ 'qt_bing':D(brim=-.004,hat='band',hatc='#4e3a30',hairdo='top',hair='#aaa7a2',beard=(.30,.24,.04),col=D(robe='#813f3c',trim='#5f2e2c')),
  'qt_shu':D(face='cuihu',hat='futou_plain',col=D(robe='#5f7a80',trim='#4c646a')),
  'qt_yue':D(face='boqin_adult',hat='wrap',hatc='#3a5a62',col=D(robe='#4a6b72',trim='#3a565c')),
  'qt_ji1':D(face='tealady',hairdo='top',tie='#c8553a',col=D(robe='#c9776a',skirt='#a5524a',trim='#e2b15a')),
