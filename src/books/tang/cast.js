@@ -94,7 +94,7 @@ export default {
     bio: '虚构。长安街头的老先生，见不得人写错字。',
   },
   wineboy: {
-    name: '沽酒童子', model: 'child', portrait: 'wineboy', alive: '虚构', fict: true, codex: false,
+    name: '沽酒童子', model: 'wineboy', portrait: 'wineboy', alive: '虚构', fict: true, codex: false,
     bio: '虚构。山下酒家的孩子。家里养鸭，因此识货。',
   },
   monk: {

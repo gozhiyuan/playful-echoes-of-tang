@@ -23,7 +23,7 @@ export default {
     { id: 'cenxun', name: '岑勋', model: 'cenxun', at: 'seat3', pose: 'sit', if: DAY2, talk: 'ch4_cen_extra', wander: 0 },
     { id: 'cenxun', name: '岑勋', model: 'cenxun', at: 'seat3', pose: 'sit', if: 'flag.c4_met_dufu && !flag.c4_morning', talk: 'ch4_cenxun', wander: 0 },
     { id: 'yuandanqiu', name: '元丹丘', model: 'yuandanqiu', at: 'seat4', pose: 'lie', if: 'flag.c4_met_dufu && !flag.c4_morning', talk: 'ch4_danqiu', wander: 0 },
-    { id: 'wineboy', name: '沽酒童子', model: 'child', at: 'horse', pose: 'idle', if: '!flag.c4_feast', talk: 'ch4_boy', wander: 1 },
+    { id: 'wineboy', name: '沽酒童子', model: 'wineboy', at: 'horse', pose: 'idle', if: '!flag.c4_feast', talk: 'ch4_boy', wander: 1 },
     { id: 'horse', name: '五花马', model: 'horse_wuhua', at: 'horse', pose: 'idle', if: '!flag.c4_wine', wander: 0 },
   ],
 

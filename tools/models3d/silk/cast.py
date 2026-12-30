@@ -56,7 +56,7 @@ CAST={
  'mason':D(hat='wrap',hatc='#8d8b86',beard=(.22,.16,.04),hair='#5f5b58',col=D(robe='#8d8b87',trim='#73716e')),
  # 第三四章
  'cui':D(hairdo='low',hair='#e8eaee',col=D(robe='#4a3b30',skirt='#54463a',trim='#3b2f27')),
- 'wineboy':D(hairdo='twin',tie='#4a3a34',bun=.6,headk=1.36,col=D(robe='#94533a',trim='#7a4330')),
+ 'wineboy':D(clean=.80,hairdo='twin',tie='#4a3a34',bun=.6,headk=1.36,col=D(robe='#94533a',trim='#7a4330')),
  'boqin_adult':D(hairdo='top',beard=SHORT,col=D(robe='#85868b',trim='#6e6f75')),
  # 赠卫八
  'weiba':D(hairdo='top',hair='#8b8885',beard=(.22,.16,.04),fat=.06,col=D(robe='#7c6d5d',trim='#66594b')),
