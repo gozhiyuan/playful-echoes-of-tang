@@ -19,7 +19,14 @@ if (process.env.EOT_INNER) await inner(process.env.EOT_INNER); else {
   }
   console.log(bad.length ? `\n没过 ${bad.length} 项` : '\n全过'); process.exit(bad.length ? 1 : 0);
 }
+/** 单页版把声音首尾相接成一包：照包里带的位置切出来，要和原文件一字节不差 */
+async function cuts(dir) {
+  const { packOf } = await import('../../src/engine/pack.js'), src = fs.readdirSync(path.join(ROOT, dir, 'assets/js')).map((f) => read(`${dir}/assets/js/${f}`)).join('\n'), M = [...src.matchAll(/[`'"](audio\/[\w/@.-]+\.mp3)[`'"]:\[([\d.e]+),([\d.e]+)\]/g)], buf = new Map(), wrong = [];
+  for (const [, p, a, n] of M) { const k = packOf(p); if (!buf.has(k)) buf.set(k, fs.readFileSync(path.join(ROOT, dir, 'assets', k))); if (!buf.get(k).subarray(+a, +a + +n).equals(fs.readFileSync(path.join(ROOT, 'public/assets', p)))) wrong.push(p); }
+  ok(M.length > 300 && !wrong.length, `合并的声音切出来和原来一样：${M.length} 段${wrong.length ? '，不对的 ' + wrong.slice(0, 5) : ''}`);
+}
 async function inner(dir) {
+  if (dir === 'dist-artifact') await cuts(dir);
   const { chromium } = createRequire(import.meta.url)('playwright'), S = await srv(dir), b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), foreign = new Set(), errs = new Set();
   const open = async (o = {}) => { const c = await b.newContext({ viewport: { width: 640, height: 360 }, ...o.ctx }), p = await c.newPage(), st = { bytes: 0, n: 0, big: [] }; await c.route('**/*', (r) => { const u = r.request().url(); if (u.startsWith(S.url) || /^(data|blob):/.test(u)) return r.continue(); foreign.add(u); return r.abort(); }); if (o.init) await c.addInitScript(o.init); const cdp = await c.newCDPSession(p), R = new Map(); await cdp.send('Network.enable'); cdp.on('Network.requestWillBeSent', (e) => R.set(e.requestId, e.request.url)); cdp.on('Network.loadingFinished', (e) => { const u = R.get(e.requestId); if (u?.startsWith('http')) { st.bytes += e.encodedDataLength; st.n++; st.big.push([e.encodedDataLength, u.replace(S.url, '')]); } }); p.on('pageerror', (e) => errs.add((o.tag || '') + ' ' + (e.stack || e.message).slice(0, 300))); p.on('console', (m) => m.type() === 'error' && !/GL Driver|GPU stall/.test(m.text()) && errs.add((o.tag || '') + ' ' + m.text().slice(0, 300))); return { c, p, st }; };
   try {
