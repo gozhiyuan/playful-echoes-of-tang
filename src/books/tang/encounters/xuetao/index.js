@@ -42,7 +42,7 @@ addArt({
   x_dengcao(b) { const { g } = b; paperBg(b, '#2f3a52'); b.soft(b.blob(150, 200, 120, 110, .3), '#e9a856', .75, 36); g.fillStyle = 'rgba(28,26,34,.9)'; g.beginPath(); g.moveTo(10, 130); g.lineTo(150, 58); g.lineTo(290, 130); g.lineTo(276, 142); g.lineTo(24, 142); g.fill(); g.fillRect(40, 140, 10, 200); g.fillRect(250, 140, 10, 200); g.fillStyle = '#6b543e'; g.fillRect(78, 292, 150, 54); g.fillStyle = '#efe6cd'; g.beginPath(); g.ellipse(153, 292, 72, 11, 0, 0, 7); g.fill(); g.fillStyle = '#ffd98e'; g.beginPath(); g.ellipse(196, 178, 13, 17, 0, 0, 7); g.fill(); b.figure(116, 296, 1.05, { robe: '#54616e' }); g.fillStyle = 'rgba(24,26,36,.9)'; g.fillRect(0, 344, 300, 76); },
 });
 // 手里拿得住的纸：微微弯着，有个厚度
-const paper = (T, N, w, h, c) => { const g = new T.BoxGeometry(w, .004, h, 10, 1, 4), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) - (p.getX(i) / w) ** 2 * w * .16 + Math.sin(p.getZ(i) * 13) * .004); g.computeVertexNormals(); return N.mesh([N.part(g, { color: c, jitter: .04 })]); };
+const paper = (T, N, w, h, c, q = .16) => { const g = new T.BoxGeometry(w, .004, h, 10, 1, 4), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) - (p.getX(i) / w) ** 2 * w * q + Math.sin(p.getZ(i) * 13) * .004); g.computeVertexNormals(); return N.mesh([N.part(g, { color: c, jitter: .04 })]); };
 // 抄纸的帘子：竹丝编的，四边有框；shi = 帘上挂着一层浆
 const lian = (T, N, shi) => N.mesh([...[-1, 1].flatMap((s) => [N.box(.66, .024, .024, { color: '#8a6a48', pos: [0, 0, s * .22] }), N.box(.024, .024, .44, { color: '#8a6a48', pos: [s * .32, 0, 0] })]), ...[...Array(15)].map((_, i) => N.box(.62, .006, .017, { color: i % 2 ? '#c2a870' : '#b39a63', pos: [0, 0, -.196 + i * .028] })), ...(shi ? [N.box(.58, .006, .4, { color: '#ede5cc', pos: [0, .01, 0], jitter: .06 })] : [])]);
 const D = '!flag.xt_dusk', NI = 'flag.xt_night && !flag.xt_dawn', LOU = 'flag.xt_lou && !flag.xt_wei', DA = 'flag.xt_dawn && !flag.xt_lou';
@@ -50,7 +50,7 @@ export default {
   id: 'xuetao', title: '筹边楼', poet: '薛涛', year: '大和五年（831）秋', place: 'chengdu', unlock: 'reach.ch5', lead: { ch: 'ch6b', hear: '有人劝杜甫去成都，说浣花溪的纸好。', miss: '杜甫差点去了成都。你没问，他也没说。' }, back: { road: 'x_xuetao_bian', text: '她裁给你的那条边，还在你袖子里。' }, card: 'x_furong',
   blurb: '溪水是红的。有个老太太在裁纸，叫你别踩。她明天要去楼上，写一首好看的诗。', models: M,
   props: {
-    x_dazhi: (T, N) => paper(T, N, .62, .46, '#f3ebd6'), x_zhi: (T, N) => paper(T, N, .4, .28, '#f3ebd6'), x_hong: (T, N) => paper(T, N, .34, .24, '#cf5a6d'), x_dan: (T, N) => paper(T, N, .34, .24, '#ecc9c4'), x_shen: (T, N) => paper(T, N, .34, .24, '#a5233f'),
+    x_dazhi: (T, N) => paper(T, N, .62, .46, '#f3ebd6'), x_zhi: (T, N) => paper(T, N, .4, .28, '#f3ebd6'), x_hong: (T, N) => paper(T, N, .34, .24, '#cf5a6d', .05), x_dan: (T, N) => paper(T, N, .34, .24, '#ecc9c4', .05), x_shen: (T, N) => paper(T, N, .34, .24, '#a5233f', .05),
     x_bian: (T, N) => N.mesh([...Array(7)].map((_, i) => N.box(.011, .004, .3 + (i * 5 % 3) * .02, { color: i % 5 === 2 ? '#eec3c0' : '#f4ecd8', pos: [(i - 3) * .008, (i % 3) * .005, (i * 7 % 4) * .008], rot: [0, (i % 3 - 1) * .05, 0] })).concat([N.box(.064, .02, .012, { color: '#a8322a', pos: [0, .004, 0] })])),
     x_lian: (T, N) => lian(T, N), x_lianshi: (T, N) => lian(T, N, 1),
     x_xie: (T, N) => N.mesh([N.part(new T.CylinderGeometry(.035, .016, .26, 6), { color: '#b08a5e', scale: [1, 1, .7], jitter: .15 })]),

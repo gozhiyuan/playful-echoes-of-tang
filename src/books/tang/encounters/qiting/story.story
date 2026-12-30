@@ -921,7 +921,7 @@
 @prop qt_wan2 off
 @prop qt_wan3 off
 @if flag.qt_robe=='keep'
-  @prop qt_pao at me/L model=x_pao
+  @prop qt_pao3 at me/L model=x_pao
 @end
 @set qt_out
 @pose chl idle
@@ -956,7 +956,7 @@
   @cam out wide cut
   @goto gao far_e run &
   : 他穿着单衣，往东跑。跑得很快，真的是跑回去的。
-  @prop qt_pao off
+  @prop qt_pao3 off
 @else
   高适: 十一壶。
   我: 你说是九壶。

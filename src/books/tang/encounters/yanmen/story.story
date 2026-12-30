@@ -3,7 +3,7 @@
 ## ym_start
 @time day
 @hold lihe brush
-@prop ym_bag at batong/R model=x_nang scale=.9
+@prop ym_kou at batong/R model=x_nang scale=.9
 @ride lihe ym_lv
 @cam start wide
 @fade clear 1500
@@ -40,10 +40,10 @@
 我: 会。
 巴童: 那给你。
 @cam batong~me hands
-@pass ym_bag batong me
+@pass ym_kou batong me
 @cam me near
 : 口袋是锦的。早先是。
-@prop ym_bag off
+@prop ym_kou off
 @codex x_ym_nang
 巴童: 他想到一句，写了就往后扔。我在后头接。
 我: 他不回头？
@@ -89,7 +89,7 @@
 ## ym_men
 @set ym_men true
 @warp me men_me
-@prop ym_bag at me/L model=x_nang scale=.9
+@prop ym_kou at me/L model=x_nang scale=.9
 @warp limu men_mu
 @warp lihe men_he
 @cam men_mu wide
@@ -103,7 +103,7 @@
 > 我不知道她说的是人，还是口袋。
 @goto limu me d=.95
 @cam me~limu hands
-@pass ym_bag me limu
+@pass ym_kou me limu
 @cam limu mid
 @hand limu limu/R L stay 2600 &
 @tremble limu .16
@@ -111,9 +111,9 @@
 @api sa 1
 : 她把口袋接过去，翻过来，抖。
 @tremble limu none
-@prop ym_bag at limu+.45,.22,-.1 model=x_nang scale=.9
+@prop ym_kou at limu+.45,.22,-.1 model=x_nang scale=.9
 @pose limu crouch
-@prop ym_yz at limu/R model=x_tiao scale=.8
+@prop ym_yz at limu/R model=x_tiaoren scale=.8
 @hand limu limu+-.15,.05,.4 L rub=.1 stay &
 : 纸条落了一地。她蹲下去，一张一张数。
 李母: ……十七，十八，十九。
@@ -156,7 +156,7 @@
 @hand limu none
 @prop ym_yz off
 @api sa 0
-@prop ym_bag off
+@prop ym_kou off
 @novel 他母亲不识字。她把口袋翻过来抖，一张一张数，数一张往罐子里放一颗豆子。她说你是要把心呕出来才算完，说完就去盛饭了。后来这句话传了一千多年，人人都当是心疼。那天我在旁边，听着更像是在报数。
 -> ym_ye
 
@@ -642,7 +642,7 @@
 @api luoyang 0
 @api mise
 @warp me he_men
-@prop ym_bag at me/L model=x_nang scale=.9
+@prop ym_kou at me/L model=x_nang scale=.9
 @cam gate wide
 @fade clear 1300
 @goto me he_men+0,0,1.6 now
@@ -657,7 +657,7 @@
 @wait 900
 @goto me limu d=1
 @cam limu~me hands
-@pass ym_bag me limu
+@pass ym_kou me limu
 @hand limu limu/R L stay 2400 &
 @tremble limu .16
 @sfx swish
@@ -686,7 +686,7 @@
   @act limu nod 1.2
   : 她点了点头。
   李母|smile: 那就是一碗。一碗也行。
-@prop ym_bag off
+@prop ym_kou off
 @goto limu mu_jar speed=2.2 &
 @goto me jar speed=2.2 &
 @wait 1100

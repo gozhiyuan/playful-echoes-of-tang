@@ -289,6 +289,7 @@
 @cam xue~me mid
 薛涛: 我要它这会儿的颜色。
 薛涛: 记着，湿的时候看着正好，干了就淡。
+@goto xue ran_xue now
 @mode x_ran
 @set xt_ran true
 @api mise
@@ -818,7 +819,7 @@
 -> xt_xie
 
 ## xt_xie
-@cam lou_an near
+@cam lou_an near hold
 @api pu
 @hand xue lou_an+.15,.82,1.15,y LR rub=.14 stay 2600 &
 @sfx paper
@@ -856,7 +857,7 @@
 @wait 1400
 : 圆脸的大人那个“好”字，已经出来了半个，收不回去。
 : 没有人看别人。有几位往后退，又靠在了柱子上。
-@cam lou_an near
+@cam lou_an near hold
 @api xie 4
 : 最高层处见边头。
 @hand xue none
