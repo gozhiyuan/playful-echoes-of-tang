@@ -22,11 +22,14 @@
 : 脚底下“嚓”的一声。
 薛涛: 别动。
 @show xue xue_a
+@prop xt_dao at xue/R model=knife
 @face xue me
+@look xue me+0,0,.2
 @cam xue mid
 : 屋檐底下站着个老太太，手里一把裁刀，看我的脚。
 薛涛: 你踩着的那张，是全成都最后一张大的好纸。
 ? 把脚抬起来
+  @act me wade .9
   薛涛: 我说别动！
   : 已经抬了。纸也跟着抬了，粘在鞋底上。
 ? 站住，一动不动
@@ -34,9 +37,13 @@
   薛涛: 好。一般人都跳。
 @cam floor near
 > 湿纸不怕慢，怕急。从边上揭，斜着走。
-@act me crouch 2.4
+@pose me crouch
+@hand me me/F LR stay 2200
 : 我趴在地上，把它从鞋底上请了下来。一处没破。
 @api floor
+@prop xt_dz at me/R model=x_dazhi
+@pose me idle
+@look xue none
 @goto xue xue_b
 @face xue me
 @face me xue
@@ -54,15 +61,27 @@
   -> xt_meet2
 
 ## xt_again
+@prop xt_dz to me/L 300
+@prop xt_bb at me/R model=x_bian
+@goto me xue d=.95
+@cam me~xue hands
 : 上回她给我的那捆白边，我一直带着。抽一条，递过去。
-@act me give 1.2
+@prop xt_dao to xue/L 300
+@pass xt_bb me xue
 @cam xue near
+@hand xue xue+.05,1.62,.36 1400
+@hand xue xue/R L rub=.03 1200 &
 : 她对着光看了看，又拿指甲刮了刮刀口。
 薛涛: 我的刀口。
 薛涛: 我今天还没裁呢。
 我: 是明天裁的。
 @wait 900
+@cam me~xue hands
+@pass xt_bb xue me
 : 她没问什么叫明天裁的。她把白边还给我。
+@prop xt_bb off
+@prop xt_dao to xue/R 300
+@cam xue~me mid
 薛涛: 那明天那首，你看过了？
 我: 看过了。
 薛涛: 好不好？
@@ -76,8 +95,23 @@
 
 ## xt_meet2
 @codex x_xt_ren
-@cam xue mid
+@cam me~xue hands
+@prop xt_dz at me/R model=x_dazhi
+@prop xt_dao to xue/L 300
+@goto me xue d=.95
+@pass xt_dz me xue
+@goto xue desk_xue now
+@goto me desk now
+@prop xt_dz at desk+-.1,.82,1.0 model=x_dazhi
+@prop xt_dao at xue/R model=knife
+@cam desk wide cut
+@hand xue xt_dz+-.18,.03,0,y L stay &
+@hand xue xt_dz+.12,.05,0,y R rub=.16 stay 2600 &
+@sfx paper
 : 她把那张大纸拿过去，铺平，一刀一刀，裁成了八张小的。
+@prop xt_dz at desk+-.1,.82,1.0 model=x_zhi
+@hand xue none
+@cam xue~me mid
 我: 您不是说，这是最后一张大的了？
 薛涛: 所以裁了省心。
 薛涛: 会抄纸吗？
@@ -85,6 +119,7 @@
 薛涛: 见过的人最多了。
 @wait 500
 薛涛: 坊里原来四十二个人。前年冬天南诏人进城，点着名带走的。
+@hand xue xue+.05,1.1,.36 L rub=.05 stay 2600 &
 薛涛: 会抄纸的，要。会织锦的，要。会打铁的，要。
 薛涛: 问到我，会什么。我说，写诗。
 薛涛: 人家说，下一个。
@@ -96,7 +131,9 @@
 薛涛: 明天新楼摆宴，叫我去写一首好看的。纸得自己带。
 薛涛: 料在碓里。碓停了三天了。
 我: 坏了？
+@act xue point 1.2 at=dui &
 薛涛: 你自己去看。
+@prop xt_dz off
 @cam free
 @novel 她说破了就是破了，补上去那块不是原来那块。她把全成都最后一张大纸裁成八张小的，说这样省心。我是补纸的，她是造纸的，头一句话就没谈拢。
 
@@ -107,7 +144,7 @@
 > 墨团。
 : 轮子上别着一根木楔。不是坏了，是有人怕吵着它。
 ? 把猫抱下来
-  @act me reach 1.4
+  @hand me me+0,1.2,.6 LR 1400
   : 我抱它。它像一匹湿布，从两头往下流。
   @api miao cat_b
 ? 等它自己醒
@@ -116,31 +153,54 @@
   : 它翻了个身，自己掉下来了。
   @api miao cat_b
   : 它看着我，好像是我推的。
-@act me pickup 1.4
+@goto me xie d=.75
+@hand me xt_xiezi stay
+@tremble me .05
+@wait 500
+@tremble me none
+@prop xt_xie1 at me/R model=x_xie
 @set xt_dui true
+@api mise
+@hand me none
 @sfx creak
-@wait 1300
+@wait 900
 : 我拔了楔子。轮子哼了一声，转了。
 @wait 1500
 : 咚。……咚。……咚。
 @goto xue dui_b now
 @show xue
 @cam xue~me mid
+@look xue me/R
 薛涛: 三天了。谁也没敢拔。
+@look xue none
 我: 您也没敢？
 薛涛|smile: 它比我凶。
 @codex x_xt_zao
 @fade paper 700
 @set xt_cao true
+@prop xt_xie1 off
 @api mise
 @warp me cao_b
+@goto xue cao now
+@prop xt_gan at xue/R model=stick scale=1.5
 @cam cao wide
 @fade clear 900
+@hand xue cao+0,.95,.95,y LR rub=.22 stay 3400 &
 : 她把捣烂的麻倒进槽里，拿竹竿搅了三十来下。清水成了浑水。
+@prop xt_gan at xue/R model=x_lian
+@hand xue cao+0,.78,.95,y LR stay 700
+@prop xt_gan at xue/R model=x_lianshi
+@hand xue cao+0,1.12,.8,y LR stay 900 &
 薛涛: 帘子下去，端平，起来。就这么点事。
+@hand xue none
+@prop xt_gan off
+@goto xue cao_xue
 薛涛: 学三年。
 @mode x_chao
 @set xt_chao true
+@prop xt_z1 at xue/R model=x_zhi
+@hand xue xue+0,1.72,.4 LR stay &
+@look xue xue+0,2,.8
 @if flag.xt_even
   @cam xue near
   : 她揭起一张，对着天照。照了半天，没找着毛病，有点失望。
@@ -150,6 +210,9 @@
   : 她揭起一张，对着天照。
   薛涛: 左边能写字，右边能糊窗户。一张顶两张。
 @end
+@hand xue none
+@look xue none
+@prop xt_z1 off
 @sfx paper
 : 棚子后头，咔嚓一声。咔嚓，咔嚓。
 > 有人在吃纸。
@@ -165,12 +228,24 @@
 @cam xue near
 薛涛: 它吃了我二十六张了。
 @api zhizui off
+@prop xt_lz at me/R model=x_lian
 @goto qboy cao_b
 @goto qboy cao
+@goto me cao+-1,0,.1
+@face me qboy
 @cam cao wide
+@act qboy shake 1
+@pass xt_lz me qboy
+@face qboy cao+0,0,1.5
+@hand qboy cao+0,.72,.95,y LR stay 800
+@sfx splash
+@prop xt_lz at qboy/R model=x_lianshi
+@hand qboy cao+0,1.05,.8,y LR stay &
 : 少年看看我抄的那几张，摇头。他接过帘子，往水里一插，一端。
-@act qboy reach 2
+@cam qboy hands
 : 平的。
+@hand qboy none
+@cam qboy~me mid
 我: 你学了几年？
 少年: 昨天。
 @cam qboy near
@@ -188,10 +263,14 @@
   少年: 它不叫。它听得懂。
 @cam cao wide
 薛涛: 维州来的。一城的人都过来了，三百多口，住在城西头。
+@prop xt_lz off
 薛涛: 李尚书把城收了。底下人，要把马也收了。
 @codex x_xt_weizhou
+@cam qboy near
+@look qboy ma
 少年|sad: 它是我舅舅给我的。
 : 他说得很小声，像怕马听见，知道自己值几个钱。
+@look qboy none
 @bond qboy 1
 @cam free
 @novel 棚子后头藏着一个羌人少年，一匹吃纸的马。我抄了三张纸，自己觉得还行。少年看了看，摇头，接过去，头一帘就是平的。他家擀毡。他问我，字能不能做鞋。
@@ -202,14 +281,30 @@
 @api mise
 @cam ran wide
 : 缸里是红的。旁边瓶子里插着一枝芙蓉。
+@goto xue ran_fx face=ran_f
+@cam ran_f near
+@hand xue ran_f stay &
 薛涛: 这花，早上白，晌午粉，天黑以前红透，明天就掉。
+@hand xue none
+@cam xue~me mid
 薛涛: 我要它这会儿的颜色。
 薛涛: 记着，湿的时候看着正好，干了就淡。
 @mode x_ran
 @set xt_ran true
 @api mise
 @cam xue near
+@if flag.xt_c=='dan'
+  @prop xt_ran at xue/L model=x_dan
+@elif flag.xt_c=='shen'
+  @prop xt_ran at xue/L model=x_shen
+@else
+  @prop xt_ran at xue/L model=x_hong
+@end
 @if flag.xt_c=='zheng'
+  @prop xt_hua at xue/R model=x_hua
+  @hand xue xue-.13,1.22,.36 L stay &
+  @hand xue xue+.08,1.24,.4 R stay &
+  @wait 500
   : 她把花凑到纸边上。看不出哪个是哪个。
   薛涛: 就是它。
   @set x_xuetao_zheng true
@@ -218,8 +313,15 @@
   薛涛: 也好。纸不抢话，字就得自己有话。
 @else
   薛涛: 深了。这颜色，适合骂人。
+  @act xue think 1.2
+  @cam xue mid
+  @act xue pickup 1.4 &
+  @wait 700
+  @prop xt_ran to xue+.3,.02,.5 300
   : 她想了想，把它单独放到一边，压好了。
 @end
+@hand xue none
+@prop xt_hua off
 @codex x_xt_jian
 @sfx knock
 @wait 500
@@ -232,10 +334,16 @@
   @novel 我替她染了一张纸。她要芙蓉这会儿的颜色。湿的时候不像，干了以后，花和纸放在一起，分不出哪个明天会掉。
 @end
 牛虞候: 薛校书在吗？
+@cam duo wide
+@goto qboy ying_in run &
+@goto ma ying_in d=1.6 run &
+: 少年牵着马，往晾纸的绳子后头一钻。
+@prop xt_ran off
 @time dusk
 @set xt_dusk true
 @api mise
-: 少年牵着马，往晾纸的绳子后头一钻。
+@warp qboy ying_boy
+@warp ma ying_ma
 @cam xue~me mid
 薛涛: 你也去。拿个筐，挡着点。
 我: 挡什么？
@@ -254,6 +362,8 @@
 @cam niu near
 : 牛虞候站了一会儿，把手里的册子合上了。
 @cg none
+@hand niu niu/L R 900
+@hand niu niu/H 1800 &
 牛虞候|surprise: 今天这光，真晃眼。
 牛虞候: 什么都看不清。
 @cam niu~xue mid
@@ -271,23 +381,31 @@
 ## xt_lost
 @set xt_niu true
 @api mise
-@cam niu~xue mid
-: 纸“刺啦”一声，破了个洞。洞里伸出一张马脸，还在嚼。
+@cam ying wide
 @act ma eat 2.4 &
+@act niu startle &
+: 纸“刺啦”一声，破了个洞。洞里伸出一张马脸，还在嚼。
+@cam niu~xue mid
 @wait 900
 : 三个人和一匹马，谁也没说话。
 牛虞候: ……薛校书。
 薛涛: 这张算我送您的。
 牛虞候: 上头点着数的。一匹，两匹。我也有上头。
+@prop xt_sheng at qboy/R model=rope scale=.8
 @goto qboy ying_boy
-@goto qboy niu
-@cam qboy near
+@goto qboy niu d=.95
+@face niu qboy
+@cam qboy~niu hands
+@pass xt_sheng qboy niu
 : 少年没有喊。他把缰绳递过去。
-@act qboy give 1.4
+@cam qboy near
 少年: 它不吃豆子。
-@wait 1100
+@wait 900
+@cam niu near
+@look niu niu+0,0,.35
 : 牛虞候接过去，不知道该往哪儿看。
 牛虞候|sad: 我那儿有草。
+@look niu none
 @goto niu gate speed=1.5 &
 @api mazou &
 @wait 1800
@@ -301,12 +419,18 @@
 @time night
 @set xt_night true
 @api mise
+@warp qboy boy_vat
 @warp me desk
 @face me desk_xue
 @cam desk wide
 @fade clear 1200
+@prop xt_z2 at desk+-.1,.82,1.0 model=x_zhi
+@hand me xt_z2+.12,.05,-.12,y LR stay &
+@hand xue xt_z2+-.16,.03,.02,y L stay &
+@hand xue xt_z2+.1,.06,.02,y R rub=.16 stay &
 : 天黑了。她点了灯，裁纸。我压着尺子。
 @sfx paper
+@cam desk_xue near
 : 一刀下去，一条白边。又一刀。
 ? 墙脚那匹马，是您画的？ {if flag.t_xt_hua}
   -> xt_ma
@@ -329,6 +453,7 @@
 @road x_xuetao_zhi
 @cam desk_xue near
 薛涛: 我的诗，四句。写在大纸上，底下剩一片白。
+@hand xue xt_z2+0,.03,.1,y L stay &
 薛涛: 看的人都对着那片白叹气。说这底下，必有深情。
 @wait 700
 薛涛: 没有。就是没写。
@@ -341,12 +466,16 @@
 
 ## xt_yuan
 @road x_xuetao_yuan
+@prop xt_z2 at desk+-.1,.82,1.0 model=x_zhi
 @cam desk_xue near
+@hand xue xt_z2+.1,.06,.02,y R stay &
 : 刀停了一下。
 薛涛: 你也是那一拨的。
 薛涛: 七月到今天，来了十一拨。都来看我哭不哭。
 薛涛: 带的点心倒都不错。在柜子里，自己拿。
 @codex x_xt_yuan
+@hand xue xt_z2+.1,.06,.02,y R rub=.2 stay 3000 &
+@sfx paper
 : 往后她没有再说话。裁得很快，每一张都一样大。
 > 点心我没有拿。
 @novel 我问起了元稹。她说七月到现在来了十一拨人，都来看她哭不哭，带的点心都不错。她让我自己去柜子里拿。后来她就不说话了。我知道我问错了，可是已经问了。
@@ -368,7 +497,10 @@
 薛涛: 后来我写诗，求人放我回来。写了苦，写了冷，写了不敢。
 薛涛: 没写马。
 我: 为什么？
+@prop xt_z2 at xue/L model=x_zhi
+@hand xue desk+-.1,.98,1.1,y L rub=.05 stay 1700 &
 : 她把两张纸对齐，在案上磕了磕。
+@prop xt_z2 at desk+-.1,.82,1.0 model=x_zhi
 薛涛|sad: 收信的那位，正在打他们。
 @wait 1600
 薛涛|sad: 写了，我就回不来了。
@@ -384,6 +516,7 @@
 : 院门响了。这回没有咳嗽。
 @show niu desk_niu
 @goto niu desk_niu now
+@prop xt_z2 off
 @cam niu near
 @if flag.xt_seen
   牛虞候: 薛校书。……那匹马，我拴在最里头，有草。
@@ -396,6 +529,8 @@
 薛涛: 李尚书怎么说？
 牛虞候: 上了三回表。楼上的灯，这会儿还亮着。
 薛涛: 马呢？
+@look niu niu+0,0,.35
+@cam niu mid
 : 牛虞候看着自己的鞋。
 牛虞候: 旨意上，没提马。
 薛涛: 没提是什么意思？
@@ -403,9 +538,15 @@
 @goto niu gate speed=1.6 &
 @wait 1400
 @hide niu
-@cam cao wide
+@look me qboy
+@look xue qboy
+@cam xue~me mid
 : 我们都朝棚子那边看。
+@cam cao wide
+@hand qboy cao+0,.8,.95,y LR rub=.16 stay 5200 &
 : 少年还在抄纸。一帘，又一帘，水声很匀。他没听见。
+@look me none
+@look xue none
 @cam desk_xue near
 薛涛: 看我干什么。你说。
 ? 去告诉他
@@ -428,6 +569,8 @@
 少年|smile: 回家？
 @wait 1500
 : 我没有接上话。
+@prop xt_lianz to cao+.3,.92,.62,y 700
+@wait 500
 : 他看着我的脸，看了一会儿，把帘子放下了。
 少年|sad: 我舅舅在那儿。
 @if flag.xt_seen
@@ -442,16 +585,28 @@
 @api boygone
 @goto xue cao_xue
 @cam xue near
+@prop xt_dao2 off
+@prop xt_z3 at xue/R model=x_zhi
+@hand xue xue+0,1.5,.4 LR stay &
 : 薛涛没有拦他。她把他抄的最后一张揭起来，看了看。
 薛涛: 平的。
 @fade black 1500
+@prop xt_z3 off
 @novel 我去告诉他了。我说你们要送回去了，他笑了，说回家？我不知道该怎么接这两个字。然后他看懂了我的脸。
 -> xt_liang
 
 ## xt_hush
-@goto xue cao_xue
 @cam cao wide
+@prop xt_dao2 off
+@prop xt_liao at xue/R model=x_liao scale=1.5
+@hand xue xue/R L stay &
+@goto xue cao_xue
+@hand xue cao+1,.95,.9,y LR stay 700
+@prop xt_liao to cao+.9,.72,1.1,y 350
+@sfx splash
+@prop xt_liao off
 : 她捧了一捧料，走到棚子底下，倒进槽里。
+@hand xue none
 薛涛: 抄完这一槽，再睡。
 少年: 这一槽，要抄到天亮。
 薛涛: 嗯。
@@ -469,7 +624,11 @@
 @wait 600
 @cam qiang wide
 @fade clear 2200
+@prop xt_z4 at me/R model=x_zhi
+@goto me qiang+0,0,.9
+@hand me me+0,1.4,.5 LR rub=.1 stay 2400 &
 : 鸡叫以前，她叫我把湿纸贴到西墙上。贴好了，她就回屋了。
+@prop xt_z4 off
 @wait 1400
 @cam free
 @mode x_qiang
@@ -480,7 +639,9 @@
   @set xt_back true
   @api mise
   @warp qboy door_w
+  @face qboy men_me
   @show qboy
+  @goto me men_me &
   @cam qboy mid
   : 西边的篱门开了。少年站在那儿，鞋上全是土。
   @wait 900
@@ -495,13 +656,13 @@
   @wait 2200
   @warp xue qiang_x
   @cam xue mid cut
-  @goto xue qboy speed=2.4 &
+  @prop xt_lz at xue/R model=x_lian
+  @goto xue qboy d=.95 speed=2.4 &
   : 薛涛从屋里出来，手里拿着他的帘子。
-  @goto xue qboy speed=2.4
+  @cam lian near
+  @goto xue qboy d=.95 speed=2.4
   @face qboy xue
-  @cam xue~qboy near
-  @act xue give 1.4 at=qboy &
-  @wait 700
+  @pass xt_lz xue qboy
   : 他接过去了。
   @memo qboy x_xuetao_shuo
   @heart qing 1
@@ -517,7 +678,14 @@
   少年: 我抄一张，走过去二十个人。
   少年: 十五张。
   @wait 1800
-  : 他把那一摞揭开，一张一张摆在案上。每一张都是平的。
+  @cam qboy mid
+  @prop xt_z5 at qboy/R model=x_zhi
+  @hand qboy cao+.35,.95,.7,y stay 900
+  @prop xt_z5 to cao+.35,.9,.7,y 300
+  @prop xt_z6 at qboy/R model=x_zhi
+  @hand qboy cao+-.3,.95,.7,y stay 900 &
+  : 他把那一摞揭开，一张一张摆在槽沿上。每一张都是平的。
+  @prop xt_z6 to cao+-.3,.9,.7,y 300
   @memo qboy x_xuetao_bushuo
   @heart jing 1
   @novel 我没有告诉他。天亮的时候墙外头有很多人走过去，他一直在抄纸。后来他问我，外头是下雨吗。他说抄一张纸，走过去二十个人。他抄了十五张。他什么都知道。那十五张，一张也没有抄坏。
@@ -527,19 +695,39 @@
   : 马不在了。篱门自己开着，外头的土上，一行蹄印，朝西。
   > 没有人牵它。
 @end
+@prop xt_z5 off
+@prop xt_z6 off
 @goto xue qiang_x
+@if flag.xt_c=='dan'
+  @prop xt_ran at xue/L model=x_dan
+@elif flag.xt_c=='shen'
+  @prop xt_ran at xue/L model=x_shen
+@else
+  @prop xt_ran at xue/L model=x_hong
+@end
 @cam xue~me mid
 @if flag.xt_torn
   : 我染的那张，上头豁了一块。揭早了。
   我: 我能补。
   薛涛: 不补。就带这张。
+  @cam xue hands
+  @hand xue xue/L R rub=.06 stay 1800 &
   : 她在豁口边上折了一道，折得很直。
+  @cam xue~me mid
 @elif flag.xt_wait
   : 六张纸，没有人揭，自己一张一张落在墙根底下。
   薛涛: 你倒坐得住。
   @road x_xuetao_deng
+  @prop xt_ran at xue+.1,.02,.45
+  @act xue pickup 1.4 &
+  @wait 700
+  @prop xt_ran to xue/L 200
+  @wait 600
+  @hand xue xue+0,1.42,.24 L stay 1300 &
   : 她捡起红的那张，吹了吹土。
 @else
+  @hand xue xue+-.1,1.3,.42 L rub=.05 stay 1500 &
+  @sfx paper
   : 她拿起我染的那张，抖了抖，响的。
   薛涛: 干透了。就带这张。
 @end
@@ -552,6 +740,7 @@
 ## xt_lou
 @time late
 @set xt_lou true
+@prop xt_ran off
 @api mise
 @cam lou_out wide
 @sfx crowd 0.35
@@ -565,6 +754,7 @@
 @codex x_xt_lou
 @cam niu near
 牛虞候: 别靠柱子。
+@cam lou wide
 : 晚了。已经有三位大人，背后一道红。
 @cam deyu~xue mid
 李德裕: 薛校书。你的笺，比我的奏章难得。
@@ -580,6 +770,9 @@
 瘦大人: 要壮！
 @cam xue near
 薛涛: 好。
+@goto me xue d=.8
+@cam xue~me mid
+@hand xue me+.24,1.1,.05 rub=.05 stay 1800 &
 : 她没有动笔。她拽了拽我的袖子。
 薛涛: 带我到西边那扇窗。你看，我听。
 薛涛: 看见什么说什么。别补。
@@ -609,9 +802,14 @@
   薛涛: 从这儿都看得见？
   我: 看得见。灶上还有烟。
   薛涛: 那这些人，也看得见。
+  @cam xue mid
+  @goto xue lou_xue+-.55,0,.2
+  @face xue me
   : 她把身子往右挪了挪，挡住了半扇窗。
 ? 您自己看
   @set x_xuetao_kan 'zi'
+  @face xue lou_xue+0,0,4
+  @hand xue xue/H stay 2600 &
   : 她真的看了。眯着眼，看了很久。
   薛涛: 雾。
   薛涛: 够了。
@@ -622,6 +820,8 @@
 ## xt_xie
 @cam lou_an near
 @api pu
+@hand xue lou_an+.15,.82,1.15,y LR rub=.14 stay 2600 &
+@sfx paper
 @if flag.xt_torn
   : 她把纸铺开。红的，角上折着一道。
 @elif flag.xt_c=='shen'
@@ -636,16 +836,19 @@
 @else
   : 纸有一边厚。她的笔走到那儿，自己慢了一下。
 @end
-@act xue write 5 &
+@hand xue none
+@prop xt_bi at xue/R model=brush
+@hand xue lou_an+.12,.86,1.1,y R rub=.12 stay 30000 &
+@sfx brush_write
 @api xie 1
 : 平临云鸟八窗秋。
 圆脸的大人: 好！有云！有鸟！
 @api xie 2
 : 壮压西川四十州。
 瘦大人: 好！壮！
-@cam xue near
+@hand xue lou_an+.52,.86,1.2,y R rub=.05 stay 5000 &
 : 她停下来，蘸了一回墨。蘸得很饱。
-@cam lou_an near
+@hand xue lou_an+.12,.86,1.1,y R rub=.12 stay 30000 &
 @api xie 3
 @wait 400
 : 诸将莫贪羌族马。
@@ -656,16 +859,21 @@
 @cam lou_an near
 @api xie 4
 : 最高层处见边头。
+@hand xue none
 @wait 1600
+@prop xt_bi off
 @set xt_poem true
 @poem x_choubianlou
 @image x_furong
 @cam deyu near
+@look deyu lou_west
 : 李德裕看了很久。看的不是字，是窗户。
 李德裕: 我天天站在这儿。看见的是寨子，是粮，是路。
 @wait 1000
+@look deyu niu
 李德裕|serious: 楼下的马，谁扣的？
 @cam niu near
+@act niu cough &
 : 有人咳嗽了一声。一点官气也没有。
 @cam deyu near
 李德裕|serious: 开门。
@@ -724,9 +932,14 @@
 @wait 1700
 少年|sad: 那家里就知道了。
 @wait 2600
+@goto qboy cao speed=2.6 &
+@wait 1800
+@cam cao wide
+@goto qboy cao speed=2.6
+@hand qboy cao+0,.72,.95,y LR stay 900 &
+@sfx splash
 : 他转身回到槽边，把帘子插进水里。
-@goto qboy cao &
-@wait 1600
+@hand qboy none
 @sfx knock
 : 院门外头，有人咳嗽。不是官气的那种。
 来客: 薛校书在吗？元相公的事，我来……
@@ -735,8 +948,14 @@
 薛涛: 点心放门口。
 @wait 1300
 @cam xue~me mid
+@act xue pickup 1.4
+@prop xt_bb at xue/R model=x_bian
+@goto me xue d=.95
+@cam xue~me hands
+@hand xue xue/R L rub=.06 stay 1200
+@pass xt_bb xue me
 : 她把裁下来的白边一条一条捡起来，捋齐了，递给我。
-@act xue give 1.4
+@cam xue~me mid
 薛涛: 你不是爱补吗？拿去。
 薛涛: 补别人的。我的，别补。
 @image x_baibian
@@ -756,6 +975,7 @@
   薛涛: 你见着了，替我裁掉。
   @memo xue x_xuetao_cai
 @set xt_end true
+@prop xt_bb off
 @cam free
 @if flag.xt_ma
   @novel 我说那首诗里还是没写她骑过马。她说写了，第三句。她给了我一捆白边，叫我补别人的去。后来我在书上看见别人写她，写了很多，哭的，等人的，站在江边的。都写在她裁掉的那块地方。
@@ -782,6 +1002,11 @@
 @cam cao wide
 @sfx paper
 @api mie
+@prop xt_shi at xue/R model=pebble scale=1.6
+@cam desk_xue near
+@hand xue desk+-.1,.95,1.1,y stay 1100
+@prop xt_shi off
+@cam cao wide
 : 她把裁好的一摞压上石头，灭了一盏灯。还剩一盏。
 @wait 3000
 : 那一盏，照着纸槽。
@@ -811,6 +1036,7 @@
   我: 问她。
   少年: 她说，问花。
 @elif flag.xt_end
+  @act qboy nod 1.1 &
   : 他点了点头，没有停手。
   少年: 你走路，声音很大。
   我: 是吗？

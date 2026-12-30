@@ -15,6 +15,9 @@ async function setup(w, g) {
   api.sa = (G, on) => { if (on === '0') { if (pile) pile.forEach((m) => w.scene.remove(m)); pile = null; return; } if (pile) return; const p = w.points.men_me; pile = Array.from({ length: 16 }, (_, i) => { const m = strip(w, STRIPS[i % STRIPS.length].t, { W: .16, H: .4 }), a = i * 2.4, r = .25 + .13 * Math.sqrt(i) * 1.6; m.u.uBend.value = .12; const x = p.x + .75 + Math.cos(a) * r, z = p.z - .35 + Math.sin(a) * r; m.position.set(x, w.heightAt(x, z) + .03 + i * .002, z); m.rotation.set(-Math.PI / 2 + Math.sin(i) * .12, 0, i * 1.9); w.add(m); return m; }); };
   // 案上那张：0 收走，1 洇了一个字的，2 描实了的，3 他最后写的
   let an = null; api.an = (G, k) => { k = +k; if (!k) { if (an) an.visible = false; return; } if (!an) { an = strip(w, '', { W: .3, H: .84 }); an.rotation.order = 'YXZ'; an.rotation.set(-Math.PI / 2, 0, .05); an.u.uBend.value = .05; an.u.uGl.value = .35; w.add(an); } const [x, z] = S.LAY.desk; an.position.set(x - .08, .815, z + (k === 3 ? .1 : .02)); an.setText(k === 3 ? '提携玉龙为君死' : `甲光向${F().ym_ri === 'yue' ? '月' : '日'}金鳞开`, k === 1 ? 3 : -1); an.visible = true; };
+  // 夜里摊在案上的十张纸条：一张一张落下去，摆法和 cou.js 一样
+  let tan = null; api.tan = (G, on) => { if (on === '0') { tan?.forEach((m) => w.scene.remove(m)); tan = null; return; } if (tan) return; const [x, z] = S.LAY.desk, it = STRIPS.filter((s) => s.k); tan = ['jiao', 'bi', 'lin', 'jiu', 'gu', 'yan', 'mei', 'yun', 'lv', 'qi'].map((k, i) => { const m = strip(w, it.find((q) => q.k === k).t, { W: .19, H: .43 }); m.u.uBend.value = .06; m.rotation.order = 'YXZ'; m.rotation.set(-Math.PI / 2, 0, Math.sin(i * 5.1) * .09); m.position.set(x - .82 + (i % 5) * .33, .812 + i * .001, z - .22 + (i / 5 | 0) * .47); m.visible = !!G?.fast; w.add(m); if (!G?.fast) setTimeout(() => { m.visible = true; }, 250 + i * 230); return m; }); };
+  api.guan = (G, on) => { S.guan.visible = on !== '0'; if (on === '0') S.beans.visible = false; };
   api.daodou = () => { S.beans.visible = false; g.audio.sfx('pour', .5); };
   onFlags(w, g, (f) => { S.han.visible = !!f.ym_luo && !f.ym_hui; S.cook = f.ym_zao; S.lit = !!f.ym_ye && !f.ym_zao; S.beans.visible = !f.ym_end; });
 }
@@ -28,7 +31,8 @@ const YE = 'flag.ym_ye && !flag.ym_zao', ZAO = 'flag.ym_zao && !flag.ym_luo', LU
 export default {
   id: 'yanmen', title: '雁门太守行', poet: '李贺', year: '元和三年（808）秋', place: 'luoyang', unlock: 'reach.ch6', card: 'x_heiyun', back: { road: 'x_yanmen_hou', text: '那句“我不愿意去”，她还没有听过。' },
   blurb: '有个人骑着瘦驴，写一张，往后扔一张。书童扭了脚，你替他接。', models: { ...MODELS }, dye: { ym_he: ['#77838f', '#3f4652'], ym_tong: ['#8a7355', '#5a4636'], ym_mu: ['#5b6b80', '#8a7f6a'], ym_men: ['#6f6250', '#3f3a36'] },
-  props: { x_nang: (T, N) => bag({ N }), x_tiao: () => strip(null, '提携玉龙为君死', { W: .15, H: .5 }), x_tiaoren: () => strip(null, '天上掉下来一个人', { W: .15, H: .5 }) },
+  props: { x_zhe: (T, N) => N.mesh([N.box(.045, .014, .036, { color: '#ece0c4' }), N.box(.04, .01, .03, { color: '#dccdaa', pos: [.004, .011, .002], rot: [0, .16, .06] })]), x_shizi: (T, N) => N.mesh([N.ball(.034, { color: '#d9782f', scale: [1, .8, 1] }, 2), N.cyl(.014, .02, .008, { color: '#6c6a3e', pos: [0, .026, 0] }, 5)]),
+    x_guan: (T, N) => N.mesh([N.part(new T.LatheGeometry([[.01, 0], [.14, 0], [.2, .16], [.16, .34], [.12, .38], [.14, .4], [.11, .38], [.13, .3]].map((q) => new T.Vector2(...q)), 16).translate(0, -.2, 0), { color: '#8a6a4e' })]), x_nang: (T, N) => bag({ N }), x_tiao: () => strip(null, '提携玉龙为君死', { W: .15, H: .5 }), x_tiaoren: () => strip(null, '天上掉下来一个人', { W: .15, H: .5 }) },
   scenes: { x_changgu: () => import('./scene.js') },
   def: {
     id: 'yanmen', no: '外传', title: '雁门太守行', sub: '元和三年 · 秋 · 昌谷到洛阳', scene: 'x_changgu', variant: null, spawn: 'start', time: 'day', weather: 'none', music: 'none', story, start: 'ym_start', setup, models: Object.values(M),
@@ -42,7 +46,7 @@ export default {
       P('limu', '李母', M.mu, 'limu', 'men_mu', 'flag.ym_jie && !flag.ym_ye'), P('limu', '李母', M.mu, 'limu', 'desk_mu', YE), P('limu', '李母', M.mu, 'limu', 'mu_pot', ZAO), P('limu', '李母', M.mu, 'limu', 'mu_kan', 'flag.ym_hui && !flag.ym_end'), P('limu', '李母', M.mu, 'limu', 'mu_pot', 'flag.ym_end', { talk: 'ym_mu_n' }),
       P('hanyu', '韩愈', M.han, 'hanyu', 'h_han', `flag.ym_nei && !flag.ym_hui`, { pose: 'sit' }), P('menfang', '门房', M.men, 'menfang', 'h_men', LUO),
     ],
-    props: [{ id: 'ym_bag', at: 'desk+.35,0,.95', if: 'flag.ym_wen && !flag.ym_luo', model: 'x_nang', scale: .9 }],
+    props: [{ id: 'ym_bag', at: 'desk_f+.35,.2,-.05,y', if: 'flag.ym_wen && !flag.ym_luo', model: 'x_nang', scale: .9 }],
     hotspots: [
       { id: 'jie', at: 'he0', r: 3, label: '接口袋', node: 'ym_jie_n', if: '!flag.ym_jie' }, { id: 'men', at: 'gate', r: 1.6, label: '进院子', node: 'ym_men', if: 'flag.ym_jie && !flag.ym_men' },
       { id: 'leave', at: 'gate', r: 1.7, label: '走了', node: 'ym_leave', if: 'flag.ym_end' }, { id: 'shi', at: 'shi', r: 1.7, label: '柿子', node: 'ym_shi', if: 'flag.ym_end && !flag.ym_shi' },

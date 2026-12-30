@@ -2,15 +2,20 @@
 
 ## ym_start
 @time day
+@hold lihe brush
+@prop ym_bag at batong/R model=x_nang scale=.9
 @ride lihe ym_lv
 @cam start wide
 @fade clear 1500
 : 天很黑，可是没有下雨。云全压在东边那座小城上。
 @image x_heiyun
 @wait 900
+@cam me near
 @sfx paper
+@prop ym_tie at me+.7,2,2.4 model=x_tiaoren
+@prop ym_tie to me+.02,1.52,.17 1300 arc=.25
 : 一张纸条飘过来，贴在我脸上。
-@act me reach 1.2
+@hand me me/H 700
 @prop ym_tie at me/R model=x_tiaoren
 > 上头写着：天上掉下来一个人。
 > 底下还画了一个，脚朝上。
@@ -19,22 +24,26 @@
 : 前头有匹驴，瘦得能数。驴背上那个人也差不多，手里的笔还没有收。
 @cam lihe~me mid
 ? 这张是你的
+  @act me give hold=.5 &
   : 我把纸条举起来。他没有回头。
+  @rest me
   李贺: 扔了的，不是我的。
 ? 我是走过来的，不是掉下来的
   李贺: 走过来的，脸上没有土。
+  @hand me me/H L 1600 &
   : 我摸了一把。没有土。
 @prop ym_tie off
 @cam batong mid
+@hand batong batong/F L stay &
 : 路边坐着个孩子，抱着一只脚，怀里还有一只破口袋。
 巴童: 你会跑吗？
 我: 会。
 巴童: 那给你。
-@prop ym_bag at batong/R model=x_nang scale=.9
-@act batong give 1.2
-@prop ym_bag to me/R 700 arc=.2
-@prop ym_bag off
+@cam batong~me hands
+@pass ym_bag batong me
+@cam me near
 : 口袋是锦的。早先是。
+@prop ym_bag off
 @codex x_ym_nang
 巴童: 他想到一句，写了就往后扔。我在后头接。
 我: 他不回头？
@@ -47,8 +56,10 @@
 ? 他要是掉下来呢
   巴童: 那你接他。他比口袋轻。
 @codex x_ym_he
+@look lihe city
 @cam lihe near
 : 他看着那座城。城很小。云很大。
+@look lihe none
 李贺: 走。
 : 他是跟驴说的。
 @novel 我刚站稳，脸上就贴了一张纸条，上头写着，天上掉下来一个人，底下还画了一个，脚朝上。写的人骑在一匹瘦驴上，头也不回。他的书童扭了脚，把口袋塞给我，说他写一张扔一张，你在后头接。口袋底下有个窟窿。
@@ -57,6 +68,7 @@
 ## ym_jie_n
 @mode x_ym_jie
 @ride lihe none
+@hold lihe none
 @set ym_jie true
 @time dusk
 @api mise
@@ -81,21 +93,34 @@
 @warp limu men_mu
 @warp lihe men_he
 @cam men_mu wide
-: 院里站着他母亲。她先看人，再看驴，再看我背上的口袋。
+@look limu lihe
+@wait 500
+@look limu lv0
+@wait 500
+@look limu me
+: 院里站着他母亲。她先看人，再看驴，再看我手里的口袋。
 李母: 又一个。
 > 我不知道她说的是人，还是口袋。
-@goto limu men_me now
-@face limu me
-@act limu take 1.2
-@prop ym_bag to limu/L 600 arc=.15
-@cam limu near
-: 她把口袋接过去，翻过来，抖。
+@goto limu me d=.95
+@cam me~limu hands
+@pass ym_bag me limu
+@cam limu mid
+@hand limu limu/R L stay 2600 &
+@tremble limu .16
 @sfx paper
 @api sa 1
+: 她把口袋接过去，翻过来，抖。
+@tremble limu none
+@prop ym_bag at limu+.45,.22,-.1 model=x_nang scale=.9
+@pose limu crouch
+@prop ym_yz at limu/R model=x_tiao scale=.8
+@hand limu limu+-.15,.05,.4 L rub=.1 stay &
 : 纸条落了一地。她蹲下去，一张一张数。
 李母: ……十七，十八，十九。
 @wait 700
 李母: {f:ym_zhang}张。
+@hand limu none
+@pose limu idle
 @cam limu~lihe mid
 @if flag.ym_n>=6
   李母: 昨天才二十四。
@@ -110,17 +135,26 @@
 @wait 600
 李贺: 有吃的吗？
 李母: 有。先吃，再呕。
-@cam jar wide
+@goto limu mu_jar now
+@cam jar near cut
+@hand limu jar_f h=.95
 : 屋里有只罐子。她数一张，往里放一颗豆子。
 ? 问她放豆子做什么
   李母: 我不识字。我就数得清。
   李母: 他一年写了多少，我不知道写的什么，我知道有多沉。
 ? 帮她捡
+  @cam me mid
   @act me pickup 1.4
+  @prop ym_qian at me/R model=note
   : 我捡起一张，看了一眼，写的是“欠酒钱三十”。
+  @cam jar wide
   李母: 这张写的什么？
   我: ……写得很实在。
+  @hand limu jar_f h=.95
   : 她也放了一颗豆子。
+  @prop ym_qian off
+@hand limu none
+@prop ym_yz off
 @api sa 0
 @prop ym_bag off
 @novel 他母亲不识字。她把口袋翻过来抖，一张一张数，数一张往罐子里放一颗豆子。她说你是要把心呕出来才算完，说完就去盛饭了。后来这句话传了一千多年，人人都当是心疼。那天我在旁边，听着更像是在报数。
@@ -136,12 +170,16 @@
 @warp limu desk_mu
 @cam desk wide hold
 @fade clear 1100
+@api tan 1
+@hand lihe desk_f+0,.03,0,y r=.1 rub=.28 stay 2800 &
 : 吃过饭，他把纸条全摊在案上。
+@cam lihe~me mid
 李贺: 你挑。
 我: 挑什么？
 李贺: 挑两张不挨着的。
 我: 不挨着的，怎么放一块？
 李贺: 挨着的，还用我放？
+@api tan 0
 @mode x_ym_cou
 @warp me desk
 @cam lihe mid
@@ -182,6 +220,9 @@
   李贺|smile: 那我得让他们打到天黑。
   @road x_yanmen_yue
 @cam desk_f near
+@prop ym_bi at lihe/R model=brush
+@hand lihe desk_f+.02,.14,.02,y r=.02 rub=.025 stay 3200 &
+@wait 500
 @sfx brush
 @api an 2
 : 他蘸了笔，把那一团描实了。描得很黑，再也看不出原来是什么。
@@ -190,21 +231,39 @@
 @wait 500
 @cam lihe mid
 李贺: 还差两句。
+@look lihe desk_f+.5,.85,.4,y
 : 桌上没有他要的了。他抬头看了一会儿灯。
-@act lihe write 3
+@look lihe none
+@hand lihe desk_f+-.3,.1,-.1,y r=.02 rub=.06 stay 2200 &
+@wait 500
 @sfx brush
-@wait 1500
-: 他写了一张，照老样子，往后一扔。
+@wait 1700
+@prop ym_bi off
+@prop ym_reng at lihe/R model=x_tiao
+@cam lihe full
+@act lihe throw &
+@wait 560
 @sfx paper
+@prop ym_reng to lihe+.9,.05,-.55 800 arc=.6 &
+: 他写了一张，照老样子，往后一扔。
 @api an 0
 : 这回后头没有人。
 @cam limu mid
-: 他母亲从地上捡起来，放在案上。
+@goto limu ym_reng d=.45
+@act limu pickup 1.5
+@prop ym_reng at limu/R model=x_tiao
+@goto limu desk_mu
+@hand limu desk_f+.12,.03,0,y stay
+@prop ym_reng off
 @api an 3
+: 他母亲从地上捡起来，放在案上。
+@hand limu none
 @wait 900
 @cam desk wide
 @warp lihe desk_sit
+@prop ym_bi at lihe/R model=brush
 @pose lihe sad_sit
+@emote lihe 闭眼
 : 他坐下，头一低，就睡着了。笔还在手里。
 @novel 夜里他叫我挑两张不挨着的纸条，我挑，他写。原来那首打仗的诗，是一条赶集的路。云是县城上的，金鳞是鱼，角是叫牛的。他没去过雁门，也没上过阵。有个字洇了，他自己也不认得，是我认的。我现在有点后悔认得那么快。
 -> ym_deng
@@ -226,12 +285,16 @@
 @goto limu desk_mu
 @face limu me
 @api an 3
-@prop ym_bag at desk+.35,0,.95 model=x_nang scale=.9
-@cam desk_f near
-: 她把补好的口袋放下，拿起了案上那一张。
+@prop ym_bag at limu/L model=x_nang scale=.9
+@cam wen wide hold
+@wait 500
+@prop ym_bag to desk_f+.35,.2,-.05,y 700 arc=.05
+@prop ym_bag at desk_f+.35,.2,-.05,y model=x_nang scale=.9
+@hand limu desk_f+.12,.03,.05,y stay
 @api an 0
 @prop ym_tiao at limu/R model=x_tiao
-@cam limu~me mid
+@hand limu none
+: 她把补好的口袋放下，拿起了案上那一张。
 李母: 这张，写的什么？
 : 是他最后写的那张。“提携玉龙为君死。”
 > 七个字。她不识字，可是她数过。
@@ -252,6 +315,7 @@
   @set x_yanmen_wen 'long'
   李母: 他属马。
   我: 诗里的龙。
+  @hand limu limu/R L rub=.04 stay 3000 &
   : 她拿手指头，在纸上一个一个点过去。点了七下。
   李母: 七个字，就一条龙？
   @wait 900
@@ -282,8 +346,10 @@
   @road x_yanmen_hou
 @cg none
 @wait 800
-@prop ym_tiao off
 @cam limu near
+@hand limu limu/R L stay 2600 &
+@wait 900
+@prop ym_tiao at limu/R model=x_zhe
 : 她把纸条折了一下，又折了一下，折到比豆子大不了多少。
 @if flag.ym_wen=='long'
   李母: 龙我收着。
@@ -304,6 +370,9 @@
 
 ## ym_zao
 @time dawn
+@prop ym_tiao off
+@prop ym_bi off
+@emote lihe 睁眼
 @set ym_zao true
 @api mise
 @warp me bed_me
@@ -313,34 +382,53 @@
 : 天亮了。她在灶前头，背对着我们。
 @warp lihe desk_he
 @pose lihe idle
-@cam lihe mid
+@cam desk_he near hold
+@prop ym_bi at lihe/R model=brush
+@hand lihe desk_f+-.1,.1,0,y r=.02 rub=.08 stay 2400
+@prop ym_bi off
 : 他把几张纸接成一卷，抄好了七句。抄到第八句，停了。
-@act lihe reach 1.5
+@cam zao wide hold
+@goto lihe desk_he+-.7,0,0 face=desk_f
+@hand lihe desk_f+-.88,.05,.02,y stay 1100
+@hand lihe desk_f+-.86,.18,-.34,y stay 1300 &
 : 他掀起砚台，看了看底下。掀起灯，看了看底下。
-@wait 900
+@wait 700
 李贺: 少一张。
-@cam limu near
+@cam mu_pot near
+@hand limu limu+.02,.95,.42 rub=.12 stay 2200 &
 : 灶前头那个背影，搅了一下锅。只搅了一下。
-@cam lihe~me mid
+@goto lihe desk_he face=desk_f &
+@cam zao wide hold
 ? 是我弄丢的
   @set ym_huang true
   李贺: 漏的吧。口袋底下有个窟窿。
-  @cam desk_f near
+  @cam desk_he near hold
   : 口袋就在他手边。窟窿补上了，针脚很密。
   @wait 900
-  @cam lihe mid
+  @prop ym_bag at lihe/L model=x_nang scale=.9
+  @cam lihe near
+  @hand lihe lihe/L rub=.03 stay 2400 &
   : 他用拇指摸了摸那块补丁。
   李贺: 那就是补以前漏的。
 ? 不说话，看了灶前头一眼
+  @look lihe limu
+  @look me limu
+  @wait 400
   : 他也看了一眼。
+  @look lihe none
+  @look me none
   @wait 1100
   李贺: 粥糊了。
   李母: 没糊。
   @wait 700
   李贺: 那就是我记错了。本来就是七句。
-@cam desk_f near
+@prop ym_bag at desk_f+.35,.2,-.05,y model=x_nang scale=.9
+@prop ym_juan at lihe/R model=scroll
+@cam desk_he near hold
+@hand lihe lihe/R L stay 2400 &
 : 他把卷子末尾空了一行，卷起来，系好。
 李贺: 陪我去趟洛阳。
+@cam zao wide hold
 我: 找谁？
 李贺: 韩愈。
 李贺: 前头投了六家。都收了，没有下文。
@@ -364,12 +452,18 @@
 @face lihe menfang
 @cam menfang~lihe mid
 门房: 投卷子的？放那儿。
+@look menfang h_heap
+@act menfang nod 1 &
 : 他拿下巴指了指墙根。
+@look menfang none
 @cam h_heap near
 : 墙根有一堆卷子。凳子短了一条腿，底下垫着两卷，高矮正合适。
 门房: 姓什么，叫什么，父亲名讳。
 李贺: 李贺。父亲名晋肃。
 @cam menfang near
+@prop ym_bu at menfang/L model=book
+@prop ym_mb at menfang/R model=brush
+@hand menfang menfang/H stay 1500 &
 : 门房舔了舔笔。
 门房: 晋肃。晋……进……
 @wait 900
@@ -379,13 +473,18 @@
 : 李贺没有把卷子放下。他看着凳子腿。
 @wait 900
 : 外头有车马声。韩愈送客回来了，一边走一边解带子。
+@goto me h_yard+-1.15,0,-.9 now
+@cam h_ru wide hold
 @show hanyu h_gate
-@goto hanyu h_yard
-@cam h_yard wide
+@goto hanyu h_yard &
+@wait 1200
 韩愈: 谁也别跟我说话。我说了一天了。
-@cam hanyu~me mid
+@wait 1200
+@goto hanyu h_yard
+@goto hanyu h_yard+0,0,-.8 back
 : 他从我跟前走过去，又退回来一步。
 @face hanyu me
+@cam hanyu~me mid
 韩愈: 我们见过？
 @if flag.x_tuiqiao_done
   > 见过。在长安，他骑着马，我牵着一匹驴，撞的。
@@ -400,11 +499,24 @@
 @wait 900
 韩愈: 我太困了，听不懂。
 ? 把卷子从李贺手里拿过来，递上去
-  @act me take 1.2
+  @goto me lihe d=.95
+  @cam lihe~me hands
+  @hand me lihe/R stay
+  @tremble lihe .05
+  @wait 500
+  @tremble lihe none
+  @prop ym_juan to me/R 500 arc=.02
   : 我伸手一抽。他攥得很紧。攥了一下，松开了。
 ? 等李贺自己开口
-  @wait 1700
+  @cam lihe near
+  @wait 1200
+  @goto me lihe d=.95
+  @cam lihe~me hands
+  @pass ym_juan lihe me
+  @face lihe h_lv
   : 李贺不开口。他把卷子往我怀里一塞，转过去看竹子。
+@goto me hanyu d=1.3
+@cam hanyu~me mid
 韩愈: 你是哪个门里的？算了。进来，替我拿着，我就看一眼。
 > 我就这么当了一回门人。
 @fade black 700
@@ -413,6 +525,7 @@
 @warp hanyu h_han
 @pose hanyu sit
 @warp me h_in
+@prop ym_juan at me/R model=scroll
 @cam h_han wide
 @fade clear 900
 : 他坐在榻上，带子已经解了，搭在膝盖上。
@@ -421,6 +534,7 @@
 -> ym_zhan_n
 
 ## ym_zhan_n
+@prop ym_juan off
 @mode x_ym_zhan
 @warp hanyu h_han
 @pose hanyu sit
@@ -456,6 +570,7 @@
 : 韩愈低头找带子。找着了，往身上系。
 @warp hanyu h_stand
 @pose hanyu idle
+@act hanyu dust 1.4 &
 : 系错了一个孔。他没有管。
 韩愈: 请。
 @cg none
@@ -500,6 +615,8 @@
   我: 父亲叫晋肃，儿子就不能考进士。
   @wait 1000
   韩愈: 那父亲要是叫仁，儿子就不能做人了？
+  @wait 500
+  @goto hanyu h_han+1.3,0,.95
   : 他自己愣了一下，回头找笔。
   韩愈: 这句别丢。
   @road x_yanmen_hui
@@ -528,7 +645,9 @@
 @prop ym_bag at me/L model=x_nang scale=.9
 @cam gate wide
 @fade clear 1300
-: 又过了两天。驴走在前头，我跟着。口袋背在我身上，一张也没有。
+@goto me he_men+0,0,1.6 now
+@goto me he_men &
+: 又过了两天。驴走在前头，我跟着。口袋提在我手里，一张也没有。
 @goto limu back_mu now
 @face limu me
 @cam limu~me mid
@@ -536,13 +655,23 @@
 李母: 他呢？
 我: 韩愈留他。
 @wait 900
-: 她把口袋接过去，翻过来，抖了抖。
-@act limu take 1.3
-@prop ym_bag to limu/L 600 arc=.15
+@goto me limu d=1
+@cam limu~me hands
+@pass ym_bag me limu
+@hand limu limu/R L stay 2400 &
+@tremble limu .16
 @sfx swish
-@wait 1100
+: 她把口袋接过去，翻过来，抖了抖。
+@tremble limu none
+@wait 700
+@hand limu limu/R L stay 2000 &
+@tremble limu .2
+@sfx swish
+@wait 700
+@tremble limu none
 : 什么也没有掉下来。她又抖了一下。
-@wait 1300
+@wait 900
+@cam limu~me mid
 李母: 两天，一张也没有？
 我: 他在说话。
 李母: 跟人说？
@@ -550,33 +679,51 @@
 @wait 1100
 李母: 他吃了没有？
 ? 两碗
+  @act limu nod 1.2
   : 她点了点头。
   李母: 那是他叫你说的。他从来不吃两碗。
 ? 他叫我说，两碗
+  @act limu nod 1.2
   : 她点了点头。
   李母|smile: 那就是一碗。一碗也行。
 @prop ym_bag off
-@goto limu mu_jar
-@goto me jar
+@goto limu mu_jar speed=2.2 &
+@goto me jar speed=2.2 &
+@wait 1100
+@cam jar wide cut
+@goto limu mu_jar speed=2.2
 @cam jar near
 : 她走到罐子跟前。罐子满了，只差一点。
 李母: 今天没有放的。
 @wait 1100
-@cam jar wide
-: 她把罐子抱起来，走到灶前头，全倒进了锅里。
+@prop ym_guan at limu/R model=x_guan
+@api guan 0
+@hand limu limu/R L stay &
+@goto limu mu_pot
+@cam mu_pot near
+@hand limu limu+0,1,.45 LR stay &
+@wait 500
 @api daodou
-@wait 1300
+: 她把罐子抱起来，走到灶前头，全倒进了锅里。
+@wait 700
+@hand limu none
 我: 这不是数……
 李母: 数到头了。煮了吧。放久了生虫。
 @codex x_ym_dou
 @wait 800
-@cam jar near
+@prop ym_guan off
+@api guan 1
+@goto limu mu_jar now
+@prop ym_tiao at limu/R model=x_tiao
+@cam limu near cut
+@hand limu limu/R L stay 2200 &
 : 罐子底下剩了两个小纸团。她先打开了一个。
 @if flag.ym_wen=='nian'
   李母: 这张我留着。
   李母: 等有了那个君，叫他自己来拿。
 @elif flag.ym_wen=='long'
   李母: 龙在这儿。
+  @hand limu limu/R L rub=.04 stay 3000 &
   : 她又点了一遍。还是七下。
 @elif flag.ym_wen=='hou'
   李母: 你说的那句，他要是说了。
@@ -587,11 +734,18 @@
   李母: 他也没问我要。
 @end
 @memo limu x_yanmen_jiu
+@prop ym_tiao at limu/R model=x_zhe
+@cam jar near
+@hand limu jar_f h=.95
+@prop ym_tiao off
+@hand limu none
+@prop ym_ren at limu/R model=x_tiaoren
+@goto me limu d=1
+@cam limu~me hands
+@pass ym_ren limu me
 : 她把它放回去，盖上盖子。另一个递给了我。
 李母: 这张上头画的，是你吧。
-@prop ym_ren at limu/R model=x_tiaoren
-@act limu give 1.3
-@prop ym_ren to me/R 600 arc=.12
+@cam me near
 > 天上掉下来一个人。脚朝上。
 我: 这张也数了？
 李母: 数了。一颗。
@@ -609,13 +763,24 @@
 @cam batong mid
 巴童: 他不在，那明天谁扔？
 @if flag.ym_ba
+  @prop ym_bz at batong/R model=note
+  @hand batong batong+0,1,.22 stay &
   : 他手里拿着一张纸，举得离鼻子很近。
   巴童: 这个“巨鼻”，说的是谁？
   我: ……一座山。
   巴童: 哦。
 @else
   我: 你扔。
+  @goto batong tong_r
+  @cam batong full hold
+  @act batong pickup 1.3
+  @prop ym_shi at batong/R model=pebble
+  @act batong throw &
+  @wait 560
+  @prop ym_shi to ym_lv+0,1.1,0 700 arc=.7 &
   : 他想了想，捡了块石子，往后一扔。没有回头。
+  @prop ym_shi off
+  @look ym_lv batong
   : 石子落在驴身上。驴回头看了他一眼。
 @end
 @set x_yanmen_done true
@@ -626,8 +791,13 @@
 @goto me shi
 @cam shi wide
 : 树上的柿子没有人摘。够得着的那几个，鸟先尝过了。
-@act me reach 1.6
+@hand me me+.1,1.75,.35 stay
+@prop ym_shizi at me/R model=x_shizi
+@hand me none
+@cam me near
+@act me drink .9
 : 我摘了一个。涩的。
+@prop ym_shizi off
 @wait 900
 李母: 那棵得等下了霜。
 : 她在屋里说的。没有出来看。
