@@ -2,6 +2,8 @@
 //   file      模型文件名（models/<file>.glb；省略 = 与模型名相同）。画质档会先找 <file>@hi / <file>@lo
 //   rig       不写 = 本游戏骨架（骨名 hips spine … ，A 字站姿）。外来骨架写 { height: 1.7 }，骨名自动认（Mixamo、虚幻、Rigify、Biped、VRM）；认不出再写 map: {hips:'…',…}
 //             rig.clips { walk: 'Walking' }：这几个动作用它自带的，其余用我们的动作集
+//   bare      没有鞍镫的马：骑的人两腿垂着
+//   kind      是哪种兽（horse donkey cat deer monkey crow crane）：几匹马共用一套脾气和动作名
 //   clips     { 语义动作: 动作集里的哪一段 }，如 { walk: 'walk_robe', idle: 'idle_robe' }（穿长袍的人）
 //   material  { line 墨线, wash 罩染, soft 明暗柔和 }，0～1，覆盖默认的上色
 //   stand     文件还没做好时先用谁顶着（文件一到自动让位）
@@ -14,6 +16,10 @@ export default {
   laolu: { stand: 'villager_m' },
   mason: { stand: 'villager_m' },
   huji: { clips: { play: 'pipa' } },   // 她弹的是琵琶，不是琴
+  // 马有四匹，脾气一样（kind），各有各的文件（tools/characters/hoofed.py）。horse 是寻常的鞍马：三花鬃、缚尾
+  horse_wuhua: { kind: 'horse' },                        // 《将进酒》里那匹五花马：青白花、鬃剪五花、鞍辔讲究
+  x_horse_bx: { kind: 'horse', file: 'horse_pingan' },   // 平安：北庭馆驿的枣骝，齐鬃，旧鞍
+  x_horse_xt: { kind: 'horse', file: 'horse_qiang', bare: true },    // 少年那匹吃纸的马：羌地来的，没上过鞍，长鬃散尾，一根草绳笼头
 };
 
 // 借身子的人各穿各的：模型名 → [衣料色, 腰带色]。自己的模型一到，这里就不管用了（actors.js dyed）

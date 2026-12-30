@@ -2,7 +2,7 @@
 import story from './story.story?raw';
 import { addArt } from '../../../../ui/cardart.js';
 import { onFlags, polyline } from '../_kit.js';
-const M = { cen: 'liuzongyuan', wu: 'cenxun', chen: 'woodcutter', gen: 'chaoheng', bing: 'soldier_tang', cook: 'villager_m', pipa: 'huji', horse: 'horse' };   // 都是借来的模型，换人只改这里
+const M = { cen: 'liuzongyuan', wu: 'cenxun', chen: 'woodcutter', gen: 'chaoheng', bing: 'soldier_tang', cook: 'villager_m', pipa: 'huji', horse: 'x_horse_bx' };   // 都是借来的模型，换人只改这里
 async function setup(w, g) {
   const S = w.bx, api = (w.api ||= {}); S.models = M; let snow = -1, look = 0, first = true;
   const { LAY } = await import('./scene.js'), { crowd } = await import('../../../../engine/crowd.js'), P = (d, r) => [-14 + Math.sin(d * Math.PI / 180) * r, 12 + Math.cos(d * Math.PI / 180) * r], sit = (d, r, act, type = 'guard') => { const [x, z] = P(d, r); return [x, z, d + 180, true, { type, act, y: S.hall.y0 + .09, fix: true }]; };
