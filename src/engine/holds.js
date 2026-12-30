@@ -35,7 +35,7 @@ const GRIPS = {
   inkstick: { at: [.088, .046, .02], grip: [0, 0, -.022], z: [-.18, -.2, .95], y: [.3, .95, .2], sd: SHAPE.box(.014, .007, .042, [0, 0, 0]), on: [0, 1, 2, 4], idle: H.string, op: [.5, 1.5] },
   bo: { at: [.078, .012, .035], grip: [0, .08, 0], y: [-.15, -.98, .05], x: [.35, -.1, -.93], sd: SHAPE.box(.003, .07, .014, [0, .07, 0]), on: [4], idle: H.pick, op: [-.4, .8] },
 };
-for (const [a, b] of [['phone_on', 'phone'], ['phone_off', 'phone'], ['ricebowl', 'bowl'], ['pardon', 'sheet'], ['poem_luzhai', 'sheet']]) GRIPS[a] ||= GRIPS[b];
+for (const [a, b] of [['phone_on', 'phone'], ['phone_off', 'phone'], ['ricebowl', 'bowl'], ['jiuzhan', 'cup'], ['pardon', 'sheet'], ['poem_luzhai', 'sheet']]) GRIPS[a] ||= GRIPS[b];
 /** 这件东西归手指来握？横笛吹的时候挂在嘴边，不归手 */
 export const gripped = (id, clip) => id in GRIPS && !(id === 'flute' && /^flute/.test(clip || ''));
 const m4 = new THREE.Matrix4();
@@ -92,6 +92,7 @@ export function holds(a, dt) {
     if (G.aim === 'level' && lv > .01) { /* 东西要正着：手腕尽量转过去，转不到的交给 cups */ h.hand.getWorldQuaternion(qb); W.copy(it.up).applyQuaternion(qb); q1.setFromUnitVectors(W, UP); const g = 2 * Math.acos(Math.min(1, Math.abs(q1.w))); if (g > 1.1) q1.slerp(qi, 1 - 1.1 / g); qb.premultiply(q1); turnTo(h, qb, lv); }
     if (near > 0) sip(a, F, h, true); const lift = it.id === 'cup' && !i && !F.L.item && /^(drink|toast)/.test(clip) && !a.grip; F.sup = (F.sup || 0) + ((lift ? 1 : 0) - (F.sup || 0)) * soft; if (F.sup > .02 && it.id === 'cup') under(F, h, a, F.sup);
     const o = i ? F.R : F.L; if (G.two && !o.item) { if (h.kk > .01) other(a, h, o, it, h.kk); else if (o.two?.on) { o.two.on = false; o.want = null; } }
+    else if (G.arm && !o.item && !lift && !(F.sup > .02)) aside(a, h, o, i, soft);
   }
 }
 // ---------- 弹、吹：指尖落在弦上、孔上 ----------
@@ -118,5 +119,7 @@ function under(F, h, a, k) { const L = F.L; F.palm ||= facing(L, [-.86, .12, .5]
 /** 另一只手也搭上来 */
 function other(a, R, L, it, k) { const o = R.obj, h = L; if (!o) return; const q = h.two ||= {}; if (q.it !== it) { q.it = it; q.g = twoGrip(h, it); } o.updateWorldMatrix(true, false); o.getWorldQuaternion(qb); /* 手骨朝向 = 东西的世界朝向 × 东西在手里朝向的逆 */ qw.copy(qb).multiply(q.g.inv); tv.copy(q.g.on); o.localToWorld(tv); W.copy(q.g.at).applyQuaternion(qw).multiplyScalar(o.getWorldScale(X).x); tv.sub(W); bend(a, L, tv, k); turnTo(L, qw, k); q.on = true; h.want = k > .4 ? q.g.curl : null; }
 function twoGrip(h, it) { const G = it.G, g = { ...G, ...G.two }; const A = axes(g), toHand = (v) => V().addScaledVector(h.F, v.x).addScaledVector(h.N, v.y).addScaledVector(h.T, v.z), k = h.k, sc = it.sc, at = V(G.at[0] * k, (G.at[1] - .013) * sc + .013 * k, G.at[2] * k); let [X1, Y1, Z1] = A.map(toHand); if (G.two.mirror) { X1.negate(); X1.crossVectors(Y1, Z1); } else Z1.crossVectors(X1, Y1); const quat = Q().setFromRotationMatrix(new THREE.Matrix4().makeBasis(X1, Y1, Z1)), pos = toHand(at).sub(V(...g.grip).multiplyScalar(sc).applyQuaternion(quat)); return { on: V(...g.grip), at: toHand(at), inv: quat.clone().invert(), curl: wrap(h, { pos, quat, sd: it.sd, on: G.on, op: G.op, idle: G.idle }) }; }
+/** 空着的那只手：离端着的东西太近（要戳进杯子里了）就放回身侧 */
+function aside(a, h, o, i, soft) { const q = o.away ||= { k: 0 }; o.hand.getWorldPosition(tv); h.hand.getWorldPosition(W); const d = tv.distanceTo(W); if (!h.kk) q.on = false; else if (d < .3) q.on = true; else if (d > .42) q.on = false; q.k += ((q.on ? h.kk : 0) - q.k) * soft; if (q.k < .01) return; const m = (x) => i ? -x : x; if (!q.q) q.q = facing(o, [m(.02), -1, .22], [m(.12), .2, .98]); o.up.getWorldPosition(X); tv.set(m(o.side === 'L' ? .07 : -.07) * (i ? -1 : 1), -.455, .07).multiplyScalar((o.l1 + o.l2) / .486).applyQuaternion(qy).add(X); bend(a, o, tv, q.k); qw.multiplyQuaternions(qy, q.q); turnTo(o, qw, q.k); }
 /** 端着的东西手腕没能转正的那一点，让东西自己找平（绕它自己立着的轴不转）。喝的时候不找平，杯子得斜得过来 */
 export function plumb(h, o, out) { const lv = o.userData.lv ?? 1; if (lv < .01) return out.copy(o.userData.q0); h.getWorldQuaternion(qb); out.copy(o.userData.q0); qw.multiplyQuaternions(qb, out); up.set(0, 1, 0).applyQuaternion(qw); q1.setFromUnitVectors(up, UP); out.copy(qb.invert()).multiply(q1).multiply(qw); return lv < 1 ? out.slerp(o.userData.q0, 1 - lv) : out; }
