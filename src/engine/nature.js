@@ -100,7 +100,7 @@ export function peak({ h = 60, r = 28, seed = 1, p = 1.7, fold = .38, seg = 72, 
 export function terrain({ size = 160, seg = 160, height, color, cx = 0, cz = 0, mat }) {
   const g = new THREE.PlaneGeometry(size, size, seg, seg); g.rotateX(-Math.PI / 2); const p = g.attributes.position, c = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { const x = p.getX(i) + cx, z = p.getZ(i) + cz; p.setXYZ(i, x, height(x, z), z); } g.computeVertexNormals();
   const n = g.attributes.normal; for (let i = 0; i < p.count; i++) { const k = C(color(p.getX(i), p.getZ(i), p.getY(i), 1 - n.getY(i))); c[i * 3] = k.r; c[i * 3 + 1] = k.g; c[i * 3 + 2] = k.b; } g.setAttribute('color', new THREE.BufferAttribute(c, 3));
-  const m = new THREE.Mesh(g, mat || solidMat({ strata: .3, wash: 1.2, line: .5 })); m.receiveShadow = true; m.castShadow = false; m.name = 'terrain'; return m;
+  const M = mat || solidMat({ strata: .3, wash: 1.2, line: .5 }); M.defines = { ...M.defines, GROUND: 1 }; const m = new THREE.Mesh(g, M); m.receiveShadow = true; m.castShadow = false; m.name = 'terrain'; return m;
 }
 /** 远山：环绕的多层水墨剪影，底部化入雾 */
 export function farHills({ layers = 4, r0 = 150, r1 = 420, h = 60, seed = 3, color = '#6d8b93', arc = [0, 6.2832], sharp = 1, cx = 0, cz = 0, y = -4, taper = 0 } = {}) { // taper：弧的两头往下收，不露出一刀切的边

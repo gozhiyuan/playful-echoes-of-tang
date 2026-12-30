@@ -1,3 +1,3 @@
 const enter = require('./_enter.cjs');
-module.exports = { title: '01 探索', max: 50, start: '起点：调试直接进第六章清早，之后全是真按键', shows: '白帝城码头一带自由走动：转镜头看四周，走一段坡，按住 F 揭到三十四年前，再揭回来，走近东西看提示。', setup: enter({ ch: 'ch6', flags: { c6_met: 1, _peel: true }, at: 'n_pier' }),
+module.exports = { title: '01 探索', max: 50, start: '起点：调试直接进第六章清早，之后全是真按键', shows: '白帝城码头一带自由走动：转镜头看四周，走一段坡，按住 F 揭到三十四年前，再揭回来，走近东西看提示。', setup: enter({ ch: 'ch6', flags: { c6_met: 1, _peel: true }, at: [2.5, -3.5] }),
   run: async (R) => { await R.sec(1); await R.roll(); await R.sec(1.5); await R.look(-420, 0, 3); await R.look(260, -40, 2); await R.walk('tree', { max: 14 }); await R.sec(1); await R.look(300, 20, 2); R.log('按住 F 揭'); await R.hold(['KeyF'], 1.3); await R.sec(3.5); await R.look(-300, 0, 2.5); await R.hold(['KeyF'], 1.3); await R.sec(3); await R.walk('libai', { near: 2, max: 14, run: true }); await R.sec(2); } };

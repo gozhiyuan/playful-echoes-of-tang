@@ -19,7 +19,9 @@ export class World {
   add(...o) { this.scene.add(...o); return o[0]; }
   point(name, x, z, deg = 0, y = null) { this.points[name] = { x, z, yaw: deg * Math.PI / 180, y }; }
   P(n) { const p = typeof n === 'string' ? this.points[n] : n; if (!p) { console.warn('no point', n, this.def?.id); return { x: 0, z: 0, yaw: 0 }; } return p; }
-  setTerrain(o) { this.hf = o.height; if (o.nav) this.navR = o.nav; const m = N.terrain(o); this.add(m); return m; }
+  setTerrain(o) { this.hf = o.height; if (o.nav) this.navR = o.nav; const m = N.terrain(o); this.land = { p: m.geometry.attributes.position, x0: (o.cx || 0) - (o.size || 160) / 2, z0: (o.cz || 0) - (o.size || 160) / 2, n: o.seg || 160, s: (o.size || 160) / (o.seg || 160) }; this.add(m); return m; }
+  /** 镜头要躲的地面高度：算出来的 hf 和画出来的网格（一格一米上下，坎子边会高出一截）取高的 */
+  landY(x, z) { const h = this.hf(x, z), L = this.land; if (!L) return h; const u = (x - L.x0) / L.s, v = (z - L.z0) / L.s, i = Math.floor(u), j = Math.floor(v); if (i < 0 || j < 0 || i >= L.n || j >= L.n) return h; const a = u - i, b = v - j, W = L.n + 1, y = (c, d) => L.p.getY((j + d) * W + i + c), q = y(1, 0), r = y(0, 1); return Math.max(h, a + b <= 1 ? y(0, 0) * (1 - a - b) + q * a + r * b : y(1, 1) * (a + b - 1) + r * (1 - a) + q * (1 - b)); }
   bounds(f) { this.inB = f; }
   circle(x, z, r, h = 3) { this.circles.push({ x, z, r, h }); this.navDirty = true; }
   box(x, z, w, d, deg = 0, h = 4) { const a = deg * Math.PI / 180; const b = { x, z, hw: w / 2, hd: d / 2, c: Math.cos(a), s: Math.sin(a), h }; this.boxes.push(b); this.navDirty = true; return b; }
