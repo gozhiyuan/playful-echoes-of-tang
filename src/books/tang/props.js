@@ -202,9 +202,12 @@ const P = {
   // 一根煮好的甜玉米，留着两片叶子当把手
   yumi: (T, N) => mesh(T, N, [[cy(T, .016, .026, .17, 10).translate(0, .06, 0), '#f2c33f'], [ball(T, .017, 1, 1.4, 1).translate(0, .145, 0), '#f5d062'], ...[0, 1, 2, 3, 4].map((i) => [new T.TorusGeometry(.0255 - i * .0014, .003, 4, 12).rotateX(Math.PI / 2).translate(0, .0 + i * .03, 0), '#e0a92c']), ...[-1, 1].map((q) => [new T.SphereGeometry(1, 8, 5).scale(.02, .06, .008).rotateZ(q * .35).translate(q * .022, -.03, 0), '#a9c06a']), [cy(T, .009, .011, .06, 6).translate(0, -.06, 0), '#c9cf9a']]),
   // 背在背上的包袱：斜挎，结打在肩头
-  bundle_b: (T, N) => mesh(T, N, [[new T.SphereGeometry(1, 14, 9).scale(.19, .15, .11).rotateZ(.25).translate(0, -.05, -.2), '#8a6f54'], [new T.ConeGeometry(.045, .09, 6).rotateZ(.9).translate(.06, .1, -.19), '#7a6149'], [new T.ConeGeometry(.045, .09, 6).rotateZ(-.9).translate(-.04, .11, -.19), '#7a6149']]),
+  bundle_b: (T, N) => mesh(T, N, [[new T.SphereGeometry(1, 14, 9).scale(.18, .15, .1).rotateZ(.25).translate(0, -.05, -.145), '#8a6f54'], [new T.ConeGeometry(.045, .09, 6).rotateZ(.9).translate(.06, .1, -.14), '#7a6149'], [new T.ConeGeometry(.045, .09, 6).rotateZ(-.9).translate(-.04, .11, -.14), '#7a6149']]),
   // 叠起来拿在手里的袍子
   quilt_fold: (T, N) => mesh(T, N, [[bx(T, .3, .06, .22), '#5f8a78'], [bx(T, .28, .05, .2).translate(.01, .05, 0), '#6d9a87'], [bx(T, .3, .012, .05).translate(0, .078, .07), '#3f5f55']]),
+  // 石缝里那三只青瓷杯；一只扣着放
+  qingbei: (T, N) => mesh(T, N, [[cy(T, .058, .036, .08, 16, true).translate(0, .04, 0), '#c9d4c2'], [cy(T, .052, .034, .012, 16).translate(0, .012, 0), '#b4c1ae'], [cy(T, .02, .03, .02, 10).translate(0, .003, 0), '#8fa08a'], [new T.TorusGeometry(.056, .004, 6, 20).rotateX(Math.PI / 2).translate(0, .08, 0), '#dfe6d6']]),
+  qingbei_dao: (T, N) => { const g = new T.Group(), m = P.qingbei(T, N); m.rotation.x = Math.PI; m.position.y = .08; g.add(m); return g; },
   // 揉到一半的面团
   dough: (T, N) => mesh(T, N, [[ball(T, .06, 1.15, .7, 1), '#efe2c2'], [ball(T, .03, 1.2, .7, 1).translate(.04, .02, .02), '#f4ead0']]),
   // 底朝天的空酒壶：提着壶底往下倒
@@ -212,6 +215,8 @@ const P = {
   // 一段绳：绕两圈，垂一截
   rope: (T, N) => mesh(T, N, [[new T.TorusGeometry(.07, .011, 6, 16).rotateX(1.3), '#4d4034'], [new T.TorusGeometry(.062, .011, 6, 16).rotateX(1.8).rotateY(.4), '#5a4b3c'], [cy(T, .011, .011, .5, 6).translate(.06, -.26, .02), '#4d4034']]),
   note_up: (T, N) => mesh(T, N, [[bx(T, .1, .085, .003), '#f2dc8a'], ...[-.018, .002, .022].map((y, i) => [bx(T, i ? .07 : .045, .005, .001).translate(i ? 0 : -.012, y, .002), '#3b3a40'])]),
+  // 蒲团：夹在胳膊底下拿着走
+  putuan: (T, N) => mesh(T, N, [.2, .155, .11, .065, .02].map((r, i) => [new T.TorusGeometry(r, .026, 6, 22).rotateY(Math.PI / 2).translate(0, -.14, 0), i % 2 ? '#b99a5e' : '#a88a50'])),
   // 长沙窑的碎酒壶：青黄釉，拼过的裂纹，肚子上两句诗写到缺口断了
   cshu: async (T, N) => { await brush('君生我未生我生'); const g = new T.Group(), Y = -.1; g.add(mesh(T, N, [[new T.LatheGeometry([[.001, 0], [.055, 0], [.06, .01], [.085, .06], [.088, .11], [.07, .155], [.036, .185], [.034, .225], [.045, .24], [.04, .24], [.029, .222], [.001, .2]].map((q) => new T.Vector2(...q)), 28).translate(0, Y, 0), '#b3ab72'], [new T.TorusGeometry(.045, .009, 6, 14, Math.PI * 1.1).rotateZ(-1.6).translate(.07, .16 + Y, 0), '#a89f66'], [cy(T, .011, .014, .055, 8).rotateZ(.9).translate(-.09, .15 + Y, 0), '#a89f66']]));
     const m = page(T, N, .15, .075, (x, w, h) => { x.clearRect(0, 0, w, h); x.fillStyle = '#b3ab72'; x.fillRect(0, 0, w, h); vtext(x, '君生我', w * .9, h * .2, h * .25, h * .29); vtext(x, '未生', w * .69, h * .2, h * .25, h * .29); vtext(x, '我生', w * .48, h * .2, h * .25, h * .29); x.fillStyle = '#5d3f2c'; x.beginPath(); x.moveTo(w * .34, h * .02); x.lineTo(w * .02, h * .2); x.lineTo(w * .1, h * .8); x.lineTo(w * .27, h * .97); x.lineTo(w * .37, h * .55); x.fill(); x.strokeStyle = 'rgba(70,58,34,.75)'; x.lineWidth = w * .006; x.beginPath(); x.moveTo(w * .37, h * .55); x.lineTo(w * .62, h * .92); x.lineTo(w, h * .8); x.moveTo(w * .34, h * .02); x.lineTo(w * .58, h * .1); x.lineTo(w * .8, 0); x.stroke(); }, { bg: '#b3ab72', k: 2600, flat: false });

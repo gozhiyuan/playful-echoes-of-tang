@@ -97,7 +97,7 @@ export function wangchuanEras(w, { height, st, path, path2, path3, wy }) {
     G.add(patch(-8.9, -25.4, 1.9, 1.35, '#7d6a52', 3)); G.add(hoofs(Array.from({ length: 13 }, (_, i) => [-9.6 + (i < 7 ? i * .13 : .82 + Math.sin(i * 3) * .16), -24.7 - (i < 7 ? i * .13 : .74 + Math.cos(i * 2.2) * .18) - (i > 10 ? (i - 10) * .3 : 0), 2.4 + Math.sin(i) * .3, 1.35])));
     { const q = []; for (let i = 0; i < 16; i++) { const x = -10 + (i % 8) * .32, z = -26.05 + (i / 8 | 0) * .26 + (i % 2) * .16, y = height(x, z) + .04; q.push(N.ball(.05, { color: '#5d4c3b', pos: [x, y, z], rot: [0, i < 8 ? 1.6 : -1.5, 0], scale: [.8, .1, 2.2] }, 1)); } G.add(mk(q, { cast: false })); }
     // 蒲团
-    G.add(w.when('!flag.c3_jiu', at(mk([N.cyl(.36, .4, .12, { color: '#c8ad6e', pos: [0, .06, 0], jitter: .3 }, 18), N.cyl(.2, .2, .02, { color: '#b4965a', pos: [0, .125, 0] }, 14)]), 36.1, -41.1), 744));
+    for (const [f, x, z] of [['!flag.c3_jiu', 36.1, -41.1], ['flag.c3_ptn', 39.45, -40.05]]) G.add(w.when(f, at(mk([N.cyl(.36, .4, .12, { color: '#c8ad6e', pos: [0, .06, 0], jitter: .3 }, 18), N.cyl(.2, .2, .02, { color: '#b4965a', pos: [0, .125, 0] }, 14)]), x, z), 744));
     // 石头：一整块的苔
     G.add(mossStone(N, '744'));
   });

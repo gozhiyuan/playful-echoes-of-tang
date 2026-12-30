@@ -674,26 +674,39 @@
   @cam free
 
 ## ch3_jiu
+@goto me pine_m+0,0,.85 face=pine_m
+@cam me near
+@act me pickup 1.6
 @set c3_jiu
-@goto me pine_seat
-@act me push 1.4 &
+@prop pt at me/R model=putuan
+@sfx paper
+@act me shake 1.4 &
 : 我抖了两下。底下压着几枝红果子，摆得整整齐齐。
 > 茱萸。再过几天就是重阳。
 @cg c3_zhuyu push 8000
 : 四枝并排。还有一枝，搁在一拃开外。
 @wait 1200
+@prop pt off
+@set c3_ptn
+@warp me pine_seat
 @show cui pine_m
 @pose cui idle
+@warp cui pine_seat+.35,0,1.7 face=me
+@look me cui
 @cg none
 @cam cui~me near
 : 她不知道什么时候回来的，站在我后头，没有拿蒲团。
 @act cui point 1.6 at=pine_seat &
 老夫人: 那一枝是老大。
 老夫人: 他十七岁那年，一个人在京里。家里过节，四个弟弟都插上了，我手里多出一枝。
+@cam cui near
 老夫人: 过些日子，他捎回来一首诗。老二念给我听的。
 : 她念得很平，像念经。
+@act cui recite 6 hold=.3 &
 老夫人: “独在异乡为异客，每逢佳节倍思亲。”
 老夫人: “遥知兄弟登高处，遍插茱萸少一人。”
+@rest cui
+@cam cui~me near
 老夫人: 几个弟弟听完都哭了。[[题目上写着|c3_jiuri]]，是忆他们。
 @wait 1200
 老夫人: 你是识字的。这里头有一个字，是说我的。你看是哪个？
@@ -703,19 +716,26 @@
   老夫人: 思是他在思。我问的是，思谁。
 ? “亲”。
   @heart qing 1
+  @look cui me
+  @act cui nod
   : 她看了看我，点了点头。
 @wait 900
 老夫人: “亲”。
+@cam cui near
 老夫人: 他爹走得早。他嘴里说的亲，就剩我一个。
 > 我一直念成“亲人”。老师教的，也是亲人。
+@cam cui~me near
 老夫人: 我想了二十多年，才敢这么想。没有问过他。
 ? 去问问他。
+  @act cui wave 1 &
   老夫人: 问了，他要脸红的。四十好几的人了。
 ? 他就是写给您的。
   老夫人: 你又不是他。
+  @act cui pickup 1.4 at=pine_seat
   : 她把蒲团拿起来，又放下了。
   老夫人: 你再说一遍。
   我: 是写给您的。
+  @act cui nod &
   老夫人: 嗯。
 @act cui pickup &
 @prop zy at cui/R model=zhuyu
@@ -726,9 +746,15 @@
 @prop zy to me/R 260
 : 她弯下腰，把搁在一边的那枝拿起来，没有并过去，放进了我手里。
 老夫人: 你从外头来的。过节，也没有人数你吧。
-@prop zy off
-@hide cui
+@act cui pickup 1.4 at=pine_seat
+@set c3_ptn false
+@prop pt at cui/L model=putuan
+@goto cui pine_m+2,0,6 &
+@wait 900
 : 她夹着蒲团上山去了。这回一样东西也没有忘。
+@prop zy off
+@prop pt off
+@hide cui
 @poem c3_jiuri
 @codex c3_jiuri
 @road c3_jiu
@@ -1533,24 +1559,35 @@
 ## ch3_last
 @set c3_last_on
 @goto me stone+1.6,0,0
+@pose monk_boy idle
+@warp monk_boy stone+2.7,0,1.1 face=me
 @cam stone near
 @if flag.ww_friend=='friend'
   @cg c3_seat push 9000
   : 石头左边磨得发亮，是十四年坐出来的。
   : 右边的苔很厚，绿得发黑。没有人坐过，一回也没有。
+  @wait 900
+  @cg none
+  @cam monk_boy~me near
+  @act monk_boy shake &
   小和尚: 右边不让坐。王施主说，有人。
   我: 谁？
+  @cam monk_boy near
   小和尚: 我也问过。他说，还没来。
-  @wait 1800
-  @cg none
+  @look me stone
+  @wait 1500
 @else
   : 石头上磨出来好几块亮的，左边一块，右边一块，中间也有。
+  @cam monk_boy~me near
+  @act monk_boy point 1.4 at=stone &
   小和尚: 随便坐。王施主说了，来的都是客。
   : 右边那块苔底下，有一个很浅的印子，比别的都旧。像是谁坐过一次，没有坐稳。
 @end
 ? 坐下来
+  @hide monk_boy
   @goto me seat_r
   @pose me sit
+  @cam me near
   @heart jing 1
   @if flag.ww_friend=='friend'
     : 苔是凉的，有点湿。坐上去，刚刚好。
@@ -1559,6 +1596,7 @@
   @end
 ? 不坐了，替他把落叶拂掉
   @heart qing 1
+  @hide monk_boy
   @goto me seat_r d=.8
   @hand me stone h=.45 2200 &
   : 左边扫干净了。右边的叶子，我留了一片。
