@@ -111,6 +111,18 @@ def skull(o,head,color,hw,front=None,seed=2,rough=1.,lift=.0025,stub=None,under=
     uv,ok=front(P,p.N);f=ok[p.F].all(1)
     if not f.any():return [p]
     a=Part(P,p.F[~f],p.C,N=p.N.copy(),bone=head,tag='scalp');a.S=p.S;b=Part(P,p.F[f],(1,1,1),N=p.N.copy(),bone=head,U=uv,tag='scalp');return [a,b]
+def scarf(o,head,col,bun=None):
+    """包头巾：发际线后头露一指头发，往后全包住，颈后打个结"""
+    q=dict(o,top=o['top']+.006,ax=o['ax']+.0045,nape=o['nape']+.004);c=np.array([0,o['eye']+.012,o['zc']-.004]);R=np.asarray(o['rim'],float).copy();n=len(R);e=np.arange(n)/(n-1);f=e<.45;R[f,1]=np.polyval(np.polyfit(e[f]**2,R[f,1],1),e[f]**2);R[0,0]=0   # 美人尖不跟，走一道顺的弧
+    for _ in range(6):R[1:-1]=.25*R[:-2]+.5*R[1:-1]+.25*R[2:]
+    d=nrm(R-c);u=sm(-.10,.55,d[:,1])   # 上头往后退，耳后不动
+    a=.36*u+.10;y,z=d[:,1].copy(),d[:,2].copy();d[:,1]=y*np.cos(a)+z*np.sin(a);d[:,2]=z*np.cos(a)-y*np.sin(a);d=nrm(d);up=q['top']-c[1];dn=c[1]-q['nape']+.012;zf,zb=.106*q['ax']/.0885+.004,.100*(q['ax']/.0885)**.5+.005
+    ry=np.where(d[:,1]>0,up,dn*1.12);rz=np.where(d[:,2]>0,zf,zb);e=2.35;P=d*((np.abs(d[:,0]/q['ax'])**e+np.abs(d[:,1]/ry)**e+np.abs(d[:,2]/rz)**e)**(-1/e))[:,None];P[:,0]*=1-.16*sm(.02,.10,-P[:,1]);P[:,2]=np.where(P[:,2]<0,P[:,2]*(1-.46*sm(.0,.085,-P[:,1])),P[:,2])
+    L=skull(dict(q,rim=P*1.012+c),head,col,0,lift=.0045,rough=.6)
+    for k in L:k.tag='hat';k.S=None
+    n=np.array([0,o['yb']-.082,o['zc']-.092]);L.append(ball(n,(.015,.012,.010),head,col*.94,12,8,0,.3,'hat'))
+    for s in(-1,1):t=np.linspace(0,1,5);L.append(tube(np.c_[s*(.004+.026*t),n[1]-.078*t,n[2]-.006-.010*np.sin(t*2.2)],[.0055,.0085,.0095,.0085,.003],col*.92,np.tile([head,0,0,0],(5,1)),np.tile([1.,0,0,0],(5,1)),7,'hat'))
+    return L
 # ---------- 头发 ----------
 def bun_top(o,head,col,tie=(.35,.12,.10),r=1.,pin=None,back=0.):
     c=np.array([0,o['top']+.013*r-back*.5,o['zc']-.045-back]);L=[ball(c,(.031*r,.030*r,.031*r),head,col,18,11,.004,.35,'hair')]

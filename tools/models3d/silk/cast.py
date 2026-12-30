@@ -1,5 +1,5 @@
 """菜谱：每个人用哪副身子、哪张脸、什么帽子发式胡子、什么衣色。全部照 public/assets/art/face/<画像>_normal.webp 定。
-base 身子（Silk 里的名字，省略=同名）  face 画像名（省略=同名）  hat futou|futou_out|futou_plain|cap|wrap|band
+base 身子（Silk 里的名字，省略=同名）  face 画像名（省略=同名）  hat futou|futou_out|futou_plain|cap|wrap|band|scarf
 hairdo top|tail|low|twin|braids|bald（stubble 发茬）  beard (长,下巴处半宽,尖端半宽)，以两腮距离为 1  fat 胖瘦
 col robe/skirt/trim/inner/belt 衣色；robe 不写就从画像的衣襟上取"""
 D=dict
@@ -94,7 +94,7 @@ CAST={
  'qt_ji3':D(face='w8_ajiu',hairdo='low',col=D(robe='#8f7aa6',skirt='#73608a',trim='#d3b0a0')),
  'ym_he':D(face='lihe',hairdo='top',tie='#8f7a5a',bun=.8,col=D(robe='#7d8694',trim='#666f7d')),
  'ym_tong':D(face='batong',hairdo='top',bun=.7,headk=1.36,col=D(robe='#80664a',trim='#69533b')),
- 'ym_mu':D(face='limu',hat='band',hatc='#4f6d99',hairdo='low',col=D(robe='#3f4c6e',skirt='#46526e',trim='#334060')),
+ 'ym_mu':D(face='limu',hat='scarf',hatc='#4f6d99',hairdo='low',col=D(robe='#3f4c6e',skirt='#46526e',trim='#334060')),
  'ym_men':D(face='villager_m',hat='wrap',hatc='#4a4038',beard=(.03,.36,.2),col=D(robe='#5f5346')),
  'hh_cui':D(hat='cap',col=D(robe='#8b95a5',trim='#717b8c')),
  'hh_jiang':D(hat='wrap',hatc='#85838a',hair='#77736f',beard=(.07,.35,.12),col=D(robe='#8f8a80',trim='#77736a')),
