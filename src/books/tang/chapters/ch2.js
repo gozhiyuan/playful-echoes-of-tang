@@ -35,8 +35,8 @@ export default {
     { id: 'huji', name: '胡姬', model: 'huji', at: 'tavern_c', pose: 'idle', if: '!flag.c2_drum', talk: 'ch2_huji' },
     { id: 'wangwei', name: '王维', model: 'wangwei', at: 'wangwei', pose: 'sit', if: '!flag.c2_drum', talk: 'ch2_wangwei' },
     { id: 'chaoheng', name: '晁衡', model: 'chaoheng', at: 'chaoheng', pose: 'idle', if: '!flag.c2_drum', talk: 'ch2_chaoheng' },
-    { id: 'shisheng', name: '石生', model: 'villager_m', at: 'market', pose: 'idle', if: '!flag.c2_drum', talk: 'ch2_shisheng' },
-    { id: 'laoru', name: '老儒', model: 'villager_m', at: 'bridge', pose: 'idle', if: 'flag.c2_sign && !flag.c2_drum', talk: 'ch2_laoru' },
+    { id: 'shisheng', name: '石生', model: 'shisheng', at: 'market', pose: 'idle', if: '!flag.c2_drum', talk: 'ch2_shisheng' },
+    { id: 'laoru', name: '老儒', model: 'laoru', at: 'bridge', pose: 'idle', if: 'flag.c2_sign && !flag.c2_drum', talk: 'ch2_laoru' },
     { id: 'wuhou', name: '武侯', model: 'soldier_tang', at: 'drum', pose: 'idle', if: '!flag.c2_drum || flag.c2_caught && !flag.c2_home', talk: 'ch2_wuhou_talk' },
   ],
   hotspots: [

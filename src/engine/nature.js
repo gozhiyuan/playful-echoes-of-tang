@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { paintMat, rawMat, STDVERT, mulberry, G, noiseTex, ptex } from './paint.js';
+export { cloneMat } from './paint.js';
 export { mulberry };
 const C = (h) => new THREE.Color(h);
 export const PIG = { azurite: '#3f6f8f', azuriteL: '#7fa3b0', malachite: '#5f8f78', malachiteL: '#a3bf9c', ochre: '#b08c62', ochreL: '#d3bb92', cinnabar: '#b8432f', gamboge: '#d9a441', ink: '#3a3733', inkL: '#77716a', moon: '#e4e6dc', paper: '#efe6d2', wood: '#7a5a44', woodRed: '#9c3e30', plaster: '#ece3d0', tile: '#4d5658', tileG: '#4f7468', stone: '#a9a496', gold: '#c89b48', indigo: '#33475e' };

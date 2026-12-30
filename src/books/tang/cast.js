@@ -85,12 +85,12 @@ export default {
     bio2: '《鹿柴》里的“人语响”，有两个字是他说的。那两个字是：“是羊。”',
   },
   shisheng: {
-    name: '石生', model: 'villager_m', portrait: 'villager_m', alive: '虚构', fict: true,
+    name: '石生', model: 'shisheng', portrait: 'villager_m', alive: '虚构', fict: true,
     bio: '虚构。阿婆的儿子，断了半截左眉，在长安市集上卖胡饼。离家十年，自己不识字，也没想起来找人写封信。',
     bio2: '史书上没有他，也没有他娘，也没有那只叫芦花的鸡。',
   },
   laoru: {
-    name: '老儒', model: 'villager_m', portrait: 'villager_m', alive: '虚构', fict: true, codex: false,
+    name: '老儒', model: 'laoru', portrait: 'villager_m', alive: '虚构', fict: true, codex: false,
     bio: '虚构。长安街头的老先生，见不得人写错字。',
   },
   wineboy: {

@@ -68,6 +68,8 @@ const TEXFRAG = `
         {vec3 ln=abs(normalize(vLN));vec2 q=ln.y>.6?vLP.xz:ln.x>ln.z?vLP.zy:vLP.xy;float cd=distance(cameraPosition,vWP);
         c*=1.+.055*(1.-smoothstep(1.1,3.2,cd))*sin((q.x+q.y)*1500.)+.30*(1.-smoothstep(5.,14.,cd))*(texture2D(uNoise,q*vec2(5.5,.8)).r*.6+texture2D(uNoise,q*vec2(.8,5.5)+.4).g*.4-.5);}
         #endif`;
+/** 复制一份材质（换颜色用）。three 自己的 clone 不带 onBeforeCompile，水墨着色会丢：晴天看不出来，黑的地方就全黑 */
+export function cloneMat(m) { const u = m.userData; m.userData = {}; const c = m.clone(); m.userData = u; c.userData = { ...u }; c.onBeforeCompile = m.onBeforeCompile; c.customProgramCacheKey = m.customProgramCacheKey; return c; }
 /** 笔触材质：Lambert 光照 → 三段晕染 + 纸雾 + 留白。opts: color,map,vertexColors,side,alphaTest,transparent,wind(摆动幅度),line(0..1 折痕墨线),wash(颜料斑驳),strata(竖皴),emissive(自发光 0..1),skin(少阴影) */
 export function paintMat(o = {}) {
   const { foliage = false, wind = 0, line = 1, wash = 1, strata = 0, emissive = 0, soft = 0, fur = 0, cloth = 0, tex = strata >= .45 ? 'cliff' : strata > .2 ? 'ground' : o.vertexColors && !o.map && !o.foliage && !o.transparent && !o.emissive && line > 0 ? 'made' : null, ...rest } = o;

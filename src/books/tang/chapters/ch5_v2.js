@@ -15,6 +15,8 @@ export default {
     { id: 'dufu', name: '杜甫', model: 'dufu_old', at: 'dufu', pose: 'sit', era: 757, if: 'flag.c5_met_xiaoman && ' + OUT, talk: 'ch5_dufu', wander: 0 },
     { id: 'shitou', name: '石头', model: 'child', at: 'cl_k2', pose: 'sit', era: 757, if: 'flag.c5_met_xiaoman && !flag.c5_dufu_gone', talk: 'ch5_kids', wander: 0 },
     { id: 'ajiu', name: '阿九', model: 'child', at: 'cl_k3', pose: 'sit', era: 757, if: 'flag.c5_met_xiaoman && !flag.c5_dufu_gone', talk: 'ch5_ajiu', wander: 0 },
+    { id: 'douya', name: '豆芽', model: 'w8_douzi', at: 'cl_k4', pose: 'sit', era: 757, if: 'flag.c5_met_xiaoman && !flag.c5_dufu_gone', talk: 'ch5_kids', wander: 0 },   // 最小的，裹在酒旗里
+    { id: 'xiaodou', name: '小豆', model: 'ym_tong', at: 'cl_deep', pose: 'crouch', era: 757, if: "flag.cellar=='deep' && flag.c5_met_xiaoman && !flag.c5_dufu_gone", talk: 'ch5_kids', wander: 0 },   // 第十四个，墙上划掉的那个名字；挖得深他才在
     { id: 'peidi', name: '裴迪', model: 'peidi', at: 'peidi', pose: 'crouch', era: 757, if: DAY, talk: 'ch5_peidi', wander: 0 },
     { id: 'soldier', name: '守街的兵', model: 'soldier_rebel', at: 'gate_x', pose: 'idle', era: 757, if: 'flag.c5_song && flag.c5_soldier && !flag.c5_dufu_gone', talk: 'ch5_soldier', wander: 0 },
     { id: 'soldier', name: '守街的兵', model: 'soldier_rebel', at: 'soldier', pose: 'idle', era: 757, if: DAY, talk: 'ch5_soldier', wander: 0 },
@@ -65,7 +67,7 @@ export default {
     points: ['huabi', 'start', 'pole', 'slab', 'slab_x', 'lantern', 'stall', 'stall_me', 'toys', 'huji', 'stove', 'wallb', 'dufu', 'wall_me', 'soldier', 'letter', 'peidi', 'garden', 'gate', 'gate_s', 'gate_me', 'gate_k', 'gate_x', 'cl_in', 'cl_up', 'cl_x', 'cl_go', 'go_dufu', 'cl_box', 'cl_d', 'cl_k1', 'cl_k2', 'cl_k3'],
     panels: ['cellar'],
     cg: ['c5_street', 'c5_knife', 'c5_read', 'c5_wait', 'c5_burn', 'c5_pin', 'c5_spring', 'c5_gate', 'c5_liu'],
-    items: ['phone', 'lamp', 'whistle', 'hook', 'knife', 'liuzhi', 'book', 'benzi', 'letterbag', 'letter', 'coin', 'basket', 'sheet', 'inkstick', 'draft', 'babe', 'charcoal', 'timber', 'bundle', 'lantern', 'hairpin'],
+    items: ['phone', 'lamp', 'jiuqi', 'whistle', 'hook', 'knife', 'liuzhi', 'book', 'benzi', 'letterbag', 'letter', 'coin', 'basket', 'sheet', 'inkstick', 'draft', 'babe', 'charcoal', 'timber', 'bundle', 'lantern', 'hairpin'],
   },
   // 惊鸟：when = start 开头｜near 头一只抬头｜flush 惊起一回｜torch 火把转过来｜last 快到了
   lines: {

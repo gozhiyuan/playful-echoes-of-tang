@@ -164,14 +164,26 @@
 小满: 都出来吧。这是我师父。
 @if flag.cellar=='deep'
   @set c5_fourteen
+  @prop jq at douya/B model=jiuqi
+  @cam cl_x wide
   : 十四个孩子。最大的不过十一二，最小的裹在一面旧酒旗里。
   小满: 里头那间，本来只躺得下十三个。你多挖了三尺。
+  @goto xiaodou cl_deep+-1.2,0,.3 now face=me
+  @look xiaodou me
+  @cam xiaodou near
+  @wait 500
   : 有个缺门牙的从最里头探出脸来，看了我一眼，又缩回去。
+  @goto xiaodou cl_deep &
+  @cam cl_x wide
   @memo xiaoman c5_one
   @road c5_fourteen
 @else
+  @prop jq at douya/B model=jiuqi
+  @cam cl_x wide
   : 十三个孩子。最大的不过十一二，最小的裹在一面旧酒旗里。
+  @cam cl_x near
   : 墙上拿炭写着名字，十四个。末一个上头，画了一道。
+  @cam cl_k1 mid
   : 我没有问。小满也没有说。
 @end
 @if flag.c2_warn_xm
