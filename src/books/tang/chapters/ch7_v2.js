@@ -28,6 +28,13 @@ export default {
     { id: 'pupil', name: '小学生', model: 'pupil', at: 'kids', pose: 'idle', era: 2026, if: `!${N}`, talk: 'ch7_26_kids', wander: 0 },
     ...[1, 2, 3, 4].map((i) => ({ id: 'pupil' + i, name: '小学生', model: 'pupil', at: 'kid' + i, pose: 'idle', era: 2026, if: `!${N}`, talk: 'ch7_26_kids', wander: 0 })),
   ],
+  // 常驻道具：他腿上的被子；小满背来的书箱
+  props: [
+    { id: 'beizi', model: 'quilt_lap', at: 'bed+-.02,.02,0,y', if: `!flag.c7_gone && !${W} && !${B} && era==762` },
+    { id: 'zhen', model: 'pillows', at: 'bed+0,0,-.36,y', if: `${N} && !flag.c7_gone && !${W} && !${B} && era==762` },
+    { id: 'pao', model: 'cape', at: 'libai/B', if: `${N} && !flag.c7_gone && !${W} && !${B} && era==762` },
+    { id: 'xiang', model: 'bookbox', at: 'xiaoman/B', if: 'flag.c7_libai && !flag.c7_xm && era==762' },
+  ],
   hotspots: [
     { id: 'pine', at: 'pine', r: 2.4, era: 762, label: '老松', node: 'ch7_pine', if: `flag.c7_libai && !${B}` },
     { id: 'gu', at: 'gu', r: 2.2, era: 762, label: '枯了的水草', node: 'ch7_gu', if: `!${N} && flag.c7_want && !flag.c7_gu` },
@@ -74,7 +81,7 @@ export default {
     points: ['angler', 'start', 'path', 'pine', 'pine_dig', 'yangbing', 'bing', 'porch', 'guard', 'bottles', 'bei', 'stove', 'desk', 'desk_me', 'desk_b', 'bedside', 'lampb', 'lampb_x', 'beam', 'bed', 'window', 'sill', 'tomb', 'offer', 'driver', 'kids', 'gu', 'wash', 'wash_b', 'rock', 'rock_b', 'moon', 'banq_me', 'table'],
     panels: ['dream'],
     cg: ['c7_xun', 'c7_offer', 'c7_light', 'c7_river', 'c7_cup', 'c7_table'],
-    items: ['phone', 'wjug', 'cup', 'broom', 'ricebowl', 'letter', 'draft', 'bottle26', 'inkstone', 'lamp', 'bundle', 'lantern', 'bowl', 'book', 'benzi'],
+    items: ['phone', 'wjug', 'cup', 'broom', 'ricebowl', 'letter', 'draft', 'bottle26', 'inkstone', 'lamp', 'bundle', 'lantern', 'bowl', 'book', 'benzi', 'stick', 'bookbox', 'bookbox_f', 'cape', 'pillows', 'phone_on', 'phone_off', 'brush', 'ink', 'sheet'],
   },
   // 玩法 moon（把月亮盛进盏里端回来）里的随口话
   lines: { stroke: { ch7_dusk: { ch: '集', miss: ['小满：跑了！师父，它跑了！', '小满：按住呀。'] } }, moon: [
