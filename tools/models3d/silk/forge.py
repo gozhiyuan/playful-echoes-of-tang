@@ -75,7 +75,7 @@ def face(kit,front,o):
     c=Lb[OVAL].mean(0);hull=c+(Lb[OVAL]-c)*np.array([1.03,1.03]);mk=Image.new('L',(512,512),0);dr=ImageDraw.Draw(mk);dr.polygon([tuple(p*512) for p in hull],fill=255)
     bm=None
     if o.get('beard'):q=beard_outline(Lb,o['beard'],pad=1.12);dr.polygon([tuple(p*512) for p in q],fill=255);bm=Image.new('L',(512,512),0);ImageDraw.Draw(bm).polygon([tuple(p*512) for p in beard_outline(Lb,o['beard'],pad=1.25)],fill=255)
-    mk=np.asarray(mk.filter(ImageFilter.GaussianBlur(5)))/255.;tex=px*mk[...,None]+skin*(1-mk[...,None]);
+    mk=np.asarray(mk.filter(ImageFilter.GaussianBlur(5)))/255.;tex,fill=cheeks(px,skin,Lb,c,mk,bm);
     if bm is not None:   # 胡子那片里，下巴以下不是毛的地方补成胡子色，胡梢就不露白
         m=np.asarray(bm)>0;gy=np.mgrid[:512,:512][0]/512.;m2=m&(gy>Lb[152,1]+.005);gx=np.mgrid[:512,:512][1]/512.;cs=px[(np.abs(gx-Lb[152,0])<.028)&(gy>Lb[152,1]-.035)&(gy<min(.985,Lb[152,1]+.03))];bc=np.median(cs,0);bg=np.median(px[4:40,4:40].reshape(-1,3),0);dbc=np.abs(px-bc).max(2);nh=(np.abs(px-skin).max(2)<dbc)|(np.abs(px-bg).max(2)<.05)|(dbc>.42);f=np.asarray(Image.fromarray(((m2&nh)*255).astype('u1')).filter(ImageFilter.GaussianBlur(1.2)))/255.;st=.93+.16*(np.sin(np.mgrid[:512,:512][1]*1.9+gy*30)*.5+.5);tex=tex*(1-f[...,None])+np.clip(bc*st[...,None],0,1)*f[...,None]
     q=px[4:max(12,int(Lb[10,1]*512)),int(Lb[127,0]*512):int(Lb[356,0]*512)].reshape(-1,3);q=q[q.mean(1)<.32];q=q[q.mean(1)<np.percentile(q.mean(1),70)] if len(q) else q;cand=np.median(q,0)*1.05+.010 if len(q)>300 else hexc('#221f24')
@@ -85,9 +85,9 @@ def face(kit,front,o):
         if o.get('clean'):   # 鬓角几笔碎发：头发壳子没盖到的地方，补成皮肤
             kc=(sm(o['clean'],o['clean']+.07,rr)*sm(.50,.66,np.abs(gx-cx)/hw)*(1-sm(ey-.015,ey+.02,gy))*(1-sm(1.32,1.4,rr)))[...,None];tex=tex*(1-kc)+skin*np.array([1.,.985,.97])*kc;jag=.012*np.sin(gy*260)+.008*np.sin(gy*610+1);xs=np.abs(gx-cx)/hw;hh=np.clip((ey-gy)/(ey-Lb[10,1]),0,1.3);kt=(sm(-.012,.018,xs+jag-(.93-.20*hh**1.5))*(1-sm(ey-.035,ey-.012,gy))*(1-sm(1.32,1.4,rr)))[...,None];tex=tex*(1-kt)+hc*kt
     else:hc=hexc(o.get('hair','#221f24'))
-    tex=np.clip(tex*np.array([1.0,.95,.89]),0,1);skin=np.clip(skin*np.array([1.0,.95,.89]),0,1);hc=np.clip(hc*np.array([1.0,.95,.89]),0,1);tex[:20,:20]=1
+    tex=np.clip(tex*np.array([1.0,.95,.89]),0,1);skin=np.clip(skin*np.array([1.0,.95,.89]),0,1);hc=np.clip(hc*np.array([1.0,.95,.89]),0,1);tex[:20,:20]=1;jaw=np.median([tex[int(np.clip(v[1]*512,24,505)),int(np.clip(v[0]*512,6,505))] for v in c+(Lb[[172,397,136,365,58,288]]-c)*1.12],0);jaw=jaw*.75+skin*.25   # 脖子、耳朵、手都从下颌的颜色来，不然脸白脖子黄
     fp.U=np.clip(U,.002,.998);fp.C[:]=1;fp.tag='face'
-    for e in ears:e.P[:,0]*=rt*(1+fat*.72);e.P[:,1]+=np.median(D[:,1]);e.U=None;q=e.C*0+1;sh=.86+.14*np.clip(e.N[:,2]*.5+np.abs(e.N[:,0])*.6,0,1);e.C=np.clip(skin*np.array([1.0,.93,.90])*sh[:,None],0,1);e.tag='skin'
+    for e in ears:e.P[:,0]*=rt*(1+fat*.72);e.P[:,1]+=np.median(D[:,1]);e.U=None;q=e.C*0+1;sh=.86+.14*np.clip(e.N[:,2]*.5+np.abs(e.N[:,0])*.6,0,1);e.C=np.clip(jaw*np.array([1.0,.955,.935])*sh[:,None],0,1);e.tag='skin'
     hatv=None
     if o.get('hat') and o['hat'] not in('douli',):
         u=int(Lb[10,0]*512);v=int(Lb[9,1]*512)-4;run=0
@@ -96,7 +96,7 @@ def face(kit,front,o):
             if run>=12:hatv=(v+12)/512;break
             v-=1
         if hatv is not None:yy=np.mgrid[:512,:512][0]/512.;kh=1-sm(hatv+.0,hatv+.014,yy);tex=tex*(1-kh[...,None])+(skin*.80)*kh[...,None];tex[:20,:20]=1
-    return [fp]+ears,tex,dict(hatv=hatv,tex=tex,hc=hc,skin=skin,img2mod=img2mod,Lb=Lb,dz=dz,rt=rt,fp=fp,px=px,ears=ears,mod2img=lambda P:(((np.c_[P,np.ones(len(P))]@Ai)-ea.mean(0))/k+eb.mean(0)))
+    return [fp]+ears,tex,dict(hatv=hatv,tex=tex,hc=hc,skin=skin,jaw=jaw,img2mod=img2mod,Lb=Lb,dz=dz,rt=rt,fp=fp,px=px,ears=ears,mod2img=lambda P:(((np.c_[P,np.ones(len(P))]@Ai)-ea.mean(0))/k+eb.mean(0)))
 def skullfit(info,r,hat):
     """颅顶多高多宽、头发从哪儿长起：都从画像的五官位置量"""
     L,fp,X=info['Lb'],info['fp'],info['img2mod'];eye=X(L[[33,133,263,362]]).mean(0)[1];chin=X(L[[152]])[0,1];top=eye+(eye-chin)*r.get('skull',1.10 if r.get('headk',1.1)>1.2 else 1.02)+(.004 if r.get('hairdo')=='bald' else .012);dz=info['dz']
@@ -116,6 +116,22 @@ def skullfit(info,r,hat):
     yb=max(1.52,H[0,1]-.012);d=info.get('hatv')
     if hat and d is not None:yb=X(np.array([[L[10,0],d]]))[0,1]+(.002 if hat not in('band','scarf') else .020);yb=min(yb,eye+(eye-chin)*.60)   # 帽檐压在画上帽檐的位置
     return dict(rim=np.r_[H,side,[[.046,nape+.004,-.054+dz],[.026,nape+.001,-.069+dz],[0,nape,-.074+dz]]],top=top,ax=ax,zc=-.020+dz,eye=eye,nape=nape,w=ax/.0885,yb=yb+r.get('brim',0))
+def cheeks(px,skin,Lb,c,mk,bm):
+    """脸侧：正脸画像边上的鬓影、描线投到侧面会拉成一条黑印；轮廓以外平涂的肤色又比脸颊灰。把脸颊的颜色往外匀过去，黑边一起盖掉。"""
+    from PIL import ImageDraw
+    def poly(k,blur):m=Image.new('L',(512,512),0);ImageDraw.Draw(m).polygon([tuple(p*512) for p in c+(Lb[OVAL]-c)*k],fill=255);return np.asarray(m.filter(ImageFilter.GaussianBlur(blur)))/255. if blur else np.asarray(m)/255.
+    from scipy.ndimage import gaussian_filter as gf
+    gy=np.mgrid[:512,:512][0]/512.;ey=Lb[[127,356],1].mean();w=(poly(.90,0)>.5)&(np.abs(px-skin).max(2)<.17)&(gy>ey-.02);w=w.astype(float)
+    if bm is not None:w*=np.asarray(bm)==0
+    num=np.zeros_like(px);den=np.zeros((512,512))
+    for s_,k in((7,1.),(18,.04),(45,.0015),(110,5e-5)):
+        den+=k*gf(w,s_)
+        for i in range(3):num[...,i]+=k*gf(px[...,i]*w,s_)
+    d=(1e-7*skin+num)/(1e-7+den[...,None]);fill=d*.82+skin*.18
+    tex=px*mk[...,None]+fill*(1-mk[...,None])
+    ring=1-poly(.84,6);dark=sm(.05,.14,(fill-px).mean(2));k=ring*np.clip(gf(dark,2.2)*1.7,0,1)*sm(ey+.0,ey+.055,gy)
+    if bm is not None:k=k*(1-gf((np.asarray(bm)>0).astype(float),3))
+    return tex*(1-k[...,None])+fill*k[...,None],fill
 def beard_outline(L,b,pad=1.,n=13):
     """胡子在画上的轮廓（0..1）。b: (长, 下巴处半宽, 尖端半宽)，以两腮距离为 1"""
     ln,w0,w1=b;fw=np.linalg.norm(L[454]-L[234]);lip=L[17];ch=L[152];t=np.linspace(0,1,n);y=lip[1]+.012+(ch[1]-lip[1]+ln*fw)*t;cx=ch[0];kn=(ch[1]-lip[1])/max(1e-6,ch[1]-lip[1]+ln*fw);w=np.interp(t,[0,kn*.8,kn+.25*(1-kn),1],[w0*.72,w0,w0*.80,w1])*fw*pad;return np.r_[np.c_[cx-w,y],np.c_[cx+w,y][::-1]]
@@ -233,7 +249,7 @@ def robe_of(who):
 def make(id,a):
     r={**cast.CAST.get(id,{})};kit=Kit(Path(a.kit)/f"{r.get('base',id)}.glb");J=kit.joints;ix={n:i for i,n in enumerate(J)};who=r.get('face',id);r['col']={**r.get('col',{})}
     if 'robe' not in r['col'] and 'cloth' not in r['col'] and hat_free(r):r['col']['robe']=robe_of(who)
-    L=body(kit,r);front=Image.open(Path(a.face)/f"front_{who}.png");F,tex,info=face(kit,front,{**r,'_skin':skin_of(who)});skin=info['skin'];info.update(head=ix['head'],beard=ix['beard']);dz=info['dz']
+    L=body(kit,r);front=Image.open(Path(a.face)/f"front_{who}.png");F,tex,info=face(kit,front,{**r,'_skin':skin_of(who)});skin=info['skin'];jaw=info['jaw'];info.update(head=ix['head'],beard=ix['beard']);dz=info['dz']
     # 头发：整壳另做；戴甲戴笠的帽子用原包里的
     hc=info['hc'];H=[];hat=r.get('hat');bald=r.get('hairdo')=='bald';o=skullfit(info,r,hat);px=info['px']
     if hat in('kit','douli'):
@@ -280,8 +296,8 @@ def make(id,a):
         w=np.isin(p.J,[ix[n] for n in('head','lids','beard','hair','hair2')])*p.W;w=w.sum(1)[:,None];p.P=p.P+w*((p.P-pv)*(s-1)-[0,drop,0])
         for k in p.T:p.T[k]=p.T[k]*(1+w*(s-1))
     for p in L:
-        if p.tag=='neck':c=p.P[:,[0,2]].mean(0);k=1+.06*sm(1.36,1.44,p.P[:,1]);p.P[:,0]=c[0]+(p.P[:,0]-c[0])*k;p.P[:,2]=c[1]+(p.P[:,2]-c[1])*k;p.P[:,1]-=drop*sm(1.33,1.45,p.P[:,1]);g=p.C.mean(1)/np.median(p.C.mean(1));p.C=np.clip(skin*np.array([.96,.90,.87])*np.clip(g,.8,1.1)[:,None],0,1)
-        if p.tag=='skin':g=p.C.mean(1)/np.median(p.C.mean(1));p.C=np.clip(skin*np.array([.98,.93,.90])*np.clip(g,.75,1.12)[:,None],0,1)
+        if p.tag=='neck':c=p.P[:,[0,2]].mean(0);k=1+.06*sm(1.36,1.44,p.P[:,1]);p.P[:,0]=c[0]+(p.P[:,0]-c[0])*k;p.P[:,2]=c[1]+(p.P[:,2]-c[1])*k;p.P[:,1]-=drop*sm(1.33,1.45,p.P[:,1]);g=p.C.mean(1)/np.median(p.C.mean(1));p.C=np.clip(jaw*np.array([.95,.91,.89])*np.clip(g,.8,1.1)[:,None],0,1)
+        if p.tag=='skin':g=p.C.mean(1)/np.median(p.C.mean(1));p.C=np.clip(jaw*np.array([.98,.945,.925])*np.clip(g,.75,1.12)[:,None],0,1)
         if getattr(p,'fixn',0):p.N=nrm(normals(p.P,p.F)*np.sign((normals(p.P,p.F)*p.N).sum(1).mean()))
     if r.get('straw'):import straw;L.append(straw.cape(kit,L,r))
     cloth=[p for p in L if p.tag not in('neck','skin')];flesh=[p for p in L if p.tag in('neck','skin')]+H+F
