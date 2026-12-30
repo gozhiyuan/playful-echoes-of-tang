@@ -24,7 +24,7 @@ export default {
     { id: 'rung', art: 'tianmu/p_rung', x: 24.54, y: 3.76, z: -.25, d: -4.4, h: .22, era: 746, if: 'flag.m_stair' }, { id: 'hen', art: 'tianmu/p_rooster', x: 24.95, y: 4.78, z: -.24, d: -4.65, h: .62, era: 746 },
     { id: 'peach', art: 'tianmu/p_peach', at: 'peach', y: .87, h: .9, sway: .6, era: 746, if: 'flag.leave_peach' }, { id: 'peach0', art: 'tianmu/p_peach', x: 34.2, y: .92, z: -.4, h: .78, era: 746, if: '!flag.leave_peach' },
     { id: 'ygate', art: 'tianmu/p_gateopen', x: 62.963, y: 2.573, z: -1, d: -5.6, h: 1.868, era: 746, if: 'flag.m_gate', fade: 1 }, { id: 'lamps', art: 'tianmu/p_lamps', x: 63.95, y: 2.35, d: -4, h: 1.15, sway: .8, era: 746, if: 'flag.m_gate && !flag.tm_woke', fade: 1 }, { id: 'qin', art: 'tianmu/p_qin', x: 61.7, y: 1.1, z: -.2, d: -2.4, h: .27, era: 746, if: 'flag.m_gate && !flag.tm_woke' }],
-  cg: { tm_layers: { focus: [.5, .5] }, tm_fly: { focus: [.5, .4] }, tm_sun: { focus: [.5, .5] }, tm_gate: { focus: [.5, .45] }, tm_xian: { focus: [.5, .4] }, tm_wake: { focus: [.5, .5] } },
+  cg: { tm_layers: { focus: [.5, .5], focusP: [.4, .5, .68] }, tm_fly: { focus: [.5, .4] }, tm_sun: { focus: [.5, .5], focusP: [.24, .5, .66] }, tm_gate: { focus: [.5, .45] }, tm_xian: { focus: [.5, .4], focusP: [.22, .5, .75] }, tm_wake: { focus: [.5, .5] } },
   items: {},
   // 声音：梦里有调子的水（dream_lake）、清猿、熊咆龙吟；醒着只有虫、灶火和一张琴。雷、天鸡是剧本里的单声
   sound({ w, k, panel: p, quiet }) {

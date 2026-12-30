@@ -13,7 +13,7 @@ export default {
     id: 'fengqiao', no: '外传', title: '枫桥夜泊', sub: '天宝十五载 · 秋 · 苏州城外', scene: 'x_fengqiao', variant: null, spawn: 'start', time: 'night', weather: 'none', music: 'none', story, start: 'fq_start', models: [...new Set(Object.values(M))],
     v2: {
       eras: [756, 1083], eraNames: { 756: '今夜', 1083: '三百二十七年后，也是半夜' },
-      cg: { x_fq_boat: { art: 'cg/x_fq_boat', focus: [.6, .5], how: 'push' }, x_fq_bell: { art: 'cg/x_fq_bell', focus: [.5, .4], how: 'pull' } },
+      cg: { x_fq_boat: { art: 'cg/x_fq_boat', focus: [.6, .5], focusP: [.3, .5, .76], how: 'push' }, x_fq_bell: { art: 'cg/x_fq_bell', focus: [.5, .4], focusP: [.22, .5, .78], how: 'pull' } },
       sound: ({ g, w }) => { const f = g.state.flags, s = w.era === 1083, q = f.fq_quiet && !f.fq_boat && !s; return { amb: s ? { boat: .45, night: .3, watch: .2 } : f.fq_home ? { boat: .5, river_near: .15 } : f.fq_land ? { night: .3, cricket: .2 } : { boat: q ? .16 : .42, night: q ? .1 : .28, cricket: q ? 0 : .2 }, mus: f.fq_poemed && !s ? ['kongshan', { base: .4 }] : f.fq_bet && s ? ['kongshan', { base: .35, gone: .3 }] : null }; },
     },
     actors: [

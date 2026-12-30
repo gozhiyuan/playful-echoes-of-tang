@@ -21,6 +21,7 @@
   "cost": "node tools/test/cost.mjs",
   "test:shots": "node tools/test/shots.mjs --seeds=1 --secs=260 --check",
   "coverage": "node tools/test/coverage.mjs",
+  "test:cg": "node tools/test/cg.mjs",
   "test:routes": "node tools/test/routes/run.mjs",
   "routes:find": "node tools/test/routes/find.mjs"
  },
