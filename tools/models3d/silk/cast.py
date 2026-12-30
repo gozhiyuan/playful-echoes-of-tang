@@ -103,6 +103,7 @@ CAST={
  'bx_chen':D(face='mason',hat='wrap',hatc='#6b6455',beard=(.2,.2,.05),col=D(robe='#77705d',trim='#615b4b')),
  'bx_bing':D(tris=20000,face='soldier_rebel',hat='kit'),
  'bx_cook':D(face='laowei',hat='wrap',hatc='#8a7a5c',hair='#a5a29c',beard=SHORT,col=D(robe='#837350',trim='#6b5e41')),
+ 'hu_shang':D(base='bx_wu',hat='peak',hatc='#d6c8a4',rim='#6e2430',hair='#4a3a2c',beard=(.36,.44,.12),bush=.018,col=D(robe='#7a2f36',trim='#b98f3e')),   # 粟特商人：尖顶毡帽、卷胡子
  'bx_pipa':D(face='huji',hairdo='braids',tie='#8a3c34',col=D(robe='#3f8d8a',skirt='#9a4a40',trim='#7c2f35')),
 }
 # 今天的人：没有束腰的袍子
