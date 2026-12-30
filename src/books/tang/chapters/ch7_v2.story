@@ -962,14 +962,13 @@
 @hand me me/R L &
 : 没有白盘子。我找了只白瓷药碟，扣了半碗在里头。
 @pass rb me libai
-@cg c7_xun push 6500
+@cam libai hands
 @image diaohu
 李白: 那天借住在她家。七十来岁，姓荀。家里什么也没有。
 李白: 隔壁有个姑娘在舂米，咚，咚，天那么冷，舂了一夜。
+@cam libai near
 李白: 她跪着把盘子递过来。我一看，黑的饭，白的盘，月亮照在上头。
 李白: 她说，先生将就吃一口。
-@cg none
-@cam libai near
 李白: 我推了三回。
 ? 怕她自己没得吃？
   李白: 是。她就站在边上看着。我推一回，她往前递一回。
@@ -1199,9 +1198,8 @@
 @set c7_peanut
 @know peanut
 @image banhuasheng
-@cg c7_offer push 6000
+@cam offer near
 : 墓前摆着一排酒瓶。最边上一瓶白酒，刚拧开。半包花生。
-@cg none
 @cam driver near
 送货的: 本来是一整包。等装货等了俩钟头，我吃了半包。
 ? 他不喝这么烈的。
@@ -2289,7 +2287,7 @@
 : 矶石上没有风。我倒了一盏，月亮就在盏子里。
 @prop wj off
 @hand me none
-@cam libai~me near
+@cam river face
 李白: 你别说话。它好不容易来一趟。
 ? 后来有人说，你是[[下水捞月亮|z_zhuoyue]]去的。
   李白: 谁说的？
@@ -2301,6 +2299,7 @@
 ? （跟他一起看月亮，不说话）
   : 江水把月亮推过来，又收回去。推过来，又收回去。
   李白: 匡山，长安，白帝城，都是它。我换了那么多地方，它一回也没认错人。
+@cam river face
 李白: 冷了。屋里还有半壶。你去拿来。
 @if flag.c7_wine
   我: 兑了水的。
@@ -2309,18 +2308,21 @@
   我: 在雪里呢。
   李白|smile: 那就慢慢刨。去吧，我跟它说会儿话。
 @end
-@cg c7_river pull 6500
+@goto me river+3.4,0,6.4 now
+@face me river
+@cam river back
+@act libai talk2 3 &
 : 他背对着我坐着，偏着头，跟江上说着什么。听不清。说一句，停一停。
-@look libai libai+0,1.2,4
+@look libai moon
 : 停的那一会儿，像是真有谁在答他。
 @set c7_gone
 @hide libai
-@cg none
-@wait 900
-@cam rock near
-@cg c7_cup still 7000
+@wait 1400
+@goto me rock_b &
+@cam river cup cut
 : 石头上搁着那只盏子。缺了口的那一边，转在外头。
 : 盏子空了。月光照在里头。
+@cam river wide
 : 墨团蹲在旁边，看着水。
 @prop wj at me/R model=wjug
 @face me moon
@@ -2328,7 +2330,6 @@
 @cam me mid
 : 我倒了一盏，洒在江里。又倒了一盏。
 @prop wj off
-@cg none
 @image kongbei
 @novel 我拿着那半壶酒回来的时候，石头上只有一只盏子。月亮在江心，也在盏子里。我没有喊他。他话那么多的一个人，走的时候一句也没有说，这不像他。后来我想，也许他说了，是跟别人说的。
 -> ch7_dawn
@@ -2367,8 +2368,8 @@
 @set c7_gone
 @set c7_lampout
 @hide libai
+@cam beam wide cut
 @fade clear 1600
-@cg c7_light push 6500
 : 灯灭了。屋里却很亮。
 : 床前白了一片。
 @pose player idle
@@ -2381,15 +2382,13 @@
 @hand me none
 @cam window mid
 @know deng
-@cg none
-@cg c7_cup still 6000
+@cam sill near
 : 窗台上搁着那只盏子。缺了口的那一边，转在外头。
 : 盏子空了。月光照在里头。
 ? 叫他一声。
   : 我叫了一声。屋里只有我的声音。
 ? （没有叫他）
   : 我把盏子往里挪了挪，怕它掉下去。
-@cg none
 @image kongbei
 @novel 我是守夜的人，我睡着了。醒来的时候灯灭了，屋里却很亮，床前白了一片，我伸手去摸，凉的，没有化。那二十个字我三岁就会背。
 -> ch7_dawn
@@ -2412,11 +2411,13 @@
 我: 你别说话。它好不容易来一趟。
 @wait 1600
 : 屋里黑着。江在远处，一下，一下。
-@cg c7_light push 7000
+@goto me window d=.35 &
+@cam beam wide
+@set c7_beam
 : 窗缝亮了一条线。那条线落到地上，慢慢地，越来越宽。
 : 床前白了一片。
-@hand libai libai+-.15,-.2,.6 stay
-@cam libai hands
+@hand libai libai+0,-.25,.85 stay
+@cam beam near
 : 他伸手去摸。
 李白: ……霜？
 ? 你再看看。
@@ -2428,7 +2429,6 @@
 李白: 这回有两个人。
 @image dengmie
 @set c7_moon
-@cg none
 @memo libai c7_deng
 : 他把手一直放在那片光里，手指动了动，像在跟谁打招呼。
 @hand libai none
@@ -2442,11 +2442,10 @@
 @fade black 1200
 @set c7_gone
 @hide libai
+@cam sill near cut
 @fade clear 1600
-@cg c7_cup still 6000
 : 窗台上搁着那只盏子。缺了口的那一边，转在外头。
 : 月光照在里头。
-@cg none
 @image kongbei
 @novel 这一回我知道它什么时候来。我把灯吹了，两个人在黑屋子里等。它来得很慢，先是一条线，后来床前白了一片。他伸手去摸，说，霜？然后他自己笑起来。那句诗他写了几十年，自己又上了一回当，高兴得不得了。
 -> ch7_dawn
@@ -2722,11 +2721,10 @@
 ## ch7_table
 @warp player banq_seat
 @pose player sit
-@cg c7_table pull 6500
+@cam table far cut
 : 白纸没有把我送回去。
 : 白纸中间有一张长桌，桌上全是月光。没有江，没有屋子，没有年份。
 > 这一段，哪本书上都没有。
-@cg none
 @cam table wide
 : 桌边坐满了人。年纪都对不上，人一个不少。
 贺知章: 来了来了！就等你，酒都不好意思倒！
