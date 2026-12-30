@@ -45,7 +45,7 @@ export default {
     { if: '!flag.tm_done', text: '他醒了。去跟他说句话', at: 'bed_up', actor: 'libai' },
   ],
   sides: [],
-  needs: { points: ['start', 'bed', 'bed_up', 'bed_cat', 'bed_arm', 'kid_a', 'kid_b', 'lake', 'lake_me', 'jar', 'jar_top', 'jar_by', 'jar_me', 'he_li', 'he_me', 'pile_me', 'stove_me', 'peach_l', 'peach_b', 'peach_p', 'peach_me', 'sap', 'sap_b', 'qin_p', 'gate_go', 'gate_me', 'gate_far', 'stair', 'ladder', 'wood', 'pile', 'stove', 'gate', 'ygate', 'peach', 'morning_me'], panels: ['lake', 'stair', 'wood', 'gate'], cg: ['tm_layers', 'tm_fly', 'tm_sun', 'tm_gate', 'tm_xian', 'tm_wake'], items: [] },
+  needs: { points: ['start', 'lake_w', 'lake_edge', 'shoes_l', 'stair_me', 'stair_up', 'bed', 'bed_up', 'bed_cat', 'bed_arm', 'kid_a', 'kid_b', 'lake', 'lake_me', 'jar', 'jar_top', 'jar_by', 'jar_me', 'he_li', 'he_me', 'pile_me', 'stove_me', 'peach_l', 'peach_b', 'peach_p', 'peach_me', 'sap', 'sap_b', 'qin_p', 'gate_go', 'gate_me', 'gate_far', 'stair', 'ladder', 'wood', 'pile', 'stove', 'gate', 'ygate', 'peach', 'morning_me'], panels: ['lake', 'stair', 'wood', 'gate'], cg: ['tm_layers', 'tm_fly', 'tm_sun', 'tm_gate', 'tm_xian', 'tm_wake'], items: [] },
   add: {
     cards: {
       jinghuyue: { name: '镜湖月', cat: 'tian', mood: 'qi', ch: 4, hidden: false, desc: '院子里那口缸的月亮。有个孩子在上头坐了半宿。' },

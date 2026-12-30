@@ -14,6 +14,7 @@
 @wait 700
 : 东鲁，沙丘。一个小院，两层木楼，一口水缸，一只不大看得起人的鸡。
 @cam boqin mid
+@act boqin point 1
 伯禽: 你找谁？
 ? 找你阿爷。
   伯禽: 他病着。见客要排队。
@@ -24,12 +25,16 @@
 @cam libai mid
 // 不演：他本来就躺着
 : 檐下支着一张竹榻。李白躺在上头，脸烧得发红，脚边搁着一个包袱。
+@pose libai sit
 李白|smile: 贾兄。你来得巧，我正要走。
 我: 你站得起来吗？
+@wait 500
+@pose libai lie
 李白: 明天的事，今天不谈。
 @cam pingyang mid
 平阳: 包袱他打了三天了。我数过，三双袜子，没有一双是一对的。
 : 她在灶边看着药罐。十来岁，说话像管账的。
+@pose libai sit
 @cam libai~me near
 李白: 我要往南去。越地。
 ? 去做什么？
@@ -38,13 +43,14 @@
 ? 刚从长安出来，又走？
   李白: 出长安那年，皇上赏了一包金子，叫我回家。
   李白: 家我回过了。金子也没了。
+@act libai sit_think 2.6 &
 李白: 又有个越地来的，说他们那儿有座[[天姥山|tm_tianmu]]。云一亮，山就在；云一暗，山就没了。
 李白: 这个我信。他说着说着，自己也拿不准了。
 我: 你去过没有？
 李白|laugh: 越地我年轻时去过，没见着这座山。你呢？
 我: 没有。
 李白: 那就好办了。谁也不能说我们走错。
-@act libai think 1.6 &
+@pose libai sleep
 : 他闭上眼，说歇一歇就动身。没说从哪儿动身。
 @cam bed near
 @warp cat bed_cat
@@ -89,13 +95,16 @@
 @elif !flag.m_flew
   -> tm_fly
 @elif !flag.m_stair
+  @act libai point 2 &
   李白: 梯子走到半当中，叫云吞了。云也不说一声。
 @elif !flag.m_sun
   -> tm_sun
 @elif !flag.m_beast
+  @act libai surprise 1.8 &
   李白|serious: 你听。有熊。还有个更大的，在烧水。
   李白: 我不怕。是腿怕。
 @elif !flag.m_gate
+  @act libai point 2 &
   李白: 门就开了一道缝。我推了，它不理。
   我: 说不定要从底下开。
 @else
@@ -113,7 +122,11 @@
 
 ## tm_fly
 @cam libai~me mid
+@act libai laugh 1.2 &
 李白|laugh: 有了有了！走！
+@cam lake wide
+@goto libai lake_w speed=2
+@goto me lake_edge &
 : 他踩上水。水没有沉下去，他也没有。
 @cg tm_fly pan 7000
 @image jinghuyue
@@ -128,6 +141,8 @@
   我: 慢点！底下是缸！
   李白: 什么缸？
   我: ……没什么。
+@goto libai he_li now
+@goto me he_me now
 @cg none
 @set m_flew
 @novel 盖子一挪，满院子亮了一下，他在梦里就飞了起来。没有船，没有翅膀，也没有人问凭什么。他一路喊我，贾兄，我飞着呢，你看见没有！影子在水上跟着他跑，跑得比他还高兴。
@@ -203,14 +218,20 @@
 ## tm_shoes
 @goto me shoes_me &
 @cam stair mid
+@act me crouch 2.4 &
 : 山脚下一间旧屋，门口摆着一双木屐，底下的齿是活的。
 > [[谢灵运|p_xiegongji]]的鞋。上山拆前齿，下山拆后齿。
 @if !flag.m_flew
   : 鞋里落了层灰，像是等了很久。李白还在湖那头。
 @elif !flag.tm_shoes
+  @goto libai shoes_l speed=2
+  @act libai crouch 1.5
   @set tm_shoes
+  @act libai laugh 1.8 &
   李白: 合脚！他等了我三百年。
+  @act me point 1.8 &
   我: 你穿反了。
+  @goto libai stair_b &
   李白: 那就是下山的时候合脚。
 @else
   : 鞋不在了，在他脚上。左右还是反的。
@@ -234,10 +255,18 @@
 @cam free
 
 ## tm_sun
-@cam stair wide
+@goto me stair_me
+@cam libai~me mid
+@act libai point 1.6 &
 李白: 你先上。
+@face me libai
 我: 凭什么？
+@act libai sad 1.1
 李白: 我怕你在底下看见我腿抖。
+@cam stair wide
+@goto me stair_up &
+@wait 700
+@goto libai stair_me &
 @cg tm_sun push 7000
 : 爬到一半，云薄了。海就在脚底下，太阳刚从里头出来，还湿着。
 @image qingyunti
@@ -324,14 +353,17 @@
 
 ## tm_shaqiu_read
 @set sq_seen
+@pose me read
 : 纸上有酒印子，一个圈，又一个圈。
 > “我来竟何事，高卧沙丘城。城边有古树，日夕连秋声。”
 > “鲁酒不可醉，齐歌空复情。思君若汶水，浩荡寄南征。”
 : 题目写得很端正：[[寄杜甫|tm_shaqiu]]。没有写寄到哪儿。
 @warp pingyang bed_girl
 @pose pingyang hold
-@cam pingyang near
+@cam pingyang~me mid
 平阳: 别念出声。他要醒的。
+@pose me hold
+@cam pingyang near
 : 她端着药站在后头，不知道站了多久。
 平阳: 这张托人带过三回。
 平阳: 人家都问，杜二是谁，做什么官的。
@@ -348,13 +380,19 @@
 ? 给我。我替他带到。
   @set sq_letter carry
   @memo pingyang tm_sqcarry
+  @cam pingyang~me mid
   平阳: 你认得杜二？
+  @act me point 1.6 &
   我: 认得。瘦，领口扣得很严，什么都记账。
+  @pose me idle
+  @wait 700
   : 她看了我一会儿，照原来的印子把纸折好，递给我。
+  @act me hold 1.8 &
   平阳: 那你跟他说，酒没有坏。
 ? 放回去。让他自己寄。
   @set sq_letter keep
   @memo pingyang tm_sqkeep
+  @pose me idle
   @act pingyang crouch 1.8 &
   : 她把纸塞回枕头底下，塞得很深。
   平阳: 他夜里要摸一摸的。在就行。
@@ -761,10 +799,13 @@
 @cam libai near
 李白: 我去了一趟。山是真的，月亮是真的。还有熊。
 @if flag.tm_end=='saw'
+  @look libai bed_kid
   : 他看着伯禽身上的蓑衣，没有说破。
   李白|smile: 那头熊厉害。我差点就不去了。
   伯禽: 真的？
   李白: 真的。腿都软了。
+  @cam boqin mid
+  @act boqin roar 1.5
 @else
   ? 告诉他，熊是谁。
     @set tm_told
@@ -784,14 +825,18 @@
 @end
 @cam laolu mid
 老鲁: 太白，别走了。县里正缺人，我替你递个帖子。
+@act laolu bow 1.3
 老鲁: 太守那儿，你去弯个腰，说两句软话，年底就有米。
-@cam libai mid
+@pose libai sit_sad
+@cam libai near
 李白: 弯过了。
 李白: 在长安弯了三年。弯到后来，它自己会弯，不用我使唤。
 李白|serious: 有一天我照镜子，看见它弯着，屋里没有人。
 : 院子里静了一下。连鸡都没有动。
 @novel 隔壁老鲁劝他别走，去太守那儿弯个腰，说两句软话，年底就有米。他说弯过了，在长安弯了三年。弯到后来，它自己会弯，不用他使唤。有一天照镜子，看见它弯着，屋里没有人。
 @cam libai~me mid
+@pose libai sit
+@act me hold 1.8 &
 李白: 贾兄，纸。
 @cam libai near
 @pose libai write
@@ -801,25 +846,33 @@
 : 伯禽在他胳膊底下钻过来，仰着头。
 伯禽: 阿爷，你几时回？
 @wait 1300
+@pose libai sit_think
 : 笔停住了。
 @quote 伯禽: 阿爷，你几时回？
 李白: ……别君去兮，何时还？
-// 不演：他正坐着写
+@pose libai write
+@wait 600
 : 他把这一句原样写了上去。底下空着，半天没有动。
 ? 三年。
   @set tm_promise three
   @memo boqin tm_three
+  @cam pingyang mid
+  @act pingyang surprise 1.6 &
   : 所有人都看我。平阳看得最久。
   平阳: 你怎么晓得？
   我: 猜的。
+  @cam libai near
+  @act libai sit_laugh 1.8 &
   李白: 哪里要三年！三个月！
 ? （指一指地边上那棵桃树苗）等它长到楼那么高。
   @set tm_promise tree
   @memo boqin tm_tree
+  @act me point 1.8 &
   伯禽: 那是多久？
   我: 你每天量一量。
   @goto boqin sap_b now
   @cam sap near
+  @act boqin hug 2.4 &
   : 他真的去量了。桃树苗到他肚脐眼。
   @goto boqin bed_arm now
   @cam libai near
@@ -828,6 +881,8 @@
   @heart jing 1
   : 这一句，谁替他答都不对。
 李白: 我把鹿放在青崖上。要走的时候，骑上就走，要回来，骑上就回来。
+@cam boqin mid
+@act boqin think 1.3
 伯禽: 鹿是几月？
 @image tm_bailu
 : 没有人笑。李白也没有答出来。
@@ -858,6 +913,7 @@
 平阳: 走之前，把它种上。
 : 一棵桃树苗，根上裹着湿泥。她昨天就从集上买好了。
 李白: 种哪儿？
+@act pingyang point 2 &
 平阳: 楼东头。我在楼上，推窗就看见。
 ? 让他一个人种。
   @set leave_peach him
