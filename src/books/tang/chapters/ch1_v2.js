@@ -41,7 +41,10 @@ export default {
     { id: 'shisheng', name: '石生', model: 'shisheng', at: 'door7t', pose: 'idle', era: 756, if: OUT, talk: 'ch1_tea7', wander: 0 },
   ],
   // 鞋：漂在潭里，后来晾在石头上。读档重进也得在
-  props: [{ id: 'shoe', at: 'shoe_w', if: 'flag.c1_met && !flag.c1_shoe', model: 'shoe', float: true }, { id: 'shoe', at: 'slab', if: 'flag.c1_shoe && !flag.c1_qiao', model: 'shoe' }],
+  props: [{ id: 'shoe', at: 'shoe_w', if: 'flag.c1_met && !flag.c1_shoe', model: 'shoe', float: true }, { id: 'shoe', at: 'slab', if: 'flag.c1_shoe && !flag.c1_qiao', model: 'shoe' },
+    // 樵夫手里的斧子、脚边一捆柴；夜里石台上，他脱下来那两只鞋
+    { id: 'futou', at: 'woodcutter/R', model: 'futou' }, { id: 'chai', at: 'wood+.45,.03,-.95', if: '!flag.c1_sc || flag.c1_sc=="none"', model: 'firewood', rot: 40 },
+    { id: 'xie1', at: 'ledge_b+-.42,.01,.55', if: 'flag.c1_shoes && flag.c1_dusk && !flag.c1_dawn', model: 'shoe', rot: 8 }, { id: 'xie2', at: 'ledge_b+-.58,.01,.6', if: 'flag.c1_shoes && flag.c1_dusk && !flag.c1_dawn', model: 'shoe', rot: -12 }],
   hotspots: [
     { id: 'cat1', at: 'cat1', r: 1.6, label: '墨团', node: 'ch1_cat1', if: 'flag.c1_cat==1', auto: true },
     { id: 'cat2', at: 'cat2', r: 1.6, label: '墨团', node: 'ch1_cat2', if: 'flag.c1_cat==2', auto: true },
@@ -110,10 +113,10 @@ export default {
     { id: 's_layers', title: '两层绢', if: FREE, done: 'flag.c1_second', text: '底下的草堂还会有人来。去窗根底下站一会儿。', at: 'window' },
   ],
   needs: {
-    points: ['start', 'cat1', 'cat2', 'cat3', 'stream', 'granny', 'door', 'door7t', 'iou', 'iou_f', 'lt_seat', 'lt_wood', 'exit', 'bye_me', 'bye_li', 'pine', 'pine_look', 'seedling', 'wood', 'gully', 'deer_look', 'censer_look', 'libai', 'falls_look', 'fallsfoot', 'shoe_w', 'shoe_near', 'slab', 'hide', 'sit_me', 'sit_li', 'yard', 'horse', 'groom', 'porch', 'door7', 'doorstep', 'window', 'wall', 'shoes7', 'snowpath', 'spot', 'spot_li', 'ledge_me', 'ledge_b', 'ledge_edge', 'sky'],
+    points: ['start', 'cat1', 'cat2', 'cat3', 'stream', 'granny', 'door', 'door7t', 'iou', 'iou_f', 'lt_seat', 'lt_wood', 'lt_granny', 'lt_table', 'door7_leaf', 'roof7', 'shoetree', 'cuprock', 'exit', 'bye_me', 'bye_li', 'pine', 'pine_look', 'seedling', 'wood', 'gully', 'deer_look', 'censer_look', 'libai', 'falls_look', 'fallsfoot', 'shoe_w', 'shoe_near', 'slab', 'hide', 'sit_me', 'sit_li', 'yard', 'horse', 'groom', 'porch', 'door7', 'doorstep', 'window', 'wall', 'shoes7', 'snowpath', 'spot', 'spot_li', 'hearth', 'lampside', 'lamp7', 'ledge_me', 'ledge_b', 'ledge_edge', 'sky'],
     panels: ['tea', 'gully', 'pool', 'ledge'],
     cg: ['c1_two', 'c1_wall', 'c1_third', 'c1_yinhe', 'c1_jacket'],
-    items: ['phone', 'bowl', 'gourd', 'shoe', 'egg', 'jiuzhan'],
+    items: ['phone', 'bowl', 'gourd', 'shoe', 'egg', 'jiuzhan', 'futou', 'firewood', 'teapaper', 'snowbit', 'stove_b', 'dough', 'hen', 'teapot_open', 'hugai', 'cup', 'shoes'],
   },
   add: {
     // 还没做模型的人，先借别人的身子。做好了把 glb 放进 models/，删掉对应这一行
