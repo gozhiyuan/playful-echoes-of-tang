@@ -34,6 +34,8 @@ export class World {
   blank(id, def) { this.blanks[id] = def; }
   scatter(geo, mat, places, o) { return this.add(N.scatter(geo, mat, places, o)); }
   /** 在区域内随机撒布：f(x,z)->概率或0；返回 places，y 自动取地形 */
+  /** 一块半径 r 的东西落在 (x,z)，脚下最低处有多高：陡坡上的石头按它埋，不悬空 */
+  footY(x, z, r, h = this.hf) { let y = h(x, z); for (let k = 0; k < 6; k++) y = Math.min(y, h(x + Math.sin(k * 1.047) * r, z + Math.cos(k * 1.047) * r)); return y; }
   places(n, seed, R, f, { s = [.8, 1.2], sink = 0, gap = 0, keep = 2.5, foot = n > 200 ? 0 : .34 } = {}) { const r = N.mulberry(seed), out = []; const pts = Object.values(this.points); let g = 0; while (out.length < n && g++ < n * 30) { const x = (r() - .5) * 2 * R, z = (r() - .5) * 2 * R; if (r() > f(x, z)) continue; if (keep && pts.some((p) => (p.x - x) ** 2 + (p.z - z) ** 2 < keep * keep)) continue; if (gap && out.some((p) => (p[0] - x) ** 2 + (p[2] - z) ** 2 < gap * gap)) continue; const ry = r() * 6.28, sc = N.lerp(s[0], s[1], r()), q = foot * sc; let y = this.hf(x, z); if (q) y = Math.min(y, this.hf(x + q, z), this.hf(x - q, z), this.hf(x, z + q), this.hf(x, z - q)); /* 陡坡上按最低的一边落脚，树根不悬空 */ out.push([x, y - sink, z, ry, sc]); } return out; }
   // ---------- 查询 ----------
   heightAt(x, z) { let h = this.hf(x, z); for (const k of this.decks) { const dx = x - k.x, dz = z - k.z, lx = dx * k.c - dz * k.s, lz = dx * k.s + dz * k.c; if (Math.abs(lx) <= k.hw && Math.abs(lz) <= k.hd) { const y = typeof k.y === 'function' ? k.y(lx, lz) : k.y; h = k.force ? y : Math.max(h, y); } } return h; }
