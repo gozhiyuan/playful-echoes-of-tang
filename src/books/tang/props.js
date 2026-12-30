@@ -157,6 +157,11 @@ const P = {
   tongs: (T, N) => mesh(T, N, [-1, 1].map((q) => [cy(T, .006, .008, .5, 6).rotateZ(q * .06).translate(q * .014, 0, 0), '#3a3836'])),
   // ---- 辋川 ----
   ink: (T, N) => mesh(T, N, [[bx(T, .032, .075, .014), '#24221f'], [bx(T, .02, .03, .016).translate(0, .012, 0), '#b9964a']], { line: .25 }),
+  // 按在城门上的一张纸（竖着贴）；武判官那几件叠好的衣裳
+  sheet_wall: (T, N) => mesh(T, N, [[new T.BoxGeometry(.3, .4, .004), '#f3ead3'], ...[-2, -1, 0, 1, 2].map((i) => [new T.BoxGeometry(.009, .3 - (i < -1 ? .16 : 0), .002).translate(i * .046, i < -1 ? .08 : 0, .004), '#4a4440'])]),
+  yi_fold: (T, N) => mesh(T, N, [[bx(T, .34, .05, .26), '#7a5a52'], [bx(T, .32, .045, .24).translate(.01, .046, .005), '#6a6f63'], [bx(T, .33, .04, .25).translate(-.005, .088, 0), '#8a7560'], [bx(T, .33, .008, .04).translate(-.005, .112, .1), '#5b4a40']]),
+  // 一捆白草：中间扎一道，两头散开
+  grass_b: (T, N) => mesh(T, N, [...Array.from({ length: 34 }, (_, i) => { const a = i * 2.4, r = .018 * Math.sqrt(i), L = .62 + (i * 7 % 5) * .05; return [new T.ConeGeometry(.011, L, 4).translate(0, i % 2 ? .04 : -.02, 0).rotateZ(Math.PI / 2 + Math.cos(a) * r * 1.6).rotateY(Math.sin(a) * r * 1.6).translate(0, Math.sin(a) * r * .62, Math.cos(a) * r * .62), ['#d9cba0', '#e6dbb8', '#c3b384', '#b9a56f'][i % 4]]; }), [new T.TorusGeometry(.075, .012, 5, 14).rotateY(Math.PI / 2), '#8f7a4c']]),
   // 梦里那双湿鞋：鞋面几点青苔，脚下一摊水
   shoe_moss: (T, N) => { const q = []; let i = 0; for (const s of [-1, 1]) for (const [x, y, z, r] of [[-.035, .062, .1, .02], [.02, .05, .14, .024], [.045, .03, .06, .018], [-.05, .028, .13, .016], [.0, .085, .055, .014]]) q.push(N.ball(r, { color: i++ % 2 ? '#3f4d2c':'#4c5a33', pos: [s * .1 + x, y, z], scale: [1.5, .4, 1.1], jitter: .35 }, 1)); const g = new T.Group(); g.add(new T.Mesh(N.merge(q), N.sharedMat())); const w = new T.Mesh(new T.CircleGeometry(.23, 9).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: '#20222a', transparent: true, opacity: .34, depthWrite: false })); w.scale.set(1.15, 1, .8); w.position.set(0, .012, .06); g.add(w); return g; },
   poem_luzhai: (T, N) => page(T, N, .2, .3, (x, w, h) => ['空山不见人', '但闻人语响', '返景入深林', '复照青苔上'].forEach((s, i) => vtext(x, s, w * (.83 - i * .22), h * .16, w * .15, h * .165)), { bg: '#f1ead8', k: 900 }),

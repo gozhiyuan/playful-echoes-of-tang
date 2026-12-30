@@ -12,8 +12,12 @@
 : 草一排一排跪下去，从天边跪到我跟前。咔，咔，咔。
 > “北风卷地白草折。”我背过。背的时候，没想到它有声音。
 @set bx_wind true
+@prop cao at chen/L model=grass_b
+@hand chen chen+.04,1.1,.3 LR stay &
+@goto horse field+.9,0,.2 speed=1.4 face=field_b &
 @cam chen mid
 : 风过去，草矮了一截，露出一个人，抱着一捆草，牵着一匹马。
+@goto horse field_b+1.5,0,-.7 speed=1.7 face=me &
 @goto chen field_b speed=1.8
 @face chen me
 @face me chen
@@ -21,35 +25,94 @@
 陈金: 你也来割草？
 我: 我路过。
 陈金: 这儿没有路。
+@look chen me+0,.2,0
+@wait 600
+@look chen me+0,.95,.15
 : 他把我从头看到脚，看到手的时候，眼睛亮了。
+@look chen none
 陈金: 会写字不会？
 ? 会一点
   陈金: 一点就够。马的事，用不着大字。
 ? 看写什么
   陈金: 写马。吃了多少，写多少。
+@prop cao to field_b+-.75,.09,.25 380 arc=.1
+@cam chen near
+@hand chen chen/B R 700
+@prop zh at chen/L model=sheet
+@prop bi at chen/R model=brush
+@hand chen chen+-.08,1.12,.32 L stay &
+@hand chen chen/H R 1900 &
 : 他从怀里掏出一张纸，一截秃笔。笔尖是冻的，他放嘴里含化了。
-@act chen give 1
+@cam chen~me mid
+@hand chen none
+@act chen give 1.2 at=me &
+@act me take 1.2 at=chen &
+@wait 600
+@prop zh to me/L 260
+@prop bi to me/R 260
 陈金: 岑判官的马，七匹，吃了青麦三斗五升。底下空着，我自己来。
-@act me write 2.2
-: 我写了。他接过去，正着看，倒着看，趴在马背上画了两个字。
+@cam me near
+@act me write 2.6 &
+@wait 1500
+: 我写了。
+@act me give 1 at=chen &
+@act chen take 1 at=me &
+@wait 450
+@prop zh to chen/L 260
+@prop bi to chen/R 260
+@wait 500
+@goto chen horse+-.62,0,.05 speed=1.8 face=horse
+@cam chen mid
+@look chen chen/L
+: 他接过去，正着看，倒着看。
+@look chen none
+@prop zh to horse+-.16,1.2,.05 260
+@hand chen horse+-.2,1.24,.05 R rub=.03 2600 &
+: 他趴在马背上，画了两个字。
+@face chen me
+@prop bi off
+@prop zh to chen/R 220
 陈金: “陈金”。这两个字我会。别的字不会。
+@goto me chen d=1.1 speed=1.6
+@hand chen chen+.05,1.15,.36 R stay &
+@look me chen/R
+@look chen chen/R
+@cam chen hands
 > 这张纸我见过。在博物馆的玻璃柜里，剪成半个圆，缺了一只角。
 @codex x_bx_maliao
+@cam chen~me near
+@look me none
+@look chen chen+0,3.2,1.2
 陈金: 你抬头。
 @weather snow
+@look me me+0,3.2,1.2
+@wait 700
+@prop xue at chen/L model=snowbit
+@look me chen/R
+@look chen chen/R
+@cam chen hands
 : 一粒白的，落在账上。又一粒。
+@prop xue off
+@look me none
+@look chen none
+@cam chen~me mid
 陈金: 八月。
 我: 八月。
 陈金: 天不识字，没看过历书。
 @codex x_bx_nian
 @set bx_snow 0.35
+@prop zh off
+@hand chen none
 @cam horse mid
 @act horse toss &
 陈金: 平安，走。
 : 应声的是那匹马。
 我: 它叫平安？
+@hand chen horse+-.25,1.35,.55 R rub=.05 2200 &
 陈金: 我起的。叫得贱，好养活。
+@face chen me
 陈金: 岑判官缺个写字的。进东门，往右，头一顶带蓝边的帐。
+@prop cao off
 @set bx_met true
 @cam free
 @novel 我掉进一片白草里。北风来的时候，草是一排一排断的，有声音，像很多人同时折断了筷子。然后下雪了，那天是八月。头一个跟我说话的人叫陈金，他会写两个字，刚好是他的名字。
@@ -98,13 +161,25 @@
 ## bx_desk
 @warp me desk_me
 @pose player sit
+@prop bi at cen/R model=brush
+@prop yan at cen+-.17,.46,.5 model=inkstone
+@hand cen cen+-.17,.62,.46 R stay &
+@look cen cen+-.17,.5,.5
 @cam cen near
 : 帐里有个人，在跟一支笔较劲。
+@hand cen cen+-.17,.72,.44 R stay rub=.03 &
 岑参: 松口。……松口。
+@prop yan to cen+-.17,.66,.46 500
+@hand cen cen+-.17,.84,.42 R stay &
 : 笔冻在砚台里了。他一提，砚台跟着起来了。
+@look cen me
+@prop yan to cen+-.17,.46,.5 400
+@hand cen none
 岑参: 来得好。会写字？
 我: 会。
 岑参: 会呵气吗？
+@prop yan off
+@prop bi off
 @cam ink near
 岑参: 武判官明天归京。沿路换马，全凭这张牒。
 岑参: 我写，你呵。墨一硬，就写不下去了。
@@ -148,6 +223,7 @@
 @cam hall wide
 @fade clear 1200
 : 中军帐里睡了十来个人，一只猫。被子是锦的，好看，薄。
+@prop qiu at gen/B model=cape
 @cam gen near
 将军: 我这件狐裘，拿两匹马换的。
 @act gen hug 1.1
@@ -157,8 +233,14 @@
 将军: 一只狐狸，能有多大。
 火长: 往里挤挤。再挤挤。这是谁的脚？
 : 没有人承认。
-@cam wu near
+@prop yi at seat_wu+0,.38,.72 model=yi_fold
+@prop deng at seat_wu+-.55,.38,.85 model=lamp_
+@look wu yi
+@hand wu seat_wu+0,.56,.64 LR rub=.07 stay &
+@cam wu mid
 : 武判官没睡，在收行李。衣裳一件一件叠好，叠好了，又打开。
+@look wu me
+@cam wu near
 武判官: 睡不着？
 我: 冷。
 武判官: 明晚上，我就不在这儿冷了。
@@ -176,14 +258,23 @@
   > 我记住了。书上没有，我写在这儿，也没有人信。
   武判官: 家门口有两棵梨树。走那年，刚够着墙头。
 我: 岑判官说，那年是您替他报的平安。
-@wait 700
+@hand wu none
+@look wu yi
+@wait 900
 : 他叠衣裳的手停了。
+@look wu me
 武判官: 逢人就说？
 我: 见一回，说一回。
 武判官: 嗯。
-@act wu reach 1.1 &
+@look wu deng
+@hand wu deng R 1600 &
+@wait 500
+@prop deng off
 : 他把手边那盏灯吹了。
-@fade black 1400
+@fade black 1000
+@prop yi off
+@prop qiu off
+@look wu none
 @set bx_dawn true
 @set bx_snow 1
 @api mise
@@ -423,10 +514,18 @@
 @cam desk wide
 @fade clear 900
 @act me pickup 1.2
-@act me hug 1.2 &
+@prop hulu at me/R model=gourd
+@cam me mid
+@look me me/R
+@wait 500
+@hand me me/B LR 2400 &
 : 砚台煨在火盆边上，墨是活的。我倒进小葫芦，塞进怀里，贴着肚子。
+@look me none
+@prop hulu off
 @act me shiver .9 &
 > 凉得我叫了一声。
+@cam desk wide
+@look me ink
 : 案上有张纸，写了大半。最后是：
 : “轮台东门送君去，去时雪满天山路。”
 : 底下空着。
@@ -434,10 +533,15 @@
 ? 看一眼
   @set bx_letter true
   @road x_baixue_xin
+  @prop xin at me/L model=letter
+  @look me me/L
+  @cam me near
   : 家里的来信。字很小，说的是五年前的事。
   : “来了个牵马的老人。站在门口，喝了一碗水，说平安，就走了。”
   : “那匹马真瘦。”
   > 牵马的老人。不是武判官。
+  @prop xin off
+  @look me none
 ? 不看。那是别人的信
   : 我把它叠好，压回砚台底下。
   > 叠的时候，眼睛还是扫到四个字。“喝了碗水。”我没有往下看。
@@ -454,8 +558,12 @@
 -> bx_wu
 
 ## bx_wu
-@face me wu
-@cam wu~me mid
+@api thick 1 now
+@goto wu horse+.5,0,.72 now face=horse+0,0,.72
+@hand wu horse+.02,1.42,.72 LR stay &
+@goto me horse_c+-2.03,0,-2.19 now face=wu
+@cam snow wide hold
+@wait 700
 : 马槽边上有个影子，抱着马脖子。
 我: 武判官？
 武判官: 站那儿。别过来。……看得见我的脸吗？
@@ -501,8 +609,18 @@
   @road x_baixue_none
 @end
 @codex x_bx_wu
+@hand wu none
 武判官: 你在哪儿？伸手。
+@goto me wu d=.85 speed=1.3
+@hand me me+-.1,1.02,.4 R stay &
+@face wu me
+@hand wu me/R R stay &
+@cam me hands
+@wait 500
 : 一只手摸过来，拽住了我的袖子。
+@hand wu none
+@hand me none
+@api thick 0
 @set bx_leg 3
 @cam free
 @mode x_baimang
@@ -523,17 +641,43 @@
 : 东门外头，平安已经备好了鞍。
 @act horse paw &
 @if flag.bx_ink
-  @cam cen mid
+  @cam cen~me mid
+  @hand me me/B R 700
+  @prop hulu at me/R model=gourd
+  @act me give 1.2 at=cen &
+  @act cen take 1.2 at=me &
+  @wait 600
+  @prop hulu to cen/L 260
   : 我从怀里掏出葫芦。墨是活的，还带着肚子的热气。
+  @cam cen mid
   岑参: 有纸，有笔，有墨。这回齐全了。
   @goto cen gate_cen+-1.4,0,-1.2 face=gate_cen+-1.4,0,-2
-  @act cen write 3 at=gate_cen+-1.4,0,-2
+  @prop hulu off
+  @prop zhi at gate_cen+-1.4,1.34,-1.86 model=sheet_wall
+  @act cen write 4 at=gate_cen+-1.4,0,-2 &
+  @cam zhi near
   : 他把纸按在城门上，提起笔，站了很久。
+  @prop zhi off
+  @prop jia at cen/R model=letter
+  @cam cen~wu mid
+  @goto cen gate_wu+-.95,0,.35 speed=1.9 face=wu
+  @act cen give 1.2 at=wu &
+  @act wu take 1.2 at=cen &
+  @wait 600
+  @prop jia to wu/R 260
   : 写完，折好，塞给武判官。
+  @hand wu wu/B R 900 &
+  @wait 500
+  @prop jia off
   > 我看见了。还是那两个字。平安。
 @else
-  @cam cen mid
+  @cam cen~me mid
+  @hand me me/B R 700
+  @prop hulu at me/R model=gourd
+  @hand me me+-.12,1.25,.42 R rub=.05 2600 &
   : 我从怀里掏出葫芦，倒过来。没有动静。冻成了一个葫芦样的墨。
+  @prop hulu off
+  @cam cen mid
   @act cen laugh 1.6
   岑参|laugh: 又没有纸笔了！
   岑参: 那还是老样子。到了京里，替我报个平安。
@@ -579,12 +723,19 @@
   陈金: ……它倒认得你。
   @cam chen near
 @end
-@face chen wu
-@act chen give 1
-@act chen give 1.3 &
-@act wu take 1.3 &
+@goto chen wu d=.95 speed=1.7
+@face wu chen
+@prop sheng at chen/R model=rope
+@cam chen~wu mid
+@act chen give 1 at=wu
+@wait 400
+@act chen give 1.5 at=wu &
+@act wu take 1.5 at=chen &
+@wait 900
+@prop sheng to wu/R 300
 : 他把缰绳递过去，递了两回，才松开手。
 陈金: 他们送人。我送马。
+@prop sheng off
 @cam chen wide
 @goto chen gate_in speed=2.2 &
 @wait 600
@@ -605,6 +756,8 @@
 @cam gate_me mid
 @fade clear 1000
 @if flag.bx_stay
+  @prop deng2 at chen/R model=lantern
+  @cam chen mid
   : 城门洞里亮着一盏灯。陈金提着它，站了不知道多久，肩上两寸雪。
   陈金: 看你没动。就没叫你。
   > 印子都没有了。雪上只剩我走回来的这一行。
@@ -661,8 +814,10 @@
 @cam cen near
 : 他又把纸按在城门上，借着雪光，把最后两句补上。
 @goto cen gate_cen+-1.4,0,-1.2 face=gate_cen+-1.4,0,-2
-@act cen write 3 at=gate_cen+-1.4,0,-2 &
-@wait 1600
+@prop zhi at gate_cen+-1.4,1.34,-1.86 model=sheet_wall
+@act cen write 3.4 at=gate_cen+-1.4,0,-2 &
+@cam zhi near
+@wait 1800
 岑参: “山回路转不见君，雪上空留马行处。”
 @if flag.bx_told
   我: 雪上不是空的。
@@ -684,6 +839,8 @@
 ## bx_poem
 @pose player idle
 @fade paper 900
+@prop zhi off
+@prop deng2 off
 @weather none
 @time day
 @set bx_snow 0

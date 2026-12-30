@@ -7,7 +7,7 @@ node tools/sparse.mjs 60                    # 话多动作少的段落，最闷�
 # 逐句截图：从某一段开始放，每句话拍一张，拼成一张图
 ERA=743 HOUR=5 TIME=dusk BODY=m NODE_PATH=/opt/node22/lib/node_modules \
   node tools/node_look.cjs 出.jpg ch2 ch2_he_sit seat "c2_free" 24 100
-  SKIP=1 FROM=19 node tools/node_look.cjs …     # 跳过小玩法接着演；从第 19 句拍起（一趟只有九十来秒，长段落分两趟看）
+  SKIP=1 FROM=19 node tools/node_look.cjs …     # 跳过小玩法接着演；从第 19 句拍起（一趟只有九十来秒，长段落分两趟看）；选项可以写序号（012）或写字（没有,看他的鞋）
 #      章 段落 玩家站的点位 旗子(逗号隔开，可写 a=b) 最多几句 每次选第几项(一位一次)
 node tools/act_check.mjs ch2                # 词里写了动作、台上没动的
 ```

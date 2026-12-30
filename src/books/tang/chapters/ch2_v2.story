@@ -226,6 +226,7 @@
 @prop zhaopai at pole+-.17,1.72,-.13 rot=-128 model=lamp_deng
 @era 743
 @music changan
+@cam xiaoman~me mid
 : 灯火声一下子灌进耳朵里，热的。
 @cam xiaoman~me near
 小满: 你手怎么这么凉？
