@@ -1468,7 +1468,7 @@
 @know c1_shisheng
 @show shisheng door7t
 @cam shisheng~me near
-@prop lu at door7t+-.95,0,-.15 model=stove_b rot=150
+@prop lu at door7t+-.95,0,-.15 model=stove_b rot=5
 @prop mian at shisheng/L model=dough
 @face shisheng me
 石生|surprise: 谁……
@@ -1486,7 +1486,7 @@
   > 我知道她收了多久。我没说。
 ? 信还在吗？
   石生: 在！贴炉子上，跟着一块儿背回来的。糊了一个角。
-  @cam lu+0,.42,0 near
+  @cam door7t near
   @wait 600
   石生: 你说怪不怪，糊的那个角，正好没字。
 @hand shisheng none
