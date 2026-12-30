@@ -1,4 +1,4 @@
 # 说话却没有大像的人，每人一张
 mo_a_f face face envoy_normal,groom_normal,shisheng_normal,laolu_normal --cols 4
 mo_b_f face face qt_shu_normal,menfang_normal --cols 2
-mo_xz_f face face xiaozhou_f_normal,xiaozhou_m_normal --cols 2
+mo_xz_f face face xiaozhou_normal,xiaozhou_smile --cols 2
