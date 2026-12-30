@@ -259,7 +259,7 @@ def make(id,a):
     if r.get('beard'):H.append(beard(info,r['beard'],r))
     for p in H+F:
         if p.U is None:pass
-    mk_=mimic.build(info['fp'],info);info['fp'].P+=info['fp'].T['Smile']*r.get('smile',0)*.45;H+=mk_
+    mk_=mimic.build(info['fp'],info);info['fp'].P+=info['fp'].T['Smile']*r.get('smile',0)*.85;H+=mk_
     # 头略放大（画像的头身比），整个头往下坐一点，脖子不再细长
     s=r.get('headk',1.10);pv=np.array([0,1.375,dz-.02]);drop=r.get('drop',.014)
     for p in H+F:

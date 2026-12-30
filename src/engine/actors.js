@@ -30,11 +30,11 @@ async function adapt(g, rig, id) {
   return g;
 }
 // 模型的三种来路：开发读 .glb；正式版读 gzip 过的 .bin；--mode artifact 封成 JSON 文本（有的托管只按普通数据发送）
-const loadBytes = !import.meta.env.PROD ? (id) => loader.loadAsync(host.assets?.(`models/${id}.glb`) || A(`models/${id}.glb`)) : __MODEL_JSON__ ? async (id) => { const s = atob(await (await grab(`models/${id}.json`)).json()), u = new Uint8Array(s.length); for (let i = 0; i < u.length; i++) u[i] = s.charCodeAt(i); return loader.parseAsync(u.buffer, ''); } : async (id) => { const u = host.assets?.(`models/${id}.glb`); return u ? loader.loadAsync(u) : loader.parseAsync(await gunzip(await grab(`models/${id}.glb`, { priority: 'high' })), ''); };
+const loadBytes = !import.meta.env.PROD ? (id) => loader.loadAsync(host.assets?.(`models/${id}.glb`) || A(`models/${id}.glb`)) : __MODEL_JSON__ ? async (id) => { const p = `models/${id}.json`; let r = await grab(p); if (!packOf(p)) { const s = atob(await r.json()), u = new Uint8Array(s.length); for (let i = 0; i < u.length; i++) u[i] = s.charCodeAt(i); r = new Response(u); } return loader.parseAsync(await gunzip(r), ''); } : async (id) => { const u = host.assets?.(`models/${id}.glb`); return u ? loader.loadAsync(u) : loader.parseAsync(await gunzip(await grab(`models/${id}.glb`, { priority: 'high' })), ''); };
 /** 预取用的路径；外壳自带的高清件不用预取，返回 null */
 export const modelPath = (id) => { const f = file(base0(real(id))); return host.assets?.(`models/${f}.glb`) ? null : `models/${f}.${__MODEL_JSON__ ? 'json' : 'glb'}`; };
 // 小周：借主角另一副身形的现代装，毛衣改赭红、裤子改灰
-const real = (id) => id === 'xiaozhou' ? 'xiaozhou_' + (globalThis.__game?.state?.player?.body === 'f' ? 'm' : 'f') : id, base0 = (id) => id.replace(/^xiaozhou_/, 'player_');
+const real = (id) => id === 'xiaozhou' ? 'xiaozhou_' + (globalThis.__game?.state?.player?.body === 'f' ? 'm' : 'f') : id, base0 = (id) => MODELS.has(id) ? id : id.replace(/^xiaozhou_/, 'player_');
 const redress = (map) => { const im = map.image, c = document.createElement('canvas'), w = c.width = im.width, h = c.height = im.height, x = c.getContext('2d'); x.drawImage(im, 0, 0); x.globalCompositeOperation = 'multiply'; x.fillStyle = '#c4765a'; x.fillRect(0, w / 2, w, w / 2); x.fillRect(w * .504, w * .252, w * .248, w * .25); x.globalCompositeOperation = 'saturation'; x.fillStyle = '#777'; x.fillRect(w * .752, w * .252, w * .12, w * .25); const t = new THREE.CanvasTexture(c); t.flipY = map.flipY; t.wrapS = map.wrapS; t.wrapT = map.wrapT; t.channel = map.channel; return t; };
 /** 借来的身子换一身衣裳：dye { 模型名: [衣料色, 腰带色] }（书的 models.js）。只认我们自己那张贴图的排法，别家的模型不动 */
 const CLOTH = [[[0, .5, 1, .5], [.504, .252, .248, .25], [.752, 0, .248, .25], [.872, .37, .128, .13]], [[.752, .252, .12, .25]]];

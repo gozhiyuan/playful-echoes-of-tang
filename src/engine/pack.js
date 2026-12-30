@@ -1,6 +1,10 @@
 // 线上页面一次最多放 512 个文件：那种构建（--mode artifact）里，把总是一起用的小图小音效封成一包（JSON，路径 → base64）。
 // 打包（vite.config.js）和取用（asset.js 的 grab）共用这一张规则。给 <img> 用的图一律经 asset.js 的 pic()，别直接写 A()。
 const RULES = [
+  // 总在一处出场的人：一篇外传、一段今天的街景、一家人（@lo 是给手机的轻模型，另成一包）
+  [/^models\/(qt|ym|hh|bx|pp|fq|xt|w8)_\w+?(@lo)?\.json$/, 'mdl_$1$2'], [/^models\/(?:cuihu\w*|shiyi|laowei)(@lo)?\.json$/, 'mdl_zhuang$1'], [/^models\/weiba\w*?(@lo)?\.json$/, 'mdl_w8$1'],
+  [/^models\/(?:zongshi|weizichun|envoy|groom|shisheng)(@lo)?\.json$/, 'mdl_c1$1'], [/^models\/(?:cornseller|kid_now|tourist_[mf])(@lo)?\.json$/, 'mdl_now4$1'], [/^models\/(?:boqin_adult|laogu|driver|pupil)(@lo)?\.json$/, 'mdl_now7$1'],
+  [/^models\/prop_\w+\.json$/, 'mdl_prop'],
   [/^art\/char\/(\w+)\//, 'char_$1'],            // 一个人的全部姿势
   [/^art\/cg\/(x_[a-z]+)_/, 'cg_$1'],       // 一篇外传的特写
   [/^art\/cg\/([a-z]+\d*)_/, 'cg_$1'],          // 一章的特写
