@@ -922,8 +922,11 @@
     @cam pier mid
     @wait 1200
     : 码头边多了个树桩，坐得下两个人。
-    @prop oar_old at boatman/L model=oar_old
-    @hand boatman boatman/L R rub=.08 &
+    @goto boatman boatman now face=boatman+0,0,2
+    @look boatman boatman+0,1.1,.5
+    @prop oar_old at boatman+.04,0,.38 model=oar_old
+    @hand boatman boatman+.08,.92,.34 L stay &
+    @hand boatman boatman+.04,1.18,.34 R rub=.08 stay &
     @cam boatman mid
     @wait 600
     > 树呢？……老艄公在擦一根黑亮的橹。
@@ -932,7 +935,7 @@
 @if flag.leave_wine && !flag.c6_saw_wine
   @set c6_saw_wine
   @if flag.leave_wine=='tea'
-    @cam iou near
+    @cam iou near cut
     @wait 900
     : 茶棚墙上多了张纸，熏得漆黑。
   @elif flag.leave_wine=='beach'
@@ -947,7 +950,7 @@
 @end
 @if flag.leave_word && !flag.c6_saw_word
   @set c6_saw_word
-  @cam rock mid
+  @cam rock_w near cut
   @wait 900
   : 大石头长了青苔。青苔底下，是我的字。
 @end
@@ -963,6 +966,7 @@
   > 早上他还是一个人。
 @end
 @hand boatman none
+@look boatman none
 @prop oar_old off
 @cam free
 
