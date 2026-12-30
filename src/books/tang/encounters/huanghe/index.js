@@ -35,11 +35,18 @@ export default {
       { id: 'win_s', at: 'win_s', r: 1.5, label: '推开南边的窗', node: 'hh_win_s', era: 760, if: 'flag.hh_dui && !flag.hh_sdone && !flag.hh_pin' },
       { id: 'gap', at: 'gap', r: 1.3, label: '补那两个字', node: 'hh_gap', era: 760, if: 'flag.hh_pin && !flag.hh_bu' },
     ],
+    props: [{ id: 'hh_bi', at: 'libai/R', if: '!flag.hh_ban', model: 'brush' }],
     gazes: [],
     goals: [
       { if: '!flag.hh_met', text: '台阶上坐着一个人', at: 'li_me', actor: 'libai' }, { if: '!flag.hh_saw', text: '上楼，看那首诗还在不在', at: 'wall_me' }, { if: '!flag.hh_up', text: '下去告诉他', actor: 'libai', at: 'li_me' }, { if: '!flag.hh_dui', text: '到窗口去', actor: 'libai', at: 'li_w' }, { if: '!flag.hh_pin', text: '开开窗，或者跟他说句话', actor: 'libai', at: 'li_w' }, { if: '!flag.hh_bu', text: '还缺两个字', at: 'gap' }, { if: '', text: '天黑了' },
     ],
     sides: [{ id: 'x_hh_s1', title: '水边的鸟', if: '!flag.hh_up', done: 'flag.hh_he || flag.hh_up', text: '雾里有一只大鸟，黄的。', at: 'he_me' }, { id: 'x_hh_s2', title: '另外两扇窗', if: 'flag.hh_dui', done: '(flag.hh_wn && flag.hh_sdone) || flag.hh_pin', text: '北边一扇，南边一扇，都关着。', at: 'win_n' }],
+  },
+  // 小道具：搁平的笔、掉下来的墙皮、两文钱
+  props: {
+    bi_ping: (T, N) => N.mesh([N.cyl(.0055, .0055, .2, { color: '#a98a55', rot: [0, 0, Math.PI / 2], pos: [0, .008, 0] }, 8), N.cyl(.0085, .0015, .045, { color: '#26221f', rot: [0, 0, Math.PI / 2], pos: [-.122, .009, 0] }, 8)]),
+    qiangpi: (T, N) => N.mesh([N.box(.15, .11, .022, { color: '#d9d0bb', rot: [0, 0, .2], jitter: .3 }), N.box(.09, .07, .024, { color: '#cfc4aa', pos: [.06, .05, 0], rot: [0, 0, -.4], jitter: .3 }), ...[[-.03, .02, .5], [.02, -.01, -.4], [.0, .03, 1.3]].map(([x, y, a]) => N.box(.05, .011, .026, { color: '#2a2521', pos: [x, y, 0], rot: [0, 0, a] }))]),
+    wen2: (T, N) => N.mesh([[-.012, 0], [.014, .004]].map(([x, y]) => N.part(new T.TorusGeometry(.0088, .0042, 5, 18).rotateX(Math.PI / 2).scale(1, .5, 1), { color: '#9a7a45', pos: [x, y, 0] }))),
   },
   modes: { x_hh_dui: () => import('./dui.js'), x_hh_pin: () => import('./pin.js') },
   cast: {

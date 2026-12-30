@@ -37,7 +37,10 @@
 @cam libai jie
 @if again
   李白: 你鞋上有白灰。
+  @look me me+0,0,.45
+  @wait 500
   : 我低头看。没有。
+  @look me none
   李白: 现在没有。墙还没刷呢。
   @if flag.x_huanghe_bu=='bai'
     李白: 上回你叫我写的，是“白云”。
@@ -67,7 +70,10 @@
 李白: 州里请我来题一首诗。酒先喝了，推不掉。
 我: 那怎么不上去？
 李白: 上头那面墙，已经有人了。
+@cam libai hands
+@hand libai libai/R rub=.02 stay 2400 &
 : 他手里转着一支笔。笔头是干的。
+@cam libai jie
 李白: 你眼睛好，替我上去看看。那首诗还在不在。
 ? 要是在呢？
   李白: 在就在。我再歇会儿。
@@ -176,7 +182,9 @@
 @warp jiang jiang
 @cam hall door cut
 @fade clear 700
+@warp me round_b+.9,0,.2
 @goto libai li_w &
+@hand libai libai/H L stay 5200 &
 @wait 700
 : 进了门，他拿袖子挡着脸，贴着墙走过去。
 @cam hall wide
@@ -216,6 +224,7 @@
 @cam libai w cut
 : 云，树，草，楼，烟。五样，都叫人写过了。
 @if flag.hh_yan
+  @hand libai libai/L stay 2200 &
   : 还有一样，是我指的。他没有接话，把手收回袖子里。
 @end
 李白: 我年轻的时候就听人念过这首。
@@ -290,10 +299,14 @@
 @cam free
 
 ## hh_win_s
-@cam libai sb
+@goto me win_s
+@face me win_s+0,0,1
+@cam libai s
+@hand me win_s+0,1.2,.66 stay
 : 南边这扇，插销是新的，没有人动过。我把手放上去。
 李白: 那扇别开。
 ? 推开看看。
+  @hand me none
   @act me push 1.2 &
   @api win s 1
   @set hh_ws
@@ -311,6 +324,7 @@
   : 没有风。
   @set hh_nk
 ? 不开了。
+  @hand me none
   李白: 那边是上水。没什么好看。
   : 上水是他来的那一头。
 @set hh_sdone
@@ -362,6 +376,8 @@
   : 墙根还靠着两块。头一块是“昔人”，第二块是“昔”。
 ? 您背得真熟。
   李白: 谁背它了！
+@act libai write 1.6 &
+@wait 500
 @api ban 5
 @sfx brush_write
 : 他打了一个叉。叉打得很重，板子撞在地上，咚的一声。
@@ -381,7 +397,11 @@
   @cam kneel wide cut
   : 我拿衣襟去兜。兜住了几块，还有几块砸在我脚上。
   泥水匠: 接它做什么？天黑就刷了。
+  @pose me crouch
+  @hand me me+0,.06,.4 stay 1600 &
   : 我也不知道。我蹲下去捡。
+  @goto libai kneel_b
+  @pose libai kneel
   : 他不看墙的那个人，也蹲下来了。
 ? 让它掉。
   @set hh_let diao
@@ -389,12 +409,15 @@
   @wait 1500
   @cam kneel wide cut
   : 我没有动。他也没有动。灰落了一地。
+  @goto libai kneel_b
   @cam libai near
   李白: 好了。现在没有了。
   @wait 1600
   李白: “日暮乡关何处是”。
   李白: ……还在。
   李白: 墙上掉了，掉到我脑子里来了。
+  @pose libai kneel
+  @hand libai libai+0,.05,.42 stay 2000 &
   : 他蹲下去，一块一块地捡。
 @warp libai kneel_b
 @pose libai kneel
@@ -402,14 +425,20 @@
 @pose jiang crouch
 @warp me kneel_a
 @pose me crouch
+@prop hh_sp at libai/R model=qiangpi
+@prop hh_sp1 at jiang/R model=qiangpi scale=.8
 @cam kneel wide
+@act libai give hold=.45 &
 李白: 这块是“历历”。这块……这块朝哪边？
+@rest libai
 泥水匠: 你们补不补？补，我就和灰。
 ? 补。
   泥水匠: 按上去，要按住。等它吃住劲。松早了，往下滑。
 ? 您不是要刷掉它么？
   泥水匠: 州里叫我把墙弄好。补好了也是好。
   泥水匠: 按上去，要按住。松早了，往下滑。
+@prop hh_sp off
+@prop hh_sp1 off
 @mode x_hh_pin
 @set hh_pin
 @set hh_mo
@@ -526,11 +555,17 @@
 @cam hh_cui out cut
 : 他放下笔，转过身来，看着外头。看了很久。
 崔颢: 你家在哪边？
-@act me point 2.6 &
+@act me point hold=.5 &
 : 我抬起手。
-@wait 1400
+@face me win_s
+@wait 800
+@face me win_w
+@wait 800
+@face me win_n
+@wait 600
 : 手指头转了半圈，没有停住。
 > 东、南、西、北，都不对。
+@rest me
 : 我把手放下来了。
 @wait 1600
 @warp hh_cui cui
@@ -555,8 +590,11 @@
   @set hh_hua
 ? 有。写得很多。没有人记得。
   崔颢: 那也得写。墙空着，招人钉钉子。
+@prop hh_cb at hh_cui/R model=brush
+@hand hh_cui hh_cui/L stay 700
+@prop hh_cb off
 @goto hh_cui cui_door &
-@wait 1200
+@wait 900
 : 他把笔往袖子里一插，走了。走到门口，又回来。
 @warp hh_cui cui
 @pose hh_cui write
@@ -581,8 +619,15 @@
 李白: 你站那儿半天了。看见什么了？
 ? 他问我，家在哪边。
   李白: 谁？
+  @look me qi
+  @look libai qi
   : 我看了看墙。他也看了看墙。
+  @cam wall wide
+  @hand libai qi r=.03
   : 他把手按在第七行上，按了一下，拿开了。
+  @hand libai none
+  @look me none
+  @look libai none
   @set hh_wen
 ? 没什么。漏风。
   李白: 春天的风。不碍事。
@@ -639,6 +684,12 @@
 ## hh_bu1
 @if flag.hh_bu!='kong'
   李白: 笔给我。
+  @prop hh_b2 at me/R model=brush
+  @cam libai~me hands
+  @pass hh_b2 me libai
+  @prop hh_b2 off
+  @face libai gap_c
+  @cam que near
   @act libai write 2.4 &
   @wait 900
   @sfx brush_write
@@ -650,6 +701,7 @@
   李白: 一看就是我补的。
   > 他这辈子在黄鹤楼的墙上，题了两个字。替别人题的。
 @else
+  @hand libai gap_c rub=.13 stay 2800 &
   : 他拿袖口把那一块的四边擦齐了，像给两个字留了座位。
   @cam que end cut
   泥水匠: 白抹了。
@@ -715,6 +767,9 @@
   @cam libai s
   李白: 去年从那边下来的。一天就到了。
   李白: 太快。没来得及回头。
+  @wait 700
+  @act libai push 1.2 &
+  @api win s .5
   : 他看了一会儿，把窗带上一半，留着一半。
 ? 等他自己去开。
   @set hh_nan ta
@@ -723,9 +778,11 @@
   @goto libai li_s d=.2
   @wait 900
   @cam libai sb
+  @hand libai li_s+0,1.2,.56 stay
   : 最后走到南边，手搭在窗上，没有推。
   李白: 那边没有什么。
   @wait 1800
+  @hand libai none
   @act libai push 1.2 &
   @api win s 1
   @set hh_ws
@@ -818,7 +875,13 @@
   泥水匠: 那就没有钱。
 @else
   李白: 两个字。
-  : 泥水匠数了两文钱，放在窗台上。
+  @goto jiang libai d=.95
+  @prop hh_qian at jiang/R model=wen2
+  @cam jiang~libai hands
+  @pass hh_qian jiang libai
+  : 泥水匠数了两文钱，放在他手心里。
+  @prop hh_qian off
+  @cam hall wide
 @end
 @if flag.hh_pai
   泥水匠: 后头那块牌子怎么办？名字都写好了。
@@ -831,6 +894,7 @@
 ## hh_xue
 @goto libai wall_li d=.2
 @cam wall wide
+@act libai point hold=.5 &
 : 他又走到墙跟前去了。手指头一点一点，在数。
 @if flag.hh_bu=='huang'
   李白: 黄鹤，黄鹤，黄鹤。三回！
@@ -846,10 +910,14 @@
 ? 考试要扣分的。
   李白: 我又不考。
 李白: 那我也能。
+@rest libai
+@goto jiang jiang_w now
+@cam hall wide
 @goto libai out_li run &
-@wait 700
-@cam jiang mid
-: 他拎起衣裳就往外走。泥水匠让了一步，差点坐进灰桶里。
+@wait 500
+@act jiang stumble &
+@goto jiang jiang_w+0,0,-.8 back &
+: 他拔腿就往外跑。泥水匠让了一步，差点坐进灰桶里。
 @fade paper 400
 @warp libai out_li
 @warp me out_me
@@ -892,8 +960,9 @@
 -> hh_end
 
 ## hh_end
-@cam wall flat cut
-@wait 1200
+@prop hh_b3 at chuang model=bi_ping rot=90
+@cam chuang near cut
+@wait 900
 : 窗台上搁着一支笔。他忘了拿。
 @cam que end cut
 @wait 1400
