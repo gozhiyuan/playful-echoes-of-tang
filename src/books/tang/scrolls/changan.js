@@ -52,7 +52,7 @@ export default {
   },
   cg: {
     c2_lamps: { focus: [.5, .5], how: 'pull' }, c2_word: { focus: [.5, .5], focusP: [.56, .5] }, c2_ruin: { focus: [.5, .5] }, c2_turtle: { focus: [.5, .4] }, c2_wall: { focus: [.4, .5], focusP: [.3, .5, .82] }, c2_three: { focus: [.6, .5] }, c2_dufu: { focus: [.5, .4], focusP: [.3, .5] }, c2_bye: { focus: [.5, .5], how: 'pull' },
-    c5_street: { focus: [.4, .5] }, c5_knife: { focus: [.5, .4] }, c5_wait: { focus: [.4, .5] }, c5_read: { focus: [.4, .5] }, c5_burn: { focus: [.5, .5], focusP: [.46, .5, .66] }, c5_spring: { focus: [.4, .5] }, c5_pin: { focus: [.5, .5] }, c5_gate: { focus: [.6, .5], focusP: [.5, .5], how: 'pull' },
+    c5_street: { focus: [.4, .5] }, c5_knife: { focus: [.5, .4] }, c5_wait: { focus: [.4, .5], focusP: [.6, .5] }, c5_read: { focus: [.4, .5] }, c5_burn: { focus: [.5, .5], focusP: [.46, .5, .66] }, c5_spring: { focus: [.4, .5] }, c5_pin: { focus: [.5, .5] }, c5_gate: { focus: [.6, .5], focusP: [.5, .5], how: 'pull' },
   },
   // 声音：743 是人，757 是风。上元夜照样敲暮鼓，只是敲完不关坊门；夜深了改听更点（鼓报更、钟报点）。757 的城里没有鼓。冬春两季都没有虫
   sound({ g, w, x, k, panel: p, mode: M, quiet, st }) {

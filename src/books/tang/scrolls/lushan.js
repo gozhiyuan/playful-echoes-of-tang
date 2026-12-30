@@ -28,7 +28,7 @@ export default {
     // 前景
     { id: 'f1', art: 'baidi/f_branch', x: 1, z: 2.4, y: 5, h: 2.6, sway: .5, blur: 1.2, era: 725 }, { id: 'f2', art: 'baidi/f_reeds', x: 37.2, z: 2.6, dy: -1.3, h: 2, sway: 1, blur: 1.2, era: 725 }, { id: 'f3', art: 'baidi/f_branch', x: 35, z: 2.4, y: 5.2, h: 2.6, sway: .4, blur: 1.2, flip: 1, era: 725 }],
   items: { phone: { art: 'item/phone', h: .2 }, bowl: { art: 'item/bowl', h: .15 }, gourd: { art: 'item/gourd', h: .34 }, shoe: { art: 'item/shoe', h: .22 }, egg: { art: 'item/egg', h: .1 }, jiuzhan: { art: 'item/jiuzhan', h: .15 } },
-  cg: { c1_two: { focus: [.5, .45], focusP: [.2, .45, .82] }, c1_wall: { focus: [.5, .45] }, c1_third: { focus: [.5, .5] }, c1_yinhe: { focus: [.55, .4], focusP: [.27, .5, .68], how: 'push' }, c1_jacket: { focus: [.5, .45] } },
+  cg: { c1_two: { focus: [.5, .45], focusP: [.2, .45, .82] }, c1_wall: { focus: [.5, .45] }, c1_third: { focus: [.5, .5], focusP: [.32, .5, .66] }, c1_yinhe: { focus: [.55, .4], focusP: [.27, .5, .68], how: 'push' }, c1_jacket: { focus: [.5, .45] } },
   // 声音：725 是水，756 是没有水。瀑布按离 x 45.6 多远混远近两层；石台在瀑布上头。玩法 yinhe：盯住了，水就收掉
   sound({ w, x, k, panel: p, fog, mode: M, quiet }) {
     if (M?.id === 'yi') { const c = Math.max(0, 1 - M.c * 1.15), gone = M.ph !== 'play'; return { amb: gone ? { dream_lake: M.ph === 'fall' ? .55 : .25 } : { fall_near: .85 * c ** 1.6 * (M.round > 1 ? .8 : 1), fall_far: .5 * c, dream_lake: M.round > 1 ? .3 * M.c : 0 }, mus: null }; }
