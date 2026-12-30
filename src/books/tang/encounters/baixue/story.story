@@ -526,7 +526,8 @@
   @cam cen mid
   : 我从怀里掏出葫芦。墨是活的，还带着肚子的热气。
   岑参: 有纸，有笔，有墨。这回齐全了。
-  @act cen write 3
+  @goto cen gate_cen+-1.4,0,-1.2 face=gate_cen+-1.4,0,-2
+  @act cen write 3 at=gate_cen+-1.4,0,-2
   : 他把纸按在城门上，提起笔，站了很久。
   : 写完，折好，塞给武判官。
   > 我看见了。还是那两个字。平安。
@@ -659,7 +660,9 @@
 @end
 @cam cen near
 : 他又把纸按在城门上，借着雪光，把最后两句补上。
-@act cen write 3
+@goto cen gate_cen+-1.4,0,-1.2 face=gate_cen+-1.4,0,-2
+@act cen write 3 at=gate_cen+-1.4,0,-2 &
+@wait 1600
 岑参: “山回路转不见君，雪上空留马行处。”
 @if flag.bx_told
   我: 雪上不是空的。

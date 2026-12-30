@@ -544,7 +544,7 @@
   @goto me hz+2.75,0,.95 face=hz+3.6,0,1
   @act me write 1.8 at=hz+3.6,0,1 &
   @cam huabi near
-  @sfx scrape
+  @sfx dig
   : 我借她切羊肉的小刀，在墙上划了第四道。
   @prop dao off
   @cam huji near

@@ -719,7 +719,7 @@
   : 六张纸，没有人揭，自己一张一张落在墙根底下。
   薛涛: 你倒坐得住。
   @road x_xuetao_deng
-  @prop xt_ran at xue+.1,.02,.45
+  @prop xt_ran to xue+.1,.02,.45 1
   @act xue pickup 1.4 &
   @wait 700
   @prop xt_ran to xue/L 200

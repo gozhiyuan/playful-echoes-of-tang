@@ -361,7 +361,7 @@
 @fade clear 600
 : 泥水匠搬来一块新抹的灰板，叫他先在上头试。写坏了，刮掉不要钱。
 @cam board near
-@act libai write 2 &
+@act libai write 2 at=cui_me &
 @api ban 4
 @sfx brush_write
 @wait 1200
@@ -376,7 +376,7 @@
   : 墙根还靠着两块。头一块是“昔人”，第二块是“昔”。
 ? 您背得真熟。
   李白: 谁背它了！
-@act libai write 1.6 &
+@act libai write 1.6 at=cui_me &
 @wait 500
 @api ban 5
 @sfx brush_write
@@ -690,7 +690,7 @@
   @prop hh_b2 off
   @face libai gap_c
   @cam que near
-  @act libai write 2.4 &
+  @act libai write 2.4 at=gap_c &
   @wait 900
   @sfx brush_write
   @api mark
