@@ -53,7 +53,7 @@ def tube(path,r,color,J,W,n=8,tag='',twist=0):
 # ---------- 帽子头巾 ----------
 def futou(o,head,h1,h2,col,h=1.,knob=True,ties='down',band=True):
     """幞头：罗巾裹着巾子，前低后高往前倾一点，脑后两脚垂下（ties: down 垂 / out 翘 / none）"""
-    c=np.array([0,o['yb'],o['zc']]);w=o['w'];L=[(-.006,.0915,.113,.62),(.002,.0965,.1185,.9),(.013,.0985,.1205,1.05),(.026,.097,.1185,1.0),(.0285,.0935,.1145,.55),(.036,.0945,.1145,1.0),(.050,.0915,.110,1.12),(.063,.084,.101,1.18),(.074,.069,.084,1.15),(.082,.046,.058,1.1),(.085,.020,.026,1.1),(.0855,.001,.001,1.1)]
+    c=np.array([0,o['yb'],o['zc']]);w=o['w'];L=[(-.006,.0895,.112,.62),(.001,.0930,.1155,.9),(.013,.0940,.1165,1.05),(.027,.0930,.1155,1.0),(.0288,.0905,.1125,.55),(.036,.0905,.1120,1.0),(.050,.0860,.1065,1.08),(.063,.0765,.0955,1.12),(.074,.0610,.0770,1.12),(.082,.0410,.0530,1.1),(.086,.018,.024,1.1),(.0865,.001,.001,1.1)]
     out=[shell([(y*(h if y>.03 else 1),rx*w,rz*w,s) for y,rx,rz,s in L],c,head,44,col,tilt=(.010,-.030),fold=.006,seed=3,square=2.12,tag='hat')]
     if knob:out.append(ball(c+[0,.083*h,-.052],(.036*w,.034,.032),head,np.asarray(col)*1.12,20,12,.006,.12,'hat'))
     zb=o['zc']-.119*w;y0=o['yb']-.022
@@ -93,7 +93,7 @@ def skull(o,head,color,hw,front=None,seed=2,rough=1.,lift=.0025,stub=None,under=
     for _ in range(2):h[1:-1]=.25*h[:-2]+.5*h[1:-1]+.25*h[2:]
     half=np.r_[h,(h[1:-1]*[-1,1,1])[::-1]];n=len(half);c=np.array([0,o['eye']+.012,o['zc']-.004]);yb=o['nape'];up=o['top']-c[1];dn=c[1]-yb+.012;ax=o['ax'];zf,zb=.106*o['ax']/.0885,.100*(o['ax']/.0885)**.5
     def surf(D):   # 颅形：上半圆拱、下半收向后颈
-        D=nrm(D);ry=np.where(D[:,1]>0,up,dn*1.12);rz=np.where(D[:,2]>0,zf,zb);e=2.35;q=(np.abs(D[:,0]/ax)**e+np.abs(D[:,1]/ry)**e+np.abs(D[:,2]/rz)**e)**(-1/e);P=D*q[:,None];P[:,0]*=1-.16*sm(.02,.10,-P[:,1]);P[:,2]=np.where(P[:,2]<0,P[:,2]*(1-.40*sm(.015,.10,-P[:,1])),P[:,2]);return P+c
+        D=nrm(D);ry=np.where(D[:,1]>0,up,dn*1.12);rz=np.where(D[:,2]>0,zf,zb);e=2.35;q=(np.abs(D[:,0]/ax)**e+np.abs(D[:,1]/ry)**e+np.abs(D[:,2]/rz)**e)**(-1/e);P=D*q[:,None];P[:,0]*=1-.16*sm(.02,.10,-P[:,1]);P[:,2]=np.where(P[:,2]<0,P[:,2]*(1-.46*sm(.0,.085,-P[:,1])),P[:,2]);return P+c
     pole=np.array([0,-.10,-1.]);A=nrm(half-c);R=[];rng=np.random.default_rng(seed);lum=[]
     g=(np.sin(np.arange(n)*2*np.pi/n*21+.7)+.7*np.sin(np.arange(n)*2*np.pi/n*34+2.1))*.5
     om=np.arccos(np.clip(A@nrm(pole),-1,1))

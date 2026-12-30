@@ -30,7 +30,7 @@ CAST={
  'liuzongyuan_suoli':D(hat='douli',beard=SHORT,col=D(robe='#7f6d57',trim='#3f4b60')),
  'lishangyin':D(hairdo='top',col=D(robe='#5d5f6f',trim='#37374a')),
  # 船家茶棚
- 'boatman':D(hairdo='bald',knot=1,hair='#8d8a86',col=D(robe='#8a7a64',trim='#77684f')),
+ 'boatman':D(hairdo='bald',knot=1,ring=1,hair='#8d8a86',col=D(robe='#8a7a64',trim='#77684f')),
  'boatman_young':D(smile=0.2,hairdo='top',tie='#6b5a48',col=D(robe='#8f7d68',trim='#7a6a55')),
  'teagirl':D(smile=.9,hairdo='braids',tie='#a4483a',col=D(robe='#b3a06d',skirt='#7f8b86',trim='#97855a')),
  'tealady':D(smile=0.2,hairdo='low',col=D(robe='#8b9089',skirt='#6d6a62',trim='#767c76')),

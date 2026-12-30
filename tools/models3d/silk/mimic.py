@@ -29,7 +29,7 @@ def build(fp,info):
     for up,lo in((UPL,LOL),(UPR,LOR)):
         a,b=L[up],L[lo];c=(a+b).mean(0);n=len(up);m=5;h=(b-a);a0=a-h*.16-[0,.0022];b0=b+h*.06;rows=[];rest=[];C=[]
         for i in range(m):
-            t=i/(m-1);u=a0*(1-t)+b0*t;P=at(u);bulge=np.sin(np.linspace(0,np.pi,n))[:,None]*np.sin(np.pi*min(1,.25+t*.6));P=P+np.c_[np.zeros((n,2)),.0011+.0010*bulge];rows.append(P);r=at(a0);rest.append(r-np.c_[np.zeros((n,2)),np.full(n,.0030+.0002*i)]);k=(.94-.06*np.abs(np.linspace(-1,1,n)))*(1 if t<.95 else .22);k=k*(.80 if i==0 else 1);C.append(np.clip(np.outer(k,skin*np.array([1.,.93,.90])),0,1))
+            t=i/(m-1);u=a0*(1-t)+b0*t;P=at(u);bulge=np.sin(np.linspace(0,np.pi,n))[:,None]*np.sin(np.pi*min(1,.25+t*.6));P=P+np.c_[np.zeros((n,2)),.0011+.0010*bulge];rows.append(P);r=at(a0);rest.append(r+np.c_[np.zeros((n,2)),np.full(n,.0002+.0001*i)]);k=(.94-.06*np.abs(np.linspace(-1,1,n)))*(1 if t<.95 else .22);k=k*(.80 if i==0 else 1);C.append(np.clip(np.outer(k,skin*np.array([1.,.93,.90])),0,1))
         P,Q=np.concatenate(rows),np.concatenate(rest);p=Part(P,grid(m,n,False),np.concatenate(C),bone=info['head'],tag='lid')
         if p.N[:,2].mean()<0:p.F=p.F[:,::-1];p.fix()
         N=p.N.copy();q=Part(Q,p.F,p.C,p.J,p.W,N=N,tag='lid');q.T={'Blink':P-Q};ex.append(q)
@@ -38,7 +38,7 @@ def build(fp,info):
     vt=[0,.10,.34,.42,.86,1.]
     mid=seam.mean(0);sh=(seam-mid)*[.80,1]+mid
     for i in range(m):
-        t=vt[i];u=sh+np.c_[np.zeros(n),(-.12+t*1.12)*op*w];P=at(u)+[0,0,.0014];r=at(seam)-[0,0,.004+.0002*i];rows.append(P);rest.append(r);k=np.where((np.arange(n)<1)|(np.arange(n)>n-2),.0,1)[:,None];C.append(pal[i]*k+pal[3]*(1-k))
+        t=vt[i];u=sh+np.c_[np.zeros(n),(-.12+t*1.12)*op*w];P=at(u)+[0,0,.0022];r=at(sh)+[0,0,.0004+.0001*i];rows.append(P);rest.append(r);k=np.where((np.arange(n)<1)|(np.arange(n)>n-2),.0,1)[:,None];C.append(pal[i]*k+pal[3]*(1-k))
     P,Q=np.concatenate(rows),np.concatenate(rest);P=P+[0,-.0006,0];p=Part(P,grid(m,n,False),np.concatenate(C),bone=info['head'],tag='mouth')
     if p.N[:,2].mean()<0:p.F=p.F[:,::-1];p.fix()
     q=Part(Q,p.F,p.C,p.J,p.W,N=p.N.copy(),tag='mouth');q.T={'Speak':P-Q};ex.append(q);fp.T=T

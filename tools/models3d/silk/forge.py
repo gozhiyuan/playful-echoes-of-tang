@@ -108,12 +108,12 @@ def skullfit(info,r,hat):
                 w=info['px'][max(0,v-2):v+3,max(0,u-2):u+3].reshape(-1,3).mean(0)*np.array([1.,.955,.90])
                 if np.abs(w-(info['hc'] if not hat else np.array([.2,.19,.2]))).max()<np.abs(w-info['skin']).max():kk=max(1.0,g)+.035;break
         ks.append(kk)
-    ks[0]=min(ks[0],ks[1]-.02);ks=np.convolve(np.r_[ks[0],ks,ks[-1]],[.25,.5,.25],'valid') if not hat else np.array(ks)+.06;hl=X(c+(L[[10,338,297,332,284,251]]-c)*ks[:,None]);s=fp.P[:,2]>-.03+dz;from scipy.spatial import cKDTree
+    ks[0]=min(ks[0],ks[1]-.02);ks=np.convolve(np.r_[ks[0],ks,ks[-1]],[.25,.5,.25],'valid') if not hat else np.array(ks)+[.06,.06,.05,.02,-.05,-.08];hl=X(c+(L[[10,338,297,332,284,251]]-c)*ks[:,None]);s=fp.P[:,2]>-.03+dz;from scipy.spatial import cKDTree
     hl[0,0]=0;hl[:,0]=np.abs(hl[:,0]);tr=cKDTree(np.abs(fp.P[s][:,[0]])*[1]+0 if 0 else np.c_[np.abs(fp.P[s][:,0]),fp.P[s][:,1]]);z=[fp.P[s][i,2].max() for i in tr.query(hl,k=5)[1]];H=np.c_[hl,np.array(z)+.0012];e=[q for q in info['ears'] if q.P[:,0].mean()>0][0].P;a,b=e.min(0),e.max(0);xe=np.median(e[:,0])
-    side=[[xe-.004,b[1]+.010,b[2]+.006],[xe-.003,b[1]+.009,(a[2]+b[2])/2],[xe-.004,b[1]-.004,a[2]-.002],[xe-.006,(a[1]+b[1])/2,a[2]-.010],[xe-.012,a[1]-.004,a[2]-.022]];nape=a[1]-.024
+    side=[[xe-.004,b[1]+.010,b[2]+.006],[xe-.003,b[1]+.009,(a[2]+b[2])/2],[xe-.004,b[1]-.004,a[2]-.002],[xe-.006,(a[1]+b[1])/2,a[2]-.010],[xe-.012,a[1]-.004,a[2]-.022]];nape=a[1]-.014
     yb=max(1.52,H[0,1]-.012);d=info.get('hatv')
     if hat and d is not None:yb=X(np.array([[L[10,0],d]]))[0,1]+(.002 if hat!='band' else .020);yb=min(yb,eye+(eye-chin)*.60)   # 帽檐压在画上帽檐的位置
-    return dict(rim=np.r_[H,side,[[.044,nape+.002,-.050+dz],[.024,nape-.002,-.062+dz],[0,nape-.004,-.066+dz]]],top=top,ax=ax,zc=-.020+dz,eye=eye,nape=nape,w=ax/.0885,yb=yb+r.get('brim',0))
+    return dict(rim=np.r_[H,side,[[.046,nape+.004,-.054+dz],[.026,nape+.001,-.069+dz],[0,nape,-.074+dz]]],top=top,ax=ax,zc=-.020+dz,eye=eye,nape=nape,w=ax/.0885,yb=yb+r.get('brim',0))
 def beard_outline(L,b,pad=1.,n=13):
     """胡子在画上的轮廓（0..1）。b: (长, 下巴处半宽, 尖端半宽)，以两腮距离为 1"""
     ln,w0,w1=b;fw=np.linalg.norm(L[454]-L[234]);lip=L[17];ch=L[152];t=np.linspace(0,1,n);y=lip[1]+.012+(ch[1]-lip[1]+ln*fw)*t;cx=ch[0];kn=(ch[1]-lip[1])/max(1e-6,ch[1]-lip[1]+ln*fw);w=np.interp(t,[0,kn*.8,kn+.25*(1-kn),1],[w0*.72,w0,w0*.80,w1])*fw*pad;return np.r_[np.c_[cx-w,y],np.c_[cx+w,y][::-1]]
@@ -234,7 +234,10 @@ def make(id,a):
     def front_hair(P,N):
         uv=info['mod2img'](P[:,:2]);iy=np.clip((uv[:,1]*512).astype(int),0,511);ix_=np.clip((uv[:,0]*512).astype(int),0,511);c=px[iy,ix_];return np.clip(uv,.002,.998),(N[:,2]>.30)&(P[:,1]>o['eye']+.025)&(uv[:,1]>.01)&(np.hypot((uv[:,0]-info['Lb'][OVAL].mean(0)[0])/(abs(info['Lb'][356,0]-info['Lb'][127,0])/2*1.02),(uv[:,1]-info['Lb'][[127,356],1].mean())/(info['Lb'][[127,356],1].mean()-info['Lb'][10,1]))<r.get('pic',1.24))
     if bald:
-        sc=skin*np.array([.99,.965,.95]);st=r.get('stubble',0);H+=skull(o,ix['head'],sc,.09,under=info['fp'],rough=0,lift=.0004,front=front_hair,stub=lambda P,C:C*(1-st*.55*sm(0,.03,np.linalg.norm(P-np.r_[0,o['eye'],.1+dz],axis=1)-.10)[:,None]*(1-hexc(r.get('hair','#221f24')))))
+        def ring(P,C):   # 谢了顶的：两鬓和后脑还有一圈头发，往后收到小髻上
+            if not r.get('ring'):return C
+            z=P[:,2]-dz;ln=np.sin(np.arctan2(P[:,0],z)*70)*.5+np.sin(P[:,0]*900+P[:,1]*500)*.5;lim=o['eye']+.050+.105*sm(.0,.075,-z-.015)+.004*ln;k=(sm(-.006,.006,lim-P[:,1])*sm(-.008,.010,.045-z+.004*ln))[:,None];return C*(1-k)+hexc(r['hair'])*(.92+.12*ln)[:,None]*k
+        sc=skin*np.array([.99,.965,.95]);st=r.get('stubble',0);H+=skull(o,ix['head'],sc,.09,under=info['fp'],rough=0,lift=.0004,front=front_hair,stub=lambda P,C:ring(P,C)*(1-st*.55*sm(0,.03,np.linalg.norm(P-np.r_[0,o['eye'],.1+dz],axis=1)-.10)[:,None]*(1-hexc(r.get('hair','#221f24')))))
     else:H+=skull(o,ix['head'],hc,.09,under=info['fp'],front=front_hair if hat is None or hat=='band' else None)
     h1,h2=ix['hair'],ix['hair2'];hd=r.get('hairdo','top');kit.scale=[r['scale']]*3 if 'scale' in r else kit.scale;bc=hc*1.15;hk=dict(tie=hexc(r.get('tie') or r['ribbon']) if r.get('tie') or r.get('ribbon') else (.32,.14,.12))
     if hat in('futou','futou_out','futou_plain'):H+=futou(o,ix['head'],h1,h2,hexc(r.get('hatc','#23232b')),r.get('hath',1.),ties={'futou':'down','futou_out':'out','futou_plain':'none'}[hat])
@@ -252,7 +255,7 @@ def make(id,a):
         if hd=='low':H+=bun_low(o,ix['head'],bc,r.get('bun',1.))
         if hd=='twin':H+=twin(o,ix['head'],bc,hk['tie'],r.get('bun',1.),r.get('hang',False))
         if hd=='braids':H+=braids(o,ix['head'],ix['neck'],ix['chest'],bc,hk['tie'],r.get('braid',.27))
-    if bald and r.get('knot'):H+=bun_top(dict(o,top=o['top']-.022),ix['head'],hexc(r['hair']),None,.55,back=.040)
+    if bald and r.get('knot'):H+=bun_top(dict(o,top=o['top']-.006),ix['head'],hexc(r['hair']),None,.72,back=.034)
     if r.get('beard'):H.append(beard(info,r['beard'],r))
     for p in H+F:
         if p.U is None:pass

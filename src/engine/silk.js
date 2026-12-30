@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 const sat = (v) => Math.max(0, Math.min(1, v || 0));
 // 神情 → 四个键各推多少；eye 是眼皮常驻的量（笑眯眼、醉眼）
-const LOOKS = { normal: {}, smile: { Smile: .75, eye: .06 }, laugh: { Smile: 1, Speak: .62, eye: .4 }, happy: { Smile: .75 }, sad: { Concern: 1, eye: .22 }, worry: { Concern: .7 }, surprise: { Wide: 1, Speak: .4 }, serious: { Anger: .42 }, angry: { Anger: 1 }, drunk: { Smile: .5, eye: .4 }, closed: { eye: 1 } };
+const LOOKS = { normal: {}, smile: { Smile: .75 }, laugh: { Smile: 1, Speak: .62, eye: .2 }, happy: { Smile: .75 }, sad: { Concern: 1, eye: .1 }, worry: { Concern: .7 }, surprise: { Wide: 1, Speak: .4 }, serious: { Anger: .42 }, angry: { Anger: 1 }, drunk: { Smile: .5, eye: .3 }, closed: { eye: 1 } };
 const POSE = { laugh: 'laugh', cheer: 'laugh', clap: 'smile', dance: 'smile', hug: 'smile', wave: 'smile', toast: 'smile', sad: 'sad', wipe: 'sad', cough: 'sad', shiver: 'sad', startle: 'surprise', stumble: 'surprise', fall: 'surprise', angry: 'angry', scold: 'angry', swordform: 'serious', think: 'serious' };
 export class SilkFace {
   /** 这副身子是不是这一路的 */

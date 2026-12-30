@@ -15,7 +15,7 @@ import { reseat, needSeat } from './seat.js';
 import { handsOf, fingers } from './fingers.js';
 import { holds, place, gripped, empty, plumb, lipShift } from './holds.js';
 // 丝绸人的两种料子（材质名见 tools/models3d/silk/forge.py）：衣料有织纹，脸少一点阴影
-const SILK_MAT = { cloth: { tex: '', cloth: 1 }, face: { soft: .62, wash: .3, line: .3 } };
+const SILK_MAT = { cloth: { tex: '', cloth: 1 }, face: { soft: .9, wash: .3, line: .3 } };
 const loader = new GLTFLoader(), cache = new Map();
 export const ANIMALS = ['cat', 'deer', 'horse', 'monkey', 'crow', 'crane', 'donkey'];
 // ---------- 人物表与画质档：名字 → 文件 ----------
