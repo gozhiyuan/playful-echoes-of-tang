@@ -1,13 +1,19 @@
 // 手指。61 根骨头的人物（丝绸人一路）每只手十五节指骨，动作集里没有它们的轨，所以在这里补：站着是松开的手，走着微蜷，跑起来攥拳，
 // 作揖、递东西是平掌，指人伸食指；手里有东西时按那件东西的形状一节一节弯下去，碰着就停（wrap），拇指从对面压上来。
-// 弯多少只在换姿势、换东西时算一次，按手的大小记住；平时每帧只是把三十个角度往目标挪一点。31 根骨头的模型（手机、远景）全程不进来。
+// 弯多少只在换姿势、换东西时算一次，按手的大小记住；平时每帧只是把三十个角度往目标挪一点。31 根骨头的模型（手机）只借这里的手形去算怎么拿，手指不动。
 import * as THREE from 'three';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), Q = () => new THREE.Quaternion(), DIG = ['index', 'middle', 'ring', 'little', 'thumb'], RE = /^Silk_([LR])_(little|ring|middle|index|thumb)_([123])$/, clamp = (a, b, x) => Math.max(a, Math.min(b, x));
 export const CH = 20; // 一只手二十个数：四指各 [根节 中节 末节 张开]，拇指 [根节 中节 末节 对掌]，弧度
 const TH = 16, HAND = .06; // HAND：大人腕到中指根，米
+// 省料的身子（手机、低画质）只有手骨没有指骨。手骨的朝向和精细身子一样，照着补十五节看不见的，拿东西、扶东西的算法就都能用；手指本身不动
+const GHOST = [[-.0497, -.0336, .023], [-.0226, -.0228, .0023], [-.0109, -.0164, .0013], [-.0497, -.0336, .0077], [-.0259, -.025, .0008], [-.0129, -.0177, .0004], [-.0497, -.0336, -.0077], [-.0243, -.0239, -.0008], [-.0119, -.0171, -.0004], [-.0497, -.0336, -.023], [-.0185, -.02, -.0023], [-.0085, -.0148, -.0013], [-.0146, -.0087, .014], [-.0133, -.0089, .011], [-.024, -.027, .018]];
+function ghosts(root) {
+  const S = {}; for (const s of ['R', 'L']) { const o = root.getObjectByName('hand_' + s), p = o?.position; if (!o?.isBone) return null; const len = p.length(), e = s === 'R' ? 1 : -1; if (len < .1 || len > .4 || Math.abs(p.x / len * e + .829) > .03 || Math.abs(p.y / len + .559) > .03) return null; const k = len / .2363; S[s] = { side: s, bones: GHOST.map((v, i) => { const b = new THREE.Bone(); b.name = `Silk_${s}_${DIG[i / 3 | 0]}_${i % 3 + 1}`; b.position.set(v[0] * e, v[1], v[2]).multiplyScalar(k); b.parent = o; return b; }) }; }
+  S.ghost = true; return S;
+}
 /** 找齐两只手的指骨；不全就是 null。手的坐标：F 指尖方向，N 掌心朝外，T 拇指那一侧 */
 export function handsOf(root) {
-  const S = { R: null, L: null }; let n = 0; root.traverse((o) => { const m = o.isBone && RE.exec(o.name); if (!m) return; (S[m[1]] ||= { side: m[1], bones: [] }).bones[DIG.indexOf(m[2]) * 3 + +m[3] - 1] = o; n++; }); if (n !== 30) return null;
+  let S = { R: null, L: null }, n = 0; root.traverse((o) => { const m = o.isBone && RE.exec(o.name); if (!m) return; (S[m[1]] ||= { side: m[1], bones: [] }).bones[DIG.indexOf(m[2]) * 3 + +m[3] - 1] = o; n++; }); if (n !== 30 && !(n === 0 && (S = ghosts(root)))) return null;
   for (const s of ['R', 'L']) {
     const h = S[s], b = h.bones, ax = (o) => V().fromArray(o.userData.curlAxis || (o.name.includes('thumb') ? [0, s === 'R' ? -.83 : .83, s === 'R' ? .55 : -.55] : [0, 0, s === 'R' ? 1 : -1])).normalize(); h.hand = b[0].parent; h.F = b[3].position.clone().setZ(0).normalize(); h.flex = ax(b[3]); h.N = V().crossVectors(h.flex, h.F).normalize(); h.T = b[0].position.clone().sub(b[9].position); h.T.addScaledVector(h.F, -h.T.dot(h.F)).addScaledVector(h.N, -h.T.dot(h.N)).normalize();
     h.fan = V().crossVectors(h.F, h.T); h.opp = V().crossVectors(h.T, h.N); h.tflex = ax(b[12]); h.k = V(b[3].position.x, b[3].position.y, 0).length() / HAND; h.r = .0076 * h.k; h.off = b.map((o) => o.position.clone()); h.tip = [0, 1, 2, 3, 4].map((i) => h.off[i * 3 + 2].clone().multiplyScalar(i === 4 ? .5 : .82)); h.basis = new THREE.Matrix4().makeBasis(h.F, h.N, V().crossVectors(h.F, h.N)); /* 左手 F×N 是 -T */ h.key = s + Math.round(h.k * 1000);
@@ -71,6 +77,7 @@ const LIVE = {
 export function fingers(a, F, dt, t) {
   if (F.seed === undefined) { F.seed = 0; for (const c of String(a.id)) F.seed = (F.seed * 31 + c.charCodeAt(0)) % 97; } /* 录片子要每次一样，不用随机数 */ if (F.of !== a.clip) { F.of = a.clip; F.clip = (a.clip || '').replace(/_(sit|robe)$/, ''); } const clip = F.clip, live = LIVE[clip], u = a.act?.time || 0, k = 1 - Math.exp(-dt * 11);
   const aim = /^(point|pointup|scold)$/.test(clip) && !F.R.item ? .75 : 0; F.aim = (F.aim || 0) + (aim - (F.aim || 0)) * k; if (F.aim > .01) F.R.hand.quaternion.slerp(STRAIGHT, F.aim); // 指人的时候腕子是直的，食指才指得准
+  if (F.ghost) { for (const s of ['R', 'L']) { const h = F[s]; h.cur ||= new Float32Array(CH); h.cur.set(h.want || bare(clip, a.basePose, s)); } return; }
   for (const s of ['R', 'L']) {
     const h = F[s], g = h.want, to = g || bare(clip, a.basePose, s), c = h.cur || (h.cur = new Float32Array(to)); tmp.set(to); if (live && !(g && s === 'R' && clip !== 'play')) live(tmp, s, u); const life = g ? .006 : .035;
     for (let d = 0; d < 5; d++) { const w = Math.sin(t * (.43 + d * .07) + F.seed + d * 1.9 + (s === 'L' ? 2.4 : 0)) * life; tmp[d * 4] += w; tmp[d * 4 + 1] += w * .8; } // 手指从不真的一动不动

@@ -14,6 +14,8 @@
 
 看图：`node tools/models3d/look/look.cjs 出.jpg '{"ids":["dufu"],"shots":["front","bust","walk","sit"],"use":[""]}'`。每个人至少看：正面、侧面、全身、背面、走、坐。
 
+- 手机用的 31 根骨头身子也按同一套拿法拿东西（`fingers.js` ghosts 补看不见的指骨），只是手指不弯，手掌是摊着的。
+- 群众里离镜头最近的几个会换成真人物（`src/engine/extras.js`，几个看 `tiers.js` 的 real：网页 5、高清 8、手机 2、低 0）；谁能演谁写在 CASTING。
 - 一个人两个文件：`<id>.glb`（约 1.5 万面、61 根骨头）和 `<id>@lo.glb`（约 6 千面、31 根骨头，手机用）。
 - `models.js` 和各章 `models:` 里的 `stand` 是“还没有自己模型时借谁的”，文件一到自动让位；`file` 会一直压着，除非真要共用别人的模型，别写 `file`。
 - 小周随主角男女换身子：`xiaozhou_m`、`xiaozhou_f`。

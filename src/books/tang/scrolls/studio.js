@@ -18,5 +18,5 @@ export default {
     { id: 'note', art: 'studio/p_note', at: 'm_chair', dy: 1.1, z: 0, h: .22, era: 2026, if: 'flag.c8_noted' }, { id: 'cups', art: 'studio/p_cups', at: 'm_phone', dy: 1.06, z: -.28, h: .22, era: 2026, if: 'flag.c8_cups', fade: 1 },
     { id: 'chip', art: 'item/cup', at: 'm_lamp', dx: .8, dy: 1.06, z: -.28, h: .16, era: 2026, if: "flag.leave_cup7=='take' && !flag.c8_dream && flag.final!='stay'" }],
   items: { phone: { art: 'item/phone', h: .2 }, book: { art: 'studio/p_book', h: .26 }, cup: { art: 'item/cup', h: .16 }, mug: { art: 'studio/p_mug', h: .2 } },
-  cg: { c0_lift: { focus: [.5, .55], how: 'push' }, c8_hu: { focus: [.51, .5], how: 'push' }, c0_cat: { focus: [.55, .55], how: 'push' }, c8_full: { focus: [.5, .5], how: 'pan' }, c8_moon: { focus: [.6, .4], focusP: [.4, .5], how: 'pull' } },
+  cg: { c0_lift: { focus: [.5, .55], how: 'push' }, c8_hu: { focus: [.51, .5], how: 'push' }, c0_cat: { focus: [.5, .55], focusP: [.46, .5, .66], how: 'push' }, c8_full: { focus: [.5, .5], how: 'pan' }, c8_moon: { focus: [.6, .4], focusP: [.4, .5], how: 'pull' } },
 };

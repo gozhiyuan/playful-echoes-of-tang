@@ -11,9 +11,12 @@ heads('face','mo_a_f',[
 heads('face','mo_b_f',[
  ('m','a Tang copyist scholar aged forty, very lean long pale face, hollow cheeks, tired narrow eyes, thin black moustache and thin chin beard, one small smudge of black ink on his cheek, '+CAP+', blue-grey robe with a flat round neckline','absorbed, slightly puzzled, mouth closed'),
  ('m','a Tang gatekeeper aged fifty-five, heavy square face, bags under the eyes, deep lines beside the mouth, short grizzled beard, '+KNOT('black')+', dark brown coarse cross-collar robe','impatient, one eyebrow raised, mouth closed')],4)
+# 胡商：要正面，五官看得清
+heads('face','mo_hu_f',[('m',"a Sogdian merchant from Samarkand aged forty-five in Tang China, clearly Central Asian: deep-set hazel eyes, high narrow prominent nose, strong thick eyebrows, sun-browned skin, thick full dark-brown beard joined to the moustache and trimmed short so that the lips show, a tall pointed soft felt cap worn high above the brows, a close-fitting madder-red Sogdian kaftan with two wide turned-back lapels of ochre patterned silk",'shrewd and good-humoured, mouth closed, looking straight at us')],3)
 # 小周：跟已有的 sad / surprise 是同一个人
 XZ='the young woman in the reference picture, exactly the same face, same short black bob with a fringe, same thin round glasses whose thin arms run straight back to the ear, same orange-red down jacket with a pale grey fleece collar, same brown checked scarf'
 heads('face','mo_xz_f',[('f',XZ,'calm and friendly, listening, mouth closed, dry cheeks'),('f','the same young woman again, '+XZ,'a warm smile with closed lips, eyes slightly narrowed, dry cheeks')],3,'present-day China, the year 2024')
 for o in J:
+    if o['id']=='mo_hu_f':o['prompt']=o['prompt'].replace('turned three-quarters towards the left','facing us almost straight on, both eyes and both cheeks fully visible, nothing covering the face')
     if o['id']=='mo_xz_f':o.update(ref=['out/c8_xz_f.png'],refw=640)
 if __name__=='__main__':dump()

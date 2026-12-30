@@ -2,3 +2,4 @@
 mo_a_f face face envoy_normal,groom_normal,shisheng_normal,laolu_normal --cols 4
 mo_b_f face face qt_shu_normal,menfang_normal --cols 2
 mo_xz_f face face xiaozhou_normal,xiaozhou_smile --cols 2
+mo_hu_f face face hu_shang_normal --cols 1

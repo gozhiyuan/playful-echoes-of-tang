@@ -224,6 +224,7 @@
 @warp me elm_b
 @show wu elm
 @pose wu idle
+@prop bei at wu/B model=quilt_on
 @fade clear 900
 @cam wu mid
 : 他披着被子出来，一只脚穿着靴子。
@@ -297,6 +298,7 @@
 @cam free
 
 ## bx_ice
+@prop bei off
 @goto cen ice
 @cam ice wide
 : 冰从崖上挂到底，一道一道，青的。底下是裂了又冻、冻了又裂的纹。
@@ -343,10 +345,26 @@
 : 送客的酒。炭火烧得人脸疼，后背还是冷的。
 @cam gen near
 将军: 拿我的角弓来！送人，得射一箭。
-: 弓抬上来了。将军拉，没动。换了个人拉，也没动。
+@pose gen idle
+@prop gong at gen/L model=jiaogong
+@cam gen mid
+@wait 500
+@tremble gen .09
+: 弓抬上来了。将军拉，没动。
+@tremble gen none
 将军: 天太冷。筋冻硬了。
-@cam cook near
+@prop gong off
+@prop gong at cook/L model=jiaogong
+@pose cook idle
+@cam cook mid
+@tremble cook .1
+: 换了个人拉，也没动。
+@tremble cook none
 火长: 六月里也没动。
+@prop gong off
+@pose cook sit
+@pose gen sit
+@cam gen near
 将军: 六月太热。
 @cam pipa near
 : 胡琴、琵琶、羌笛一起响，三个人三个调。手冻的。
@@ -356,10 +374,17 @@
 @act cen toast 1.8
 岑参: 那年我初出塞，马上相逢，没有纸笔。是他，把平安报到我家的！
 @sfx clink
-@cam wu near
+@prop bei2 at wu/R model=cup
+@cam wu mid
+@pose wu idle
+@act wu drink 1.6 &
 : 满帐叫好。武判官站起来，喝了。
+@act cen toast 1.4 &
 岑参: 再敬一杯！替我报过平安的人！
+@act wu drink 1.4
+@act wu stumble &
 : 又喝了。这回没有站稳。
+@prop bei2 off
 武判官: 我去看看马。
 @goto wu door speed=1.8
 @hide wu
