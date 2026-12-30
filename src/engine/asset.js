@@ -1,5 +1,5 @@
 // 静态资源入口：路径 → 带内容哈希的网址；取数带重试；空闲时按章预取。开发时与 --mode artifact 时路径原样。
-import MAP from 'virtual:assets';
+import MAP, { CUT } from 'virtual:assets'; // CUT：单页版里，每段声音在它那一包 mp3 里的 [起点, 长度]
 import { packOf, TYPE } from './pack.js';
 /** A('models/cat.glb') → 'assets/models/cat.1a2b3c4d.bin' */
 export const A = (p) => 'assets/' + (MAP?.[p] || p);
@@ -8,7 +8,8 @@ export const under = (pre) => MAP ? Object.keys(MAP).filter((k) => k.startsWith(
 const nap = (ms) => new Promise((r) => setTimeout(r, ms));
 const PK = new Map(); // 最近用过的包
 async function unpack(k, p, o) {
-  let e = PK.get(k); if (!e) { e = net(k, o).then((r) => r.json()); e.catch(() => PK.delete(k)); } PK.delete(k); PK.set(k, e); if (PK.size > 14) PK.delete(PK.keys().next().value);
+  let e = PK.get(k); if (!e) { e = net(k, o).then((r) => k.endsWith('.mp3') ? r.arrayBuffer() : r.json()); e.catch(() => PK.delete(k)); } PK.delete(k); PK.set(k, e); if (PK.size > 14) PK.delete(PK.keys().next().value);
+  if (k.endsWith('.mp3')) { const c = CUT?.[p], buf = await e; if (!c) throw Object.assign(new Error('404 ' + p), { final: 1 }); return new Response(buf.slice(c[0], c[0] + c[1]), { headers: { 'content-type': TYPE.mp3 } }); }
   const b = (await e)[p]; if (b == null) throw Object.assign(new Error('404 ' + p), { final: 1 }); const t = atob(b), u = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) u[i] = t.charCodeAt(i); return new Response(u, { headers: { 'content-type': TYPE[p.split('.').pop()] || 'application/octet-stream' } });
 }
 export function grab(p, o) { const k = __MODEL_JSON__ && packOf(p); return k ? unpack(k, p, o) : net(p, o); }

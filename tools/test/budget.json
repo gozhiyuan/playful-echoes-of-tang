@@ -1,6 +1,6 @@
 {
  "说明": "性能与大小的上限，只在这里改。build 量的是包；look 量的是每章那几个看点：draws=绘制调用，tris=三角形（千），tex=贴图数。改大之前先看看是不是真的需要。",
- "build": { "artifact": { "files": 512, "totalMB": 300 }, "dist": { "files": 20000, "totalMB": 260 }, "titleMB": 10, "titleIdleMB": 12, "chapterMB": 20 },
+ "build": { "artifact": { "files": 512, "totalMB": 262 }, "dist": { "files": 20000, "totalMB": 260 }, "titleMB": 10, "titleIdleMB": 12, "chapterMB": 20 },
  "look": { "draws": 260, "tris": 1400, "tex": 90, "chapters": { "ch2": { "tris": 1600 } } },
  "phoneNote": "2026-12：人物换成脸和衣料分开上色的新身子，每人多一次绘制；ch1 杏林边上人最多，165→172",
  "phone": { "tris": 500, "draws": 150, "shaders": 60, "texMB": 80, "chapters": { "ch1": { "draws": 172 } } }

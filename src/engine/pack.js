@@ -1,5 +1,7 @@
-// 线上页面一次最多放 512 个文件：那种构建（--mode artifact）里，把总是一起用的小图小音效封成一包（JSON，路径 → base64）。
+// 线上页面一次最多放 512 个文件：那种构建（--mode artifact）里，把总是一起用的小图小音效封成一包：图和模型是 JSON（路径 → base64）；声音直接首尾相接成一个 mp3，按字节位置切。
 // 打包（vite.config.js）和取用（asset.js 的 grab）共用这一张规则。给 <img> 用的图一律经 asset.js 的 pic()，别直接写 A()。
+// 外传里这些人还会去别的街上当路人（extras.js 的 CASTING）：各自单放，免得为一张脸下一整包
+const LOOSE = /^models\/(pp_ke|pp_shan|qt_zhang|qt_gao|qt_shu|qt_bing|qt_ji[12]|qt_shuang|hh_cui|hh_jiang|bx_cook|bx_pipa|xt_niu|fq_master|ym_mu|ym_tong|w8_douzi|w8_ajiu)\.json$/;
 const RULES = [
   // 总在一处出场的人：一篇外传、一段今天的街景、一家人（@lo 是给手机的轻模型，另成一包）
   [/^models\/(qt|ym|hh|bx|pp|fq|xt|w8)_\w+?(@lo)?\.json$/, 'mdl_$1$2'], [/^models\/(?:cuihu\w*|shiyi|laowei)(@lo)?\.json$/, 'mdl_zhuang$1'], [/^models\/weiba\w*?(@lo)?\.json$/, 'mdl_w8$1'],
@@ -34,5 +36,5 @@ const RULES = [
   [/^models\/(?:crane|crow|monkey|deer|donkey)\.json$/, 'mdl_beast'],
   [/^audio\/studio\/journey_c(\d)\w*_(zh|en)\.mp3$/, 'narr_$1_$2'], // 我的电影：一章的旁白、后来补的句子、外篇，总是一起念
 ];
-export function packOf(p) { for (const [re, n] of RULES) { const m = re.exec(p); if (m) return 'pk/' + n.replace(/\$(\d)/g, (_, i) => (m[i] || '').replace('@', '-')) + '.json'; } return null; }
+export function packOf(p) { if (LOOSE.test(p)) return null; for (const [re, n] of RULES) { const m = re.exec(p); if (m) return 'pk/' + n.replace(/\$(\d)/g, (_, i) => (m[i] || '').replace('@', '-')) + (p.endsWith('.mp3') ? '.mp3' : '.json') /* 声音首尾相接还是一个能播的 mp3，不用 base64，省四分之一 */; } return null; }
 export const TYPE = { webp: 'image/webp', mp3: 'audio/mpeg', json: 'application/json', png: 'image/png', jpg: 'image/jpeg' };
