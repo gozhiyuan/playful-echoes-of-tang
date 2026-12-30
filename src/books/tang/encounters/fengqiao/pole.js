@@ -8,7 +8,7 @@ const BUMP = ['苇子刷了一脸。底下是泥。', '一只水鸟骂了一句�
 export default async function run(ctx) {
   const { game: g, world: w, player, input } = ctx, L = new Layer(ctx), snd = new Snd(ctx), E = w.ear, me = player.actor, B = w.skiff, pole = w.pole; player.lock(true);
   const F0 = G.uFog.value.clone(), S = { x: FROM[0], z: FROM[1], h: FROM[2], vx: 0, vz: 0 }; let t = 0, stroke = 0, push = 0, n = 0, bellT = 2.6, beanT = 2, bumps = 0, bumpT = 0, bi = 0, way = 0, seen = 0, fishT = 0, brT = 0, land = 0, quiet = 0, listen = 0, heard = 0, over = 0, done; const end = new Promise((r) => { done = r; });
-  w.skiffIdle = false; pole.visible = true; B.rotation.set(0, S.h, 0); w.follow(); w.cam.dist = 6.4; w.cam.yaw = S.h + Math.PI + .25; w.cam.pitch = .2; w.cam.snap = 1; me.fly = true; me.basePose = 'idle'; me.play('row', .3);
+  w.skiffIdle = false; pole.visible = true; B.rotation.set(0, S.h, 0); w.follow(); w.cam.dist = 6.4; w.cam.yaw = S.h + Math.PI + .25; w.cam.pitch = .2; w.cam.snap = 1; me.fly = true; me.basePose = 'idle'; me.play('row', .3); const glim = w.lamp(S.x, 1.7, S.z, 4.6, '#8fb0d8', .75); // 水面返的一点天光：看得见自己和这条船，别的还是黑的
   E.hit = (q) => { if (q.id !== 'bell' || over) return; heard++; if (heard < 4) L.say('n', ['（一。）', '（二。）', '（三……苇子那边有东西在动。）'][heard - 1], { at: me, ms: heard > 2 ? 2600 : 1300, kind: 'think', dy: 1.9 }); };
   const stop = ctx.tick((dt) => {
     dt = Math.min(dt, .1); t += dt; const mv = input.move, a = w.cam.yaw; let x = mv.x, y = -mv.y, m = Math.hypot(x, y), tx = x * Math.cos(a) + y * Math.sin(a), tz = -x * Math.sin(a) + y * Math.cos(a);
@@ -32,9 +32,9 @@ export default async function run(ctx) {
     fishT -= dt; brT -= dt; const fd = Math.hypot(S.x - w.fishBoat.position.x, S.z - w.fishBoat.position.z); if (fd < 8 && fishT < 0) { fishT = 14; L.say('f', bumps % 2 ? '寺里不点灯。点灯的是我。' : '又来一个冲着灯来的。鱼也这样。', { at: w.actors.get('granny') || w.fishBoat, ms: 2600, dy: 1.5 }); } if (t > 14 && Math.hypot(S.x - 38, S.z + 8) < 8 && brT < 0) { brT = 16; L.say('s', '这边是桥！你刚从这边走的！', { at: w.actors.get('soldier') || me, ms: 2400 }); }
     if (!land && Math.hypot(S.x - TO[0], S.z - TO[1]) < 3.4) { land = 1; g.ui.goal?.('到了', null); }
     if (land && last && !over) { land += dt; if (land > 2.6 && Math.hypot(S.x - TO[0], S.z - TO[1]) < 1.6) { over = 1; done(); } }
-    L.update(dt);
+    glim.p.set(S.x + Math.sin(w.cam.yaw) * 1.6, 1.9, S.z + Math.cos(w.cam.yaw) * 1.6); L.update(dt);
   });
   ctx.hint('跟着钟声过河'); L.tip(input.touch ? '推杆撑船。松开手，船自己漂，听得清楚' : '方向键撑船。松开手，船自己漂，听得清楚', 6); setTimeout(() => !over && L.tip('钟声推过来的时候别动，看圈从哪边来', 5), 9000);
-  try { await end; } finally { stop(); E.hit = null; E.speed = null; E.lit = 0; L.dispose(); pole.visible = false; w.skiffIdle = true; me.fly = false; me.play('idle', .3); me.pos.set(-4, w.heightAt(-4, -52.6), -52.6); w.api.skiffTo(g, TO[0], TO[1], 90); w.light(w.era); w.cam.dist = 5; player.lock(false); }
+  try { await end; } finally { stop(); E.hit = null; E.speed = null; E.lit = 0; L.dispose(); w.lamps.splice(w.lamps.indexOf(glim), 1); w.lampT = 0; pole.visible = false; w.skiffIdle = true; me.fly = false; me.play('idle', .3); me.pos.set(-4, w.heightAt(-4, -52.6), -52.6); w.api.skiffTo(g, TO[0], TO[1], 90); w.light(w.era); w.cam.dist = 5; player.lock(false); }
   g.state.flags.fq_cross = Math.round(t); g.state.flags.fq_bumps = bumps; return { result: 'win', stars: bumps < 1 ? 3 : bumps < 4 ? 2 : 1, score: bumps, detail: [['碰着苇滩', bumps + ' 回'], ['停下来听', Math.round(listen) + ' 息'], ['用了', Math.round(t) + ' 息']] };
 }

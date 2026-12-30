@@ -23,7 +23,8 @@ const CSS = `
 @keyframes md-hit{0%{transform:scale(1.2)}100%{transform:none}}
 .md-pips{display:flex;gap:7px}.md-pips i{width:9px;height:13px;border-radius:55% 55% 50% 50%/70% 70% 40% 40%;background:#efe4cc;box-shadow:0 0 0 1px rgba(30,26,22,.55),0 1px 6px rgba(0,0,0,.4);transition:.4s}.md-pips i.off{background:rgba(40,35,30,.35);transform:scale(.7)}
 .md-pips.stone i{border-radius:46% 54% 50% 50%/60% 52% 48% 40%;width:14px;height:11px;background:#5a554d;box-shadow:0 0 0 1.5px rgba(243,235,217,.75)}.md-pips.stone i.off{background:transparent;box-shadow:0 0 0 1px rgba(70,64,56,.45)}
-.md-tip{position:absolute;left:50%;top:calc(max(14px,env(safe-area-inset-top)) + 66px);transform:translateX(-50%);font-size:clamp(15px,2.3vmin,19px);letter-spacing:.06em;color:#fdf3dd;background:radial-gradient(closest-side,rgba(28,24,21,.72),rgba(28,24,21,.5) 60%,transparent);padding:.5em 2.4em;opacity:0;transition:opacity .4s;white-space:nowrap}.md-tip.in{opacity:1}
+.md-tip{position:absolute;left:50%;top:calc(max(14px,env(safe-area-inset-top)) + 66px);transform:translateX(-50%);font-size:clamp(15px,2.3vmin,19px);letter-spacing:.06em;color:#fdf3dd;padding:.5em 2.4em;opacity:0;transition:opacity .4s;white-space:nowrap;isolation:isolate}
+.md-tip::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(24,20,17,.8);mask:var(--tex-strip) center/100% 100% no-repeat}.md-tip.in{opacity:1}
 .md-veil{position:absolute;inset:0;opacity:0;transition:none}
 @media (max-width:1000px){.md-hud{top:calc(max(14px,env(safe-area-inset-top)) + 58px)}.md-tip{top:calc(max(14px,env(safe-area-inset-top)) + 122px)}}
 @media (max-width:560px){.md-tip{white-space:normal;width:82vw;text-align:center}.md-hud{top:calc(max(14px,env(safe-area-inset-top)) + 84px)}.md-tip{top:calc(max(14px,env(safe-area-inset-top)) + 150px)}}

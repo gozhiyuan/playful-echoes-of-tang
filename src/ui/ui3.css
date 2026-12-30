@@ -86,3 +86,6 @@
 /* 局内墨条：外传里右上角多一个“归卷”，窄了会压上去，就挪到按钮下头一行 */
 @media (max-width:1180px) and (min-aspect-ratio:3/4){.exploring .meter{top:calc(66px + var(--sat))}}
 .v2mode :is(.jz-h,.jn-h,.dy-h,.bm-h){box-sizing:border-box;width:max-content;max-width:min(94vw,46em);padding:6px 34px;isolation:isolate}.v2mode :is(.jz-h,.jn-h,.dy-h,.bm-h)::before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(20,17,15,.78);mask:var(--tex-strip) center/100% 100% no-repeat} /* 玩法开头那句提示：天亮的地方白字看不见，垫一条墨 */
+.v2.exploring .roam{color:var(--cin);text-shadow:none} /* 浅绢条上金字看不见，用朱 */
+.drift .dr-hint{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:94vw;padding:7px 34px;isolation:isolate}.drift .dr-hint::before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(240,231,209,.92);mask:var(--tex-strip) center/100% 100% no-repeat}
+:has(>.overboard)>.eot-toasts{left:auto;right:calc(20px + var(--sar));align-items:flex-end;bottom:34vh} /* 扔诗稿：纸在正中，得分条靠边 */
