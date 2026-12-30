@@ -81,6 +81,6 @@ def horse_like(b,o):
     b.clip('idle',D.get('idle',12),idle); b.clip('graze',8,graze); b.clip('eat',2.4,eat,fps=20); b.clip('alert',3,alert); b.clip('toss',1.7,toss,fps=20); b.clip('shake',1.5,shake,fps=40); b.clip('nod',1.6,nod); b.clip('paw',2.4,paw,fps=24)
     if 'water' in y: b.clip('drink',3,drink)
     b.speed=g.speed; return g
-def horse(b): return horse_like(b,dict(toe=.105,heel=.020,ah=.36,walk=(.36,1.0),trot=(.34,.60),run=(.38,.47),lift=(.15,.22,.30),noses=dict(low=(1.12,.98,8),ground=(.045,.92,34,9.,-.03),water=(.17,.96,24,8.,-.03),hand=(1.02,1.10,-14),high=(1.60,.95,-12))))
+def horse(b): return horse_like(b,dict(toe=.105,heel=.020,ah=.36,walk=(.36,1.0),trot=(.34,.60),run=(.38,.47),lift=(.15,.22,.30),noses=dict(low=(1.12,.98,8),ground=(.045,.92,34,9.,-.03),water=(.17,.96,24,8.,-.03),hand=(1.30,1.10,-6),high=(1.60,.95,-12))))
 def donkey(b): return horse_like(b,dict(toe=.095,heel=.020,ah=.36,walk=(.32,.92),trot=(.30,.54),run=(.34,.46),lift=(.13,.19,.26),bob=1.25,stretch=(6,4,-6),leap=.04,tailrun=20,noses=dict(low=(.86,1.05,6),ground=(.045,.99,30,6.,-.03),water=(.17,1.02,20,5.,-.03),hand=(.98,1.18,-16),high=(1.36,1.02,-14))))
 def deer(b): return horse_like(b,dict(toe=.088,heel=.020,ah=.36,walk=(.34,1.05),trot=(.34,.58),run=(.40,.52),lift=(.17,.24,.34),bob=1.35,collect=.5,stretch=(-2,1,0),leap=.13,flex=9.,tailrun=95,runkw=dict(duty=.21,td=dict(LH=0.,RH=.07,LF=.42,RF=.50)),noses=dict(low=(1.34,1.17,14),ground=(.045,.98,52,10.,-.03),water=(.17,1.02,44,9.,-.03),hand=(1.05,1.18,18),high=(1.80,.93,-6))))

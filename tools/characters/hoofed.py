@@ -220,7 +220,7 @@ def roach(b,tufts,h0,h1,wd,col,t0=.06,t1=.985,thick=.019):
         _,i=tr.query(P); v=P-C[i]; h=(v*O[i]).sum(1); a_=np.abs((v*Tn[i]).sum(1)); H_=np.maximum(prof[i],1e-3); t_=thick*(1-.55*np.clip(h/np.maximum(H_,.03),0,1)); return .55*np.maximum(np.maximum(np.abs(P[:,0])-t_,h-H_),np.maximum(-h-.035,a_-.012))
     lo=C.min(0)-[.05,.08,.13]; hi=C.max(0)+[.05,.13,.08]; cc=hexc(col)
     def cl(P,N): _,i=tr.query(P); h=((P-C[i])*O[i]).sum(1)/np.maximum(prof[i],.02); st=np.sin(s[i]*420+3*np.sin(s[i]*37))*.5+.5; return cc*(.80+.28*np.clip(h,0,1)+.16*st)[:,None]
-    b.lump(f,lo,hi,.0095,700 if tufts else 520,cl,lambda P:b.W(C[tr.query(P)[1]]))
+    b.lump(f,lo,hi,.0095,540 if tufts else 400,cl,lambda P:b.W(C[tr.query(P)[1]]))
     # 额前那一绺
     fl=sweep([(*b.H(-.05,.040),.026,.022),(*b.H(.04,.074),.026,.026),(*b.H(.13,.092),.018,.022),(*b.H(.22,.096),.010,.015),(*b.H(.29,.092),.003,.005)],10); b.lump(fl,b.H(.1,.08)-.13,b.H(.1,.08)+.13,.0075,170,lambda P,N:cc*(.85+.25*(np.sin(P[:,0]*400)*.5+.5))[:,None],'head')
 def shag(b,col,seed=2):
@@ -266,15 +266,15 @@ def tack(b,o):
         if o.get('flower'):
             for zc,yc,rr in ((0.,.93,.060),(-.55,.98,.036),(.55,.98,.036)): q=np.hypot((Vv-zc)*.27,y-yc); a=np.arctan2((Vv-zc)*.27,y-yc); c=c+(hexc(o['flower'])-c)*(ss(rr*1.12,rr*.92,q/(.78+.22*np.cos(a*6)))*(q>rr*.32))[...,None]
         return c
-    B=((1-.024/.28,1-.058/.28),(.024,.058)); b.drape(-.315,.245,.014,o.get('yb',.79),25,13,c1,hang=.030,corner=.13,bands=B)
-    b.drape(-.262,.205,.026,1.03,17,9,lambda U,Vv,P,lo:np.where((np.minimum(lo,(1-np.abs(Vv))*.23)<.022)[...,None],hexc(o['padrim']),hexc(o['pad'])),hang=.018,corner=.05,thick=.014,bands=((1-.022/.23,),(.022,)))
+    B=((1-.024/.28,1-.058/.28),(.024,.058)); b.drape(-.315,.245,.014,o.get('yb',.79),19,11,c1,hang=.030,corner=.13,bands=B)
+    b.drape(-.262,.205,.026,1.03,13,7,lambda U,Vv,P,lo:np.where((np.minimum(lo,(1-np.abs(Vv))*.23)<.022)[...,None],hexc(o['padrim']),hexc(o['pad'])),hang=.018,corner=.05,thick=.014,bands=((1-.022/.23,),(.022,)))
     # 鞍：前桥高而直，后桥低而斜，中间一兜皮
     PO=(.150,14,1.27,.170,.225,.025); CA=(-.215,-34,1.27,.200,.190,.025)
     def plate(P,z0,tilt,cy,rx,ry,th): q=(P-V(0,cy,z0))@rot('x',tilt); e=np.sqrt((q[:,0]/rx)**2+(np.maximum(q[:,1],0)/ry)**2); return smax(smax(np.abs(q[:,2])-th,(e-1)*min(rx,ry)*.8,.016),-(f(P)-.030)*.9,.006)
     def seat(P): d=f(P); y=P[:,1]; zz=(P[:,2]+.030)/.165; return smax(smax(d-.062-.022*np.clip(np.abs(zz),0,1.1)**2,-(d-.018),.010)*.9,smax(np.abs(P[:,2]+.030)-.195,1.15+.05*zz**2-y,.03),.012)
     def sc(P,N):
         s_=seat(P); pl=np.minimum(plate(P,*PO),plate(P,*CA))<s_-.001; c=hexc(o['seat'])*(.86+.24*ss(.0,1,N[:,1]))[:,None]; return np.where(pl[:,None],hexc(o['wood'])*(.9+.25*ss(-.2,1,N[:,1]))[:,None],c)
-    b.lump(lambda P:smin(np.minimum(plate(P,*PO),plate(P,*CA)),seat(P),.022),(-.26,1.08,-.45),(.26,1.56,.30),.0085,850,sc,'spine')
+    b.lump(lambda P:smin(np.minimum(plate(P,*PO),plate(P,*CA)),seat(P),.022),(-.26,1.08,-.45),(.26,1.56,.30),.0085,680,sc,'spine')
     for z0,tl,cy,rx,ry,th in (PO,CA): # 桥沿包一道金
         an=np.linspace(-1.42,1.42,15); R=rot('x',tl); b.tube([(*(V(0,cy,z0)+R@V(np.sin(q)*rx*.97,np.cos(q)*ry*.97,0)),.021,.010) for q in an],gold,'spine',6,15,flat=tuple(R@V(0,0,1)))
     # 肚带、攀胸、后鞦
@@ -296,7 +296,7 @@ TACK=dict(
  horse_pingan=dict(metal='#a08050',mud='#3c4a56',rim='#5a4636',flower=None,pad='#6a5a48',padrim='#4c3c30',seat='#4a3226',wood='#38271f',strap='#4e3426',yb=.86))
 def horse(name='horse'):
     b=Quad(name,HORSE,scale=.97); c_=COATS[name]; b.skel=[(n,p,(tuple(b.H(*HORSE['eye'][:2])) if n=='lids' else q)) for n,p,q in b.skel]; b.J['lids']=b.H(*HORSE['eye'][:2])
-    b.body(.0125,7000 if name=='horse_wuhua' else 5600,horsecoat(name),(-.40,-.02,-.86),(.40,1.94,1.04))
+    b.body(.0125,5600 if name=='horse_wuhua' else 4800,horsecoat(name),(-.40,-.02,-.86),(.40,1.94,1.04))
     b.ears(dict(h=.125,w=.030,splay=9,turn=22,tip=8,vox=.0052,tris=150),(c_['top'] if name!='horse_wuhua' else '#a4adb6',c_['mane']),'#d9b8a4')
     b.eyes(*HORSE['eye'],c_['iris'],mix(c_['top'],'#1c1210',.35))
     if name=='horse_qiang': shag(b,c_['mane']); loosetail(b,c_['mane']); bridle(b,'#b59a68','#8a7a50',rope=True)
