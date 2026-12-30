@@ -992,6 +992,7 @@
 : 王维的手指动了一下，指着林子那边。
 @set c3_deer_here
 @show deer
+@pose deer graze
 @cam deer mid
 : 它在那里不知道站了多久。
 : 低头吃了一口，抬起来，嚼着，看我。
@@ -999,6 +1000,8 @@
   @set c3_deer called
   @heart hao 1
   我: 裴迪！在这儿！
+  @act deer alert .7 &
+  @wait 600
   @hide deer
   : 它一跳就没了。树枝晃了三下。
   裴迪: ……什么在那儿？你在哪儿？我在哪儿？

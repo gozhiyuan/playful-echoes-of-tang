@@ -44,6 +44,7 @@
 @codex x_bx_nian
 @set bx_snow 0.35
 @cam horse mid
+@act horse toss &
 陈金: 平安，走。
 : 应声的是那匹马。
 我: 它叫平安？
@@ -483,6 +484,7 @@
 @fade clear 1800
 : 酒散了，天也快黑了。风停了，雪还在下。
 : 东门外头，平安已经备好了鞍。
+@act horse paw &
 @if flag.bx_ink
   @cam cen mid
   : 我从怀里掏出葫芦。墨是活的，还带着肚子的热气。

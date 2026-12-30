@@ -508,6 +508,7 @@
 贾岛: “月下”，还是“月里”？
 @emote hanyu 汗
 @cam donkey near
+@act donkey eat 4.8 &
 : 驴停下来，把韩愈袖子里的公文抽出来一角，嚼了。
 @wait 1300
 @cam x_end_me wide
