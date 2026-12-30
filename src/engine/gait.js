@@ -26,7 +26,7 @@ export function pace(v, w, r, leg) {
 }
 const qa = Q(), qb = Q(), qc = Q(), qd = Q(), q1 = Q(), q2 = Q(), A = V(), K = V(), F = V(), T = V(), C = V(), D = V(), E = V(), P = V(), N = V(), H = V(), UPV = V(0, 1, 0), I = Q();
 /** 把腿掰到踝在 T 处；脚掌保持世界朝向 fq。hipsQ：thigh 父级的世界旋转 */
-function reach(l, T, fq, lift) {
+export function reach(l, T, fq, lift) {
   l.th.getWorldPosition(A); l.sh.getWorldPosition(K); l.ft.getWorldPosition(F); D.copy(T).sub(A); let d = D.length(); const max = (l.l1 + l.l2) * .997, min = Math.abs(l.l1 - l.l2) + .05; d = clamp(min, max, d); D.normalize(); T.copy(A).addScaledVector(D, d);
   N.copy(K).sub(A); N.addScaledVector(D, -N.dot(D)); if (N.lengthSq() < 1e-6) N.copy(lift).addScaledVector(D, -lift.dot(D)); N.normalize(); const x = (l.l1 * l.l1 - l.l2 * l.l2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, l.l1 * l.l1 - x * x)); C.copy(A).addScaledVector(D, x).addScaledVector(N, h); // 新的膝
   q1.setFromUnitVectors(E.copy(K).sub(A).normalize(), P.copy(C).sub(A).normalize()); E.copy(F).sub(K).applyQuaternion(q1).normalize(); P.copy(T).sub(C).normalize(); q2.setFromUnitVectors(E, P);
