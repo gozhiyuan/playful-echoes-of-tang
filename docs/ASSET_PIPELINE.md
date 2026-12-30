@@ -39,6 +39,14 @@
 - **淡变**：`FADE` 表管每种动作换进来用几秒；任何时刻权重之和为 1，不会露出 A 字站姿。
 - **脚步声**在脚真正落地时响，按 `surfaceAt()` 选声音：平台写 `w.deck({…, surf:'stone'})`，场景定义写 `step:'stone'`，或给 `w.surf = (x,z) => 'grass'`。可用 `grass earth stone wood snow water`。
 
+### 走兽
+
+马、驴、鹿在 `tools/characters/hoofed.py` 里雕（毛色 `COATS`、鞍具 `TACK`），猫、鹤、鸦、猴在 `animals.py`，动作在 `gait4.py`。重出：`python tools/characters/build.py horse donkey cat`；网格按源码存着，只改动作几秒就好。改完跑 `npm test -- beasts`。
+
+- 添一匹马：`COATS` 加一条毛色，`build.py horse_名字`，人物表里写 `x_horse_xx: { kind: 'horse', file: 'horse_名字' }`。`kind` 决定脾气和步子，`file` 决定样子；没有鞍镫的再写 `bare: true`。
+- 剧本里能用的动作：马驴鹿 `graze` 低头吃草、`eat` 抬着头吃、`drink`、`toss` 甩头、`shake` 抖雪、`nod`、`paw` 刨蹄、`alert` 听见了；猫 `wash` `rub` `stretch` `shake` `eat` `alert`。走、小跑、奔不用写，按地速自己换。
+- 骑（`@ride`）：人坐在 `seat` 骨上，脚进镫，闲着的手拿缰。写了鞍高就照写的抬高或压低。
+
 ### 谁跟谁无关
 | 换什么 | 改哪里 | 不用动 |
 | --- | --- | --- |

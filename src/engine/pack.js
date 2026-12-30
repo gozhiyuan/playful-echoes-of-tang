@@ -25,7 +25,11 @@ const RULES = [
   [/^audio\/v2\/(amb_[a-z])/, '$1'],
   [/^audio\/v2\/(ir)_/, '$1'],
   [/^audio\/sfx\//, 'sfx0'],
+  [/^audio\/voice\//, 'voice0'],             // 三段童声
   [/^audio\/cine\/\w+\.json$/, 'cine'],
+  [/^audio\/cine\/(\w+?)_(?:a|m|v|ve)\.mp3$/, 'stem_$1'],   // 导出影片时用的分轨，一支片子总是一起取
+  [/^audio\/studio\/(c\d|x_[a-z]+)\w*_(zh|en)\.mp3$/, 'talk_$1_$2'],   // 一支片子的讲解，两种讲法一包
+  [/^models\/(?:crane|crow|monkey|deer|donkey)\.json$/, 'mdl_beast'],
   [/^audio\/studio\/journey_c(\d)\w*_(zh|en)\.mp3$/, 'narr_$1_$2'], // 我的电影：一章的旁白、后来补的句子、外篇，总是一起念
 ];
 export function packOf(p) { for (const [re, n] of RULES) { const m = re.exec(p); if (m) return 'pk/' + n.replace(/\$(\d)/g, (_, i) => m[i] || '') + '.json'; } return null; }

@@ -158,11 +158,13 @@
 ## xt_boy
 @set xt_boy true
 @api mise
+@api zhizui
 @cam hay near
 : 麻垛后头先出来一张马脸，叼着半张纸。马脸后头，出来一个少年。
 少年: 它饿。
 @cam xue near
 薛涛: 它吃了我二十六张了。
+@api zhizui off
 @goto qboy cao_b
 @goto qboy cao
 @cam cao wide
@@ -271,6 +273,7 @@
 @api mise
 @cam niu~xue mid
 : 纸“刺啦”一声，破了个洞。洞里伸出一张马脸，还在嚼。
+@act ma eat 2.4 &
 @wait 900
 : 三个人和一匹马，谁也没说话。
 牛虞候: ……薛校书。
@@ -430,6 +433,7 @@
 @if flag.xt_seen
   @goto qboy gate run &
 @else
+  @act ma alert 2 &
   : 马抬起头，跟了两步。他回头说了一个音，它站住了。
   @goto qboy gate run &
 @end

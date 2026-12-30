@@ -774,6 +774,7 @@
 @look me ms_deer
 @cam ms_mid over
 @goto deer ms_deer
+@pose deer graze
 @cam deer mid
 @wait 1500
 : 它在那里不知道站了多久。
@@ -787,6 +788,7 @@
   我: 裴迪！在这儿！
   @sfx echo
   @cam deer wide
+  @act deer alert .7
   @goto deer ms_deer0 run
   @hide deer
   @fx leaf ms_deer 2
@@ -807,6 +809,7 @@
   @wait 1500
   : 它吃完那一丛，又吃了旁边一丛。
   @cam ms_mid near
+  @pose deer idle
   @goto deer ms_in now face=ms_mid
   @goto deer ms_mid speed=1
   : 然后它从我们中间走了过去。

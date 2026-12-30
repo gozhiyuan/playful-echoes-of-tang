@@ -7,7 +7,7 @@ const _h = V(0, 0, 0), _p = V(0, 0, 0), _f = V(0, 0, 0), _r = V(0, 0, 0), _u = V
 const LOW = /^(sit|lie|sleep|play|write|drink|kneel|crouch|doze|sew|read_sit)/, FLAT = /^(lie|sleep)/;
 export const isLow = (a) => LOW.test(a?.basePose || '');
 /** 头骨在下巴根，脸在它上头一点 */
-export function face(a, out = V(0, 0, 0)) { if (a.head && a.root) { a.head.getWorldPosition(out); if (a.legs || a.bone('chest')) out.y += .1; return out; } return out.set(a.pos.x, a.pos.y + (a.model === 'cat' ? .3 : isLow(a) ? .85 : 1.45), a.pos.z); }
+export function face(a, out = V(0, 0, 0)) { if (a.head && a.root) { a.head.getWorldPosition(out); if (a.legs || a.bone('chest')) out.y += .1; return out; } return out.set(a.pos.x, a.pos.y + (a.kind === 'cat' ? .3 : isLow(a) ? .85 : 1.45), a.pos.z); }
 /** 两只手中间；手离得太开就只认离镜头近的那只 */
 function palms(a, out = V(0, 0, 0), wide = .55) { if (a._arm?.on && a._arm.at) { const q = a._arm.at; return out.set(q.x * .85 + a.pos.x * .15, q.y + .05, q.z * .85 + a.pos.z * .15); } /* 手正搁在什么东西上 */ const l = a._hL ??= a.bone('hand_L'), r = a._hR ??= a.bone('hand_R'); if (!l || !r) return face(a, out).setY(a.pos.y + .95); const p = l.getWorldPosition(out), q = r.getWorldPosition(V(0, 0, 0)); return p.distanceTo(q) < wide ? p.lerp(q, .5) : p.y > q.y ? p : p.copy(q); }
 const bodies = (w, cat) => [...w.actors.values()].filter((o) => o.g.visible && o !== cat && w.here(o));
@@ -25,7 +25,7 @@ export function frameShot(g, t, yaw, dist, up, fov, angs, side = 0, k = 3.2, o =
     if (fl > p.y - .3) { p.y = fl + .3; s += p.y - t.y > dist * .6 ? 8 : .5; } if (w.ceiled(p.x, p.y, p.z) || w.solidAt(p.x, p.y, p.z)) s += 9; if (best && s >= best.c) continue;
     if (ax && (p.x - ax.x) * ax.nx + (p.z - ax.z) * ax.nz < -.05) s += .75;
     if (o.duo) s += apart(p, o.duo[0], o.duo[1], th, tw, o.Z) * 3; if (best && s >= best.c) continue;
-    for (const h of ppl) { const d = Math.hypot(h.pos.x - p.x, h.pos.z - p.z), in_ = p.y > h.pos.y - .2 && p.y < h.pos.y + (isLow(h) ? 1.3 : 2); if (in_ && d < (h.model === 'horse' ? 1.2 : .5)) s += 6; for (const e of T) { if (Math.hypot(h.pos.x - e.x, h.pos.z - e.z) < .3) continue; const m = gap(h, p, e); if (m < (keep.includes(h) ? .2 : h.model === 'horse' ? .6 : .32)) s += keep.includes(h) ? 2.5 : 4; } } if (best && s >= best.c) continue;
+    for (const h of ppl) { const d = Math.hypot(h.pos.x - p.x, h.pos.z - p.z), in_ = p.y > h.pos.y - .2 && p.y < h.pos.y + (isLow(h) ? 1.3 : 2); if (in_ && d < (h.kind === 'horse' ? 1.2 : .5)) s += 6; for (const e of T) { if (Math.hypot(h.pos.x - e.x, h.pos.z - e.z) < .3) continue; const m = gap(h, p, e); if (m < (keep.includes(h) ? .2 : h.kind === 'horse' ? .6 : .32)) s += keep.includes(h) ? 2.5 : 4; } } if (best && s >= best.c) continue;
     for (const e of T) { const v = seen(L, p, e); s += (1 - v) * 4 + (v < .5 ? 3 : 0); if (!o.lie && (o.heads || o.self) && e === T[0]) { const b = shoulders(L, p, e); s += (1 - b) * 1.6 + (b < .5 ? 1.6 : 0); } } if (o.duo && T.length < 2) s += (1 - seen(L, p, o.duo[1])) * 1.4; if (best && s >= best.c) continue;
     for (const [x, y, z] of [[Math.cos(a), 0, -Math.sin(a)], [-Math.cos(a), 0, Math.sin(a)], [Math.sin(a), 0, Math.cos(a)], [0, -1, 0], [0, 1, 0]]) if (hit(L, p, q.set(p.x + x * .26, p.y + y * .26, p.z + z * .26), 0) != null) { s += 1.6; break; }
     if (!best || s < best.c) best = { c: s, a, p: p.clone() }; }
@@ -61,7 +61,7 @@ export function tidy(g, W, Z) {
   const w = g.world, c = w.cam; if (!W[0]?.a || W[0].how === '手') return 0; _f.copy(c.sl).sub(c.sp); const D = _f.length(); if (D < .05) return 0; _f.multiplyScalar(1 / D); _r.set(-_f.z, 0, _f.x).normalize(); _u.crossVectors(_r, _f); const th = Math.tan(Math.min(82, c.fov * (w.camera.aspect < 1 ? 1.32 : 1)) * Math.PI / 360), tw = th * w.camera.aspect;
   const at = (a) => { face(a, _p).sub(c.sp); const z = _p.dot(_f); return z < .3 ? null : { x: .5 + _p.dot(_r) / z / tw / 2, y: .5 - _p.dot(_u) / z / th / 2, r: .17 / z / tw / 2 }; }, X = W.map((h) => h.a && at(h.a)).filter(Boolean); if (!X.length) return 0;
   const lo = Math.min(...X.map((q) => q.x)) - Z[0], hi = Z[1] - Math.max(...X.map((q) => q.x)); let best = 0; // 整个画面最多能往左、往右挪多少
-  for (const o of bodies(w, g.cat)) { if (o.model === 'horse' || W.some((h) => h.a === o)) continue; const q = at(o); if (!q || q.r > .3 || q.y < -.08 || q.y > .95) continue; const L = q.x < q.r && q.x > -q.r, R = q.x > 1 - q.r && q.x < 1 + q.r && !(g._line?.kind === 'say' && g._line.bust && !g._line.me) /* 那边有大像盖着 */; if (!L && !R) continue; const out = (L ? q.x : 1 - q.x) + q.r + .01, in_ = q.r - (L ? q.x : 1 - q.x) + .02, room = L ? [lo, hi] : [hi, lo]; if (out <= room[0]) best = L ? out : -out; else if (in_ <= room[1]) best = L ? -in_ : in_; if (best) break; }
+  for (const o of bodies(w, g.cat)) { if (o.kind === 'horse' || W.some((h) => h.a === o)) continue; const q = at(o); if (!q || q.r > .3 || q.y < -.08 || q.y > .95) continue; const L = q.x < q.r && q.x > -q.r, R = q.x > 1 - q.r && q.x < 1 + q.r && !(g._line?.kind === 'say' && g._line.bust && !g._line.me) /* 那边有大像盖着 */; if (!L && !R) continue; const out = (L ? q.x : 1 - q.x) + q.r + .01, in_ = q.r - (L ? q.x : 1 - q.x) + .02, room = L ? [lo, hi] : [hi, lo]; if (out <= room[0]) best = L ? out : -out; else if (in_ <= room[1]) best = L ? -in_ : in_; if (best) break; }
   if (best) c.sl.addScaledVector(_r, best * 2 * tw * D); return best;
 }
 /** 头露出几成；肩膀挡掉一大半的（船帮、矮墙后头），算看不见 */
@@ -79,7 +79,7 @@ export function recheck(g) { const w = g.world, c = w.cam; if (own(g)) return; i
 // ---------- 剧本里的叫法 ----------
 const AROUND = [.45, -.45, .8, -.8, .1, 1.3, -1.3, 2.2, -2.2, 3.1], port = (g) => g.w < g.h * .8, headOf = (a) => V(a.pos.x, a.pos.y + tall(a), a.pos.z);
 /** 脸离脚多高：姿势站定了就量骨头（矮棚檐底下差十公分就挡住了），正换着姿势就按常数 */
-function tall(a) { if (a.model === 'cat') return .3; if (FLAT.test(a.basePose)) return .35; const low = isLow(a), y = a.legs || a.bone?.('chest') ? face(a, _h).y - a.pos.y : 0; return low ? (y > .45 && y < 1.1 ? y : .82) : y > 1.2 && y < 1.75 ? y : 1.45; }
+function tall(a) { if (a.kind === 'cat') return .3; if (FLAT.test(a.basePose)) return .35; const low = isLow(a), y = a.legs || a.bone?.('chest') ? face(a, _h).y - a.pos.y : 0; return low ? (y > .45 && y < 1.1 ? y : .82) : y > 1.2 && y < 1.75 ? y : 1.45; }
 const heads = (...L) => L.filter(Boolean).map((a) => ({ a, how: '头' }));
 /** 从这会儿到下一次换镜头，a 要开口、旁边会摆他的大像：脸交给大像，三维里看他站在哪、手在做什么 */
 function talky(g, a) { if (!a || !bust(g, a === g.pl ? g.playerModel() : g.chapter?.actors?.find((x) => x.id === a.id)?.face || a.model)) return false; const R = g.runner, s = R?.at?.[0]?.[R.at[1]]; if (s?.k === 'cmd' && s.a?.includes('hold')) return false; const L = R?.coming?.() || []; return L.length ? L.some((l) => l.kind === 'say' && (l.who === '我' || l.who === g.state.player.name ? g.pl : g.world.actors.get(g.castOf(l.who))) === a) : !!g._line?.bust && g._dir?.who === a.id; }
@@ -133,7 +133,7 @@ export function camPair(g, id, how = 'hands') {
   if (A && B && !both && Math.hypot(A.pos.x - B.pos.x, A.pos.z - B.pos.z) > 2.4) return camTo(g, A.id, 'near'); // 两双手隔着半个院子，拍正中间就是空地
   let [D, up, fov] = { close: [1.15, .12, 32], hands: [1.85, .16, 36], near: [2.5, .25, 38], mid: [3.3, .5, 40], wide: [6.5, 1.8, 44] }[how] || [1.55, .2, 34]; const o = { keep: [A, B].filter(Boolean) };
   if (both) { const d = Math.hypot(A.pos.x - B.pos.x, A.pos.z - B.pos.z); o.heads = o.duo = [headOf(A), headOf(B)]; const Z = o.Z = zone(g, [A, B]), w = Math.tan(fov * (port(g) ? 1.32 : 1) * Math.PI / 360) * g.world.camera.aspect * 2 * (how === 'wide' ? .9 : Z[1] - Z[0]); D = clamp(D, 8.5, (d + .62) / w); }
-  if (both && port(g) && B.model === 'horse') return camTo(g, A.id, 'mid'); // 竖屏从马后头看不见人
+  if (both && port(g) && B.kind === 'horse') return camTo(g, A.id, 'mid'); // 竖屏从马后头看不见人
   if (both && port(g) && D > 4.4 && how !== 'wide') { const d = Math.hypot(A.pos.x - B.pos.x, A.pos.z - B.pos.z); over(g, A, B, d, q.yaw, { two: [A, B], keep: [B], self: A, heads: [headOf(A)] }); done(g, heads(A, B), () => camPair(g, id, how)); g.world.cam.ots = B.id; solo(g, A, B); return; }
   frameShot(g, V(q.x, y + (how === 'mid' ? .15 : 0), q.z), q.yaw - Math.PI / 2, D, up, fov, [0, .3, -.3, .6, -.6, .9, -.9, Math.PI, Math.PI - .4, Math.PI + .4], 0, 3.2, o); if (A && B) settleAxis(g, [A, B], g.world.cam.sp); done(g, both ? heads(A, B) : [], both ? () => camPair(g, id, how) : null); if (both) { g.world.cam.both = 1; if (how !== 'wide') solo(g, A, B); }
 }

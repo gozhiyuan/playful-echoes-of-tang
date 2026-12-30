@@ -22,7 +22,7 @@ export default {
     { id: 'cenxun', name: '岑勋', model: 'cenxun', at: 'sc', pose: 'sit', era: E, if: 'flag.c4_met_dufu && !flag.c4_morning', talk: 'ch4_cenxun', wander: 0 },
     { id: 'yuandanqiu', name: '元丹丘', model: 'yuandanqiu', at: 'sy', pose: 'lie', era: E, if: 'flag.c4_met_dufu && !flag.c4_morning', talk: 'ch4_danqiu', wander: 0 },
     { id: 'wineboy', name: '沽酒童子', model: 'wineboy', at: 'boy', pose: 'idle', era: E, if: 'flag.c4_met_dufu && !flag.c4_feast', talk: 'ch4_boy', wander: 0 },
-    { id: 'horse', name: '五花马', model: 'horse', at: 'horse_b', pose: 'idle', era: E, if: 'flag.c4_met_dufu && !flag.c4_wine', talk: 'ch4_boy', wander: 0 },
+    { id: 'horse', name: '五花马', model: 'horse_wuhua', at: 'horse_b', pose: 'idle', era: E, if: 'flag.c4_met_dufu && !flag.c4_wine', talk: 'ch4_boy', wander: 0 },
     // 2026
     { id: 'corn', name: '卖玉米的', model: 'cornseller', at: 'corn', pose: 'idle', era: N, talk: 'ch4_o_corn', wander: 0 },
     { id: 'kid', name: '小孩', model: 'kid_now', at: 'kid', pose: 'idle', era: N, talk: 'ch4_o_kid', wander: 0 },

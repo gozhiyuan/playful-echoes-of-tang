@@ -3,7 +3,7 @@ import story from './story.story?raw';
 import { addArt } from '../../../../ui/cardart.js';
 import { onFlags } from '../_kit.js';
 import { sheet, thTex, unpack, DYE } from './fx.js';
-const M = { xue: 'granny', boy: 'boatman_young', niu: 'soldier_tang', li: 'chaoheng', ma: 'horse' };   // 都是借来的模型，换人只改这里；大像另有其人（face），图没到就不摆
+const M = { xue: 'granny', boy: 'boatman_young', niu: 'soldier_tang', li: 'chaoheng', ma: 'x_horse_xt' };   // 都是借来的模型，换人只改这里；大像另有其人（face），图没到就不摆
 const POEM = ['平临云鸟八窗秋', '壮压西川四十州', '诸将莫贪羌族马', '最高层处见边头'];
 async function setup(w, g) {
   const S = w.xt, T = w.THREE, api = (w.api ||= {}), F = () => g.state.flags, [TX, TZ] = S.LAY.tower, FY = S.LAY.floorY, { crowd } = await import('../../../../engine/crowd.js');
@@ -20,6 +20,8 @@ async function setup(w, g) {
   api.miao = (G, p) => { const c = g.cat; if (!c) return; const q = w.points[p]; c.stop?.(); c.pos.set(q.x, w.heightAt(q.x, q.z), q.z); c.g.visible = true; g.audio.sfx('cat', .5); };
   api.mise = (G) => { G.sync(true); };
   api.boygone = () => { const b = g.actor('qboy'); if (b) b.g.visible = false; };
+  // 马嘴里叼的那半张纸：跟着下巴动，嚼一口短一截
+  api.zhizui = (on) => { const m = g.actor('ma'), b = m?.bone('jaw'); if (S.zui) { S.zui.removeFromParent(); S.zui = null; } if (on === 'off' || !b) { m?.setPose('idle'); return; } const h = S.zui = sheet({ w: .17, h: .22, seed: 3, sway: .02 }).m; h.position.set(.035, -.28, .235); h.rotation.set(.4, .9, .15); b.add(h); m.setPose('eat'); };
   api.mazou = () => { const m = g.actor('ma'), n = w.points.gate; if (m) m.walk([[-6, 3], [n.x, n.z]]).then(() => { m.g.visible = false; }).catch(() => 0); };
   api.fang = () => { S.bars.visible = false; S.herd.run(); S.fanged = 1; if (g.fast) return; const s = g.stage; let t = 0; const f = (dt) => { t += dt; if (t > 9) g.ticks.delete(f); w.shake = Math.max(w.shake || 0, g.settings.shake ? .02 : 0); }; g.ticks.add(f); g.audio.sfx('horse', .5); g.audio.sfx('drum', .35, .7); setTimeout(() => g.audio.sfx('drum', .3, .8), 700); void s; };
   let seen = '';
