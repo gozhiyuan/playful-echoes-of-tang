@@ -70,6 +70,8 @@
 @look liyangbing none
 
 ## ch7_yb_meet
+@prop br at liyangbing/R model=broom
+@act liyangbing sweep 9 &
 @cam yangbing wide
 : 一位穿官袍的先生在屋前扫雪。扫一道，退两步，端详，再扫一道。
 @goto me yangbing d=1.8
@@ -89,11 +91,9 @@
   : 我低头看。已经踩了。
   @look me none
   李阳冰: ……就是这一竖。
-  @prop br at liyangbing/R model=broom
-  @hand liyangbing liyangbing/R L 1800 &
+  @act liyangbing sweep 2.6 &
   @cam liyangbing mid
   : 他拿扫帚补了两笔。补得比原来还好，他自己也看出来了。
-  @prop br off
   @cam liyangbing mid
 李阳冰: 你找谁？
 我: 李太白。我姓……贾。
@@ -114,6 +114,8 @@
 李阳冰: 老夫李阳冰，此地县令。按辈分，是他族叔。
 李阳冰: 他大我二十来岁，见面叫我叔父，叫一声，笑半天。
 我: 他怎么样？
+@cam liyangbing mid
+@act liyangbing sweep 2.4 &
 : 他拿扫帚在“冰”字旁边点了一点，又把那一点扫掉了。
 李阳冰|serious: 他会跟你要酒。不许给。
 李阳冰: 进去吧。跺跺脚，别把雪带进去。
@@ -2257,6 +2259,12 @@
   @cam me near
   : 我提着小满那盏灯。灯上的“{word}”字在雪地上晃。
 @end
+@hide liyangbing
+@pose libai idle
+@warp player door+.5,0,.2
+@warp libai door+-.3,0,.5
+@goto me yangbing+-1.2,0,.4 &
+@goto libai yangbing+-.5,0,.9 &
 @cam yangbing mid
 : 我们从阳冰窗下过去。他屋里的灯灭了。
 : 灭得太快。是听见我们开门，才吹的。
@@ -2264,6 +2272,7 @@
 @set c7_atriver
 @warp player rock_b
 @warp libai rock
+@pose libai sit
 @cam moon wide
 : 他靠在我肩上走完了那段雪路，轻得像没有。
 @prop cp at me/R model=cup
