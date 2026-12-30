@@ -271,7 +271,7 @@
 @quote 老艄公: 上水的时候，我拉过好些个你这样的。下水的，你头一个。
 @bond libai 1
 @set c6_fare
-@prop oar_broken at boatman/L model=oar_broken lean=130 grip=.7
+@prop oar_broken at boatman/L model=oar_broken
 @sfx hit_wood
 @shake .4
 : 他把橹往水里一送。橹断了。
@@ -405,7 +405,7 @@
 @goto me boatman_y d=.9
 @pose me sit
 @pose boatman_y sit
-@prop ob at me~boatman_y model=oar_broken
+@prop ob at me~boatman_y model=oar_mend
 @hand me me~boatman_y LR h=.3 &
 @hand boatman_y me~boatman_y LR h=.3
 @cam me hands

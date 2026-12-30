@@ -16,6 +16,8 @@ const GRIPS = {
   lantern: { at: [.064, .028, 0], grip: [0, .001, -.36], z: [.1, 0, 1], y: [-.95, -.3, .1], sd: SHAPE.rod([0, 0, 1], .0066), op: [.8, 1.7], aim: 'level', arm: { p: [.02, -.36, .24], f: [.25, -.75, .6], t: [0, .16, 1] } },
   fishrod: { at: [.064, .033, 0], grip: [0, .04, .09], z: [.32, .05, .92], y: [-.92, -.2, .36], sd: SHAPE.rod([0, .42, .9], .014), op: [.8, 1.7], aim: 'keep' },
   broom: { at: [.064, .031, 0], grip: [0, 1.05, 0], y: [.1, 0, 1], z: [.9, .4, 0], sd: SHAPE.rod([0, 1, 0], .0112), op: [.8, 1.7], aim: 'level', arm: { p: [.1, -.24, .27], f: [.5, 0, .86], t: [0, 1, 0] }, two: { grip: [0, .72, 0], f: [.4, 0, .9], same: true } },
+  oar_old: { at: [.066, .046, 0], grip: [0, 1.12, 0], y: [.1, 0, 1], z: [.9, .4, 0], sd: SHAPE.rod([0, 1, 0], .03), op: [.8, 1.7], aim: 'level', arm: { p: [.1, -.24, .27], f: [.5, 0, .86], t: [0, 1, 0] }, two: { grip: [0, .72, 0], f: [.4, 0, .9], same: true } },
+  oar_broken: { at: [.066, .046, 0], grip: [0, .3, 0], y: [.1, 0, 1], z: [.9, .4, 0], sd: SHAPE.rod([0, 1, 0], .029), op: [.8, 1.7], aim: 'level', arm: { p: [.08, -.2, .3], f: [.4, .1, .9], t: [0, 1, 0] } },
   basket: { at: [.066, .027, 0], grip: [0, .372, 0], x: [0, 0, 1], y: [-1, -.1, 0], sd: SHAPE.rod([1, 0, 0], .0078, [0, .372, 0]), op: [.8, 1.7], aim: 'level' },
   scroll: { at: [.068, .042, 0], grip: [0, 0, 0], x: [0, 0, 1], y: [-1, -.2, 0], sd: SHAPE.rod([1, 0, 0], .0225), op: [.6, 1.7], aim: 'keep' },
   flute: { at: [.066, .03, 0], grip: [-.2, 0, 0], x: [.1, 0, 1], y: [-1, -.2, 0], sd: SHAPE.rod([1, 0, 0], .0104), op: [.8, 1.7], aim: 'keep' },
@@ -36,10 +38,23 @@ const GRIPS = {
   bo: { at: [.078, .012, .035], grip: [0, .08, 0], y: [-.15, -.98, .05], x: [.35, -.1, -.93], sd: SHAPE.box(.003, .07, .014, [0, .07, 0]), on: [4], idle: H.pick, op: [-.4, .8] },
 };
 for (const [a, b] of [['phone_on', 'phone'], ['phone_off', 'phone'], ['ricebowl', 'bowl'], ['jiuzhan', 'cup'], ['pardon', 'sheet'], ['poem_luzhai', 'sheet']]) GRIPS[a] ||= GRIPS[b];
+/** 没写拿法的东西：量一量长短厚薄，照样子猜一个。细长的攥、扁的捏边、小的托在掌心、大的提着顶。衣裳、娃娃、要背要扛的不猜 */
+const NOT = /^(jacket|cape|puffer|babe|timber|bookbox|firewood|qin)$/, bx = new THREE.Box3(), mr = new THREE.Matrix4(), SHEET = { p: [.1, -.2, .27], f: [.78, .3, .5], t: [-.35, .9, .1] }, UPARM = { p: [.08, -.25, .28], f: [.38, .06, .92], t: [-.92, .12, .38] };
+export function guess(id, o) {
+  if (id in GRIPS) return true; if (NOT.test(id) || !o) return false; const B = new THREE.Box3(); o.updateWorldMatrix(true, true); mr.copy(o.matrixWorld).invert(); o.traverse((c) => { const m = [c.material].flat()[0]; if (!c.isMesh || !c.geometry || m?.blending === THREE.AdditiveBlending || m?.opacity < .5) return; if (!c.geometry.boundingBox) c.geometry.computeBoundingBox(); B.union(bx.copy(c.geometry.boundingBox).applyMatrix4(m4.multiplyMatrices(mr, c.matrixWorld))); }); if (B.isEmpty()) return false;
+  const S = B.getSize(V()), C = B.getCenter(V()), n = 'xyz', [a, b, c] = [...n].sort((i, j) => S[i] - S[j]), k = o.scale.x, A = S[a] * k, M = S[b] * k, L = S[c] * k, g = { op: [.6, 1.7] }, P = C.clone(), box = SHAPE.box(S.x / 2, S.y / 2, S.z / 2, C.toArray());
+  if (L > .11 && M < .13 && L > 2.2 * M) { // 细长：短的像拿笔，长的攥着
+    const small = L < .22 && M < .05, ax = [0, 0, 0]; ax[n.indexOf(c)] = 1; const r = Math.min(.03 / k, Math.max(.0045 / k, (S[a] + S[b]) / 4)), up = c === 'y'; P[c] = B.min[c] + S[c] * (small ? .3 : L > 1 ? .5 : .22); g.sd = SHAPE.rod(ax, r, C.toArray()); g.grip = P.toArray();
+    if (small) Object.assign(g, { at: [.086, .044, .02], on: [0, 1, 2, 4], idle: H.string, op: [.5, 1.5], [c]: [.5, .1, .86], [a]: [.1, .98, -.1], arm: { p: [.08, -.24, .28], f: [.55, .1, .83], t: [-.2, .9, .3] } }); else Object.assign(g, { at: [.064, .018 + r * k * .9, 0], [c]: [.1, 0, 1], [a]: [.9, .4, -.09], aim: up ? 'level' : undefined, arm: up ? { p: [.06, -.28, .26], f: [.42, 0, .9], t: [0, 1, 0] } : { p: [.02, -.36, .2], f: [.2, -.45, .87], t: [-.1, .75, .65] } });
+  } else if (A < .034 && M > .055) { P[b] += S[b] * .3; P[c] += S[c] * .28; Object.assign(g, { at: [.092, .012, .012], grip: P.toArray(), [a]: [0, 1, 0], [c]: [-.5, 0, -.86], sd: box, op: [.5, 1.4], idle: H.cover, arm: SHEET }); // 扁：捏着边
+  } else if (M < .135 && L < .3) { const y = S.y * k / 2; P.y = C.y; Object.assign(g, { at: [L < .06 ? .088 : .076, .014 + y, .008], grip: P.toArray(), y: [0, 1, 0], z: [.5, 0, .86], sd: SHAPE.lathe([[0, B.min.y], [Math.min(S.x, S.z) * .3, B.min.y], [Math.min(S.x, S.z) * .5, C.y], [Math.min(S.x, S.z) * .3, B.max.y], [0, B.max.y]]), aim: 'level', arm: UPARM }); // 小：托在掌心
+  } else { P.y = B.max.y - .006 / k; Object.assign(g, { at: [.066, .027, 0], grip: P.toArray(), x: [0, 0, 1], y: [-1, -.1, 0], sd: SHAPE.rod([1, 0, 0], .008 / k, P.toArray()), op: [.8, 1.7], aim: 'level', arm: { p: [-.02, -.4, .14], f: [.05, -.96, .28], t: [.05, .28, .96] } }); /* 灯要举着给人看 */ if (/^lamp/.test(id)) Object.assign(g, { at: [.066, .031, 0], y: [0, -1, 0], arm: { p: [.07, -.17, .3], f: [.3, -.12, .95], t: [.95, 0, -.3] } }); } // 大：提着顶
+  GRIPS[id] = g; return true;
+}
 /** 这件东西归手指来握？横笛吹的时候挂在嘴边，不归手 */
 export const gripped = (id, clip) => id in GRIPS && !(id === 'flute' && /^flute/.test(clip || ''));
 const m4 = new THREE.Matrix4();
-const axes = (g) => { const X = g.x && V(...g.x).normalize(), Y = g.y && V(...g.y).normalize(), Z = g.z && V(...g.z).normalize(); if (Y && Z) { Z.addScaledVector(Y, -Z.dot(Y)).normalize(); return [V().crossVectors(Y, Z), Y, Z]; } if (X && Y) { Y.addScaledVector(X, -Y.dot(X)).normalize(); return [X, Y, V().crossVectors(X, Y)]; } return [V().crossVectors(Y, Z), Y, Z]; };
+const axes = (g) => { const X = g.x && V(...g.x).normalize(), Y = g.y && V(...g.y).normalize(), Z = g.z && V(...g.z).normalize(); if (Y && Z) { Z.addScaledVector(Y, -Z.dot(Y)).normalize(); return [V().crossVectors(Y, Z), Y, Z]; } if (X && Y) { Y.addScaledVector(X, -Y.dot(X)).normalize(); return [X, Y, V().crossVectors(X, Y)]; } if (X && Z) { Z.addScaledVector(X, -Z.dot(X)).normalize(); return [X, V().crossVectors(Z, X), Z]; } return [V().crossVectors(Y, Z), Y, Z]; };
 /** 东西放大缩小了（小孩手里拿大人的碗：骨头小一号，碗不小） */
 const sized = (sd, k) => k === 1 ? sd : (p) => sd(tq.copy(p).divideScalar(k)) * k, tq = V();
 /** 东西 id 在这只手里的位置、朝向和手指的弯法；按手的大小记住，全场通用 */
@@ -47,7 +62,7 @@ const MEM = new Map();
 export function gripOf(h, id, sc = 1) {
   const G = GRIPS[id]; if (!G) return null; sc = Math.round(sc * 20) / 20 || 1; const key = h.key + id + sc; let r = MEM.get(key); if (r) return r; const A = axes(G), side = h.side === 'L' ? -1 : 1, k = h.k, toHand = (v) => V().addScaledVector(h.F, v.x).addScaledVector(h.N, v.y).addScaledVector(h.T, v.z);
   // 左手是镜像：轴照样对到 F N T 上，右手系由第三根轴补齐
-  const [X, Y, Z] = A.map(toHand); if (side < 0) (G.y && G.z ? X.crossVectors(Y, Z) : Z.crossVectors(X, Y)); const quat = Q().setFromRotationMatrix(m4.makeBasis(X, Y, Z)), at = V(G.at[0] * k, 0, G.at[2] * k); const palm = .013 * k; at.y = (G.at[1] - .013) * sc + palm; const pos = toHand(at).sub(V(...G.grip).multiplyScalar(sc).applyQuaternion(quat)), sd = sized(G.sd, sc);
+  const [X, Y, Z] = A.map(toHand); if (side < 0) (G.y && G.z ? X.crossVectors(Y, Z) : G.x && G.z ? Y.crossVectors(Z, X) : Z.crossVectors(X, Y)); const quat = Q().setFromRotationMatrix(m4.makeBasis(X, Y, Z)), at = V(G.at[0] * k, 0, G.at[2] * k); const palm = .013 * k; at.y = (G.at[1] - .013) * sc + palm; const pos = toHand(at).sub(V(...G.grip).multiplyScalar(sc).applyQuaternion(quat)), sd = sized(G.sd, sc);
   r = { id, G, sc, sd, pos, quat, up: V(0, 1, 0).applyQuaternion(quat), curl: wrap(h, { pos, quat, sd, on: G.on, op: G.op, idle: G.idle, fan: G.fan }) }; MEM.set(key, r); return r;
 }
 /** 手里剩下的老挂法：同一件东西在那段动作里的世界朝向不变，手腕得转多少（手骨自己的坐标里，右乘） */
