@@ -42,7 +42,7 @@ CAST={
  'child':D(face='w8_douzi',hairdo='top',bun=.8,headk=1.36,col=D(robe='#7d8f96',trim='#66777e')),
  'monk':D(face='fq_master',hairdo='bald',col=D(robe='#8b7a62',trim='#5f5344')),
  'monk_boy':D(hairdo='bald',stubble=.22,headk=1.36,col=D(robe='#cdbd86',trim='#8d9197')),
- 'soldier_tang':D(tris=20000,face='bx_wu',hat='kit',beard=SHORT),
+ 'soldier_tang':D(tris=20000,face='niuyuhou',hat='kit',beard=FULL,bush=.012),
  'soldier_rebel':D(hat='wrap',hatc='#4b4338',col=D(robe='#5c4a3c')),
  # 第一章
  'zongshi':D(hairdo='top',col=D(robe='#5f776a',skirt='#5a6b62',trim='#4c6256')),
@@ -100,7 +100,7 @@ CAST={
  'hh_jiang':D(hat='wrap',hatc='#85838a',hair='#77736f',beard=(.07,.35,.12),col=D(robe='#8f8a80',trim='#77736a')),
  'bx_cen':D(face='cencan',hairdo='top',pin='#8a6a44',beard=(.12,.12,.03),col=D(robe='#46526b',trim='#262c40')),
  'bx_gen':D(hat='futou',beard=FULL,bush=.018,col=D(robe='#7f2536')),
- 'bx_wu':D(hat='futou',col=D(robe='#a5793c')),
+ 'bx_wu':D(smile=.35,hat='futou',col=D(robe='#a5793c')),
  'bx_chen':D(face='mason',hat='wrap',hatc='#6b6455',beard=(.2,.2,.05),col=D(robe='#77705d',trim='#615b4b')),
  'bx_bing':D(tris=20000,face='soldier_rebel',hat='kit'),
  'bx_cook':D(face='laowei',hat='wrap',hatc='#8a7a5c',hair='#a5a29c',beard=SHORT,col=D(robe='#837350',trim='#6b5e41')),

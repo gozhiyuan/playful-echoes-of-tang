@@ -238,6 +238,7 @@ def make(id,a):
     hc=info['hc'];H=[];hat=r.get('hat');bald=r.get('hairdo')=='bald';o=skullfit(info,r,hat);px=info['px']
     if hat in('kit','douli'):
         for p in kit.parts(kit.meshes[[k for k in kit.meshes if k not in('Jiang_Face','Silk_Neck_Sleeves') and not k.endswith('_mesh')][0]]):
+            if hat=='kit' and np.abs(p.P[:,0].mean())>.05 and p.P[:,1].mean()<o['yb']+.01:continue   # 护耳那几颗球
             if p.dom=='head' and p.P[:,1].min()>1.495 and len(p.P) not in(75,72,192,1888):p.tag='hat';p.P[:,0]*=o['w'];H.append(p)
     def front_hair(P,N):
         uv=info['mod2img'](P[:,:2]);iy=np.clip((uv[:,1]*512).astype(int),0,511);ix_=np.clip((uv[:,0]*512).astype(int),0,511);c=px[iy,ix_];return np.clip(uv,.002,.998),(N[:,2]>.30)&(P[:,1]>o['eye']+.025)&(uv[:,1]>.01)&(np.hypot((uv[:,0]-info['Lb'][OVAL].mean(0)[0])/(abs(info['Lb'][356,0]-info['Lb'][127,0])/2*1.02),(uv[:,1]-info['Lb'][[127,356],1].mean())/(info['Lb'][[127,356],1].mean()-info['Lb'][10,1]))<r.get('pic',1.24))
@@ -249,6 +250,8 @@ def make(id,a):
     else:H+=skull(o,ix['head'],hc,.09,under=info['fp'],front=front_hair if hat in(None,'band','scarf') else None)
     if hat in('futou','futou_out','futou_plain','cap','wrap'):   # 帽子底下的头发收一收，不许从帽顶钻出来
         for p in H:t=sm(o['yb']+.012,o['yb']+.032,p.P[:,1]);p.P[:,0]*=1-.09*t;p.P[:,2]=o['zc']+(p.P[:,2]-o['zc'])*(1-.09*t);p.P[:,1]-=(p.P[:,1]-o['yb'])*.22*t;p.fix()
+    if hat=='kit':   # 盔的护耳贴着头：两边和后脑的头发往里收
+        for p in H:t=sm(o['eye']-.045,o['eye']+.0,p.P[:,1])*sm(.02,-.02,p.P[:,2]-o['zc']-.03);p.P[:,0]*=1-.11*t;p.P[:,2]=o['zc']+(p.P[:,2]-o['zc'])*(1-.11*t);p.fix()
     h1,h2=ix['hair'],ix['hair2'];hd=r.get('hairdo','top');kit.scale=[r['scale']]*3 if 'scale' in r else kit.scale;bc=hc*1.15;hk=dict(tie=hexc(r.get('tie') or r['ribbon']) if r.get('tie') or r.get('ribbon') else (.32,.14,.12))
     if hat in('futou','futou_out','futou_plain'):H+=futou(o,ix['head'],h1,h2,hexc(r.get('hatc','#23232b')),r.get('hath',1.),ties={'futou':'down','futou_out':'out','futou_plain':'none'}[hat])
     elif hat=='cap':H+=cap(o,ix['head'],hexc(r.get('hatc','#201f27')),r.get('hath',1.))
