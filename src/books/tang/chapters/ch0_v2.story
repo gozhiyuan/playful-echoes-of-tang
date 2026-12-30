@@ -167,7 +167,8 @@
   ? 关一下灯，歇歇眼。
     @set c0_blink
     @cam lamp hands
-    @hand me lamp_on 900
+    @goto me lamp face=lamp_on
+    @hand me lamp_on 900 stay
     @api lamp off
     @sfx tap
     @cam inkdrop near
@@ -184,7 +185,8 @@
 @else
   ? 再关一次。
     @cam lamp hands
-    @hand me lamp_on 900
+    @goto me lamp face=lamp_on
+    @hand me lamp_on 900 stay
     @api lamp off
     @sfx tap
     @cam inkdrop near

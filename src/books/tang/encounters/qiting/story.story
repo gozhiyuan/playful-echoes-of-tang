@@ -1046,7 +1046,7 @@
 掌柜娘子: 我问她，要是没人来呢？她说，那就再等等。
 @set qt_paper
 @prop qt_zb to keep+-.2,.86,.8,y 600
-@cam zhang near hold
+@cam zhang_book near hold
 : 账本烧了一个角。那一页还在。“小雪，四人，酒十一壶。屏风一架。”
 : 三个手印，一个圈。
 @cam keep near

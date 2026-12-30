@@ -189,8 +189,8 @@ function signLamp(w, S) {
   const { N } = w, T = w.THREE, X = 2.85, Z = 26.55, y = S.hf(X, Z), rod = (a, b, r) => { const A = new T.Vector3(...a), B = new T.Vector3(...b), g = new T.CylinderGeometry(r, r * 1.1, A.distanceTo(B), 7), q = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), B.clone().sub(A).normalize()); g.applyQuaternion(q); g.translate((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); return N.part(g, { color: '#a08a4e' }); };
   w.inEra(743, (G) => {
     const g = new T.Group(); g.position.set(X, y, Z); g.add(N.mesh([rod([.42, 0, 0], [.36, 1.62, 0], .018), rod([.42, 0, 0], [.62, 0, .22], .014), rod([.42, 0, 0], [.62, 0, -.22], .014), rod([.4, .5, 0], [.62, 0, .22], .01), rod([.4, .5, 0], [.62, 0, -.22], .01), rod([.44, 1.5, 0], [-.06, 1.56, 0], .013)], N.solidMat({ line: .6 })));
-    const h = new T.Group(); h.position.set(0, 1.2, 0); g.add(h); const bad = PROPS.lamp_wrong(T, N), good = PROPS.lamp_right(T, N); h.add(bad, good); G.add(g); let a = -Math.PI / 2;
-    w.onUpdate((dt) => { if (w.era !== 743) return; const F = w.app.state?.flags || {}, k = F.c2_lesson ? 'ok' : F.c2_deng, to = -Math.PI / 2 + (k === 'in' ? Math.PI : 0); a += (to - a) * Math.min(1, dt * 3.2); h.rotation.y = a + Math.sin(performance.now() / 1700) * .05; bad.visible = k !== 'ok'; good.visible = k === 'ok'; });
+    const h = new T.Group(); h.position.set(0, 1.2, 0); g.add(h); const bad = PROPS.lamp_wrong(T, N), good = PROPS.lamp_right(T, N); good.visible = false; h.add(bad, good); G.add(g); let a = -Math.PI / 2;
+    w.onUpdate((dt) => { if (w.era !== 743) return; const F = w.app.state?.flags || {}, k = F.c2_lesson ? 'ok' : F.c2_deng, to = -Math.PI / 2 + (k === 'in' ? Math.PI : 0); a += (to - a) * Math.min(1, dt * 3.2); h.rotation.y = a + Math.sin(performance.now() / 1700) * .05; bad.visible = k !== 'ok'; good.visible = k === 'ok'; const c = w.camera.position; g.visible = (c.x - X) ** 2 + (c.z - Z) ** 2 < 576; /* 二十四米外认不出是灯，不画 */ });
   });
 }
 /** 机位：键是“名字 景别”，竖屏另给的加“@”；[相机],[看向],视角 */
