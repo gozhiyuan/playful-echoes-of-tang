@@ -534,6 +534,13 @@
 @cam chen near
 陈金: 判官，它右前腿有旧伤。下坡，您慢点。
 陈金: 它认生。您跟它说着话，它就走。
+@if flag.t_pet_horse
+  @cam horse~me near
+  @act horse nod &
+  : 平安把头伸过来，在我手心里闻了闻。
+  陈金: ……它倒认得你。
+  @cam chen near
+@end
 : 他把缰绳递过去，递了两回，才松开手。
 陈金: 他们送人。我送马。
 : 说完他转身进城了，走得很快。
