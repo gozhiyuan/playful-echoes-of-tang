@@ -92,7 +92,7 @@
 @prop hh_hu at li+.52,.1,.3,y model=wjug
 @look me stair_top+0,3,0
 我: 那怎么不上去？
-李白: 上头那面墙，已经有人了。
+李白|serious: 上头那面墙，已经有人了。
 @look me none
 @cam libai hands
 @hand libai libai/R rub=.02 stay 2400 &
@@ -102,9 +102,9 @@
 @hand libai libai+-.38,1.3,-.12 R 1800 &
 李白: 你眼睛好，替我上去看看。那首诗还在不在。
 ? 要是在呢？
-  李白: 在就在。我再歇会儿。
+  李白|serious: 在就在。我再歇会儿。
 ? 要是不在了呢？
-  李白: 那更难办。
+  李白|serious: 那更难办。
 @set hh_met
 @image x_huanghe_bi
 @cam free
@@ -217,9 +217,9 @@
 @goto me li_me speed=2.4 &
 @hand libai libai+0,.92,.3 LR stay &
 @cam libai jie2
-李白: 还在么？
+李白|serious: 还在么？
 ? 在。
-  李白: 可惜。
+  李白|serious: 可惜。
   @hand libai none
   @wait 600
   : 他说可惜，肩膀倒松下来了。
@@ -242,7 +242,7 @@
 @pose libai idle
 @face libai me
 : 他站起来了。
-李白: 缺哪两个？
+李白|serious: 缺哪两个？
 @cam me near
 @hand me me+0,1.2,.36 LR 1700 &
 @wait 400
@@ -306,7 +306,7 @@
 @api dropnext 1
 @wait 1200
 : 身后“啪”的一声。
-李白: 什么掉了？
+李白|surprise: 什么掉了？
 @look jiang wall_me
 @cam jiang near
 泥水匠: 墙。开窗就潮，潮了就掉。
@@ -318,7 +318,7 @@
 @look jiang none
 @cam libai w
 @hand libai lan+.1,.02,0,y LR stay &
-李白: ……开着吧。
+李白|serious: ……开着吧。
 @look me wall_me
 @look libai me
 李白: 我说一样，你在墙上替我找一样。他有的，我就不写。
@@ -338,8 +338,8 @@
 @cam libai wf
 @hand libai lan+.1,.02,0,y LR stay &
 @look libai win_w+0,1.2,9
-李白: 我年轻的时候就听人念过这首。
-李白: 那时候想，等我上来，再看。
+李白|serious: 我年轻的时候就听人念过这首。
+李白|serious: 那时候想，等我上来，再看。
 @look libai none
 @cam libai~me near
 ? 上来过么？
@@ -349,7 +349,7 @@
   @cam libai w
   @hand libai none
   @wait 900
-  李白: 怕他写完了。
+  李白|serious: 怕他写完了。
 @hand libai none
 @prop hh_moz at jiang/R model=mozi
 @hand jiang hh_tong+0,.38,0 R rub=.05 stay 2200 &
@@ -419,24 +419,24 @@
 泥水匠: 又一巴掌。
 @cam libai n cut
 @if poem.c4_huanghelou
-  李白: 这一扇，不推开我也知道外头是什么。
+  李白|serious: 这一扇，不推开我也知道外头是什么。
   我: 孟夫子。
   李白: 跟你说过了。说过的不说第二遍。
   : 他还是看了很久。
 @else
-  李白: 我在这儿送过一个人。站到看不见船，看不见帆。
-  李白: 后来写了四句。
+  李白|serious: 我在这儿送过一个人。站到看不见船，看不见帆。
+  李白|serious: 后来写了四句。
   我: 怎么没有题在墙上？
-  李白: 那时候年轻，觉得墙是给没人替他抄诗的人用的。
+  李白|serious: 那时候年轻，觉得墙是给没人替他抄诗的人用的。
 @end
-李白: 那回好写。有人走。
+李白|serious: 那回好写。有人走。
 @face libai me
-李白: 今天没有人走。我写谁？
+李白|serious: 今天没有人走。我写谁？
 ? 写那片帆。
   李白: 写过了。我不偷自己的。
 ? 写我。我一会儿就走。
   @act libai point at=me &
-  李白: 你走了又回来。没有完，写不成。
+  李白|serious: 你走了又回来。没有完，写不成。
 @api fogback
 @cam free
 
@@ -446,7 +446,7 @@
 @cam libai s
 @hand me win_s+0,1.2,.66 stay
 : 南边这扇，插销是新的，没有人动过。我把手放上去。
-李白: 那扇别开。
+李白|serious: 那扇别开。
 ? 推开看看。
   @hand me none
   @act me push 1.2 &
@@ -468,7 +468,7 @@
   @set hh_nk
 ? 不开了。
   @hand me none
-  李白: 那边是上水。没什么好看。
+  李白|serious: 那边是上水。没什么好看。
   : 上水是他来的那一头。
 @set hh_sdone
 @face libai win_s
@@ -487,7 +487,7 @@
     -> hh_xie
 @else
   @act libai shake 1 &
-  李白: 窗都看过了。没有了。
+  李白|serious: 窗都看过了。没有了。
   -> hh_xie
 @end
 
@@ -522,13 +522,13 @@
 @look me cui_me+0,1.2,0
 @wait 900
 : 他看着那四个字。我也看着。
-李白: ……这不是我写的。
+李白|serious: ……这不是我写的。
 @look me none
 我: 是您写的。
 @hand libai libai+-.05,1.18,.36 R stay &
 @look libai libai/R
 @cam libai hands
-李白: 手写的。我没有。
+李白|serious: 手写的。我没有。
 @look libai none
 @hand libai none
 @cam board two
@@ -540,7 +540,7 @@
   : 墙根还靠着两块。头一块是“昔人”，第二块是“昔”。
   @cam board near cut
 ? 您背得真熟。
-  李白: 谁背它了！
+  李白|surprise: 谁背它了！
 @cam board near
 @act libai write 1.6 at=cui_me &
 @wait 500
@@ -581,8 +581,8 @@
   @cam libai near
   李白: 好了。现在没有了。
   @wait 1600
-  李白: “日暮乡关何处是”。
-  李白: ……还在。
+  李白|serious: “日暮乡关何处是”。
+  李白|serious: ……还在。
   李白: 墙上掉了，掉到我脑子里来了。
   @pose libai kneel
   @hand libai libai+0,.05,.42 stay 2000 &
@@ -628,7 +628,7 @@
 : 他从头看到尾。今天头一回看它。
 @look libai none
 @cam libai near
-李白: 写得真好。
+李白|serious: 写得真好。
 @wait 1200
 @face libai me
 李白: 这话别传出去。
@@ -672,7 +672,7 @@
 ? 现在就补。
   -> hh_gap
 ? 再等一等。
-  李白: 等吧。我会等。
+  李白|serious: 等吧。我会等。
 @cam free
 
 // ───────── 暗路：站在缺口跟前不动。底下那层是崔颢写墙的那天 ─────────
@@ -850,7 +850,7 @@
 : 两个字大的一块新灰，还湿着。
 @face libai me
 @cam libai~me near
-李白: 你书上背的，是什么？
+李白|serious: 你书上背的，是什么？
 -> hh_gap2
 
 ## hh_gap2
@@ -866,7 +866,7 @@
   @set hh_bu bai
   @look libai win_w+0,2,9
   @wait 500
-  李白: 白云。人坐着云走了，鹤怎么办？
+  李白|serious: 白云。人坐着云走了，鹤怎么办？
   @look libai none
   我: 他没说。
   李白: 没说好。
@@ -935,7 +935,7 @@
   : 他拿袖口把那一块的四边擦齐了，像给两个字留了座位。
   @cam que end cut
   泥水匠: 白抹了。
-  李白: 白抹的才值钱。
+  李白|serious: 白抹的才值钱。
   > 他这辈子，在黄鹤楼的墙上一个字也没有题。
 @end
 @codex x_hh_shouju
@@ -974,7 +974,7 @@
     李白: 应该的。
   ? 算你们两个的。
     @if flag.hh_bu=='kong'
-      李白: 我一个字也没写。
+      李白|serious: 我一个字也没写。
     @else
       李白: 我就写了两个字。
     @end
@@ -1000,9 +1000,9 @@
   @cam libai s
   @goto me win_s+.75,0,-.35 speed=1.4 face=libai &
   @hand libai lan_s+.1,.02,0,y LR stay &
-  李白: 去年从那边下来的。一天就到了。
+  李白|serious: 去年从那边下来的。一天就到了。
   @look libai lan_s+0,.9,6
-  李白: 太快。没来得及回头。
+  李白|serious: 太快。没来得及回头。
   @look libai none
   @hand libai none
   @wait 700
@@ -1023,7 +1023,7 @@
   @hand libai li_s+0,1.2,.56 stay
   : 最后走到南边，手搭在窗上，没有推。
   @face me libai
-  李白: 那边没有什么。
+  李白|serious: 那边没有什么。
   @wait 1800
   @hand libai none
   @act libai push 1.2 &
@@ -1039,39 +1039,39 @@
 @cam libai s
 @hand libai lan_s+.1,.02,0,y LR stay &
 @look libai lan_s+0,.6,6
-李白: 去年在白帝，听见赦了。
+李白|serious: 去年在白帝，听见赦了。
 @hand libai lan_s+-.15,.5,.25,y R stay 2000 &
 @wait 500
-李白: 家就在上头。再往上走，就是。
+李白|serious: 家就在上头。再往上走，就是。
 @look libai none
 @hand libai libai+.5,1.02,.12 L 1900 &
 @wait 500
-李白: 船头朝下。我就跟着船头走了。
+李白|serious: 船头朝下。我就跟着船头走了。
 @cam libai~me near
 我: 想过掉头么？
 @hand libai lan_s+.1,.02,0,y LR stay &
-李白: 船上的人问我，去哪儿。我说江陵。
+李白|serious: 船上的人问我，去哪儿。我说江陵。
 @cam libai near hold
 @wait 1100
-李白: 没有人问我，回哪儿。
+李白|serious: 没有人问我，回哪儿。
 @cam qi zi7 cut
 @wait 900
 : 第七行正对着他的后背。
 @hand libai none
 @look libai qi
 @wait 700
-李白: 他倒问了。
+李白|serious: 他倒问了。
 @face libai qi
 @wait 1200
 @cam libai near
-李白: 问得我坐在台阶上，一天没上来。
+李白|serious: 问得我坐在台阶上，一天没上来。
 @if flag.hh_cui
   @face libai me
   @cam libai~me near
   我: 他不是问您。
-  李白: 那他问谁？
+  李白|surprise: 那他问谁？
   ? 问我。
-    李白: 你答了？
+    李白|serious: 你答了？
     @act me shake 1 &
     我: 没有。
     @cam libai near
@@ -1146,7 +1146,7 @@
 @look me none
 : 说得很快，像早就备好了，拿来推事的。
 @act libai wave 1.2 &
-李白: 别说雾。也别说我坐在台阶上。
+李白|serious: 别说雾。也别说我坐在台阶上。
 @cam jiang near
 @prop hh_moz off
 @hand jiang jiang+0,1.1,.28 LR stay 2000 &
@@ -1208,14 +1208,14 @@
 @if flag.hh_bu=='kong'
   @cam jiang~libai near
   @act libai shake 1 &
-  李白: 没有字。
+  李白|serious: 没有字。
   @hand jiang jiang/B L stay 600
   @prop hh_chuan off
   泥水匠: 那就没有钱。
 @else
   @cam jiang~libai near
   @hand libai libai+-.12,1.2,.4 R 1300 &
-  李白: 两个字。
+  李白|serious: 两个字。
   @goto jiang libai d=.85
   @cam jiang~libai hands
   @hand jiang jiang/L R stay 700
