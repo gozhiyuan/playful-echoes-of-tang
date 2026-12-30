@@ -457,10 +457,11 @@
 @hand xm_c xm_lt R stay
 @hand xm_c xm_rt L stay
 @face me xm_c
+@prop c5_tiao at xm_tiao model=zitiao
 @cam stall zhuo cut hold
 // 不演：她本来就趴着
 : 人散得差不多了。小满趴在摊子上，脸压着胳膊，睡着了。
-@cam stall jin cut hold
+@cam stall zi cut hold
 : 摊上点着一盏灯。灯底下压着一张纸，歪歪扭扭写了一行：“师父，我一会儿就醒。”
 @wait 1500
 @cam me near
@@ -477,18 +478,22 @@
   @hand xm_c xm_lt R stay
   @hand xm_c xm_rt L stay
   @prop qn at xm_c/R model=coin
-  @cam stall jin hold
+  @cam stall tiao hold
   : 她手里攥着个铜钱，攥得很紧。灯芯烧短了，火一跳一跳的。
   ? 把灯芯拨亮。不叫她。
     @set c5_wait wick
     @heart jing 1
-    @hand me xm_deng 1500
+    @hand me xm_deng R stay &
+    @wait 800
     : 我挑起灯芯，添了油，把火拢圆了。够烧到天亮。
+    @hand me none
     : 她动了一下，没有醒。
   ? 叫醒她。
     @set c5_wait wake
-    @hand me xm_c/B 1400
     @cam stall zhuo hold
+    @goto me xm_bian
+    @face me xm_c
+    @hand me xm_c/B 1400
     @heart qing 1
     我: 小满。
     @api xing 1
@@ -506,12 +511,30 @@
     @hour
     @set c5_wait sit
     @heart qing 1
+    @cam stall zhuo cut hold
+    @goto me xm_zuo+0,0,0 now face=stall_me
     @pose player sit
+    @show villager_m xm_ke
+    @prop c5_wen at villager_m/R model=coin
+    @cam stall mai cut hold
+    @goto villager_m xm_mai face=me
+    @hand villager_m xm_qian R stay &
+    @wait 900
+    @prop c5_wen to xm_qian 200
     : 来了个买灯的。我收了八文，搁在她手边。
+    @hand villager_m none
+    @wait 400
+    @act villager_m point &
+    @wait 500
+    @act me shake
     : 又来了一个。我说，不还价。
+    @hide villager_m
+    @cam stall zhuo cut hold
     : 收摊的时候，铜钱码了三摞。她睡得很沉，肩膀让灯照着，是暖的。
     @pose player idle
+    @goto me xm_me now
   @prop qn off
+  @prop c5_wen off
   @road c5_wait
   @memo xiaoman c5_awake
 @end

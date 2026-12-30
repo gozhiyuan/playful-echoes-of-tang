@@ -153,6 +153,8 @@ const P = {
   halfbread: (T, N) => mesh(T, N, [[new T.CylinderGeometry(.075, .08, .024, 14, 1, false, 0, Math.PI), '#c98f4e'], [new T.CylinderGeometry(.05, .055, .028, 12, 1, false, 0, Math.PI), '#ddb06c']]),
   leafbread: (T, N) => mesh(T, N, [[ball(T, .085, 1, .42, 1), '#7f8f5a'], [new T.TorusGeometry(.082, .005, 5, 16).scale(1, .45, 1), '#c9ab6b']]),
   boot: (T, N) => mesh(T, N, [[cy(T, .052, .046, .24).translate(0, .15, -.03), '#2f2c30'], [ball(T, .05, .95, .72, 2).translate(0, .038, .035), '#2f2c30'], [bx(T, .085, .018, .22).translate(0, .009, .03), '#d9ccb0']]),
+  // 十岁的小满压在灯底下的那张：字一个大一个小，行也歪
+  zitiao: (T, N) => page(T, N, .2, .26, (x, w, h) => { x.fillStyle = 'rgba(34,28,26,.92)'; [['师父', .74, .2, .19], ['我一会儿', .47, .16, .165], ['就醒', .2, .24, .19]].forEach(([t, cx, y0, d], k) => [...t].forEach((c, i) => { const j = Math.sin(i * 5.3 + k * 2.9); x.save(); x.translate(w * (cx + j * .035), h * (y0 + i * d)); x.rotate(j * .2); x.font = `${h * (.155 + j * .022)}px ${FONT.brush}`; x.fillText(c, 0, 0); x.restore(); })); }, { bg: '#f1ead8' }),
   note: (T, N) => page(T, N, .24, .3, (x, w, h) => lines(x, w, h, 7), { bg: '#f1ead8' }),
   tissue: (T, N) => mesh(T, N, [[bx(T, .1, .025, .055), '#dfe8ec'], [bx(T, .05, .027, .03), '#8fb4c4']]),
   tongs: (T, N) => mesh(T, N, [-1, 1].map((q) => [cy(T, .006, .008, .5, 6).rotateZ(q * .06).translate(q * .014, 0, 0), '#3a3836'])),
