@@ -758,7 +758,7 @@
 ## qt_win
 @warp me bet_me
 @warp chl bet_chl
-@warp gao bet_gao+.3,0,.35
+@goto gao bet_gao+.3,0,.35 now
 @face gao me
 @face chl me
 @face me chl
@@ -943,7 +943,7 @@
 @goto chl far_e d=1 &
 王昌龄: 我也走了。壶还我！……算了，不要了。
 @wait 700
-@warp gao door+0,0,.7
+@goto gao door+0,0,.7 now
 @goto gao door+0,0,-.75
 @face gao door
 @cam gate near
@@ -1022,8 +1022,12 @@
   @look gaolao none
   高适: ……行。一起。
 @goto gaolao keep_gao d=.4 &
-@goto me keep_me d=.4
+@goto me keep_me d=.4 &
+@wait 900
 @cam keep near
+@goto me keep_me d=.4
+@goto gaolao keep_gao d=.4
+@face gaolao niangzi
 掌柜娘子: 老人家，喝什么？
 高适: 结账。
 掌柜娘子: 您还没喝呢。
@@ -1299,7 +1303,7 @@
 ## qt_pay
 @fade paper 400
 @prop qt_dao off
-@warp gaolao keep+.25,0,1.6
+@goto gaolao keep+.25,0,1.6 now
 @warp me keep_me
 @face gaolao keep
 @cam keep near cut

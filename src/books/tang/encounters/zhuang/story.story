@@ -76,13 +76,14 @@
 @cam gang two
 @act me reach 1.1
 @sfx water
-@prop zcup at me/R model=cup
+@prop zcup at me/R model=cup scale=1.45
 @cam cuihu~me mid
 @goto me me_c
 @cam cuihu~me hands
 @pass zcup me cuihu
+@hand cuihu cuihu+.08,1.18,.38 R stay 2200 &
 : 水是我倒的。后来他跟人说，是她端来的。
-@prop zcup off
+@hand cuihu none
 @goto cuihu seat now face=graft
 @pose cuihu sit
 @sfx clink
@@ -105,17 +106,18 @@
 崔护: 喝完这杯就走。
 : 一杯水，够他喝十口。没有人说话，他就尴尬。一尴尬，他就喝一口。
 @codex x_zh_shui
+@prop zcup off
 @mode x_zh_cup
 -> zh_empty
 
 ## zh_empty
 @cam zuo near
-@prop zcup at cuihu/L model=cup
+@prop zcup at cuihu/R model=cup scale=1.45
+@goto cuihu seat now face=graft
 @pose cuihu sit
-@cam cuihu hands
-@hand cuihu cuihu+-.08,.95,.36 L stay 2600 &
-@hand cuihu cuihu/L R rub=.05 stay 2600 &
-@look cuihu cuihu/L
+@hand cuihu cuihu+.06,.72,.42 R stay 2600 &
+@look cuihu cuihu/R
+@wait 500
 : 杯子空了。他把杯子翻过来看了看。
 @cam zuo near
 @look cuihu none
@@ -384,6 +386,7 @@
   : 他还是伸手推了推。
 @else
   @wait 700
+  @cam men left
   崔护: 扫墓去了。
   我: 也许。
   崔护: 也许搬走了。
@@ -468,24 +471,23 @@
 崔护: 有笔么？
 我: 你是进士。
 崔护: 对。我有。
-@goto cuihu cui_gate
+@goto cuihu xie &
+@goto me xie_me
 @face cuihu door_c
-@goto me gate_l+1.5,0,1.2
+@cam door near hold
 @prop zbao at cuihu/L model=bundle scale=.34
-@cam cuihu hands
+@hand cuihu cuihu+-.06,1.12,.36 L stay 5200 &
 @hand cuihu cuihu/L R rub=.06 stay 1300
 @prop zbao off
-@prop zcup at cuihu/L model=cup
+@prop zcup at cuihu/L model=cup scale=1.45
 @prop zbi at cuihu/R model=brush
 @hand cuihu cuihu/L R rub=.04 stay 2600 &
 : 没有砚台。他把那只杯子拿出来，解开三层布，在里头化了墨。
-@prop zbi off
-@cam door near
-@act cuihu write 4 &
+@hand cuihu door_c+0,.08,.08,y R rub=.16 stay 3600 &
 @api ink 0 14 230
 : 左边那扇门上。“去年今日此门中，人面桃花相映红。”
 @api ink 14 16 300
-@rest cuihu
+@hand cuihu none
 : 笔停了。
 崔护: 人面。人面怎么了？
 崔护: 七个字，我有五个。人面……何处去。
@@ -512,8 +514,11 @@
   > 这首诗里头，有一个人是知道的。
 @end
 @codex x_zh_yi
-@act cuihu write 3 &
+@cam door near
+@face cuihu door_c
+@hand cuihu door_c+0,-.05,.08,y R rub=.16 stay 2200 &
 @api ink 21 28 240
+@hand cuihu none
 : “桃花依旧笑春风。”
 @if flag.zh_say=='branch'
   我: 不是依旧。多了一枝。
@@ -534,18 +539,22 @@
 崔护: 她认得字么？
 我: 不知道。
 崔护: 那就不落了。认得的，不用我落。
-@cam kan near
-@pose cuihu crouch
+@prop zbi off
+@goto cuihu cui_kan
+@cam men left hold
 @prop zcup to cuihu/R 200
+@pose cuihu crouch
 @hand cuihu sill 600
 @prop zcup to sill 300
 @pose cuihu idle
 @goto cuihu cui_out
 @wait 300
-@goto cuihu cui_gate
+@goto cuihu cui_kan
 @pose cuihu crouch
-@hand cuihu sill 600
-@prop zcup at sill model=cup rot=180
+@cam kan near
+@hand cuihu sill stay 900 &
+@wait 500
+@prop zcup at sill model=cup scale=1.45 rot=180
 @pose cuihu idle
 : 他把杯子放在门槛上。走出去几步，又回来，把杯口转了半圈，再走。
 @codex x_zh_benshi
@@ -602,7 +611,7 @@
 : 凳子已经搬到树底下了。上头一杯水，满的，早就倒好了。
 @goto shiyi shi_tree
 @set zh_drunk
-@prop zcup at shiyi/R model=cup
+@prop zcup at shiyi/R model=cup scale=1.45
 @pass zcup shiyi cuihu
 @cam tao two
 @act cuihu drink 1.6
@@ -640,7 +649,10 @@
 @cam door near
 崔护: 等等。我写几个字。
 : 没有砚台。他就在刚喝空的那只杯子里化了墨。
-@act cuihu write 5 &
+@prop zbi at cuihu/R model=brush
+@goto cuihu xie
+@face cuihu door_c
+@hand cuihu door_c+0,.08,.08,y R rub=.16 stay 5200 &
 @api ink 0 14 170
 @goto shiyi shi_h
 @set zh_word '不知'
@@ -652,12 +664,14 @@
 崔护: 嗯。这么写好。
 姑娘: 你骗人。
 崔护: 诗嘛。
-@act cuihu write 2 &
+@hand cuihu door_c+0,-.05,.08,y R rub=.16 stay 2000 &
 @api ink 21 28 200
-@rest cuihu
+@hand cuihu none
+@prop zbi off
 @set zh_wrote
 @poem x_zhuang
 @codex x_zh_yi
+@goto cuihu cui_kan
 @prop zcup to cuihu/R 200
 @pose cuihu crouch
 @prop zcup to sill 600
@@ -689,7 +703,7 @@
 @weather none
 @time dusk
 @hide cuihu
-@prop zcup at sill model=cup
+@prop zcup at sill model=cup scale=1.45
 @api cart at 3.4 4.2 0
 @api cart load 0
 @set zh_open

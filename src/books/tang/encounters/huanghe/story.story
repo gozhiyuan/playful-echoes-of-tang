@@ -182,7 +182,7 @@
 @warp jiang jiang
 @cam hall door cut
 @fade clear 700
-@warp me round_b+.9,0,.2
+@goto me round_b+.9,0,.2 now
 @goto libai li_w &
 @hand libai libai/H L stay 5200 &
 @wait 700
