@@ -26,19 +26,21 @@ const GRIPS = {
 export const gripped = (id, clip) => id in GRIPS && !(id === 'flute' && /^flute/.test(clip || ''));
 const m4 = new THREE.Matrix4();
 const axes = (g) => { const X = g.x && V(...g.x).normalize(), Y = g.y && V(...g.y).normalize(), Z = g.z && V(...g.z).normalize(); if (Y && Z) { Z.addScaledVector(Y, -Z.dot(Y)).normalize(); return [V().crossVectors(Y, Z), Y, Z]; } if (X && Y) { Y.addScaledVector(X, -Y.dot(X)).normalize(); return [X, Y, V().crossVectors(X, Y)]; } return [V().crossVectors(Y, Z), Y, Z]; };
+/** 东西放大缩小了（小孩手里拿大人的碗：骨头小一号，碗不小） */
+const sized = (sd, k) => k === 1 ? sd : (p) => sd(tq.copy(p).divideScalar(k)) * k, tq = V();
 /** 东西 id 在这只手里的位置、朝向和手指的弯法；按手的大小记住，全场通用 */
 const MEM = new Map();
-export function gripOf(h, id) {
-  const G = GRIPS[id]; if (!G) return null; const key = h.key + id; let r = MEM.get(key); if (r) return r; const A = axes(G), side = h.side === 'L' ? -1 : 1, k = h.k, toHand = (v) => V().addScaledVector(h.F, v.x).addScaledVector(h.N, v.y).addScaledVector(h.T, v.z);
+export function gripOf(h, id, sc = 1) {
+  const G = GRIPS[id]; if (!G) return null; sc = Math.round(sc * 20) / 20 || 1; const key = h.key + id + sc; let r = MEM.get(key); if (r) return r; const A = axes(G), side = h.side === 'L' ? -1 : 1, k = h.k, toHand = (v) => V().addScaledVector(h.F, v.x).addScaledVector(h.N, v.y).addScaledVector(h.T, v.z);
   // 左手是镜像：轴照样对到 F N T 上，右手系由第三根轴补齐
-  const [X, Y, Z] = A.map(toHand); if (side < 0) (G.y && G.z ? X.crossVectors(Y, Z) : Z.crossVectors(X, Y)); const quat = Q().setFromRotationMatrix(m4.makeBasis(X, Y, Z)), at = V(G.at[0] * k, 0, G.at[2] * k); const palm = .013 * k; at.y = G.at[1] - .013 + palm; const pos = toHand(at).sub(V(...G.grip).applyQuaternion(quat));
-  r = { id, G, pos, quat, up: V(0, 1, 0).applyQuaternion(quat), curl: wrap(h, { pos, quat, sd: G.sd, on: G.on, op: G.op, idle: G.idle, fan: G.fan }) }; MEM.set(key, r); return r;
+  const [X, Y, Z] = A.map(toHand); if (side < 0) (G.y && G.z ? X.crossVectors(Y, Z) : Z.crossVectors(X, Y)); const quat = Q().setFromRotationMatrix(m4.makeBasis(X, Y, Z)), at = V(G.at[0] * k, 0, G.at[2] * k); const palm = .013 * k; at.y = (G.at[1] - .013) * sc + palm; const pos = toHand(at).sub(V(...G.grip).multiplyScalar(sc).applyQuaternion(quat)), sd = sized(G.sd, sc);
+  r = { id, G, sc, sd, pos, quat, up: V(0, 1, 0).applyQuaternion(quat), curl: wrap(h, { pos, quat, sd, on: G.on, op: G.op, idle: G.idle, fan: G.fan }) }; MEM.set(key, r); return r;
 }
 /** 手里剩下的老挂法：同一件东西在那段动作里的世界朝向不变，手腕得转多少（手骨自己的坐标里，右乘） */
 function twist(g, at, clip) { const o = at?.[clip]; if (!o || !g.G.aim || g.G.aim !== 'keep') return null; const q = Q().fromArray(o.quat).multiply(g.quat.clone().invert()); if (q.w < 0) q.set(-q.x, -q.y, -q.z, -q.w); const a = 2 * Math.acos(Math.min(1, q.w)), lim = 1.25; return a > lim ? Q().slerp(q, lim / a) : q; }
 /** 把 o 放进 a 的手里。返回 false = 不归这里管 */
 export function place(a, o, id, side = 'R', clip = a.clip) {
-  const h = a.hands?.[side], g = h && gripOf(h, id); if (!g) return false; o.position.copy(g.pos); o.quaternion.copy(g.quat); if (o.parent !== h.hand) h.hand.add(o); o.userData.grip = id; o.userData.q0 = g.quat; h.item = g; h.want = g.curl; h.obj = o; h.twist = twist(g, a.man?.props?.[id]?.attach, clip); if (g.G.aim === 'level') o.userData.level = g.quat.toArray(); return true;
+  const h = a.hands?.[side], g = h && gripOf(h, id, o.scale.x); if (!g) return false; o.position.copy(g.pos); o.quaternion.copy(g.quat); if (o.parent !== h.hand) h.hand.add(o); o.userData.grip = id; o.userData.q0 = g.quat; h.item = g; h.want = g.curl; h.obj = o; h.twist = twist(g, a.man?.props?.[id]?.attach, clip); if (g.G.aim === 'level') o.userData.level = g.quat.toArray(); return true;
 }
 /** 手里的东西拿走了 */
 export function empty(h) { h.item = h.want = h.obj = h.twist = null; }
@@ -96,11 +98,11 @@ function playing(a, F, dt) {
 }
 const tv = V(), qw = Q(), qi = Q(), rim = V(), lip = V(), up = V();
 /** 喝：杯沿最近嘴唇的那一点，靠近时贴到嘴唇上。返回有多近 0..1；go = false 只量不动 */
-function sip(a, F, R, go) { const head = a.head; if (!head) return 0; F.mouth ||= mouthOf(a.root); lip.copy(F.mouth); head.localToWorld(lip); const s = head.getWorldScale(X).x; R.obj.getWorldQuaternion(qb); up.set(0, 1, 0).applyQuaternion(qb); R.obj.getWorldPosition(rim).addScaledVector(up, CUP.h * s); W.subVectors(lip, rim); W.addScaledVector(up, -W.dot(up)); if (W.lengthSq() > 1e-8) rim.addScaledVector(W.normalize(), CUP.r * .96 * s); W.subVectors(lip, rim); const d = W.length(), k = ss(.24, .1, d / s); if (!go) return k; if (k < .01) return k; R.hand.getWorldPosition(tv).addScaledVector(W, k); R.hand.getWorldQuaternion(qw); bend(a, R, tv, 1, 0); turnTo(R, qw, 1); return k; }
+function sip(a, F, R, go) { const head = a.head; if (!head) return 0; F.mouth ||= mouthOf(a.root); lip.copy(F.mouth); head.localToWorld(lip); const s = head.getWorldScale(X).x; const c = R.obj.getWorldScale(X).x; R.obj.getWorldQuaternion(qb); up.set(0, 1, 0).applyQuaternion(qb); R.obj.getWorldPosition(rim).addScaledVector(up, CUP.h * c); W.subVectors(lip, rim); W.addScaledVector(up, -W.dot(up)); if (W.lengthSq() > 1e-8) rim.addScaledVector(W.normalize(), CUP.r * .96 * c); W.subVectors(lip, rim); const d = W.length(), k = ss(.24, .1, d / s); if (!go) return k; if (k < .01) return k; R.hand.getWorldPosition(tv).addScaledVector(W, k); R.hand.getWorldQuaternion(qw); bend(a, R, tv, 1, 0); turnTo(R, qw, 1); return k; }
 /** 敬酒、喝酒：左手平着托住杯底 */
 function under(F, h, a, k) { const L = F.L; F.palm ||= facing(L, [-.86, .12, .5], [.5, 0, .86]); h.obj.getWorldPosition(tv); finger(L, L.cur || H.cover, 1, FP); qw.multiplyQuaternions(qy, F.palm); W.lerpVectors(FP[2], FP[3], .6).addScaledVector(L.N, L.r).multiplyScalar(L.hand.getWorldScale(X).x).applyQuaternion(qw); tv.sub(W); bend(a, L, tv, k); turnTo(L, qw, k); }
 /** 另一只手也搭上来 */
 function other(a, R, L, it, k) { const o = R.obj, h = L; if (!o) return; const q = h.two ||= {}; if (q.it !== it) { q.it = it; q.g = twoGrip(h, it); } o.updateWorldMatrix(true, false); o.getWorldQuaternion(qb); /* 手骨朝向 = 东西的世界朝向 × 东西在手里朝向的逆 */ qw.copy(qb).multiply(q.g.inv); tv.copy(q.g.on); o.localToWorld(tv); W.copy(q.g.at).applyQuaternion(qw).multiplyScalar(o.getWorldScale(X).x); tv.sub(W); bend(a, L, tv, k); turnTo(L, qw, k); q.on = true; h.want = k > .4 ? q.g.curl : null; }
-function twoGrip(h, it) { const G = it.G, g = { ...G, grip: G.two.grip }; const A = axes(g), toHand = (v) => V().addScaledVector(h.F, v.x).addScaledVector(h.N, v.y).addScaledVector(h.T, v.z), k = h.k, at = V(G.at[0] * k, G.at[1] - .013 + .013 * k, G.at[2] * k); let [X1, Y1, Z1] = A.map(toHand); if (G.two.mirror) { X1.negate(); X1.crossVectors(Y1, Z1); } else Z1.crossVectors(X1, Y1); const quat = Q().setFromRotationMatrix(new THREE.Matrix4().makeBasis(X1, Y1, Z1)), pos = toHand(at).sub(V(...g.grip).applyQuaternion(quat)); return { on: V(...g.grip), at: toHand(at), inv: quat.clone().invert(), curl: wrap(h, { pos, quat, sd: G.sd, on: G.on, op: G.op, idle: G.idle }) }; }
+function twoGrip(h, it) { const G = it.G, g = { ...G, grip: G.two.grip }; const A = axes(g), toHand = (v) => V().addScaledVector(h.F, v.x).addScaledVector(h.N, v.y).addScaledVector(h.T, v.z), k = h.k, sc = it.sc, at = V(G.at[0] * k, (G.at[1] - .013) * sc + .013 * k, G.at[2] * k); let [X1, Y1, Z1] = A.map(toHand); if (G.two.mirror) { X1.negate(); X1.crossVectors(Y1, Z1); } else Z1.crossVectors(X1, Y1); const quat = Q().setFromRotationMatrix(new THREE.Matrix4().makeBasis(X1, Y1, Z1)), pos = toHand(at).sub(V(...g.grip).multiplyScalar(sc).applyQuaternion(quat)); return { on: V(...g.grip), at: toHand(at), inv: quat.clone().invert(), curl: wrap(h, { pos, quat, sd: it.sd, on: G.on, op: G.op, idle: G.idle }) }; }
 /** 端着的东西手腕没能转正的那一点，让东西自己找平（绕它自己立着的轴不转）。喝的时候不找平，杯子得斜得过来 */
 export function plumb(h, o, out) { const lv = o.userData.lv ?? 1; if (lv < .01) return out.copy(o.userData.q0); h.getWorldQuaternion(qb); out.copy(o.userData.q0); qw.multiplyQuaternions(qb, out); up.set(0, 1, 0).applyQuaternion(qw); q1.setFromUnitVectors(up, UP); out.copy(qb.invert()).multiply(q1).multiply(qw); return lv < 1 ? out.slerp(o.userData.q0, 1 - lv) : out; }
