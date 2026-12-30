@@ -48,7 +48,7 @@ CAST={
  'weizichun':D(hat='futou',hair='#6e6a68',beard=(.30,.22,.05),col=D(robe='#5f6064',trim='#4b4c50')),
  'envoy':D(face='chaoheng',hat='futou',col=D(robe='#8a3f3a')),
  'shisheng':D(clean=.80,face='qboy',hairdo='top',col=D(robe='#7a7468',trim='#655f54')),
- 'groom':D(face='boatman_young',hat='wrap',hatc='#6b5a48',col=D(robe='#8f7450',trim='#75603f')),
+ 'groom':D(face='boatman_young',headk=.8,hat='wrap',hatc='#6b5a48',col=D(robe='#8f7450',trim='#75603f')),
  'boqin':D(clean=.80,hairdo='twin',tie='#4a5a7a',bun=.75,headk=1.36,col=D(robe='#d8cdb8',trim='#5b6b82')),
  'boqin_bear':D(clean=.80,face='boqin',hairdo='twin',tie='#4a5a7a',bun=.75,headk=1.36,col=D(robe='#d8cdb8',trim='#5b6b82')),
  'pingyang':D(hairdo='braids',tie='#8fa3ad',headk=1.36,braid=.25,col=D(robe='#93a7b2',trim='#7a8f9b')),
