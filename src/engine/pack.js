@@ -4,6 +4,8 @@ const RULES = [
   // 总在一处出场的人：一篇外传、一段今天的街景、一家人（@lo 是给手机的轻模型，另成一包）
   [/^models\/(qt|ym|hh|bx|pp|fq|xt|w8)_\w+?(@lo)?\.json$/, 'mdl_$1$2'], [/^models\/(?:cuihu\w*|shiyi|laowei)(@lo)?\.json$/, 'mdl_zhuang$1'], [/^models\/weiba\w*?(@lo)?\.json$/, 'mdl_w8$1'],
   [/^models\/(?:zongshi|weizichun|envoy|groom|shisheng)(@lo)?\.json$/, 'mdl_c1$1'], [/^models\/(?:cornseller|kid_now|tourist_[mf])(@lo)?\.json$/, 'mdl_now4$1'], [/^models\/(?:boqin_adult|laogu|driver|pupil)(@lo)?\.json$/, 'mdl_now7$1'],
+  // 主线里常一起出场的几个人
+  [/^models\/(?:boatman|boatman_young|teagirl|tealady)(@lo)?\.json$/, 'mdl_c6$1'], [/^models\/(?:player_f|player_f_tang)(@lo)?\.json$/, 'mdl_pf$1'], [/^models\/(?:player_m|player_m_tang)(@lo)?\.json$/, 'mdl_pm$1'], [/^models\/(?:cenxun|yuandanqiu|libai_coat)(@lo)?\.json$/, 'mdl_c4$1'], [/^models\/(?:granny|libai_young)(@lo)?\.json$/, 'mdl_c1b$1'], [/^models\/(?:liyangbing|liuzongyuan\w*)(@lo)?\.json$/, 'mdl_c7$1'], [/^models\/(?:villager_[mf])(@lo)?\.json$/, 'mdl_folk$1'], [/^models\/(?:libai_mid|chaoheng|huji)(@lo)?\.json$/, 'mdl_c2$1'], [/^models\/(?:hanyu|jiadao|monk)(@lo)?\.json$/, 'mdl_tq$1'], [/^models\/(?:peidi|wangwei|monk_boy|cui)(@lo)?\.json$/, 'mdl_c3$1'], [/^models\/(?:dufu|dufu_old)(@lo)?\.json$/, 'mdl_df$1'], [/^models\/(?:soldier_tang|soldier_rebel)(@lo)?\.json$/, 'mdl_bing$1'],
   [/^models\/prop_\w+\.json$/, 'mdl_prop'],
   [/^art\/char\/(\w+)\//, 'char_$1'],            // 一个人的全部姿势
   [/^art\/cg\/(x_[a-z]+)_/, 'cg_$1'],       // 一篇外传的特写
@@ -32,5 +34,5 @@ const RULES = [
   [/^models\/(?:crane|crow|monkey|deer|donkey)\.json$/, 'mdl_beast'],
   [/^audio\/studio\/journey_c(\d)\w*_(zh|en)\.mp3$/, 'narr_$1_$2'], // 我的电影：一章的旁白、后来补的句子、外篇，总是一起念
 ];
-export function packOf(p) { for (const [re, n] of RULES) { const m = re.exec(p); if (m) return 'pk/' + n.replace(/\$(\d)/g, (_, i) => m[i] || '') + '.json'; } return null; }
+export function packOf(p) { for (const [re, n] of RULES) { const m = re.exec(p); if (m) return 'pk/' + n.replace(/\$(\d)/g, (_, i) => (m[i] || '').replace('@', '-')) + '.json'; } return null; }
 export const TYPE = { webp: 'image/webp', mp3: 'audio/mpeg', json: 'application/json', png: 'image/png', jpg: 'image/jpeg' };
