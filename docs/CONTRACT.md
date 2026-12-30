@@ -96,7 +96,7 @@ ch7 jiangyue江月(shui,qi) guyan孤雁(tian,qing) kongbei空杯(ren,jing) dapen
 - 说话的人摆着大像时：三维的头不超过画面高一成半（视角自动放宽，`close` 当 `near` 拍），镜头也不许单给听的人——单给了，引擎会改成两个人都在。要拍听的人什么脸色，把 `@cam` 放在旁白那句前面，或者写 `hold`。
 - 场景定点机位（`w.shots`）照用，但说话的人叫东西挡住时会让位给上面的规矩。查全书机位：`npm run test:shots`；看某一章：`node tools/test/shots.mjs ch6 --port --v`（`--dull` 列同一个机位撑太久的地方）。
 - **位置写法**：点名 `pool` ｜ 人物 `libai` ｜ 道具名 ｜ 两者之间 `a~b:0.3` ｜ 加偏移 `点+右,上,前`（米，以该点/人物朝向为准；默认贴地，写 `点+0,.02,.1,y` 则保持该点自己的高度，水面/桌面用）｜ 手 `libai/R` `me/L`，背 `libai/B`。
-- 说话时引擎已自动配手势：表情 laugh/sad/surprise/drunk/serious、句首“不/好”、感叹号会触发相应动作，听的人偶尔点头。
+- 说话时引擎已自动配手势：表情 laugh/sad/surprise/drunk（serious 只变脸）、句首“不/好”、感叹号会触发相应动作，听的人偶尔点头。
 - `node tools/act.cjs out.png <ch> <node> <玩家位置点> 1,2,3… "s.flags.x=true"` 播放一个节点并按秒截图。
 
 动作集（动画由角色组制作；缺的会自动用相近动作顶上，剧情可以直接写）：

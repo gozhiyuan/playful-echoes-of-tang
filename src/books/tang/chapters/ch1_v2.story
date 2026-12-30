@@ -1769,6 +1769,7 @@
 @wait 600
 韦子春: 非你不可。
 @music none
+@emote libai_o 沉眼
 @cam h7_li near
 @plate c1_third
 : 灯芯爆了一下。
@@ -1780,7 +1781,7 @@
   @wait 500
   : 他把手平放在膝盖上按着，像按一张要翘起来的纸。
 @cam h7_li near
-@emote libai_o 冷眼
+@emote libai_o 沉眼
 : 老李白没有笑。我认识他以来，头一回看见他接不上话。
 > 他二十五岁等的，就是这四个字。
 @wait 900

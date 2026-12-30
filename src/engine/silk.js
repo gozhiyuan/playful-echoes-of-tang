@@ -21,7 +21,7 @@ export class SilkFace {
     if (t > this.next) { this.shut = gap < 120 ? t + 150 : 0; this.next = t + (Math.random() < .18 ? 320 : 2200 + Math.random() * 3800); }
     const asleep = this.lid && this.lid.position.z - this.lz > .016, talk = /^(talk|scold|recite)/.test(base);
     if (talk && t > this.talkT) { const r = Math.random(); this.mouth = this.mouth ? (r < .5 ? 0 : .25 + Math.random() * .5) : .35 + Math.random() * .55; this.talkT = t + (r < .16 ? 220 + Math.random() * 260 : 70 + Math.random() * 70); } else if (!talk) this.mouth = 0;
-    const dt = Math.max(0, Math.min(gap, 200)) / 1000, to = (k, v, s) => { K[k] += (v - K[k]) * (1 - Math.exp(-dt * s)); }; to('Blink', asleep ? 1 : t < this.shut ? 1 : L.eye || 0, asleep ? 6 : 34); to('Smile', L.Smile || 0, 6); to('Concern', L.Concern || 0, 5); to('Anger', L.Anger || 0, 7); to('Wide', L.Wide || 0, 12); to('Speak', Math.max(this.mouth, L.Speak || 0), 22);
+    const dt = Math.max(0, Math.min(gap, 200)) / 1000, to = (k, v, s) => { K[k] += (v - K[k]) * (1 - Math.exp(-dt * s)); }; to('Blink', asleep ? 1 : t < this.shut ? 1 : L.eye || 0, asleep ? 6 : 34); to('Smile', L.Smile || 0, 6); to('Concern', this.grin && L === LOOKS.serious ? .95 : this.grin && L === LOOKS.cold ? .6 : L.Concern || 0, 5); to('Anger', L.Anger || 0, 7); to('Wide', L.Wide || 0, 12); to('Speak', Math.max(this.mouth, L.Speak || 0), 22);
     const d = this.f.morphTargetDictionary, I = this.f.morphTargetInfluences; for (const k in K) if (k in d) I[d[k]] = sat(K[k]);
   }
 }

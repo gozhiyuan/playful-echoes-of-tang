@@ -45,5 +45,5 @@ node tools/act_check.mjs ch2                # 词里写了动作、台上没动�
 ## 大像的神情
 
 - `李白|serious: …` 这样写；可用的看 `public/assets/art/face/<人>_*.webp`，没有的会退回 `normal`。
-- **李白的 `normal` 是带笑的**（三个年纪都是），贺知章、卫八、裴迪也是。说正经话、难过的话、念悲的诗，一定要标 `|serious` 或 `|sad`，不然就是笑着说伤心事。`libai_old` 的 `sad` 是掉泪，少用。
+- **李白的 `normal` 是带笑的**（三个年纪都是），贺知章、卫八、裴迪也是。说正经话、难过的话、念悲的诗，一定要标 `|serious` 或 `|sad`（卫八没有 sad，贺知章没有 serious），不然就是笑着说伤心事。`libai_old` 的 `sad` 是掉泪，少用。
 - `serious` 是收住笑、眉头略沉，身体不另做动作；要冷眼瞪人用 `@emote 人 冷眼`。
