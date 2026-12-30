@@ -196,6 +196,7 @@
 
 ## ch6_boatman
 @if !flag.c6_met
+  @act boatman scold 1.8 at=me &
   老艄公: 靠边站，靠边站！这儿有个白毛神仙，还没跟我把账算清呢。
 @elif !flag.c6_fare
   -> ch6_fare
@@ -204,6 +205,7 @@
 @elif flag.c6_night && !flag.c6_boatman
   -> ch6_boatman_night
 @elif flag.c6_night
+  @act boatman beckon 1.6 &
   老艄公: 睡去。明儿再吐，朝下风头吐，给你留个体面。
 @elif flag.leave_tree=='pier' && !flag.c6_oar_talk
   -> ch6_n_oar
@@ -213,13 +215,19 @@
   @set c6_match_talk
   @memo boatman c6_match
   @cam boatman near
+  @look boatman tea
   老艄公: 你从茶棚下来的？她赶集回来没有？
   我: 没看见。
+  @look boatman none
+  @act boatman shake 1.5 &
   老艄公: 没回来好。……没回来，这一上午都没人骂我。
+  @face boatman tea
   : 他往坡上看了三回。
 @elif flag.c6_fog
   老艄公: 还磨蹭！雾散水就急，你当江是你家床头，几时躺都行？
 @else
+  @prop oar_broken at boatman/L model=oar_broken
+  @act boatman scold 1.8 at=me &
   老艄公: 看我作甚？看橹！看它能自己长好不能！
 @end
 
@@ -376,28 +384,61 @@
 @cam boatman_y mid
 @if flag.c6_y_helped
   @if flag.c6_match
+    @hand boatman_y tea_pole LR h=1.45 r=.1 stay &
     船工: 橹？什么橹？你让让，我得去扶柱子。
   @else
+    @prop sheng at boatman_y/L model=rope
+    @hand boatman_y boatman_y/L R &
+    @wait 500
     船工: 你那个扣，我又打了一遍。这回拽不开了，把我自己也系进去了。
   @end
 @elif flag.c6_god
+  @act boatman_y bow_deep 3 &
+  @wait 900
   船工: 您老人家还有什么吩咐？……我每天一碗饭，成不成？
 @else
+  @prop duan at boatman_y/R model=oar_broken
+  @act boatman_y scold 1.8 &
   船工: 新橹！上个月才打的！断在这儿，第三根了。
+  @cam boatman_y~me near
+  @look me boatman_y/L
   我: 三根都断在这儿？
   船工: 都断在这儿。你说邪门不邪门。
+  @face boatman_y tea
+  @cam boatman_y near
+  @wait 500
   : 他说这话的时候没看橹。看的是坡上的茶棚。
   ? 帮他把橹绑上。（一个时辰） {if hour>0}
+    @prop duan off
     -> ch6_y_help
   ? “你不会水。” {if again && knows.c6_swim}
+    @prop duan off
     -> ch6_y_god
   ? 问他前头水急不急。
+    @face boatman_y me
+    @cam boatman_y~me near
+    @emote boatman_y 闭眼
     船工: 急！不过我闭着眼都能过。
+    @look me none
     我: 那你还是睁着。
+    @emote boatman_y 睁眼
+    @act boatman_y startle 1.1 &
     船工: ……我是睁着的。我就那么一说。
   ? 让他接着骂。
+    @cam boatman_y mid
+    @act boatman_y throw 1.3 at=boat &
+    @wait 420
+    @prop duan to boat+-1.6,0,1 480 arc=.5
+    @sfx splash
+    @fx splash boat+-1.6,0,1 .5
+    @prop duan off
+    @act boatman_y scold 2 &
     船工: 你祖宗十八代都是柴火！
 @end
+@look me none
+@hand boatman_y none
+@prop duan off
+@prop sheng off
 @cam free
 
 ## ch6_y_help
@@ -853,6 +894,9 @@
   > 有的画，揭到这儿就行了。
 @cg none
 @music gorge
+@cam me hands
+@hand me me+0,.95,.42 LR rub=.09 2600 &
+@wait 500
 : 我把它按回去。按了三遍，才按平。
 @set c6_third
 @know c6_third
@@ -878,6 +922,10 @@
     @cam pier mid
     @wait 1200
     : 码头边多了个树桩，坐得下两个人。
+    @prop oar_old at boatman/L model=oar_old
+    @hand boatman boatman/L R rub=.08 &
+    @cam boatman mid
+    @wait 600
     > 树呢？……老艄公在擦一根黑亮的橹。
   @end
 @end
@@ -905,13 +953,17 @@
 @end
 @if flag.c6_match && !flag.c6_saw_match
   @set c6_saw_match
-  @cam tea wide
+  @cam teagirl mid
+  @act teagirl beckon 1.8 at=boatman &
   @wait 900
   : 坡上有人喊：“爷！吃饭！”
   @cam boatman mid
+  @face boatman tea
   : 码头上的骂声停了一下。
   > 早上他还是一个人。
 @end
+@hand boatman none
+@prop oar_old off
 @cam free
 
 ## ch6_n_post
@@ -1001,7 +1053,9 @@
 @cam free
 
 ## ch6_n_rock
-@cam rock mid
+@hand me rock_w r=.04 rub=.05 &
+@cam rock_w near
+@wait 700
 @if !flag.c6_nrock
   @set c6_nrock
   : 石头腰上一圈一圈的槽，手指能放进去。
@@ -1013,9 +1067,13 @@
 @end
 @if flag.leave_word=='等'
   : “等”字长满青苔，竹字头还是像草字头。水正好齐着底下那个“寸”。
+  @cam boatman near
+  @act boatman point 2.6 at=rock_w &
   老艄公: 等字石！水淹到草头，谁也别走。退到寸字底下，走！
+  @act boatman nod 1.2 at=me &
   老艄公: 三十多年，这码头上就它说话算数。
   @if !flag.c6_fog
+    @cam rock_w near
     > 水再退一指，就到“寸”底下了。
   @end
 @elif flag.leave_word=='归'
@@ -1025,8 +1083,12 @@
   > 三十四年，三个人，替我开了个会。
 @elif flag.leave_word=='轻'
   : “轻”字长了青苔，周围一圈摸得发亮。
+  @cam boatman near
+  @act boatman shake 1.5 at=me &
   老艄公: 没人认得！老辈传下来的，水齐着它，船最好走。
+  @act boatman pat 1.8 &
   老艄公: 新嫁娘的船，都来摸一把。你别笑。
+  @cam rock_w near
   > 没人认得，可是都用对了。
 @else
   : 石头光着。水在底下，一遍一遍地看它。
@@ -1034,6 +1096,7 @@
 @if flag.leave_word && !flag.c6_word_seen
   @set c6_word_seen
 @end
+@hand me none
 @cam free
 
 ## ch6_n_steps
@@ -1093,44 +1156,85 @@
 @end
 @if flag.leave_tree && !flag.c6_guard
   @set c6_guard
+  @goto me guard d=1.4
   @cam guard mid
+  @act guard point 2.6 at=child &
   守城的汉子: 我小时候卖出去过一棵黄葛苗。就在底下。
+  @cam guard near
+  @act guard take 1.3 at=me &
   守城的汉子: 买主给了我一沓白纸，抽一张，还有一张。
   我: 后来呢？
   守城的汉子: 后来没有了。可我跟人讲了三十多年，没一个信。
+  @hand me me/B 700
+  @prop zhi at me/R model=tissue
+  @cam me~guard near
+  @act me give 1.4 at=guard &
+  @wait 500
+  @look guard me/R
+  @emote guard ！
   我: 我信。
+  @wait 900
+  @prop zhi off
+  @look guard none
 @elif !flag.c6_guard0 && !flag.leave_tree
   @set c6_guard0
   @cam guard mid
+  @look guard gate_sky
   守城的汉子: 没人来攻，也没人叫我守。我看云。
 @end
 @cam free
 
 ## ch6_n_tea
 @face teagirl me
-@cam teagirl mid
 @if !flag.c6_n_tea
   @set c6_n_tea
+  @prop wan at teagirl/L model=bowl scale=1.3
+  @prop hu at teagirl/R model=teapot
+  @goto teagirl tea_tab d=.62 &
+  @cam teagirl~me mid
+  @wait 1900
+  @prop wan to tea_tab 300 arc=.04
+  @act teagirl give 1.4 at=tea_tab &
+  @sfx pour
+  @fx drip tea_tab+0,.14,0,y .5
+  @wait 700
   @if flag.c6_match
     茶棚丫头: 茶一文，钱搁碗底下。我爷在底下骂人呢，听见没有？
     我: 听见了。
+    @look teagirl boatman
     茶棚丫头: 那就好。哪天没听见，我奶奶就得下去看看。
+    @look teagirl me
     我: 你奶奶呢？
     茶棚丫头: 赶集去了。她嫌我爷在家，碎碗。
-    @cam tea_post near
+    @act teagirl scold 1.4 at=me &
+    @wait 900
+    @goto teagirl tea_pole+.42,0,.25 face=tea_pole &
+    @wait 900
+    @cam teagirl mid
+    @hand teagirl tea_pole h=1.25 r=.1 rub=.04 stay &
+    @wait 500
     : 第三根柱子上，有一块让手扶出来的亮。
     > 橹不断了。他也没走远。
   @else
     茶棚丫头: 茶一文，钱搁碗底下。
     我: 从前这儿有位娘子。
+    @look teagirl tea_pole
     茶棚丫头: 我娘盘下来的。那位娘子收了棚子，下江找人去了。
     我: 找着没有？
+    @look teagirl me
+    @act teagirl shake 1.5 &
     茶棚丫头: 不知道。没回来，兴许就是找着了。
     > 没见着人，不算。
   @end
+  @look teagirl none
+  @hand teagirl none
+  @prop hu off
+  @prop wan off
 @elif flag.c6_match && !flag.c6_tea_new
   -> ch6_n_teanew
 @else
+  @cam teagirl mid
+  @act teagirl wipe 2 &
   茶棚丫头: 又是你。茶钱还在碗底下呢，没跑。
 @end
 @if flag.c6_match
@@ -1361,15 +1465,27 @@
 @if flag.c6_song
   : 坡上有人在念那四句，念给碗听。雾把它送得很远。
 @end
+@show fogman rock_w
+@api fogboat in &
+@act me startle 1 at=rock+-6,0,9 &
+@sfx oar
 : 上游有人念诗，念得很响，像怕江听不见。
+@pose me idle
+@act fogman recite 7 &
+@cam fogman mid
 雾里的人: “[[夜发清溪向三峡|c6_emei]]，思君不见下渝州！”
 @cg c6_fog push 9000
 : 一条船从白里出来。船头站着个人，看不清脸，腰上横着一把剑。
 > 剑是新的。后来他说，切过一回瓜。
+@cg none
+@cam me near
 > 二十五岁。他还不认识我。庐山，要等到秋天。
 @if flag.t_c6_watch_sail
   > 望台上看见的那一点白，到了。他还在见谁都挥手。
 @end
+@api fogboat see
+@cam fogman mid
+@act fogman wave 1.8 &
 @if flag.leave_wine=='tea'
   雾里的人: 岸上那位！你们这儿的土里长酒，你知不知道！
   > ……原来是他。
@@ -1378,11 +1494,15 @@
   雾里的人: 谁在唱？先别停！
 @end
 雾里的人: 岸上那位！前头是什么地方？
+@cam me near
 ? “江陵。一千二百里。”
   @set fog_line jiangling
   @memo libai c6_fog_jiangling
   @heart qi 1
+  @act me point 2.4 at=rock+16,0,14 &
   我: 江陵！一千二百里！
+  @cam fogman near
+  @act fogman laugh 2.6 &
   : 船上静了一下，然后大笑。
   雾里的人: 才一千二百里？那不是睡一觉就到！
 ? “是你会回来的地方。”
@@ -1390,20 +1510,29 @@
   @memo libai c6_fog_huilai
   @heart qing 1
   我: 是你会回来的地方。
+  @cam fogman near
+  @act fogman think 4 &
   : 笑声停了。只剩下水。
   雾里的人: ……我才出门啊！
 ? “水急。坐中间。”
   @set fog_line zhongjian
   @memo libai c6_fog_zhongjian
   @heart jing 1
+  @act me beckon 1.8 at=fogman &
   我: 水急！坐中间！
+  @cam fogman near
+  @act fogman cheer 1.5 &
   雾里的人: 中间能看见什么！
+  @api fogboat step
+  @wait 900
   : 他又往船头走了一步。
 ? “天下。”
   @set fog_line tianxia
   @memo libai c6_fog_tianxia
   @heart hao 1
   我: 天下。
+  @cam fogman near
+  @act fogman pointup 2.6 &
   雾里的人: 好！就去那儿！
 ? （不出声） {if !again}
   -> ch6_fog_silent
@@ -1413,14 +1542,21 @@
     @memo libai c6_fog_name
     @heart qing 1
     我: 李白！
+    @cam fogman near
+    @act fogman startle 1.3 &
+    @wait 700
     : 船头的人一下子站直了。
     雾里的人: 你认得我？
+    @act fogman cheer 1.5 &
     雾里的人: ……有人认得我！
   ? “前头有块石头像黄牛。下回上水，别看它。”
     @set fog_line huangniu
     @memo libai c6_fog_huangniu
     @heart qi 1
+    @act me point 2.4 at=rock+16,0,14 &
     我: 前头有块石头像黄牛！下回上水，别看它！
+    @cam fogman near
+    @act fogman laugh 2.4 &
     雾里的人: 下回？谁还上水啊！
   ? （不出声）
     -> ch6_fog_silent
@@ -1430,23 +1566,34 @@
 @set fog_line silent
 @memo libai c6_fog_silent
 @heart jing 1
+@act me reach 1.6 hold=.35 at=fogman &
 : 我张了张嘴。前头是什么地方，我都知道。
+@cam fogman near
 雾里的人: 没有人？
+@rest me
 : 他等了一会儿。我听见自己喘气。
+@api fogboat step
+@act fogman pointup 2.6 &
 雾里的人: 那我自己看！
 -> ch6_fogpass
 
 ## ch6_fogpass
-@cg c6_fogpass pull 8000
+@api fogboat pass
+@cam rock wide
 @sfx oar
+@look me fogman
+@wait 2600
+@cg c6_fogpass pull 8000
 : 船过去了。先没了人，再没了剑，最后没了声音。
 @wait 1500
+@api fogboat off
+@cg none
+@cam me near
 @if flag.fog_line=='huilai' || flag.fog_line=='silent'
   > 我站在原地，把后头的话咽了回去。
 @else
   > 秋天见。
 @end
-@cg none
 @know c6_fog
 @pose me idle
 @quote 雾里的人: 岸上那位！前头是什么地方？
@@ -2117,16 +2264,32 @@
 @end
 @set c6_t_wait
 @heart qing 1
+@cam libai~me mid
+@prop gun at libai/R model=stick
+@hand libai fire R r=.3 rub=.08 &
+@wait 500
+@fx spark fire .4
 : 江替他说了一阵。
+@look libai me
 李白: 你比牢头有耐性。他等到第三句，就要拍桌子。
+@hand libai none
+@wait 600
+@cam libai near
 李白: 早上那句话，你没接。
 我: 你在牢里，我没来。
+@look libai fire
+@act libai nod 1.2 &
 李白: 嗯。
 ? 我来不了。
   李白: 我知道。
+  @look libai me
   李白|smile: 我就是想有个人可以怪。
 ? 对不起。
+  @look libai me
+  @act libai shake 1.5 &
   李白: 别。我就你一个能怪的，你一认错，我就没人了。
+@look libai none
+@prop gun off
 @memo libai c6_blame
 @bond libai 2
 -> ch6_log
@@ -2277,22 +2440,38 @@
 @set c6_t_yong
 @heart qi 1
 @cam libai near
+@look libai me
+@act libai pointup 2.4 &
 李白: 他派人上庐山，请了我三回。三回！
 @if flag.told_yong=='yes'
   李白: 你二十五岁那年就告诉过我。
   李白: 我光记住有人请，忘了问后头。
 @elif flag.told_yong=='hint'
+  @hand libai libai/F LR 5200 &
+  @wait 500
   李白: 你叫我看鞋。我看了。一只朝里，一只朝外。
   李白: 我把朝里那只，也转过来了。
 @elif flag.told_yong=='no'
+  @look libai me/R
+  @hand me me/B LR 2600 &
   李白: 你当年瞒了我一句话，你的手知道。
   李白: 瞒就瞒了。说了我也会去。
 @end
+@look libai fire
+@hand libai libai/B 3200 &
+@wait 500
 李白: 我想，总算有件事，非我不可了。
+@fx spark fire .4
+@wait 700
 李白|sad: 其实换谁都行。他们缺一个会写诗的。
 我: 后悔吗？
+@cam libai~me near
+@look libai me
 李白: 坐牢的时候后悔。出来又忘了。
+@hand libai libai/H 2600 &
+@wait 500
 李白|smile: 我这个人，不长记性，只长头发。
+@look libai none
 @bond libai 2
 -> ch6_log
 

@@ -1,7 +1,7 @@
 // 白帝城 V2：在 gorge.js 的山水上添两层年代（759 乾元二年 / 725 开元十三年）的东西、点位和江上行船。
 // 两层里木桩、大石、石阶、茶棚、城门位置大小都一样，揭开那一下才对得上。随剧情出现的东西一律用 w.when。
 import * as K from '../../../engine/arch.js';
-import { hullGeo, flag } from './gorge.js';
+import { hullGeo, flag, makeBoat } from './gorge.js';
 import { paper } from '../../../engine/card.js';
 import { applyTime, TIMES } from '../../../engine/paint.js';
 import { hasModel } from '../../../engine/actors.js';
@@ -15,7 +15,7 @@ export function gorgeEras(w, { A, C: beach, hA, hC, TOP, shore }) {
   p('gate', -13.2, 24.4, 170); p('guard', -17.6, 23.6, 30); p('gate_sky', 2, 13, 0, TOP + 3.4);
   p('steps', -12.6, 3.7, 20); p('steps_wet', -10.3, 1.7, 125);
   p('tree', -4.4, 8.7, 100); p('tree_seat', -2.7, 9.4, 100); p('tree_sit', -3.4, 11.2, 100);
-  p('tea', -2.9, -13.1, 60); p('tea_seat', .3, -12.3, 265); p('tea_jars', -5.2, -12.2, 90); p('tea_back', -3.6, -17.6, 0); p('tea_post', -.7, -14.2, 250); p('iou', -1, -13.6, 0, hA(-1, -13.6) + 1.45); p('child', 1.5, -15.8, 330);
+  p('tea', -2.9, -13.1, 60); p('tea_tab', .86, -13.2, 260, hA(.9, -13.2) + .7); /* 茶桌面上，搁碗的地方 */ p('tea_seat', .3, -12.3, 265); p('tea_jars', -5.2, -12.2, 90); p('tea_back', -3.6, -17.6, 0); p('tea_post', -.7, -14.2, 250); p('iou', -1, -13.6, 0, hA(-1, -13.6) + 1.45); p('child', 1.5, -15.8, 330);
   p('beach', 2.6, -24.2, 90); p('boat_new', 4.6, -25.2, 60); p('boatman', 16.9, -23.3, 285); p('post', 13.9, -18.5, 60); p('tea_pole', -1, -13.75, 0); /* 茶棚右前那根柱子 */ p('rock_w', 8.93, -24.83, 130, 1.35); p('post_w', 14.8, -17.6, 60, w.heightAt(13.9, -18.5) + .84); /* 木桩本身、手印那么高；post 是人站的地方 */ p('pier', 9.7, -18.4, 200); p('libai', 12.5, -21.9, 55); p('rock', 8.5, -24.0, 130); p('night_w', -84.4, -5.8, 180);
   p('boat', 18.2, -22.7, 95); p('boat_b', 21, -25, 0); p('boat_c', 21.5, -20, 0);
   // ---------- 两层共有 ----------
@@ -88,7 +88,14 @@ export function gorgeEras(w, { A, C: beach, hA, hC, TOP, shore }) {
   const board = async (how) => { const { river, LIGHT } = await import('../modes/rapids.js'); R = river(w); LG = LIGHT.map(([s, o]) => [s * 1.29, o]); R.coins.length = R.tongues.length = 0; w.riverH = (x, z) => { const s = OZ - z, d = Math.abs(x - R.x(s)) - R.hw(s); return d > -1.2 ? 60 : -6; }; for (const k of R.cards) { k.got = 1; k.m.visible = false; } R.root.visible = true; if (!D) { let s0 = 90; for (let s = 90; s < 330; s += 6) if (R.hw(s) > R.hw(s0)) s0 = s; D = { s: s0, v: 3, to: 4.2, n: 0 }; } if (how === 'end') D.s = 1700; D.n = 0; step(w.time, .001); const g = w.app; for (const a of [g.pl, w.actors.get('libai'), w.actors.get('boatman')]) if (a) { a.path = null; a._sat = 0; } crew(); g.pl.setPose('sit'); if (g.cat) { g.cat.scripted = true; g.cat.g.visible = false; } };
   const land = () => { if (!D) return; D = null; w._lit = null; R.root.visible = false; for (const a of w.actors.values()) { a.fly = false; a._sat = 0; } const g = w.app; g.pl.fly = false; g.pl.setPose('idle'); if (g.cat) { g.cat.scripted = false; g.cat.g.visible = true; } };
   w.api = { ...w.api, async panel(id) { if (id === 'river') { await board(w.app.state.flags.c6_rapids ? 'end' : ''); w.jump('boat'); w.app.pl.fly = true; w.cam.dist = 5; w.cam.pitch = .32; } else { land(); w.jump(id); } }, get drift() { return D; }, river: () => R };
-  delete w.shots['boat wide']; w.shots['post_w hands'] = [[13.4, 2.4, -16.7], [14.52, 1.86, -17.9], 42]; w.shots['post_w near'] = [[14.5, 2.3, -19.0], [14.66, 1.95, -17.6], 40]; w.shots['rock wide'] = [[4.6, 3.1, -18.6], [15, 2.4, -46], 46]; w.def.panels ||= { night: 'night', pier: 'pier', rock: 'rock', hill: 'tree', gate: 'start' };
+  // 雾里那条船（725）：@api fogboat in 从上游漂进来，走到大石头跟前就慢下来；step 船头的人往前一步；pass 顺水走掉；off 收了。船头站的是 fogman，腰上一把新剑
+  let FB = null; const fogOff = () => { if (!FB) return; FB.b.removeFromParent(); FB = null; const a = w.actors.get('fogman'); if (a) { a.fly = false; a.g.visible = a.shown = false; } };
+  w.onUpdate((t, dt) => { if (!FB) return; if (w.era !== 725 || !w.app.runner?.busy) return fogOff(); const F = FB, b = F.b, to = F.pass ? 4.4 : Math.max(.12, Math.min(2.6, (13 - b.position.x) * .3)); F.v += (to - F.v) * Math.min(1, dt * .9); F.z += (F.zt - F.z) * Math.min(1, dt * 2); b.position.set(b.position.x + F.v * dt, .05 + .05 * Math.sin(t * 1.1), b.position.z + (-43 - b.position.z) * Math.min(1, dt * .4)); b.rotation.set(0, Math.PI / 2 - .12, .025 * Math.sin(t * .8)); b.updateMatrixWorld(true);
+    const a = w.actors.get('fogman'), v = V(0, .25, F.z).applyMatrix4(b.matrixWorld); if (a) { a.path = null; a.fly = true; a.pos.copy(v); if (!F.pass) a.targetYaw = b.rotation.y + (F.see ? -1.25 : -.35); }
+const S = { near: [[9.6, 2.7, -28.8], [v.x - .3, v.y + 1.05, v.z], 15], mid: [[9.2, 2.9, -28.2], [v.x - 2.4, v.y + 1, v.z], 23] }, c = w.cam; for (const k in S) { const [p, l] = w.shots['fogman ' + k] = S[k]; if (c.mode === 'shot' && c.sp && c.sl && Math.hypot(c.sp.x - p[0], c.sp.z - p[2]) < .01) c.sl.set(...l); } /* 船在走，镜头跟着它 */ });
+  const fogboat = async (g, how) => { if (g.fast) return; if (how === 'off') return fogOff(); if (how === 'in') { fogOff(); const b = makeBoat(w, { lantern: false }), a = w.actors.get('fogman'); b.position.set(6, .05, -60); FB = { b, v: 2.4, z: 2.1, zt: 2.1 }; A.add(b); if (a && !a._sword) { const s = a._sword = new T.Group(), k = 1 / (a.bone('hips')?.getWorldScale(V(0, 0, 0)).x || 1); s.add(mk([N.box(.05, .035, .82, { color: '#3d4f63' }), N.box(.14, .045, .035, { color: '#c9a04a', pos: [0, 0, .43] }), N.cyl(.018, .018, .17, { color: '#8a3528', pos: [0, 0, .53], rot: [Math.PI / 2, 0, 0] }, 7)])); s.scale.setScalar(k); s.position.set(.2 * k, .08 * k, .02 * k); s.rotation.set(-.45, 0, 0); a.bone('hips')?.add(s); } return; } if (!FB) return; if (how === 'step') FB.zt = 3.35; if (how === 'see') FB.see = 1; if (how === 'pass') FB.pass = 1; };
+  w.api.fogboat = fogboat;
+  delete w.shots['boat wide']; w.shots['rock_w near'] = [[6.75, 1.9, -24.5], [8.9, 1.42, -24.75], 44]; w.shots['post_w hands'] = [[13.4, 2.4, -16.7], [14.52, 1.86, -17.9], 42]; w.shots['post_w near'] = [[14.5, 2.3, -19.0], [14.66, 1.95, -17.6], 40]; w.shots['rock wide'] = [[4.6, 3.1, -18.6], [15, 2.4, -46], 46]; w.def.panels ||= { night: 'night', pier: 'pier', rock: 'rock', hill: 'tree', gate: 'start' };
 }
 const VP = 'void main(){vUv=uv;vec4 w=modelMatrix*vec4(position,1.);vWP=w.xyz;vec4 mv=viewMatrix*w;vD=length(mv.xyz);gl_Position=projectionMatrix*mv;gl_Position.z-=.0006*gl_Position.w;}';
 const jar = (mk, N) => mk([N.ball(.24, { color: '#7a5238', pos: [0, .24, 0], scale: [1, 1.05, 1] }, 3), N.cyl(.12, .15, .1, { color: '#6a4630', pos: [0, .5, 0] }, 10), N.cyl(.14, .14, .05, { color: '#a8432f', pos: [0, .57, 0] }, 10)]);

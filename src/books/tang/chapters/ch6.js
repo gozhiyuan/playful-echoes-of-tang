@@ -85,6 +85,7 @@ export default {
     // 725
     { id: 'boatman_y', name: '船工', model: 'boatman_young', at: 'tea_post', pose: 'hold', era: 725, if: 'flag.c6_match', talk: 'ch6_y_boatman', wander: 0 },
     { id: 'boatman_y', name: '船工', model: 'boatman_young', at: 'boatman', pose: 'idle', era: 725, talk: 'ch6_y_boatman', wander: 0 },
+    { id: 'fogman', name: '船头的人', model: 'libai_young', at: 'rock_w', pose: 'idle', era: 725, if: 'false', wander: 0 }, // 只由剧本 @show：雾里那条船的船头。名字故意跟台词里的“雾里的人”不一样，免得跳出大像
     { id: 'tealady', name: '茶棚娘子', model: 'tealady', at: 'tea', pose: 'idle', era: 725, talk: 'ch6_y_tea', wander: 0 },
     { id: 'child', name: '卖苗的孩子', model: 'child', at: 'child', pose: 'sit', era: 725, talk: 'ch6_y_child', wander: 0 },
     { id: 'mason', name: '石匠', model: 'mason', at: 'steps', pose: 'sit', era: 725, talk: 'ch6_y_mason', wander: 0 },
@@ -129,10 +130,10 @@ export default {
   ],
   // 机器可读的清单：长卷必须有的点、插画、临时道具（tools/v2_story_check.mjs 会核对）
   needs: {
-    points: ['beach', 'boat_new', 'boatman', 'post', 'post_w', 'rock_w', 'tea_pole', 'pier', 'libai', 'rock', 'steps', 'steps_wet', 'tree', 'tree_seat', 'tree_sit', 'tea', 'tea_seat', 'tea_jars', 'tea_back', 'tea_post', 'iou', 'child', 'gate', 'gate_sky', 'guard', 'start', 'boat', 'boat_b', 'boat_c', 'night', 'night_b', 'night_c', 'fire'],
+    points: ['beach', 'boat_new', 'boatman', 'post', 'post_w', 'rock_w', 'tea_pole', 'pier', 'libai', 'rock', 'steps', 'steps_wet', 'tree', 'tree_seat', 'tree_sit', 'tea', 'tea_seat', 'tea_tab', 'tea_jars', 'tea_back', 'tea_post', 'iou', 'child', 'gate', 'gate_sky', 'guard', 'start', 'boat', 'boat_b', 'boat_c', 'night', 'night_b', 'night_c', 'fire'],
     panels: ['river', 'night'],
     cg: ['c6_layers', 'c6_pardon', 'c6_tree', 'c6_song', 'c6_third', 'c6_fog', 'c6_fogpass', 'c6_wide', 'c6_palm'],
-    items: ['phone', 'coin', 'ginger', 'draft', 'stick', 'tissue', 'oar_broken', 'oar_mend', 'oar_old', 'palm_wet', 'wjug', 'iou_clean', 'boat_up', 'pardon', 'chisel', 'sapling', 'rope', 'bowl', 'jacket'],
+    items: ['phone', 'coin', 'ginger', 'draft', 'stick', 'tissue', 'teapot', 'oar_broken', 'oar_mend', 'oar_old', 'palm_wet', 'wjug', 'iou_clean', 'boat_up', 'pardon', 'chisel', 'sapling', 'rope', 'bowl', 'jacket'],
   },
   // 玩法里的随口话（一句一行，按次序或随机出）。when 由玩法决定
   lines: {
