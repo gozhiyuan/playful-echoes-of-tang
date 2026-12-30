@@ -1693,12 +1693,18 @@
 @panel pool
 @goto me hide now face=porch
 @pose me crouch
-@show libai_o window
+@show libai_o h7_li
+@pose libai_o sit
+@show zongshi h7_zong
 @era 756 2200
+@cam porch wide
 : 雪停了。草堂里点着灯。
-@cg c1_wall push 5200
+@goto me h7_eye now face=h7_li
+@pose me crouch
+@cam h7_eye near cut
+@wait 900
+@cam wall near
 : 我凑到窗纸的破洞跟前。墙上全是纸，灯底下那张最旧。
-@cg none
 @if flag.verse_ch1
   : 那张纸有葱味。隔着三十一年，我还是觉得有葱味。
   @cam wall near
@@ -1706,8 +1712,8 @@
   @if flag.c1_sit
     : 旁边一张是他自己的：“永愿辞人间”。两张挨着，一样旧。
   @end
-  @show zongshi door7
-  @cam zongshi~libai_o near
+  @look zongshi wall
+  @cam h7_li mid
   宗氏: 这张总也不揭。谁写的？
   老李白: 一个朋友。写得怎么样？
   宗氏: 字像没长全。
@@ -1717,22 +1723,32 @@
 @else
   @cam wall near
   : “贾淳欠诗一首。李白记。”
-  @show zongshi door7
-  @cam zongshi~libai_o near
+  @look zongshi wall
+  @cam h7_li mid
   宗氏: 三十一年了，还贴着。他还得了吗？
   老李白: 急什么。欠着，他就得来。
 @end
-@cam me near
-@goto me hide now face=porch
-@sfx step_grass
-: 有人敲门。没有马，没有绢。一个人，提着半壶酒。
+@look zongshi none
+@cam h7_eye near
+@sfx knock
+@look me yard
 @show weizichun yard
-@cam weizichun~libai_o mid
+@prop jiu at weizichun/R model=gourd
+: 有人敲门。没有马，没有绢。一个人，提着半壶酒。
+@look me h7_li
+@goto weizichun h7_in now
+@goto weizichun h7_wei
+@face weizichun libai_o
+@cam h7_li mid
 老李白|surprise: [[子春|c1_wei]]！你也替他跑腿？
 韦子春: 我替我自己。
-@hide zongshi
+@goto zongshi lampside
+@face zongshi libai_o
+@cam h7_wei near
 韦子春: 洛阳没了，长安没了。太白，你在这儿写雪。
+@cam h7_li near
 老李白: 雪又没得罪谁。
+@cam h7_wei near
 韦子春: 殿下有兵，有船。缺一个人，告诉天下，这船是去做什么的。
 @if flag.c1_tu=='ji'
   老李白: 从前有人跟我说，写诗，图个有人记得。
@@ -1747,24 +1763,42 @@
   老李白: 找个会写字的。
   韦子春: 会写字的，有的是。
 @end
-@cam weizichun near
+@cam h7_wei near
 @wait 600
 韦子春: 非你不可。
 @music none
-@cg c1_third push 9000
+@cam h7_li near
 : 灯芯爆了一下。
 ? （数他不说话的工夫）
   : 数到十一。他还是没有说话。
 ? （看他的手）
-  // 不演：正放着整屏的画
+  @cam libai_o hands
+  @hand libai_o libai_o+0,.42,.34 LR stay &
+  @wait 500
   : 他把手平放在膝盖上按着，像按一张要翘起来的纸。
+@cam h7_li near
+@emote libai_o 冷眼
 : 老李白没有笑。我认识他以来，头一回看见他接不上话。
 > 他二十五岁等的，就是这四个字。
 @wait 900
+@hand libai_o none
+@goto zongshi libai_o d=.85
+@cam h7_li mid
 宗氏: 太白，鞋湿了。脱下来烤。
+@act zongshi crouch 1.8 &
+@wait 700
+@prop xie at zongshi/R model=shoes
+@wait 900
+@goto zongshi shoes7+.55,0,.1 face=shoes7
+@act zongshi crouch 1.6 &
+@wait 700
+@prop xie off
+@set c1_xie7
 : 宗氏把他的两只鞋拿走，搁在火边。没有鞋，今晚谁也走不了。
+@cam h7_wei near
 韦子春: ……我在山下等三天。
-@cg none
+@goto weizichun h7_in
+@prop jiu off
 @hide weizichun
 @cam porch wide
 : 脚步声下山去了。
@@ -1776,15 +1810,19 @@
 @elif flag.leave_ch1=='cup'
   : 窗台上那只缺口的盏里，酒满着。没有人喝。
 @end
+@goto zongshi shoes7+.55,0,.1 now face=shoes7
 @cam shoes7 near
 : 火边两只鞋，一只朝里，一只朝外。
+@act zongshi crouch 1.6 &
 : 宗氏过去摆正。过了一会儿，又是一只朝里，一只朝外。
+@cam h7_li mid
 宗氏: 去不去，先睡觉。
 老李白: 嗯。
 : 灯没有灭。
 > 后来的事，书上有。我把那一页按住了，没翻。
 @image caotang
 @hide libai_o
+@hide zongshi
 @set c1_sc none
 @era 725 1500
 @panel ledge
@@ -1808,9 +1846,8 @@
 : 云开了一道缝，又开了一道。
 李白: 你看那儿。瀑布从哪儿来，你就往哪儿看。
 李白: 别看一大片。认准一滴，跟着它。
-@cg c1_yinhe push 7000
+@cam sky far
 @wait 1600
-@cg none
 @set c1_yi both
 @mode yinhe
 @image yinhe
@@ -2235,7 +2272,14 @@
   李白: 昨晚那句，你在场。以后谁说不是我写的，你作证。
   我: 我作证。
 @end
+@cam me mid
+@goto libai me+-1,0,0
+@goto libai me+0,0,-1
+@goto libai me+1,0,0 &
 : 他绕着我走了一圈，又揪住我的袖子。
+@goto libai me+.35,0,.7 face=me
+@hand libai me/L R 1800 &
+@cam libai~me near
 李白: 这袍子，轻得像没有。
 ? 送你了。
   @set c1_jacket gift
@@ -2252,12 +2296,17 @@
   : 他本来在笑，听了这句，反而不笑了。
   李白: ……出来这一年，你是头一个问我冷不冷的。
 @memo libai c1_jacket
+@act libai take 1.2 at=me &
+@wait 600
+@prop coat at libai/B model=puffer
+@cam libai near
+@hand libai libai+0,1.05,.24 R rub=.07 2600 &
 : 他把羽绒服套在袍子外面，研究那条拉链。上，下，上，下。
 @emote libai ！
 李白|surprise: 它会咬人！
-@cg c1_jacket push 6000
+@cam libai mid
+@goto libai me+1.5,0,.9 speed=.7 &
 > 诗仙。穿着我的羽绒服。像一只刚学会走路的鹅。
-@cg none
 @if flag.leave_ch1=='shoe'
   : 脚上一只布鞋，一只草鞋。草鞋是樵夫给的。
 @end

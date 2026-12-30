@@ -9,10 +9,10 @@
 @peel off
 @time dusk
 @music changan
-@cg c2_lamps pull 5600
+@cam start sky cut
+@wait 1600
 : 满街的灯。我掉在人堆里，先挨了一脚。
 卖糖的: 眼睛呢！看灯也得看人！
-@cg none
 @cam start wide
 : 灯楼二十丈高，点了[[五万盏|a_denglou]]。人挤得脚不沾地，我是让人抬着往前走的。
 @image denghuo
@@ -98,7 +98,7 @@
 我: 就这么两下。
 小满: 你再教我一个。就一个。我不认得，你挑。
 > 我教过实习生，没教过这个。
-@cg c2_word push 9000
+@cam xiaoman near
 ? 人
   @set xiaoman_word '人'
   @heart hao 1
@@ -125,7 +125,6 @@
   : 她没笑，数了数笔画。
   小满: 我没有。先学着吧，万一呢。
 : 她握笔像握锤子。到最后一笔，把我的手也拽过去，按在上头。
-@cg none
 @mode stroke
 @cam xiaoman~me mid
 @if result=='ran'
@@ -204,10 +203,9 @@
 @prop zhaopai off
 @era 757
 @music none
-@cg c2_ruin still 9000
+@cam lantern sky cut
 @wait 1200
 : 声音没了。
-@cg none
 @cam pole mid
 : 竹竿还在我手里，旧了，裂了。灯没有了，剩一个竹圈。
 @cam lantern wide
@@ -526,12 +524,11 @@
 @act huji point 1.6 at=hz+3.6,0,1.6 &
 @wait 900
 @cam huabi near
-@cg c2_huabi push 8000
+@cam huabi near
 : 三道刀痕，齐胸高，让酒气熏黑了。两道挨着，一道在旁边。
 胡姬: 打赌划的。十多年了。
 胡姬: 那天下小雪，三个写诗的坐这儿，赊的账。来了四个唱曲的姑娘。
 胡姬: 他们就赌，谁的诗叫人唱了，谁划一道。
-@cg none
 @cam huabi wide
 @face huji me
 @hand huji huji/L &
@@ -656,9 +653,8 @@
 @prop gui to hz+-.15,.42,.85 220 arc=.08
 @sfx tap
 : 他低头跟腰带较了会儿劲，解下一只小[[金龟|a_jingui]]，拍在桌上。
-@cg c2_turtle push 9000
+@cam gui near
 贺知章: 押这个！
-@cg none
 @cam huji near
 @act huji take 1.2 at=hezhizhang &
 @wait 500
@@ -850,7 +846,7 @@
 @act me give 2.6 hold=.5 at=dufu &
 @act dufu shake 1.4 &
 : 我把饼掰开。他看看饼，又看看我，往两边看了看有没有别人。
-@cg c2_dufu push 6000
+@cam dufu near
 杜甫: 兄台认得我？
 我: 不认得。买多了。
 @act dufu take 1.2 at=me &
@@ -859,7 +855,6 @@
 @rest me
 杜甫: ……那我替兄台吃半个。
 @item hubing -1
-@cg none
 @cam dufu~me mid
 @hand dufu dufu/H 2400 &
 : 他吃得很仔细，手在底下接着芝麻。
@@ -883,12 +878,11 @@
 @cam dufu near
 @emote dufu ！
 : 他一下子转过身来，脸都红了。
-@cg c2_dufu push 8000
+@cam dufu close
 杜甫|surprise: 这首我只抄给过两个人看！
 我: 我听小孩背的。
 杜甫: 哪家的小孩？
 我: 很多家的。
-@cg none
 @cam dufu~me mid
 @act dufu think 2.4 &
 : 他认真想了一会儿。
@@ -1441,13 +1435,12 @@
     @cam libai mid
     @act libai flute 60 &
     @wait 1600
-    @cg c2_wall pan 11000
+    @cam garden moon
     : 他从袖子里摸出笛子，对着墙吹。第三段快了半拍。
     @wait 1800
     : 琴等了他半拍，跟上来了。
     @wait 2200
     : 外头五万盏灯，没有一个人知道。
-    @cg none
     @cam libai near
     @wait 1200
     @rest libai
@@ -1480,6 +1473,7 @@
 // ───────── 九、对影 ─────────
 
 ## ch2_dance
+@api moonlit 1
 @goto libai garden+.6,0,-.2
 @pose libai idle
 @pose player idle
@@ -1491,10 +1485,9 @@
 : 他站起来，举着杯子，朝天上让了让，又低头朝地上让了让。
 @cam garden wide
 李白: 来，来，都别客气。
-@cg c2_three push 7000
+@cam garden shadow
 : 月亮在他背后。地上，他的影子旁边，是我的影子。
 > 他四十三，我还是那天。影子倒看不出谁老。
-@cg none
 李白: 我跳，你别跟着我。你跟着它。
 @if again && knows.c2_shadow
   @act libai point 1.6 at=libai+0,0,1 &
@@ -1631,16 +1624,18 @@
 -> ch2_bye
 
 ## ch2_bye
-@show xiaoman gd_gate
-@goto xiaoman me d=1.2
-@cg c2_bye pull 9000
+@goto me gd_gate+1.5,0,2.2 now face=gd_x
+@show xiaoman gd_x+-7,0,-.4
+@prop deng at xiaoman/R model=dengchuan scale=.72
+@cam gd_gate lane cut
+@goto xiaoman gd_x+0,0,1.5 speed=1.5 &
 : 巷子那头，一串灯晃过来。小满把没卖掉的灯，全点着了提在手里。
 @if flag.c2_dark
   小满: 卖不完的，提回去省得黑。……你别又问我怕不怕。
 @else
   小满: 卖不完的，提回去省得黑。……我不是怕黑。
 @end
-@cg none
+@goto xiaoman me d=1.2
 @cam xiaoman~me near
 @if flag.cellar=='deep'
   小满: 七娘说米搁我那儿，叫我看着。我现在是有米的人了。
@@ -1678,9 +1673,10 @@
   @set cellar none
 @end
 @bond xiaoman 3
-@cam xiaoman wide
+@cam gd_gate lane
+@goto xiaoman gd_x speed=1.1 &
 : 她提着灯往西走，走几步，回头看一眼灯，又看一眼我。
-@goto xiaoman gd_gate &
+@goto xiaoman gd_x+-9,0,0 speed=1.1 &
 @if flag.buried_lamp || flag.cellar=='deep' || flag.c2_warn || flag.c2_warn_xm || flag.c2_hung
 @else
   @road c2_empty

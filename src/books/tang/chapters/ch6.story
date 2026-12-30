@@ -607,7 +607,7 @@
 @hand tealady none
 茶棚娘子|smile: 你看，正要想起个什么，叫你一说，没了。
 茶棚娘子: 碗也洗完了。
-@act tealady pour 1.4 &
+@act tealady give 1.3 &
 : 她把水泼在地上。这个时辰就这么过去了。
 @pose me idle
 @cam free

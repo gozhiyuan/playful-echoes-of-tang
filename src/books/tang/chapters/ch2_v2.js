@@ -60,8 +60,8 @@ export default {
   needs: {
     points: ['huabi', 'start', 'stall', 'stall_me', 'pole', 'lantern', 'slab', 'slab_x', 'huji', 'hz', 'seat', 'stage', 'dufu', 'wallb', 'wall_me', 'shisheng', 'ww', 'ww_me', 'ch', 'peony', 'garden', 'palace', 'gd_me', 'gd_lb', 'gd_gate', 'gd_x', 'cl_in', 'cl_d', 'cl_up', 'cl_deep', 'cl_x'],
     panels: ['cellar'],
-    cg: ['c2_lamps', 'c2_word', 'c2_ruin', 'c2_huabi', 'c2_turtle', 'c2_dufu', 'c2_wall', 'c2_three', 'c2_bye'],
-    items: ['lamp_xm', 'lamp_deng', 'phone', 'lamp', 'cake', 'gourd', 'benzi', 'turtle', 'wjug', 'brush', 'jiuzhan', 'cup', 'flute', 'sheet', 'bowl', 'knife'],
+    cg: [],
+    items: ['dengchuan', 'lamp_xm', 'lamp_deng', 'phone', 'lamp', 'cake', 'gourd', 'benzi', 'turtle', 'wjug', 'brush', 'jiuzhan', 'cup', 'flute', 'sheet', 'bowl', 'knife'],
   },
   // 对影：when 是第几段。1 月在东 2 月当头 3 月偏西（越跳越乱）
   lines: {
@@ -79,6 +79,10 @@ export default {
     ],
   },
   add: {
+    props: {
+      // 一串没卖掉的灯：一根竹竿，挂五盏，全点着
+      dengchuan: (T, N) => { const q = [N.cyl(.009, .012, 1.25, { color: '#b79a62', pos: [0, .02, .42], rot: [1.45, 0, 0] }, 6)], C = ['#ffcf8a', '#ffb48a', '#ffe0a0', '#ffc27a', '#ffd9b0'], L = []; for (let i = 0; i < 5; i++) { const z = .12 + i * .21, y = -.2 - (i % 2) * .07 + .025 * i; q.push(N.cyl(.002, .002, .16, { color: '#5b4632', pos: [0, y + .16, z] }, 4), N.cyl(.03, .04, .014, { color: '#7a4a32', pos: [0, y + .082, z] }, 8), N.cyl(.04, .03, .014, { color: '#7a4a32', pos: [0, y - .082, z] }, 8)); L.push(N.ball(.074, { color: C[i], pos: [0, y, z], scale: [1, 1.1, 1], jitter: .1 }, 2)); } const g = new T.Group(); g.add(N.mesh(q, N.sharedMat()), N.mesh(L, N.solidMat({ emissive: .9, line: .15 }))); return g; },
+    },
     cards: {
       jiubang: { name: '旧榜', cat: 'ren', mood: 'qing', ch: 2, hidden: false, desc: '雨水淋糊了的名字。没中的人，一个也没糊。' },
       qiangqin: { name: '半支琴', cat: 'ren', mood: 'jing', ch: 2, hidden: false, desc: '弹到一半，停了。后头得有人接。' },

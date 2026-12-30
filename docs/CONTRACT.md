@@ -86,7 +86,7 @@ ch7 jiangyue江月(shui,qi) guyan孤雁(tian,qing) kongbei空杯(ren,jing) dapen
 - 站着写字、吹笛、扫地：`@act 人 write at=墙边的点` 自动用 `write_wall`（举手往墙上写）；左手拿着本子用 `write_stand`；都没有才跪着写。站着吹笛 `flute_stand`，拿扫帚 `sweep`。怎么把一段话排成戏见 [V2/STAGING.md](V2/STAGING.md)
 - `@hand 马 位置|none [chew] [毫秒] [&]` 牲口没有手，就伸嘴：脖子带着头够过去，嘴唇碰到那样东西；`chew` 含着嚼。例：`@hand horse libai/L chew stay`。
 - `@pass 道具 甲 乙 [model=]` 递东西：甲伸手，乙伸手接，东西真的换手，演完再说话。
-- `@hold 人 道具|none` 长期拿着。`@look 人 位置|none` 只转头看。`@emote 人 ！|？|…|♪|怒|汗|笑|泪` 头顶一笔墨；`@emote 人 闭眼` / `睁眼` 只动眼皮（坐着睡着用）。
+- `@hold 人 道具|none` 长期拿着。`@look 人 位置|none` 只转头看。`@emote 人 ！|？|…|♪|怒|汗|笑|泪` 头顶一笔墨；`@emote 人 闭眼` / `睁眼` / `冷眼`（不笑）/ `泪眼` / `笑眼` 只动眼皮（坐着睡着用）。
 - `@act … hold=.4` 停在动作 40% 处不动，直到 `@rest 人`。`@tremble 人 [幅度=.05]|none` 手发抖（叠在动作上）。`@cam 甲~乙 hands|near|mid` 侧面拍两人之间，甲总在画左（递东西、递杯子都用它）。末尾加 `cut` 直接切过去。`@api 名 [参数] [&]` 调场景的 `w.api.名(game, …参数)`（如 ch6 的 `board`/`shove 米 毫秒`/`ashore`）。
 - 章节定义可写常驻道具 `props:[{id,at,if,model,scale,rot}]`：按条件自动摆/收，读档重进也在（剧情里可照常用 `@prop 名 …` 动它，条件变了会收走）。
 - `@fx splash|drip|dust|spark|petal|ink|breath|snow|leaf|gold 位置 [倍数]`
