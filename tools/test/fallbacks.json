@@ -1,6 +1,6 @@
 {
  "说明": "没有文件时的替身。人物：在 src/books/tang/models.js 里写 stand。props：道具暂时看不见也不影响读懂剧情的，写在这里，写明理由。",
  "spareModels": ["crow", "monkey"],
- "spareModels说明": "模型备着，眼下没有一处摆出来：枫桥树上那只鸦只有声音，白帝城的猿只听得见",
+ "spareModels说明": "模型备着，眼下没有一处摆出来：枫桥的鸦是场景里画的剪影，白帝城的猿只听得见",
  "props": {}
 }

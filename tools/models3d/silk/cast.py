@@ -26,7 +26,7 @@ CAST={
  'chaoheng':D(hat='futou_plain',hath=.85,col=D(robe='#2f5444')),
  'hanyu':D(hat='futou',beard=FULL,bush=.018,fat=.20,col=D(robe='#24594a')),
  'jiadao':D(hat='wrap',hatc='#5f5f66',col=D(robe='#77747c',trim='#5f5d66')),
- 'liuzongyuan_suoli':D(hat='douli',beard=SHORT,col=D(robe='#7f6d57',trim='#3f4b60')),
+ 'liuzongyuan_suoli':D(hat='douli',beard=SHORT,straw='#b99a68',col=D(robe='#465a80',trim='#2f3f63')),   # 孤舟蓑笠翁：蓑衣见 straw.py
  'lishangyin':D(hairdo='top',col=D(robe='#5d5f6f',trim='#37374a')),
  # 船家茶棚
  'boatman':D(hairdo='bald',knot=1,ring=1,hair='#8d8a86',col=D(robe='#8a7a64',trim='#77684f')),

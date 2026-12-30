@@ -283,6 +283,7 @@ def make(id,a):
         if p.tag=='neck':c=p.P[:,[0,2]].mean(0);k=1+.06*sm(1.36,1.44,p.P[:,1]);p.P[:,0]=c[0]+(p.P[:,0]-c[0])*k;p.P[:,2]=c[1]+(p.P[:,2]-c[1])*k;p.P[:,1]-=drop*sm(1.33,1.45,p.P[:,1]);g=p.C.mean(1)/np.median(p.C.mean(1));p.C=np.clip(skin*np.array([.96,.90,.87])*np.clip(g,.8,1.1)[:,None],0,1)
         if p.tag=='skin':g=p.C.mean(1)/np.median(p.C.mean(1));p.C=np.clip(skin*np.array([.98,.93,.90])*np.clip(g,.75,1.12)[:,None],0,1)
         if getattr(p,'fixn',0):p.N=nrm(normals(p.P,p.F)*np.sign((normals(p.P,p.F)*p.N).sum(1).mean()))
+    if r.get('straw'):import straw;L.append(straw.cape(kit,L,r))
     cloth=[p for p in L if p.tag not in('neck','skin')];flesh=[p for p in L if p.tag in('neck','skin')]+H+F
     return kit,cloth,flesh,tex,info
 BAND=.8   # 贴图上面八成是脸，下面两成是发丝
@@ -305,6 +306,9 @@ def slim(M,tris,uvw=0):
     P=M['P'].astype('f4');at=[M['N']*.35,M['C']*.5]+([M['U']*uvw] if uvw else [])+[t*6 for t in M['T'].values()];at=np.concatenate(at,1).astype('f4');_,inv=np.unique(np.c_[P.round(5),M['N'].round(1),M['C'].round(2),M['U'].round(3)],axis=0,return_index=True,return_inverse=True)[1:];ix=_[inv.ravel()][M['F']].astype('u4').ravel();dst=np.zeros_like(ix);z=ctypes.c_size_t;k=mo.simplify_with_attributes(dst,ix,P,at,np.ones(at.shape[1],'f4'),index_count=z(len(ix)),vertex_count=z(len(P)),vertex_positions_stride=z(12),vertex_attributes_stride=z(at.shape[1]*4),attribute_count=z(at.shape[1]),target_index_count=z(tris*3),target_error=ctypes.c_float(.05),vertex_lock=(M['K']>0).astype('u1'));F=dst[:k].reshape(-1,3);u,inv=np.unique(F,return_inverse=True);o=dict(M);o['F']=inv.reshape(-1,3)
     for q in('P','N','C','U','J','W','K'):o[q]=M[q][u]
     o['T']={q:t[u] for q,t in M['T'].items()};return o
+def glue(a,b):
+    """叶子一片都不能减：减完面再贴上去"""
+    o={k:np.concatenate([a[k],b[k]]) for k in('P','N','C','U','J','W','K')};o['F']=np.r_[a['F'],b['F']+len(a['P'])];o['T']={k:np.concatenate([a['T'][k],b['T'][k]]) for k in a['T']};return o
 def save(path,kit,cloth,flesh,tex,joints=61,src=''):
     g=GLB();j=g.j;j['asset']['generator']='echoes-of-tang silk forge';j['extensionsUsed']=j['extensionsRequired']=['KHR_mesh_quantization'];root=g.node(name=path.stem,children=[],**({'scale':kit.scale} if kit.scale else {}));j['scenes'][0]['nodes']=[root];bn={}
     for nm,par,t,ex in kit.nodes[:joints]:
@@ -332,6 +336,6 @@ if __name__=='__main__':
         r=cast.CAST.get(id,{})
         if a.try_face:r['face']=a.try_face
         if not (Path(a.face)/f"front_{r.get('face',id)}.png").exists():print('缺正面图',id);continue
-        kit,cl,fl,tex,info=make(id,a);c=join(cl,['sit','kneel']);tex=strands(tex);f=join(fl,mimic.KEYS);n0=len(c['F'])+len(f['F'])
+        kit,cl,fl,tex,info=make(id,a);st=[p for p in cl if p.tag=='straw'];c=join([p for p in cl if p.tag!='straw'],['sit','kneel']);st=join(st,['sit','kneel']) if st else None;tex=strands(tex);f=join(fl,mimic.KEYS);n0=len(c['F'])+len(f['F'])
         for suf,t,jn in [('',r.get('tris',a.tris),61)]+([('@lo',6200,31)] if a.lo else []):
-            C=slim(c,int(t*.5));G=slim(f,int(t*.5),1.2);p=Path(a.out)/f'{id}{suf}.glb';z=save(p,kit,C,G,tex if not suf else np.asarray(Image.fromarray((np.clip(tex,0,1)*255).astype('u1')).resize((256,320),Image.LANCZOS))/255.,jn,src='Silk 3.2 kit body + front portrait from approved art');print(id+suf,n0,'→',len(C['F'])+len(G['F']),'面',len(C['P'])+len(G['P']),'点 %.0fKB'%(z/1024),flush=True)
+            C=slim(c,int(t*.5));G=slim(f,int(t*.5),1.2);C=glue(C,st) if st else C;p=Path(a.out)/f'{id}{suf}.glb';z=save(p,kit,C,G,tex if not suf else np.asarray(Image.fromarray((np.clip(tex,0,1)*255).astype('u1')).resize((256,320),Image.LANCZOS))/255.,jn,src='Silk 3.2 kit body + front portrait from approved art');print(id+suf,n0,'→',len(C['F'])+len(G['F']),'面',len(C['P'])+len(G['P']),'点 %.0fKB'%(z/1024),flush=True)
