@@ -22,7 +22,7 @@ function assets(artifact, demo) {
       for (const k of ['kai', 'brush', 'cursive']) L.push(`<link rel="preload" as="font" type="font/woff2" crossorigin href="${url(`fonts/eot-${k}-core.woff2`)}">`);
       if (scene && !demo) L.push(...new Set([scene.fileName, ...scene.imports])); const js = L.filter((x) => typeof x === 'string' && !x.startsWith('<')), tag = L.filter((x) => x.startsWith?.('<'));
       const have = (f) => html.includes(f); for (const f of js) if (!have(f)) tag.push(`<link rel="modulepreload" crossorigin href="./${f}">`);
-      for (const m of demo ? [] : ['anims_human', 'libai_young']) tag.push(`<link rel="preload" as="fetch" fetchpriority="low" crossorigin="anonymous" href="${artifact ? `./assets/models/${m}.${ext}` : url(`models/${m}.glb`)}">`);
+      for (const m of demo ? [] : ['anims_human', 'libai_young']) tag.push(`<link rel="preload" as="fetch" fetchpriority="low" crossorigin="anonymous" href="${artifact ? `./assets/${(ext === 'json' && packOf(`models/${m}.json`)) || `models/${m}.${ext}`}` : url(`models/${m}.glb`)}">`);
       // 样式表放到画的后面：它不来，墨痕和书名也能先画出来
       const css = html.match(/<link rel="stylesheet"[^>]*>/g) || []; for (const c of css) html = html.replace(c, ''); html = html.replace('<noscript>', css.join('') + '<noscript>'); return html.replace('<!--preload-->', tag.join('\n')); } },
     closeBundle() { if (!build || !fs.existsSync(out)) return; for (const [, n, b] of files) { const p = path.join(out, 'assets', n); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, b); } if (!artifact) fs.copyFileSync('deploy/_headers', path.join(out, '_headers')); } };
