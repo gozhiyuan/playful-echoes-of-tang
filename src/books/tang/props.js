@@ -202,12 +202,16 @@ const P = {
   // 一根煮好的甜玉米，留着两片叶子当把手
   yumi: (T, N) => mesh(T, N, [[cy(T, .016, .026, .17, 10).translate(0, .06, 0), '#f2c33f'], [ball(T, .017, 1, 1.4, 1).translate(0, .145, 0), '#f5d062'], ...[0, 1, 2, 3, 4].map((i) => [new T.TorusGeometry(.0255 - i * .0014, .003, 4, 12).rotateX(Math.PI / 2).translate(0, .0 + i * .03, 0), '#e0a92c']), ...[-1, 1].map((q) => [new T.SphereGeometry(1, 8, 5).scale(.02, .06, .008).rotateZ(q * .35).translate(q * .022, -.03, 0), '#a9c06a']), [cy(T, .009, .011, .06, 6).translate(0, -.06, 0), '#c9cf9a']]),
   // 背在背上的包袱：斜挎，结打在肩头
-  bundle_b: (T, N) => mesh(T, N, [[new T.SphereGeometry(1, 14, 9).scale(.18, .15, .1).rotateZ(.25).translate(0, -.05, -.145), '#8a6f54'], [new T.ConeGeometry(.045, .09, 6).rotateZ(.9).translate(.06, .1, -.14), '#7a6149'], [new T.ConeGeometry(.045, .09, 6).rotateZ(-.9).translate(-.04, .11, -.14), '#7a6149']]),
+  bundle_b: (T, N) => mesh(T, N, [[new T.SphereGeometry(1, 14, 9).scale(.18, .15, .1).rotateZ(.25).translate(0, -.05, -.105), '#8a6f54'], [new T.ConeGeometry(.045, .09, 6).rotateZ(.9).translate(.06, .1, -.1), '#7a6149'], [new T.ConeGeometry(.045, .09, 6).rotateZ(-.9).translate(-.04, .11, -.1), '#7a6149']]),
   // 叠起来拿在手里的袍子
   quilt_fold: (T, N) => mesh(T, N, [[bx(T, .3, .06, .22), '#5f8a78'], [bx(T, .28, .05, .2).translate(.01, .05, 0), '#6d9a87'], [bx(T, .3, .012, .05).translate(0, .078, .07), '#3f5f55']]),
   // 石缝里那三只青瓷杯；一只扣着放
   qingbei: (T, N) => mesh(T, N, [[cy(T, .058, .036, .08, 16, true).translate(0, .04, 0), '#c9d4c2'], [cy(T, .052, .034, .012, 16).translate(0, .012, 0), '#b4c1ae'], [cy(T, .02, .03, .02, 10).translate(0, .003, 0), '#8fa08a'], [new T.TorusGeometry(.056, .004, 6, 20).rotateX(Math.PI / 2).translate(0, .08, 0), '#dfe6d6']]),
   qingbei_dao: (T, N) => { const g = new T.Group(), m = P.qingbei(T, N); m.rotation.x = Math.PI; m.position.y = .08; g.add(m); return g; },
+  // 沾在肩膀上的鸭毛
+  feather_b: (T, N) => { const g = new T.Group(), m = P.feather(T, N); m.position.set(-.15, .13, .05); m.rotation.set(.5, .6, .3); g.add(m); return g; },
+  // 盖在睡着的人身上的袍子：搭在胸前（挂 人/B），从肩头盖到膝盖
+  pao_gai: (T, N) => { const g = new T.PlaneGeometry(1, 1, 22, 26), p = g.attributes.position, c = new Float32Array(p.count * 3), C = ['#5f8a78', '#3f5f55'].map((h) => new T.Color(h)); for (let i = 0; i < p.count; i++) { const u = p.getX(i) * 2, v = .5 - p.getY(i), a = u * 1.62, w = .33 + .1 * v, f = .011 * Math.sin(u * 13 + v * 4) * (.3 + v) + .008 * Math.sin(v * 17 + u * 3); p.setXYZ(i, Math.sin(a) * (w + f), .06 - v * .98 + .02 * Math.cos(u * 5), Math.cos(a) * (.3 + .02 * v) + f + .01); const q = C[v < .07 || Math.abs(u) > .93 ? 1 : 0]; c.set([q.r, q.g, q.b], i * 3); } g.setAttribute('color', new T.BufferAttribute(c, 3)); g.computeVertexNormals(); const o = new T.Group(), m = new T.Mesh(g, N.solidMat({ side: T.DoubleSide })); m.castShadow = true; m.rotation.y = 1; o.rotation.x = -.6; o.add(m); return o; },
   // 揉到一半的面团
   dough: (T, N) => mesh(T, N, [[ball(T, .06, 1.15, .7, 1), '#efe2c2'], [ball(T, .03, 1.2, .7, 1).translate(.04, .02, .02), '#f4ead0']]),
   // 底朝天的空酒壶：提着壶底往下倒

@@ -78,8 +78,8 @@ export default {
     { id: 's4_leg', title: '防猫', if: 'flag.c4_dufu_night && !flag.one_more_day && !flag.c4_parted', done: 'flag.c4_leg', text: '堂上扣着一只碗，猫守着不走。底下是什么？', at: 'table' },
   ],
   needs: {
-    points: ['door26', 'horse_b', 'tour1', 'tour2', 'west', 'start', 'sm_l', 'shimen', 'crack', 'sm_r', 'desk_me', 'desk', 'dufu', 'corn', 'kid', 'boy', 'horse', 'seat_me', 'sl', 'table', 'stele', 'sd', 'sc', 'sy', 'sy_d', 'furnace', 'grass1', 'grass2', 'grass3', 'pine', 'corner', 'ter_me', 'terrace', 'river'],
-    panels: ['shimen', 'tang', 'lutai'], cg: ['c4_river', 'c4_cup', 'c4_hair', 'c4_night', 'c4_part', 'c4_crack', 'c4_crack2', 'c4_kong'], items: ['wjug', 'wjug_dao', 'jiuzhan', 'feather'],
+    points: ['door26', 'horse_b', 'tour1', 'tour2', 'west', 'start', 'sm_l', 'shimen', 'crack', 'sm_r', 'desk_me', 'desk', 'dufu', 'corn', 'kid', 'boy', 'horse', 'seat_me', 'sl', 'table', 'stele', 'sd', 'sc', 'sy', 'sy_d', 'crack_in', 'ben26', 'kouwan', 'table_mid', 'kid_sign', 'furnace', 'grass1', 'grass2', 'grass3', 'pine', 'corner', 'ter_me', 'terrace', 'river'],
+    panels: ['shimen', 'tang', 'lutai'], cg: ['c4_river', 'c4_cup', 'c4_hair', 'c4_night', 'c4_part', 'c4_crack', 'c4_crack2', 'c4_kong'], items: ['wjug', 'wjug_dao', 'jiuzhan', 'feather', 'qingbei', 'qingbei_dao', 'feather_b', 'yumi', 'bundle_b', 'bundle', 'benzi', 'pao_gai', 'quilt_fold', 'pebble', 'lambleg', 'knife', 'phone_on'],
   },
   // 传杯：when 见 modes/beimoting_s.js。pass 传得顺，spill 洒了，slow 停在你手里，out_* 有人睡着，last 只剩两个人
   lines: {

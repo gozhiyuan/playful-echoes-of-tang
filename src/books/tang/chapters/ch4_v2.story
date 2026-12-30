@@ -39,6 +39,10 @@
 @end
 
 ## ch4_meet_old
+@cam dufu~me near
+@act dufu write hold=.35 &
+@look dufu me
+@wait 500
 : 他抬起头，笔停在半空。
 @if flag.dufu_early=='cake'
   杜甫|surprise: 兄台！
@@ -57,9 +61,15 @@
   杜甫: 上元夜，你在卖灯的后头，站到灯都换了一茬。
   我: 你看见我了？
   杜甫: 看见鞋了。左边那只，鞋带是散的。
+  @look dufu me/F
+  @look me me/F
+  @wait 500
   : 他探头往桌子底下看了一眼。
+  @look dufu me
   杜甫|smile: 现在也是散的。
+  @look me none
 @end
+@rest dufu
 @bond dufu 4
 我: 我叫贾淳。
 -> ch4_meet_name
@@ -118,20 +128,39 @@
 @wait 1200
 : 两块大石头还在原处，拉了铁链子。链子上挂满了锁，锁上刻着人名。
 : 石阶修过了，一级一级，一样高。
+@goto kid kid_sign+0,0,.75 now
+@pose kid crouch
+@look kid kid_sign
+@goto me desk_me
+@prop yumi at corn/R model=yumi
+@face corn me
 @cam corn mid
 卖玉米的: 玉米，十块。
+@look corn me/F
+@wait 500
+@look corn me
 卖玉米的: 你是演杜甫的？
 我: ……不是。
+@act corn point 1.6 at=shimen &
 卖玉米的: 演李白的昨天中暑了。你要是替他，走后门，别走这儿。
 @set c4_corn_met
+@prop yumi off
+@cam desk near
 : 她的车就停在刚才那张小桌的地方。车上也摊着个本子，记到一半。
 > “二十六根。一个没给钱。”
 @cam kid mid
 : 旁边立着块牌子：“门票六十。背出《将进酒》免票。”
+@hand kid kid/H 1500 &
 : 牌子底下蹲着个小孩，背到“岑夫子，丹丘生”，卡住了。
+@look kid corn
 小孩: 岑夫子是谁啊？
+@cam corn mid
+@face corn kid
 卖玉米的: 背你的。不考这个。
 @wait 1000
+@look kid none
+@pose kid idle
+@goto kid kid now
 @era 745
 @cam me near
 > 我知道他是谁。他就在里头，还没醉。
@@ -971,18 +1000,32 @@
   卖玉米的: 又是你。绕了一圈，没进去？
   ? 买一根
     @set c4_corn bought
+    @prop sj at me/R model=phone_on
     : 我扫了码。手机跳了一下，15% 变成 14%。
+    @prop sj off
+    @prop yumi at corn/R model=yumi
+    @prop yumi to me/R 380 arc=.03
     卖玉米的: 趁热。甜的。
+    @look corn desk
+    @hand corn ben26 R rub=.03 1800 &
+    @cam desk near
     : 她在本子上划了一道。二十七。
+    @look me me/R
+    @cam me near
     > 唐朝没有这个。还差八百多年。
+    @look me none
+    @look corn none
+    @prop yumi off
   ? “你天天记账？”
     @set c4_corn_book
+    @hand corn ben26 L stay &
     卖玉米的: 不记，晚上不知道这一天去哪儿了。
     > 这话我听着耳熟。
 @elif flag.c4_corn=='given'
   卖玉米的: 你那根呢？吃完了？
   我: 送人了。
   卖玉米的: 他爱吃不？
+  @act corn laugh 1.6 &
   我: 他数了数有几行。
 @else
   卖玉米的: 吃啊。凉了就硬了。
@@ -1116,6 +1159,7 @@
 @end
 @if !flag.c4_o_river
   @set c4_o_river
+  @look me river
   : 我往下看。没有河。
   : 一片麦地，一条高速公路，再远是灰的。喇叭里说：“诗人在此运用了夸张。”
   > 地图是对的。
@@ -1642,7 +1686,13 @@
 ? 看看今天的账 {if !flag.c4_leg}
   @set c4_leg
   @know c4_leg
+  @cam dufu~me near
+  @look me dufu/L
+  @act dufu give 1.6 at=me &
   : 酒十二坛，空。羊半只。底下注了一行小字：“余一腿，扣碗下，防猫。”
+  @look me kouwan
+  @look cat kouwan
+  @cam cat~kouwan near
   : 猫看看那行字，又看看碗。
   @call ch4_oil
 ? 翻到本子最后一页 {if !flag.c4_eight}
@@ -1650,16 +1700,34 @@
 ? 给李白盖件衣裳 {if !flag.c4_cover}
   @set c4_cover
   @heart qing 1
+  @prop pao at me/R model=quilt_fold
+  @pose me idle
+  @goto me sl+0,0,-.8 face=sl
+  @cam sl near
+  @hand me libai/B LR 1800 &
+  @wait 600
+  @prop pao off
+  @prop pao2 at libai/B model=pao_gai
+  @goto me sl+-1.35,0,-.9 face=sl
+  @hand libai libai/B R 1600 &
   : 我把自己的外袍盖在他身上。他动了动，拿它把杯子裹住了。
+  @cam dufu near
+  @look dufu libai
   杜甫: 他夜里踢被子。
   杜甫: ……他抢被子，也踢被子。
+  @look dufu none
+  @goto me sd+1.15,0,.25 face=sd
+  @pose me sit
   @call ch4_oil
 ? 替他对半副对子 {if !flag.c4_dui && (flag.c4_leg || flag.c4_eight)}
   @set c4_dui
+  @cam dufu~me near
+  @look me dufu/L
   : 账本空白的地方，东一句西一句，全是半截的。
   杜甫: 有上句，没下句。困的时候，对不出来。
   @compose dui_ch4
   @if flag.verse_dui_ch4_l
+    @act dufu write 2.4 &
     : 他翻到新的一页，写上了。
     : “{f:verse_dui_ch4_u}，{f:verse_dui_ch4_l}。”
     @if flag.verse_dui_ch4_how=='gong'
@@ -1673,7 +1741,10 @@
   @end
   @call ch4_oil
 ? “明天，你们怎么走？”
+  @look dufu libai
   杜甫: 我往西，去长安。他往东。
+  @look dufu none
+  @act dufu nod &
   杜甫: 说好了，明年秋天再碰头。
   > 他说得很平常，像说明天早上吃饼。
   @call ch4_oil
@@ -1716,6 +1787,9 @@
 -> ch4_night_menu
 
 ## ch4_night_end
+@goto me sd+1.15,0,.25 face=sd
+@pose me sit
+@look dufu me
 @cam dufu~me near
 杜甫: 还剩一点亮。贾兄，你也写一首吧。
 我: 他睡着了，我才敢写。
@@ -1759,16 +1833,28 @@
 
 ## ch4_shimen_first
 @goto me shimen
+@prop bf at dufu/B model=bundle_b
+@prop bf2 at libai/B model=bundle_b
 @cam shimen wide
 : 路在石门分成两条。一条往西，去长安。一条往东。
+@cam dufu~libai near
+@hand dufu dufu/B R 1500 &
 杜甫: 包袱里有六个饼。三个是软的，先吃软的。
 李白: 你说了三遍了。
+@look dufu libai/F
+@look libai libai/F
+@wait 350
 杜甫: 左边那只靴子，底子要换了。到了任城就换。
+@look libai none
+@look dufu none
 李白: 说了四遍了。
 杜甫: 那……明年秋天。
 李白: 明年秋天！
 杜甫: 长安？
+@act libai wave 1.6 &
 李白: 哪儿都行！有酒的地方！
+@cam me near
+@look me dufu
 @wait 900
 : 他们说得很轻快。谁都有明年秋天。
 > 只有我知道。
@@ -1776,7 +1862,9 @@
   -> ch4_stay
 ? “再住一天吧。”
   李白: 有事？
+  @look me me/F
   : 我张着嘴。没有事。
+  @look me none
   李白|laugh: 没事住什么！走了走了，趁凉快！
   > 我少一个理由。哪怕是很小的一个。
   ? “杜二，昨天的账，对完了没有？”
@@ -1787,6 +1875,8 @@
   -> ch4_part
 
 ## ch4_stay
+@prop bf off
+@prop bf2 off
 @set one_more_day
 @heart qing 1
 @bond libai 5
@@ -1834,7 +1924,11 @@
 @cam libai~me near
 @if !flag.c4_day_libai
   @set c4_day_libai
-  @act libai give 1.4 &
+  @cam terrace wide
+  @prop shizi at libai/R model=pebble scale=1.4
+  @act libai throw &
+  @wait 520
+  @prop shizi to libai+0,-2,17 900 arc=2.4 &
   : 他往河里扔石子。河太远了，扔下去要数到七，才没有声音。
   李白: 你听见响没有？
   我: 没有。
@@ -1842,13 +1936,24 @@
   ? 陪他扔
     @heart qi 1
     @bond libai 5
-    @act libai give 1.4 &
-    @act me give 1.4 &
+    @goto me terrace+1.15,0,-.1
+    @prop shizi at libai/R model=pebble scale=1.4
+    @prop shizi2 at me/R model=pebble scale=1.4
+    @act libai throw &
+    @act me throw &
+    @wait 520
+    @prop shizi to libai+0,-2,17 900 arc=2.4 &
+    @prop shizi2 to me+0,-2,15 900 arc=2 &
     : 我们扔了一上午。露台上能扔的都扔了，后来扔的是岑勋的棋子。
   ? 坐在旁边看
     @heart jing 1
     @bond libai 5
-    @act libai give 1.4 &
+    @goto me terrace+1.15,0,-.1
+    @pose me sit
+    @prop shizi at libai/R model=pebble scale=1.4
+    @act libai throw &
+    @wait 520
+    @prop shizi to libai+0,-2,17 900 arc=2.4 &
     : 他扔一颗，说一个地方。扬州。洞庭。金陵。碎叶。
     李白: [[碎叶|d_suiye]]太远，那颗没扔到。
   李白: 贾淳。你早上那句，不是为了羊。
@@ -1862,12 +1967,21 @@
 @cam dufu~me near
 @if !flag.c4_day_dufu
   @set c4_day_dufu
+  @look dufu dufu+0,7,5
+  @hand dufu dufu/F LR 1100
+  @hand dufu dufu/B LR 1100 &
   : 杜甫坐在草里，盯着天。两只手不知道往哪儿放。
+  @look dufu none
   杜甫: 太白兄叫我来的。说今天不准做事。
   杜甫: 我已经坐了半个时辰了。接下来呢？
   ? “接下来还是坐。”
     @heart jing 1
     @bond dufu 5
+    @goto me dufu+1.0,0,.1 face=dufu
+    @pose me sit
+    @look me dufu+0,7,5
+    @look dufu dufu+0,7,5
+    @wait 700
     杜甫: ……云走得不齐。
     杜甫: 也挺好。
   ? “昨晚睡得好吗？”
@@ -1906,18 +2020,29 @@
 @show yuandanqiu
 @goto yuandanqiu sy now
 @fade clear 1200
+@prop yangtui at table_mid+0,.0,0,y model=lambleg
+@prop dao at dufu/R model=knife
 @cam table wide
 : 一条腿，五个人分。杜甫切的，他说每份一样大。李白那块最大。骨头给了猫。
 : 吃得很慢。谁也没有提石门。
+@prop dao off
+@prop zb at dufu/L model=benzi
+@cam dufu~libai near
 @act dufu write 2 &
 : 吃完了，杜甫翻开本子，舔了舔笔。
 杜甫: 今日是九月——
-@hand libai dufu/R 1400 &
+@pose libai idle
+@goto libai dufu d=.8
+@hand libai dufu/L stay &
+@wait 600
 : 李白伸手，把那一页按住了。
 李白: 今日不记。
 李白: 你天天记，歇一天。今日是白来的。
 @wait 1200
-@act dufu give 1.4 &
+@hand libai none
+@hand dufu dufu/F L 1300 &
+@wait 600
+@prop zb off
 : 他把笔搁下，把本子合上，放到了桌子底下。
 杜甫|smile: 好。不记。
 > 所以后来的年谱、史传、考证，没有一本提过这一天。
@@ -1952,11 +2077,27 @@
   李白: 贵。
 @end
 @sfx pour
+@goto libai sm_r
+@goto dufu sm_l &
+@prop bf at dufu/B model=bundle_b
+@prop bf2 at libai/B model=bundle_b
+@prop bj1 at libai/R model=qingbei
+@prop bj2 at dufu/R model=qingbei
+@prop bj3 at me/R model=qingbei
+@face libai dufu
+@face dufu libai
+@face me shimen+0,0,2
 @cam shimen mid
 : 最后一点酒，三只杯子，一人半杯都不到。
 李白: “[[飞蓬|d_feipeng]]各自远。”
+@act me toast &
+@act dufu toast &
+@act libai toast &
 李白: “且尽手中杯。”
-@wait 1200
+@act me drink 1.4 &
+@act dufu drink 1.4 &
+@act libai drink 1.4
+@wait 600
 : 喝完了。三个人都还举着空杯子。谁也没有先放下。
 ? 把李白拉到石头后头，告诉他
   -> ch4_tell
@@ -1969,7 +2110,10 @@
 @set parting told
 @heart qing 1
 @road c4_told
+@prop bj2 off
+@prop bj3 off
 @goto libai crack
+@goto me libai d=1.05
 @cam libai~me near
 我: 你多看他一眼。
 李白: 看他做什么？
@@ -1977,18 +2121,36 @@
 @wait 1600
 @look libai me
 : 他看着我，等我笑。我没有笑。
+@hand libai libai/R L rub=.03 stay &
 李白: 谁先死？
 我: 不是死。就是……再没碰上。
 李白: 就这样？
 我: 就这样。
+@hand libai none
+@face libai crack
+@cam libai back
 @wait 1600
 : 他站了一会儿，把脸上的东西收拾好，才转过身去。
+@face libai dufu
+@cam libai near
 李白|laugh: 杜二！你那包袱捆的什么！过来！
-@act libai crouch 2.4 &
+@goto dufu libai d=1.0
+@prop bf off
+@prop bfz at dufu~libai:0.5 model=bundle
+@pose libai crouch
+@cam dufu~libai near
+@hand libai bfz LR r=.13 rub=.03 stay &
+@wait 500
 : 他把杜甫的包袱解下来，重新捆了一遍。捆得很难看，也捆得很慢。
 杜甫: 太白兄，天不早了。
 李白: 就好。
+@cam libai near
+@wait 700
 李白: 就好。
+@hand libai none
+@pose libai idle
+@prop bfz off
+@prop bf at dufu/B model=bundle_b
 @memo libai c4_told
 -> ch4_cups
 
@@ -1998,7 +2160,11 @@
 @road c4_kept
 > 我张了嘴，又合上了。
 杜甫: 贾兄怎么一直看着我们？
+@cam me near
+@hand me me/H R rub=.03 2200 &
+@wait 500
 我: 眼睛里进了沙子。
+@cam libai near
 李白: 山上哪来的沙子。
 : 他看了我一眼。看得有点久。
 @memo libai c4_kept
@@ -2009,47 +2175,103 @@
 @set c4_told_du
 @heart qing 1
 @road c4_again
+@prop bj2 off
+@prop bj3 off
 @goto dufu sm_l
+@goto me dufu d=1.05
 @cam dufu~me near
 我: 子美。往后，你们见不着了。
 @wait 1800
+@look dufu dufu/L
+@hand dufu dufu/L R rub=.05 2400 &
 : 他低着头，把本子上的绳子绕了一圈，又绕了一圈。
 杜甫: 我知道。
 我: ……你知道？
 杜甫: 他每回说明年，都说得很响。说得响的，都没有成。我记过。
+@look dufu libai
+@wait 400
 杜甫: 贾兄，别告诉他。让他今天走得高兴。
+@look dufu none
 @bond dufu 6
 @memo dufu c4_known
 -> ch4_cups
 
 ## ch4_cups
-@cam crack mid
+@prop bj2 at dufu/R model=qingbei
+@prop bj3 at me/R model=qingbei
+@prop bj1 at libai/R model=qingbei
+@goto libai crack d=.85 &
+@goto dufu crack+.75,0,1.3 face=crack &
+@goto me crack+-.8,0,1.35 face=crack
+@cam crack wide
 李白: 杯子别带了。叮叮当当的。
+@hand libai crack_in+0,.04,.04,y R 1900 &
+@wait 700
+@prop bj1 to crack_in+-.068,0,0,y 350 arc=.0
+@cam crack mid
 : 右边那块石头上有条缝。他把自己那只杯子放了进去，放得很深。
 @if flag.parting=='told' && !flag.c4_told_du
+  @prop bj1 at crack_in+-.068,0,0,y model=qingbei_dao
   : 他那只，是口朝下扣着放的。杜甫看见了，以为他喝多了。
 @end
+@goto libai crack+-.1,0,1.8 face=dufu
+@cam libai~dufu near
 李白: 明年来取。谁先到，谁先喝。
+@cam dufu near
+@look dufu dufu/R
+@hand dufu dufu/R L rub=.03 1400
+@goto dufu crack d=.85
+@cam crack mid
+@hand dufu crack_in+0,.04,.04,y R 1700 &
+@wait 600
+@prop bj2 to crack_in+.066,.004,0,y 350 arc=.0
+@look dufu none
 : 杜甫也放了一只。放之前，拿袖子擦了擦。
+@goto dufu crack+.95,0,1.3 face=crack &
 李白: 贾淳，你的呢？
 ? 也放进去
-  @set leave_cup in
   @heart hao 1
+  @goto me crack d=.85
+  @hand me crack_in+0,.1,.04,y R 1700 &
+  @wait 600
+  @prop bj3 to crack_in+0,.085,0,y 350 arc=.0
+  @set leave_cup in
+  @prop bj1 off
+  @prop bj2 off
+  @prop bj3 off
+  @cam crack mid
   : 三只挨在一块儿，碰了一下，很轻。
 ? 揣进怀里，留着
   @set leave_cup keep
   @heart jing 1
+  @cam me near
+  @hand me me/B R 1300 &
+  @wait 500
+  @prop bj3 off
+  @prop bj1 off
+  @prop bj2 off
+  @goto libai me d=1.1
+  @cam me~libai near
   李白: 也好。你路远，路上要喝水。
 -> ch4_go
 
 ## ch4_go
+@goto libai crack+-1.9,0,1.3 face=crack &
+@goto me crack+-.8,0,2.2 face=dufu &
+@goto dufu crack+.5,0,2.3 face=me
+@face me dufu
 @cam dufu~me near
 @if flag.dufu_draft
   @act dufu nod &
   : 杜甫经过我身边，看了一眼我放诗稿的那个口袋。我按了按。他点点头。
 @end
+@look dufu me/F
 杜甫: 贾兄，你鞋带。
+@look me me/F
+@look dufu none
+@wait 600
 : 我低头，系得好好的。再抬头，他已经转过身去了。
+@look me none
 @goto dufu west &
 @cg c4_part pull 11000
 @wait 1500
@@ -2159,6 +2381,9 @@
 @set c4_look
 @show libai sm_r
 @pose libai idle
+@prop bf2 at libai/B model=bundle_b
+@prop ymao at libai/B model=feather_b
+@cam libai near hold
 : 有人走到我旁边，也站住了。肩膀上沾着一根鸭毛。
 @cam libai~me near
 我: ……你不是走了吗？
@@ -2193,9 +2418,13 @@
 @wait 1400
 李白: 那回我敢看到底，总觉得还要见的。
 李白: 今天不敢。
+@hand libai libai/B L 1200 &
+@wait 500
+@goto libai sm_r+.9,0,-1.1
+@cam libai back
 : 他把包袱往肩上提了提，走出去两步，又停住。
 李白: 你别跟他说。
-@goto libai sm_r+1.2,0,-.8 &
+@goto libai sm_r+1.8,0,-3 &
 @wait 1500
 @hide libai
 @poem c4_huanghelou
