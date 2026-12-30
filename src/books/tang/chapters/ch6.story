@@ -563,7 +563,9 @@
 @hour
 @goto me tea_seat
 @pose me sit
-@cam tealady side
+@prop c6_xi at tealady/L model=bowl
+@hand tealady tealady+0,1.02,.36 LR rub=.04 stay &
+@cam tealady hands
 : 我坐下。她看我一眼，接着洗碗。
 ? 跟她说点什么。
   -> ch6_y_songmiss
@@ -578,6 +580,8 @@
 @cam tealady near
 茶棚娘子: “巴水急如箭，巴船去若飞。”
 : 说不上调子，跟说话差不多轻。碗一只一只扣过来。
+@prop c6_xi off
+@hand tealady none
 茶棚娘子: “十月三千里，郎行几岁归。”
 @wait 1200
 > 这首我修过。集子上写着：李白，[[《巴女词》|c6_banu]]。
@@ -599,8 +603,11 @@
 @cam free
 
 ## ch6_y_songmiss
+@prop c6_xi off
+@hand tealady none
 茶棚娘子|smile: 你看，正要想起个什么，叫你一说，没了。
 茶棚娘子: 碗也洗完了。
+@act tealady pour 1.4 &
 : 她把水泼在地上。这个时辰就这么过去了。
 @pose me idle
 @cam free
@@ -2003,12 +2010,15 @@
 -> ch6_wide
 
 ## ch6_wide
-@cam boat far
+@fade paper 500
+@api open
+@cam boat far cut
+@fade clear 900
 @music none
 : 两岸忽然退开了。江面宽得没有边，水声也没了。
 @wait 1500
 : 谁也不说话。耳朵里还在响。
-@cam libai~me near
+@cam boat side hold
 李白: 刚才那块黄牛石头，你看见没有？
 我: 没有。太快了。
 李白|smile: 我也没有。
@@ -2017,7 +2027,7 @@
 : 他把姜从嘴里拿出来，握在手里。
 @prop gg off
 李白: 听。
-@cam libai close
+@cam boat face hold
 : 猿还在叫。可是已经在后头了，一声比一声薄。
 李白: 朝辞——
 @wait 1200
