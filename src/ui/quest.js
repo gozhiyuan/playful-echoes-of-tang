@@ -1,6 +1,5 @@
-// 任务感：目标达成的一枚印、闲笔出现与了却、关卡评分、章末小结
+// 任务感：目标达成的一枚印、闲笔出现与了却、关卡评分（章末那一页在 zhangmo.js）
 import { h, btn, seal, sleep, enter, leave, CN, reduced, trapFocus } from './dom.js';
-import { cardURL, MOODS } from './cardart.js';
 import { evalExpr } from './expr.js';
 const sfx = (ui, id, v = .7, r) => ui.game?.audio?.sfx?.(id, v, r);
 const evOf = (ui, s) => x => { if (x === undefined || x === '') return true; const g = ui.game; try { return g?.has && s === g.state ? !!g.has(x) : !!evalExpr(x, s); } catch { return false; } };
@@ -46,21 +45,6 @@ let cxCh; const CXM = B => { if (cxCh) return cxCh; cxCh = {}; for (const c of B
 export const chOfCodex = (ui, id, s = ui.state) => s?.cx?.[id]?.ch || CXM(ui.book_)[id] || null;
 /** 在稿子里找到提到它的那句话 */
 export function lineOfCodex(ui, id, s = ui.state) { const c = s?.cx?.[id]; if (c?.l) return { who: c.w, text: c.l.replace(/\[\[([^\]|]+)[^\]]*\]\]/g, '$1'), ch: c.ch }; for (const ch of ui.book_.chapters || []) { const L = String(ch.story || '').split('\n').find(l => l.includes('|' + id + ']]')); if (L) { const m = L.trim().match(/^(?:([^:：|>?]{0,14})(?:\|\w+)?\s*[:：]|[>?:：])\s*(.*)$/); return { who: m?.[1] === '我' ? ui.state.player?.name || '我' : m?.[1] || '', text: (m?.[2] || L.trim()).replace(/\[\[([^\]|]+)[^\]]*\]\]/g, '$1').replace(/\{name\}/g, s?.player?.name || '我').replace(/\{[^}]*\}|->.*$/g, '').replace(/「/g, '“').replace(/」/g, '”'), ch: ch.id }; } } return null; }
-
-// 翻过一章：小结一页，任意键/点击可过
-export async function chapterEnd(ui, ch, s) {
-  if (!ch || ui.game?.fast) return; const T = tally(ui, ch, s), B = ui.book_, b0 = s.c0?.bond || {}, bonds = Object.entries(s.bond || {}).map(([id, v]) => [id, v, v - (b0[id] ?? v)]).filter(([id, , d]) => d && B.cast?.[id]); const side = T.sides.filter(q => q.on), sk = side.filter(q => q.ok).length; if (!T.got.length && !T.cg.length && !bonds.length) return;
-  const row = (t, v, ...k) => h('div.ce-r', null, h('span', { text: t }), h('b', { text: v }), h('div', null, ...k)); const of = (a, b) => `${CN(a)} / ${CN(b)}`; let i = 0; const pg = pagesAt(ui, null, s);
-  const rows = [T.cards.length ? row('意象', of(T.got.length, T.cards.length), T.cards.map(([id, c]) => { const ok = (s.images || []).includes(id); return h('i.cim' + (ok ? '' : '.un'), { title: ok ? c.name : '未得', style: ok ? { backgroundImage: `url(${cardURL(id, 300, c.cat)})` } : null }, ok ? h('em', { text: c.name }) : h('em', { text: '白' })); })) : null,
-    T.cx.length ? row('典故', of(T.cg.length, T.cx.length), h('p', { text: T.cg.slice(-5).map(id => B.codex[id].title).join('　') + (T.cg.length > 5 ? '……' : '') })) : null,
-    side.length ? row('闲笔', of(sk, side.length), h('p', null, side.map(q => h('span.ssq' + (q.ok ? '.ok' : ''), { text: q.title })))) : null,
-    T.trials.length ? row('关卡', `${CN(T.trials.reduce((a, t) => a + (t.r?.stars || 0), 0))} / ${CN(T.trials.length * 3)}`, T.trials.map(t => h('p.tl', null, h('span', { text: t.t.title }), stars(t.r?.stars || 0)))) : null,
-    pg.n ? row('残页', of(pg.n, pg.all)) : null,
-    bonds.length ? row('羁绊', '', h('p', null, bonds.map(([id, v, d]) => h('span.bd1', null, h('b', { text: B.cast[id].name }), d > 0 ? `近了${CN(d)}分` : `远了${CN(-d)}分`)))) : null].filter(Boolean);
-  rows.forEach(r => r.style.setProperty('--i', i++)); let skip; const p = new Promise(r => skip = r), t0 = performance.now(), hit = () => performance.now() - t0 > 700 && skip();
-  const el = h('div.cend', { role: 'dialog', 'aria-label': `${ch.title}，章末小结` }, h('i.ch-paper'), h('div.ce', null, h('div.ce-t', null, h('em', { text: ch.no || '' }), h('h1', null, [...(ch.title || '')].map((c, i) => h('b', { text: c, style: { '--i': i } }))), seal('翻过', { cls: 'ce-s' })), h('div.ce-l.eot-scroll', null, rows)), h('p.ce-f', { text: (ui.input.touch ? '点一下' : '按空格') + '，翻到下一页' }));
-  const pop = ui.open('cend', e => { if (['Enter', 'Space', 'KeyE', 'Escape'].includes(e.code) && !e.repeat) hit(); return true; }); el.addEventListener('click', hit); ui.layer.append(el); enter(el); sfx(ui, 'page', .6); setTimeout(() => el.isConnected && sfx(ui, 'stamp', .5), 900); await p; pop(); await leave(el, reduced() ? 60 : 500);
-}
 
 /** 残页：地点 pages:[codexId…]，拾得标记 flag.x_pg_<地点>_<n>（n 从 1 起） */
 export function pagesAt(ui, id, s = ui.state) { const F = { ...ui.game?.meta?.xf, ...s?.flags }, P = ui.book_.places || {}; let n = 0, all = 0; const list = []; for (const [k, p] of Object.entries(P)) { if (id && k !== id) continue; (p.pages || []).forEach((c, i) => { const ok = !!F[`x_pg_${k}_${i + 1}`]; all++; if (ok) n++; list.push({ id: c, ok }); }); (ui.book_.pages?.[k] || []).forEach((c, i) => { const ok = !!F[`pg_${k}_${i}`]; all++; if (ok) n++; list.push({ id: c.codex, ok }); }); /* 故事里沿路拾的残页：books/tang/pages.js */ } return { n, all, list }; }

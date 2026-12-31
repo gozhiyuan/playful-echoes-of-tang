@@ -213,7 +213,7 @@ body{position:fixed;inset:0}
 .meter{position:absolute;left:50%;top:calc(16px + var(--sat));transform:translateX(-50%);width:min(280px,34vw);text-align:center;color:#f3ead5;font-size:16px;line-height:1.4;letter-spacing:.14em;text-shadow:0 0 5px rgba(18,15,13,.95),0 0 2px rgba(18,15,13,.9);opacity:0;transition:opacity .4s}.meter::before{content:'';position:absolute;inset:-6px -26px;z-index:-1;background:rgba(27,25,23,.7);mask:var(--tex-strip) center/100% 100% no-repeat}.meter{isolation:isolate}.meter.in{opacity:1}
 .meter i{display:block;height:11px;background:rgba(240,228,200,.22);mask:var(--tex-stroke) center/100% 100% no-repeat}.meter b{display:block;height:100%;background:#f0e4c8;transition:width .2s,background .3s}.meter.hot b{background:#d9604a}
 .bark{position:absolute;left:50%;bottom:calc(25vh + var(--sab));transform:translate(-50%,8px);display:flex;align-items:center;gap:12px;width:max-content;max-width:min(620px,92vw);padding:9px 48px 9px 22px;color:#f3ead5;font-size:19px;line-height:1.45;isolation:isolate;opacity:0;transition:opacity .3s,transform .4s var(--ease)}.bark::before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(20,17,15,.82);mask:var(--tex-strip) center/100% 100% no-repeat}.bark.in{opacity:1;transform:translate(-50%,0)}.bark b{flex:none;font-family:var(--brush);font-size:17px;line-height:1.1;background:var(--cin);mask:var(--tex-seals) center/100% 100% no-repeat;padding:5px 8px}
-.cb.rec span{display:flex;align-items:center;gap:9px;margin-right:10px}.cb.rec i{width:11px;height:11px;border-radius:50%;background:#d9432c}
+.cb.rec>span{display:flex;align-items:center;gap:9px;margin-right:10px}.cb.rec>span i{width:11px;height:11px;border-radius:50%;background:#d9432c}
 /* ---------- 入神 ---------- */
 .eot-gaze{position:absolute;inset:0;z-index:9;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
 .eot-gaze.on{opacity:1;visibility:visible;transition:opacity .6s}
@@ -329,9 +329,9 @@ body{position:fixed;inset:0}
 .pick .eot-ink::before{background:var(--cin)}.pick .none{padding:8vh 0;font-size:20px;color:#d8ccb0}
 
 /* ---------- 动画控件 ---------- */
-.eot-cine{position:absolute;inset:0;z-index:80;opacity:0;transition:opacity .5s}.eot-cine.show{opacity:1}
-.cb{position:absolute;right:calc(22px + var(--sar));top:calc(16px + var(--sat));display:flex;align-items:center;color:#f3ead5;text-shadow:0 0 6px rgba(0,0,0,.9);font-size:17px}
-.cb button{min-height:46px;padding:0 15px!important;letter-spacing:.14em;pointer-events:none;opacity:.85}.show .cb button{pointer-events:auto}.cb button:hover{opacity:1}.cb small{display:none}
+.eot-cine{position:absolute;inset:0;z-index:80}
+.cb{position:absolute;right:calc(18px + var(--sar));top:calc(12px + var(--sat));display:flex;align-items:center;gap:2px;padding:0 10px;color:#f3ead5;font-size:17px;isolation:isolate;opacity:.72;transition:opacity .5s}.show .cb,.cb:hover,.cb:focus-within{opacity:1}.cb::before{content:'';position:absolute;inset:3px -12px;z-index:-1;background:rgba(27,25,23,.66);mask:var(--tex-strip) center/100% 100% no-repeat}
+.cb .cbt{min-width:48px;min-height:48px;padding:0 13px;letter-spacing:.12em;pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:color .2s}.cb .cbt:hover{color:#ffd9a0}.cb .cbt.on{color:#ffc98a}.cbt kbd{font:13px/1 var(--kai);letter-spacing:0;min-width:20px;height:20px;padding:0 4px;display:inline-grid;place-items:center;border:1px solid rgba(243,234,213,.55);background:rgba(27,25,23,.5)}.touch .cbt kbd{display:none}
 .cine .eot-hud,.cine .eot-talk,.cine .eot-gaze{opacity:0!important;visibility:hidden!important}
 
 /* ================================================= 行卷 */

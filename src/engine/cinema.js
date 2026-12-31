@@ -3,7 +3,7 @@ import { loadFonts, cineFonts } from './fonts.js'; import { json } from './asset
 import * as THREE from 'three';
 import { G, Post, TIMES, applyTime, makeSky, noiseTex, rgb, NLAMP } from './paint.js';
 import { Actor, loadProp } from './actors.js';
-import { Cut, yieldTo } from './cinecut.js';
+import { Cut, yieldTo } from './cinecut.js'; import { reel, stopsOf, nextStop } from './reel.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), cl = (x) => Math.max(0, Math.min(1, x));
 export const FONT = { brush: "'EOT Brush','EOT Kai','WenQuanYi Zen Hei',serif", cursive: "'EOT Cursive','EOT Brush','EOT Kai',serif", kai: "'EOT Kai','WenQuanYi Zen Hei',serif", en: "'EOT Garamond','EOT Kai',Georgia,serif", ens: "'EOT GaramondSB','EOT Garamond','EOT Kai',Georgia,serif", eni: "'EOT GaramondI','EOT Garamond',Georgia,serif" };
 export { loadFonts };
@@ -92,7 +92,9 @@ export async function openStage({ renderer, w, h, samples, shadow, id, book, bod
 export async function playCine(app, id, { record = false, overlay } = {}) {
   const keep = snapG(), c = app.renderer.domElement, S = await app.ui.loading(openStage({ renderer: app.renderer, w: app.w, h: app.h, samples: app.q.samples, shadow: app.q.shadow, id, book: app.book, body: app.state?.player?.body, F: app.state?.flags, short: true })); let skip = false, rec = null, chunks = [];
   S.frame(0); const track = await app.ui.loading(app.audio.cine(S.cut ? id + '_s' : id, record ? null : S.short?.lines || S.lines /* 导出的片子保持原来的响度 */)); if (record && window.MediaRecorder && c.captureStream) { const st = c.captureStream(30); const at = track?.stream?.(); at?.getAudioTracks().forEach((a) => st.addTrack(a)); const mt = ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/webm;codecs=vp9,opus', 'video/webm'].find((m) => MediaRecorder.isTypeSupported(m)); rec = new MediaRecorder(st, { mimeType: mt, videoBitsPerSecond: 12e6 }); rec.ondataavailable = (e) => e.data.size && chunks.push(e.data); rec.start(1000); }
-  overlay?.({ onSkip: () => { skip = true; } }); track?.start(); const t0 = performance.now();
-  await new Promise((done) => { let last = -1; app.override = () => { let t = track?.time() ?? -1; if (t < 0) t = (performance.now() - t0) / 1000; if (skip || t >= (S.cut?.len ?? S.dur)) { app.override = null; done(); return; } if (t !== last) { last = t; S.frame(t); } }; });
-  track?.stop(skip ? .6 : 0); let blob = null; if (rec) { await new Promise((r) => { rec.onstop = r; rec.stop(); }); if (!skip) blob = new Blob(chunks, { type: rec.mimeType }); } S.dispose(); restG(keep); return { skipped: skip, blob };
+  const len = S.cut?.len ?? S.dur, R = track?.R || reel(null, null, null), stops = stopsOf(S.caps.map((c) => c.a), S.cut ? S.cut.J.segs.slice(1).map((q) => q[0]) : S.cues ? Object.values(S.cues) : [], len); let end = false;
+  const fwd = record ? {} : { /* 往后跳：下一句；念完了，跳到片尾 */ onNext: () => { const n = nextStop(stops, R.time()); n === null ? end = true : R.seek(n); }, onRate: async (r) => { await R.setRate(r); return R.rate; }, unit: S.lines.length ? '下一句' : '下一段' };
+  overlay?.({ onSkip: () => { skip = true; }, ...fwd }); track ? track.start() : R.start(0); app._reel = { R, S, stops, get shot() { return S.T; } };
+  await new Promise((done) => { let last = -1; app.override = () => { const t = R.time(); if (skip || end || t >= len) { app.override = null; done(); return; } if (t !== last) { last = t; S.T = t; S.frame(t); } }; });
+  app._reel = null; track ? track.stop(skip || end ? .6 : 0) : R.stop(); let blob = null; if (rec) { await new Promise((r) => { rec.onstop = r; rec.stop(); }); if (!skip) blob = new Blob(chunks, { type: rec.mimeType }); } S.dispose(); restG(keep); return { skipped: skip, blob };
 }

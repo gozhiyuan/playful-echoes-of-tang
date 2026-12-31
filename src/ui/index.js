@@ -1,6 +1,6 @@
 // 《梦回大唐》UI 总入口。契约见 docs/UI.md。
 import { dot } from '../engine/ink.js';
-import { startPad } from '../platform/index.js';
+import { startPad } from '../platform/index.js'; import { RATES } from '../engine/reel.js';
 import { install as installV2 } from './v2.js';
 import './ui.css';
 import { h, btn, seal, sleep, enter, leave, CN, reduced, trapFocus } from './dom.js';
@@ -177,10 +177,13 @@ export class UI {
   }
 
   // ---------------------------------------------------------------- 动画控件
-  cineOverlay({ onSkip, onExport, replay, recording } = {}) {
-    this.stopSkip(); this.cineOverlayEnd(); this.el.classList.add('cine'); const C = this.cineEl; let tm; const show = () => { C.classList.add('show'); clearTimeout(tm); if (!recording) tm = setTimeout(() => C.classList.remove('show'), 3200); };
-    C.append(h('div.cb' + (recording ? '.rec' : ''), null, recording && h('span', null, h('i'), '正在录制，请保持此页在前台'), onExport && btn('', '导出影片', () => onExport(), { title: '导出为不含界面的视频文件' }), onSkip && btn('', recording ? '作罢' : replay ? '合上' : '略过', () => onSkip()), h('small', { text: replay ? 'Esc 合上' : 'Esc 略过' })));
-    const pop = this.open('cine', e => { if (e.key === 'Escape') { if (C.classList.contains('show')) onSkip?.(); else show(); return true; } if (e.key === 'Tab') { show(); return false; } if (/Shift|Control/.test(e.key)) return false; show(); return !['Enter', 'Space'].includes(e.code) || document.activeElement?.tagName !== 'BUTTON'; });
+  /** 放片时的按钮，一直看得见：下一句（→）、快放（F）、跳过（Esc）。录制时只留“作罢” */
+  cineOverlay({ onSkip, onNext, onRate, onExport, replay, recording, unit = '下一句' } = {}) {
+    this.stopSkip(); this.cineOverlayEnd(); this.el.classList.add('cine'); const C = this.cineEl; let tm, rate = 1, busy = false; const show = () => { C.classList.add('show'); clearTimeout(tm); if (!recording) tm = setTimeout(() => C.classList.remove('show'), 3200); };
+    const lab = () => rate === 1 ? '快放' : rate === 2 ? '两倍' : '一倍半', one = (k, t, key, f, al) => { const b = btn('cbt', [h('span', { text: t }), key && h('kbd', { text: key })], () => { f(); if (k !== 'skip') b.blur(); }, { 'data-k': k, 'aria-label': al || t }); return b; };
+    const speed = async () => { if (busy || !onRate) return; busy = true; const want = RATES[(RATES.indexOf(rate) + 1) % RATES.length]; rate = await onRate(want); busy = false; if (!this._cine) return; fb.firstChild.textContent = lab(); fb.classList.toggle('on', rate !== 1); fb.setAttribute('aria-label', '快放，现在' + (rate === 1 ? '原速' : lab())); if (rate !== want) this.toast('这台机器快放不了，按原速接着放。'); show(); }, next = () => { onNext?.(); show(); };
+    const fb = onRate && !recording ? one('rate', '快放', 'F', speed, '快放，现在原速') : null; C.append(h('div.cb' + (recording ? '.rec' : ''), null, recording && h('span', null, h('i'), '正在录制，请保持此页在前台'), onExport && btn('cbt', '导出影片', () => onExport(), { title: '导出为不含界面的视频文件' }), onNext && !recording && one('next', unit, '→', next), fb, onSkip && one('skip', recording ? '作罢' : replay ? '合上' : '跳过', recording ? '' : 'Esc', () => onSkip())));
+    const pop = this.open('cine', e => { if (e.key === 'Escape') { if (!e.repeat && (!recording || C.classList.contains('show'))) onSkip?.(); return true; } if (e.key === 'Tab') { show(); return false; } if (/Shift|Control/.test(e.key)) return false; if (!recording && !e.repeat) { if (e.code === 'ArrowRight' && onNext) { next(); return true; } if (e.code === 'KeyF' && onRate) { speed(); return true; } } show(); return !['Enter', 'Space'].includes(e.code) || document.activeElement?.tagName !== 'BUTTON'; });
     addEventListener('pointermove', show); addEventListener('pointerdown', show); this._cine = () => { pop(); clearTimeout(tm); removeEventListener('pointermove', show); removeEventListener('pointerdown', show); C.textContent = ''; C.classList.remove('show'); this.el.classList.remove('cine'); }; show();
   }
   cineOverlayEnd() { this._cine?.(); this._cine = null; }
@@ -188,7 +191,8 @@ export class UI {
   // ---------------------------------------------------------------- 大屏
   title(o = {}) { return titleScreen(this, o); }
   trialResult(r) { return Q.trialResult(this, r); }
-  chapterEnd(ch, s) { return Q.chapterEnd(this, ch, s); }
+  /** 章末：舆图点亮、小结、下一步。next 下一章的 id，没有就是全书走完 */
+  async chapterEnd(ch, s, next) { if (!ch || this.game?.fast) return; return (await this.loading(import('./zhangmo.js'))).zhangmo(this, ch, s, next); }
   // 典故未读
   unread(s = this.state) { return (s.codex || []).filter(id => s.cx?.[id] && !s.cx[id].r && this.book_.codex?.[id]); }
   markRead(id) { const s = this.state; if (!s.codex?.includes(id)) return; const c = (s.cx ||= {})[id] ||= {}; if (!c.r) { c.r = 1; this.syncDot(); } }

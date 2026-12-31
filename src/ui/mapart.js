@@ -73,13 +73,26 @@ function scene(col, places) {
   for (const p of places) D.push([p.y + 1, () => (SITES[p.art] || SITES.house)(g, p.x, p.y, col)]); D.sort((a, b) => a[0] - b[0]).forEach(d => d[1]());
   for (const [lon, lat] of [[123, 35], [122.9, 30.4], [123.2, 38.6], [112.6, 29.2]]) SITES.boat(g, ...P(lon, lat), col); for (let i = 0; i < 26; i++) cloud(g, r() * MW, r() * MH, 80 + r() * 150, r, col ? .34 : .3); return c;
 }
-let memo = {};
-/** places:[{x,y,art,on}]（像素坐标）；on=已到过 → 设色 */
-export function paintMap(places) {
-  const key = places.map(p => (p.x | 0) + (p.on ? '+' : '-')).join(); if (memo.key === key) return memo.c; const line = scene(0, places), color = scene(1, places), m = mk(MW / 4, MH / 4), q = m.getContext('2d'), n = noise2(31), im = q.createImageData(m.width, m.height), on = places.filter(p => p.on), off = places.filter(p => !p.on);
-  for (let y = 0, i = 3; y < m.height; y++) for (let x = 0; x < m.width; x++, i += 4) { const X = x * 4, Y = y * 4, f = (n.fbm(x / 34, y / 34) - .5) * 300 + (n(x / 6, y / 6) - .5) * 44; let v = 0; for (const p of on) { const d = Math.hypot((X - p.x) * .82, Y - p.y) + f; v = Math.max(v, 1 - (d - 250) / 130); } for (const p of off) { const d = Math.hypot((X - p.x) * .8, Y - p.y + 30) + f * .4; v = Math.min(v, (d - 95) / 80); } im.data[i] = Math.max(0, Math.min(1, v)) * 255; } q.putImageData(im, 0, 0);
+const noise31 = () => noise2(31), wob = (n, x, y) => (n.fbm(x / 34, y / 34) - .5) * 300 + (n(x / 6, y / 6) - .5) * 44; /* 水渍的边：离得远近加上这点起伏 */
+/** 设色盖在白描上，再罩一层绢纹旧色。color 用完就废 */
+function tint(line, color, places) {
+  const m = mk(MW / 4, MH / 4), q = m.getContext('2d'), n = noise31(), im = q.createImageData(m.width, m.height), on = places.filter(p => p.on), off = places.filter(p => !p.on);
+  for (let y = 0, i = 3; y < m.height; y++) for (let x = 0; x < m.width; x++, i += 4) { const X = x * 4, Y = y * 4, f = wob(n, x, y); let v = 0; for (const p of on) { const d = Math.hypot((X - p.x) * .82, Y - p.y) + f; v = Math.max(v, 1 - (d - 250) / 130); } for (const p of off) { const d = Math.hypot((X - p.x) * .8, Y - p.y + 30) + f * .4; v = Math.min(v, (d - 95) / 80); } im.data[i] = Math.max(0, Math.min(1, v)) * 255; } q.putImageData(im, 0, 0);
   const cg = color.getContext('2d'); cg.globalCompositeOperation = 'destination-in'; cg.imageSmoothingQuality = 'high'; cg.drawImage(m, 0, 0, MW, MH); const g = line.getContext('2d'); // 设色边缘：一圈水渍
   g.save(); g.globalAlpha = .5; g.shadowColor = 'rgba(70,60,40,.5)'; g.shadowBlur = 12; g.drawImage(color, 0, 0); g.restore(); g.drawImage(color, 0, 0); color.width = color.height = 1;
   // 绢纹与旧色
-  g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgba(150,118,64,.05)'; for (let x = 0; x < MW; x += 3) g.fillRect(x, 0, 1, MH); for (let y = 0; y < MH; y += 3) g.fillRect(0, y, MW, 1); const V = g.createRadialGradient(MW / 2, MH / 2, MH * .5, MW / 2, MH / 2, MW * .62); V.addColorStop(0, 'rgba(120,84,36,0)'); V.addColorStop(1, 'rgba(120,84,36,.36)'); g.fillStyle = V; g.fillRect(0, 0, MW, MH); g.globalCompositeOperation = 'source-over'; memo = { key, c: line }; return line;
+  g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgba(150,118,64,.05)'; for (let x = 0; x < MW; x += 3) g.fillRect(x, 0, 1, MH); for (let y = 0; y < MH; y += 3) g.fillRect(0, y, MW, 1); const V = g.createRadialGradient(MW / 2, MH / 2, MH * .5, MW / 2, MH / 2, MW * .62); V.addColorStop(0, 'rgba(120,84,36,0)'); V.addColorStop(1, 'rgba(120,84,36,.36)'); g.fillStyle = V; g.fillRect(0, 0, MW, MH); g.globalCompositeOperation = 'source-over'; return line;
+}
+const copy = c => { const o = mk(c.width, c.height); o.getContext('2d').drawImage(c, 0, 0); return o; };
+let memo = {};
+/** places:[{x,y,art,on}]（像素坐标）；on=已到过 → 设色 */
+export function paintMap(places) { const key = places.map(p => (p.x | 0) + (p.on ? '+' : '-')).join(); if (memo.key !== key) memo = { key, c: tint(scene(0, places), scene(1, places), places) }; return memo.c; }
+/** 章末用：me 这一处还是白描的一张、已经设色的一张（两张别处一模一样），和一支“洇”的笔。
+ *  wash(cx, r)：把 cx 画成 after 在 me 周围 r 以内的样子，边上带一圈水渍；cx 的原点在 [x0, y0] */
+export function paintWash(places, me) {
+  const line = scene(0, places), color = scene(1, places), before = tint(copy(line), copy(color), places.map(p => p === me ? { ...p, on: false } : p)), after = tint(line, color, places.map(p => p === me ? { ...p, on: true } : p));
+  const S = 4, W = 1160, H = 1000, x0 = Math.round(Math.max(0, Math.min(MW - W, me.x - W / 2)) / S) * S, y0 = Math.round(Math.max(0, Math.min(MH - H, me.y - H / 2)) / S) * S, w = W / S, hh = H / S, n = noise31(), D = new Float32Array(w * hh); for (let y = 0, i = 0; y < hh; y++) for (let x = 0; x < w; x++, i++) { const u = x + x0 / S, v = y + y0 / S; D[i] = Math.hypot((u * S - me.x) * .82, v * S - me.y) + wob(n, u, v) * .8; }
+  const m = mk(w, hh), q = m.getContext('2d'), im = q.createImageData(w, hh), e = mk(w, hh), eq = e.getContext('2d'), rim = eq.createImageData(w, hh); for (let i = 0; i < D.length; i++) { rim.data[i * 4] = 34; rim.data[i * 4 + 1] = 62; rim.data[i * 4 + 2] = 66; }
+  const wash = (g, r) => { g.globalCompositeOperation = 'copy'; if (r >= 470) { g.drawImage(after, x0, y0, W, H, 0, 0, W, H); g.globalCompositeOperation = 'source-over'; return; } const wet = 120 * Math.max(0, Math.min(1, (400 - r) / 130)); /* 越往后越干，水渍淡下去 */ for (let i = 0, j = 3; i < D.length; i++, j += 4) { const d = r - D[i]; im.data[j] = d <= 0 ? 0 : d > 46 ? 255 : d * 5.54; rim.data[j] = d < -6 || d > 40 ? 0 : wet * (1 - Math.abs(d - 10) / 30); } q.putImageData(im, 0, 0); eq.putImageData(rim, 0, 0); g.globalCompositeOperation = 'copy'; g.drawImage(after, x0, y0, W, H, 0, 0, W, H); g.globalCompositeOperation = 'destination-in'; g.imageSmoothingQuality = 'high'; g.drawImage(m, 0, 0, W, H); g.globalCompositeOperation = 'source-over'; g.drawImage(e, 0, 0, W, H); };
+  return { before, after, wash, x0, y0, W, H, R: 470 };
 }
