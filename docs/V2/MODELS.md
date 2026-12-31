@@ -10,7 +10,7 @@
 | 4 | `mimic.py`（forge 里调） | 六个表情：Blink Smile Concern Speak Anger Wide，按五官位置现算；眼皮和口腔是另加的小片 |
 | 5 | `install.py [名字…]` | 上面三步 + `reseat.mjs`（烘坐跪衣摆）+ `tidy.py`（坐标取整，压缩后小两成）+ 登记 `manifest.json` |
 
-外面（Astra）做好的人直接收：先 `check_face.py`，再 `silk/adopt.py <目录> <名字…>`，它核对骨架、装好、出手机版、登记身高。3.5.1 的 15 个人就是这样进来的，见 `review/tang351/REVIEW.md`；这 15 个别再用 `install.py` 重出，会盖掉。
+外面（Astra）做好的人直接收：先 `check_face.py`，再 `silk/touchup.py <输入目录> <输出目录>`（张嘴不破唇、去悬空硬发、补脏斑），再 `silk/adopt.py <目录> <名字…>`，它核对骨架、装好、出手机版、登记身高。3.5.1 的 15 个人就是这样进来的，见 `review/tang351/REVIEW.md`；这 15 个别再用 `install.py` 重出，会盖掉。
 
 环境变量 `SILK_KIT` 指向解开的包（里面要有 `stage/Silk32/models/` 和 `face/raw/front_<人>.png`）。装好新名字的模型后要重开开发服务器，它启动时才读模型清单。
 
@@ -20,7 +20,7 @@
 - 群众里离镜头最近的几个会换成真人物（`src/engine/extras.js`，几个看 `tiers.js` 的 real：网页 5、高清 8、手机 2、低 0）；谁能演谁写在 CASTING。
 - 一个人两个文件：`<id>.glb`（约 1.5 万面、61 根骨头）和 `<id>@lo.glb`（约 6 千面、31 根骨头，手机用）。
 - `models.js` 和各章 `models:` 里的 `stand` 是“还没有自己模型时借谁的”，文件一到自动让位；`file` 会一直压着，除非真要共用别人的模型，别写 `file`。
-- 小周随主角男女换身子：`xiaozhou_m`、`xiaozhou_f`。
+- 小周只有一个样子：`xiaozhou_f`（短发、圆眼镜，照画像）。
 - 网页包有 512 个文件的上限：一处出场的人并成一包，规则在 `src/engine/pack.js`。
 
 ## 看得出的毛病
@@ -51,3 +51,6 @@ python tools/models3d/qa/qa.py out/qa after --before before                     
 - 七个黑头发的人后颈透出几片皮：是脸皮网格的后脑下沿离头发只有一毫米，往里收了。其余的人菜谱里已经改好，但没有重做（从俯看图上没看见毛病），下回重装时一起带上。
 - 守街的小兵换成披甲的身子：裹巾、褐甲、腰里一根草绳打蝴蝶结（`straw.rope`，菜谱写 `rope=1`）。
 - 胡商 `hu_shang`：尖顶毡帽 `hat='peak'`，用在西市，走近时由 `extras.js` 换上来。
+
+### 2026-12-31 走路分三档
+`anims_human.glb` 里 `w_<身形>_slow / fast` 八段，身形写在 manifest 每个人的 `walk`（adult、robe、worker、child，或 child+robe：人动按前一个，衣摆按后一个）。`gait.js` 的 `pace` 按地速在慢走、快走、跑之间过渡。换动作只要名字不变，不用改代码。
