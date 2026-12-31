@@ -1,5 +1,6 @@
 // 舞台调度：动作、走位、道具、小特效、头顶情绪符号。剧情 DSL 里的 @act @goto @prop @fx @emote @look @hold（见 docs/CONTRACT.md「演出」）
 import { Rider } from './beasts.js';
+import { Climb, beside, LONG } from './mount.js';
 import { linger } from './calls.js';
 import * as THREE from 'three';
 import { loadProp, hasModel, LOWP } from './actors.js';
@@ -89,6 +90,13 @@ export class Stage {
     if (ms) { if (!amp) this.quiet(); await wait(ms); done(); } else if (!amp) { this.quiet(); await wait(low ? 750 : 480); }
   }
   // @pass 道具 甲 乙 [model=]   甲递，乙伸手接，东西真的换手（甲手里没有就先放进去）；演完才往下走
+  async climb(a, r, m) {
+    const w = this.w, b = beside(r, m); r.scripted = m.scripted = r._up = true; if (r._arm) r._arm.on = false; r.basePose = 'idle'; r._once?.(); m.path = null; m.targetYaw = m.yaw;
+    try {
+      if (Math.hypot(r.pos.x - b.x, r.pos.z - b.z) > .1) await Promise.race([r.walk([[b.x, b.z]]), this.tween(1800, () => 0)]); if (this.w !== w || r.mount || !m.g.visible || !r.g.visible) return; r.stop?.(); r.play('idle'); r.targetYaw = b.yaw; await this.tween(320, () => 0); if (this.w !== w || r.mount || !m.g.visible || !r.g.visible) return;
+      const rest = ['skirt_L', 'skirt_R', 'skirt2_L', 'skirt2_R', 'skirt_F', 'skirt2_F', 'skirt_B', 'skirt2_B'].map((n) => r.bone(n)).filter(Boolean).map((x) => [x, x.quaternion.clone()]); this.g.stage.ride(a); if (r._rd?.legs && r._rd.hips) { r._rd.climb = new Climb(r._rd, b.o, rest); await this.tween(LONG * 1000 + 40, () => 0); }
+    } finally { r._up = false; }
+  }
   async pass(a) { const [id, A, B] = a, act = this.g.actor(A), to = this.g.actor(B); if (!act || !to) return; if (!this.props.has(id)) await this.prop([id, 'at', A + '/R', ...a.slice(3)]); if (this.g.fast || this.w.scroll) return this.prop([id, 'to', B + '/R']); this.quiet(); to.faceTo(act.pos.x, act.pos.z); act.faceTo(to.pos.x, to.pos.z); act.scripted = true; const p = this.props.get(id); if (p) p.body = 1; await this.prop([id, 'to', B + '/R', '360']); await wait(200); } // 谁挪步、手在哪儿碰头、什么时候松手，都在 hands.js 的 handover 里
   beside(f, act, k) { return (t) => { if (!f(t)) return false; t.x += Math.cos(act.yaw) * k; t.z -= Math.sin(act.yaw) * k; return true; }; }
   // @hold 人 道具|none     长期拿在手里（走路说话都拿着）
@@ -97,8 +105,9 @@ export class Stage {
   tremble(a) { const act = this.g.actor(a[0]); if (!act) return; act._tr = a[1] === 'none' ? 0 : +(a[1] || .05); if (act._tu || !act._tr) return; act._tu = act.update; const E = new THREE.Euler(), Q = new THREE.Quaternion(), q0 = new Map(), bs = ['hand_R', 'hand_L', 'forearm_R', 'forearm_L'].map((n) => act.root?.getObjectByName(n)).filter(Boolean); let t = 0; act.update = (dt, w) => { for (const b of bs) if (q0.has(b)) b.quaternion.copy(q0.get(b)); act._tu(dt, w); t += dt; bs.forEach((b, i) => { q0.set(b, (q0.get(b) || new THREE.Quaternion()).copy(b.quaternion)); const k = act._tr * (i > 1 ? .35 : 1) * (.65 + .35 * Math.sin(t * 1.7 + i)); if (k > .0005) b.quaternion.multiply(Q.setFromEuler(E.set(Math.sin(t * 47 + i * 2) * k, Math.sin(t * 39 + i) * k * .6, Math.sin(t * 53 + i * 3) * k))); }); }; }
   /** 章节定义里的常驻道具 props:[{id,at,if,model,scale,rot,y}]：按条件摆/收，读档重进也在 */
   async syncProps() { const L = this.g.chapter?.props || []; for (const id of new Set(L.map((e) => e.id))) { /* 同一 id 可写多条：取第一条满足者 */ const e = L.find((x) => x.id === id && this.g.has(x.if)), p = this.props.get(id); if (!e) { if (p) this.prop([id, 'off']); continue; } if (p && (!p.entry || p.entry === e)) { p.entry = e; continue; } const o = ['model', 'scale', 'rot'].filter((k) => e[k] !== undefined).map((k) => k + '=' + e[k]); if (e.float) o.push('float'); await this.prop([id, 'at', e.at, ...o]); const n = this.props.get(id); if (n) n.entry = e; } }
-  // @ride 人 坐骑|none [鞍高] [靠后]（背人：@ride libai me .85 .3）     骑上去（坐骑走到哪儿人到哪儿，上半身照常做动作）；none = 下来站在旁边
+  // @ride 人 坐骑|none [鞍高] [靠后]（背人：@ride libai me .85 .3）     骑上去（坐骑走到哪儿人到哪儿，上半身照常做动作）；none = 下来站在旁边；up = 一步一步上马（走到镫边、扶鞍、踩镫、跨腿、落座，约四秒；快进和看不见时直接坐上）
   ride(a) {
+    if (a.includes('up')) { a = a.filter((x) => x !== 'up'); const r = this.g.actor(a[0]), m = this.g.actor(a[1]); if (r?.root && m?.root && m !== r && !r.mount && m.bone('seat') && r.legs && r.clips.idle && r.g.visible && m.g.visible && !this.g.fast && !this.g.auto && !this.w.scroll && Math.hypot(r.pos.x - m.pos.x, r.pos.z - m.pos.z) < 3) return this.climb(a, r, m); }
     const r = this.g.actor(a[0]); if (!r) return; if (a[1] === 'none') { const m = r.mount; if (!m) return; r.mount = null; m.rider = null; r._rd ? r._rd.undo() : delete m.update; r._rd = null; r.fly = false; if (r._clips0) { r.clips = r._clips0; r._clips0 = null; r.act = null; r.mixer.stopAllAction(); } const s = m.yaw + 1.57, w = this.w; let x = m.pos.x + Math.sin(s) * .9, z = m.pos.z + Math.cos(s) * .9; if (w.blocked(x, z, .25)) { x = m.pos.x - Math.sin(s) * .9; z = m.pos.z - Math.cos(s) * .9; } r.pos.set(x, w.heightAt(x, z), z); r.basePose = 'idle'; r.play('idle', 0); return; }
     const m = this.g.actor(a[1]); if (!m || m === r || r.mount === m) return; if (r.mount) this.ride([a[0], 'none']); const h = +(a[2] || (m.kind === 'horse' ? 1.12 : .92)); r.path = null; r._hold = false; r._once?.(); r.mount = m; m.rider = r; r.scripted = m.scripted = true; if (r.clips.idle) { r._clips0 = r.clips; r.clips = Object.fromEntries(Object.entries(r.clips).filter(([n]) => !/_sit$|^(walk|run|sit|lie|sleep)/.test(n)).map(([n, c]) => [n, astride(c, r._clips0.idle)])); r.act = null; r.mixer.stopAllAction(); } r.basePose = 'idle'; r.play('idle', 0);
     if (m.bone('seat')) { r._rd = new Rider(r, m, a[2] ? h - (m.kind === 'horse' ? 1.12 : .92) : 0, +(a[3] || 0)); return; } const bk = +(a[3] || (m.kind === 'donkey' ? .2 : 0)), base = m.update, hip = r.clips.idle?.tracks.find((t) => t.name === 'hips.position')?.values[1] ?? .9; m.update = function (dt, w) { base.call(this, dt, w); const go = this.path || this.moveSp; r.pos.set(this.pos.x - Math.sin(this.yaw) * bk, this.pos.y + h - hip * (r.msc || 1) + (go ? Math.abs(Math.sin(w.time * 8)) * .03 : 0), this.pos.z - Math.cos(this.yaw) * bk); r.yaw = r.targetYaw = this.yaw; r.fly = true; };
