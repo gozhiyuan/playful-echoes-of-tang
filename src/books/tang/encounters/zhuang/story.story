@@ -38,7 +38,7 @@
   @look cuihu none
   崔护: 另一半考中了。
   @hand cuihu none
-@cam me~cuihu mid
+@cam jia back
 @act cuihu bow 1.4
 崔护: 博陵崔护。
 > 崔护。“人面桃花相映红”的那个。
