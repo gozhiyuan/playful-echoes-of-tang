@@ -28,9 +28,9 @@ export function drive(g, dt, inp) {
   p.moving = s.v > .15; p.running = run; p.moveSp = Math.min(s.v, got); if (go || s.v > 0) p.yaw = p.targetYaw = s.h;
   if (p.moving && s.stuck < .18) { p.wasM = true; p.play(run ? 'run' : 'walk'); if ((g.saveT = (g.saveT || 0) + dt) > 25) { g.saveT = 0; g.save(); } } else if (p.wasM) { p.wasM = false; p.play(p.basePose); }
 }
-/** 脚下是什么：场景可在定义里写 step，平台写 surf，或给 w.surf = (x,z) => 'grass' */
-const SURF = { grass: ['step_grass', 1, 1], earth: ['step_stone', .55, .82], stone: ['step_stone', 1, 1], wood: ['step_wood', 1, 1], snow: ['step_grass', .8, .72], water: ['splash', .3, 1.35] }, HOME = { studio: 'wood', changan: 'earth' };
-export function surfaceAt(w, x, z) { const k = w.surf?.(x, z); if (k) return k; const d = w.deckAt?.(x, z); if (d) return d.surf || 'wood'; return (w.def?.step || '').replace('step_', '') || HOME[w.def?.id] || 'grass'; }
+/** 脚下是什么：场景可在定义里写 step，平台写 surf，或给 w.surf = (x,z) => 'grass'；下了雪的场景给 w.snowy = () => 真假，室内木地板不受它管 */
+const SURF = { grass: ['step_grass', 1, 1], earth: ['step_stone', .55, .82], stone: ['step_stone', 1, 1], wood: ['step_wood', 1, 1], snow: ['step_snow', 1, 1], water: ['splash', .3, 1.35] }, HOME = { studio: 'wood', changan: 'earth' };
+export function surfaceAt(w, x, z) { const k = w.surf?.(x, z); if (k) return k; const d = w.deckAt?.(x, z); if (d) return d.surf || 'wood'; if (w.snowy?.(x, z)) return 'snow'; return (w.def?.step || '').replace('step_', '') || HOME[w.def?.id] || 'grass'; }
 /** 一只脚落地：左右脚音高略不同，跑得快踩得重；别人走近也听得见 */
 export function footfall(g, a, foot, k, w) {
   const me = a === g.pl; if (!g.audio.ctx || w !== g.world || w.scroll || g.fast || a.kind === 'cat') return; if (me ? !(a.path || (a.wk && w.time - a.wk.t < .1)) : (g.modeOn && a.kind !== 'horse') || !g.pl) return; let v = me ? .24 + .05 * Math.min(4, a.vel || 0) : .15; if (!me) { const d = Math.hypot(a.pos.x - g.pl.pos.x, a.pos.z - g.pl.pos.z); const far = a.kind === 'horse' ? 38 : 9; if (d > far) return; if (far > 9) v = a.rider ? 1 : .35; /* 马蹄重，走远了一声比一声小，三四十米外才没有 */ v *= (1 - d / far) ** (far > 9 ? 1.5 : 1); }

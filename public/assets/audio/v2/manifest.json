@@ -417,6 +417,32 @@
      "audio/v2/sfx_unseal.mp3"
     ],
     "vol": 0.6
+   },
+   "step_snow": {
+    "file": "audio/v2/sfx_step_snow_1.mp3",
+    "files": [
+     "audio/v2/sfx_step_snow_1.mp3",
+     "audio/v2/sfx_step_snow_2.mp3",
+     "audio/v2/sfx_step_snow_3.mp3",
+     "audio/v2/sfx_step_snow_4.mp3",
+     "audio/v2/sfx_step_snow_5.mp3",
+     "audio/v2/sfx_step_snow_6.mp3"
+    ],
+    "vol": 0.55
+   },
+   "horse_snort": {
+    "file": "audio/v2/sfx_horse_snort.mp3",
+    "files": [
+     "audio/v2/sfx_horse_snort.mp3"
+    ],
+    "vol": 0.7
+   },
+   "horse_far": {
+    "file": "audio/v2/sfx_horse_far.mp3",
+    "files": [
+     "audio/v2/sfx_horse_far.mp3"
+    ],
+    "vol": 0.45
    }
   },
   "amb": {
@@ -2099,6 +2125,52 @@
    "use": "撬开三十四年的泥封：干泥裂开，布塞子拔出来，“啵”一声",
    "loop": false,
    "vol": 0.6
+  },
+  {
+   "id": "sfx_step_snow",
+   "files": [
+    "audio/v2/sfx_step_snow_1.mp3",
+    "audio/v2/sfx_step_snow_2.mp3",
+    "audio/v2/sfx_step_snow_3.mp3",
+    "audio/v2/sfx_step_snow_4.mp3",
+    "audio/v2/sfx_step_snow_5.mp3",
+    "audio/v2/sfx_step_snow_6.mp3"
+   ],
+   "dur": [
+    0.42,
+    0.42,
+    0.42,
+    0.42,
+    0.42,
+    0.42
+   ],
+   "use": "踩雪，一步一声",
+   "loop": false,
+   "vol": 0.55
+  },
+  {
+   "id": "sfx_horse_snort",
+   "files": [
+    "audio/v2/sfx_horse_snort.mp3"
+   ],
+   "dur": [
+    1.81
+   ],
+   "use": "马喷一口气，近处",
+   "loop": false,
+   "vol": 0.7
+  },
+  {
+   "id": "sfx_horse_far",
+   "files": [
+    "audio/v2/sfx_horse_far.mp3"
+   ],
+   "dur": [
+    3.9
+   ],
+   "use": "远一点的马应了一声",
+   "loop": false,
+   "vol": 0.45
   }
  ]
 }

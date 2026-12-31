@@ -535,7 +535,7 @@
 ? “天下谁不认识李太白！”
   @heart hao 1
   沽酒童子: 认识。所以不赊。
-@sfx horse
+@sfx horse_snort
 @cam horse mid
 @act horse toss &
 : 棚里那匹马打了个响鼻。青白相间，鬃毛剪成五瓣，每瓣扎了绳。

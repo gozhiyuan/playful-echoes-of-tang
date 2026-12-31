@@ -6,7 +6,7 @@ import { caishiTouch } from './_caishi_touch.js';
 const P7 = 'flag.leave_pine7', RICE = 'flag.leave_rice', D = 'flag.c7_dawn', N7 = 'flag.c7_night', B = '!flag.banquet', CUP = "flag.leave_cup7=='stay'";
 const POEMS = [['明月出天山', '苍茫云海间', '长风几万里', '吹度玉门关'], ['床前明月光', '疑是地上霜', '举头望明月', '低头思故乡'], ['众鸟高飞尽', '孤云独去闲', '相看两不厌', '只有敬亭山'], ['朝辞白帝彩云间', '千里江陵一日还', '两岸猿声啼不住', '轻舟已过万重山']];
 export const TEXT = POEMS.flat().join('') + '古松树龄约一千二百年枝内有异物疑为木棍，原因不明遗址某年大雪断后枯禁止攀爬捞月';
-export function caishiEras(w, o) {
+export function caishiEras(w, o) {  w.snowy = () => w.era === 762;
   const { N } = w, T = w.THREE, { A, Q, H, hA, shore, track, LINES, pine: [SX, SZ], hut: h, bing: BG } = o, S = N.solidMat({}), r = N.mulberry(52), R = (a, b) => a + r() * (b - a), smooth = N.smooth;
   const mk = (p, opt, m = S) => N.mesh(p, m, opt), at = (m, x, z, y = null, ry = 0, s = 1) => { m.position.set(x, y ?? w.hf(x, z), z); m.rotation.y = ry; m.scale.setScalar(s); return m; }, box = N.box, cyl = N.cyl, tube = N.tube, ball = N.ball;
   const ledK = { value: 0 }, ships = [];

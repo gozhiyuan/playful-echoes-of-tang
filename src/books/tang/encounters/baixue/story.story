@@ -106,6 +106,7 @@
 @cam horse mid
 @act horse toss &
 陈金: 平安，走。
+@sfx horse_far
 : 应声的是那匹马。
 我: 它叫平安？
 @hand chen horse+-.25,1.35,.55 R rub=.05 2200 &
@@ -582,6 +583,7 @@
 武判官: 后来姓岑的见一回，谢一回。当着人谢。我就喝。
 武判官: 一杯一杯，五年了。
 ? 他知道。案上有他家里的信 {if flag.bx_letter}
+  @sfx horse_snort
   : 半天，只有马在喷气。
   武判官: 什么时候的信？
   我: 五年前的。

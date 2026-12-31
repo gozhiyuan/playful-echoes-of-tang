@@ -488,7 +488,7 @@
   @heart hao 1
   沽酒童子: 认识。所以不赊。
 @goto me wineboy d=1.3
-@sfx horse
+@sfx horse_snort
 @cam horse mid
 @fx breath horse+0,1.5,1.3 2
 @act horse toss &

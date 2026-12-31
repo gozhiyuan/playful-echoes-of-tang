@@ -8,7 +8,7 @@ import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 export const FL = 5.7, WL = 5.0, LIP = [1, 78, -59], POOL = [.5, -44];           // 潭边地面、潭水、瀑布口、潭心
 const TOP = 64;                                                                     // 石台
 const Ss = (z) => 9 + 2.2 * Math.sin(z * .12), Bs = (z) => 2 + (55 - z) * .055;     // 南溪中线、南半边地面
-export default function lushan3(w) {
+export default function lushan3(w) {  w.snowy = () => w.era === 756;
   const { N } = w, { fbm, smooth, ridge, lerp, noise2 } = N, T = w.THREE, E = [725, 756], hx = (c) => '#' + c.getHexString();
   const mk = (parts, m = N.sharedMat(), o) => N.mesh(parts, m, o), both = (fn) => E.map((e, i) => w.inEra(e, (g) => fn(i, g)));
   // ---------- 材质：雪、随时辰上移的崖影 ----------
