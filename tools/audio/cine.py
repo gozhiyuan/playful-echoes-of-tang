@@ -128,14 +128,15 @@ def c3_luzhai():
     m.set('voice',1,.16,'valley');m.set('env',.9,0);m.set('birds',.9,1.2,'valley');m.set('far',.35,1.6,'valley');m.set('bell',.6,.9,'temple');m.set('guqin',1,.9,'temple');m.set('pad',1,.4,'temple')
     return m,-20
 def c4_jiangjinjiu():
-    K='c4_jiangjinjiu';m=Mix(125,14);r=m.rng;s=.625;bar=2.5;k=62      # D gong / B yu
+    K='c4_jiangjinjiu';m=Mix(119,14);r=m.rng;s=.625;bar=2.5;k=62      # D gong / B yu
     T=[5,10,15,20]+[25+3.75*i for i in range(6)]+[47.6,51.0,54.6,57.9]+[61.35+3.75*i for i in range(4)]+[76.35+3.75*i for i in range(4)]+[92.6,96.4,100.6]
     for i,t in enumerate(T):
         a=i<4;z=i>=14;m.voice(K,i,t+.05,1. if a else 1.05 if not z else 1.12,0 if a else .35 if not z else .7,0 if a else .15 if not z else .3)
-    tt=np.arange(125*SR)/SR
-    m.add('env',water(125,r,.8,.7)*bedenv((0,0),(4,.5),(9,1.1),(13.5,.9),(16,.25),(24,.18),(26,0),(125,0))(tt)[:,None],0,.75)
+    tt=np.arange(119*SR)/SR
+    m.add('env',water(119,r,.8,.7)*bedenv((0,0),(4,.5),(9,1.1),(13.5,.9),(16,.25),(24,.18),(26,0),(119,0))(tt)[:,None],0,.75)
     # 风：开头有，圣贤那一段有，人散之后只剩它
-    m.add('env',windbed(125,r,300,.6,.15)*bedenv((0,0),(3,.7),(24,.4),(30,0),(61.3,0),(63,.75),(74,.7),(77,0),(99.2,0),(101,.9),(116,1.15),(123,.5),(124.6,0))(tt)[:,None],0,.7)
+    m.add('env',windbed(119,r,300,.6,.15)*bedenv((0,0),(3,.7),(24,.4),(30,0),(61.3,0),(63,.75),(74,.7),(77,0),(119,0))(tt)[:,None],0,.7)
+    m.add('env',windbed(20,np.random.default_rng(141),260,.35,.0)*bedenv((0,0),(3,.6),(12,.75),(17,.35),(19.6,0))(np.arange(20*SR)/SR)[:,None],99.2,.7)      # 片尾的风不带哨音：乐声一停，那点哨音听着像突然吹了一声笛
     m.cue('river',5.0);m.cue('mirror',15.0)
     # I. river and mirror : low, wide, out of time
     m.pl('guqin',"6,,o:1.5 3,/:1 6,~:2.5",.6,.8,k,.75,1.);m.hit('luo',4.7,.55,.6);m.hit('dagu',4.7,.8,.8);m.hit('dagu',9.6,.75,.7);m.hit('luo',9.6,.4,.5)
@@ -185,8 +186,8 @@ def c4_jiangjinjiu():
     # 呼儿：喊完，一刀切断。没有人应。往后只有风，和壶里最后几滴
     m.add('drop',droplet(840,r,.05,.8,.32),91.55,1.)
     m.hit('dagu',99.05,1.1,1.1);m.hit('bo',99.05,.7,.5)
-    m.cue('peak',105.0);m.cue('final',108.6);m.free|={'env','drop'};m.gate=[(0,1),(99.1,1),(99.34,0),(125,0)]
-    for t,f,g,p in((106.2,760,.75,.05),(110.0,720,.7,.05),(114.2,640,1.15,0),(121.4,980,.5,.25)):m.add('drop',droplet(f,r,.055,.8,.36),t,g,p)
+    m.cue('peak',103.4);m.cue('final',105.4);m.free|={'env','drop'};m.gate=[(0,1),(99.1,1),(99.34,0),(119,0)]
+    for t,f,g,p in((103.9,760,.75,.05),(106.4,720,.7,.05),(109.4,640,1.15,0),(115.4,980,.5,.25)):m.add('drop',droplet(f,r,.055,.8,.36),t,g,p)
     m.set('voice',1,.10,'hall');m.set('env',.8,.1);m.set('guqin',1.15,.55);m.set('perc',.5,.22);m.set('pipa',.6,.22);m.set('ruan',.55,.15);m.set('dizi',.75,.45);m.set('erhu',.75,.4,body_='erhu');m.set('zheng',.6,.4);m.set('xun',.7,.8);m.set('bell',.8,.9,'temple');m.set('drop',.75,1.1,'temple',duck=0);m.set('pad',.75,.25)
     return m,-16.5
 def c5_chunwang():
@@ -323,7 +324,7 @@ def x_weicheng():
     m.set('voice',1,.12,'hall');m.set('env',.8,.1);m.set('birds',.8,.6,'valley');m.set('foley2',.7,.6,'room');m.set('guqin',1,.5);m.set('xiao',.7,.6);m.set('erhu',.7,.55,body_='erhu');m.set('perc',.7,.35);m.set('pad',1.1,.3)
     return m,-17
 ALL=dict(c0_open=c0_open,c1_lushan=c1_lushan,c2_yuexia=c2_yuexia,c3_luzhai=c3_luzhai,c4_jiangjinjiu=c4_jiangjinjiu,c5_chunwang=c5_chunwang,c6_baidi=c6_baidi,c7_wenyue=c7_wenyue,x_huixiang=x_huixiang,x_weicheng=x_weicheng)
-ARC=dict(c1_lushan=[(0,0),(28.6,0),(28.7,3),(48,2)],c4_jiangjinjiu=[(0,0),(24,-1),(25,-4.5),(47,-3),(61,-1.5),(61.3,1),(62,-3),(71.5,-2),(73,-1),(76,0),(76.3,-1),(90,0),(99,2),(99.4,0),(125,0)],c6_baidi=[(0,0),(24.5,0),(24.6,3),(42,2)],c7_wenyue=[(0,-1),(58,-1),(72,0),(91,1),(91.6,4),(112,3)])   # dB on everything but the voice
+ARC=dict(c1_lushan=[(0,0),(28.6,0),(28.7,3),(48,2)],c4_jiangjinjiu=[(0,0),(24,-1),(25,-4.5),(47,-3),(61,-1.5),(61.3,1),(62,-3),(71.5,-2),(73,-1),(76,0),(76.3,-1),(90,0),(99,2),(99.4,0),(119,0)],c6_baidi=[(0,0),(24.5,0),(24.6,3),(42,2)],c7_wenyue=[(0,-1),(58,-1),(72,0),(91,1),(91.6,4),(112,3)])   # dB on everything but the voice
 def build(i):
     m,_=ALL[i]();target=-16.;n=int(m.dur*SR);x=m.render(duckdb=6.5,arc=ARC.get(i));x=master(glue(fade(x[:n],.02,1.6)),target,.70 if i=='c0_open' else .80)
     if '--check' not in sys.argv:

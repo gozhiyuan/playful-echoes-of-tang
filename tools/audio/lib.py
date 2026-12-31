@@ -1,7 +1,7 @@
 """Code-only instrument & mixing library for Echoes of Tang.
 Strings are modal physical models (stiff string partials, pluck-point comb, dual polarisation beating,
 two-stage decay, body impulse response); winds are phrase-level breath models; pads use PADsynth."""
-import numpy as np, os, subprocess, re, soundfile as sf
+import numpy as np, os, subprocess, re, json, soundfile as sf
 from scipy.signal import oaconvolve, butter, sosfilt, sosfiltfilt, istft, resample_poly, lfilter
 from scipy.ndimage import maximum_filter1d, uniform_filter1d
 SR=44100
@@ -257,6 +257,7 @@ def parse(s,key):
         m=re.match(r"([b#]?)([1-7])([',]*)(.*)$",w);k=key+SC[m[2]]+{'b':-1,'#':1,'':0}[m[1]]+12*(m[3].count("'")-m[3].count(','))
         o.append((b,d,k,m[4]+br));b+=d
     return o,b
+FLOW=None
 AMBT={'env','birds','crow','drop','ape','fire','foley','foley2','oar','far'}  # 环境声与动作声，其余算音乐
 class Mix:
     def __init__(s,dur,seed=1,tail=6.):
@@ -312,6 +313,9 @@ class Mix:
             if c!='.':s.hit(kind,t0+i*step,v*int(c)/9,g,pan,p*s.rng.uniform(.992,1.008),tr)
         return t0+len(q)*step
     def voice(s,k,i,t,g=1.,semis=0,drive=0,pan=0.,tr='voice'):
+        global FLOW
+        if FLOW is None:p=os.path.dirname(os.path.abspath(__file__))+'/flow.json';FLOW=json.load(open(p)) if os.path.exists(p) else {}
+        if k in FLOW:t+=FLOW[k]['move'][i]      # 一联两句靠拢，见 recite_cut.py
         x,sr=sf.read(f'{OUT}/lines/{k}_{i}.wav');new=sr==48000;x=resample_poly(x,147,160 if new else 80)   # 48k 的是新声音：真人样的全频带，不变调、不加失真、不补高频
         if new:semis=drive=0;s.near=.5     # 新声音频带全，同样的混响听着更空：房间与厅堂都减半
         if semis:
