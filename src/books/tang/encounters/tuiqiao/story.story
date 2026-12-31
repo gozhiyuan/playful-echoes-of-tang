@@ -88,7 +88,7 @@
 @goto jiadao x_crash_han face=hanyu
 @cam jiadao mid
 贾岛: 我得了两句。“鸟宿池边树，僧推月下门。”
-@act jiadao push 1.2
+@hand jiadao jiadao+0,1.22,.62 LR rub=.02 1500
 贾岛: 又想，不如“敲”。
 @act jiadao knock 1.4
 贾岛: 想着想着，就到您马前了。
