@@ -1,0 +1,111 @@
+﻿id,group,verdict,own_issues,good,lid_cover_when_closed,lid_forward_mm,mouth_open_mm2,mouth_open_production_mm2,mouth_forward_mm,gait_file,natural_walk_mps,steps_per_s_at_1_0,steps_per_s_at_1_7,new_intersections,triangles,kb,production_kb
+boqin,child,own fixes needed,"buns are smooth spheres, portrait has tufted pigtails; saw-tooth temple hairline; brow paint smears when the eyes close; skin greyer, less rosy than the portrait",child body and face proportions,1.0,0,no mouth interior,,needs mouth parts,gait-child.glb,0.162,9.35,15.24,,19208,812,554
+boqin_bear,child,own fixes needed,"same as boqin (same head): sphere buns, saw-tooth temples, brow smear with eyes closed",child body and face proportions,1.0,0,no mouth interior,,needs mouth parts,gait-child.glb,0.162,9.35,15.24,a strip of trouser shows through the side of the tunic (standing),19208,812,554
+child,child,redo,"lost its topknot and became a copy of w8_douzi (shaved head with a tuft). The game uses this id for Shitou, the seedling seller, the flute player and other children, so it needs its own neutral child head with hair",child proportions,1.0,0,no mouth interior,,needs mouth parts,gait-toddler.glb,0.143,10.57,17.11,,15280,697,562
+fq_boy,child,own fixes needed,"open-mouthed, worried look of the portrait is missing; no grey scalp stubble (bare pink skin); drinking pose covers the face",head and body proportions,1.0,0,no mouth interior,,needs mouth parts,gait-child.glb,0.162,9.35,15.24,,15474,681,563
+kid_now,child,own fixes needed,"hair is a hard bowl helmet, portrait is a faded crew cut; far eye fades when closed; laugh still scowls; heaviest file (1,055 KB, 27,113 triangles)","raincoat with hood, face very close to the portrait",1.0,0,no mouth interior,,needs mouth parts,gait-child.glb,0.178,8.53,14.49,,27113,1055,525
+monk_boy,child,own fixes needed,grey scalp stubble missing,face,1.0,0,no mouth interior,,needs mouth parts,gait-child.glb,0.162,9.35,15.24,,15495,680,563
+pingyang,child,own fixes needed,"flat light disc of the ear painted on the cheek, very visible in the game close-up; far eye fades when closed; 964 KB","age, proportions and braids; big improvement",1.0,0,no mouth interior,,needs mouth parts,gait-child.glb,0.172,8.8,14.87,braid tip sinks into the chest (crouching),24690,964,564
+pupil,child,own fixes needed,"long hair/ponytail lost; cap is wide and flat, portrait has a round baseball cap; far eye fades when closed",sailor collar and red scarf,1.0,0,no mouth interior,,needs mouth parts,gait-child.glb,0.193,7.85,13.35,,19772,859,513
+w8_douzi,child,own fixes needed,open mouth and surprised look missing; scalp stubble missing; blush weaker,head shape and tuft,1.0,0,no mouth interior,,needs mouth parts,gait-toddler.glb,0.143,10.57,17.11,,15780,703,559
+wineboy,child,own fixes needed,"buns are spheres, portrait has tufted pigtails with loose fringe","face, freckles, collar",1.0,0,no mouth interior,,needs mouth parts,gait-child.glb,0.162,9.35,15.24,a strip of trouser shows through the side of the tunic (standing),19212,835,560
+xiaoman_child,child,own fixes needed,skin greyer than the portrait; far eye fades when closed,"face, buns and jacket; one of the best",1.0,0,no mouth interior,,needs mouth parts,gait-child.glb,0.172,8.8,14.87,a strip of trouser shows through the side of the tunic (standing); jacket hem cuts the hands (kneeling),19215,828,558
+ym_tong,child,own fixes needed,"tuft is a small ball on the crown, portrait has a loose tail at the back; far eye fades when closed",face,1.0,0,no mouth interior,,needs mouth parts,gait-child.glb,0.162,9.37,15.27,,18927,817,561
+boatman,adult,own fixes needed,has a moustache the portrait does not have; edge of the skull cap runs across the forehead; lower legs and feet all one orange-brown colour,,0.0,5.0,0.0,81.6,3.0,gait-worker.glb,0.279,5.43,9.23,,15110,440,540
+boatman_young,adult,own fixes needed,"brows read as sly, portrait has a warm open smile",face shape,0.0,6.5,4.0,122.7,3.5,gait-worker.glb,0.28,5.4,9.19,,15107,432,533
+boqin_adult,adult,ok after shared fixes,,face,0.0,7.5,0.0,182.0,7.0,gait-adult.glb,0.528,2.87,4.88,,15154,466,564
+bx_bing,adult,redo,moustache and iron helmet on a character whose portrait is a clean-shaven youth in a soft black cap,,0.0,6.0,0.0,95.5,5.0,gait-tunic.glb,0.281,5.39,9.16,,20117,589,740
+bx_cen,adult,ok after shared fixes,,face and beard,0.0,6.5,0.0,185.2,7.0,gait-adult.glb,0.528,2.87,4.88,,15148,468,568
+bx_chen,adult,own fixes needed,cap much smaller than the wide felt cap in the portrait,,0.0,6.5,0.0,195.4,6.0,gait-adult.glb,0.528,2.87,4.88,,15149,466,565
+bx_cook,adult,own fixes needed,the painted cheek contour closes into a loop on the cheek and moustache/beard paint is dragged toward the ear,,0.0,5.5,0.0,235.8,7.5,gait-adult.glb,0.528,2.87,4.88,,15146,469,568
+bx_gen,adult,own fixes needed,slight cheek loop: the painted cheek contour closes into a loop on the cheek and moustache/beard paint is dragged toward the ear,,0.0,7.0,0.0,85.3,6.0,gait-adult.glb,0.528,2.87,4.88,,15150,471,569
+bx_pipa,adult,own fixes needed,braid roots are open spiky ends beside the ears; bun and gold pins missing,,0.0,5.5,0.0,159.3,6.5,gait-adult.glb,0.528,2.87,4.88,,15146,460,561
+bx_wu,adult,own fixes needed,portrait is a heavy man; face and body are narrow,,0.0,6.5,0.0,349.4,8.0,gait-adult.glb,0.528,2.87,4.88,,15153,452,549
+cenxun,adult,own fixes needed,"beard patchy, skin shows through in blocks",,0.0,5.0,262.0,352.4,0.5,gait-adult.glb,0.528,2.87,4.88,,15148,464,562
+chaoheng,adult,ok after shared fixes,,face,0.0,6.0,0.0,180.0,6.5,gait-adult.glb,0.528,2.87,4.88,,15152,455,552
+cornseller,adult,redo,"reads as about 35; portrait is a heavy old woman with jowls, wrinkles and short permed hair with grey streaks. Eyelids are buried deepest here",quilted vest and plaid sleeves,0.0,7.0,0.0,220.8,8.0,gait-adult.glb,0.51,2.97,5.05,,15727,536,516
+cui,adult,ok after shared fixes,,face,0.0,5.5,0.0,222.4,6.5,gait-adult.glb,0.502,3.02,5.13,,15147,475,576
+cuihu,adult,ok after shared fixes,worried brows milder than the portrait,face,0.0,6.0,0.0,214.5,9.0,gait-adult.glb,0.528,2.87,4.88,,15144,461,559
+cuihu_new,adult,ok after shared fixes,worried brows milder than the portrait,face,0.0,5.5,0.0,217.9,9.0,gait-adult.glb,0.528,2.87,4.88,,15149,458,556
+driver,adult,own fixes needed,"face narrower than the portrait; stubble breaks into patches; hair is slicked back, portrait has a short side parting",jacket zip and collar,0.0,7.5,0.0,266.8,7.5,gait-adult.glb,0.528,2.87,4.88,,16453,560,524
+dufu,adult,ok after shared fixes,goatee slightly short,face,0.0,5.5,4.0,89.8,2.5,gait-adult.glb,0.528,2.87,4.88,,15140,455,552
+dufu_old,adult,own fixes needed,beard too short and thin; the painted cheek contour closes into a loop on the cheek and moustache/beard paint is dragged toward the ear,,0.0,5.5,0.0,94.8,3.5,gait-adult.glb,0.528,2.87,4.88,,15139,468,567
+envoy,adult,own fixes needed,too narrow; portrait is stout,face,0.0,6.5,0.0,312.7,7.5,gait-adult.glb,0.528,2.87,4.88,,15150,452,550
+fq_master,adult,own fixes needed,edge of the skull cap runs across the forehead; white moustache and white brows missing,,0.0,6.5,0.0,145.6,6.5,gait-adult.glb,0.528,2.87,4.88,,15152,462,561
+fq_zhang,adult,ok after shared fixes,,face,0.0,5.5,4.0,81.7,2.5,gait-adult.glb,0.528,2.87,4.88,,15151,462,561
+granny,adult,ok after shared fixes,,face and hair,0.0,5.5,0.0,186.5,7.0,gait-adult.glb,0.465,3.26,5.54,,15142,479,580
+groom,adult,redo,"wrong age: portrait and script are a small boy who leads the horse, model is an adult with a very small head. Needs the child body",,0.0,5.5,0.0,201.0,6.5,gait-tunic.glb,0.174,8.69,14.2,,15119,446,545
+hanyu,adult,own fixes needed,portrait is stout with a full face; model is narrow,,0.0,6.5,16.0,344.0,3.0,gait-adult.glb,0.528,2.87,4.88,,15144,473,572
+hauler_01,adult,own fixes needed,shares the face of boatman_young; needs its own face,,0.0,6.5,4.0,,3.5,gait-worker.glb,0.28,5.4,9.19,,21555,570,
+hauler_02,adult,own fixes needed,"face much darker than the neck; patchy, with a white smear along the jaw",,0.0,7.5,0.0,,6.5,gait-worker.glb,0.28,5.4,9.19,,21923,592,
+hauler_03,adult,own fixes needed,skin too pale for a river hauler; tail of the head cloth is see-through,,0.0,6.5,0.0,,4.5,gait-worker.glb,0.28,5.4,9.19,,21896,587,
+hezhizhang,adult,own fixes needed,"portrait is a fat, merry old man; model is thin; slight cheek loop",,0.0,7.0,13.0,304.8,4.0,gait-adult.glb,0.454,3.34,5.67,,15143,472,571
+hh_cui,adult,ok after shared fixes,,face,0.0,6.0,0.0,147.0,6.5,gait-adult.glb,0.528,2.87,4.88,,15145,457,555
+hh_jiang,adult,own fixes needed,the painted tear turned into a crescent on the cheek,,0.0,7.5,0.0,99.1,7.0,gait-tunic.glb,0.281,5.39,9.16,,15124,453,556
+hu_shang,adult,own fixes needed,beard paint breaks into bands,,0.0,6.0,0.0,153.1,7.0,gait-adult.glb,0.528,2.87,4.88,,15152,460,558
+huji,adult,own fixes needed,braid roots are open spiky ends beside the ears; no bun or gold pins,,0.0,5.5,0.0,298.1,7.5,gait-adult.glb,0.528,2.87,4.88,,15147,460,561
+jiadao,adult,own fixes needed,beard thinner than the portrait; slight cheek loop,,0.0,5.5,0.0,249.4,7.0,gait-adult.glb,0.528,2.87,4.88,,15148,459,558
+laogu,adult,own fixes needed,long slick hair; portrait is a crew cut,jacket collar,0.0,6.0,4.0,130.3,2.5,gait-adult.glb,0.528,2.87,4.88,,16453,553,517
+laolu,adult,own fixes needed,"portrait has a warm smile and a full white beard; model is stern with a short beard, and still scowls in the laugh expression; the painted cheek contour closes into a loop on the cheek and moustache/beard paint is dragged toward the ear",,0.0,5.5,0.0,279.6,8.0,gait-adult.glb,0.528,2.87,4.88,,15150,465,564
+laoru,adult,own fixes needed,the painted cheek contour closes into a loop on the cheek and moustache/beard paint is dragged toward the ear; stern,,0.0,5.5,0.0,164.9,7.0,gait-adult.glb,0.528,2.87,4.88,,15147,470,570
+laowei,adult,own fixes needed,the painted cheek contour closes into a loop on the cheek and moustache/beard paint is dragged toward the ear; laugh expression still scowls,,0.0,5.0,0.0,140.7,5.5,gait-tunic.glb,0.281,5.39,9.16,,15122,465,567
+libai_coat,adult,own fixes needed,milder than the portrait; loose strands at the temples missing,face,0.0,6.5,48.0,145.2,1.5,gait-adult.glb,0.528,2.87,4.88,,15140,460,561
+libai_mid,adult,own fixes needed,milder than the portrait; loose strands missing; when the mouth opens the lower lip breaks into pieces,likeness is close,0.0,6.5,66.0,147.6,1.5,gait-adult.glb,0.528,2.87,4.88,,15148,466,565
+libai_old,adult,own fixes needed,"beard too short; brows read as menacing, portrait is kindly; paint smear along the jaw; in the game the beard floats off the chin and the hair tail is a flat plate",face,0.0,5.5,42.0,226.5,3.0,gait-adult.glb,0.53,2.86,4.86,,15148,464,562
+libai_young,adult,ok after shared fixes,,face,0.0,6.0,53.0,152.3,1.5,gait-adult.glb,0.528,2.87,4.88,,15146,463,562
+lishangyin,adult,ok after shared fixes,,face,0.0,7.0,0.0,130.1,6.0,gait-adult.glb,0.528,2.87,4.88,,15147,463,562
+liuzongyuan_suoli,adult,own fixes needed,the shadow of the hat is painted on the face as a grey block with a hard edge,straw cape and hat,0.0,7.5,0.0,170.2,7.5,gait-adult.glb,0.528,2.87,4.88,,16814,565,706
+liyangbing,adult,own fixes needed,beard too short; slight cheek loop; laugh expression still scowls,,0.0,7.0,0.0,92.4,7.5,gait-adult.glb,0.528,2.87,4.88,,15145,465,563
+mason,adult,own fixes needed,"worried brows, portrait is stern; stone dust on face and clothes missing",,0.0,6.5,0.0,204.5,6.0,gait-tunic.glb,0.281,5.39,9.16,,15119,459,562
+monk,adult,own fixes needed,"edge of the skull cap runs across the forehead; white eyebrows missing; robe brown, portrait ochre",,0.0,6.5,0.0,145.6,6.5,gait-adult.glb,0.528,2.87,4.88,,15152,462,561
+peidi,adult,own fixes needed,portrait laughs with an open mouth; model only smiles with a closed mouth,,0.0,7.5,1.0,198.3,5.5,gait-adult.glb,0.528,2.87,4.88,,15154,461,559
+player_f,adult,own fixes needed,"bun sits low at the nape, portrait has it high on the crown; stand-up collar and dark jumper missing",,0.0,5.0,0.0,65.9,3.0,gait-adult.glb,0.51,2.97,5.05,,16197,539,509
+player_f_tang,adult,own fixes needed,black headband of the portrait missing,,0.0,5.0,0.0,75.1,4.0,gait-adult.glb,0.51,2.97,5.05,,15152,457,556
+player_m,adult,own fixes needed,hair is a smooth helmet,,0.0,6.0,0.0,44.4,3.5,gait-adult.glb,0.528,2.87,4.88,,16198,540,511
+player_m_tang,adult,own fixes needed,wears a futou; portrait has a black headband,,0.0,6.0,0.0,58.3,4.5,gait-adult.glb,0.529,2.86,4.87,,15150,450,549
+pp_bai,adult,ok after shared fixes,,face,0.0,6.0,0.0,102.4,7.0,gait-adult.glb,0.528,2.87,4.88,,15148,462,560
+pp_ke,adult,ok after shared fixes,,face,0.0,6.0,0.0,124.1,6.0,gait-adult.glb,0.528,2.87,4.88,,15148,455,553
+pp_pipa,adult,ok after shared fixes,,face; best of the women,0.0,6.0,0.0,70.5,3.0,gait-adult.glb,0.502,3.02,5.13,,15146,468,568
+pp_shan,adult,own fixes needed,beard too short; the painted cheek contour closes into a loop on the cheek and moustache/beard paint is dragged toward the ear,,0.0,5.5,0.0,196.4,6.5,gait-adult.glb,0.528,2.87,4.88,,15149,480,580
+qt_bing,adult,own fixes needed,"headband torn: red jagged slivers in front with skin and hair showing below, broken at the back; in profile the beard/goatee is a separate shell with a visible gap to the chin; smear on the cheek",,0.0,6.5,0.0,156.1,7.0,gait-tunic.glb,0.281,5.39,9.16,,15125,456,556
+qt_chl,adult,own fixes needed,"portrait is stout, model narrow; beard patchy; in profile the beard/goatee is a separate shell with a visible gap to the chin",,0.0,4.5,254.0,487.6,1.5,gait-adult.glb,0.528,2.87,4.88,,15143,464,562
+qt_gao,adult,own fixes needed,goatee shorter than the portrait,face,0.0,7.5,0.0,76.7,6.5,gait-adult.glb,0.528,2.87,4.88,,15148,459,557
+qt_gaolao,adult,own fixes needed,in profile the beard/goatee is a separate shell with a visible gap to the chin,face,0.0,7.0,0.0,191.1,8.0,gait-adult.glb,0.528,2.87,4.88,,15147,461,560
+qt_ji1,adult,ok after shared fixes,"no own portrait; hair is brown, the others are black",,0.0,6.0,0.0,89.9,3.0,gait-adult.glb,0.502,3.02,5.13,,15150,469,569
+qt_ji2,adult,ok after shared fixes,no own portrait,,0.0,6.0,0.0,114.8,7.0,gait-adult.glb,0.502,3.02,5.13,,15150,466,566
+qt_ji3,adult,ok after shared fixes,no own portrait,,0.0,6.0,4.0,99.9,2.5,gait-adult.glb,0.502,3.02,5.13,,15151,467,567
+qt_niangzi,adult,ok after shared fixes,small mole on the cheek missing,face,0.0,6.5,0.0,120.1,7.5,gait-adult.glb,0.51,2.97,5.05,,15148,471,571
+qt_shu,adult,redo,"moustache, goatee, mole and futou tails of the portrait are all missing; square corner in the forehead hairline",,0.0,6.5,0.0,146.6,6.0,gait-adult.glb,0.528,2.87,4.88,,15147,453,551
+qt_shuang,adult,own fixes needed,ribbons are stiff flat bars,face,0.0,4.5,0.0,66.8,3.0,gait-adult.glb,0.51,2.97,5.05,,15144,472,573
+qt_yue,adult,ok after shared fixes,no own portrait,,0.0,6.5,0.0,136.6,5.0,gait-adult.glb,0.53,2.86,4.86,,15147,454,554
+qt_zhang,adult,own fixes needed,the long goatee is much shorter; shoulder cloth missing,face,0.0,6.5,0.0,179.8,6.0,gait-adult.glb,0.528,2.87,4.88,,15147,460,559
+qt_zhi,adult,redo,"full long beard became short and patchy; portrait is a fat, openly laughing man; blush dragged to the ear",,0.0,6.0,381.0,627.1,1.0,gait-adult.glb,0.528,2.87,4.88,,15147,474,572
+shisheng,adult,own fixes needed,dark headband missing; saw-tooth temple hairline,,0.0,6.5,0.0,75.4,3.0,gait-adult.glb,0.528,2.87,4.88,,15147,457,556
+shiyi,adult,own fixes needed,freckles and open mouth missing,,0.0,6.0,45.0,163.7,2.5,gait-adult.glb,0.502,3.02,5.13,,15150,466,567
+soldier_rebel,adult,own fixes needed,small chin tuft and armour shoulder plates missing,face,0.0,6.0,0.0,79.1,4.5,gait-tunic.glb,0.281,5.39,9.16,,20118,591,740
+soldier_tang,adult,own fixes needed,"wears a helmet, portrait has a soft black futou; has a chin beard the portrait does not have; skin much paler; moustache tip drawn as a line across the cheek; edge of the red band ragged",,0.0,6.5,0.0,164.5,7.5,gait-tunic.glb,0.281,5.39,9.16,,20117,597,748
+teagirl,adult,own fixes needed,"braid roots are open spiky ends floating beside the ears; bun and red band missing; smiles, portrait looks surprised with parted lips",,0.0,5.0,0.0,167.3,6.5,gait-adult.glb,0.51,2.97,5.05,,15145,467,567
+tealady,adult,own fixes needed,hair brown instead of black; bun comb missing,face,0.0,5.5,0.0,65.4,5.5,gait-adult.glb,0.51,2.97,5.05,,15146,472,572
+tourist_f,adult,own fixes needed,uses the face of teagirl; ponytail is a flat pointed plate,,0.0,6.0,20.0,127.6,2.5,gait-adult.glb,0.51,2.97,5.05,,16197,539,509
+tourist_m,adult,own fixes needed,uses the face of boatman_young with menacing brows,,0.0,7.0,4.0,122.7,5.5,gait-adult.glb,0.528,2.87,4.88,,16196,541,512
+villager_f,adult,own fixes needed,"portrait has a round, full face with a soft double chin; model is thin; red hair ribbon missing",,0.0,6.5,0.0,167.4,9.0,gait-adult.glb,0.502,3.02,5.13,,15149,468,568
+villager_m,adult,ok after shared fixes,stubble a little light,face,0.0,7.0,0.0,140.4,7.0,gait-tunic.glb,0.281,5.39,9.16,,15121,460,559
+w8_ajiu,adult,own fixes needed,a scaled-down adult: child height with adult proportions and a tiny head; soot smudge and worried brows missing,,0.0,5.0,2.0,85.7,2.0,gait-adult.glb,0.349,4.35,7.37,,15148,471,571
+w8_dalang,adult,redo,"portrait is a boy, model is an adult; mud smeared toward the ear",,0.0,5.5,0.0,270.7,>9,gait-tunic.glb,0.281,5.39,9.16,,15118,458,559
+wangwei,adult,ok after shared fixes,chin beard slightly thin,face,0.0,6.5,0.0,92.8,3.0,gait-adult.glb,0.528,2.87,4.88,,15149,462,561
+weiba,adult,own fixes needed,portrait broader with a much longer beard; horizontal paint lines along the jaw,,0.0,7.0,0.0,403.5,9.0,gait-adult.glb,0.528,2.87,4.88,,15152,460,558
+weiba_young,adult,own fixes needed,jaw narrower than the portrait,,0.0,7.0,0.0,67.7,4.5,gait-adult.glb,0.528,2.87,4.88,,15149,456,553
+weizichun,adult,own fixes needed,beard short with broken patches; in profile the beard/goatee is a separate shell with a visible gap to the chin; long ribbons where the portrait has a short tie,,0.0,7.0,0.0,117.0,4.5,gait-adult.glb,0.528,2.87,4.88,,15148,459,556
+woodcutter,adult,own fixes needed,white and brown paint smears from cheek to jaw; in profile the beard/goatee is a separate shell with a visible gap to the chin,face,0.0,7.5,0.0,132.6,6.5,gait-tunic.glb,0.281,5.39,9.16,,15117,458,559
+xiaoman_adult,adult,own fixes needed,portrait is rounder and fuller; red hair ribbon missing,,0.0,5.5,0.0,100.9,4.0,gait-adult.glb,0.512,2.96,5.03,,15154,463,564
+xiaozhou_f,adult,redo,"does not match the portrait: bob with fringe, round glasses, scarf and orange coat are all missing (model has a topknot, a ponytail and an apron)",,0.0,5.0,0.0,69.4,3.0,gait-adult.glb,0.51,2.97,5.05,,16254,540,510
+xiaozhou_m,adult,redo,broken face texture: an orange-red patch of the jacket covers the lower face and the right half,,0.0,6.0,0.0,,5.5,gait-adult.glb,0.528,2.87,4.88,,16256,541,
+xt_boy,adult,own fixes needed,saw-tooth temple hairline,face,0.0,6.5,0.0,75.4,3.0,gait-tunic.glb,0.281,5.39,9.16,,15116,449,551
+xt_li,adult,own fixes needed,goatee much shorter than the portrait; in profile the beard/goatee is a separate shell with a visible gap to the chin,face,0.0,7.5,0.0,107.5,7.0,gait-adult.glb,0.528,2.87,4.88,,15151,457,554
+xt_niu,adult,own fixes needed,beard patchy; moustache tip drawn as a dark line across the cheek,,0.0,6.5,0.0,133.2,7.5,gait-tunic.glb,0.281,5.39,9.16,,21120,625,782
+xt_xue,adult,ok after shared fixes,small dark tear in the hair at the temple,face,0.0,6.5,0.0,81.4,6.5,gait-adult.glb,0.502,3.02,5.13,,15141,467,567
+ym_he,adult,ok after shared fixes,loose strands missing,face,0.0,6.0,0.0,152.6,6.0,gait-adult.glb,0.528,2.87,4.88,,15152,458,557
+ym_men,adult,ok after shared fixes,no own portrait (same person as villager_m),,0.0,7.0,0.0,140.4,7.0,gait-tunic.glb,0.281,5.39,9.16,,15121,456,556
+ym_mu,adult,own fixes needed,zigzag hairline under the scarf; bun missing,scarf,0.0,6.0,0.0,176.6,7.5,gait-adult.glb,0.502,3.02,5.13,trouser leg shows through the back of the hem (walking),15148,459,558
+yuandanqiu,adult,own fixes needed,portrait broader with a fuller beard; stripes along the jaw; blush is a rectangle with a hard edge,,0.0,8.0,0.0,551.1,>9,gait-adult.glb,0.528,2.87,4.88,,15145,479,579
+zongshi,adult,ok after shared fixes,,face,0.0,6.5,0.0,84.4,3.5,gait-adult.glb,0.502,3.02,5.13,,15142,469,570
