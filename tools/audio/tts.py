@@ -129,10 +129,37 @@ def tidy(x,sr,rate=1.):
     q,_=align.quiet(x,sr,-42);v=np.nonzero(~q)[0]
     if len(v):x=x[max(0,int((v[0]*.01-.04)*sr)):int((v[-1]*.01+.16)*sr)].copy()
     a,b=int(.008*sr),int(.05*sr);x[:a]*=np.linspace(0,1,a);x[-b:]*=np.linspace(1,0,b);return x-x.mean()
+def breathe(x,sr,text,comma=.22,stop=.5):
+    """标点处换气：逗号顿号处原有的空隙撑到 comma 秒，句末撑到 stop 秒。只拉长已经安静的地方，连着念的不硬切；长了的不动"""
+    import align,numpy as np,difflib
+    y=align.to16(x,sr);_,tok,ts=align.hear(y,16000);cj=lambda c:'\u4e00'<=c<='\u9fff';tk=[(a,b) for w,b in zip(tok,ts) for a in w if cj(a)];T=[];P={}
+    for c in text:
+        if cj(c):T.append(c)
+        elif T and c in '。！？…':P[len(T)]=stop
+        elif T and c in '，：；、—':P.setdefault(len(T),comma)
+    Q,_=align.quiet(y,16000,-34);m={}
+    for b in difflib.SequenceMatcher(None,[a for a,_ in tk],T,autojunk=False).get_matching_blocks():
+        for i in range(b.size):m[b.b+i]=tk[b.a+i][1]
+    ins=[]
+    for p,want in P.items():
+        if p not in m or p-1 not in m:continue
+        a,b=int(m[p-1]*100)+6,int(m[p]*100)+5;best=(0,0);i=a
+        while i<min(b,len(Q)):
+            if Q[i]:
+                k=i
+                while k<min(b+4,len(Q)) and Q[k]:k+=1
+                best=max(best,(k-i,i));i=k
+            i+=1
+        have=best[0]*.01
+        if .03<=have<want:ins.append((int((best[1]+best[0]/2)*.01*sr),int((want-have)*sr)))
+    f=int(.006*sr);out=[];q=0
+    for at,n in sorted(ins):
+        a=x[q:at].copy();a[-f:]*=np.linspace(1,0,min(f,len(a)));out+=[a,np.zeros(n,x.dtype)];x[at:at+f]=x[at:at+f]*np.linspace(0,1,len(x[at:at+f]));q=at
+    return np.concatenate(out+[x[q:]]) if out else x
 def score(j,ref):
     """越小越好：错字 + 离参考音色太远 + 语速离谱。听不见，只能防错，不能替耳朵挑好坏"""
     import align,numpy as np
-    x,sr=load(j['out']);x=tidy(x,sr,j['v'].get('rate',1.));seg,err,txt=align.segment(x,sr,sents(j['say']),j.get('alt'));sim=1.
+    x,sr=load(j['out']);x=tidy(x,sr,j['v'].get('rate',1.));x=breathe(x,sr,j['say'],j['v']['comma']) if j['v'].get('comma') and j['lang']=='zh' else x;seg,err,txt=align.segment(x,sr,sents(j['say']),j.get('alt'));sim=1.
     if ref is not None:
         import voice_check as C;sim=float(C.emb(align.to16(x,sr))@ref)
     r=len(x)/sr/max(.5,secs(j['say']));return err*4+max(0,.62-sim)*3+max(0,abs(np.log(r))-.35)+(0 if seg else 1),dict(x=x,sr=sr,seg=seg,err=err,sim=round(sim,2),heard=txt,ratio=round(r,2))
