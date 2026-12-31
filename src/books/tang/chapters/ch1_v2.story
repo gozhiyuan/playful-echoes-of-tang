@@ -1847,13 +1847,17 @@
 @wait 700
 @prop xie at zongshi/R model=shoes
 @wait 900
-@goto zongshi shoes7+1.05,0,-.55 face=shoes7
-@act zongshi crouch 1.6 &
-@wait 700
+@goto zongshi xie_z face=shoes7 &
+@cam h7_li wide
+@wait 1100
+@act zongshi crouch 2.6 &
+@hand zongshi shoes7+.1,.12,.18 R 1300 &
+@wait 900
 @prop xie off
 @set c1_xie7
 : 宗氏把他的两只鞋拿走，搁在火边。没有鞋，今晚谁也走不了。
-@cam h7_wei near
+@cam h7_wei near cut
+@goto zongshi h7_zong now face=libai_o
 韦子春: ……我在山下等三天。
 @goto weizichun h7_in
 @prop jiu off

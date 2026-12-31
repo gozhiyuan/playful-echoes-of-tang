@@ -6,7 +6,7 @@ export default {
   juan: { to: 36, skip: true }, letters: [], // 序章没有卷末手卷：skip 要导演在 gotoChapter 里认一下；没认之前也只画雪夜两幅
   actors: [{ id: 'cat', name: '墨团', model: 'cat', at: 'cat', pose: 'sit', era: 2026, if: 'flag.c0_signed', talk: 'ch0_idle', wander: 0 }],
   hotspots: [
-    { id: 'desk', at: 'desk', r: 1.3, era: 2026, label: '手卷', node: 'ch0_desk', if: S }, { id: 'phone', at: 'phone', r: 1.1, era: 2026, label: '手机', node: 'ch0_phone', if: `flag.c0_soak && ${S}` },
+    { id: 'desk', at: 'desk', r: 1.3, era: 2026, label: '手卷', node: 'ch0_desk', if: S }, { id: 'phone', at: 'phone', r: 1.1, pri: -.5, era: 2026, label: '手机', node: 'ch0_phone', if: `flag.c0_soak && ${S}` },
     { id: 'book', at: 'book', r: 1.1, era: 2026, label: '外婆的书', node: 'ch0_book', if: S }, { id: 'lamp', at: 'lamp', r: 1, era: 2026, label: '台灯', node: 'ch0_lampspot', if: S }, { id: 'window', at: 'window', r: 1.8, era: 2026, label: '窗外', node: 'ch0_window', if: S },
     { id: 'shelf', at: 'shelf', r: 2, era: 2026, label: '书架', node: 'ch0_shelf', if: S }, { id: 'door', at: 'door', r: 2, era: 2026, label: '门', node: 'ch0_door', if: S },
   ],
