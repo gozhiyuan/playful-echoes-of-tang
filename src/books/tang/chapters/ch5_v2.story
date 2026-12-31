@@ -35,7 +35,7 @@
 
 ## ch5_pole
 @if !flag.c5_met_xiaoman
-  @cam pole near
+  @cam pole hoop
   : 那根竹竿还在。灯没有了，剩一个竹圈，圈上刻着一个字：“{word}”。
   : 末一笔收不住，划到了圈子外头，像支箭，指着街那边一块石板。
 @elif flag.buried_lamp && !flag.c5_dug

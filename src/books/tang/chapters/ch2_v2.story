@@ -216,7 +216,7 @@
 @wait 1200
 : 灯楼烧得只剩架子。架子上停着乌鸦，坐得很满。
 @hand me none
-@cam pole near
+@cam pole hoop
 : 竹圈上拿刀刻了一个字，“{word}”。末一笔按得很重，收不住，划到了圈子外头。
 > 她还在写。
 @cam me near
@@ -225,9 +225,9 @@
 @wait 900
 小满: 师父？
 @prop zhaopai at pole+-.17,1.72,-.13 rot=-128 model=lamp_deng
+@cam xiaoman~me mid cut
 @era 743
 @music changan
-@cam xiaoman~me mid
 : 灯火声一下子灌进耳朵里，热的。
 @cam xiaoman~me near
 小满: 你手怎么这么凉？
@@ -1494,10 +1494,14 @@
 : 他站起来，举着杯子，朝天上让了让，又低头朝地上让了让。
 @cam garden wide
 李白: 来，来，都别客气。
+@goto me garden+.55,0,1.1 now face=libai
 @cam garden shadow
 @plate c2_three
+@wait 1500
+@cam garden ying
 : 月亮在他背后。地上，他的影子旁边，是我的影子。
 > 他四十三，我还是那天。影子倒看不出谁老。
+@cam garden shadow
 李白: 我跳，你别跟着我。你跟着它。
 @if again && knows.c2_shadow
   @act libai point 1.6 at=libai+0,0,1 &

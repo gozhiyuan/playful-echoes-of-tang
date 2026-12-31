@@ -78,7 +78,7 @@ export default {
     P(G3([box(.3, .014, .21, { color: '#3b4a55', pos: [0, .007, 0] }), box(.142, .012, .2, { color: '#f4eedd', pos: [-.073, .019, 0] }), box(.142, .012, .2, { color: '#f1ead7', pos: [.073, .019, 0] })], [.45, TY, -1.05], [0, -.12, 0]), cyl(.006, .005, .13, { color: '#23211f', pos: [.66, TY + .012, -1.04], rot: [Math.PI / 2, 0, .5] }, 8)); ruled(w, .45, TY + .027, -1.05, -.12);
     openBook(w, -1.72, TY, -1.12);
     // 手机
-    const phB = N.mesh([box(.076, .009, .156, { color: '#22252b' })], prop); phB.position.set(1.72, TY + .006, -1.08); phB.rotation.y = .3; w.add(phB); const ph = new T.Mesh(new T.PlaneGeometry(.068, .146), new T.MeshBasicMaterial({ color: '#1b2430' })); ph.rotation.set(-Math.PI / 2, 0, .3); ph.position.set(1.72, TY + .012, -1.08); w.add(ph); const phL = w.lamp(1.72, TY + .25, -1.0, 1.1, '#a9c8ff', 0, false);
+    const phB = N.mesh([box(.076, .009, .156, { color: '#22252b' })], prop); phB.position.set(.08, TY + .006, -.99); phB.rotation.y = .3; w.add(phB); const ph = new T.Mesh(new T.PlaneGeometry(.068, .146), new T.MeshBasicMaterial({ color: '#1b2430' })); ph.rotation.set(-Math.PI / 2, 0, .3); ph.position.set(.08, TY + .012, -.99); w.add(ph); const phL = w.lamp(.08, TY + .25, -.92, 1.1, '#a9c8ff', 0, false);
     // ---------- 椅子（空着） ----------
     const chair = mesh([box(.46, .05, .44, { color: '#7a4a33', pos: [0, .46, 0] }), ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => box(.045, b > 0 ? .98 : .46, .045, { color: '#653b29', pos: [a * .2, b > 0 ? .49 : .23, b * .19] })), box(.42, .07, .03, { color: '#7a4a33', pos: [0, .93, .195] }), box(.42, .05, .025, { color: '#7a4a33', pos: [0, .74, .195] }), box(.42, .05, .025, { color: '#7a4a33', pos: [0, .6, .195] }), box(.4, .04, .38, { color: '#6b8a86', pos: [0, .5, -.01] })], prop, { pos: [-1.0, 0, -.36], rotY: -.55 }); w.add(chair); w.circle(-1.0, -.36, .24, 1);
     // ---------- 西墙：书架（函套、卷轴、待修的书） ----------
@@ -105,7 +105,7 @@ export default {
     P(...[-1.6, 1.6].map((x) => box(.16, .06, 1.3, { color: '#d9d4c6', pos: [x, H - .1, .3] })), cyl(.03, .03, 9, { color: '#bdb5a3', pos: [0, H - .16, -D2 + .4], rot: [0, 0, Math.PI / 2] }, 8), cyl(.03, .03, 3.2, { color: '#bdb5a3', pos: [-W2 + .14, H / 2, -D2 + .4] }, 8));
     w.add(mesh(solid, prop), mesh(glow, solidMat({ emissive: 1, line: 0 }), { cast: false }));
     // ---------- 地点 ----------
-    w.camBox = [-W2 + .3, W2 - .3, -D2 + .3, D2 - .3]; const p = (n, x, z, d, y) => w.point(n, x, z, d, y); p('start', 1.35, 1.2, 216); p('desk', .05, -.4, 180); p('book', -1.75, -.42, 180); p('lamp', .75, -.42, 180); p('phone', 1.75, -.42, 180); p('window', 3.0, -2.75, 180); p('shelf', -3.55, .35, 270); p('door', 3.0, 2.75, 45); p('cat', 1.3, -1.02, 230, TY); p('scroll', .35, -1.4, 200, TY); p('chair', -1.0, -.36, 160);
+    w.camBox = [-W2 + .3, W2 - .3, -D2 + .3, D2 - .3]; const p = (n, x, z, d, y) => w.point(n, x, z, d, y); p('start', 1.35, 1.2, 216); p('desk', -.3, -.4, 180); p('book', -1.75, -.42, 180); p('lamp', .75, -.42, 180); p('phone', .22, -.42, 180); p('window', 3.0, -2.75, 180); p('shelf', -3.55, .35, 270); p('door', 3.0, 2.75, 45); p('cat', 1.3, -1.02, 230, TY); p('scroll', .35, -1.4, 200, TY); p('chair', -1.0, -.36, 160);
     // 推荐机位：引擎 @cam 若支持 w.shots 可直接取用（[镜头xyz, 目标xyz, fov]）
     w.shots = { 'desk wide': [[2.75, 1.95, 2.0], [-.25, 1.05, -1.9], 50], 'desk mid': [[.5, 1.75, .35], [-.05, .82, -1.55], 44], 'desk near': [[-.42, 1.62, -.62], [-.42, .8, -1.42], 42], 'desk over': [[-.1, 2.15, -.9], [-.1, .8, -1.43], 48], 'desk low': [[-1.5, .98, -.55], [.6, 1.0, -1.75], 40], 'book near': [[-1.72, 1.4, -.62], [-1.72, .8, -1.14], 36], 'window near': [[1.6, 1.62, -1.2], [.7, 1.75, -6], 44], 'window wide': [[1.9, 1.7, .6], [.2, 1.5, -4], 50], 'shelf near': [[-2.9, 1.72, .75], [-4.3, 1.68, .33], 34], 'shelf mid': [[-1.7, 1.7, 1.2], [-4.3, 1.35, .1], 44], 'cat near': [[.95, 1.12, -.25], [1.28, .9, -1.1], 36], 'door wide': [[-1.6, 1.7, -.4], [3.2, 1.25, 3.3], 48], 'lamp near': [[.2, 1.25, -.6], [.62, 1.35, -1.6], 40] };
     // ---------- 接口 ----------
@@ -117,7 +117,7 @@ export default {
         if (ch === 'ch8') { scroll.opts({ mediated: F.silence === 'mediated', burned: !!F.burned, gongyue: !!F.gongyue, stay: F.final === 'stay', dream: !!F.c8_dream }); w.api.scroll.setWritten(1); w.api.scroll.setPeel(Math.max(st.peel, .45)); if (F.c8_peel) go('peel', 1, 6000); w.api.stain(.05); w.api.phone(!!F.c8_phone); } else { if (F.c0_lifted || F.c0_ready) go('peel', .45, 5000); if (F.c0_signed) go('stain', 0, 1500); w.api.phone(!!F.c0_soak && !F.c0_phone); } },
     };
     w.onUpdate((t) => { lampA.k = (w.isNight ? 1.35 : .5) * (1 + .012 * Math.sin(t * 11)); lampB.k = w.isNight ? .42 : .12; if (w.isNight && phL.k > 0) phL.k = .55 + .35 * (Math.sin(t * 30) > 0 ? 1 : 0) * (t % 3 < .8 ? 1 : 0); });
-    w.amb = w.app?.state?.chapter === 'ch8' ? [{ id: 'snow_room', vol: .32 }] : [];   // 尾声前后两段不放曲子，屋里总得有一点底噪
+    w.amb = /^ch[08]$/.test(w.app?.state?.chapter) ? [{ id: 'snow_room', vol: .32 }] : [];   // 序章揭纸、尾声前后两段不放曲子，屋里总得有一点底噪
     if (w.v2) studioEras(w, { TY });
   },
 };

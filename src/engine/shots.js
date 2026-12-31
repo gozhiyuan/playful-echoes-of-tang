@@ -107,6 +107,12 @@ export function twoShot(g, a, b, one) {
 function over(g, a, b, d, y, o) { const q = Math.min(.62, .42 / d); return frameShot(g, headOf(a), y, d + 2.2, .3, 36, [q, -q, q + .16, -q - .16, .7, -.7, 1.1, -1.1], 0, 3.2, { ...o, duo: [headOf(a), headOf(b)], Z: zone(g, [a, b]) }); }
 /** 两个人都在画里，turn 是离两人连线多斜：越小越正对着 a 的脸 */
 function pair(g, a, b, d, y, turn, o, D0 = 0, up = .32, fov = 38) { const A = headOf(a), B = headOf(b), t = A.clone().lerp(B, .5), Z = zone(g, [a, b]), w = Math.tan(fov * (port(g) ? 1.32 : 1) * Math.PI / 360) * g.world.camera.aspect * 2 * (Z[1] - Z[0]), D = clamp(2.3, 6.4, Math.max(D0, (d * Math.sin(turn) + .62) / w + d * .5 * Math.cos(turn))); return frameShot(g, t, y, D, up, fov, [turn, -turn, turn + .3, -turn - .3, turn - .3, .3 - turn, 1.57, -1.57], 0, 3.2, { ...o, heads: [A, B], keep: [a, b], duo: [A, B], Z }); }
+/** 拍手的镜头，画边别把脸切掉一半：只露个下巴就往下让一点，整张脸快进来了就放宽到连头带手都在 */
+function whole(g, a, h) {
+  const c = g.world.cam; if (c.mode !== 'shot' || FLAT.test(a.basePose || '')) return; _f.copy(c.sl).sub(c.sp).normalize(); _r.set(-_f.z, 0, _f.x).normalize(); _u.crossVectors(_r, _f); const k = port(g) ? 1.32 : 1, at = (p) => { _p.copy(p).sub(c.sp); const z = _p.dot(_f); return { y: _p.dot(_u) / z, z }; }, m = face(a, _h), q = at(m), th = Math.tan(c.fov * k * Math.PI / 360); if (q.z < .3) return;
+  const top = q.y + .2 / q.z, chin = q.y - .13 / q.z; if (top < th * .97 || chin > th) return; const D = c.sl.distanceTo(c.sp), up = (v) => c.sl.addScaledVector(_u, v * D), low = at(h).y;
+  if (th - chin < th * .26) { up(chin - th); return; } const hi = top + .03 / q.z, lo = Math.min(low - .17 / q.z, hi - .3), f = Math.atan((hi - lo) / 2) * 360 / Math.PI / k; up((hi + lo) / 2); c.fov = Math.min(50, Math.max(c.fov, f));
+}
 export function camTo(g, id, how = 'mid') {
   const w = g.world; if (id === 'free') { g.camManual = false; w.follow(); return; } const a = g.actor(id), re = () => camTo(g, id, how), sh = w.shots?.[id + ' ' + how];
   if (sh && (!a || Math.hypot(a.pos.x - sh[1][0], a.pos.z - sh[1][2]) < 4.5)) { const p = V(...sh[0]), two = !a && /^(.+)~([^:]+)/.exec(id), who = a ? [a] : two ? [g.actor(two[1]), g.actor(two[2])].filter(Boolean) : []; /* 定点机位也得看得见人：叫后来摆的东西挡死了，就回到规矩上 */ if (!who.length || clear(around(w, headOf(who[0]), p.distanceTo(headOf(who[0])) + 1), p, headOf(who[0]), who[0]) >= .4) { const far = p.distanceTo(w.cam.pos) > 7; w.shot(p, V(...sh[1]), sh[2] || 42, 3); if (far || w.cam.wantCut) { w.cut(); w.cam.wantCut = 0; } return done(g, /hands|ink/.test(how) || sh[3] /* 对着地上、桌上一样小东西的机位：摆好了就不动 */ ? [] : who.length ? heads(...who) : w.points[id] ? [{ p: V(...sh[1]) /* 盯机位自己写明的目标，不是那个点位脚下的地 */ }] : []); } }
@@ -123,7 +129,7 @@ export function camTo(g, id, how = 'mid') {
     case 'low': F(U(.5), yaw, 4.2, -.9, 46, AROUND, .3, 2, { ...o, heads: a ? [t] : undefined }); break;
     case 'over': if (npc && off > .5 && off < 9) { over(g, a, g.pl, off, Math.atan2(p.x - pos.x, p.z - pos.z), { two: [a, g.pl], keep: [g.pl], self: a, heads: [t] }); break; } { const d = Math.atan2(pos.x - p.x, pos.z - p.z), c = V(p.x - Math.sin(d) * 1.9 + Math.cos(d) * .8, p.y + 1.9, p.z - Math.cos(d) * 1.9 - Math.sin(d) * .8); w.shot(c, t, 44, 3); } break;
     case 'close': F(U(.08), yaw, 1.15, .04, 32, AROUND, npc ? -.12 : .08); break;
-    case 'hands': { const h = a ? palms(a, undefined, port(g) ? .24 : .55) : U(-.5); F(h, yaw, a ? 1.05 : 1.4, .24, port(g) ? 27 : 32, AROUND, 0, 3.2, { ...o, flat: 1 }); who = a ? [{ a, how: '手' }] : []; break; }
+    case 'hands': { const h = a ? palms(a, undefined, port(g) ? .24 : .55) : U(-.5); F(h, yaw, a ? 1.05 : 1.4, .24, port(g) ? 27 : 32, AROUND, 0, 3.2, { ...o, flat: 1 }); if (a) whole(g, a, h); who = a ? [{ a, how: '手' }] : []; break; }
     case 'side': F(t, yaw + 1.35, 3, .1, 40, [0, .3, -.3, 1.6, -2.7]); break;
     case 'back': F(t, yaw + Math.PI, 3.4, .7, 44, AROUND, .3); break;
     case 'full': F(U(-.5), yaw, 4.6, .5, 40, AROUND, 0, 3.2, { ...o, heads: a ? [t] : undefined }); break;

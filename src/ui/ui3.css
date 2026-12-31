@@ -26,7 +26,7 @@
 @media (max-aspect-ratio:4/5){.touch:has(.peel.in) .hb-gaze{right:39px;bottom:calc(250px + var(--sab))}} /* 竖屏：揭在摇杆上头，入神再往上让一格，不然整个被揭盖住 */
 .modal-talk .peel,.modal-choose .peel,.gazing .peel,.acting .peel{opacity:0!important;pointer-events:none!important}
 /* 年代题签 */
-.eratag{position:absolute;left:50%;top:calc(8vh + var(--sat));display:flex;gap:.12em;font-family:var(--brush);font-size:clamp(38px,6.4vh,64px);line-height:1;transform:translateX(-50%);color:var(--ink);pointer-events:none;animation:erago 4.6s both}
+.eratag{position:absolute;left:50%;top:calc(8vh + var(--sat));display:flex;gap:.12em;font-family:var(--brush);font-size:clamp(38px,6.4vh,64px);line-height:1;transform:translateX(-50%);color:var(--ink);text-shadow:0 0 .1em rgba(243,236,220,.95),0 0 .3em rgba(243,236,220,.8),0 0 .7em rgba(243,236,220,.55);pointer-events:none;animation:erago 4.6s both}
 .eratag b{opacity:0;filter:blur(6px);transition:opacity 1s,filter 1s;transition-delay:calc(var(--i)*.13s)}.eratag.in b{opacity:.92;filter:none}
 @keyframes erago{0%,72%{opacity:1}100%{opacity:0;visibility:hidden}}
 /* 时辰 */

@@ -39,7 +39,13 @@
 @end
 @set c0_phone
 @if flag.c0_soak
-  // 手上正忙：一边刷一边听
+  // 手上正忙：一边刷一边听。屏幕先亮，胳膊肘压下去，才接通
+  @api phone on
+  @cam desk ear
+  @wait 500
+  @hand me phone_on+-.02,.09,-.2 R 1100 &
+  @wait 550
+  @sfx tap
   : 腾不出手。我拿胳膊肘按了免提。
 @end
 @cam me near
