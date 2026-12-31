@@ -25,7 +25,7 @@ export default {
     id: 'qiting', no: '外传', title: '旗亭画壁', sub: '开元中 · 某年冬 · 长安', scene: 'x_qiting', variant: null, spawn: 'start', time: 'day', weather: 'none', music: 'none', story, start: 'qt_start', reads: ['c2_liang'], models: [...new Set(Object.values(M))],
     v2: {
       eras: [732, 764], eraNames: { 732: '开元中，某年冬', 764: '广德二年冬' }, cg: {},
-      sound: ({ g, w }) => { const f = g.state.flags, late = w.era === 764, sing = w.voice?.on || w.lute?.on; return { amb: late ? { wind_cloth: .34, kettle: .1 } : !f.qt_in ? { crowd_lantern: .12, wind_cloth: .22 } : { banquet: f.qt_feast ? .3 : sing ? .06 : .16, kettle: .12 }, mus: late && f.qt_seen ? ['wenyue', { base: .22 }] : null }; },
+      sound: ({ g, w }) => { const f = g.state.flags, late = w.era === 764, sing = w.voice?.on || w.lute?.on; return { amb: late ? { wind_cloth: .34, kettle: .1 } : !f.qt_in ? { crowd_lantern: .12, wind_cloth: .22 } : { banquet: f.qt_feast ? .34 : sing ? .06 : .3, kettle: sing ? .12 : .24 }, mus: late && f.qt_seen ? ['wenyue', { base: .22 }] : null }; },
     },
     actors: [
       ...at('chl', '王昌龄', M.chl, [['f_a', 'drink', F], ['s_chl', 'sit', P2], ['bet_chl', 'idle', MID + ' && !flag.qt_ya', 'qt_bet'], ['bet_chl', 'idle', MID], ['s_chl', 'sit', SAT], ['counter_b', 'idle', IN, 'qt_chl0'], ['gate_a', 'idle']]),

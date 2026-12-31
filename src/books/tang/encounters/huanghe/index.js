@@ -19,7 +19,7 @@ export default {
     id: 'huanghe', no: '外传', title: '黄鹤楼', sub: '乾元三年 · 春 · 江夏', scene: 'x_huanghe', variant: null, spawn: 'start', time: 'day', weather: 'fog', music: 'none', story, start: 'hh_start', reads: ['truth'], models: [...new Set([...Object.values(M), 'crane'])],
     v2: {
       eras: [760, 735], eraNames: { 760: '乾元三年春', 735: '从前，某一年春' }, cg: {},
-      sound: ({ g, w }) => { const f = g.state.flags, up = f.hh_up, dusk = w.timeName === 'dusk'; return { amb: w.era === 735 ? { river_near: .1, birds_hill: .16 } : { river_near: up ? (f.hh_ww ? .3 : .16) : .3, wind_cloth: up ? .08 : .16 }, mus: w.era === 735 || dusk ? ['wenyue', { base: .24 }] : null }; },
+      sound: ({ g, w }) => { const f = g.state.flags, up = f.hh_up, dusk = w.timeName === 'dusk'; return { amb: w.era === 735 ? { river_near: .2, grass_birds: .3 } : { river_near: up ? (f.hh_ww ? .3 : .16) : .3, wind_cloth: up ? .08 : .16 }, mus: w.era === 735 || dusk ? ['wenyue', { base: .24 }] : null }; },
     },
     actors: [
       ...at('libai', '李白', M.li, [['wall_li', 'idle', 'flag.hh_pin', 'hh_li4'], ['li_w', 'idle', 'flag.hh_up && !flag.hh_dui', 'hh_dui0'], ['li_w', 'idle', 'flag.hh_dui', 'hh_li3'], ['li', 'sit', 'flag.hh_saw', 'hh_li2'], ['li', 'sit', '!flag.hh_met', 'hh_li1'], ['li', 'sit']]),

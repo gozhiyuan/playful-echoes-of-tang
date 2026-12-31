@@ -41,7 +41,7 @@ export default {
     id: 'yanmen', no: '外传', title: '雁门太守行', sub: '元和三年 · 秋 · 昌谷到洛阳', scene: 'x_changgu', variant: null, spawn: 'start', time: 'day', weather: 'none', music: 'none', story, start: 'ym_start', setup, models: Object.values(M),
     v2: {
       cg: {},
-      sound: ({ p, st }) => { const f = st.flags, n = f.ym_ye && !f.ym_zao, luo = f.ym_luo && !f.ym_hui, dz = p ? Math.abs(p.z - 17) : 20; return { amb: { stream: luo ? 0 : Math.max(.05, .5 - dz * .02) * (n ? .6 : 1), wind_cloth: luo || n ? 0 : f.ym_jie ? .14 : .3, cricket: n ? .4 : 0, bamboo: luo ? .24 : 0, grass_birds: f.ym_hui || f.ym_zao && !luo ? .16 : 0 }, mus: f.ym_end ? ['kongshan', { base: .5, light: .4 }] : null }; } },
+      sound: ({ p, st }) => { const f = st.flags, n = f.ym_ye && !f.ym_zao, luo = f.ym_luo && !f.ym_hui, dz = p ? Math.abs(p.z - 17) : 20; return { amb: { stream: luo ? 0 : Math.max(.05, .5 - dz * .02) * (n ? .6 : 1), wind_cloth: luo || n ? 0 : f.ym_jie ? .14 : .3, cricket: n ? .4 : 0, bamboo: luo ? .5 : 0, pines: luo ? .4 : 0, birds: luo ? .3 : 0, grass_birds: f.ym_hui || f.ym_zao && !luo ? .16 : 0 }, mus: f.ym_end ? ['kongshan', { base: .5, light: .4 }] : null }; } },
     actors: [
       P('ym_lv', '驴', M.lv, '', 'he0', '!flag.ym_jie'), P('ym_lv', '驴', M.lv, '', 'h_lv', LUO), P('ym_lv', '驴', M.lv, '', 'lv0', 'flag.ym_jie', { talk: 'ym_lv_n' }),
       P('lihe', '李贺', M.he, 'lihe', 'he0', '!flag.ym_jie'), P('lihe', '李贺', M.he, 'lihe', 'men_he', 'flag.ym_jie && !flag.ym_ye'), P('lihe', '李贺', M.he, 'lihe', 'desk_he', 'flag.ym_ye && !flag.ym_luo'), P('lihe', '李贺', M.he, 'lihe', 'h_he', LUO),

@@ -15,7 +15,7 @@ export default {
     id: 'zhuang', no: '外传', title: '题都城南庄', sub: '贞元十一年 · 清明 · 长安城南', scene: 'x_zhuang', variant: null, spawn: 'start', time: 'day', weather: 'none', music: 'none', story, start: 'zh_start', models: ['cuihu', 'cuihu_new', 'shiyi', 'laowei'], cat: false,
     v2: {
       eras: [795, 796], eraNames: { 795: '去年清明', 796: '今年清明' }, cg: {},
-      sound: ({ g }) => { const f = g.state.flags; return { amb: f.zh_home ? { cricket: .16, river_near: 0, wind: .14 } : { birds: .3, wind: .16 }, mus: f.zh_wrote ? ['kongshan', { base: .35 }] : f.zh_wrote || g.modeOn === 'x_zh_wall' ? ['kongshan', { base: .22 }] : null }; },
+      sound: ({ g }) => { const f = g.state.flags; return { amb: f.zh_home ? { cricket: .5, pines: .24 } : { birds: .6, grass_birds: .3, pines: .5 }, mus: f.zh_wrote ? ['kongshan', { base: .35 }] : f.zh_wrote || g.modeOn === 'x_zh_wall' ? ['kongshan', { base: .22 }] : null }; },
     },
     actors: [
       { id: 'cuihu', name: '崔护', model: 'cuihu_new', at: 'cui_gate', pose: 'idle', era: 796, if: 'flag.zh_y2 && !flag.zh_home', wander: 0 },

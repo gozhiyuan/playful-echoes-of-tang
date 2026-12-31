@@ -14,7 +14,7 @@ function setup(w, game) {
   // 自动机位会被屋墙、松枝挡住的几处，定死
   Object.assign(w.shots ||= {}, { 'x_jx_door wide': [[-1.4, 4.4, 27.2], [-1.3, 3.1, 20], 48], 'x_jx_door near': [[1.3, 3.9, 24.2], [-1.3, 3.2, 19.9], 40], 'x_crowpine near': [[1.8, 7, -31.2], [-2.5, 6.55, -26.8], 30], 'x_jx_far back': [[BOAT.x + .3, 2.5, BOAT.z + 4.6], [BOAT.x - .4, .9, BOAT.z - 1.5], 46] });
   const c = birds(w, [[pine[0] - .49, w.heightAt(...pine) + 4.45, pine[1] + .82]], { size: 2.4, color: '#26242b' });
-  const au = sounds(game); (w.api ||= {}).jxDogs = () => au.dogs(); w.api.jxRock = () => { S.rock = 1; };
+  const au = sounds(game); (w.api ||= {}).jxDogs = () => au.dogs(); w.api.jxRock = () => { S.rock = 1; game.audio.hush(9, .28); /* 雪落进江里没有声音：风和水先压下去 */ };
   onFlags(w, game, (f) => { if (f.jx_morning) T.all(); else if (f.jx_here && !f.jx_bury) T.all(); else if (f.jx_prints && !f.jx_bury) T.show(); if (f.jx_bury && !f.jx_morning) T.bury(); if (f.jx_crowfly) c.fly(); });
 }
 addArt({

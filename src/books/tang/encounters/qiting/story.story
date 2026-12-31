@@ -262,7 +262,7 @@
 @face niang shadow
 @hand niang shadow stay &
 @api shade 1 ji
-@sfx creak
+@api drag
 : 七娘把屏风拽了过来。屏风挡到小腿，底下空着一截。
 @hand niang none
 @fade paper 200
