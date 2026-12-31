@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""用 V2 的声音重念影片里的诗句 → out/lines/<片>_<i>.wav（48k），之后 cine.py <片> --retime 重混、cine_cut.py 重剪短版。
+"""用 V2 的声音重念影片里的诗句 → out/lines_raw/<片>_<i>.wav（48k），之后 chant.py 套上吟法、cine.py <片> --retime 重混、cine_cut.py 重剪短版。
   recite.py [片…] [--takes 3]    不写片名就全部。念法、声音、语气在 recite_lines.py。
 挑法：每句两种念法（照语气念、慢念带顿）各录几遍；错字、快慢、像不像本人、自然度预测（UTMOS）、放不放得进原来的时间。听不见，最后还得有人听一遍。"""
 import sys,os,argparse,json
@@ -43,9 +43,9 @@ def main():
             R=[]
             for j in J[f]:
                 if j['id'].rstrip('s')!=str(i) or not os.path.exists(j['out']):continue
-                s,q=tts.score(j,ref);n=len(re.findall(CJ,L[i][0]));want=a.pace*n*(.9 if n>=7 else 1);q['x']=pause(q['x'],q['sr']);d=len(q['x'])/q['sr'];lag=max(0,1-d/want);room=S[i+1]-S[i]-.25
+                s,q=tts.score(j,ref);n=len(re.findall(CJ,L[i][0]));want=a.pace*n*(.9 if n>=7 else 1);e=np.convolve(abs(q['x']),np.ones(960)/960,'same');k=np.flatnonzero(e>e.max()*.04);q['x']=pause(q['x'][max(0,k[0]-1440):k[-1]+2880],q['sr']);d=len(q['x'])/q['sr'];lag=max(0,1-d/want);room=S[i+1]-S[i]-.25
                 if lag>.04 and s<1:q['x']=tts.tidy(q['x'],q['sr'],max(.88,1-lag));d=len(q['x'])/q['sr'];lag=max(0,1-d/want)
                 u=C.utmos(align.to16(q['x'],q['sr']));R.append((s+max(0,d-room)*3-.35*(u-3)+lag*3,s,u,d,room,{**q,'k':j['id'][-1]=='s'}))
             R.sort(key=lambda z:z[0]);_,s,u,d,room,q=R[0];print(f,i,'分%.2f 自然%.2f 错%.2f 像%.2f %.2f/%.2f秒'%(s,u,q['err'],q['sim'],d,room),'慢' if q['k'] else '原',q['heard'],'!! 放不下' if d>room else '',flush=True)
-            x=q['x'];sr=q['sr'];x=x*(.1/np.sqrt((x[abs(x)>.02*abs(x).max()]**2).mean()));assert sr==48000;sf.write(f'{tts.HERE}/out/lines/{name}_{i}.wav',x.astype(np.float32),sr,subtype='FLOAT')
+            x=q['x'];sr=q['sr'];x=x*(.1/np.sqrt((x[abs(x)>.02*abs(x).max()]**2).mean()));assert sr==48000;sf.write(f'{tts.HERE}/out/lines_raw/{name}_{i}.wav',x.astype(np.float32),sr,subtype='FLOAT')
 if __name__=='__main__':main()

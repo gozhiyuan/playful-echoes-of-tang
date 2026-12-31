@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """照着示范句的吟法念：新录音管字音和嗓音，每个字的长短、句中的顿、音高的起落、轻重照示范来（TD-PSOLA，不碰辅音）。
-  chant.py [片…]   读 out/lines_raw/<名>_<i>.wav（recite.py 的原录音）和 chant/<名>_<i>.flac（示范，旧版一句句调出来的吟法），写 out/lines/
+  chant.py [片[:句,句]…]   读 out/lines_raw/<名>_<i>.wav（recite.py 的原录音）和 chant/<名>_<i>.flac（示范，旧版一句句调出来的吟法），写 out/lines/
 用装了 librosa 的 python 跑。最后打印：长短、起伏和示范像几成，听写错没错。"""
 import sys,os,re,glob;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import numpy as np,soundfile as sf,align,express as E,librosa,voice_check as C
@@ -36,8 +36,9 @@ def like(z,old):
 def main():
     F=[a for a in sys.argv[1:] if a[0]!='-'] or list(LINES)
     for f in F:
-        v,name,L=LINES[f]
+        f,_,W=f.partition(':');W=W.split(',') if W else None;v,name,L=LINES[f]
         for i,(t,say,_) in enumerate(L):
+            if W and str(i) not in W:continue
             x,sr=sf.read(f'{H}/out/lines_raw/{name}_{i}.wav');x=trim(rs(x.astype(float),sr,SR),SR);y,sr=sf.read(f'{H}/chant/{name}_{i}.flac');lev=act(y);y=trim(rs(y.astype(float),sr,SR),SR);x=x/act(x)*.1;y=y/act(y)*.1
             hear=lambda q:align.segment(q,SR,[say or t],None)[1:];e0,_=hear(x);r=len(y)/len(x);R=[]
             for part,amt in((1.,.4),(.75,.4),(.5,.3),(.3,.2)):      # 从最像试到最轻：字音不许比原录音差，拉长不过四成半
