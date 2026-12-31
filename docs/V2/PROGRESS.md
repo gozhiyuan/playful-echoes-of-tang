@@ -146,3 +146,10 @@
 
 ## Silk 3.2 前后对比
 `docs/V2/review/silk_before_after.jpg`：同一机位，左旧右新。
+
+## 2026-12-31 切片审片和 3.5.1 人物
+- Astra 看了 28 段切片，提了 62 条。逐条结果在 `review/clips28/ANSWER.md`。
+- 3.5.1 的 15 个人物已换进游戏，手机版也换了。还有 95 个成人没更新，单子在 `review/request4/`、`review/request5/`（另有走路、老虎、配音样）。
+- 递东西一律用 `@prop 物 to 人/手`，引擎自己管两只手对到同一处。合掌 `@clasp`，拍背 `@pat`，上马 `@ride 人 马 up`，写法见 `docs/CONTRACT.md`。
+- 声音只用离线混音量过，没有人听过。
+
