@@ -54,9 +54,9 @@ class Many { // 成批的小件：排成 [影子要的 | 只有主画面要的]�
   }
 }
 class Tiny { // 单独的小东西：远得只剩几个像素就不为它多画一次
-  constructor(m) { this.m = m; if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere(); this.s = m.geometry.boundingSphere; m.boundingSphere = this.s.clone(); m._slim = this; }
+  constructor(m) { this.m = m; this.cast = m.castShadow; if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere(); this.s = m.geometry.boundingSphere; m.boundingSphere = this.s.clone(); m._slim = this; }
   static fits(m) { const g = m.geometry; if (m.isInstancedMesh || !m.frustumCulled || !g?.attributes?.position || g.isInstancedBufferGeometry || g.userData.srgb) return false; if (!g.boundingSphere) g.computeBoundingSphere(); return _s.copy(g.boundingSphere).applyMatrix4(m.matrixWorld).radius < 1.6; }
-  pick(cam) { const s = _s.copy(this.s).applyMatrix4(this.m.matrixWorld), d = _l.setFromMatrixPosition(cam.matrixWorld).distanceTo(s.center), b = this.m.boundingSphere; if (s.radius * 2 < d * MAIN * 2.2 * K) b.set(_v.set(0, 0, 0), -INF); else b.copy(this.s); }
+  pick(cam) { const s = _s.copy(this.s).applyMatrix4(this.m.matrixWorld), d = _l.setFromMatrixPosition(cam.matrixWorld).distanceTo(s.center), b = this.m.boundingSphere; if (this.cast) this.m.castShadow = s.radius > d * .045 * K; /* 小件的影子：半米大的到十一米外就不画，近处照旧 */ if (s.radius * 2 < d * MAIN * 2.6 * K) b.set(_v.set(0, 0, 0), -INF); else b.copy(this.s); }
 }
 const _bb = new THREE.Box3(), LOD = new WeakMap();
 /** 人物：整份索引后头接两档粗的。[全, 中, 粗] 的起止记在表里，画之前现挑 */
