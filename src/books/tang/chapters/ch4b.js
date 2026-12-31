@@ -50,7 +50,7 @@ export default {
   ],
   sides: [],
   props: [{ id: 'suoyi', at: 'boqin/B', if: 'flag.m_moon && !flag.leave_peach', model: 'suoyi' }],
-  needs: { points: ['start', 'lake_w', 'lake_edge', 'shoes_l', 'stair_me', 'stair_up', 'bed', 'bed_up', 'bed_cat', 'bed_arm', 'kid_a', 'kid_b', 'lake', 'lake_me', 'jar', 'jar_top', 'jar_by', 'jar_me', 'he_li', 'he_me', 'pile_me', 'stove_me', 'peach_l', 'peach_b', 'peach_p', 'peach_me', 'sap', 'sap_b', 'qin_p', 'gate_go', 'gate_me', 'gate_far', 'stair', 'ladder', 'wood', 'pile', 'stove', 'gate', 'ygate', 'peach', 'morning_me', 'sea', 'sea_me', 'sea_li', 'xian', 'xian_he', 'xian_me'], panels: ['lake', 'stair', 'wood', 'gate'], cg: [], items: ['letter', 'bowl', 'lantern', 'sock', 'bolt', 'sheet', 'suoyi'] },
+  needs: { points: ['start', 'lake_w', 'lake_edge', 'shoes_l', 'stair_me', 'stair_up', 'bed', 'bed_up', 'bed_cat', 'bed_arm', 'kid_a', 'kid_b', 'lake', 'lake_me', 'jar', 'jar_top', 'jar_by', 'jar_me', 'he_li', 'he_me', 'pile_me', 'stove_me', 'peach_l', 'peach_b', 'peach_p', 'peach_me', 'sap', 'sap_b', 'qin_p', 'gate_go', 'gate_me', 'gate_far', 'stair', 'ladder', 'wood', 'pile', 'stove', 'gate', 'ygate', 'peach', 'morning_me', 'sea', 'sea_me', 'sea_li', 'xian', 'xian_he', 'xian_me', 'xian_hu'], panels: ['lake', 'stair', 'wood', 'gate'], cg: [], items: ['letter', 'bowl', 'lantern', 'sock', 'bolt', 'sheet', 'suoyi'] },
   add: {
     props: {
       sock: (T, N) => N.mesh([N.tube([[0, .09, 0], [0, .02, 0], [0, -.02, .02], [0, -.03, .08]], [.028, .027, .03, .02], { color: '#e6dcc4' }, 8), N.box(.03, .022, .004, { color: '#b9583f', pos: [.012, .03, .028] })], N.sharedMat()),
