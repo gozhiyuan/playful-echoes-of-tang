@@ -247,6 +247,8 @@
 @hand me me+0,1.2,.36 LR 1700 &
 @wait 400
 我: “昔人已乘”，底下那两个。
+@goto cat li+-1.1,0,1.75 now face=li_up
+@rest cat
 @cam up low
 @goto libai li_up speed=2.6
 @wait 300
