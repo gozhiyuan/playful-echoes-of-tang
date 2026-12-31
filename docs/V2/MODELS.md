@@ -10,6 +10,8 @@
 | 4 | `mimic.py`（forge 里调） | 六个表情：Blink Smile Concern Speak Anger Wide，按五官位置现算；眼皮和口腔是另加的小片 |
 | 5 | `install.py [名字…]` | 上面三步 + `reseat.mjs`（烘坐跪衣摆）+ `tidy.py`（坐标取整，压缩后小两成）+ 登记 `manifest.json` |
 
+外面（Astra）做好的人直接收：先 `check_face.py`，再 `silk/adopt.py <目录> <名字…>`，它核对骨架、装好、出手机版、登记身高。3.5.1 的 15 个人就是这样进来的，见 `review/tang351/REVIEW.md`；这 15 个别再用 `install.py` 重出，会盖掉。
+
 环境变量 `SILK_KIT` 指向解开的包（里面要有 `stage/Silk32/models/` 和 `face/raw/front_<人>.png`）。装好新名字的模型后要重开开发服务器，它启动时才读模型清单。
 
 看图：`node tools/models3d/look/look.cjs 出.jpg '{"ids":["dufu"],"shots":["front","bust","walk","sit"],"use":[""]}'`。每个人至少看：正面、侧面、全身、背面、走、坐。
