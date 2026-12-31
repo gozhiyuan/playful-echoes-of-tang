@@ -445,7 +445,7 @@
     王维: 你最后那句，字太满了。去掉一个，就是你赢。
   @end
   @cam free
-? “李白离京了，你知道吧。” {if !flag.c3_ask_libai}
+? “李白离京了，你知道吧。” {if !flag.c3_ask_libai && flag.c3_pine!='asked'}
   @set c3_ask_libai
   -> ch3_ask_libai
 ? “坡下那棵松，为什么花钱不让砍？” {if flag.c3_pine=='asked'}
