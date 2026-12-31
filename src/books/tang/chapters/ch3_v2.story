@@ -759,11 +759,9 @@
 @hand cui zy1 R 900
 @prop zy1 off
 @prop zy at cui/R model=zhuyu
+@cam cui~me near
 @wait 700
-@act cui give 1.6 at=me &
-@act me take 1.6 at=cui &
-@wait 600
-@prop zy to me/R 260
+@pass zy cui me
 : 她弯下腰，把搁在一边的那枝拿起来，没有并过去，放进了我手里。
 老夫人: 你从外头来的。过节，也没有人数你吧。
 @act cui pickup 1.4 at=pine_m

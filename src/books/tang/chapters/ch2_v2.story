@@ -637,6 +637,7 @@
 
 ## ch2_he_sit
 @hour
+@goto hezhizhang hz+0,0,.24 now face=seat
 @goto me seat face=hezhizhang
 @pose player sit
 @goto huji hz+-1.3,0,1.3 face=hezhizhang &
@@ -654,17 +655,18 @@
 @prop gui at hezhizhang/R model=turtle
 @act hezhizhang give_sit 1.2 at=seat &
 @wait 450
-@prop gui to hz+-.15,.42,.85 220 arc=.08
+@prop gui to hz+-.3,.42,.8 260 arc=.08
 @sfx tap
 : 他低头跟腰带较了会儿劲，解下一只小[[金龟|a_jingui]]，拍在桌上。
 @cam gui near
 @plate c2_turtle
 贺知章: 押这个！
-@cam huji near
-@act huji take 1.2 at=hezhizhang &
-@wait 500
-@prop gui to huji/R 260
+@goto huji hz+-.78,0,.86 face=gui &
+@cam hezhizhang~huji mid
 @wait 700
+@prop gui to huji/R 260
+@wait 300
+@cam huji near
 @hand huji huji/H 2200 &
 @wait 500
 : 胡姬拿起来，先咬了一口。

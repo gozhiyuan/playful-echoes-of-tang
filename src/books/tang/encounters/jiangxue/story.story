@@ -110,7 +110,7 @@
 @emote me 汗
 柳宗元: 上来吧。踩中间。踩边上，我们就都是老丈了。
 @sfx splash
-@goto me x_jx_boat_me now
+@goto me x_jx_boat_me+-.77,0,.64,y now face=liu
 @fx splash x_jx_boat_me+0,-.2,1.2 1.4
 @api jxRock
 @cam x_jx_boat wide
