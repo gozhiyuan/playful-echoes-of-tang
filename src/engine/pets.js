@@ -15,9 +15,9 @@ export const petFlag = (kind) => 't_pet_' + kind;
 /** 从 from 到 to 的一条线，投到皮上：每个点记住长在哪根骨头上，动起来跟着走。side ±1 左右侧，0 背上 */
 export function track(root, from, to, side, n = 7) {
   let best = null; root.traverse((o) => { if (o.isSkinnedMesh && (!best || o.geometry.attributes.position.count > best.geometry.attributes.position.count)) best = o; }); if (!best) return null;
-  const K = '_trk' + from + side, G = best.geometry; if (G.userData[K]) return bindTo(best, G.userData[K]);
+  const K = '_trk' + from + (side?.isVector3 ? side.toArray() : side), G = best.geometry; if (G.userData[K]) return bindTo(best, G.userData[K]);
   const pos = G.attributes.position, si = G.attributes.skinIndex, sw = G.attributes.skinWeight, S = best.skeleton, at = (name) => { const i = S.bones.findIndex((b) => b.name === name); return i < 0 ? null : V().setFromMatrixPosition(S.boneInverses[i].clone().invert()); }, a = at(from), b = at(to); if (!a || !b) return null;
-  const d = b.clone().sub(a), L = d.length(); d.normalize(); const P = [], p = V(), q = V(), R = Array.from({ length: n }, () => ({ s: -1e9, i: -1 })), N = side ? V(side, 0, 0) : V(0, 1, 0);
+  const d = b.clone().sub(a), L = d.length(); d.normalize(); const P = [], p = V(), q = V(), R = Array.from({ length: n }, () => ({ s: -1e9, i: -1 })), N = side?.isVector3 ? side.clone() : side ? V(side, 0, 0) : V(0, 1, 0);
   for (let i = 0; i < pos.count; i++) { p.fromBufferAttribute(pos, i).applyMatrix4(best.bindMatrix); q.subVectors(p, a); const t = q.dot(d) / L; if (t < -.2 || t > 1.2) continue; q.addScaledVector(d, -t * L); const h = q.dot(N), off = Math.sqrt(Math.max(0, q.lengthSq() - h * h)); if (h <= 0) continue; for (let k = 0; k < n; k++) { const dt = Math.abs(t - k / (n - 1)) * L, s = h - off * 1.5 - dt * 2.2; if (s > R[k].s) { R[k].s = s; R[k].i = i; } } }
   for (const r of R) { if (r.i < 0) continue; let j = 0; for (let c = 1; c < 4; c++) if (sw.getComponent(r.i, c) > sw.getComponent(r.i, j)) j = c; const bi = si.getComponent(r.i, j), M = S.boneInverses[bi]; p.fromBufferAttribute(pos, r.i).applyMatrix4(best.bindMatrix); P.push({ bi, p: p.clone().applyMatrix4(M), n: N.clone().transformDirection(M) }); }
   if (P.length < 3) return null; G.userData[K] = P; return bindTo(best, P);

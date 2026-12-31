@@ -7,7 +7,7 @@ import * as N from './nature.js';
 import { rawMat } from './paint.js';
 import { prop as paintProp } from './scroll/play.js';
 import { paper } from './card.js';
-import { handover, setdown, fetch, clasp } from './hands.js';
+import { handover, setdown, fetch, clasp, pat } from './hands.js';
 import { gripped, guess, place } from './holds.js';
 const C = (h) => new THREE.Color(h), V = (x, y, z) => new THREE.Vector3(x, y, z), wait = (ms) => new Promise((r) => setTimeout(r, ms)), ease = (t) => t * t * (3 - 2 * t);
 const FX = { // n 个数 / 颜色 / 初速 / 重力 / 尺寸 / 秒
@@ -70,6 +70,8 @@ export class Stage {
   }
   /** @clasp 甲 乙 [match] [by=火的点位] [毫秒]：甲拉过乙的手、翻过来看；match：手掌贴手掌比一比，再拿开。@clasp 甲 乙 none 放手 */
   async clasp(a, amp) { const g = this.g, A = g.actor(a[0]), B = g.actor(a[1]); if (a.includes('none')) { B?._clasp?.release?.(); return; } if (!A?.root || !B?.root || g.fast || this.w.scroll) return; if (!amp) this.quiet(); A.scripted = B.scripted = true; const by = a.find((x) => x.startsWith('by='))?.slice(3), q = by && this.at(by); await clasp(this, A, B, { match: a.includes('match'), by: q && new THREE.Vector3(q.x, q.y + .3, q.z), ms: +(a.find((x, i) => i > 1 && /^\d+$/.test(x)) || 0) }); }
+  /** @pat 甲 乙 [几下=2]：在乙背上拍，手一下一下离开再落下，后一下轻 */
+  async pat(a, amp) { const g = this.g, A = g.actor(a[0]), B = g.actor(a[1]); if (!A?.root || !B?.root || g.fast || this.w.scroll) return; if (!amp) this.quiet(); A.scripted = B.scripted = true; await pat(this, A, B, +(a[2] || 2)); }
   // @hand 人 位置|none [L|LR] [h=离地米] [r=东西的半径] [near=站多远] [stay] [毫秒] [&]
   //   手真的放到那样东西上：太远先走过去，东西低就蹲下，够不着探身。位置同 @prop，也可以是人身上：人/R 人/L 手，人/B 肩背（自己的是怀里），人/H 脸，人/F 脚。
   //   一直搁着，到 @hand 人 none、人走开或这一段演完；写了毫秒就到时收回。stay = 不许挪步（坐着的人本来就不挪）

@@ -1534,14 +1534,14 @@
   @goto me bedside+1,0,-.3 face=bed
   @goto boqin_b bedside+0,0,.35
   @goto boqin_b bed+-.72,0,.2,y now
-  @face boqin_b bed+-.72,0,2 now
+  @face boqin_b bed+-2,0,1 now
   @pose boqin_b sit
   @cam libai~boqin_b near
   : 他坐下来，坐得很直，像坐在什么盖子上头。
-  @hand libai boqin_b/B stay
+  @cam libai~boqin_b hands
+  @pat libai boqin_b
   : 李白伸出手，在他背上拍了两下。
   李白: 有雪。
-  @hand libai none
   : 雪早就化了。
   @pose boqin_b idle
   @goto boqin_b bedside+0,0,.2 now
@@ -1574,8 +1574,9 @@
 @cam libai near
 李白: 贾兄，我躺着没事，替你算了一笔账。
 李白: 你在我这儿存了些什么，我都记着呢。
+@hand libai libai+0,.42,.34 LR rub=.03 stay &
+@wait 350
 @cam libai hands
-@hand libai libai/L R rub=.03 stay &
 @wait 600
 : 他从被子里伸出手，掰手指头。
 @if flag.told_yong=='yes'
@@ -1648,8 +1649,9 @@
 @end
 
 ## ch7_zhang_shimen
+@hand libai libai+0,.42,.34 LR rub=.03 2200 &
+@wait 350
 @cam libai hands
-@hand libai libai/L R rub=.03 2200 &
 @wait 500
 @if flag.c4_told_du
   李白|serious: 第二笔，石门。你把那句话告诉子美了，没告诉我。
@@ -1683,8 +1685,9 @@
 -> ch7_zhang_end
 
 ## ch7_zhang_baidi
+@hand libai libai+0,.42,.34 LR rub=.03 2200 &
+@wait 350
 @cam libai hands
-@hand libai libai/L R rub=.03 2200 &
 @wait 500
 @if flag.leave_tree=='tree'
   李白: 第二笔，白帝城。那棵春天落叶的树，我在底下歇过脚。你种的。

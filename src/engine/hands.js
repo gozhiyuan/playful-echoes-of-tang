@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { gripped, guess, gripOf, facing } from './holds.js';
 import { HAND_POSE } from './fingers.js';
+import { track } from './pets.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), Q = () => new THREE.Quaternion(), clamp = (a, b, x) => Math.max(a, Math.min(b, x)), smooth = (t) => t * t * (3 - 2 * t), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const A = V(), K = V(), F = V(), T = V(), C = V(), D = V(), E = V(), P = V(), N = V(), W = V(), qa = Q(), qb = Q(), qc = Q(), q1 = Q(), q2 = Q();
 export const PALM = .1; // 腕到手心
@@ -138,4 +139,17 @@ export async function clasp(st, a, b, o = {}) {
   }
   function release() { dark(); for (const [m, s, h] of [[a, sa, ha], [b, sb, hb]]) { letGo(m, s, .6); if (!h.obj) h.want = null; } if (b._clasp === key) b._clasp = null; }
   key.release = release; key.live = on; return true;
+}
+/** 拍背（@pat 甲 乙 [几下]）：手掌真的离开背、再落下，后一下比前一下轻；挨着的人跟着晃一晃 */
+export async function pat(st, a, b, n = 2) {
+  const w = st.w, g = st.g, tr = track(b.root, 'spine', 'neck', V(0, 0, -1)); if (!tr) return false; const X = V(), Y = V(), D1 = V(), f = V(), t = V(), u = .66; b.g.updateMatrixWorld(true); a.g.updateMatrixWorld(true); tr.at(u, X, Y);
+  const s = ['R', 'L'].filter((k) => armOf(a, k) && a.hands?.[k] && !a.hands[k].obj).sort((p, q) => armOf(a, p).up.getWorldPosition(D1).distanceTo(X) - armOf(a, q).up.getWorldPosition(D1).distanceTo(X))[0]; if (!s) return false; const r = armOf(a, s), h = a.hands[s], off = h.F.clone().multiplyScalar(.075 * h.k).addScaledVector(h.N, .014 * h.k); if (a._arm) a._arm.on = false;
+  const live = () => st.w === w && g.runner.busy !== false && a.g.parent && b.g.parent, go = (gap, up, sec = .5) => { tr.at(u, X, Y); Y.setY(Y.y * .3).normalize(); r.up.getWorldPosition(D1); f.subVectors(X, D1); f.addScaledVector(Y, -f.dot(Y)).normalize(); f.y += .45; f.addScaledVector(Y, -f.dot(Y)).normalize(); D1.copy(Y).negate(); s === 'R' ? t.crossVectors(f, D1) : t.crossVectors(D1, f); hold(a, s, null, { p: (a.grip?.[s]?.p || V()).copy(X).addScaledVector(Y, gap).setY(X.y + up), off, q: facing(h, f.toArray(), t.toArray()), to: 1, sp: 1 / sec, lean0: .03, most: .3, live }); };
+  h.want = HAND_POSE.give; try {
+    await st.tween(560, () => live() && go(.19, .06));
+    for (let i = 0; i < n; i++) { const soft = i / Math.max(1, n - 1), lift = .19 - .04 * soft, last = i === n - 1; if (!live()) return true;
+      await st.tween(150 + 130 * soft, (k) => live() && go(lift * (1 - k * k), .06 * (1 - k))); h.want = HAND_POSE.cover; b.lp = (b.lp || 0) + .075 - .045 * soft; await st.tween(last ? 620 : 130, () => live() && go(0, 0)); // 落实
+      if (!last) { h.want = HAND_POSE.give; await st.tween(300, (k) => live() && go((lift - .04) * smooth(k), .06 * smooth(k))); await st.tween(110, () => live() && go(lift - .04, .06)); } }
+  } finally { letGo(a, s, .55); if (!h.obj) h.want = null; }
+  return true;
 }
