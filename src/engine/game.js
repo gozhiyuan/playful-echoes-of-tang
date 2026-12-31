@@ -3,7 +3,7 @@ import { petting, pet } from './pets.js';
 import { score } from './near.js'; import { overhear } from './calls.js'; import { slim } from './slim.js';
 import * as THREE from 'three';
 import { World } from './world.js';
-import { Post, G, TIMES } from './paint.js';
+import { Post, G, TIMES, lite } from './paint.js';
 import * as N from './nature.js';
 import * as Arch from './arch.js';
 import { parse, expr, Runner } from './story.js';
@@ -12,6 +12,7 @@ import { playCine } from './cinema.js';
 import { coreFonts, fontSlices, chapterFonts, loadFonts } from './fonts.js';
 import { preload, evict, modelPath, modelTier, setCast } from './actors.js';
 import { store, getJSON, saveFile, unpackAll, achievements, host, TIERS, tierOf } from '../platform/index.js';
+import { Pace } from '../platform/pace.js';
 import { under, prefetch, clearPrefetch, prefetchGate, netTier } from './asset.js';
 import { Stage, hurry } from './stage.js';
 import * as SC from './scroll/play.js';
@@ -25,7 +26,7 @@ import { UI } from '../ui/index.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const LS = store; // 存档走平台层
 const SFX = { water: 'splash', cat: 'cat_meow', pour: 'drink', drum: 'drum_curfew', bells: 'bell', phone: 'phone_low', qin: 'card_chain' }, SFXAMB = ['crowd', 'river', 'wind', 'fire', 'market', 'stream', 'birds'];
-export const DEFAULTS = { music: .7, sfx: .8, voice: 1, textSpeed: 1, quality: 'auto', camera: 1, invertY: false, camAuto: true, motion: 'auto', shake: true, hud: 'full', duel: 'normal', way: 'poet' };
+export const DEFAULTS = { music: .7, sfx: .8, voice: 1, textSpeed: 1, quality: 'auto', camera: 1, invertY: false, camAuto: true, motion: 'auto', shake: true, hud: 'full', fps: false, duel: 'normal', way: 'poet' };
 /** 第几章（ch4b 算 4）：字体按这个分片 */
 const chN = (c) => +(/\d/.exec(c.id) || [0])[0];
 export const newState = () => ({ v: 1, player: { name: '', body: 'm' }, heart: { hao: 1, qing: 1, jing: 1, qi: 1 }, bond: { libai: 0, dufu: 0, wangwei: 0, xiaoman: 0 }, flags: { x_ink: 1 }, images: [], poems: [], codex: [], items: {}, cines: [], endings: [], myPoems: [], log: [], chapter: null, scene: null, at: null, playtime: 0, met: [], cats: 0, combos: [], env: { time: 'day', weather: 'none', music: 'none', paint: 1, fills: {}, persist: null } });
@@ -44,9 +45,13 @@ export class Game {
   }
   get game() { return this; }
   // ---------- 画质 ----------
-  setQuality() { this.tier = tierOf(this.settings.quality, { mobile: this.mobile, host: host.tier }); this.q = { ...TIERS[this.tier] }; if (this.mobile) this.q.samples = Math.min(2, this.q.samples); modelTier(this.q.models); if (this.post) this.post.shEvery = this.q.sh; }
+  setQuality() { this.tier = tierOf(this.settings.quality, { mobile: this.mobile, host: host.tier }); this.q = { ...TIERS[this.tier] }; if (this.mobile) this.q.samples = Math.min(2, this.q.samples); modelTier(this.q.models); lite(this.q.slim); if (this.post) this.post.shEvery = this.q.sh; }
   resize() { const w = this.root.clientWidth || innerWidth, h = this.root.clientHeight || innerHeight; const dpr = Math.min(devicePixelRatio || 1, this.q.max) * this.scale; this.w = Math.max(320, Math.round(w * dpr)); this.h = Math.max(200, Math.round(h * dpr)); if (this.recording) return; this.renderer.setSize(this.w, this.h, false); this.post.resize(this.w, this.h, this.q.samples); this.post.u.uBloom.value = this.q.bloom; if (this.world) { this.world.camera.aspect = w / h; this.world.camera.updateProjectionMatrix(); } }
-  perf(ms) { if (this.settings.quality !== 'auto' || document.hidden || this.override || !this.playing || ms > 400) return; this._ms = (this._ms ?? 20) * .96 + ms * .04; this._pt = (this._pt || 0) + 1; if (this._pt < 90) return; if (this._ms > 30 && this.scale > .5) { this.scale = Math.max(.5, this.scale - .12); this._pt = 0; this.resize(); if (this.scale <= .55 && this.q.samples) { this.q.samples = 0; this.q.bloom = 0; this.resize(); } } else if (this._ms < 17.5 && this.scale < 1 && !this.mobile) { this.scale = Math.min(1, this.scale + .08); this._pt = -400; this.resize(); } }
+  /** 手机自己让的那一级（platform/pace.js）落到画面上 */
+  ease(e) { this.scale = e.scale; const Q = TIERS[this.tier]; this.q.samples = e.plain ? 0 : Math.min(2, Q.samples); this.q.bloom = e.plain ? 0 : Q.bloom; this.post.shEvery = this.q.sh = e.sh || Q.sh; this.triCap = e.cap || 0; if (this.world?._slim) this.world._slim.cap = e.cap || 428e3; this.resize(); }
+  /** 设置里的“帧率”：左上角一行小字，截个图就知道卡在哪 */
+  meter(ms) { let e = this._mt; if (!this.settings.fps) { if (e) { e.remove(); this._mt = null; } return; } if (!e) { e = this._mt = document.createElement('div'); e.style.cssText = 'position:absolute;left:max(8px,env(safe-area-inset-left));bottom:4px;z-index:60;font:11px/1.4 monospace;color:#fff;background:#0009;padding:1px 6px;border-radius:3px;pointer-events:none'; this.root.append(e); const gl = this.renderer.getContext(), x = gl.getExtension('WEBGL_debug_renderer_info'); e.g = String(x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : '').slice(0, 40); e.a = []; } e.a.push(ms); if (e.a.length < 40) return; const a = e.a, m = a.reduce((x, y) => x + y, 0) / a.length; e.textContent = `${Math.round(1000 / m)} fps  ${m.toFixed(1)}/${Math.max(...a).toFixed(0)} ms  ${this.w}x${this.h}  L${this.pace?.at || 0}${this.renderer.getContext()._md ? '+' : '-'}  ${e.g}`; e.a = []; }
+  perf(ms) { this.meter(ms); if (this.settings.quality !== 'auto' || document.hidden || this.override || !this.playing || ms > 400) return; if (this.mobile) { const e = (this.pace ||= new Pace()).tick(ms); if (e) this.ease(e); return; } this._ms = (this._ms ?? 20) * .96 + ms * .04; this._pt = (this._pt || 0) + 1; if (this._pt < 90) return; if (this._ms > 30 && this.scale > .5) { this.scale = Math.max(.5, this.scale - .12); this._pt = 0; this.resize(); if (this.scale <= .55 && this.q.samples) { this.q.samples = 0; this.q.bloom = 0; this.resize(); } } else if (this._ms < 17.5 && this.scale < 1) { this.scale = Math.min(1, this.scale + .08); this._pt = -400; this.resize(); } }
   // ---------- 主循环 ----------
   /** 三维场景 + 年代撕口 + 盖在上面的插画特写 */
   render3(w, dt) { this.audio.v2?.update(dt); this.cg?.update(Math.min(.05, dt)); if (!(this.cg?.to && this.cg.u.uK.value >= .999)) w.render3(this.post, this.tear ||= new TearView(this.renderer)); if (this.cg?.on) this.cg.draw(this.renderer, this.w / this.h); }
@@ -88,9 +93,9 @@ export class Game {
   catSpot() { const c = this.cat, p = this.pl, w = this.world; let b = null, bd = 1e9; for (const r of [1.2, 1.6, 2.1]) for (let i = 0; i < 12; i++) { const x = p.pos.x + Math.sin(i * .5236) * r, z = p.pos.z + Math.cos(i * .5236) * r, d = Math.hypot(x - c.pos.x, z - c.pos.z); if (d < bd && this.catRoom(x, z, p.pos.y)) { b = [x, z]; bd = d; } } return b; }
   updateCat(dt) {
     const c = this.cat, p = this.pl; if (!c || !p || c.scripted || !c.g.visible) return; if (c.pet > 0) { c.pet -= dt; return; } this._ct = (this._ct || 0) - dt; const d = Math.hypot(c.pos.x - p.pos.x, c.pos.z - p.pos.z); if (d > 26) { this.catNear(); return; } c.speed = d > 7 ? 3.4 : p.running ? 2.9 : 2.1; if (this._ct > 0) return; this._ct = .5; const w = this.world; let t; const g = this.goalP;
-    if (!c.path && !this.catRoom(c.pos.x, c.pos.z, c.pos.y)) { const q = this.catSpot(); /* 有人坐到它这儿来了，它让 */ if (q) { c._once?.(); c.basePose = 'sit'; c.walk(w.route(c.pos.x, c.pos.z, q[0], q[1], 8) || [q]); return; } }
+    if (!c.path && !this.catRoom(c.pos.x, c.pos.z, c.pos.y)) { const q = this.catSpot(); /* 有人坐到它这儿来了，它让 */ if (q) { c._once?.(); c.basePose = 'sit'; c.walk(w.near(c.pos.x, c.pos.z, q[0], q[1], 8) || [q]); return; } }
     if (g) { const r = w.route(p.pos.x, p.pos.z, g.x, g.z, 80); if (r) t = r[Math.min(r.length - 1, 5)]; if (t && Math.hypot(t[0] - g.x, t[1] - g.z) < 1.4) t = r[Math.max(0, Math.min(r.length - 1, 5) - 2)]; } if (!t) { if (d < 3.5) { if (!c.path && !c._once) c.setPose('sit'); return; } t = this.catSpot() || [p.pos.x + 1.2, p.pos.z + 1]; }
-    const dd = Math.hypot(t[0] - c.pos.x, t[1] - c.pos.z); if (dd > 1.3) { const r = w.route(c.pos.x, c.pos.z, t[0], t[1], 20) || [t]; c.basePose = 'sit'; c.walk(r, d > 6 || p.running); } else if (!c.path && !c._once) { if (d < 1.15 && c.pose !== 'sit' && (c.rubT || 0) < w.time) { c.rubT = w.time + 40; c.targetYaw = Math.atan2(p.pos.x - c.pos.x, p.pos.z - c.pos.z) + 1.2; c.basePose = 'sit'; c.once('rub'); return; } c.setPose('sit'); c.faceTo(p.pos.x, p.pos.z); }
+    const dd = Math.hypot(t[0] - c.pos.x, t[1] - c.pos.z); if (dd > 1.3) { const r = w.near(c.pos.x, c.pos.z, t[0], t[1], 20) || [t]; c.basePose = 'sit'; c.walk(r, d > 6 || p.running); } else if (!c.path && !c._once) { if (d < 1.15 && c.pose !== 'sit' && (c.rubT || 0) < w.time) { c.rubT = w.time + 40; c.targetYaw = Math.atan2(p.pos.x - c.pos.x, p.pos.z - c.pos.z) + 1.2; c.basePose = 'sit'; c.once('rub'); return; } c.setPose('sit'); c.faceTo(p.pos.x, p.pos.z); }
   }
   catNear() { const c = this.cat, p = this.pl, w = this.world; if (!c) return; for (let i = 0; i < 16; i++) { const a = p.yaw + (i % 2 ? 1 : -1) * i * .4, x = p.pos.x + Math.sin(a) * 2.6, z = p.pos.z + Math.cos(a) * 2.6; if (this.catRoom(x, z, p.pos.y)) { c.pos.set(x, w.heightAt(x, z), z); c.path = null; c.setPose('sit'); return; } } }
   // ---------- 入神 ----------
@@ -269,7 +274,7 @@ export class Game {
   /** 存档停在这一版没有的章（插章还没开放、章节改过名）：从它后面最近的一章开头接，别的都留着 */
   knownChapter(s) { const L = this.book.chapters; if (L.some((c) => c.id === s.chapter)) return s; const n = +(/^ch(\d+)/.exec(s.chapter) || [])[1], c = L.find((c) => chN(c) > n) || (n >= 0 && L.at(-1)); if (!c) return null; s.chapter = c.id; s.at = null; s.moved = 1; delete s.hour; delete s.eng; s.env = { ...newState().env, time: c.time || 'day', weather: c.weather || 'none', music: c.music || 'none' }; return s; }
   importSave(t) { let s = null; try { s = JSON.parse(t); } catch { } if (unpackAll(s)) { location.reload(); return; } if (s?.v !== 1 || !s.chapter) throw new Error('这不是《梦回大唐》的存档'); const k = this.knownChapter({ ...newState(), ...s, env: { ...newState().env, ...s.env } }); if (!k) throw new Error('这份存档停在这一版没有的章'); LS.set('eot_save', JSON.stringify(k)); this.state = k; this.paused = false; this.runner.halt(); this.enter(true); }
-  setSetting(k, v) { this.settings[k] = v; LS.set('eot_settings', JSON.stringify(this.settings)); this.audio.volumes(); if (k === 'quality') { this.setQuality(); this.scale = this.mobile ? .8 : 1; this.resize(); if (this.world) { this.world._slim?.full(!this.q.slim); const sh = this.world.sun.shadow; sh.mapSize.set(this.q.shadow, this.q.shadow); sh.map?.dispose(); sh.map = null; } } }
+  setSetting(k, v) { this.settings[k] = v; LS.set('eot_settings', JSON.stringify(this.settings)); this.audio.volumes(); if (k === 'quality') { this.setQuality(); this.scale = this.mobile ? .8 : 1; this.pace = null; this.triCap = 0; this.resize(); if (this.world) { this.world._slim?.full(!this.q.slim); const sh = this.world.sun.shadow; sh.mapSize.set(this.q.shadow, this.q.shadow); sh.map?.dispose(); sh.map = null; } } }
   saveFile(name, blob) { return saveFile(name, blob, (t) => this.ui.toast(t)); }
   async exportNovel(k) { const n = await import('../novel/index.js'), nm = `梦回大唐-${this.state.player.name || '无名'}`; if (k === 'pdf') { const b = await n.exportPDF(this.state, this.book, { onProgress: (p) => this.ui.toast(`装订中… ${Math.round(p * 100)}%`) }); return this.saveFile(nm + '.pdf', b); } const t = k === 'outline' ? n.exportOutline(this.state, this.book) : n.exportMarkdown(this.state, this.book); return this.saveFile(nm + (k === 'outline' ? '-续写概要' : '') + '.md', new Blob([t], { type: 'text/markdown' })); }
   // ---------- 标题 ----------

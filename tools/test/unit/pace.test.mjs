@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { Pace, STEPS } from '../../../src/platform/pace.js';
+const run = (p, f, n = 3000) => { for (let i = 0; i < n; i++) p.tick(f(p, i)); return p; };
+test('够快就不动', () => assert.equal(run(new Pace(), () => 17).at, 0));
+test('让了就快的手机：让到够快为止，不多让', () => { const p = run(new Pace(), (p) => 40 * STEPS[p.at].scale ** 2 / .64); assert.ok(p.at > 0 && p.at < 4, 'at ' + p.at); });
+test('封在三十帧的手机：试过三级没用，退回原样', () => assert.equal(run(new Pace(), () => 33.3).at, 0));
+test('实在慢的手机：一直让到底', () => assert.equal(run(new Pace(), (p) => 90 - p.at * 8).at, STEPS.length - 1));
+test('退回以后忽然更慢了：再试', () => { const p = run(new Pace(), () => 33.3); let up = 0; run(p, (p) => { up = Math.max(up, p.at); return 60 - p.at * 6; }); assert.ok(up > 2); });
+test('切出去再回来的长停顿不算数', () => assert.equal(run(new Pace(), (p, i) => i % 50 ? 16 : 900).at, 0));

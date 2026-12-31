@@ -14,7 +14,7 @@ import { tip, seenTip, readLine, isRead, flushRead } from './tips.js';
 import { setPic } from '../engine/asset.js'; import { register } from '../engine/fonts.js'; import { waitInk } from './loading.js';
 import { titleScreen, nameEntry, chapterCard, endingPage } from './screens.js';
 
-export const DEFAULT_SETTINGS = { music: .7, sfx: .8, voice: 1, textSpeed: 1, quality: 'auto', camera: 1, shake: true, talkSize: 1, auto: false };
+export const DEFAULT_SETTINGS = { music: .7, sfx: .8, voice: 1, textSpeed: 1, quality: 'auto', camera: 1, shake: true, talkSize: 1, auto: false, fps: false };
 export { seal, cardURL };
 const CPS = [22, 38, 70, 1e9];
 const STAMP = { 史: { c: '#a8321f', t: '史有其事' }, 演: { c: '#2f5f80', t: '本作演绎' }, 疑: { c: '#a06a12', t: '史有争议' } };

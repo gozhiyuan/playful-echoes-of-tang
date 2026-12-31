@@ -41,23 +41,30 @@ void cutaway(vec3 p){
 if(uCut.w<=0.)return;vec3 a=uCut.xyz-cameraPosition;float L=length(a);a/=L;float t=dot(p-cameraPosition,a);float k=(1.-smoothstep(.45,.95,length(p-cameraPosition)))*uCut.w;/* 贴在镜头上的（路人的后脑勺、逼到墙角时的自己）也化开 */if(t>0.&&t<L-.75){float d=length(p-cameraPosition-a*t);k=max(k,(1.-smoothstep(.72,.98,d))*smoothstep(.75,1.1,L-t)*uCut.w);}if(k<=.02)return;k=smoothstep(.12,.82,k);if(fract(52.9829*fract(dot(floor(gl_FragCoord.xy),vec2(.06711,.00584))))<k*1.02)discard;}
 /* 挡在中间的树干整根化开：只算水平距离，不留半截悬在空中、半截戳在地上 */
 void cutTrunk(vec3 p){if(uCut.w<=0.)return;vec2 a=uCut.xz-cameraPosition.xz;float L=length(a);a/=max(L,.01);vec2 q=p.xz-cameraPosition.xz;float t=dot(q,a);if(t<0.||t>L-.75)return;float k=(1.-smoothstep(.72,.98,length(q-a*t)))*smoothstep(.75,1.1,L-t)*uCut.w;k=smoothstep(.12,.82,k);if(fract(52.9829*fract(dot(floor(gl_FragCoord.xy),vec2(.06711,.00584))))<k*1.02)discard;}
-vec3 unpainted(vec3 c,vec3 p,float shade){cutaway(p);float pt=paintAt(p);float g=dot(c,vec3(.3,.55,.15));vec3 blank=uPaper*(.965+.035*shade)-vec3(.05)*smoothstep(.35,.0,g);float edge=smoothstep(.12,.5,pt)*(1.-smoothstep(.5,.95,pt));vec3 o=mix(blank,c,smoothstep(.3,.75,pt));o=mix(o,o*vec3(.62,.66,.70),edge*.55);return o;}
+vec3 unpainted(vec3 c,vec3 p,float shade){cutaway(p);if(uPaint>=1.)return c;/* 整张都上了色，不用再算哪儿留白 */float pt=paintAt(p);float g=dot(c,vec3(.3,.55,.15));vec3 blank=uPaper*(.965+.035*shade)-vec3(.05)*smoothstep(.35,.0,g);float edge=smoothstep(.12,.5,pt)*(1.-smoothstep(.5,.95,pt));vec3 o=mix(blank,c,smoothstep(.3,.75,pt));o=mix(o,o*vec3(.62,.66,.70),edge*.55);return o;}
 vec3 lamps(vec3 p,vec3 n){vec3 a=vec3(0.);for(int i=0;i<${NLAMP};i++){vec4 l=uLampP[i];if(uLampC[i].w>0.){vec3 d=l.xyz-p;float r=length(d);float k=max(0.,1.-r/l.w);a+=uLampC[i].rgb*uLampC[i].w*k*k*(.45+.55*max(0.,dot(n,d/max(r,.01))));}}return a;}
 `;
+/** 手机写法：影子从每个像素取 16 次改成 4 次（照样按远近搭着算，边是软的），地面三样画各取一次。贴图取得多是手机上最费的一项。只管开了以后新做的材质 */
+let LITE = 0; const SOFT = THREE.ShaderChunk.shadowmap_pars_fragment, FOUR = (() => { const a = SOFT.indexOf('shadow = (', SOFT.indexOf('SHADOWMAP_TYPE_PCF_SOFT )', SOFT.indexOf('float getShadow('))), b = SOFT.indexOf('#elif defined( SHADOWMAP_TYPE_VSM )', a); return a < 0 || b < 0 ? SOFT : SOFT.slice(0, a) + 'shadow=mix(mix(texture2DCompare(shadowMap,uv,shadowCoord.z),texture2DCompare(shadowMap,uv+vec2(dx,0.0),shadowCoord.z),f.x),mix(texture2DCompare(shadowMap,uv+vec2(0.0,dy),shadowCoord.z),texture2DCompare(shadowMap,uv+texelSize,shadowCoord.z),f.x),f.y);\n' + SOFT.slice(b); })();
+export const lite = (on) => { LITE = on && !globalThis.__nolite ? 1 : 0; on = LITE; THREE.ShaderChunk.shadowmap_pars_fragment = on ? FOUR : SOFT; for (const k in TX) TX[k].value.anisotropy = on ? 2 : 4; };
 const uni = () => { G.uNoise.value ||= noiseTex(); return G; };
 // ---------- 手绘质地 ----------
 // 可拼接的画（assets/art/tex/*.webp，均值已归到中灰，只管“笔触”，颜色仍由各处自己定）。没装好之前是一片中灰，等于没有。
 const TX = {}; let texOff = false;
 export const noPaintTex = () => { texOff = true; };
-export function ptex(id) { if (!TX[id]) { const g = new THREE.DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1); g.needsUpdate = true; const u = TX[id] = { value: g }; if (!texOff) pic(`art/tex/${id}.webp`).then((s) => s && new THREE.TextureLoader().load(s, (t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; t.colorSpace = THREE.NoColorSpace; u.value = t; }, undefined, () => 0)); } return TX[id]; }
+export function ptex(id) { if (!TX[id]) { const g = new THREE.DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1); g.needsUpdate = true; const u = TX[id] = { value: g }; if (!texOff) pic(`art/tex/${id}.webp`).then((s) => s && new THREE.TextureLoader().load(s, (t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = LITE ? 2 : 4; t.colorSpace = THREE.NoColorSpace; u.value = t; }, undefined, () => 0)); } return TX[id]; }
 /** 质地的搭配：[平处, 平处有草, 陡处, 一块几米, 几成] */
 const TEXSET = { cliff: ['earth', 'grass', 'cliff', 9, .85], ground: ['earth', 'grass', 'cliff', 3.4, .8], rock: ['rock', 'rock', 'rock', 2.4, .9], made: ['wood', 'rock', 'thatch', 1.7, .75, 1, 'brick'] };   // made：人做的东西，褐的当木、灰的当石、黄的当草，跟着物件自己的坐标走（船动画不动）
 const TEXFRAG = `
         #ifdef USE_PT
         {float ty=smoothstep(.5,.78,an.y+(nA.g-.5)*.3),gr=smoothstep(.0,.07,pBase.g-pBase.r+.02+(nB.r-.5)*.05);vec2 r2=mat2(.8,.6,-.6,.8)*vWP.xz;
+        #ifdef LITE
+        float fs=min(uPS,3.4);vec3 fl=mix(texture2D(uPA,vWP.xz/fs).rgb,mix(vec3(.5),texture2D(uPB,vWP.xz/fs*2.9).rgb,.62),gr),st=texture2D(uPC,(an.x>an.z?vWP.zy:vWP.xy)/uPS).rgb;
+        #else
         float fs=min(uPS,3.4);vec3 fl=mix(texture2D(uPA,vWP.xz/fs).rgb*.62+texture2D(uPA,r2/fs*.37).rgb*.38,mix(vec3(.5),texture2D(uPB,vWP.xz/fs*2.9).rgb*.5+texture2D(uPB,r2/fs*1.9+.3).rgb*.5,.62),gr);float nr=.85*(1.-smoothstep(5.,16.,distance(cameraPosition,vWP))),sw=smoothstep(-.16,.16,an.x-an.z);
         #define PT_SIDE(u) (texture2D(uPC,(u)/uPS).rgb*.5+mix(texture2D(uPC,(u)/uPS*.31+.4).rgb,texture2D(uPC,(u)/uPS*2.6+.17).rgb,nr)*.5)
         vec3 st=mix(PT_SIDE(vWP.xy),PT_SIDE(vWP.zy),sw);
+        #endif
         vec3 tx=mix(st,fl,ty);tx=mix(tx,vec3(dot(tx,vec3(.3,.59,.11))),.85*smoothstep(.0,.035,pBase.b-pBase.r));c*=mix(vec3(1.),tx*2.,uPK);}   // 雪和冷灰的石头只留深浅，不带花色
         #endif
         #ifdef USE_PT2
@@ -73,7 +80,7 @@ export function cloneMat(m) { const u = m.userData; m.userData = {}; const c = m
 /** 笔触材质：Lambert 光照 → 三段晕染 + 纸雾 + 留白。opts: color,map,vertexColors,side,alphaTest,transparent,wind(摆动幅度),line(0..1 折痕墨线),wash(颜料斑驳),strata(竖皴),emissive(自发光 0..1),skin(少阴影) */
 export function paintMat(o = {}) {
   const { foliage = false, wind = 0, line = 1, wash = 1, strata = 0, emissive = 0, soft = 0, fur = 0, cloth = 0, tex = strata >= .45 ? 'cliff' : strata > .2 ? 'ground' : o.vertexColors && !o.map && !o.foliage && !o.transparent && !o.emissive && line > 0 ? 'made' : null, ...rest } = o;
-  const m = new THREE.MeshLambertMaterial(rest), ts = TEXSET[tex]; if (ts) m.defines = { ...m.defines, [ts[5] ? 'USE_PT2' : 'USE_PT']: 1 }; if (fur) m.defines = { ...m.defines, USE_FUR: 1 }; if (cloth) m.defines = { ...m.defines, USE_CLOTH: 1 };
+  const m = new THREE.MeshLambertMaterial(rest), ts = TEXSET[tex]; if (ts) m.defines = { ...m.defines, [ts[5] ? 'USE_PT2' : 'USE_PT']: 1 }; if (LITE) m.defines = { ...m.defines, LITE: 1 }; if (fur) m.defines = { ...m.defines, USE_FUR: 1 }; if (cloth) m.defines = { ...m.defines, USE_CLOTH: 1 };
   if (rest.transparent) { m.blending = THREE.CustomBlending; m.blendSrc = THREE.SrcAlphaFactor; m.blendDst = THREE.OneMinusSrcAlphaFactor; m.blendSrcAlpha = THREE.ZeroFactor; m.blendDstAlpha = THREE.OneFactor; }
   m.userData.u = { uWash: { value: wash }, uStrata: { value: strata }, uEmis: { value: emissive }, uLineK: { value: line }, uWindA: { value: wind }, uSoft: { value: soft }, ...(fur && { uFur: { value: fur } }), ...(ts && { uPA: ptex(ts[0]), uPB: ptex(ts[1]), uPC: ptex(ts[2]), ...(ts[6] && { uPD: ptex(ts[6]) }), uPS: { value: ts[3] }, uPK: { value: ts[4] } }) };
   m.onBeforeCompile = (s) => {
@@ -133,7 +140,7 @@ ${TEXFRAG}${foliage ? `
       .replace('#include <normal_fragment_begin>', foliage ? THREE.ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0', '1.0') : '#include <normal_fragment_begin>')
       .replace('#include <tonemapping_fragment>', '').replace('#include <colorspace_fragment>', '').replace('#include <fog_fragment>', '');
   };
-  m.customProgramCacheKey = () => 'paint3' + (rest.transparent ? 't' : '') + (foliage ? 'f' : '') + (fur ? 'h' : '') + (ts ? (ts[5] ? 'q' : 'p') : '') + (cloth ? 'c' : '');
+  m.customProgramCacheKey = () => 'paint3' + (m.defines?.LITE ? 'L' : '') + (rest.transparent ? 't' : '') + (foliage ? 'f' : '') + (fur ? 'h' : '') + (ts ? (ts[5] ? 'q' : 'p') : '') + (cloth ? 'c' : '');
   return m;
 }
 /** 自定义 shader 材质（水、瀑布、粒子等），自动注入全局 uniform 与 PAINT_FNS */
