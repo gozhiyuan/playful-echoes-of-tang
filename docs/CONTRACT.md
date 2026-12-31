@@ -83,6 +83,8 @@ ch7 jiangyue江月(shui,qi) guyan孤雁(tian,qing) kongbei空杯(ren,jing) dapen
 - `@prop 名 at 位置 [model=模型] [scale=] [rot=度] [float]` 放道具（画片还可以写 `lean=往右斜几度 grip=握在几成高`，长东西别挡脸）；`@prop 名 to 位置 [毫秒] [arc=抛高] [&]` 移动/抛/递（目标是手就落进手里）；`@prop 名 off` 收走。道具模型：public/assets/models/prop_<id>.glb 或 books/tang/props.js 的程序化模型。
 - `@bark 人 话`（`@bark - 话` 不写名字）：浮一句，不停下来等，人能接着走。放在段落末尾。章节里的 `calls` 是同一种字，走到哪儿响到哪儿，见 `src/engine/calls.js`
 - `@hand 人 位置|none [L|LR] [h=离地米] [r=东西半径] [near=站多远] [rub=来回抹的半幅，米] [stay] [毫秒] [&]` 手真的放到那样东西上：太远先走过去，低就蹲下，够不着探身。位置写法同 `@prop`，也可以是人身上：`人/R` `人/L` 手、`人/B` 肩背（自己的就是怀里）、`人/H` 脸、`人/F` 脚。叠在 `@act`、坐姿上都行；一直搁着，到 `none`、走开或这一段演完，写了毫秒就到时收回。搁着手时 `@cam 人 hands` 拍的就是那只手。`node tools/act_check.mjs [章]` 列出“说了没演”的线索。
+- `@clasp 甲 乙 [match] [by=火的点位] [毫秒]` 甲拉过乙的手，握住，带着翻成掌心朝上；`match` 是两只手掌竖起来贴在一起比大小，再拿开；`@clasp 甲 乙 none` 放手。两个人离 1.3 米以内、手里都空着才行。自动用靠镜头那一侧的手，先摆 `@cam 甲~乙 palm`（只看两双手）。
+- `@pass 东西 甲 乙`、`@prop 东西 to 人/R`：远了会自己挪近，两只手对到同一处，接稳了递的人才松手；`@prop 东西 to 点位` 够得着桌面就用手搁过去。不用再另写 `@act … give/take`，也不用自己摆手（见 src/engine/hands.js）。
 - 站着写字、吹笛、扫地：`@act 人 write at=墙边的点` 自动用 `write_wall`（举手往墙上写）；左手拿着本子用 `write_stand`；都没有才跪着写。站着吹笛 `flute_stand`，拿扫帚 `sweep`。怎么把一段话排成戏见 [V2/STAGING.md](V2/STAGING.md)
 - `@hand 马 位置|none [chew] [毫秒] [&]` 牲口没有手，就伸嘴：脖子带着头够过去，嘴唇碰到那样东西；`chew` 含着嚼。例：`@hand horse libai/L chew stay`。
 - `@pass 道具 甲 乙 [model=]` 递东西：甲伸手，乙伸手接，东西真的换手，演完再说话。

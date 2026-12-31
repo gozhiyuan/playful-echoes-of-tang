@@ -2626,17 +2626,13 @@
 @pose libai sit
 @cam libai~me mid
 李白|serious: 三十四年了，我一直想，那是谁。
-@hand me me+-.06,.5,.5 9000 &
-@hand libai me+-.06,.45,.52 5200 &
-@wait 500
-@cam libai~me hands
+@cam libai~me palm cut
 @plate c6_palm
+@clasp libai me by=fire
 : 他拉过我的手，翻过来，就着火光看。
-@cam libai~me mid
 李白|serious: 早上那根桩子上的手印，比我的小一圈。
-@hand me me+-.06,.5,.5 4000 &
-@hand libai me+-.06,.56,.51 2600 &
-@cam libai~me hands
+@cam libai~me palm
+@clasp libai me match by=fire
 : 他把自己的手按上来，又拿开。
 李白|serious: 跟你的，一般大。
 @if flag.leave_word

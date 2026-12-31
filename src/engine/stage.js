@@ -7,7 +7,7 @@ import * as N from './nature.js';
 import { rawMat } from './paint.js';
 import { prop as paintProp } from './scroll/play.js';
 import { paper } from './card.js';
-import { handover, setdown, fetch } from './hands.js';
+import { handover, setdown, fetch, clasp } from './hands.js';
 import { gripped, guess, place } from './holds.js';
 const C = (h) => new THREE.Color(h), V = (x, y, z) => new THREE.Vector3(x, y, z), wait = (ms) => new Promise((r) => setTimeout(r, ms)), ease = (t) => t * t * (3 - 2 * t);
 const FX = { // n 个数 / 颜色 / 初速 / 重力 / 尺寸 / 秒
@@ -68,6 +68,8 @@ export class Stage {
     if (a.includes('back')) { const x0 = act.pos.x, z0 = act.pos.z, T = Math.max(300, Math.hypot(x - x0, z - z0) * 620), t0 = performance.now(), run = (async () => { for (;;) { const k = Math.min(1, (performance.now() - t0) / T); act.pos.set(x0 + (x - x0) * k, w.heightAt(x0 + (x - x0) * k, z0 + (z - z0) * k), z0 + (z - z0) * k); if (k >= 1) break; await wait(16); } })(); if (!amp) { this.quiet(); await run; } return; } // back = 面朝原处往后退（配 @act stumble）
     if (act.basePose !== 'idle' && act.basePose !== 'carry') act.basePose = 'idle'; act.speed = this.num(a, 'speed', act.kind === 'cat' ? 2.2 : 1.8); const near = Math.hypot(act.pos.x - x, act.pos.z - z) < 2.5, r = near ? [[x, z]] : w.route(act.pos.x, act.pos.z, x, z) || [[x, z]]; if (w.scroll) act.rise = act.fly || (!d && w.points[a[1]]?.y != null) ? [act.pos.x, act.pos.y, x, d ? w.heightAt(x, z) : q.y, act.dep || 0, (!d && w.points[a[1]]?.d) || 0] : null; /* 长卷：上台阶、下榻，走着升降 */ const hop = amp ? null : hurry(act, r, a.includes('run'), w, d ? null : w.points[a[1]]?.y); const p = act.walk(r, a.includes('run')).then(() => { if (!act.path) hop?.(); }).then(turn), mine = act.path; if (!amp) { this.quiet(); await Promise.race([p, wait(8000).then(() => { if (act.path && act.path === mine) { /* 只兜自己这一趟：八秒后人家可能已经在走下一趟了 */ act.pos.set(x, w.heightAt(x, z), z); act.stop(); } })]); }
   }
+  /** @clasp 甲 乙 [match] [by=火的点位] [毫秒]：甲拉过乙的手、翻过来看；match：手掌贴手掌比一比，再拿开。@clasp 甲 乙 none 放手 */
+  async clasp(a, amp) { const g = this.g, A = g.actor(a[0]), B = g.actor(a[1]); if (a.includes('none')) { B?._clasp?.release?.(); return; } if (!A?.root || !B?.root || g.fast || this.w.scroll) return; if (!amp) this.quiet(); A.scripted = B.scripted = true; const by = a.find((x) => x.startsWith('by='))?.slice(3), q = by && this.at(by); await clasp(this, A, B, { match: a.includes('match'), by: q && new THREE.Vector3(q.x, q.y + .3, q.z), ms: +(a.find((x, i) => i > 1 && /^\d+$/.test(x)) || 0) }); }
   // @hand 人 位置|none [L|LR] [h=离地米] [r=东西的半径] [near=站多远] [stay] [毫秒] [&]
   //   手真的放到那样东西上：太远先走过去，东西低就蹲下，够不着探身。位置同 @prop，也可以是人身上：人/R 人/L 手，人/B 肩背（自己的是怀里），人/H 脸，人/F 脚。
   //   一直搁着，到 @hand 人 none、人走开或这一段演完；写了毫秒就到时收回。stay = 不许挪步（坐着的人本来就不挪）

@@ -3,6 +3,7 @@
 // 只认语义骨名，换模型照用。剧本写 @pass 或 @prop 名 to 人/R 就行，不用自己摆手。
 import * as THREE from 'three';
 import { gripped, guess, gripOf, facing } from './holds.js';
+import { HAND_POSE } from './fingers.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), Q = () => new THREE.Quaternion(), clamp = (a, b, x) => Math.max(a, Math.min(b, x)), smooth = (t) => t * t * (3 - 2 * t), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const A = V(), K = V(), F = V(), T = V(), C = V(), D = V(), E = V(), P = V(), N = V(), W = V(), qa = Q(), qb = Q(), qc = Q(), q1 = Q(), q2 = Q();
 export const PALM = .1; // 腕到手心
@@ -16,7 +17,7 @@ const world = (b, q) => { b.parent.getWorldQuaternion(qa); b.quaternion.premulti
  *  也可以写 { p 东西的原点要到的地方, off 东西在手骨里的位置, q 手骨的朝向 }，手腕在哪儿自己倒推 */
 export function grips(a, dt) {
   let on = false, bent = 0; for (const s of ['R', 'L']) {
-    const g = a.grip[s]; if (!g) continue; g.k = g.to > g.k ? Math.min(g.to, g.k + dt * g.sp) : Math.max(g.to, g.k - dt * g.sp); if (!g.k && !g.to) { a.grip[s] = null; continue; } on = true; const r = armOf(a, s), k = smooth(g.k); if (!r || !k) continue; a.g.updateMatrixWorld(true); const yaw = a.g.rotation.y, sp = a.bone('spine'), aim = g.p || g.t;
+    const g = a.grip[s]; if (!g) continue; if (g.live && (a.path || !g.live())) { g.to = 0; g.sp = 2.5; g.live = null; if (a.hands?.[s] && !a.hands[s].obj) a.hands[s].want = null; } g.k = g.to > g.k ? Math.min(g.to, g.k + dt * g.sp) : Math.max(g.to, g.k - dt * g.sp); if (!g.k && !g.to) { a.grip[s] = null; continue; } on = true; const r = armOf(a, s), k = smooth(g.k); if (!r || !k) continue; a.g.updateMatrixWorld(true); const yaw = a.g.rotation.y, sp = a.bone('spine'), aim = g.p || g.t;
     if (g.most && sp) { /* 弯多少看差多少：动作里身子前后晃，手也不离开那样东西 */ r.up.getWorldPosition(A); if (g.p) { r.ha.getWorldQuaternion(qh); if (g.q) qh.copy(g.q); G.copy(g.off).multiplyScalar(r.ha.getWorldScale(F).x).applyQuaternion(qh); G.subVectors(g.p, G); } else G.copy(g.t); const R = (r.l1 + r.l2) * .965, y = A.y - G.y, m = Math.hypot(G.x - A.x, G.z - A.z) - Math.sqrt(Math.max(.01, R * R - y * y)), l = clamp(g.lean0 || 0, g.most, m / BACK); g.lean = (g.lean || 0) + (l - (g.lean || 0)) * (1 - Math.exp(-dt * 10)); }
     if (g.lean > bent && sp) { const l = g.lean - bent; bent = g.lean; r.up.getWorldPosition(A); D.copy(aim).sub(A).setY(0).normalize(); world(sp, q1.setFromAxisAngle(E.set(D.z, 0, -D.x), l * k)); sp.updateMatrixWorld(true); const nk = a.bone('neck'); if (nk) { world(nk, q1.setFromAxisAngle(E, -l * k * .55)); nk.updateMatrixWorld(true); } /* 腰弯下去，头还抬着看人 */ }
     if (g.p) { r.ha.getWorldQuaternion(qh); if (g.q) qh.slerp(g.q, k); G.copy(g.off).multiplyScalar(r.ha.getWorldScale(F).x).applyQuaternion(qh); G.subVectors(g.p, G); } else G.copy(g.t);
@@ -110,4 +111,31 @@ export async function fetch(st, p, q, ms) {
   if (a._arm) a._arm.on = false; const I = inHand(p, a, s), h = a.hands?.[s], face = Math.atan2(at.x - a.pos.x, at.z - a.pos.z), qw = wrist(I, s, face), out = clamp(.34, .6, ms / 1000 + .1); if (h) h.want = null;
   try { await st.tween(out * 1000 + 30, () => { if (!p.off) hold(a, s, null, { p: at, off: I.off, q: qw, to: 1, sp: 1 / (out * .9), lean0: .03, most: lean + .12 }); }); if (p.off || st.w !== w || p.q) return true; await take(st, p, q, 160); } finally { letGo(a, s, .45); rise(); }
   return true;
+}
+/** 两个人的手（@clasp 甲 乙）：甲拉过乙的手，握住，带着翻成掌心朝上，凑近了看；match：乙的手竖起来，甲的手掌贴上去比大小，再拿开。
+ *  用靠镜头那一侧的手，免得叫身子挡住；o.by = 火在哪儿（世界坐标），翻过来的手心上有一点火光。两只手一直是按手心对手心、手心对手背算的，中间没有缝 */
+export async function clasp(st, a, b, o = {}) {
+  const w = st.w, g = st.g, dir = V().subVectors(a.pos, b.pos).setY(0); if (dir.length() < .2 || dir.length() > 1.3) return false; dir.normalize(); const right = V(-dir.z, 0, dir.x), mid = V().addVectors(a.pos, b.pos).multiplyScalar(.5), eye = w.cam.mode === 'shot' && w.cam.sp || w.cam.pos, C0 = b._clasp;
+  const sb = C0?.sb || (V().subVectors(eye, mid).dot(right) > 0 ? 'R' : 'L'), sa = sb === 'R' ? 'L' : 'R', ra = armOf(a, sa), rb = armOf(b, sb), ha = a.hands?.[sa], hb = b.hands?.[sb]; if (!ra || !rb || !ha || !hb || ha.obj || hb.obj) return false;
+  for (const m of [a, b]) { if (m._arm) m._arm.on = false; if (m.pose !== m.basePose) m.play(m.basePose); } const yb = Math.atan2(dir.x, dir.z), ya = yb + Math.PI, S1 = ra.up.getWorldPosition(V()), S2 = rb.up.getWorldPosition(V()), D = V().subVectors(S1, S2).setY(0).length(), lane = V().addVectors(S1, S2).multiplyScalar(.5), y = Math.min(S1.y, S2.y), key = b._clasp = { sb }, on = () => st.w === w && b._clasp === key && g.runner.busy !== false && a.g.parent && b.g.parent;
+  const wb = rb.ha.getWorldScale(V()).x, wa = ra.ha.getWorldScale(V()).x, K1 = ha.k * wa, K2 = hb.k * wb, thick = .021 * K2, off = (h, u) => h.F.clone().multiplyScalar(.075 * h.k).addScaledVector(h.N, u * h.k), oa = off(ha, .012), ob = off(hb, .012), side = sb === 'R' ? 1 : -1;
+  const rot = (yaw, h, s, f, t) => Q().setFromAxisAngle(UP, yaw).multiply(facing(h, mir(s, f), mir(s, t))), M = V(), N = V(), PA = V(), at = (d, h) => M.copy(lane).addScaledVector(dir, d - dir.dot(lane) + dir.dot(S2)).setY(y - h);
+  const set = (m, s, p, q, of, sec, lim) => hold(m, s, null, { p: (m.grip?.[s]?.p || V()).copy(p), off: of, q, to: 1, sp: 1 / sec, lean0: .05, most: lim, live: on });
+  const turn = (f) => ({ q: rot(yb, hb, sb, [0, .1, 1], [Math.cos(f), Math.sin(f), 0]), qa: rot(ya, ha, sa, [0, .1, 1], [Math.cos(f), Math.sin(f), 0]), n: N.set(Math.sin(f) * (sb === 'R' ? 1 : -1), -Math.cos(f), 0).applyAxisAngle(UP, yb) }); // 两只手绕同一根轴翻：f=0 掌心朝下，π 朝上。n 是乙的手心朝哪儿
+  const END = Math.PI * 1.06; let L = null; const glow = (k) => { if (!o.by) return; L ||= key.lamp = w.lamp(0, -99, 0, .34, '#ff9a4a', 0, false); L.k = .95 * k; L.p.copy(o.by).sub(M).setY(0).normalize().multiplyScalar(.1).add(M); L.p.y += .13; w.lampT = 0; }, dark = () => { if (key.lamp) { const i = w.lamps.indexOf(key.lamp); if (i >= 0) w.lamps.splice(i, 1); key.lamp = L = null; } };
+  if (C0?.lamp) { key.lamp = L = C0.lamp; }
+  if (!o.match) {
+    const pose = (f, d, h, gap, sec) => { at(d, h); const T = turn(f); set(b, sb, M, T.q, ob, sec, .3); PA.copy(M).addScaledVector(T.n, -(thick + gap)).addScaledVector(dir, -.015); set(a, sa, PA, T.qa, oa, sec, .34); };
+    hb.want = HAND_POSE.relax; ha.want = HAND_POSE.give; const far = clamp(.24, .42, D * .5), close = clamp(far + .02, .5, D * .5 + .09);
+    await st.tween(560, (k) => { if (on()) pose(0, far, .16, .09 * (1 - smooth(clamp(0, 1, k * 1.5 - .5))), .5); }); if (!on()) return true; ha.want = HAND_POSE.clasp; await st.tween(240, () => on() && pose(0, far, .16, 0, .5)); // 握住
+    hb.want = HAND_POSE.palm; await st.tween(760, (k) => { if (!on()) return; const e = smooth(k); pose(END * e, far + (close - far) * e, .16 - .1 * e, 0, .4); glow(e); }); // 带着翻过来，往自己跟前拉
+    key.end = { d: close, h: .06 }; if (o.ms) { await st.tween(o.ms, () => 0); release(); }
+  } else {
+    const e0 = C0?.end || { d: D * .5, h: .1 }, tilt = .62 * side, up = Q().setFromAxisAngle(UP, tilt), qb0 = b.grip?.[sb]?.q?.clone() || wrot(rb.ha), pb0 = b.grip?.[sb]?.p?.clone() || at(e0.d, e0.h).clone(), pa0 = a.grip?.[sa]?.p?.clone(), qa0 = a.grip?.[sa]?.q?.clone() || wrot(ra.ha), qb1 = up.clone().multiply(rot(yb, hb, sb, [0, 1, .12], [1, 0, 0])), qa1 = up.clone().multiply(rot(ya, ha, sa, [0, 1, .12], [1, 0, 0])), n = dir.clone().applyAxisAngle(UP, tilt), pb1 = at(D * .5 - .01, .0).clone(); // 斜着比，两只手背都看得见一点
+    const pose = (k, gap, sec) => { const e = smooth(k); M.lerpVectors(pb0, pb1, e); set(b, sb, M, qb0.clone().slerp(qb1, e), ob, sec, .3); if (pa0) { PA.copy(M).addScaledVector(n, gap); PA.lerpVectors(pa0, PA, e); set(a, sa, PA, qa0.clone().slerp(qa1, e), oa, sec, .34); } else set(a, sa, PA.copy(M).addScaledVector(n, gap), qa1, oa, sec, .34); };
+    ha.want = hb.want = HAND_POSE.palm; await st.tween(620, (k) => { if (on()) { pose(k, .13, .45); glow(1 - k * .3); } }); if (!on()) return true; await st.tween(240, (k) => on() && pose(1, .13 - .127 * smooth(k), .45)); await st.tween(950, () => on() && pose(1, .003, .45)); if (!on()) return true; // 贴住
+    await st.tween(260, (k) => on() && pose(1, .003 + .1 * smooth(k), .45)); letGo(a, sa, .6); ha.want = null; if (!on()) return true; st.tween(o.ms || 1600, () => 0).then(() => b._clasp === key && release());
+  }
+  function release() { dark(); for (const [m, s, h] of [[a, sa, ha], [b, sb, hb]]) { letGo(m, s, .6); if (!h.obj) h.want = null; } if (b._clasp === key) b._clasp = null; }
+  key.release = release; key.live = on; return true;
 }
