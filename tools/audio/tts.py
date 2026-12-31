@@ -190,7 +190,11 @@ def main():
             for l in L:e=l=='en';build(dict(id=k,lang=l,clips=[dict(id=i,voice=a.voice,text=t[e]) for i,t in [('hook',s['hook'])]+[(f'g{i}',g['say']) for i,g in enumerate(s['groups'])]+[('fact',s['fact']),('lie',s['lie'])]]),P,a,a.out or PUB+'/studio')
     if a.cmd=='beats':
         f=os.path.relpath(os.path.abspath(a.what[0]),ROOT);b=os.path.basename(f)[:-3].lstrip('_')
-        for k,v in nodejs(f,"Object.fromEntries(Object.entries(p).map(([k,v])=>[k,{narr:v.narr,b:(v.beats||[]).filter((b)=>b.say).map((b)=>[b.id,b.say])}]))").items():
-            if v['b'] and (len(a.what)<2 or k in a.what[1:]):
-                for l in L:build(dict(id=v.get('narr') or f'{b}_{k}',lang=l,clips=[dict(id=i,voice=a.voice,text=t[l=='en']) for i,t in v['b']]),P,a,a.out or PUB+'/studio')
+        for k,v in nodejs(f,"Object.fromEntries(Object.entries(p).map(([k,v])=>[k,{narr:v.narr,b:(v.beats||[]).filter((b)=>b.say).map((b)=>[b.id,b.say]),c:(v.beats||[]).filter((b)=>b.cap&&b.id).map((b)=>[b.id,b.cap])}]))").items():
+            if not v['b'] or not(len(a.what)<2 or k in a.what[1:]):continue
+            n=v.get('narr') or f'{b}_{k}';o=a.out or PUB+'/studio';S=lambda id,q,l:dict(id=id,lang=l,clips=[dict(id=i,voice=a.voice,text=t[l=='en']) for i,t in q])
+            for l in L:
+                build(S(n,v['b'],l),P,a,o)
+                if v['c'] and not a.dry_run:   # 后来补的句子（cap）另存一条 …_b_<语言>.mp3，时间并进同一份 json，记 f:'b'
+                    build(S(n+'_b',v['c'],l),P,a,o);g=f'{o}/{n}_b_{l}.json';M=json.load(open(f'{o}/{n}_{l}.json'));M['clips'].update({q:{**c,'f':'b'} for q,c in json.load(open(g))['clips'].items()});json.dump(M,open(f'{o}/{n}_{l}.json','w'));os.remove(g)
 if __name__=='__main__':main()
