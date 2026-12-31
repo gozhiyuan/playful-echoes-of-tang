@@ -7,7 +7,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent));import adopt
 from scipy.sparse import coo_matrix;from scipy.sparse.csgraph import connected_components
 STRAND=['huji','libai_coat','libai_old','tourist_f','ym_he']
 _TEMPLE=[(110,212,32,88),(414,206,34,88)]
-PATCH={'libai_old':[(216,218,20,14),(292,218,20,14)],'boatman':[(256,336,46,15)],'qt_ji3':[(324,273,36,28)],'monk':_TEMPLE,'fq_master':_TEMPLE}
+PATCH={'libai_old':[(216,218,20,14),(292,218,20,14)],'qt_ji3':[(324,273,36,28)],'monk':_TEMPLE,'fq_master':_TEMPLE}
 def write(f,j,B):
     while len(B)%4:B+=b'\0'
     j['buffers'][0]['byteLength']=len(B);s=json.dumps(j,ensure_ascii=False,separators=(',',':')).encode();s+=b' '*(-len(s)%4);Path(f).write_bytes(struct.pack('<III',0x46546C67,2,28+len(s)+len(B))+struct.pack('<II',len(s),0x4E4F534A)+s+struct.pack('<II',len(B),0x004E4942)+bytes(B))
