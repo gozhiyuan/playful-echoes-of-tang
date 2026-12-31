@@ -86,11 +86,12 @@
 韩愈: 什么推，什么敲？
 @goto g3a x_row3a &
 @goto jiadao x_crash_han face=hanyu
-@cam jiadao mid
+@cam jiadao~hanyu mid
+@act jiadao push 3 hold &
 贾岛: 我得了两句。“鸟宿池边树，僧推月下门。”
-@hand jiadao jiadao+0,1.22,.62 LR rub=.02 1500
+@act jiadao knock 3 &
 贾岛: 又想，不如“敲”。
-@act jiadao knock 1.4
+@pose jiadao idle
 贾岛: 想着想着，就到您马前了。
 @cam hanyu near
 @act hanyu think 2 hold
