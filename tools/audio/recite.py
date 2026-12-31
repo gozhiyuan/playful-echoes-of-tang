@@ -28,15 +28,18 @@ def pause(x,sr,most=.34):
     return x
 PUB=tts.ROOT+'/public/assets/audio/cine/'
 def main():
-    a=argparse.ArgumentParser();a.add_argument('film',nargs='*');a.add_argument('--takes',type=int,default=2);a.add_argument('--pace',type=float,default=.45,help='每个字该占几秒（五言；七言少一成）');a=a.parse_args();F=a.film or list(LINES)
+    a=argparse.ArgumentParser();a.add_argument('film',nargs='*');a.add_argument('--takes',type=int,default=2);a.add_argument('--lines',default='',help='只重念这几句的序号，逗号隔开');a.add_argument('--pace',type=float,default=.45,help='每个字该占几秒（五言；七言少一成）');a=a.parse_args();F=a.film or list(LINES)
     P=next(c for c in vars(tts).values() if isinstance(c,type) and getattr(c,'id',None)=='voxcpm2')();J={}
     for f in F:v,_,L=LINES[f];J[f]=tts.jobs_of(dict(id='recite_'+f,lang='zh',clips=[dict(id=str(i),voice=v,text=t,say=s or t,style=st) for i,(t,s,st) in enumerate(L)]),P,a.takes)+tts.jobs_of(dict(id='recite_'+f,lang='zh',clips=[dict(id=f'{i}s',voice=v,text=t,say=slow(s or t,st)[0],style=slow(s or t,st)[1]) for i,(t,s,st) in enumerate(L)]),P,a.takes)
+    W=set(a.lines.split(',')) if a.lines else None
+    if W:J={f:[j for j in q if j['id'].rstrip('s') in W] for f,q in J.items()}
     todo=[j for f in F for j in J[f] if not os.path.exists(j['out'])];os.makedirs(tts.CACHE,exist_ok=True)
     if todo:P.run(todo)
     import voice_check as C,align
     for f in F:
         v,name,L=LINES[f];r=tts.VO[v]['ref']['zh'];ref=C.emb(align.to16(*tts.load(tts.HERE+'/'+r['file'])));T=json.load(open(PUB+f+'.json'));S=[l['start'] for l in T['lines']]+[T['duration']]
         for i in range(len(L)):
+            if W and str(i) not in W:continue
             R=[]
             for j in J[f]:
                 if j['id'].rstrip('s')!=str(i) or not os.path.exists(j['out']):continue
