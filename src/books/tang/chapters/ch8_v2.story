@@ -342,6 +342,12 @@
   @hand me m_kshu r=.12 2600 &
   : 往后翻，每一夜都在，哪天说了什么，没说什么，都在。还配了图。
   > 图里那个人，肩膀画得也太塌了。
+  @hand me m_kshu+.05,.01,.02 R stay 900
+  : 有一页裂过，背面托了纸。手指头走过去，几乎觉不出来。
+  @wait 700
+  > 托纸的手法是我的。这本我没修过。
+  @hand me none
+  @sfx paper
   @prop kb off
   @set c8_h_shu false
   -> ch8_keeps_look

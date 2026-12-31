@@ -456,6 +456,7 @@
 @look me none
 @hand xm_c xm_lt R stay
 @hand xm_c xm_rt L stay
+@emote xm_c 闭眼
 @face me xm_c
 @prop c5_tiao at xm_tiao model=zitiao
 @cam stall zhuo cut hold
@@ -477,9 +478,12 @@
   @goto me xm_me
   @hand xm_c xm_lt R stay
   @hand xm_c xm_rt L stay
-  @prop qn at xm_c/R model=coin
+  @emote xm_c 闭眼
+  @prop qn at xm_qb model=qian
+  @cam stall shou cut hold
+  : 她手边有个铜钱，指头还搭着。睡着了也没松开。
   @cam stall tiao hold
-  : 她手里攥着个铜钱，攥得很紧。灯芯烧短了，火一跳一跳的。
+  : 灯芯烧短了，火一跳一跳的。
   ? 把灯芯拨亮。不叫她。
     @set c5_wait wick
     @heart jing 1
@@ -497,6 +501,7 @@
     @heart qing 1
     我: 小满。
     @api xing 1
+    @emote xm_c 睁眼
     @look xm_c me
     十岁的小满: ……师父？
     我: 嗯。
@@ -506,6 +511,7 @@
     十岁的小满: 那你看着点摊子。八文，不还价……
     @look xm_c none
     @api xing 0
+    @emote xm_c 闭眼
     : 她又睡着了。明天她会当这是做梦。
   ? 坐在她旁边，守一会儿。（一个时辰） {if hour>0}
     @hour

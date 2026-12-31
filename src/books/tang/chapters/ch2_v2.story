@@ -683,12 +683,17 @@
 贺知章|smile: 他点点头，说有可能。
 @prop tan at huji/R model=wjug
 @goto huji hz+-1.3,0,1.3 face=hezhizhang &
-@cam hezhizhang~me mid
-贺知章: 干等没意思。你来一句，我接一句。接不上，我把胡子押给你。
-@act huji give 1.2 at=hezhizhang &
-@wait 450
+@wait 900
+@act huji give 1.2 at=hezhizhang
 @prop tan to hz+-.3,.45,1.25 260 arc=.05
 @goto huji hz+-3.8,0,2.3 &
+@look hezhizhang huabi
+@cam huabi ti cut
+@wait 900
+: 他身后立着一块题诗的板，写满了别人的句子。
+@look hezhizhang me
+@cam hezhizhang~me mid
+贺知章: 干等没意思。你来一句，我接一句。接不上，我把胡子押给你。
 ? 拔剑惊星落。
   @set my_verse 拔剑惊星落
   @heart hao 1
@@ -1518,6 +1523,11 @@
 > 他四十三，我还是那天。影子倒看不出谁老。
 @cam garden shadow
 李白: 我跳，你别跟着我。你跟着它。
+@cam libai mid
+@act libai dance 1.8 &
+@wait 1700
+@rest libai
+@cam garden shadow
 @if again && knows.c2_shadow
   @act libai point 1.6 at=libai+0,0,1 &
   : 他指指地上。我知道他要说什么。

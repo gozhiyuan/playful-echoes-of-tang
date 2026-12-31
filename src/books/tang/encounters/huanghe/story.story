@@ -250,6 +250,8 @@
 @goto cat li+-1.1,0,1.75 now face=li_up
 @rest cat
 @cam up low
+@goto cat li_up+-1.3,0,-.2 speed=3.4 &
+@wait 700
 @goto libai li_up speed=2.6
 @wait 300
 : 他一步两级，上了四级，又停住。

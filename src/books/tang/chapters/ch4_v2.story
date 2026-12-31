@@ -1268,14 +1268,27 @@
 @sfx pour
 李白|laugh: 倒！都倒！从故人开始倒！
 岑勋: 诸位，今日良辰，在下也想先说两——
+@cam libai~cenxun mid
+@look libai cenxun
 李白: 岑夫子！
+@look cenxun libai
 岑勋: ……句。
+@look libai table_mid
+@look cenxun table_mid
+@wait 700
+@look libai cenxun
+@look cenxun libai
+@wait 700
 @if flag.c4_cen_heard
   我: 让他说完。
   : 满桌人都看着岑勋。他张了张嘴。
   岑勋: ……忘了。喝吧。
 @end
+@look libai none
+@look cenxun none
+@cam dufu near
 杜甫: 裘一领。这个怎么记？
+@cam libai~dufu mid
 李白: 千金！
 杜甫: 换了三坛。
 李白: 记千金！
@@ -1283,14 +1296,19 @@
   @set c4_ledger gold
   @bond libai 4
   @heart hao 1
+  @cam dufu hands
   @act dufu write 2 &
   : 他写了“千金”，又在旁边点了极小的一点。芝麻那么大。
   > 我后来懂了，那是他的记号：此处存疑。
 ? “如实记。”
   @bond dufu 4
   @heart jing 1
+  @cam libai near
   李白|sad: 贾淳！
+  @cam dufu near
+  @act dufu write 2 &
   杜甫: 那写“值千金，换三坛”。都是真的。
+@cam table mid
 @if flag.told_yong=='yes'
   李白: 庐山那年你说，往后有人来请我，要请三回。
   李白: 圣人请了一回。还差两回。

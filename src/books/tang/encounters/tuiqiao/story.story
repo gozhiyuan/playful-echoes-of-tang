@@ -65,13 +65,17 @@
 @act g3b startle
 : 第一节，过去了。第二节，也过去了。
 : 第三节没过去。
-@warp donkey x_crash_dk
+@goto g3b x_crash+2.3,0,1.5 face=x_crash &
+@wait 350
+@goto donkey x_crash_dk &
+@wait 900
 @cam jiadao mid
 @act jiadao standup
 @act jiadao knock hold=.35 &
 : 他从地上爬起来，手还举在半空。
 @rest jiadao
 @goto g3a jiadao d=1.3
+@cam g3a~jiadao mid
 @act g3a scold
 差役: 大胆！京兆尹的仪仗你也敢冲！
 @act jiadao knock 1.2

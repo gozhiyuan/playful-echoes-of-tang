@@ -2824,6 +2824,8 @@
 @look libai xiaoman
 @look hezhizhang none
 @look dufu none
+@cam table wen
+: 一桌人都笑了。连王维也低了一下头。
 ? 这是真的吗？
   李白: 贾兄，你又来了。三十七年，见面还是这一句。
   王维: 纸上没有写不是。
@@ -2841,7 +2843,7 @@
 @hand dufu dufu/B 700
 @prop nb at dufu/L model=benzi
 @hand dufu dufu/H 1100 &
-@cam dufu near
+@cam table du
 : 杜甫摸出本子，舔了舔笔。
 @cam dufu near
 杜甫: ……又是白来的？

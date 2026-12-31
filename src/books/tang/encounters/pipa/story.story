@@ -510,8 +510,10 @@
 @pose ppnu play
 @api pipa play
 @cam play wide cut
+@wait 900
+@cam ppnu hands cut
 @api lute tune
-@wait 1200
+@wait 600
 : 她坐下，先拧轴。
 @cam play near
 @pose ppnu sit

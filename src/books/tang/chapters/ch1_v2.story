@@ -1847,7 +1847,7 @@
 @wait 700
 @prop xie at zongshi/R model=shoes
 @wait 900
-@goto zongshi shoes7+.55,0,.1 face=shoes7
+@goto zongshi shoes7+1.05,0,-.55 face=shoes7
 @act zongshi crouch 1.6 &
 @wait 700
 @prop xie off

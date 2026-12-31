@@ -40,7 +40,7 @@ export default {
       { id: 'horse', name: '马', model: M.horse, at: 'x_han', if: '!flag.tq_night || flag.tq_end' },
       { id: 'hanyu', name: '韩愈', model: M.hanyu, at: 'x_han_wait', if: 'flag.tq_night' },
       { id: 'hanyu', name: '韩愈', model: M.hanyu, at: 'x_han', if: '' },
-      ...[['g1a', 'x_row1a', M.h], ['g1b', 'x_row1b', M.h], ['g2a', 'x_row2a', M.g], ['g2b', 'x_row2b', M.g], ['g3a', 'x_row3a', M.g], ['g3b', 'x_row3b', M.g]].map(([id, at, model]) => ({ id, name: '差役', model, at, if: '!flag.tq_night' })),
+      ...[['g1a', 'x_row1a', M.h], ['g1b', 'x_row1b', M.h], ['g2a', 'x_row2a', M.g], ['g2b', 'x_row2b', M.g], ['g3a', 'x_row3a', M.g], ['g3b', 'x_row3b', M.g]].map(([id, at, model]) => ({ id, name: id === 'g3a' ? '差役' : '仪仗', model, at, if: '!flag.tq_night' })),
       { id: 'monk', name: '老僧', model: M.monk, at: 'x_monk', if: 'flag.tq_night' },
     ],
     hotspots: [

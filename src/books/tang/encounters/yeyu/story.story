@@ -51,6 +51,11 @@
 @cam x_yy_desk near
 @look me x_yy_desk
 : 桌上铺着一张信纸。开头五个字：君问归期，未……第六个字还没写。
+@fx gold x_yy_desk+.2,.46,0 .5
+@wait 450
+@fx drip x_yy_edge+0,2.1,0 1
+@api yyDrip
+@wait 550
 @cam li~me mid
 我: 有人问您哪天回去？
 @act li think 1.6
