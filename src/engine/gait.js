@@ -11,17 +11,18 @@ export function legsOf(root) {
   for (const s of SIDES) { const th = b('thigh_' + s), sh = b('shin_' + s), ft = b('foot_' + s); if (!th || !sh || !ft) return null; const A = p(th), K = p(sh), F = p(ft), l1 = A.distanceTo(K), l2 = K.distanceTo(F), k = (l1 + l2) / LEG, y0 = root.getWorldPosition(V()).y, inv = ft.matrixWorld.clone().invert(); L.push({ th, sh, ft, l1, l2, k, sole: [V(F.x, y0, F.z - .045 * k).applyMatrix4(inv), V(F.x, y0, F.z + .125 * k).applyMatrix4(inv)], off: V(), dy: 0, on: null, lx: 0, lz: 0, px: 0, pz: 0, pa: 0, st: 0, sx: 0, sz: 0, sa: 0 }); }
   return { hips, L, k: L[0].k, leg: L[0].l1 + L[0].l2, skirt: SKIRT.map(b), drop: 0 };
 }
-const MEM = new WeakMap();
+const MEM = new WeakMap(), KNOWN = { slow: 1.05, fast: 1.6 }; // 外面做好的走路，两步多长是给定的（脚跟到脚掌滚过去，按脚底一点量会量短）
 /** 量一段原地走/跑：{ T 周期, speed 触地那只脚往后扫的速度 = 该配的地速, ph 左脚触地中点, low 脚底最低处 }。量不出返回 null */
 export function measureGait(clip, root0) {
   const L0 = legsOf(root0); if (!L0) return null; const key = L0.leg.toFixed(2); let m = MEM.get(clip); if (!m) MEM.set(clip, m = {}); if (key in m) return m[key];
   const root = skClone(root0); root.position.set(0, 0, 0); root.rotation.set(0, 0, 0); const legs = legsOf(root), mx = new THREE.AnimationMixer(root), N = 48, T = clip.duration, S = [[], []]; mx.clipAction(clip).play();
   for (let i = 0; i < N; i++) { mx.setTime(T * i / N); root.updateMatrixWorld(true); legs.L.forEach((l, f) => S[f].push(l.sole.map((s) => l.ft.localToWorld(s.clone())))); }
   const low = Math.min(...S.flat(2).map((p) => p.y)); let sum = 0, n = 0, cx = 0, cy = 0, on = 0; for (const f of [0, 1]) { const lo = Math.min(...S[f].flat().map((p) => p.y)); for (let i = 0; i < N; i++) { const a = S[f][i], b = S[f][(i + 1) % N], j = a[0].y < a[1].y ? 0 : 1; if (a[j].y - lo > .022 * legs.k) continue; if (f === 0) { cx += Math.cos(i / N * TAU); cy += Math.sin(i / N * TAU); on++; } if (b[j].y - lo > .022 * legs.k) continue; sum += (a[j].z - b[j].z) / (T / N); n++; } }
-  mx.stopAllAction(); mx.uncacheRoot(root); const speed = n ? sum / n : 0; return m[key] = speed > .1 ? { T, speed, ph: (Math.atan2(cy, cx) / TAU + 1) % 1, duty: on / N, low } : null;
+  mx.stopAllAction(); mx.uncacheRoot(root); const kn = KNOWN[/^w_.*_(slow|fast)$/.exec(clip.name)?.[1]], speed = kn ? kn * L0.leg / LEG / T : n ? sum / n : 0; return m[key] = speed > .1 ? { T, speed, ph: (Math.atan2(cy, cx) / TAU + 1) % 1, duty: on / N, low } : null;
 }
-/** 地速 → 跑的成分、步幅倍数、每秒几个周期 */
-export function pace(v, w, r, leg) {
+/** 地速 → 跑的成分 a、快走的成分 b、步幅倍数、每秒几个周期。m：有慢走快走两段时的快走，w 就是慢走 */
+export function pace(v, w, r, leg, m) {
+  if (m) { const sf = Math.sqrt(leg / LEG), u = v / sf, a = r ? smooth(clamp(0, 1, (u - 2.05) / 2.3)) : 0, b = clamp(0, 1, (u - .95) / .65), nat = (w.speed * w.T * (1 - b) + m.speed * m.T * b) * (1 - a) + (r ? r.speed * r.T * a : 0), fw = u < .95 ? .5 + .43 * u : .909 + .14 * (u - .95), f = (fw * (1 - a) + (1.18 + .16 * (u - 2)) * a) / sf, S = clamp(.4, 1.32 + .16 * a, v / f / nat); return { a, b, S, f: v / (nat * S) }; }
   const sf = Math.sqrt(leg / LEG), u = v / sf, a = r ? smooth(clamp(0, 1, (u - 2.05) / 2.3)) : 0, nat = w.speed * w.T * (1 - a) + (r ? r.speed * r.T * a : 0), f = (u < 1.4 ? .55 + .32 * u : u < 2 ? 1 + .3 * (u - 1.4) : 1.18 + .16 * (u - 2)) / Math.sqrt(leg / LEG), S = clamp(.55, 1.32 + .16 * a, v / f / nat); return { a, S, f: v / (nat * S) };
 }
 const qa = Q(), qb = Q(), qc = Q(), qd = Q(), q1 = Q(), q2 = Q(), A = V(), K = V(), F = V(), T = V(), C = V(), D = V(), E = V(), P = V(), N = V(), H = V(), UPV = V(0, 1, 0), I = Q();

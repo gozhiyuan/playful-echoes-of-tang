@@ -752,7 +752,10 @@
 @novel 院门一开，他梦里的山也塌了半边，石门从当中裂开。有人下来了，穿着彩虹，骑着风，密密麻麻，像地里的麻。老虎在弹瑟，只会一个音。李白仰着脸，没有喊。我头一回见他看见好东西不喊。
 @plate tm_xian
 : 有人下来了。穿着彩虹，骑着风。一个，两个，密密麻麻，像地里的麻。
+@cam xian_hu mid
+@api tiger &
 : 一头老虎在弹瑟，只会一个音。铮。
+@cam xian wide
 @if flag.tm_he_seen
   @cam xian_he mid
   @act he laugh 2 &

@@ -45,7 +45,8 @@ def lo(src,out,cloth=2900,flesh=4300,keep=None):
 if __name__=='__main__':
     D=Path(sys.argv[1]);man=json.load(open(M/'manifest.json'));raw=open(M/'manifest.json').read()
     for i in sys.argv[2:]:
-        j,_,acc=read(D/f'{i}.glb');k=rig(j);old=rig(read(M/f'{i}.glb')[0])
+        new=not (M/f'{i}.glb').exists();j,_,acc=read(D/f'{i}.glb');k=rig(j);old=k if new else rig(read(M/f'{i}.glb')[0])
+        if new:man[i]=dict(scale=(k.scale or [1])[0])   # 头一回收的人：没有旧的可比，manifest 里新开一条
         assert k.joints==old.joints,f'{i} 骨头对不上';assert k.scale==old.scale,f'{i} 比例变了 {old.scale}→{k.scale}'
         dev=max(np.abs(k.pos[n]-old.pos[n]).max() for n in k.pos);assert dev<.08,f'{i} 骨头位置差 {dev:.3f}';leg=max(np.abs(k.pos[n]-old.pos[n])[1] for n in k.pos if n[:4] in('foot','shin','toe_','calf'));assert leg<.005,f'{i} 腿长变了 {leg:.3f}，现有的步子和坐姿会踩空'
         keys=[t for m in j['meshes'] for t in m.get('extras',{}).get('targetNames',[])];miss={'sit','kneel','Blink','Smile','Concern','Speak','Anger','Wide'}-set(keys);assert not miss,f'{i} 缺 {miss}'

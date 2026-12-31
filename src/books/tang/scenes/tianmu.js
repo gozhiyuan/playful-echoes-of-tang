@@ -4,6 +4,7 @@
 // 梦里：西南一大片水，北边楼的位置是一座崖，二楼平座那么高就是崖顶；从崖顶往东有坡道下到林子，林子南头是石门。
 import * as K from '../../../engine/arch.js';
 import * as T from 'three';
+import { loadModel } from '../../../engine/actors.js';
 import { crowd } from '../../../engine/crowd.js';
 const PI = Math.PI, JAR = [-2.5, 6], GATE = [8, 13], LADX = 3, RX = 8.3;
 const WOOD = { column: '#8f6c4c', beam: '#7c5b40', beam2: '#8a6a4a', door: '#77563c', lattice: '#6a4c38', plaster: '#dcc9a4', tile: '#6f7470', ridge: '#565c5a', gold: '#a08050', soffit: '#a88c66' };
@@ -61,7 +62,7 @@ export default {
     p('wood', 8.4, 3.2); p('wood_b', 7.2, 1.7, 110); p('pile', 11.3, 4.9, -90, .82); p('pile_l', 9.9, 6, -120); p('pile_me', 9.3, 4.4, 80); p('stove', 10.7, -1.6, 35); p('stove_out', 8.9, 1.6, 160); p('stove_me', 10, -.5, 90);
     p('gate', 8, 11.4); p('gate_b', 7.1, 9.7, 0); p('ygate', 8, 12); p('ygate_in', 8, 12.15, 180); p('ygate_p', 6.8, 11.4, 45); p('ygate_you', 7.9, 9.5, 0); p('ygate_push', 8, 11.75, 0); p('ygate_side', 9.7, 11.5, -100); p('xian_me', 8.7, 9.4, 0); p('laolu', 8.2, 11, 190); p('qin_p', 6.9, 10.4, 160); p('gate_in', 7.6, 9.8, 0); p('gate_go', 8, 11.9, 0); p('gate_me', 8.5, 8.9, 0); p('gate_far', 8.1, 15.2, 0);
     // 神仙落脚的云（比门槛低一点到高一点）
-    p('xian_lu', 6.7, 18.6, 180, .9); p('xian_du', 9.6, 19.4, 190, 1.2); p('xian_he', 4.6, 23.5, 165, 3.1); p('xian_bird', 5.7, 23.7, 165, 3.1); p('xian_xm', 10.9, 21.5, 200, 1.7); p('xian_old', 8.4, 27, 180, 2.1);
+    p('xian_lu', 6.7, 18.6, 180, .9); p('xian_du', 9.6, 19.4, 190, 1.2); p('xian_he', 4.6, 23.5, 165, 3.1); p('xian_bird', 5.7, 23.7, 165, 3.1); p('xian_xm', 10.9, 21.5, 200, 1.7); p('xian_old', 8.4, 27, 180, 2.1); p('xian_hu', 11.6, 17.4, 209, 1.1);
     // ================= 院子 =================
     let lidY = null, leavesY = [], quilt;
     w.inEra(746, (G) => {
@@ -153,7 +154,7 @@ export default {
         w.onUpdate((t, dt) => { const U = X.userData; if (!X.visible) return; U.t += dt; cr.people.forEach((q, i) => { const k = Math.min(1, Math.max(0, (U.t - q._d) / 6)), e = 1 - (1 - k) ** 3; q.y0 = q._y + (1 - e) * 15 + Math.sin(t * .8 + i) * .08; O.position.set(q.x, q.y0, q.z); O.rotation.y = i; O.scale.setScalar(1.05); O.updateMatrix(); cl.setMatrixAt(i, O.matrix); }); still.forEach((q, i) => { O.position.set(q.x, q.y, q.z); O.rotation.y = i * 2; O.scale.setScalar(i === 2 || i === 3 ? 1.9 : 1.25); O.updateMatrix(); cl.setMatrixAt(cr.people.length + i, O.matrix); }); cl.instanceMatrix.needsUpdate = true; });
         X.add(N.puffs({ n: 60, at: [8, -1.4, 34], spread: [26, 1.2, 17], size: [6, 13], rise: .1, color: '#e9f6f4', alpha: .4, seed: 5, life: 14, drift: [.3, 0] }));
         // 老虎弹瑟，只会一个音
-        const tg = new T.Group(), o1 = '#f0913a', q = [N.ball(.36, { color: o1, pos: [0, .42, 0], scale: [.9, 1.2, .85] }, 3), N.ball(.27, { color: '#f0a44a', pos: [0, .98, .16], scale: [1.08, .92, .95] }, 3), N.ball(.13, { color: '#fbeedd', pos: [0, .9, .37], scale: [1.2, .8, .8] }, 2), N.ball(.035, { color: '#4a2a2a', pos: [0, .95, .47] }, 1), N.ball(.2, { color: '#fbeedd', pos: [0, .46, .21], scale: [.9, 1.3, .7] }, 2)]; for (const s of [-1, 1]) { q.push(N.ball(.085, { color: o1, pos: [s * .2, 1.2, .08] }, 2), N.ball(.03, { color: '#2a1a14', pos: [s * .1, 1.02, .39] }, 1), N.tube([[s * .27, .66, .1], [s * .34, .42, .32], [s * .22, .4, .56]], [.09, .08, .075], { color: o1 }, 7), N.ball(.15, { color: o1, pos: [s * .27, .12, .26], scale: [.9, .7, 1.5] }, 2)); for (let i = 0; i < 4; i++) q.push(N.box(.18, .035, .03, { color: '#3a241c', pos: [s * .3, .3 + i * .14, .04], rot: [0, s * .5, s * .25] })); for (let i = 0; i < 2; i++) q.push(N.box(.1, .022, .02, { color: '#3a241c', pos: [s * .24, .94 + i * .08, .27], rot: [0, s * 1, 0] })); } for (let i = 0; i < 3; i++) q.push(N.box(.14 - i * .03, .022, .02, { color: '#3a241c', pos: [0, 1.1 + i * .045, .39 - i * .05], rot: [-.5, 0, 0] })); q.push(N.tube([[0, .15, -.3], [.35, .2, -.55], [.5, .55, -.6], [.42, .85, -.5]], [.05, .05, .045, .03], { color: o1 }, 6), N.box(1.5, .09, .34, { color: '#6d2f24', pos: [0, .3, .68] })); for (let i = 0; i < 9; i++) q.push(N.box(1.4, .008, .008, { color: '#f4e4b8', pos: [0, .355, .55 + i * .032] })); tg.add(N.mesh(q, N.solidMat({ tex: 'none', emissive: .12 }))); tg.position.set(11.6, 1.1, 17.4); tg.rotation.y = PI + .5; tg.scale.setScalar(1.15); X.add(tg); const cg2 = N.mesh(cg, CM, { cast: false }); cg2.scale.setScalar(1.7); cg2.position.set(11.6, 1.12, 17.4); X.add(cg2); X.userData.tiger = tg; }
+        const tg = new T.Group(); loadModel('tiger').then((m) => { if (m.missing) return; const mx = new T.AnimationMixer(m.root), A = Object.fromEntries(m.clips.map((c) => [c.name, mx.clipAction(c)])); A.pluck.setLoop(T.LoopOnce); A.pluck.clampWhenFinished = true; A.idle.play(); tg.add(m.root); X.userData.tiger = { mx, A, t: -1 }; }); tg.position.set(11.6, 1.1, 17.4); tg.rotation.y = PI + .5; tg.scale.setScalar(1.15); X.add(tg); const cg2 = N.mesh(cg, CM, { cast: false }); cg2.scale.setScalar(1.7); cg2.position.set(11.6, 1.12, 17.4); X.add(cg2); }
       const lb = w.lamp(LADX, 5.6, -10.6, 9, '#ffcf9a', .9, false), lk = w.lamp(-5, 2.6, 1.4, 9, '#9fb8f0', 1, false), lw = w.lamp(8, 3, 4.6, 9, '#a9d8e0', .8, false), lx = w.lamp(8, 3, 16.5, 12, '#e8fbff', .8, false), lh = w.lamp(3.6, 1.6, 5.4, 6, '#cfdcff', .8, false);
       w.onUpdate(() => { lb.on = w.timeName === 'dawn' ? 1 : .3; lk.on = lw.on = lh.on = 1; lx.on = X.visible ? 2 : .8; });
     });
@@ -170,7 +171,7 @@ export default {
       if (w.guests) { const v = !!has('flag.m_gate && !flag.tm_done'); if (w.guests.on !== v) w.guests.set(v); }
       if (w.hen) { const c = !!has('flag.tm_cock'); if (c && w.henT === undefined && w.app.runner?.busy) w.henT = 0; if (!c) w.henT = undefined; if (w.henT < 1.6) { w.henT += dt; w.hen.position.y = 3.42 + Math.abs(Math.sin(w.henT * 5.5)) * .42 * Math.max(0, 1 - w.henT / 1.6); } }
       if (w.boat) { w.boat.position.y = .03 * Math.sin(t * 1.1); w.boat.rotation.z = .02 * Math.sin(t * .9); }
-      if (w.hen) w.hen.rotation.z = .03 * Math.sin(t * .7); if (X.userData.tiger) X.userData.tiger.rotation.x = Math.max(0, Math.sin(t * 1.4)) * .09;
+      if (w.hen) w.hen.rotation.z = .03 * Math.sin(t * .7); { const G = X.visible && X.userData.tiger; if (G) { if (G.t >= 0) { const b = G.t; G.t += dt; if (b < .72 && G.t >= .72) w.app.audio?.sfx?.('pluck', .8); if (G.t >= 3) { G.t = -1; G.A.idle.reset().play(); G.A.idle.crossFadeFrom(G.A.pluck, .3); } } G.mx.update(dt); } }
       // 贴着水面朝月亮飞：D 是月亮的方向，R 是右手边。镜头三个角度：front 迎面偏侧，back 跟在后头看月亮，low 贴水仰看
       if (fl) { const L = fl; L.t += dt; const up = Math.min(1, L.t / 2.4), e = up * up * (3 - 2 * up), D = [-.465, .885], R = [-.885, -.465]; L.s += dt * 5.2 * e * Math.max(.12, 1 - L.s / 105); const P = (f, r, h) => [L.o[0] + D[0] * (L.s + f) + R[0] * r, h, L.o[2] + D[1] * (L.s + f) + R[1] * r], sway = (k) => .5 * Math.sin(L.t * .8 + k);
         L.e = e; for (const [o, f, r, h, tilt, k] of [[L.li, .5, sway(0), 1.05, 1.05, 0], [L.me, -1.5, 1.5 + sway(2), .75, .9, 2]]) if (o) { const q = P(f, r, h + .16 * Math.sin(L.t * 1.3 + k)); o.fly = true; o.path = null; o.pos.set(lerp(o._f0.x, q[0], e), q[1] * e, lerp(o._f0.z, q[2], e)); o.yaw = o.targetYaw = Math.atan2(D[0], D[1]) - .16 * Math.cos(L.t * .8 + k); o.g.rotation.order = 'YXZ'; o.g.rotation.x = tilt * e; o.g.rotation.z = -.16 * e * Math.cos(L.t * .8 + k); }
@@ -182,6 +183,7 @@ export default {
         for (const [n, d, r, back] of [['L', 1, .98 + .16 * s, .5], ['R', -1, .74 - .16 * s, .72]]) { turn(B('upperarm_' + n), 0, 0, 1, d * r * e); turn(B('upperarm_' + n), 0, 1, 0, d * back * e * .6); } turn(B('thigh_R'), 1, 0, 0, .2 * e); turn(B('shin_R'), 1, 0, 0, (.34 + .08 * s) * e); }; };
     const drop = () => { if (!fl) return; for (const o of [fl.li, fl.me]) if (o) { o.fly = false; o.g.rotation.x = o.g.rotation.z = 0; o.pos.y = 0; } fl = null; };
     w.api = { ...w.api,
+      /** 梦里那头老虎拨一下弦，低头听 */ tiger() { const G = X.userData.tiger; if (!G) return; G.t = 0; G.A.pluck.reset().play(); G.A.pluck.crossFadeFrom(G.A.idle, .2); return new Promise((r) => setTimeout(r, 1500)); },
       // 一夜飞度镜湖月：两个人贴着水面绕湖飞，念多久飞多久；land 落到对岸
       fly(g) { const li = w.actors.get('libai'), me = g.pl; for (const o of [li, me]) if (o) { o._f0 = o.pos.clone(); o.path = null; } li?.setPose?.('idle'); me.setPose('idle'); glide(li, 0); glide(me, 1.9); fl = { t: 0, s: 0, li, me, o: li ? li.pos.toArray() : me.pos.toArray(), view: 'front', cut: 1 }; }, look(g, v) { if (fl) { fl.view = v; fl.cut = 1; } },
       land(g) { const L = fl; drop(); for (const o of [L?.li, g.pl]) o?.setPose?.('idle'); },
