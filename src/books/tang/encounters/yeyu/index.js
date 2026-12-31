@@ -2,6 +2,7 @@
 import story from './story.story?raw';
 import { addArt } from '../../../../ui/cardart.js';
 import { addPoints, onFlags, sounds } from '../_kit.js';
+import { xinZhi } from '../../props.js';
 import { room, blank, P0, POOL, LIFT } from './set.js';
 const M = { li: 'lishangyin', she: 'villager_f', friend: 'villager_m' };
 function setup(w, game) {
@@ -20,7 +21,7 @@ function setup(w, game) {
 addArt({
   x_xichuang(b) { const { g } = b; b.wash([[0, 0], [300, 0], [300, 420], [0, 420]], '#26323f', .78, 3); b.soft(b.blob(168, 262, 120, 120, .2), '#e6a552', .55, 34); g.save(); g.fillStyle = 'rgba(246,226,176,.88)'; g.fillRect(74, 92, 152, 178); g.strokeStyle = 'rgba(58,38,30,.9)'; g.lineWidth = 7; g.strokeRect(74, 92, 152, 178); g.lineWidth = 2.6; g.beginPath(); for (let i = 1; i < 6; i++) { g.moveTo(74 + i * 25.4, 92); g.lineTo(74 + i * 25.4, 270); } for (let i = 1; i < 6; i++) { g.moveTo(74, 92 + i * 29.6); g.lineTo(226, 92 + i * 29.6); } g.stroke(); g.fillStyle = '#efe2c6'; g.fillRect(143, 296, 13, 62); g.fillStyle = '#ffd46a'; g.beginPath(); g.ellipse(149, 284, 6, 14, 0, 0, 7); g.fill(); g.strokeStyle = 'rgba(205,220,228,.35)'; g.lineWidth = 1.2; g.beginPath(); for (let i = 0; i < 46; i++) { const X = (i * 67) % 300, Y = (i * 113) % 400; g.moveTo(X, Y); g.lineTo(X - 5, Y + 24); } g.stroke(); g.restore(); },
 });
-const xin = (N, L) => N.mesh([N.box(.21, .004, .29, { color: '#f1e7cf' }), ...L.flatMap((n, c) => Array.from({ length: n }, (_, i) => N.box(.016 + (i * 5 + c) % 3 * .003, .002, .018, { color: '#3a332e', pos: [.075 - c * .046, .003, -.115 + i * .034] })))]);
+const SHI = ['君问归期未有期', '巴山夜雨涨秋池', '何当共剪西窗烛', '却话巴山夜雨时'];
 export default {
   id: 'yeyu', title: '夜雨寄北', poet: '李商隐', year: '大中年间（847—858）', place: 'gorge', unlock: 'reach.ch7', lead: { ch: 'ch6', hear: '白帝城的积雨里，映着一扇点蜡烛的窗。', miss: '石阶的积雨里有一扇窗，你没有低头。' }, card: 'x_xichuang',
   blurb: '漏雨的亭子里有人写信。信上问归期，他写的是归期以后。', models: M,
@@ -46,7 +47,7 @@ export default {
   },
   props: {
     // 信纸：xin0 只写了五个字，xin1 写满四行；剪烛花的剪子；揉掉的纸
-    xin0: (T, N) => xin(N, [5]), xin1: (T, N) => xin(N, [7, 7, 7, 7]),
+    xin0: (T, N) => xinZhi(T, N, ['君问归期未']), xin1: (T, N) => xinZhi(T, N, SHI),
     jianzi: (T, N) => N.mesh([...[-1, 1].flatMap((s) => [N.box(.012, .125, .004, { color: '#8d9496', pos: [s * .007, .1, s * .002], rot: [0, 0, s * .11] }), N.box(.009, .07, .005, { color: '#4a4644', pos: [s * .013, .012, s * .002], rot: [0, 0, s * -.32] }), N.part(new T.TorusGeometry(.021, .0045, 6, 14), { color: '#4a4644', pos: [s * .026, -.036, 0] })]), N.cyl(.005, .005, .012, { color: '#c9b27a', pos: [0, .042, 0], rot: [Math.PI / 2, 0, 0] }, 8)]),
     zhituan: (T, N) => { const g = new T.IcosahedronGeometry(.062, 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = 1 + .22 * Math.sin(x * 97 + y * 61) * Math.cos(z * 83 - y * 47); p.setXYZ(i, x * k, y * k * .8 + .045, z * k); } g.computeVertexNormals(); return N.mesh([N.part(g, { color: '#e9dfc4', jitter: .12 })]); },
     x_candle: (T, N) => { const g = new T.Group(); g.add(N.mesh([N.cyl(.1, .12, .03, { color: '#4a3d35', pos: [0, .015, 0] }, 14), N.cyl(.022, .026, .3, { color: '#e9d9b4', pos: [0, .17, 0] }, 10)]), N.mesh([N.ball(.026, { color: '#ffd878', scale: [.75, 1.9, .75], pos: [0, .37, 0] }, 2)], N.solidMat({ emissive: 1 }))); return g; } },

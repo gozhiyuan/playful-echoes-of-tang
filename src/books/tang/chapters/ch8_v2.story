@@ -352,7 +352,9 @@
   @set c8_h_juan
   @sfx paper
   @if flag.verse_ch1 || flag.verse_ch2 || flag.verse_ch3 || flag.verse_ch4 || flag.verse_ch5 || flag.verse_c6 || flag.verse_ch7
-    @prop kj at m_kjuan model=juan_wo
+    @prop kj at m_kjuan+0,0,-.045 model=juan_wo
+    @cam m_kjuan near
+    @wait 1200
     : 是我的诗。一句一句，都还记得是在哪儿接上的。
     > 有两处不通。他说过，别改。
     @if flag.verse_ch7_off
@@ -362,7 +364,7 @@
       > 我校过几千个“一作”。头一回知道，另外那个字是怎么来的。
     @end
   @else
-    @prop kj at m_kjuan model=juan_bai
+    @prop kj at m_kjuan+0,0,-.045 model=juan_bai
     : 一卷白纸，裁好了，裱好了，连轴头都装上了。
     @cam m_kshu face
     > 有人给我留了地方。

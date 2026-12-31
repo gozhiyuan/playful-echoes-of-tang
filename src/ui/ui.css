@@ -189,6 +189,7 @@ body{position:fixed;inset:0}
 .uline .eot-seal{font-size:26px;transform:scale(1.5);opacity:0;transition:transform .3s .3s cubic-bezier(.3,0,.2,1),opacity .15s .3s}.uline.in .eot-seal{transform:rotate(-3deg);opacity:1}
 .uimg{position:absolute;right:calc(6vw + var(--sar));top:50%;transform:translateY(-54%);display:flex;align-items:flex-start;gap:16px;opacity:0;transition:opacity .5s}
 .uimg.in{opacity:1}
+.uimg.at-l{right:auto;left:calc(6vw + var(--sal))}.uimg.mv{opacity:0;transition:opacity .16s}
 .uimg .halo{position:absolute;inset:-30% -34% -32% -40%;background:var(--tex-paper);mask:var(--tex-wash) center/100% 100% no-repeat;transform:scale(.35);opacity:0;transition:transform 1.1s var(--ease),opacity .5s}
 .uimg.in .halo{transform:none;opacity:.96}
 .uimg .uc{position:relative;width:min(24vh,190px);aspect-ratio:5/7;mask:var(--tex-blot) center/20% 20% no-repeat;transition:mask-size 1.3s .1s var(--ease)}
@@ -475,7 +476,7 @@ body{position:fixed;inset:0}
  .cx-w{padding:0 18px 8px}.cx-l{width:100%;padding:0}.cx-r{display:none;margin:0;border:0}.reading .cx-l{display:none}.reading .cx-r{display:flex}.cx-b{display:inline-flex!important;align-self:flex-start;margin-left:-14px!important}.cx-d{padding:4px 4px 10px}.cx-in{margin:0}.cx-in p{font-size:18px}.cx-in h3{font-size:36px}.lg span:last-child{display:none}.lg .eot-seal{display:inline-block}.cx{min-height:50px}
  .qs{padding:4px 20px 20px}.q-main p{font-size:29px}.q-road{flex-wrap:wrap;gap:8px 0}.qr{flex:0 0 33.33%}
  .st{grid-template-columns:1fr;padding:0 20px 24px}.sg{flex:1}.sr{gap:10px}.sr>span{width:2.8em}
- .uimg{right:50%;transform:translate(50%,-60%)}.uimg .uc{width:36vw}.uline{right:8px;top:calc(66px + var(--sat));padding-right:40px}.minors{width:100%;top:calc(150px + var(--sat))}.meter{top:calc(84px + var(--sat));width:56vw}
+ .uimg,.uimg.at-l{left:auto;right:50%;transform:translate(50%,-60%)}.uimg .uc{width:36vw}.uline{right:8px;top:calc(66px + var(--sat));padding-right:40px}.minors{width:100%;top:calc(150px + var(--sat))}.meter{top:calc(84px + var(--sat));width:56vw}
  .hist-p{padding-left:20px}.hl{grid-template-columns:3.4em 1fr;gap:10px}.gz-hint{bottom:calc(13% + var(--sab))}
 }
 @media (max-width:900px) and (min-aspect-ratio:4/5) and (min-height:501px){.st{grid-template-columns:1fr}}
