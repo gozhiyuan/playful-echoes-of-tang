@@ -131,8 +131,7 @@
 : 他踩上水。水没有沉下去，他也没有。
 @act libai beckon 1.6
 @api fly
-@wait 2400
-@image jinghuyue
+@wait 3600
 @plate tm_fly
 : 我们就这么过了湖。没有船，没有翅膀，也没有人问凭什么。
 @api look back
@@ -147,6 +146,8 @@
   我: 慢点！底下是缸！
   李白|surprise: 什么缸？
   我: ……没什么。
+@image jinghuyue
+@wait 1600
 @fade paper 450
 @set m_flew
 @api land

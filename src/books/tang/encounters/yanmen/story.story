@@ -528,7 +528,7 @@
 : 门房舔了舔笔。
 @wait 600
 @look menfang menfang/L
-@hand menfang menfang+.12,1.16,.3 R rub=.03 stay &
+@hand menfang menfang+-.24,1.04,.36 R rub=.03 stay &
 @cam menfang near
 @wait 700
 门房: 晋肃。晋……进……
