@@ -723,7 +723,7 @@
 : 他写完，酒劲上来，声音低了下去。
 @goto hezhizhang hz face=seat
 @pose hezhizhang sit
-@cam hezhizhang~me near
+@cam hezhizhang~me near hold
 贺知章: 我是四明人。出来的时候头发是黑的，话是土的。
 贺知章: 如今头发白了，话还是土的。
 ? 想回去吗？
