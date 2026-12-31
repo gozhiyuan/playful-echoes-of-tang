@@ -50,7 +50,7 @@ See `evidence/03_children_expressions.jpg`.
 | gait-child | 0.16–0.19 | 0.31–0.37 | 7.9–9.4 | 13–15 |
 | gait-toddler | 0.14 | 0.27 | 10.6 | 17 |
 
-People take about 2 steps per second. Our walkers move at 1.0–1.7 m/s, so these clips make the feet flutter. See `video/walk_new_gait.mp4` next to `video/walk_production_gait.mp4`. Knee-length skirts and children's skirts also swing forward into a stiff tent (`pingyang`, side view), and the arms hang straight.
+People take about 2 steps per second. Our walkers move at 1.0–1.7 m/s, so these clips make the feet flutter. See `video/walk_new_gait.mp4` next to `video/walk_production_gait.mp4` (both show the 3.5 models; 1.0 m/s first, then 1.7 m/s). Knee-length skirts and children's skirts also swing forward into a stiff tent (`pingyang`, side view), and the arms hang straight.
 
 **Fix:** make two walks per group: a stroll at 0.9–1.0 m/s (about 1.05 m per two steps for adults) and a brisk walk at 1.6 m/s (about 1.6 m per two steps). Scale stride by leg length for children. Keep both feet planted without sliding. Bend the elbows slightly; robe wearers can keep the hands together in front.
 
