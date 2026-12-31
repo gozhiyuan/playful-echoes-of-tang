@@ -2,7 +2,7 @@
 import { painted } from '../../../engine/painted.js';
 const cl = (x) => Math.max(0, Math.min(1, x)), ss = (a, b, x) => { const k = cl((x - a) / (b - a)); return k * k * (3 - 2 * k); };
 export default { id: 'c6_baidi', async create(S) {
-  const [L1, L2, L3, L4] = S.lines.map((l) => l.start), D = S.dur, go = S.cue('launch') || 3.4, open = S.cue('open') || 24.6, v = S.aspect < 1; S.titleColor = '#2b2320'; S.titleEnd = go + 1.6; S.titleCard?.(); S.subtitles.color = '#2a2320';
+  const [L1, L2, L3, L4] = S.lines.map((l) => l.cut ?? l.start), D = S.dur, go = S.cue('launch') || 3.4, open = S.cue('open') || 24.6, v = S.aspect < 1; S.titleColor = '#2b2320'; S.titleEnd = go + 1.6; S.titleCard?.(); S.subtitles.color = '#2a2320';
   // 早年在这儿留过东西的，船过去的时候往回看一眼
   { const F = S.F, q = F.leave_word ? [`石头上那个“${F.leave_word}”字，已经看不见了。`, 'The word I cut in the rock was already out of sight.'] : F.leave_tree === 'tree' ? ['坡上那棵大树，已经看不见了。', 'The great tree on the slope was already out of sight.'] : F.leave_tree === 'pier' ? ['码头边那个树桩，已经看不见了。', 'The stump by the landing was already out of sight.'] : null; if (q) S.say(open + 4.2, open + 8.2, ...q); }
   const near = L2 - 1.1, wild = L3 - .9, blur = L4 - .8, boat = (o = {}) => ({ art: 'run/boat_l', sprite: 1, h: 2.9, cut: .02, order: 20, tilt: (t) => Math.sin(t * 2.3) * .02 + Math.sin(t * 5.1) * .008, ...o });

@@ -3,7 +3,7 @@
 import * as THREE from 'three'; import * as N from '../../../engine/nature.js'; import * as A from '../../../engine/arch.js'; import { FX, C } from '../../../engine/cinefx.js'; import { mulberry } from '../../../engine/paint.js';
 export default { id: 'x_weicheng', async create(S) {
   S.sq = 1.38; const fx = new FX(S), E = S.ease, L = S.lines, U = S.post.u, port = S.aspect < 1, D = S.dur, cl = (x) => Math.max(0, Math.min(1, x)), sg = (t, a, b) => cl((t - a) / (b - a)), io = (t, a, b) => E.inOut(sg(t, a, b)), mix = (a, b, k) => a + (b - a) * k;
-  const s = L.map((l) => l.start), e = L.map((l) => l.end), pour = S.cues.pour, drop = S.cues.drop, west = S.cues.west, back = S.cues.back; S.sky.visible = false; S.titleColor = '#25302e'; S.titleEnd = s[0] - .2;
+  const s = L.map((l) => l.cut ?? l.start), e = L.map((l) => l.end), pour = S.cues.pour, drop = S.cues.drop, west = S.cues.west, back = S.cues.back; S.sky.visible = false; S.titleColor = '#25302e'; S.titleEnd = s[0] - .2;
   const c1 = s[0] - .9, c2 = s[1] - .5, c3 = pour - .5, c4 = s[2] - .3, c5 = drop - 1.2, c6 = west, c7 = back;
   const W = fx.group(), Y = fx.group(); // W 渭城  Y 阳关外
   const fm = N.foliageMat(), put = (g, p, x, z, deg = 0, y = 0, k = 1) => { const q = A.pc(); A.put(q, p, x, y, z, deg, k); if (q.s.length + q.g.length) g.add(N.mesh(A.geo(q))); if (q.f.length) g.add(N.mesh(N.merge(q.f), fm)); };

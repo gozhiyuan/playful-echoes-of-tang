@@ -24,7 +24,7 @@ const water = (par, o) => K.add(par, new THREE.PlaneGeometry(44, 16), K.flat({ u
   float a=smoothstep(0.,.05,y)*uK;gl_FragColor=vec4(c,a*uR);}` }), o);
 
 export default { id: 'c7_wenyue', async create(S) {
-  const s = S.lines.map((l) => l.start), D = S.dur, v = S.aspect < 1, U = S.post.u; S.sky.visible = false; U.uLine.value = 0; U.uSat.value = 1.04; U.uBloom.value = .5; U.uVig.value = .9; U.uGrain.value = .9;
+  const s = S.lines.map((l) => l.cut ?? l.start), D = S.dur, v = S.aspect < 1, U = S.post.u; S.sky.visible = false; U.uLine.value = 0; U.uSat.value = 1.04; U.uBloom.value = .5; U.uVig.value = .9; U.uGrain.value = .9;
   S.subtitles.color = '#f2ead6'; S.titleColor = '#f2ead6'; S.titleEnd = s[0] - .5;
   const HH = v ? 6.37 : 3.64, MY = (v ? .36 : .34) * HH, dy = MY - 1.24; // 所有与月有关的布景整体上移 dy
   const q = { ask: S.cues.ask || s[1], anc: S.cues.ancient || s[10], str: S.cues.stream || s[12], end: S.cues.end || S.lines[15].end + 1 };

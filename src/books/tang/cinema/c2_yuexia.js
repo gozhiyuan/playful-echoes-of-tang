@@ -4,7 +4,7 @@
 import * as THREE from 'three'; import * as N from '../../../engine/nature.js'; import { G, mulberry, paintMat } from '../../../engine/paint.js'; import { FX, C, boulder } from '../../../engine/cinefx.js';
 export default { id: 'c2_yuexia', async create(S) {
   const fx = new FX(S), E = S.ease, L = S.lines, U = S.post.u, port = S.aspect < 1, cl = (x) => Math.max(0, Math.min(1, x)), mix = (a, b, k) => a + (b - a) * k, sg = (t, a, b) => cl((t - a) / (b - a)), io = (t, a, b) => E.inOut(sg(t, a, b)), V3 = (...a) => new THREE.Vector3(...a);
-  const s = L.map((l) => l.start), e = L.map((l) => l.end), D = S.dur; S.sky.visible = false; S.titleColor = '#e6e1d0'; S.subtitles.color = '#ece7d6';
+  const s = L.map((l) => l.cut ?? l.start), e = L.map((l) => l.end), D = S.dur; S.sky.visible = false; S.titleColor = '#e6e1d0'; S.subtitles.color = '#ece7d6';
   // 剪辑点
   const c1 = s[1] - .5, c2 = s[2] - .4, c3 = s[3] - .35, c4 = s[5] - .3, dance = S.cues.dance ?? s[8] - .4, c6 = Math.min(dance, s[8] - .3), brk = s[9] + 2.3, pr = s[3] + 2.45, prE = pr + 4.1, gone = e[10] - .58, c7 = e[10] + .22, c8 = s[12] - .3, c9 = Math.min(e[13] + .4, D - 7.5);
   const A = fx.group(), B = fx.group(); // A 花园  B 月上之舞

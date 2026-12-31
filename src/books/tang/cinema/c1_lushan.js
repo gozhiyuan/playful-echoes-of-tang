@@ -3,7 +3,7 @@ import { painted, duo } from '../../../engine/painted.js';
 import * as THREE from 'three'; import * as N from '../../../engine/nature.js'; import { G, mulberry } from '../../../engine/paint.js'; import { FX, C, boulder, splineGLSL, vec4s } from '../../../engine/cinefx.js';
 const PAPER = '#efe6d2', INDIGO = '#0b1226';
 export default { id: 'c1_lushan', async create(S) {
-  const fx = new FX(S), { seg, ease: E } = S, L = S.lines, U = S.post.u, cl = (x) => Math.max(0, Math.min(1, x)), mix = (a, b, k) => a + (b - a) * k; const sg = (t, a, b) => cl((t - a) / (b - a)), io = (t, a, b) => E.inOut(sg(t, a, b));
+  const fx = new FX(S), { seg, ease: E } = S, L = S.lines.map((l) => ({ ...l, start: l.cut ?? l.start })), U = S.post.u, cl = (x) => Math.max(0, Math.min(1, x)), mix = (a, b, k) => a + (b - a) * k; const sg = (t, a, b) => cl((t - a) / (b - a)), io = (t, a, b) => E.inOut(sg(t, a, b));
   const l1 = L[0], l2 = L[1], l3 = L[2], l4 = L[3], sil = S.cues.silence ?? l3.end - .2, burst = S.cues.burst ?? l4.start - .1, D = S.dur;
   const tA = l2.start - .5, tDive = l3.start - 1.1, tEp = D - 4.4; S.subtitles.hide = [2, 3]; S.sky.visible = false; const port = S.aspect < 1;
   // ================= 一 · 紫烟（白描 → 设色） =================

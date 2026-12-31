@@ -52,7 +52,7 @@ function drawHand(x) {
 }
 
 export default { id: 'c5_chunwang', async create(S) {
-  const s = S.lines.map((l) => l.start), D = S.dur; S.sky.visible = false; S.subtitles.color = '#1f1b18'; S.post.u.uSat.value = 1; S.post.u.uBloom.value = .12; S.post.u.uLine.value = 0; const v = S.aspect < 1;
+  const s = S.lines.map((l) => l.cut ?? l.start), D = S.dur; S.sky.visible = false; S.subtitles.color = '#1f1b18'; S.post.u.uSat.value = 1; S.post.u.uBloom.value = .12; S.post.u.uLine.value = 0; const v = S.aspect < 1;
   const bg = K.paper(S.scene, '#e3dfd2', '#cdc7b7', { blot: .55 }), G1 = new THREE.Group(), G2 = new THREE.Group(), G3 = new THREE.Group(), G4 = new THREE.Group(), G5 = new THREE.Group(), G6 = new THREE.Group(); S.scene.add(G1, G2, G3, G4, G5, G6); const mk = K;
   // —— 一、国破山河在 / 二、城春草木深（同一镜）
   const far = K.range(G1, { x0: -30, x1: 30, h: (x) => ridgeA(x * .8 + 9) * 1.3 + 1.4, z: -9, y: -.6, order: 1, bg: '#d6d1c3', tone: .22, edge: .35, cun: .2, fade: [1, 4.5], len: 1.6, seed: .3 }), mt = K.range(G1, { x0: -22, x1: 22, n: 420, h: ridgeA, z: -4, y: -.4, order: 2, bg: '#d6d1c3', tone: .62, edge: 1.15, cun: .85, fade: [1.6, 5], len: 1.8, seed: .7 });

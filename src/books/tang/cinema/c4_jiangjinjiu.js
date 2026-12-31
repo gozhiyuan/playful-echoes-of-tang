@@ -17,7 +17,7 @@ function puffer() {
 const _c = new THREE.Color(), _v = new THREE.Vector3(), mix2 = (a, b, k) => a + (b - a) * Math.min(1, Math.max(0, k));
 export default { id: 'c4_jiangjinjiu', async create(S) {
   const fx = new FX(S), E = S.ease, L = S.lines, U = S.post.u, port = S.aspect < 1, cl = (x) => Math.max(0, Math.min(1, x)), mix = (a, b, k) => a + (b - a) * k, sg = (t, a, b) => cl((t - a) / (b - a)), io = (t, a, b) => E.inOut(sg(t, a, b)), V3 = (...a) => new THREE.Vector3(...a);
-  const s = L.map((l) => l.start - .05), Q = (n, d) => S.cues[n] ?? d, D = S.dur; S.sky.visible = false; S.titleEnd = Math.max(4.6, s[0] - .3);
+  const s = L.map((l) => (l.cut ?? l.start) - .05), Q = (n, d) => S.cues[n] ?? d, D = S.dur; S.sky.visible = false; S.titleEnd = Math.max(4.6, s[0] - .3);
   // 剪辑表
   const cut = { river: 0, sea: s[1] - .1, mirror: Q('mirror', s[2]) - .1, open: Q('drums', s[4]), moon: s[5] - .1, rise: s[6] - .1, coin: s[7] - .15, feast: s[8], cups: s[9], cen: Q('toast', s[10]), dan: Q('toast', s[10]) + (s[11] - s[10]) * .47, clink: s[11], song: s[12], drain: s[14] - .05, sober: s[15] - .1, sages: s[16] - .1, names: s[17] - .25, mural: s[18], host: s[20], pour: s[21], drip: s[22] - 2.5, horse: Q('horse', s[22]), coat: Q('horse', s[22]) + 2.2, call: s[23] - .1, dawn: s[24] - .02, last: 107.4, still: 111, end: D };
   const DROP = [103.9, 106.4, 109.4, 115.4]; // 酒滴落下的时刻，声音里有

@@ -315,6 +315,7 @@ class Mix:
     def voice(s,k,i,t,g=1.,semis=0,drive=0,pan=0.,tr='voice'):
         global FLOW
         if FLOW is None:p=os.path.dirname(os.path.abspath(__file__))+'/flow.json';FLOW=json.load(open(p)) if os.path.exists(p) else {}
+        t0=t
         if k in FLOW:t+=FLOW[k]['move'][i]      # 一联两句靠拢，见 recite_cut.py
         x,sr=sf.read(f'{OUT}/lines/{k}_{i}.wav');new=sr==48000;x=resample_poly(x,147,160 if new else 80)   # 48k 的是新声音：真人样的全频带，不变调、不加失真、不补高频
         if new:semis=drive=0;s.near=.5     # 新声音频带全，同样的混响听着更空：房间与厅堂都减半
@@ -324,7 +325,8 @@ class Mix:
         ex=filt(np.tanh(6*filt(x,2500)),5000,12000);x=x if new else x+.10*ex            # air above the 12k model bandwidth
         e=np.sqrt(np.maximum(uniform_filter1d(x**2,int(.06*SR)),0))+1e-4;x=x*(np.maximum(e,.02)/.1)**(-.25)   # levelling
         if drive:x=np.tanh(x*(1+drive*4))/(1+drive*2.2)
-        s.add(tr,x.astype(F),t,g*3.0,pan);s.lines.append(dict(i=i,start=round(t,3),end=round(t+len(x)/SR,3)));return t+len(x)/SR
+        s.add(tr,x.astype(F),t,g*3.0,pan);s.lines.append(dict(i=i,start=round(t,3),end=round(t+len(x)/SR,3),**(dict(cut=round(t0,3)) if t0<t-.01 else {})));      # cut：这一句的镜头在原来的地方就切进来，声音晚一拍再到
+        return t+len(x)/SR
     def cue(s,name,t):s.cues.append(dict(t=round(t,3),name=name))
     def set(s,tr,g=1.,rev=0.,space='hall',eq=None,body_=None,wid=None,duck=1.):s.fx[tr]=(g,rev,space,eq,body_,wid,duck)
     def render(s,duckdb=6.,auto=None,arc=None):

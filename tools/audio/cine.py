@@ -202,11 +202,11 @@ def c5_chunwang():
     m.wd('xun',"6/:1 3~:3;",16.4,.9,k,.42,.6,.1);m.wd('xun',"4/:1 3:.7 1~:2.4;",22.1,.9,k,.42,.6,.1)
     m.wd('xun',"1'\\:1 7:.6 6~:2.2;",28.,.9,k,.46,.62,.1)
     for t in(34.7,41.2):m.hit('dagu',t,.35,.55,0,.8)
-    m.cue('letter',37.2)
     m.pl('guqin',"3^:1 6^:2",36.0,.8,k,.4,.7);m.pl('guqin',"6,/:1 3~:2 2:1",40.6,.95,k+3,.42,.75)    # moon motif, barely
     m.wd('cello',"3,:2 2,:1 1,~:3 | 7,,:2 6,,~>:4",42.6,1.,k+0,.42,.45,-.2)
     m.pl('guqin',"6,~:4",53.6,1.,k,.42,.8);m.wd('xun',"6/:1.4 3~>:3.4",54.6,.95,k,.36,.55,.1)
     for i,t in enumerate(T):m.voice(K,i,t,1.,-.4)
+    m.cue('letter',m.lines[5]['start']-.4)      # 信跟着“家书抵万金”那一句来
     m.set('voice',1,.10,'cellar');m.set('env',.9,.1);m.set('fire',.7,.1,'cellar');m.set('crow',.10,1.3,'valley');m.set('xun',.85,.8);m.set('guqin',.9,.6);m.set('cello',.5,.5);m.set('perc',.7,.6);m.set('pad',.9,.3)
     return m,-19.5
 def c6_baidi():
@@ -268,7 +268,7 @@ def c7_wenyue():
         if i==10:m.pl('guqin',"6,,~:4",59.2,1,k,.42,.8);m.hit('qing',60.6,.35,.5,0,.75,'bell')
         m.voice(K,i,TL[i],1.0,0)
     m.add('env',stream(24,r,14)*bedenv((0,0),(4,1),(14,1),(23.6,0))(np.arange(24*SR)/SR)[:,None],71,.65)
-    m.cue('ask',TL[1]);m.cue('ancient',TL[10]);m.cue('stream',TL[12]);m.cue('end',91.6)
+    m.cue('ask',m.lines[1]['start']);m.cue('ancient',TL[10]);m.cue('stream',TL[12]);m.cue('end',91.6)
     E=91.6;q=1.0
     for i in range(4):
         ii=12+i;t=E+4*i;ch_=MCH[ii] if i<3 else "1 3 5";b=bass(MBS[ii] if i<3 else '1',k,31)
@@ -299,7 +299,7 @@ def x_huixiang():
     m.ch([43,50,55],21.,7.6,'warm',.34,1.5,2)
     end=m.voice(K,3,L[3]);m.cue('laugh',end+.35);m.wd('dizi',"1':.5 6:.5 5:.5 6:.5 1'~:1.5",end+.3,.3,k+12,.5,.42,.3)
     # 笑完，安静下来：同一支曲子，慢一倍，换成老人听的
-    E=end+2.6;m.cue('still',E);m.ch([38,50,57],E,6.,'str',.42,1.5,3.5);m.ch([62,66,69,74],E+1,5,'choir',.26,2,3.5)
+    E=max(end+2.6,33.8);m.cue('still',E);m.ch([38,50,57],E,6.,'str',.42,1.5,3.5);m.ch([62,66,69,74],E+1,5,'choir',.26,2,3.5)
     m.pl('guqin',"5,^:1 1^:1 2^:1 3~:2 1^:3",E,.85,k,.6,1.);m.wd('erhu',"5:1 6:1 5:.5 3:.5 2~:1.5 1~>:2.6",E+1.2,.8,k,.5,.4,-.2)
     m.add('foley2',droplet(760,r,.06,.6,.3),E+.2,.9)
     m.set('voice',1,.12,'valley');m.set('env',.7,.1);m.set('birds',.9,.7,'valley');m.set('foley',.5,.3);m.set('foley2',.7,.9,'valley');m.set('guqin',1,.5);m.set('xiao',.7,.6,'valley');m.set('dizi',.6,.4);m.set('zheng',.6,.35);m.set('erhu',.6,.5,body_='erhu');m.set('pad',1.1,.3)

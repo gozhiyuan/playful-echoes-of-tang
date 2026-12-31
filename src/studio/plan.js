@@ -26,7 +26,7 @@ export function spread(clip, at, zh, en, lang) {
 }
 /** lang: 'zh'|'en'|'none' 旁白语言 */
 export function plan({ id, mode, lang, rec = lang, stems, level = 'full', tl, poem, script, narr, py, music }) {
-  const D = tl.duration, L = tl.lines || [], P = { id, mode, segs: [], caps: [], cards: [], tracks: [], dark: !!script?.dark }; const cine = A + 'cine/' + id;
+  const D = tl.duration, L = rec === 'en' && tl.en ? tl.lines.map((l, i) => ({ ...l, start: tl.en[i][0], end: tl.en[i][0] + tl.en[i][1] })) /* 英文念得长，还在原来的地方 */ : tl.lines || [], P = { id, mode, segs: [], caps: [], cards: [], tracks: [], dark: !!script?.dark }; const cine = A + 'cine/' + id;
   const cap = (l, a, b) => ({ a, b, zh: poem.lines[l], en: poem.en[l], py: py?.[l], i: l, kind: 'verse' });
   if (mode === 'poem' || !script || !poem) {
     P.dur = D; P.segs.push({ a: 0, b: D, s0: 0, s1: D, title: true }); P.caps = null; P.marks = poem ? [{ t: 0, zh: '片头', en: 'Opening' }, ...L.map((l) => ({ t: l.start - .4, zh: poem.lines[l.i], en: poem.en[l.i] }))] : [];
@@ -66,7 +66,7 @@ export function part(c, b, en) {
   const o = Math.max(0, S[i][0] - .04), e = S[j][1]; return [{ at: c.at + o, dur: e - o, s: S.slice(i, j + 1).map(([x, y]) => [Math.max(0, x - o), y - o]) }, { ...b, say }];
 }
 export function planBeats({ id, mode, lang, rec = lang, level = 'full', tl, poem, beats, narr, nurl, py, M, bed = 'title', amb = {} }) {
-  const P = { id, mode, segs: [], caps: [], cards: [], tracks: [], marks: [], poem }, cine = A + 'cine/' + id, en = lang === 'en', L = tl?.lines || []; let T = 0, mus = null, ambs = [];
+  const P = { id, mode, segs: [], caps: [], cards: [], tracks: [], marks: [], poem }, cine = A + 'cine/' + id, en = lang === 'en', L = rec === 'en' && tl?.en ? tl.lines.map((l, i) => ({ ...l, start: tl.en[i][0], end: tl.en[i][0] + tl.en[i][1] })) : tl?.lines || []; let T = 0, mus = null, ambs = [];
   const endMus = (fo = 1.6) => { if (!mus) return; const m = M?.music?.[mus.k]; if (T - mus.a > 1) P.tracks.push({ url: `${A}music/${mus.k}.mp3`, at: mus.a, off: m?.loopStart || 0, dur: T - mus.a + (fo > 2 ? 0 : .6), gain: .60, loop: m?.loopEnd ? [m.loopStart || 0, m.loopEnd] : [0, 0], fi: mus.a ? 1.4 : .6, fo, bus: 'bed' }); mus = null; };
   const voice = (l, at) => { const q = L.find((x) => x.i === l); if (rec === 'none' || !q) return; const en = rec === 'en', d = en ? (tl.en?.[l]?.[1] ?? q.end - q.start + .8) : q.end - q.start + .7; P.tracks.push({ url: cine + (en ? '_ve' : '_v') + '.mp3', at, off: Math.max(0, q.start - .06), dur: d + .1, gain: en ? 1.15 : 1.25, fi: .02, fo: .15, bus: 'voice' }); };
   const lay = (shots, d, b) => { const w = shots.reduce((a, x) => a + (x.w || 1), 0); shots.forEach((x, i) => { const q = d * (x.w || 1) / w, s = { a: T, b: T + q, cut: x.cut || (i ? 'cut' : 'dip'), beat: b }; if (x.film) Object.assign(s, { film: x.film[0], s0: x.film[1], s1: x.film[2] ?? x.film[1] + q }); else { Object.assign(s, { shot: x, s0: 0, s1: 1 }); const k = x.amb ?? amb[x.set]; if (k) { const z = ambs.at(-1); if (z?.k === k && T - z.b < .1) z.b = T + q; else ambs.push({ k, a: T, b: T + q }); } } if (x.tag || b.tag) P.cards.push({ a: T + .3, b: T + q - .1, type: 'tag', seal: x.tag || b.tag, zh: x.tagZh || b.tagZh, en: x.tagEn || b.tagEn }); P.segs.push(s); T += q; }); };

@@ -19,7 +19,7 @@ SLOW={
 # 没有选定的，首段先录“接着参考音”（jia）和“一句总的语气”（yi）两种，挑好再当示范。
 FILMS={
 'c1_lushan':([(0,3)],None,'年轻人抬头看着瀑布，念自己刚写好的诗。正常说话的声音，新鲜，高兴，从头到尾一个调子，不喊，不夸张，语速从容'),
-'c2_yuexia':([(0,3),(4,7),(8,13)],(0,'yuexia_yi_1'),T['yuexia'][5]),
+'c2_yuexia':([(0,3),(4,7),(8,11),(12,13)],(0,'yuexia_yi_1'),T['yuexia'][5]),
 'c3_luzhai':([(0,3)],None,'在山里轻声念自己写的诗。正常说话的声音，安静，平和，不带气声，从头到尾一个调子，语速从容'),
 'c4_jiangjinjiu':([(0,3),(4,7),(8,11),(12,15),(16,19),(20,24)],(5,'jiangjinjiu_jia_1'),T['jiangjinjiu'][5]),
 'c5_chunwang':([(0,3),(4,7)],(1,'chunwang_bing_1'),T['chunwang'][5]),
@@ -27,6 +27,16 @@ FILMS={
 'x_weicheng':([(0,3)],None,'清早送朋友，念自己写的诗。正常说话的声音，平静，恳切，有点舍不得，从头到尾一个调子，语速从容'),
 'x_huixiang':([(0,3)],None,'老人回到家乡，念自己写的诗。正常说话的声音，感慨，带笑，自嘲，从头到尾一个调子，语速从容'),
 'c6_baidi':([(0,3)],None,'老人站在船头，念自己写的诗。正常说话的声音，轻松，高兴，从头到尾一个调子，不喊，不夸张，语速从容'),
+}
+# 每段选定的录音（文件名）。挑的时候看：字、相邻两句的音高与音色、和示范像不像、有没有只剩气声的句子、快慢
+PICK={
+'c1_lushan':['F_c1_lushan_0_jia_2'],
+'c2_yuexia':['yuexia_yi_1','F_c2_yuexia_1_st_4','F_c2_yuexia_2_sv_1','F_c2_yuexia_3_sv_2'],
+'c3_luzhai':['F_c3_luzhai_0_yi_2'],
+'c4_jiangjinjiu':['F_c4_jiangjinjiu_0_an_2','F_c4_jiangjinjiu_1_an_5','F_c4_jiangjinjiu_2_an_2','F_c4_jiangjinjiu_3_an_2','F_c4_jiangjinjiu_4_an_6','jiangjinjiu_jia_1'],
+'c5_chunwang':['F_c5_chunwang_0_an_3','chunwang_bing_1'],
+'c7_wenyue':['F_c7_wenyue_0_jia_2','F_c7_wenyue_1_an_3','F_c7_wenyue_2_an_2','F_c7_wenyue_3_an_1'],
+'x_weicheng':['F_x_weicheng_0_yi_1'],'x_huixiang':['F_x_huixiang_0_yi_2'],'c6_baidi':['F_c6_baidi_0_jia_1'],
 }
 def text(film,a,b):
     """这几句连成一段的念法稿"""
