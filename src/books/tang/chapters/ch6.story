@@ -2630,10 +2630,12 @@
 @plate c6_palm
 @clasp libai me by=fire
 : 他拉过我的手，翻过来，就着火光看。
+@cam libai~me near cut
 李白|serious: 早上那根桩子上的手印，比我的小一圈。
-@cam libai~me palm
+@cam libai~me palm cut
 @clasp libai me match by=fire
 : 他把自己的手按上来，又拿开。
+@cam libai~me near cut
 李白|serious: 跟你的，一般大。
 @if flag.leave_word
   李白: 石头上那个字，也缺胳膊。

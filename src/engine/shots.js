@@ -142,6 +142,7 @@ export function camPair(g, id, how = 'hands') {
   if (both && Math.hypot(A.pos.x - B.pos.x, A.pos.z - B.pos.z) > 9) return camTo(g, A.id, how === 'wide' ? 'wide' : 'near'); // 隔这么远，一个画框里都成了小点
   if (A && B && !both && Math.hypot(A.pos.x - B.pos.x, A.pos.z - B.pos.z) > 2.4) return camTo(g, A.id, 'near'); // 两双手隔着半个院子，拍正中间就是空地
   let [D, up, fov] = { palm: [1.4, .3, 33], close: [1.15, .12, 32], hands: [1.85, .16, 36], near: [2.5, .25, 38], mid: [3.3, .5, 40], wide: [6.5, 1.8, 44] }[how] || [1.55, .2, 34]; const o = { keep: [A, B].filter(Boolean) };
+  if (how === 'palm' && port(g) && A && B) D = clamp(D, 3.4, (Math.hypot(A.pos.x - B.pos.x, A.pos.z - B.pos.z) + .5) / (Math.tan(fov * 1.32 * Math.PI / 360) * g.world.camera.aspect * 2)); // 竖屏窄：退到两个人都在
   if (both) { const d = Math.hypot(A.pos.x - B.pos.x, A.pos.z - B.pos.z); o.heads = o.duo = [headOf(A), headOf(B)]; const Z = o.Z = zone(g, [A, B]), w = Math.tan(fov * (port(g) ? 1.32 : 1) * Math.PI / 360) * g.world.camera.aspect * 2 * (how === 'wide' ? .9 : Z[1] - Z[0]); D = clamp(D, 8.5, (d + .62) / w); }
   if (both && port(g) && B.kind === 'horse') return camTo(g, A.id, 'mid'); // 竖屏从马后头看不见人
   if (both && port(g) && D > 4.4 && how !== 'wide') { const d = Math.hypot(A.pos.x - B.pos.x, A.pos.z - B.pos.z); over(g, A, B, d, q.yaw, { two: [A, B], keep: [B], self: A, heads: [headOf(A)] }); done(g, heads(A, B), () => camPair(g, id, how)); g.world.cam.ots = B.id; solo(g, A, B); return; }
