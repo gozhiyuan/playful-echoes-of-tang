@@ -2742,8 +2742,13 @@
 > 这一段，哪本书上都没有。
 @cam table wide
 : 桌边坐满了人。年纪都对不上，人一个不少。
+@look hezhizhang me
 贺知章: 来了来了！就等你，酒都不好意思倒！
+@look hezhizhang none
+@look dufu me
 杜甫: 贾兄，坐这边。这张凳子不晃，我试过了。
+@look dufu xiaoman
+@look xiaoman me
 小满: 灯钱算我的。今晚一共点了……算了，数不清，都是师父一路捡来的。
 : 她十岁，脚够不着地。
 @cam table duo
@@ -2761,21 +2766,32 @@
   @look libai none
   @look wangwei none
 @end
+@look dufu none
+@look xiaoman none
+@look hezhizhang wangwei
 @cam hezhizhang near
 贺知章|surprise: 你们两个认得？
 @cam table duo
+@look libai hezhizhang
 李白: 不认得。
+@look wangwei hezhizhang
 王维: 今日初见。
+@look libai wangwei
 @cam libai near
 李白|laugh: 你先！
+@look wangwei libai
 @cam wangwei near
 王维|smile: ……年长者先。
 @cam table duo
 李白: 我们俩同岁！
+@look wangwei hezhizhang
 王维: 所以我说了，等于没说。
+@look wangwei none
+@look hezhizhang none
+@look dufu libai
 @cam table two
 杜甫: 太白兄。
-@look dufu libai
+@look libai dufu
 @prop dj at dufu/R model=cup
 @hand dufu dufu+.02,.66,.4 R stay 900 &
 @cam dufu near
@@ -2788,7 +2804,6 @@
 李白|serious: 你知道什么？
 杜甫: 背挺得那么直。
 @cam libai near
-@look libai dufu
 李白|laugh: ……瘦了，你。
 @cam dufu close
 杜甫: 是。
@@ -2800,9 +2815,15 @@
 @end
 @cam libai near
 李白: 坐过来。坐近点。说好的，一樽酒，细论文。
+@look dufu hezhizhang
+@look hezhizhang xiaoman
 @cam table wide
 贺知章: 今晚谁会账？老夫出来得急……
+@look xiaoman hezhizhang
 小满: 您又没带钱！
+@look libai xiaoman
+@look hezhizhang none
+@look dufu none
 ? 这是真的吗？
   李白: 贾兄，你又来了。三十七年，见面还是这一句。
   王维: 纸上没有写不是。
