@@ -18,6 +18,7 @@ def voxcpm2(path):
         k=dict(cfg_value=j.get('cfg',2.),inference_timesteps=j.get('steps',10),retry_badcase_ratio_threshold=max(.4,est*1.35*6.25/len(t.text_tokenizer(tx))))
         if j.get('ref'):k['reference_wav_path']=j['ref']
         if j.get('ref') and j.get('ref_text') and not s:k.update(prompt_wav_path=j['ref'],prompt_text=j['ref_text'])   # 带稿续说：最像，但不接受语气描述
+        if j.get('prompt'):k.update(prompt_wav_path=j['prompt'],prompt_text=j['prompt_text'])                      # 照着示范录音的节奏往下念；音色另由 ref 定
         return m.generate(text=tx,**k),t.sample_rate
     return go
 def qwen3(path):

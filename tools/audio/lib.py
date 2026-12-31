@@ -313,7 +313,7 @@ class Mix:
         return t0+len(q)*step
     def voice(s,k,i,t,g=1.,semis=0,drive=0,pan=0.,tr='voice'):
         x,sr=sf.read(f'{OUT}/lines/{k}_{i}.wav');new=sr==48000;x=resample_poly(x,147,160 if new else 80)   # 48k 的是新声音：真人样的全频带，不变调、不加失真、不补高频
-        if new:semis=drive=0
+        if new:semis=drive=0;s.near=.5     # 新声音频带全，同样的混响听着更空：房间与厅堂都减半
         if semis:
             r=2**(semis/12);x=np.interp(np.arange(0,len(x)-1,r),np.arange(len(x)),x)
         x=filt(x,75);x=peak(x,220,-2.,1.);x=peak(x,3000,3.5,.8);x=peak(x,6500,3.,.8)
@@ -340,7 +340,7 @@ class Mix:
             x=x*g
             if auto and k in auto:x=x*np.interp(np.arange(s.n)/SR,*zip(*auto[k]))[:,None]
             if k=='voice':
-                vox+=x+oaconvolve(filt(x,180,None,1),ir('room'),axes=0)[:s.n]*.13+oaconvolve(filt(x,130,None,1),ir(sp),axes=0)[:s.n]*.55*rev;continue
+                nr=getattr(s,'near',1.);vox+=x+oaconvolve(filt(x,180,None,1),ir('room'),axes=0)[:s.n]*.13*nr+oaconvolve(filt(x,130,None,1),ir(sp),axes=0)[:s.n]*.55*rev*nr;continue
             fr=k in s.free
             if arc:x=x*db(np.interp(np.arange(s.n)/SR,*zip(*arc)))[:,None]
             if gt is not None and not fr:x=x*gt
