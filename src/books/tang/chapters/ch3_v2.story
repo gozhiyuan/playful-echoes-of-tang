@@ -425,6 +425,26 @@
 王维: 贾君。
 ? 坐下（一个时辰） {if hour>0 && !flag.wang_confide}
   -> ch3_confide
+? “对几句？” {if !flag.c3_duel}
+  @set c3_duel
+  王维: 裴迪已经喊了一天。
+  王维: ……不过，小声些的可以。
+  @duel wangwei
+  @cam wangwei~me near
+  @if result=='win'
+    @bond wangwei 5
+    @heart hao 1
+    王维: 贾君赢了。
+    王维: 我有一会儿没输过了。原来是这样的。
+    我: 哪样？
+    王维|smile: 松快。
+  @else
+    @bond wangwei 4
+    王维: 承让。
+    > 他赢了我，还替我不好意思。
+    王维: 你最后那句，字太满了。去掉一个，就是你赢。
+  @end
+  @cam free
 ? “李白离京了，你知道吧。” {if !flag.c3_ask_libai}
   @set c3_ask_libai
   -> ch3_ask_libai

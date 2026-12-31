@@ -251,3 +251,13 @@
 .dl-rv label{display:grid;gap:4px;font-size:15px;color:#6b5539}.dl-rv input{font:400 26px/1.4 'EOT Kai',KaiTi,serif;letter-spacing:.3em;padding:6px 12px;border:0;border-bottom:2px solid #a83320;background:rgba(255,255,255,.55);color:#241d17;border-radius:4px 4px 0 0;user-select:text;-webkit-user-select:text;width:100%}.dl-rv .ok:disabled{opacity:.4}
 @media (orientation:portrait){.dl-yi .yl{grid-template-columns:1fr;gap:8px}.duel .dl-yi .yb{padding:9px}.dl-ti{top:-30px;font-size:15px}}
 @media (orientation:landscape) and (max-height:520px){.dl-ti{top:-28px;font-size:14px}.dl-jd{font-size:12px;line-height:1.35}.dl-side{font-size:14px;line-height:1.4;gap:4px}.dl-side .row .dl-btn{font-size:15px!important;min-height:40px;letter-spacing:.05em}.duel .dl-yi .yb{padding:8px}}
+/* 头一回：怎么斗诗 */
+.dl-teach .dl-card{margin:0;width:64px;height:90px;--ch:90px;transform:none;cursor:default;pointer-events:none}.dl-teach .dl-card .ab,.dl-teach .dl-card .pw{display:none}
+.dl-teach b.r{color:#a83320;font-weight:400}.dl-teach .tw{display:flex;gap:16px;align-items:center;margin:8px 0}.dl-teach .one .dl-card{width:86px;height:120px;--ch:120px}.dl-teach ul{list-style:none;margin:0;padding:0;flex:1}.dl-teach li{margin:.3em 0;line-height:1.6}
+.dl-teach li .m,.dl-teach li .k{display:inline-block;min-width:1.5em;text-align:center;color:#fff8e6;background:#2f6288;border-radius:3px;margin-right:.4em;font-weight:400}
+.dl-teach .fo{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0;text-align:center}.dl-teach .fo>div{display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1.35}.dl-teach .fo i{font:400 20px/1.2 var(--brush);color:#8f2a19}.dl-teach .fo b{font-weight:400}.dl-teach .fo small{font-size:14px;color:#7d5a2a}
+.dl-teach .row{justify-content:center}
+@media (max-width:480px){.dl-teach{padding:18px 18px 20px;font-size:16px;line-height:1.6}.dl-teach h3{font-size:26px}}
+@media (max-height:480px){.dl-teach{display:grid;grid-template-columns:1fr 1.25fr;gap:0 22px;padding:12px 20px;font-size:15px;line-height:1.45;width:min(800px,96vw)}.dl-teach h3{grid-column:1/3;font-size:22px;margin:0}.dl-teach .dl-card{width:50px;height:70px;--ch:70px}.dl-teach .one .dl-card{width:72px;height:101px;--ch:101px}.dl-teach .row{margin-top:8px}.dl-teach p{margin:.2em 0}.dl-teach .fo{margin:4px 0}}
+/* 横着拿的手机：开席的按钮不许掉出去 */
+@media (max-height:480px) and (orientation:landscape){.dl-intro h1{font-size:15vh}.dl-intro .ep{writing-mode:horizontal-tb;font-size:15px;position:static;height:auto}.dl-intro .ru{margin:1.2vh 0}.dl-intro .stk{margin:.2em 0}.dl-intro .how{margin-bottom:.6em}}

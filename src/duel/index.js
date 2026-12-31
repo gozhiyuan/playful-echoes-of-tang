@@ -120,7 +120,7 @@ class Duel {
 
   // ---------- 预告 ----------
   goalText() {
-    const L = this.core.you.lines, p = L.length; if (p === 0) return '起句：随意。它定下这首诗的“情”与“景”';
+    const L = this.core.you.lines, p = L.length; if (p === 0) return this.id === 'tutorial' && this.core.no === 1 ? '第一句随便出。点一张牌，再点“落笔”' : '起句：随意。它定下这首诗的“情”与“景”';
     if (p === 1) return L[0].mood ? `承句：与起句同${dot(L[0].mood)}，<b style="color:#ffb27a">气脉</b>不断` : '承句：随意接';
     if (p === 2) { const m = [...new Set([L[0].mood, L[1].mood].filter(Boolean))]; return `转句：别再${m.map(dot).join('')}，换一种情，立起<b style="color:#ffb27a">奇峰</b>`; }
     if (this.theme) return `合句：把“${THEMES[this.theme].name}”收住${L[0].cat ? `；同写${catDot(L[0].cat)}，便有<b style="color:#ffb27a">回响</b>` : ''}`; return L[0].cat ? `合句：回头看起句，同写${catDot(L[0].cat)}，便有<b style="color:#ffb27a">回响</b>` : '合句：收住它';
@@ -186,7 +186,7 @@ class Duel {
   // ---------- 一局 ----------
   async run() {
     const o = this.opp; const own = (this.st.images || []).filter(i => CARDS[i]); let ids = Array.isArray(this.st.duelDeck) ? this.st.duelDeck.filter(i => own.includes(i)) : []; if (ids.length < 8 || (ids.length < 12 && own.length > 12 && !this.st.duelDeckManual)) ids = autoDeck(own);
-    this.ids = ids; if (!this.opts.skipIntro) await this.intro(own);
+    this.ids = ids; if (!this.opts.skipIntro) { await this.intro(own); if (!this.st.duelTaught && !this.coop) await this.teach(); }
     const lv = this.game?.settings?.duel, D = { easy: [-6, -.25], hard: [3, .15] }[lv] || [0, 0]; this.core = new DuelCore({ opp: { ...o, flat: (o.flat || 0) + D[0], skill: Math.max(0, Math.min(1, (o.skill ?? .5) + D[1])) }, deck: fillDeck(this.ids), heart: this.st.heart, owned: own }); if (this.opts.debug) window.__duel = this;
     let r;
     do { await this.poem(); r = await this.closePoem(); } while (!r.over);
@@ -197,6 +197,15 @@ class Duel {
       const o = this.opp, e = el('dl-intro', `<div class="pf"></div><div class="tx"><div class="ep">${o.tag}</div><h1>${o.name}</h1><div class="ru">${o.rule}</div><div class="stk">${STAKE[this.id] || ''}</div><div class="how"><span><u>★</u>写完</span><span><u>★★</u>赢他</span><span><u>★★★</u>赢他，还写出两处诗眼</span></div><div class="row"><button class="dl-btn main">开席</button>${own.length > 12 ? '<button class="dl-btn ghost dk">理诗囊</button>' : ''}</div></div>`);
       const f = this.face.cloneNode(true); e.querySelector('.pf').append(f); const src = this.face; setTimeout(() => { if (e.isConnected && src.querySelector('img') && !f.querySelector('img')) f.innerHTML = src.innerHTML; }, 500);
       this.el.append(e); this.sfx('duel_start'); this.pl.chord(0); e.querySelector('.main').onclick = () => { e.remove(); res(); }; const dk = e.querySelector('.dk'); if (dk) dk.onclick = () => this.deckUI(own);
+    });
+  }
+  /** 头一回斗诗：牌上两个字是什么、四句各该接什么、怎么算赢。拿真牌摆给他看。“？”里随时能再翻 */
+  teach() {
+    return new Promise((res) => {
+      this.st.duelTaught = 1; const S = [['gudeng', '起', '随便出'], ['gusong', '承', '同颜色'], ['ziyan', '转', '换颜色'], ['hujiu', '合', '同一种景']], sc = ['', '分翻一番', '分翻一番', '翻一番半'];
+      const e = el('dl-over', `<div class="sheet dl-card-ui dl-teach"><h3>怎么斗诗</h3><div class="a"><p>他写一句，你出一张牌接一句。四句成一首。</p><div class="tw"><div class="one"></div><ul><li><b class="m">静</b>颜色块上的字，叫<b>情</b>。有豪、情、静、奇四种，看颜色就行。</li><li><b class="k">人</b>底下的小字，叫<b>景</b>。有天、水、山、木、人五种。</li></ul></div></div><div class="b"><p>一首诗里，后三句这样接，分就高：</p><div class="fo">${S.map(([id, n, t], i) => `<div><i>${n}</i><div class="c" data-id="${id}"></div><b>${t}</b><small>${sc[i] || '　'}</small></div>`).join('')}</div><p>最上头那一条，<b class="r">红的是你</b>，蓝的是他。谁的句子分高，谁那边就长一截。写完谁长，谁赢。</p><p class="nt">接不上也能出，只是分低。输了，故事照样往下走。</p><div class="row"><button class="dl-btn main" data-close>知道了</button></div></div></div>`);
+      const put = (q, id) => { const c = this.cardEl({ id }); c.disabled = true; c.querySelector('.hot')?.replaceChildren(); q.append(c); }; put(e.querySelector('.one'), 'gudeng'); e.querySelectorAll('.fo .c').forEach((q) => put(q, q.dataset.id));
+      this.el.append(e); e.querySelector('.main').onclick = () => { this.sfx('card'); e.remove(); res(); }; e.querySelector('.main').focus({ preventScroll: true });
     });
   }
   deckUI(own) {
@@ -231,7 +240,7 @@ class Duel {
     this.foot(col, t.line, t.line.score); col.classList.remove('now');
     if (t.line.combos.length) { const k = t.line.combos[0]; const b = el('dl-hisc', COMBOS[k].name); this.el.querySelector('.dl-scroll.him').append(b); setTimeout(() => b.remove(), 1800 * this.speed); const [x, y] = this.center(col); this.fx.gold(x, y, 14, .7, ['#cfe3ea', '#8fb3c2', '#e8c06a']); this.sfx('combo_him'); this.pl.play(2, .6); await this.wait(350); }
     const m = c.morph(); if (m) { const e = this.hand.children[m.i]; if (e) { const [x, y] = this.center(e); this.fx.wine(x, y, 20); this.sfx('morph'); } this.renderHand(c.you.hand); this.float(m.i, CARDS[m.from].name + '……变成了' + CARDS[m.to].name); await this.wait(350); }
-    if (tut) { const say = ['随手来。哪张顺眼，出哪张。', '接住上一句的气：<b>同色的牌</b>，气不断。', '别顺着走！<b>换个颜色</b>，诗才有陡坡。', '回头看一眼起句。<b>写同一种景</b>，诗就圆了。'][p]; this.speak(say, 0); this.rig = [null, e => e.tags.some(x => x.id === 'qimai'), e => e.tags.some(x => x.id === 'qifeng'), e => e.tags.some(x => x.id === 'huixiang')][p]; }
+    if (tut) { const l0 = c.you.lines[0], m0 = l0?.mood && MOODS[l0.mood].name, k0 = l0?.cat && CATS[l0.cat], say = ['随手来。哪张顺眼，出哪张。', `接住上一句的气：再出一张<b>“${m0}”</b>。跳着的那张就是。`, '别顺着走！<b>换个颜色</b>，诗才有陡坡。', `回头看一眼起句，写的是<b>“${k0}”</b>。再写一句“${k0}”，诗就圆了。`][p]; this.speak(say, 0); this.rig = [null, e => e.tags.some(x => x.id === 'qimai'), e => e.tags.some(x => x.id === 'qifeng'), e => e.tags.some(x => x.id === 'huixiang')][p]; }
     // 你
     for (;;) {
       const a = await this.playerAction(); this.canHurry = false; if (a.quit) throw a;
@@ -354,7 +363,7 @@ class Duel {
     this.el.append(e); this.pl.chord(w ? 5 : 0); for (let i = 0; i < stars; i++) setTimeout(() => !this.dead && this.pl.play(i * 2 + 2, .7), (380 + i * 280) * this.speed); await new Promise(q => e.querySelector('.main').onclick = q); e.remove(); this.el.classList.add('out'); await this.wait(450);
   }
   help() {
-    if (this.el.querySelector('.dl-over')) return; const e = el('dl-over', `<div class="sheet dl-card-ui"><h3>席上规矩</h3><p>他写一句，你接一句。每句 <b>墨 × 势</b>，谁高，人心就往谁那边走。</p><dl><dt>承 · 气脉</dt><dd>与起句同情（同色），势 +1</dd><dt>转 · 奇峰</dt><dd>换一种情，势 +1</dd><dt>合 · 回响</dt><dd>与起句同景，势 +1.5</dd><dt>对仗</dt><dd>相邻两句同景异情，墨 +5</dd><dt>夺景</dt><dd>与他同写一景，高者夺，低者减半</dd><dt>连珠</dt><dd>句句有名目，墨越滚越多</dd><dt>酒</dt><dd>换整手牌，此句势 +½。越醉越敢写，也越容易倒</dd></dl><p>诗眼（${this.st.combos.length} / ${Object.keys(COMBOS).length}）</p><p class="nt">${NOTE}</p><div class="dl-cblist">${Object.keys(COMBOS).map(k => this.knows(k) ? `<span title="${COMBOS[k].hint}">${COMBOS[k].name}</span>` : '<span class="un">？？？？</span>').join('')}</div><div class="row"><button class="dl-btn main" data-close>知道了</button></div></div>`); this.el.append(e); e.querySelector('.main').onclick = () => e.remove();
+    if (this.el.querySelector('.dl-over')) return; const e = el('dl-over', `<div class="sheet dl-card-ui"><h3>席上规矩</h3><p><button class="dl-btn ghost tch">从头讲一遍</button></p><p>他写一句，你接一句。每句 <b>墨 × 势</b>，谁高，最上头谁的颜色就长一截。红的是你。</p><dl><dt>承 · 气脉</dt><dd>与起句同情（同色），势 +1</dd><dt>转 · 奇峰</dt><dd>换一种情，势 +1</dd><dt>合 · 回响</dt><dd>与起句同景，势 +1.5</dd><dt>对仗</dt><dd>相邻两句同景异情，墨 +5</dd><dt>夺景</dt><dd>与他同写一景，高者夺，低者减半</dd><dt>连珠</dt><dd>句句有名目，墨越滚越多</dd><dt>酒</dt><dd>换整手牌，此句势 +½。越醉越敢写，也越容易倒</dd></dl><p>诗眼（${this.st.combos.length} / ${Object.keys(COMBOS).length}）</p><p class="nt">${NOTE}</p><div class="dl-cblist">${Object.keys(COMBOS).map(k => this.knows(k) ? `<span title="${COMBOS[k].hint}">${COMBOS[k].name}</span>` : '<span class="un">？？？？</span>').join('')}</div><div class="row"><button class="dl-btn main" data-close>知道了</button></div></div>`); this.el.append(e); e.querySelector('.main').onclick = () => e.remove(); e.querySelector('.tch').onclick = () => { e.remove(); this.teach(); };
   }
   quit() {
     if (this.el.querySelector('.dl-over,.dl-intro') || !this.act) return; const e = el('dl-over', `<div class="sheet dl-card-ui" style="width:min(440px,92vw)"><h3>搁笔？</h3><p>这一局算他赢。故事照样往下走。</p><div class="row"><button class="dl-btn main" data-close>再写写</button><button class="dl-btn ghost">搁笔</button></div></div>`); this.el.append(e); e.querySelector('.main').onclick = () => e.remove(); e.querySelector('.ghost').onclick = () => { e.remove(); this.giveUp?.(); };

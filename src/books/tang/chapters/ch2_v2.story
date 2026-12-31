@@ -702,7 +702,22 @@
   @heart qing 1
   贺知章|laugh: 呼童扫月来！扫一簸箕，给李白送去！
 @set c2_hz_win
-贺知章: 你这一句留下。七娘，拿笔，我写墙上！
+贺知章: 一句不过瘾。正经斗一场，来不来？
+? 来。
+  @duel hezhizhang
+  @cam hezhizhang~me mid
+  @if result=='win'
+    贺知章|surprise: 哎呀。
+    @act hezhizhang drink_sit 1.6 &
+    : 他一口闷了杯里的酒，摸摸胡子，眼珠一转。
+    贺知章|laugh: 胡子先欠着。没了它，我拿什么沾酒？
+  @else
+    贺知章|laugh: 承让承让！输给八十五岁的，不丢人。
+    贺知章: 我这辈子，净赢人了。
+  @end
+? 一句就够了。
+  贺知章: 年轻轻的，知道见好就收。难得。
+贺知章: 你那一句留下。七娘，拿笔，我写墙上！
 @pose hezhizhang idle
 @prop bi at hezhizhang/R model=brush
 @cam hz near

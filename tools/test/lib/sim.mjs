@@ -23,7 +23,7 @@ const NEAR = { cl_go: 'xiaoman', go_dufu: 'dufu' };
 /** o.talk：每章都跟人把话说完的玩法，不选这些不接话的 */
 const HUSH = /不说话|没有说话|什么也不说|什么也没说|不问了|算了|没什么|走开|摇头|改天|站一会儿就走|再转一回|没有。$|^打开箱子。/; // 末一条是地窖里烧诗：有别的能烧就不烧，没有才会剩下它
 export async function makeSim(book) {
-  const { Game, newState } = await load('/src/engine/game.js'), { parse, Runner } = await load('/src/engine/story.js'), SC = await load('/src/engine/scroll/play.js');
+  const { Game, newState } = await load('/src/engine/game.js'), { parse, Runner, lineKey } = await load('/src/engine/story.js'), SC = await load('/src/engine/scroll/play.js');
   const scr = {}; for (const c of book.chapters) if (c.scroll) scr[c.scroll] = (await book.scrolls[c.scroll]()).default;
   const NODES = new Map(), COV = new Map(); // 章 → 埋过记号的节点；记号 → {次数}
   const prep = (ch) => { if (!NODES.has(ch.id)) { const n = parse(ch.story, ch.id), all = mark(n, ch.story); NODES.set(ch.id, n); for (const [k, v] of all) COV.set(ch.id + '|' + k, { ch: ch.id, ...v, n: 0, runs: 0, seen: 0 }); } return NODES.get(ch.id); };
@@ -33,7 +33,7 @@ export async function makeSim(book) {
       return Object.setPrototypeOf(Object.assign({}, { R: rng(seed), o }), Sim.prototype).init();
     }
     init() { const o = this.o; this.book = book; this.settings = { way: o.way || 'poet' }; this.meta = { images: [], cines: [], endings: [], codex: [], runs: o.again ? 1 : 0, knows: [...(o.knows || [])], roads: [] }; this.state = o.state ? structuredClone(o.state) : newState(); { const body = this.R() < .5 ? 'f' : 'm'; this.state.player = { name: o.name ?? (body === 'f' ? '贾淳' : '沈舟'), body }; } /* 两种都走到：自己就取名贾淳的，和不叫这个的 */ this.ui = noop; this.audio = noop; this.bus = noop; this.trail = []; this.hitSet = new Set(); this.goalBias = o.bias ?? .15 + this.R() * .75; this.curious = o.curious ?? this.R() < .4; this.times = new Map(); /* 四成的人爱翻：先看没看过的，再管目标 */
-      this.runner = new Runner({ say: async (x) => { this.lines++; this.lastLine = x; }, choose: async (l) => this.pick(l), cmd: (c, a, r) => this.cmd(c, a, r), get: (k) => this.get(k), enter: (n) => { this.node = n; } }); this.lines = 0; return this; }
+      this.runner = new Runner({ say: async (x) => { this.lines++; this.lastLine = x; /* 与 game.say 同样记账，成书的全本要用 */ (this.readSet ||= new Set()).add(this.interp(x.text)); const L = this.state.log, e = L.at(-1), k = lineKey(x.who, x.text); if (e?.t === 'say') { if (!e.l.includes(k)) e.l.push(k); } else L.push({ t: 'say', l: [k] }); }, choose: async (l) => this.pick(l), cmd: (c, a, r) => this.cmd(c, a, r), get: (k) => this.get(k), enter: (n) => { this.node = n; } }); this.lines = 0; return this; }
     emit() { } save() { } saveMeta() { } markMeta(k, id) { (this.meta[k] ||= []).includes(id) || this.meta[k].push(id); }
     pick(l) { const ok = l.map((c, i) => c.locked ? -1 : i).filter((i) => i >= 0); if (!ok.length) throw new Error('选项全锁着：' + this.node); const more = this.o.talk ? ok.filter((i) => !HUSH.test(l[i].text)) : ok, tm = this.times, kn = 'pick' + this.state.chapter + this.node, seen = (tm.get(kn) || 0) + 1, from = more.length && seen < 9 ? more : ok; tm.set(kn, seen); /* 一处问了八回还没出去，就不挑了 */ const k = from[Math.floor(this.R() * from.length)]; this.state.log.push({ t: 'choice', prompt: this.lastLine?.text, text: this.interp(l[k].text), node: this.node }); return k; }
     hit(k) { const c = COV.get(this.state.chapter + '|' + k); if (!c) return; c.n++; if (!this.hitSet.has(c)) { this.hitSet.add(c); c.runs++; } }

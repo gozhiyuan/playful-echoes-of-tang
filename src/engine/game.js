@@ -6,7 +6,7 @@ import { World } from './world.js';
 import { Post, G, TIMES, lite } from './paint.js';
 import * as N from './nature.js';
 import * as Arch from './arch.js';
-import { parse, expr, Runner } from './story.js';
+import { parse, expr, Runner, lineKey } from './story.js';
 import { AudioSys } from './audio.js';
 import { playCine } from './cinema.js';
 import { coreFonts, fontSlices, chapterFonts, loadFonts } from './fonts.js';
@@ -127,7 +127,7 @@ export class Game {
   playerModel(ch = this.chapter) { const b = this.state.player.body === 'f' ? 'f' : 'm'; return 'player_' + b + (ch && ch.playerTang === false || ['ch0', 'ch1', 'ch8'].includes(ch?.id) ? (ch?.scroll && ch.id === 'ch8' && (FORCE_SCROLL || ch.world !== '3d') ? '_work' : '') : '_tang'); }
   async say(s) {
     const text = this.interp(s.text), me = s.who === '我' || s.who === this.state.player.name; let id = null, portrait = null, name = s.who; if (s.kind === 'say') { this.ui.letterbox?.(true); id = me ? 'player' : this.castOf(s.who); const a = id && this.world.actors.get(id); const ce = this.chapter.actors?.find((x) => x.id === id); portrait = me ? this.playerModel() : ce?.face || a?.model || ce?.model || this.book.cast[id]?.model; /* face：身子是借来的，脸是自己的 */ { const f = this.post?.u?.uFade?.value; if (f && f.w > .95 && f.x < .3) portrait = null; } /* 摸黑说话，看不见脸 */ if (me) name = this.state.player.name || '我'; if (id && !me && !this.state.met.includes(id)) this.state.met.push(id); if (a) { this.speakAnim(a, s.expr, text); listen(this, a); } if (!this.world.scroll) await S3.know(this, portrait); this._line = { kind: 'say', me, bust: S3.bust(this, portrait) }; if (this.world.scroll) { if (!this.camManual && this.speaker !== id && a) this.autoCam(a); } else S3.direct(this, a, id); this.speaker = id; } else { this._line = { kind: s.kind }; if (!this.camManual && this.talkTo && !this.speaker) { this.autoCam(this.talkTo); this.speaker = 'x'; } else if (!this.world.scroll) S3.direct(this, null, null); } if (!this.world.scroll) S3.recheck(this);
-    this.lastLine = { who: s.who, text, kind: s.kind }; await this.ui.say({ who: id, name, portrait, text, expr: s.expr || 'normal', isPlayer: me, kind: s.kind });
+    this.lastLine = { who: s.who, text, kind: s.kind }; { const L = this.state.log, e = L.at(-1), k = lineKey(s.who, s.text); if (e?.t === 'say') { if (!e.l.includes(k)) e.l.push(k); } else L.push({ t: 'say', l: [k] }); } /* 成书的全本要用（novel/scene.js） */ await this.ui.say({ who: id, name, portrait, text, expr: s.expr || 'normal', isPlayer: me, kind: s.kind });
   }
   speakAnim(a, expr, text = '') {
     for (const o of this.world.actors.values()) if (o !== a && o._talk) { o._talk = 0; o.play(o.basePose); } if (a.path || !['idle', 'sit', 'kneel', 'carry'].includes(a.basePose) || a._hold) return; const has = (n) => a.clips?.[n] || a.clips?.[n + '_sit']; const n = this._sayN = (this._sayN || 0) + 1; a._talk = n;
@@ -276,7 +276,7 @@ export class Game {
   importSave(t) { let s = null; try { s = JSON.parse(t); } catch { } if (unpackAll(s)) { location.reload(); return; } if (s?.v !== 1 || !s.chapter) throw new Error('这不是《梦回大唐》的存档'); const k = this.knownChapter({ ...newState(), ...s, env: { ...newState().env, ...s.env } }); if (!k) throw new Error('这份存档停在这一版没有的章'); LS.set('eot_save', JSON.stringify(k)); this.state = k; this.paused = false; this.runner.halt(); this.enter(true); }
   setSetting(k, v) { this.settings[k] = v; LS.set('eot_settings', JSON.stringify(this.settings)); this.audio.volumes(); if (k === 'quality') { this.setQuality(); this.scale = this.mobile ? .8 : 1; this.pace = null; this.triCap = 0; this.resize(); if (this.world) { this.world._slim?.full(!this.q.slim); const sh = this.world.sun.shadow; sh.mapSize.set(this.q.shadow, this.q.shadow); sh.map?.dispose(); sh.map = null; } } }
   saveFile(name, blob) { return saveFile(name, blob, (t) => this.ui.toast(t)); }
-  async exportNovel(k) { const n = await import('../novel/index.js'), nm = `梦回大唐-${this.state.player.name || '无名'}`; if (k === 'pdf') { const b = await n.exportPDF(this.state, this.book, { onProgress: (p) => this.ui.toast(`装订中… ${Math.round(p * 100)}%`) }); return this.saveFile(nm + '.pdf', b); } const t = k === 'outline' ? n.exportOutline(this.state, this.book) : n.exportMarkdown(this.state, this.book); return this.saveFile(nm + (k === 'outline' ? '-续写概要' : '') + '.md', new Blob([t], { type: 'text/markdown' })); }
+  async exportNovel(k) { const n = await import('../novel/index.js'), nm = `梦回大唐-${this.state.player.name || '无名'}`; if (k === 'pdf') { const b = await n.exportPDF(this.state, this.book, { ...await n.whole(this.state, this.book), onProgress: (p) => this.ui.toast(`装订中… ${Math.round(p * 100)}%`) }); return this.saveFile(nm + '.pdf', b); } const t = k === 'outline' ? n.exportOutline(this.state, this.book) : n.exportMarkdown(this.state, this.book, await n.whole(this.state, this.book)); return this.saveFile(nm + (k === 'outline' ? '-续写概要' : '') + '.md', new Blob([t], { type: 'text/markdown' })); }
   // ---------- 标题 ----------
   async toTitle() { this.save(); this.playing = false; this.paused = false; this.runner.halt(); this.modeOn = null; this.ticks.clear(); this.ui.hud(false); this.ui.endTalk(); this.ui.interact(null); location.reload(); }
   /** 标题背后的活山水。菜单不等它：先看静态的画，山水好了再换上；玩家先走一步就作罢 */

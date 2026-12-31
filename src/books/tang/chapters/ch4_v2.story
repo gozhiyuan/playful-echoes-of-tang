@@ -1320,6 +1320,27 @@
     : 他当场掏出本子，把那个字改了。改完，吹了吹。
   @end
 @end
+李白: 贾兄，斗一场？写不出好的，罚三杯。
+? 来。
+  @duel libai
+  @cam table wide
+  @if result=='win'
+    @set c4_duel win
+    @bond libai 6
+    @heart hao 1
+    : 堂上没有人说话。岑勋的杯子歪了，酒流到膝盖上，他没发现。
+    @cam libai near
+    李白|laugh: 好！我输了！杜二，记上，李白输了！
+    杜甫: 记哪一栏？
+    李白: 收入！
+  @else
+    @set c4_duel lose
+    @bond libai 4
+    李白|laugh: 罚！三杯！
+    : 我喝了三杯。他陪了三杯，说是怕我一个人喝着闷。
+  @end
+? 今天喝酒，不写。
+  李白: 那就喝！
 李白: 光喝没意思。杯子传着走，踩着拍子，谁手里也不许停！
 元丹丘: 停了呢？
 李白: 停了就喝！

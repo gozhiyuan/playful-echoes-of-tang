@@ -1,14 +1,16 @@
 // 存档 → 结构化书稿。纯数据，不碰 DOM。
 import * as TANG from './tang.js';
+import { weave, prose } from './scene.js';
 export const dataOf = (book) => book?.novel?.chapters ? { ...TANG, ...book.novel } : TANG;
 const PUNCT = /[“”‘’「」『』（）()《》\s….,，。？！?!、：:]/g;
 export const cn = (n) => { n = Math.round(n); const d = '零一二三四五六七八九'; if (n < 10) return d[n]; if (n < 20) return '十' + (n % 10 ? d[n % 10] : ''); if (n < 100) return d[n / 10 | 0] + '十' + (n % 10 ? d[n % 10] : ''); if (n < 1000) { const r = n % 100; return d[n / 100 | 0] + '百' + (r ? (r < 10 ? '零' : r < 20 ? '一' : '') + cn(r) : ''); } return String(n); };
 
-export function compile(state, book = {}) {
+/** opts.scr：各章剧本（scene.js 的 scripts()）。给了就出全本：当时的对话都在 */
+export function compile(state, book = {}, { scr, isRead } = {}) {
   const S = state || {}, D = dataOf(book), F = S.flags || {}, name = (S.player?.name || '').trim() || '无名';
   const fmt = (s) => String(s ?? '').replace(/\[\[([^\]|]+)(?:\|[^\]]*)?\]\]/g, '$1').replace(/\{name\}/g, name).replace(/\{word\}/g, F.xiaoman_word || '月').replace(/「/g, '“').replace(/」/g, '”').replace(/『/g, '‘').replace(/』/g, '’').replace(/\.{3,}/g, '……').replace(/([\u4e00-\u9fff]),/g, '$1，').trim();
   const poems = book.poems || D.poems, cineT = book.cinema || {}, poemOf = (id) => poems?.[id] || Object.values(poems || {}).find((p) => p.cine === id);
-  const log = S.log || [], out = []; let cur = null; const byId = {};
+  const log = scr ? weave(S.log || [], S, scr, isRead) : S.log || [], out = []; let cur = null; const byId = {};
   const open = (id, e = {}) => { if (byId[id]) return (cur = byId[id]); flush(); e = { ...e, ...(D.chapterFix?.[id]?.(S) || {}) }; const bc = (Array.isArray(book.chapters) ? book.chapters.find((c) => c.id === id) : book.chapters?.[id]) || {}, dc = D.chapters[id] || {}; cur = byId[id] = { id, no: e.no || bc.no || dc.no || '', title: e.title || bc.title || dc.title || '', sub: (e.sub || bc.sub || dc.sub || '').replace(/\s*·\s*/g, ' · '), battery: bc.battery ?? dc.batt, art: dc.art, blocks: [] }; out.push(cur); return cur; };
   const seen = new Set(), chosen = new Set(); let pend = [];
   const P = (text) => cur.blocks.push({ t: 'p', text });
@@ -17,16 +19,17 @@ export function compile(state, book = {}) {
   const fixOf = (node) => ({ ...(D.choices?.[node] || {}), ...(D.choiceFix?.[node]?.(S) || {}) });
   if (log[0]?.t !== 'chapter') open(S.chapter && !log.length ? S.chapter : Object.keys(D.chapters)[0]);
   // 外传：自成一章，夹在当时的主线章节之后
-  const side = (e) => { const L = (e.log || []).filter((x) => x.t !== 'chapter' && x.t !== 'side'); if (!L.length) return; const main = cur, was = pend, k = 'x:' + e.id; pend = []; let c = byId[k]; if (!c) { c = byId[k] = { id: k, no: '外传', title: e.title || '', sub: String(e.sub || '').replace(/\s*·\s*/g, ' · '), art: e.art || 'yunhai', side: true, blocks: [] }; let i = out.indexOf(main); while (out[i + 1]?.side) i++; out.splice(i + 1, 0, c); } cur = c; L.forEach(take); flush(); cur = main; pend = was; };
+  const side = (e) => { const L = (e.log || []).filter((x) => x.t !== 'chapter' && x.t !== 'side'); if (!L.some((x) => x.t !== 'say')) return; const main = cur, was = pend, k = 'x:' + e.id; pend = []; let c = byId[k]; if (!c) { c = byId[k] = { id: k, no: '外传', title: e.title || '', sub: String(e.sub || '').replace(/\s*·\s*/g, ' · '), art: e.art || 'yunhai', side: true, blocks: [] }; let i = out.indexOf(main); while (out[i + 1]?.side) i++; out.splice(i + 1, 0, c); } cur = c; L.forEach(take); flush(); cur = main; pend = was; };
   for (const e of log) take(e);
   function take(e) {
     if (e.t === 'chapter') { open(e.id, e); return; } if (e.t === 'side') return side(e);
     const B = cur.blocks, last = B[B.length - 1];
+    if (e.t === 'scene') { const T = prose(e.L, fmt, name); if (!T.length) return; if (last && last.t !== 'illus') B.push({ t: 'sep' }); T.forEach((text) => B.push({ t: 'p', text, live: 1 })); return; }
     if (e.t === 'novel') {
       const text = fmt(e.text); if (!text || seen.has(text)) return; seen.add(text);
       // 读档后走了另一条分支：同章内段首相同的旧段落以后写的为准（保留在原处不如移到新处）
       const head = text.slice(0, 9), k = B.findIndex((b) => b.t === 'p' && b.head === head && b.text !== text); if (k >= 0) { const n = B[k].tail || 0; B.splice(k, 1 + n); }
-      const p = { t: 'p', text, head }; B.push(p);
+      const p = { t: 'p', text, head, ...(e.note && { note: 1 }) }; if (e.note && last?.live) B.push({ t: 'sep' }); B.push(p);
       const mine = pend.filter((x) => !x.after || text.startsWith(x.after)); pend = pend.filter((x) => !mine.includes(x));
       if (mine.length) { P(mine.map((x) => x.text).join('')); p.tail = 1; }
     } else if (e.t === 'quote') {

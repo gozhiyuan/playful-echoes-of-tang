@@ -21,6 +21,8 @@ export function parse(src, file = '') {
   while (p < raw.length) { const L = raw[p]; if (L.t.startsWith('## ')) { cur = L.t.slice(3).trim().split(/\s/)[0]; p++; if (nodes[cur]) console.warn(file, 'dup node', cur); nodes[cur] = []; while (p < raw.length && !raw[p].t.startsWith('## ')) { const s = stmt(raw[p], raw[p].n); if (s) nodes[cur].push(s); } } else p++; }
   return nodes;
 }
+/** 一句台词的指纹：存档里只记这个，不记原文；剧本改了哪句，只丢哪句 */
+export const lineKey = (who, s) => { s = (who || '') + '|' + s; let a = 0x9dc5811c, b = 0x41c6ce57; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 0x01000193); b = Math.imul(b ^ c, 0x5bd1e995); } return ((a ^ b >>> 7) >>> 0).toString(36); };
 // ---- 表达式 ----
 const memo = new Map();
 export function expr(src, get) { if (src === undefined || src === null || src === '') return true; let f = memo.get(src); if (!f) memo.set(src, f = compile(src)); return f(get); }
