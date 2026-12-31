@@ -113,7 +113,7 @@ export default {
     { id: 's_layers', title: '两层绢', if: FREE, done: 'flag.c1_second', text: '底下的草堂还会有人来。去窗根底下站一会儿。', at: 'window' },
   ],
   needs: {
-    points: ['start', 'h7_li', 'h7_zong', 'h7_wei', 'h7_in', 'h7_eye', 'cat1', 'cat2', 'cat3', 'stream', 'granny', 'door', 'door7t', 'iou', 'iou_f', 'lt_seat', 'lt_wood', 'lt_granny', 'lt_table', 'door7_leaf', 'roof7', 'shoetree', 'cuprock', 'exit', 'bye_me', 'bye_li', 'pine', 'pine_look', 'seedling', 'wood', 'gully', 'deer_look', 'censer_look', 'libai', 'falls_look', 'fallsfoot', 'shoe_w', 'shoe_near', 'slab', 'hide', 'sit_me', 'sit_li', 'yard', 'horse', 'groom', 'porch', 'door7', 'doorstep', 'window', 'wall', 'shoes7', 'snowpath', 'spot', 'spot_li', 'hearth', 'lampside', 'lamp7', 'ledge_me', 'ledge_b', 'ledge_edge', 'sky'],
+    points: ['start', 'h7_li', 'h7_zong', 'xie_z', 'h7_wei', 'h7_in', 'h7_eye', 'cat1', 'cat2', 'cat3', 'stream', 'granny', 'door', 'door7t', 'iou', 'iou_f', 'lt_seat', 'lt_wood', 'lt_granny', 'lt_table', 'door7_leaf', 'roof7', 'shoetree', 'cuprock', 'exit', 'bye_me', 'bye_li', 'pine', 'pine_look', 'seedling', 'wood', 'gully', 'deer_look', 'censer_look', 'libai', 'falls_look', 'fallsfoot', 'shoe_w', 'shoe_near', 'slab', 'hide', 'sit_me', 'sit_li', 'yard', 'horse', 'groom', 'porch', 'door7', 'doorstep', 'window', 'wall', 'shoes7', 'snowpath', 'spot', 'spot_li', 'hearth', 'lampside', 'lamp7', 'ledge_me', 'ledge_b', 'ledge_edge', 'sky'],
     panels: ['tea', 'gully', 'pool', 'ledge'],
     cg: [],
     items: ['phone', 'bowl', 'gourd', 'shoe', 'egg', 'jiuzhan', 'futou', 'firewood', 'teapaper', 'snowbit', 'stove_b', 'dough', 'hen', 'teapot_open', 'hugai', 'cup', 'shoes', 'puffer'],
