@@ -33,6 +33,6 @@ const SURF = { grass: ['step_grass', 1, 1], earth: ['step_stone', .55, .82], sto
 export function surfaceAt(w, x, z) { const k = w.surf?.(x, z); if (k) return k; const d = w.deckAt?.(x, z); if (d) return d.surf || 'wood'; return (w.def?.step || '').replace('step_', '') || HOME[w.def?.id] || 'grass'; }
 /** 一只脚落地：左右脚音高略不同，跑得快踩得重；别人走近也听得见 */
 export function footfall(g, a, foot, k, w) {
-  const me = a === g.pl; if (!g.audio.ctx || w !== g.world || w.scroll || g.fast || a.kind === 'cat') return; if (me ? !(a.path || (a.wk && w.time - a.wk.t < .1)) : g.modeOn || !g.pl) return; let v = me ? .24 + .05 * Math.min(4, a.vel || 0) : .15; if (!me) { const d = Math.hypot(a.pos.x - g.pl.pos.x, a.pos.z - g.pl.pos.z); if (d > 9) return; v *= 1 - d / 9; }
+  const me = a === g.pl; if (!g.audio.ctx || w !== g.world || w.scroll || g.fast || a.kind === 'cat') return; if (me ? !(a.path || (a.wk && w.time - a.wk.t < .1)) : (g.modeOn && a.kind !== 'horse') || !g.pl) return; let v = me ? .24 + .05 * Math.min(4, a.vel || 0) : .15; if (!me) { const d = Math.hypot(a.pos.x - g.pl.pos.x, a.pos.z - g.pl.pos.z); const far = a.kind === 'horse' ? 38 : 9; if (d > far) return; if (far > 9) v = a.rider ? 1 : .35; /* 马蹄重，走远了一声比一声小，三四十米外才没有 */ v *= (1 - d / far) ** (far > 9 ? 1.5 : 1); }
   const s = SURF[surfaceAt(w, a.pos.x, a.pos.z)] || SURF.grass; g.audio.sfx(s[0], v * s[1] * (k || 1), s[2] * (foot ? 1.035 : .965) * (.96 + Math.random() * .08));
 }
