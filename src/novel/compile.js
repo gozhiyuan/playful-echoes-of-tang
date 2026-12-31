@@ -58,7 +58,7 @@ export function compile(state, book = {}, { scr, isRead } = {}) {
   // ---- 附录 ----
   const appendix = [];
   const played = chaptersOut.filter((c) => !c.side).slice(0, done ? undefined : -1).filter((c) => D.facts?.[c.id] && (c.id !== 'ch8' || rev));
-  if (played.length) appendix.push({ id: 'facts', no: '附录一', title: '哪些是真的', intro: '史，是有书为证的。演，是这本书自己编的。疑，是至今没有定论的。', groups: played.map((c) => ({ id: c.id, no: c.no, title: c.title, shi: [D.facts[c.id].shi || []].flat().map(fmt), yan: [D.facts[c.id].yan || []].flat().map(fmt), yi: [D.facts[c.id].yi || []].flat().map(fmt) })) });
+  if (played.length) appendix.push({ id: 'facts', no: '附录一', title: '哪些是真的', intro: '史，是有书为证的。演，是这本书的虚构。疑，是至今没有定论的。', groups: played.map((c) => ({ id: c.id, no: c.no, title: c.title, shi: [D.facts[c.id].shi || []].flat().map(fmt), yan: [D.facts[c.id].yan || []].flat().map(fmt), yi: [D.facts[c.id].yi || []].flat().map(fmt) })) });
   const bw = D.bondWords || {}, ppl = Object.keys(bw).filter((id) => (S.bond?.[id] || 0) > 0 || (S.met || []).includes(id)).map((id) => { const v = S.bond?.[id] || 0, i = v >= 65 ? 3 : v >= 40 ? 2 : v >= 15 ? 1 : 0, c = book.cast?.[id] || D.cast?.[id] || {}; return { id, name: c.name || id, alive: c.alive && !c.fict ? c.alive : '', fict: !!c.fict, text: bw[id][i], note: D.bondNote?.[id]?.(S) || '' }; });
   const oth = (D.others || []).filter(([f]) => F[f]).map((x) => x[1]);
   if (ppl.length) appendix.push({ id: 'people', no: played.length ? '附录二' : '附录一', title: '人物与你', people: ppl, others: oth });

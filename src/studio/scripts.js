@@ -11,7 +11,7 @@ export default {
       { l: [2], gloss: [['飞流', '水不是流，是飞', 'the current flies'], ['直下', '不转弯，一口气到底', 'straight down, no turning'], ['三千尺', '虚数，不是测量结果', 'a figure of speech, not a survey']], say: ['走近了，水忽然活过来。“飞”，“直”，“下”，一个字比一个字快。三千尺，差不多一千米。没有哪条瀑布有这么高。但你站在下面，会信的。', 'Step closer, and it comes alive. Flying. Straight. Down. Every word is faster than the last. Three thousand feet is a wild exaggeration. Stand underneath it, though, and you would believe him.'] },
       { l: [3], src: [32.5, 41], gloss: [['疑是', '怀疑是，明知不是', 'I suspect, knowing better'], ['银河', '夜里横过天空的星河', 'the River of Stars, the Milky Way'], ['九天', '传说天有九重，这是最高一重', 'the ninth and highest heaven']], say: ['最好的是“疑”字。他知道那不是银河。他只是愣了一下，然后把那一下，写了下来。', 'The best word is the first: I suspect. He knows it is not the Milky Way. For one second he was not sure, and he wrote down that second.'] }],
     fact: ['这首诗原本有两首，这是第二首。写作年份有争议，通常认为，是他二十五岁前后离开四川，第一次上庐山的时候。', 'There are two poems under this title; this is the second. Scholars argue about the date. Most place it around the year 725, when Li Bai had just left home and was seeing Mount Lu for the first time.'],
-    lie: ['在我们的故事里，银河那一句，是夜里躺在石头上看见的。这是我们编的。', 'In our story he sees the River of Stars at night, lying on a rock. That part, we made up.'],
+    lie: ['夜里躺在石头上，看见银河落下来，这一幕是本片的虚构。', 'In our story he sees the River of Stars at night, lying on a rock. That part, we made up.'],
     trailer: { hook: ['一条河，从天上掉了下来', 'A river fell out of the sky'], cuts: [[9.6, 2.6], [14.6, 2.6], [18.4, 3.2, 2], [28.9, 1.8], [33.2, 3], [36.6, 4.4, 3]], bed: 26.4 },
   },
   c2_yuexia: {
@@ -65,7 +65,7 @@ export default {
       { l: [4, 5], gloss: [['烽火', '战事', 'beacon fires: war'], ['连三月', '一连几个月', 'three months on end'], ['抵', '值得上', 'to be worth']], say: ['仗打了几个月，家里没有消息。他的妻子和孩子在几百里外，不知道是死是活。一封信值一万两金子，不是夸张，是真想拿来换。', 'The war has gone on for months, and there is no word from home. His wife and children are far away; alive or dead, he cannot tell. A letter is worth ten thousand in gold. He is not exaggerating. He would pay it.'] },
       { l: [6, 7], gloss: [['白头', '白头发', 'white hair'], ['搔', '抓。发愁时的动作', 'to scratch, worrying'], ['簪', '别头发的簪子', 'the pin that holds the hair']], say: ['前面是国家，是战争。最后，他只写了自己的头发。愁得直抓，越抓越少，簪子都要别不住了。那年他四十六岁。', 'First the state, then the war. At the end, only his own hair. He scratches his head with worry until there is hardly enough left to hold a pin. He was in his mid forties.'] }],
     fact: ['公元七五七年三月，长安被安史叛军占着，杜甫困在城里。四月，他从金光门逃了出去，去凤翔找皇帝。', 'It was the spring of 757. Rebels held the capital, and Du Fu was trapped inside it. A month or so later he slipped out through a western gate, and walked to find his emperor.'],
-    lie: ['每一集的最后，我们都会承认，哪里是编的。这一首没有。他的诗，一个字都不骗人。', 'We end every one of these by admitting what we made up. Not this time. He never lied in a single word.'],
+    lie: ['每一集的结尾，都会说明哪里是虚构。这一首不用。他的诗，一个字都不骗人。', 'We end every one of these by admitting what we made up. Not this time. He never lied in a single word.'],
     trailer: { hook: ['长安的草，为什么长得这么深？', 'Why is the grass so deep in Chang’an?'], cuts: [[8, 3, 0], [14.6, 2.6], [20, 2.8, 2], [31.8, 2.8], [38, 3.2, 5], [50, 3.6, 7]], bed: 25 },
   },
   c6_baidi: {
@@ -105,7 +105,7 @@ export default {
       { l: [3], gloss: [['笑问', '笑着问', 'to ask, smiling'], ['客', '客人，外乡人', 'a guest, a stranger'], ['何处', '什么地方', 'what place']], say: ['最要紧的是这个“客”字。孩子很有礼貌，一点恶意都没有。就这一声客人，他才知道，自己真的离开过。', 'The word that matters is guest. The child is polite, and means no harm at all. But it takes that one word to tell him how long he has been away.'] },
     ],
     fact: ['贺知章在天宝三载，也就是公元七四四年，辞官还乡，那年八十六岁。回去不久，他就去世了。这首诗原本有两首，这是第一首。', 'He Zhizhang resigned and went home in the year 744, at eighty-six. He died not long afterwards. There are two poems under this title; this is the first.'],
-    lie: ['诗里没有写他怎么回答。水里的那个倒影，是我们加的。', 'The poem does not tell us what he answered. The reflection in the water is our own addition.'],
+    lie: ['诗里没有写他怎么回答。水里的那个倒影，是本片的想象。', 'The poem does not tell us what he answered. The reflection in the water is our own addition.'],
     trailer: { hook: ['孩子问他：客人从哪儿来？', '“Where are you from, sir?”'], cuts: [[3, 2.8], [8.2, 3.4, 0], [15, 2.4], [22.6, 3.2, 2], [29.6, 3.6, 3], [40.4, 3]], bed: 19.6 },
   },
   x_weicheng: {
@@ -118,7 +118,7 @@ export default {
       { l: [3], gloss: [['阳关', '在今天的敦煌西南', 'a frontier pass near Dunhuang'], ['故人', '老朋友', 'an old friend']], say: ['出了阳关，就没有熟人了。阳关离这里，还有三千多里。他已经替朋友，把那边的孤单想了一遍。', 'Beyond Yang Pass there will be nobody you know. The pass is weeks and weeks away. He has already gone ahead, in his mind, and felt the loneliness for his friend.'] },
     ],
     fact: ['这首诗在唐朝就被谱成曲子，送别的时候反复地唱，叫《阳关三叠》。元二，姓元，排行第二，名字没有留下来。他要去的安西，在今天的新疆库车一带。', 'It was set to music in the Tang, and sung again and again at partings, as Three Refrains on Yang Pass. We do not know Yuan Er’s given name. Anxi, where he was going, was near today’s Kucha in Xinjiang.'],
-    lie: ['元二后来有没有回来，史书没有写。片子最后那片柳叶，是我们放进去的。', 'History does not say whether Yuan Er ever came back. The willow leaf at the end is ours.'],
+    lie: ['元二后来有没有回来，史书没有写。片尾的那片柳叶，也是本片的想象。', 'History does not say whether Yuan Er ever came back. The willow leaf at the end is ours.'],
     trailer: { hook: ['再喝一杯吧', 'One more cup'], cuts: [[2.6, 2.8], [15, 3, 1], [20.6, 2.4], [22.8, 3.4, 2], [28, 2.2], [32.8, 4.2, 3], [44, 2.4]], bed: 30.2 },
   },
 };
