@@ -1,0 +1,4 @@
+// 从别处正常进一篇外传：翻纸声、章名卡、场景底声的交接都照玩家听到的来。SIDE=yanmen node tools/review/rec.cjs 41_Enter_Side …
+const enter = require('./_enter.cjs'), id = process.env.SIDE || 'yanmen';
+module.exports = { title: '41 进外传', max: 40, start: '起点：站在第六章，照舆图那条路点开外传；翻纸、章名卡都没有跳过', shows: '进外传那十来秒的声音：翻纸、章名卡、场景底声。', setup: async (p) => { await enter({ ch: 'ch6' })(p); await p.evaluate(() => { const g = __game; g.runner.halt?.(); g.ui.endTalk(); }); },
+  run: async (R) => { await R.roll(); await R.sec(1); R.log('点开 ' + id); await R.g((id) => { const g = __game, k = Object.values(g.book.encounters || g.book.packs || {}).find((x) => (x.id || x.def?.id || '').endsWith(id)); g.explore(k.def); }, id); await R.sec(2); await R.until(() => __game.state._x && __game.world && __game.playing && !__game._loading, 25); R.log('进来了'); await R.read({ max: 12, hold: .8 }); await R.sec(3); } };

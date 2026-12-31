@@ -1,1 +1,1 @@
-module.exports = require('./_side.cjs')({ no: 38, id: 'pipa', name: '琵琶行', node: 'pp_play', at: 'me_sit', flags: { pp_met: 1, pp_out1: 1, pp_link: 1, pp_on: 1, pp_seat: 'us' }, shows: '浔阳江上，琵琶女坐下拧轴，白居易在听。看手指和琴。' });
+module.exports = require('./_side.cjs')({ no: 38, id: 'pipa', name: '琵琶行', node: 'pp_play', at: 'me_sit', flags: { pp_heard: 1, pp_met: 1, pp_out1: 1, pp_link: 1, pp_on: 1, pp_seat: 'us' }, shows: '浔阳江上，琵琶女坐下拧轴，白居易在听。看手指和琴。' });

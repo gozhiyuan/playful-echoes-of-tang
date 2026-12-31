@@ -1,0 +1,3 @@
+const enter = require('./_enter.cjs');
+module.exports = { title: '42 揭命纸', max: 40, start: '起点：调试直接进序章“揭命纸”那一段，之后全是真按键', shows: '按住、松开各几次：手一下去就有纸的声音，松开就停。', setup: enter({ ch: 'ch0', images: [], flags: { c0_soak: 1, c0_phone: 1 }, at: 'desk_me', env: { time: 'night', music: 'none', paint: 1 }, node: 'ch0_lift' }), ready: '!!__game.pl',
+  run: async (R) => { await R.roll(); await R.read({ max: 12, hold: .6, stop: '__game.modeOn' }); await R.sec(2.5); for (let i = 0; i < 4; i++) { R.log('按下'); await R.p.keyboard.down('KeyF'); await R.sec(1.4); await R.p.keyboard.up('KeyF'); R.log('松开'); await R.sec(1.3); } } };
