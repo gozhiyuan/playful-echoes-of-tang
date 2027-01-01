@@ -37,3 +37,5 @@
 
 ## 量一量
 `node tools/coldstart.cjs http://localhost:8788/ slow4g [--mobile] [--repeat] [--saver] [--shots 前缀]`
+
+文件名只用字母、数字、点、横线、下划线：带 `@` 的地址会被 Cloudflare 来回跳转，取不到文件。打包时已经把 `@lo` 改成 `-lo`，`npm run audit` 会再查一遍。
