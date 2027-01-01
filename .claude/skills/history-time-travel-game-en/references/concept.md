@@ -28,7 +28,7 @@ Both right-hand columns are taken. They only show how to fill the card. If the u
 
 ## What makes it fun
 
-Four pillars. Every feature must say which it supports: **beautiful, fun, culturally weighty, something to take away.**
+Four pillars. Every feature must say which it supports: **beautiful, fun, culturally weighty, something to take away.** These devices worked in Echoes of Tang. You need not use them all; pick what suits this subject or invent others:
 
 - **Leaving things**: leave something in an early year and meet it again in a later one. Consequences have three levels: you can see it, someone remembers it, the path changes.
 - **Time**: there are more people to see than hours. A missed meeting is not "failed"; the chapter ends with one line about the road not taken.

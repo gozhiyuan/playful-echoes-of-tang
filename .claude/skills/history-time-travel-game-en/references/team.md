@@ -19,7 +19,7 @@
 What we learned:
 
 - **Only the director had thought about the design when 15 builders were sent out.** That is why the first version felt like a textbook. In a new game, move effort forward: several designers first, then builders.
-- **The read-only critic is the best value.** They change no code and only play with eyes that have not seen the bible. Use one at the end of every wave.
+- **The read-only critic is the best value.** They change no code; they only play and find fault, ideally without having seen the bible. We sent one only once. Use one at the end of every wave.
 - **One person should unify how everyone speaks.** Scripts written in parallel always drift apart.
 - Do not expand until the visual format, the interface and free movement are settled. Waves 5 and 6 did the same work twice for that reason.
 
@@ -27,7 +27,7 @@ What we learned:
 
 A suggestion; adjust it to the subject and budget.
 
-**Sample (10–15 minutes): the director plus 5–7 helpers, usually no more than 3 at a time**
+**Sample (10–15 minutes): the director plus 6–8 helpers, usually no more than 3 at a time**
 
 1. Two or three designers in parallel, unable to see each other. Give them the same request and different starting points (a person, a craft, a surprising fact). Each returns one concept card. The director chooses and writes down why.
 2. One historian and one art and interface designer in parallel. The first returns sourced notes; the second returns three visual directions and a clickable interface mock-up.

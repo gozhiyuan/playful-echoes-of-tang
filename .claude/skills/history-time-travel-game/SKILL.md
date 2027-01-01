@@ -61,7 +61,7 @@ description: 从一句想法做到上线：一款“现代人穿越到某个历�
 | 步 | 做什么 | 过关的样子 | 读 |
 |---|---|---|---|
 | 1 立意 | 几个主意里挑一个：主角、核心动作、情感问题 | 一句话讲给外人听，对方会问“然后呢” | `references/concept.md`、`references/characters.md` |
-| 2 史料 | 人物、年表、争议、出处 | 每条标了 史 / 疑 / 演，写得出哪本书 | `references/history-writing.md` |
+| 2 史料 | 人物、年表、争议、出处 | 每条标了 史 / 疑 / 演，写得出哪本书；没查到的老实写“未核” | `references/history-writing.md` |
 | 3 设定书 | 规则、人物声音、章节、结局条件，和上一节每一项决定 | 照 `assets/BIBLE.template.md` 填满，没有打架的地方 | 同上 |
 | 4 定样子 | 两三个画面和界面方向，加一段能走或能点的灰盒 | 盖住字也认得出是哪个年代；用户点头 | `references/look.md` |
 | 5 样章 | 一处地方、两三个人、一个玩法、一个真后果，10 到 15 分钟 | 从头玩到尾，逐张看过截图，用户想继续玩 | `references/staging.md`、`references/testing.md` |

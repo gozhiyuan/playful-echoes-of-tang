@@ -61,7 +61,7 @@ Pass each step before going on, because every later step magnifies earlier fault
 | Step | Do | It passes when | Read |
 |---|---|---|---|
 | 1 Concept | Choose among several ideas: hero, core verb, emotional question | You tell a stranger one sentence and they ask "and then?" | `references/concept.md`, `references/characters.md` |
-| 2 Research | People, timeline, disputes, sources | Every entry is marked recorded, disputed or imagined, and names its source | `references/history-writing.md` |
+| 2 Research | People, timeline, disputes, sources | Every entry is marked recorded, disputed or imagined and names its source; what you could not check says so | `references/history-writing.md` |
 | 3 Bible | Rules, voices, chapters, ending conditions, and every decision above | `assets/BIBLE.template.md` is filled in and nothing contradicts | Same |
 | 4 Look | Two or three directions for picture and interface, plus a grey-box to walk or click through | With all text covered you can still tell the era; the user approves | `references/look.md` |
 | 5 Sample | One place, two or three people, one mechanic, one real consequence, 10–15 minutes | You played it through and looked at every screenshot; the user wants more | `references/staging.md`, `references/testing.md` |
