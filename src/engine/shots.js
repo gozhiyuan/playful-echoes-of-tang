@@ -60,6 +60,19 @@ export function hold(g, dt) {
   }
   if (c.fresh) { tidy(g, W, Z); if (c.pos.distanceToSquared(c.sp) < 1e-6) c.look.copy(c.sl); c.fresh = 0; }
 }
+/** 这个机位拍的是写在墙上、门上的一首诗。box 是字占的地方：[左上, 右下]，世界坐标；area() 给出屏幕上能放字的 [上沿, 下沿]，不写就是黑边以下、对话框以上 */
+export function setPage(w, box, area) { const c = w.cam; c.page = { box, area, sl: c.sl.clone(), fov: c.fov, k: '' }; }
+/** 手机上字不许叫对话框压住：装不下先拉开，再挪，挪到刚好够。转屏、刘海、框高变了重算。电脑上照机位原样 */
+export function page(g, w) {
+  const c = w.cam, P = c.mode === 'shot' && c.page, W = g?.root?.clientWidth, H = g?.root?.clientHeight, on = !!P && (W < H * .8 || H <= 500), T = g?.ui?.talkEl; if (T?._pg !== on && T) { T._pg = on; T.classList?.toggle('paged', on); } if (!on) return false;
+  const px = (v, d) => (typeof v === 'number' ? v : d), [a0, b0] = P.area?.() || [], b = px(b0, px(g.ui.bandEl?.offsetTop, H - (W < H ? 256 : 142))), k = [W, H, a0, b].join(); if (k === P.k) return true; P.k = k;
+  const sat = typeof getComputedStyle === 'function' ? parseFloat(getComputedStyle(g.ui.el).getPropertyValue('--sat')) || 0 : 0, hi = 1 - 2 * (px(a0, Math.max(H * .055, sat)) + 8) / H, lo = 1 - 2 * (b - 8) / H, A = W / H, port = A < 1 ? 1.32 : 1, [[x0, y0, z0], [x1, y1, z1]] = P.box, Q = [V(x0, y0, z0), V(x1, y0, z1), V(x0, y1, z0), V(x1, y1, z1)]; let th = Math.tan(P.fov * port * Math.PI / 360); c.sl.copy(P.sl);
+  for (let i = 0; i < 12; i++) {
+    _f.copy(c.sl).sub(c.sp); const D = _f.length(); _f.multiplyScalar(1 / D); _r.set(-_f.z, 0, _f.x).normalize(); _u.crossVectors(_r, _f); const q = Q.map((p) => { _p.copy(p).sub(c.sp); const z = _p.dot(_f); return [_p.dot(_r) / z / th / A, _p.dot(_u) / z / th]; }), X = q.map((a) => a[0]), Y = q.map((a) => a[1]), l = Math.min(...X), r = Math.max(...X), d = Math.min(...Y), t = Math.max(...Y);
+    const s = Math.max(1, (t - d) / (hi - lo), (r - l) / 1.84), off = (a, b, m, n) => (b / s > n ? b / s - n : a / s < m ? a / s - m : 0), ex = off(l, r, -.92, .92), ey = off(d, t, lo, hi); th *= s; if (s < 1.001 && Math.abs(ex) + Math.abs(ey) < .002) break; c.sl.addScaledVector(_r, ex * th * A * D).addScaledVector(_u, ey * th * D);
+  }
+  c.fov = Math.atan(th) * 360 / Math.PI / port; if (c.fs) c.look.copy(c.sl); return true;
+}
 /** 刚摆好的镜头，画边上要是切着旁人半张脸：往旁边转一点，让他整个出去；出不去就让他整个进来。要看的人仍得留在他该在的地方 */
 export function tidy(g, W, Z) {
   const w = g.world, c = w.cam; if (!W[0]?.a || W[0].how === '手') return 0; _f.copy(c.sl).sub(c.sp); const D = _f.length(); if (D < .05) return 0; _f.multiplyScalar(1 / D); _r.set(-_f.z, 0, _f.x).normalize(); _u.crossVectors(_r, _f); const th = Math.tan(Math.min(82, c.fov * (w.camera.aspect < 1 ? 1.32 : 1)) * Math.PI / 360), tw = th * w.camera.aspect;
@@ -115,7 +128,7 @@ function whole(g, a, h) {
 }
 export function camTo(g, id, how = 'mid') {
   const w = g.world; if (id === 'free') { g.camManual = false; w.follow(); return; } const a = g.actor(id), re = () => camTo(g, id, how), sh = w.shots?.[id + ' ' + how];
-  if (sh && (!a || Math.hypot(a.pos.x - sh[1][0], a.pos.z - sh[1][2]) < 4.5)) { const p = V(...sh[0]), two = !a && /^(.+)~([^:]+)/.exec(id), who = a ? [a] : two ? [g.actor(two[1]), g.actor(two[2])].filter(Boolean) : []; /* 定点机位也得看得见人：叫后来摆的东西挡死了，就回到规矩上 */ if (!who.length || clear(around(w, headOf(who[0]), p.distanceTo(headOf(who[0])) + 1), p, headOf(who[0]), who[0]) >= .4) { const far = p.distanceTo(w.cam.pos) > 7; w.shot(p, V(...sh[1]), sh[2] || 42, 3); if (far || w.cam.wantCut) { w.cut(); w.cam.wantCut = 0; } return done(g, /hands|ink/.test(how) || sh[3] /* 对着地上、桌上一样小东西的机位：摆好了就不动 */ ? [] : who.length ? heads(...who) : w.points[id] ? [{ p: V(...sh[1]) /* 盯机位自己写明的目标，不是那个点位脚下的地 */ }] : []); } }
+  if (sh && (!a || Math.hypot(a.pos.x - sh[1][0], a.pos.z - sh[1][2]) < 4.5)) { const p = V(...sh[0]), two = !a && /^(.+)~([^:]+)/.exec(id), who = a ? [a] : two ? [g.actor(two[1]), g.actor(two[2])].filter(Boolean) : []; /* 定点机位也得看得见人：叫后来摆的东西挡死了，就回到规矩上 */ if (!who.length || clear(around(w, headOf(who[0]), p.distanceTo(headOf(who[0])) + 1), p, headOf(who[0]), who[0]) >= .4) { const far = p.distanceTo(w.cam.pos) > 7; w.shot(p, V(...sh[1]), sh[2] || 42, 3); if (far || w.cam.wantCut) { w.cut(); w.cam.wantCut = 0; } done(g, /hands|ink/.test(how) || sh[3] /* 对着地上、桌上一样小东西的机位：摆好了就不动 */ ? [] : who.length ? heads(...who) : w.points[id] ? [{ p: V(...sh[1]) /* 盯机位自己写明的目标，不是那个点位脚下的地 */ }] : []); if (sh[4]) setPage(w, sh[4]); return; } }
   if (how === 'close' && talky(g, a)) how = 'near'; // 大像已经是特写了
   const q = a ? null : w.points[id] || (id.includes('~') ? null : g.stage.at(id)); if (!a && id.includes('~')) return g.camPair(id, how); if (!a && !q) { console.warn('cam?', id); return; }
   const pos = a ? a.pos : V(q.x, q.y ?? w.heightAt(q.x, q.z), q.z), p = g.pl?.pos || pos, off = Math.hypot(p.x - pos.x, p.z - pos.z), yaw = a ? a.targetYaw : off > 1.5 ? Math.atan2(p.x - pos.x, p.z - pos.z) : (q.yaw || 0);
