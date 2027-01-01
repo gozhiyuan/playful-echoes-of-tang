@@ -32,6 +32,12 @@ try {
   for (const [k, x] of Object.entries(B.codex)) { if (!['史', '疑', '演'].includes(x.type)) e(`史料 ${k} 的 type 要写 史、疑 或 演`); if (x.type !== '演' && !x.src) e(`史料 ${k} 标了「${x.type}」，没写出处`); if (!seen.codex.has(k)) w(`史料没人收：${k}`); }
   const files = []; const ls = (d) => { for (const f of fs.readdirSync(d, { withFileTypes: true })) f.isDirectory() ? ls(d + '/' + f.name) : /\.(js|story|json)$/.test(f.name) && files.push(d + '/' + f.name); }; ls(`src/books/${id}`); let todo = 0; const where = {};
   for (const f of files) { const s = fs.readFileSync(f, 'utf8').replace(/^\s*\/\/.*$/gm, ''), m = (s.match(/待写/g) || []).length; if (m) where[path.basename(f)] = m; todo += m; for (const x of ['李白', '杜甫', '王维', '贾淳', '小满', '梦回大唐']) if (s.replace(/\/\/.*$/gm, '').includes(x)) w(`${path.basename(f)} 里有《梦回大唐》的「${x}」，是有意的吗`); }
+  { // 字体只切了用得到的字：新书的生字会掉进系统字体，粗细不一，印章里的名字还会被裁掉
+    const { FACES } = await load('/src/ui/fontdata.js'), R = {}; for (const [f, , u] of FACES) for (const x of (u || '').split(',').filter(Boolean)) { const [a, b] = x.slice(2).split('-').map((h) => parseInt(h, 16)); (R[f] ||= []).push([a, b || a]); }
+    const lack = (font, str) => [...new Set(str)].filter((c) => /[\u3400-\u9fff]/.test(c) && !(R[font] || []).some(([a, b]) => c.codePointAt(0) >= a && c.codePointAt(0) <= b)).join('');
+    const all = files.map((f) => fs.readFileSync(f, 'utf8').replace(/^\s*\/\/.*$/gm, '').replace(/\/\/ .*$/gm, '')).join(''), big = [B.title, ...B.chapters.map((c) => c.title), ...Object.values(B.endings).map((x) => x.title), ...Object.values(B.cast).map((x) => x.name), ...B.chapters.flatMap((c) => (c.actors || []).map((x) => x.name || ''))].join(''), k = lack('EOT Kai', all), br = lack('EOT Brush', big);
+    if (k || br) w(`字体里还没有这些字：${k ? '正文 ' + k.slice(0, 40) : ''}${k && br ? '；' : ''}${br ? '标题和人名 ' + br.slice(0, 40) : ''}。跑 python3 tools/fonts.py（要先 pip install fonttools brotli），再重开开发服务器`);
+  }
   if (todo) (strict ? e : w)(`还有 ${todo} 处“待写”：${Object.entries(where).map(([k, v]) => k + ' ' + v).join('，')}`);
   console.log(`《${B.title}》 ${B.chapters.length} 章，${chars} 字台词，${choices} 次选择，${novel} 段小说，${Object.keys(B.endings).length} 个结局，${Object.keys(B.codex).length} 条史料（史 ${Object.values(B.codex).filter((x) => x.type === '史').length} 疑 ${Object.values(B.codex).filter((x) => x.type === '疑').length} 演 ${Object.values(B.codex).filter((x) => x.type === '演').length}）`);
 } catch (x) { e('书读不进来：' + (x.stack || x).toString().split('\n').slice(0, 3).join(' ')); } finally { await close(); }

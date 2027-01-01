@@ -50,6 +50,7 @@ node tools/new_book.mjs florence --title 未完成的人 --en "The Unfinished" \
 
 node tools/check_book.mjs florence                 # 几秒：跳转、点位、出处、还剩几处“待写”
 EOT_BOOK=florence npx vite --port 5180             # 打开 http://localhost:5180 玩
+node tools/play_book.cjs --out out/p1              # 真按键从标题玩到结局，逐句截图（开发服务器要开着）
 EOT_BOOK=florence npm run build                    # 打包；书名和简介来自 book.json
 ```
 
