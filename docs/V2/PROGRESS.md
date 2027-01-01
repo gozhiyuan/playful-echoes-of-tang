@@ -1,8 +1,12 @@
-# V2 进度（跨会话接力用：先读这页）
+# V2 进度（制作记录）
 
-**2027-01-01：V2 已并入 `main`，以后在 `main` 上做。** V1 的末一个提交是 `5f802df`（云端环境推不了标签，要标签得在 GitHub 上打）。上线走 Cloudflare（docs/DEPLOY.md），主页文案在 `pango-play` 仓库的 `catalog/games/echoes-of-tang/`，宣传文字在 docs/PROMO.md。设计见 DESIGN.md，片段见 SLICE.md，引擎约定见 ENGINE.md，出图见 ART.md，声音见 AUDIO.md。
+**现在：** 2027-01-01 公测版 `v2.0.0-beta.1` 已在 https://tang.pango.page 上线，仓库公开，推到 `main` 自动上线。还剩什么、没测过什么，看 [BETA.md](BETA.md) 和 [BUGS.md](BUGS.md)；文档目录见 [docs/README.md](../README.md)。
 
-## 现在在做：人物大换（2026-12-29 起，先读这段）
+**下面都是当时写下的，按日期看，“现在”“进行中”指的是那一天。** 其中的 `v2` 分支、公测版 artifact、`?v2=` 网址已经不用了。
+
+**2027-01-01：V2 已并入 `main`，以后在 `main` 上做。** V1 的末一个提交是 `5f802df`，标签 `v1.0`。上线走 Cloudflare（docs/DEPLOY.md），主页文案在 `pango-play` 仓库的 `catalog/games/echoes-of-tang/`，宣传文字在 docs/PROMO.md。设计见 DESIGN.md，片段见 SLICE.md，引擎约定见 ENGINE.md，出图见 ART.md，声音见 AUDIO.md。
+
+## 人物大换（2026-12-29 至 2027-01-01，已做完）
 身子用 Silk 3.2 素材包（有手指的 61 骨），脸用我们自己的大像。包里的脸、帽子、颜色和我们的定稿对不上，不直接用。
 - **做一个人**：`tools/models3d/silk/faces.py` 出正面脸 → `cast.py` 写一行配方（身子、帽子、发式、胡子、衣色、甲色）→ `forge.py` 合成 → `install.py <名字…>` 装进 `public/assets/models` 并登记身高步态。`<名字>.glb` 一到，`models.js` 里的替身自动让位。加了新文件名要重启开发服务器。
 - **看**：`node tools/models3d/look/look.cjs 出.jpg '{"ids":["dufu"],"shots":["front","bust","side","full","walk","sit"]}'`。装完必看，脸、鬓角、领口、坐下的衣摆是常出毛病的地方。
@@ -26,7 +30,7 @@
 - 第六章不再当瓶颈，够用就往后走。目标约三十处有分量的诗的体验，质量优先。
 - 分工规则见 `TEAM.md`。
 
-### 第一批（进行中）
+### 第一批（已做完）
 | 名 | 做什么 | 端口 |
 |---|---|---|
 | move | 走动、镜头、动作混合、重定向 | 5201 |
@@ -229,3 +233,10 @@
 - `@music dip [秒]`：曲子让一让再回来。
 - `npm test` 全过（20be550）；之后只挪了顺水的起点，空跑看过，机器人第六章走通。
 - 公测版 artifact 已更新到 b006845，471 个文件线上线下核对过；公测包检查全过。
+
+## 2027-01-01 上线以后
+
+- `v2` 并入 `main`，仓库公开，Cloudflare 接上，https://tang.pango.page 能玩；游戏主页在 play.pango.page。代码 MIT，内容 CC BY 4.0，三维人物暂时只能随本游戏使用。
+- GitHub：报错表单、PR 模板、`CONTRIBUTING.md`、自动测试（打包、体检、`npm test` 分四份）。分享卡片、图标，标题页两条站外链接。
+- 做法写成 skill，中英文各一份。先拿佛罗伦萨、再拿伦敦的题目试过；伦敦那次没有借引擎，界面是另做的。试出来的问题改完以后，没有再整个试一遍。
+- 为了别的书能借引擎：`new_book.mjs`、`check_book.mjs`、`play_book.cjs`，`src/books/kit.js`，别的书不再露出用不上的按钮。

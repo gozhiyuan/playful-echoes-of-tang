@@ -1,5 +1,7 @@
 # 推广手册：把一章搬上长卷（给改编者）
 
+> 制作记录，写的是当时的安排，不再更新。现在的样子以剧本和代码为准；文档目录见 [docs/README.md](../README.md)。
+
 样板是白帝城：`chapters/ch6.js` `ch6.story` `scrolls/baidi.js` `modes/haul_s.js` `memos.js` `roads.js` `askpoem.js` `tools/art/ch6.py`。先把这几份和 DESIGN.md、ENGINE.md、SLICE.md、docs/BIBLE.md（真相，别提前说破）、docs/CONTRACT.md（剧情语言）、CLAUDE.md（文风）读完再动手。
 
 ## 目标（用户原话，每写一段都问自己）

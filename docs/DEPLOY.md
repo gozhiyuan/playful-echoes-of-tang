@@ -2,12 +2,24 @@
 
 纯静态。没有 Worker 脚本，没有 R2，没有后端，没有付费服务。
 
-## 第一次
+## 现在怎么上线
+仓库已经接在 Cloudflare 上：**推到 `main` 就自动打包上线**，一两分钟后刷新 https://tang.pango.page 就是新的。构建命令 `npm run build && npm run audit`，部署命令 `npx wrangler deploy`；体检不过就不会上线，网站还是旧的那一版。
+
+GitHub 上的自动测试（`.github/workflows/test.yml`）和上线是两回事，测试没过并不会拦住上线。所以推之前先在本机跑 `npm test`，或者走 PR，等四份测试都过了再合并。
+
+上线后看三样：标题页出得来、能开新游戏、旧存档能“续卷”。出了问题：`git revert` 那个提交再推，或者在 Cloudflare 后台的 Deployments 里退回上一版。
+
+发一个版本：在 GitHub 的 Releases 里新建，标签照 `v2.0.0-beta.1` 往下排。标签只是记号，不影响上线。
+
+游戏主页 https://play.pango.page/games/echoes-of-tang/ 是另一个仓库（`pango-play`），文案和截图在那边改。
+
+## 从头配一遍（换账号、换域名时）
 1. `npm install && npm run build && npm run audit`，体检通过再往下。
 2. `npx wrangler login`，再 `npx wrangler deploy`。配置在 `wrangler.jsonc`。
 3. 自定义域名 `tang.pango.page` 已写进配置。前提是 `pango.page` 这个域名在同一个 Cloudflare 账号里。
 
-也可以在 Cloudflare 后台把 GitHub 仓库接上（Workers → 导入仓库）：构建命令 `npm run build && npm run audit`，部署命令 `npx wrangler deploy`。以后推送就自动上线。
+4. 在 Cloudflare 后台把 GitHub 仓库接上（Workers → 导入仓库），构建命令和部署命令照上面填，以后推送就自动上线。
+5. 换了域名，`index.html` 里的 canonical、Open Graph 网址也要改。分享卡片 `share.jpg`、图标 `favicon.ico` 和 `apple-touch-icon.png` 在 `public/` 根上。
 
 ## 两种产物
 | 命令 | 目录 | 用在哪 |

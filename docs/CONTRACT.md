@@ -1,9 +1,9 @@
 # 工程契约
 
 技术：Vite + 原生 ES modules + three@0.180（WebGL2）。无框架。UI 用 DOM/CSS。中文界面。目标：桌面 + 手机浏览器（iPhone Safari / Android Chrome），30fps+。
-引擎 `src/engine/*` 与"书"无关；内容 `src/books/tang/*`（未来的书 = 新建 books/xxx/）。资源 `public/assets/*`，用相对路径 `assets/...` fetch（部署在子路径）。禁止 eval/new Function、外链资源、alert/confirm/prompt。localStorage 需 try/catch。
+引擎 `src/engine/*` 与"书"无关；内容 `src/books/tang/*`（另一本书 = `node tools/new_book.mjs <id>`，见 [NEW_BOOK.md](NEW_BOOK.md)）。资源在 `public/assets/*`，一律写 `A('…')`（`src/engine/asset.js`），不手写 `assets/…`：正式版文件名带哈希。禁止 eval/new Function、外链资源、alert/confirm/prompt。localStorage 需 try/catch。
 
-**并行纪律**：只改自己名下的文件。需要别人改动时写进最终报告。机器只有4核、无GPU：一次只开一个 headless 浏览器，用完必须 close；不要开超过2个并发进程。临时文件放 scratchpad。共享 dev server 在 http://localhost:5173（已关 HMR；若没起来：`cd /home/user/echoes-of-tang && npx vite --port 5173 &`）。截图工具：`node tools/shot.cjs "<url>" out.png [--w 1280 --h 720 --wait ms --eval "js"]`。
+截图：`npm run dev` 开着（不热更新，改完刷新），`node tools/shot.cjs "<url>" out.png [--w 1280 --h 720 --wait ms --eval "js"]`。几个人同时改时：只改自己名下的文件，开浏览器的命令前面加 `tools/slot.sh` 排队，用完必须关。
 
 ## 剧情 DSL（*.story 文本，由 engine/story.js 解析）
 ```
@@ -125,10 +125,5 @@ ch7 jiangyue江月(shui,qi) guyan孤雁(tian,qing) kongbei空杯(ren,jing) dapen
 - `game.auto=true` 是自动试玩标记（tools/play_pack.cjs 会设）：玩法模式里见到它就自己打完，方便测试。
 - 检查：`node tools/check_pack.mjs [id]`（静态）；`tools/slot.sh node tools/play_pack.cjs <id> [--fast] [--pick 0,1]`（真跑一遍，出巡片，并核对主线存档没被动过）。
 
-## 并行纪律（第二轮）
-- 只改自己名下的文件；别人的文件只允许用 Edit 做小范围、可说明的插入，改前重读。绝不整文件覆盖别人的文件，不要 git stash/checkout/reset。
-- 任何要开浏览器/渲染/Blender 的命令前面加 `tools/slot.sh`（全机最多 3 个同时跑）。单条命令 ≤ 60–90 秒；浏览器用完必须 close；只结束自己启动的进程。
-- 提交：`git add <自己的文件>` 后 `git commit`（不 push）。提交说明不写模型名，结尾照抄：
-  Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
-  Claude-Session: https://claude.ai/code/session_01QjGpT9u1WP5MqFpEetiC6M
-- 旧存档（localStorage eot_save/eot_meta，v:1）必须继续可用。
+## 存档
+旧存档（localStorage `eot_save` / `eot_meta`，v:1）必须继续可用，字段只加不改。

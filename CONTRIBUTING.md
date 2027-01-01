@@ -13,6 +13,7 @@
 ## 想自己改
 - 错字、史料、小毛病：直接提 PR。
 - 新玩法、改引擎、改剧情：先开一个 Issue 说说想法，免得白做。
+- 改做游戏的 skill：`.claude/skills/` 里中英文两份一起改。
 - 加一位诗人：照 [docs/EXTEND.md](docs/EXTEND.md) 写一篇外传，一个文件夹，不用改别的文件。
 
 步骤：Fork → 新建分支 → 改 → 跑检查 → 提 PR。
@@ -27,7 +28,9 @@ npm test
 node tools/check_pack.mjs <外传 id>      # 只改外传时
 ```
 
-提了 PR，GitHub 会自动把打包、体检和 `npm test` 再跑一遍。
+提了 PR，GitHub 会自动把打包、体检和 `npm test` 再跑一遍。合进 `main` 以后，网站自动更新。
+
+文档在哪，看 [docs/README.md](docs/README.md)。
 
 几条规矩：
 - 诗文一字不差。史料标明「史」（写出处）、「疑」（有争议）或「演」（虚构），拿不准就标「疑」，不要编出处。

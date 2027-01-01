@@ -33,9 +33,13 @@
 
 代码公开：https://github.com/gozhiyuan/playful-echoes-of-tang
 
+整套做法也写成了给 Claude 用的 skill，中英文各一份，就在仓库里。年代、主角、去见谁都由你定，引擎和画风由 agent 按题材自己定。
+
 ## English, short
 What if you could go back to the Tang dynasty and be friends with Li Bai for a few days?
 
 Echoes of Tang runs in your browser. Watch a waterfall with Li Bai at twenty-five, duel him in verse, and walk through an emptied Chang'an with Du Fu. Meet nineteen poets, reach one of four endings, and leave with an illustrated book of your own journey. In Chinese.
 
 Built with Claude Code. The first playable version took one prompt and about two and a half hours.
+
+Code: https://github.com/gozhiyuan/playful-echoes-of-tang . The way it was made is packaged there as a Claude skill, in English and Chinese, so you can make a time-travel game about any era and anyone.

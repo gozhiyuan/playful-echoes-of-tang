@@ -1,5 +1,7 @@
 # 后半部的节奏：第五章到尾声
 
+> 制作记录，写的是当时的安排，不再更新。现在的样子以剧本和代码为准；文档目录见 [docs/README.md](../README.md)。
+
 ## 怎么量的
 
 - 真按键：`VITE_ALL_V2=1` 的正式构建，从第五章按方向键、E、F、点选项走到尾声，一个页面不刷新，边走边记（`PACE=记到哪.json ALL=1 node tools/v2_keys.cjs 网址 ch5 12`，量具是 `tools/pace.cjs`）。

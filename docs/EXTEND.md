@@ -7,7 +7,7 @@
 
 ## 一、不会编程：照这五步
 
-1. 装好 [Node.js](https://nodejs.org)（20 以上）和 [Claude Code](https://claude.com/claude-code)。
+1. 装好 [Node.js](https://nodejs.org)（22 以上，准确版本见 `.node-version`）和 [Claude Code](https://claude.com/claude-code)。
 2. 把这个项目下载到本机，在项目文件夹里打开 Claude Code。
 3. 把下面这段话粘进去，方括号里换成你自己的：
 
@@ -253,14 +253,14 @@ node tools/play_pack.cjs liangzhou --out out         # 真的渲染，每秒一�
 ## 十、版权
 
 - 唐诗原文是公版。**今人的注释、白话译文、英译不是**，请自己写，不要抄。
-- 音乐、图片、字体、模型只用自己做的、公版的，或许可证允许再发布的；用了就在 README 的“素材与许可”里写明来源和许可证。
+- 音乐、图片、字体、模型只用自己做的、公版的，或许可证允许再发布的；用了就在 `docs/V2/LICENSES.md` 里加一行，写明来源和许可证。
 - 不用真人演员的脸和声音，不用别的游戏、影视的形象。
 
 ## 十一、交给大家
 
 1. 在 GitHub 上 Fork 这个仓库，新开一个分支。
 2. 只提交自己的文件夹，加上你新做的模型、立绘。要动别的文件，在说明里写清楚为什么。
-3. 发 Pull Request，附上：一句话故事、两三张截图、`check_pack` 的输出、史料的主要出处。
+3. 推之前跑一遍 `npm test`。发 Pull Request，附上：一句话故事、两三张截图、`check_pack` 的输出、史料的主要出处。
 4. 不想走 GitHub，把整个 `encounters/<id>/` 文件夹压缩发给朋友也行，放进同样的位置就能玩。
 
 ---

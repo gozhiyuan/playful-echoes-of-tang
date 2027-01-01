@@ -1,5 +1,7 @@
 # V2 引擎约定：长卷
 
+> 现在各章都是三维走动（`src/engine/eras.js`），长卷只在网址加 `?scroll` 时出现。下面“新增剧情命令”“天气”两节三维照用，别的只和长卷有关。
+
 V1 的 Game / Runner / 存档 / UI / 影阁都留着。章节定义里写 `scroll: '<id>'` 就走长卷：`src/engine/scroll/`。
 剧本语言（docs/CONTRACT.md）不变，`@act @goto @cam @prop @fx @emote @look` 含义照旧，只是画法换成插画。
 

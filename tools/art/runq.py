@@ -13,7 +13,7 @@ if not os.path.isdir(W):
 def install(c,t):
     git(W,'fetch','-q','origin','v2');git(W,'reset','-q','--hard','origin/v2');k=heavy(W+'/tools/art/install.py','out',c);git(W,'add',A)
     if git(W,'diff','--cached','--quiet').returncode==0:return k
-    git(W,'commit','-qm',f'V2 画：{t}\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01QjGpT9u1WP5MqFpEetiC6M')
+    git(W,'commit','-qm',f'V2 画：{t}'+os.environ.get('EOT_TRAILER',''))
     for n in range(4):
         r=git(W,'push','-q','origin','HEAD:v2')
         if not r.returncode:break

@@ -87,13 +87,19 @@ BASE=http://localhost:5203 npm run test:play    用已经开着的开发服务�
 
 ## V1 的存档
 
-`fixtures/v1_book.json` 是拿 `main` 分支自己的代码和剧本走出来的：主线每章一份，漫游中途三份，通关后一份。`npm test -- v1save` 把每一份读进全书 V2：章对得上，卡、诗、典故、影片、结局、物件一样不少，从那里接着走三遍都到得了结局，编得出书。V1 的站位在 V2 里没有意义，所以一律从那一章开头走，进场时说一句“这一章重新画过了……”。`VITE_ALL_V2=1 npm run test:build` 会在真包里一份一份点“续卷”。
+`fixtures/v1_book.json` 是拿第一版（标签 `v1.0`）自己的代码和剧本走出来的：主线每章一份，漫游中途三份，通关后一份。`npm test -- v1save` 把每一份读进全书 V2：章对得上，卡、诗、典故、影片、结局、物件一样不少，从那里接着走三遍都到得了结局，编得出书。V1 的站位在 V2 里没有意义，所以一律从那一章开头走，进场时说一句“这一章重新画过了……”。`VITE_ALL_V2=1 npm run test:build` 会在真包里一份一份点“续卷”。
 
 ## 云上自动跑
 
 `.github/workflows/test.yml`：每个 PR、每次推到 `main` 都跑。`build` 一份管打包和体检，`test` 四份同时跑完 `npm test`。只有读权限，不用密钥，不部署。
 
 别的检查（`test:play`、`test:look`、`test:build` 等）不在云上跑，照上面的表在自己机器上跑。
+
+推到 `main` 会同时触发 Cloudflare 上线，两边互不等待，见 [DEPLOY.md](../DEPLOY.md)。
+
+## 别的书
+
+上面这些查的都是《梦回大唐》。另起的书用 `node tools/check_book.mjs <id>`（跳转、点位、出处、缺字）、`tools/bot.cjs`（自动乱玩）和 `tools/play_book.cjs`（真按键从标题玩到结局，逐句截图），见 [NEW_BOOK.md](../NEW_BOOK.md)。
 
 ## 每样检查都故意弄坏过一次
 

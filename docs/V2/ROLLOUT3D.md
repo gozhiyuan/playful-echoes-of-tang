@@ -1,5 +1,7 @@
 # 把一章从长卷搬回三维（手册）
 
+> 制作记录，写的是当时的安排，不再更新。现在的样子以剧本和代码为准；文档目录见 [docs/README.md](../README.md)。
+
 用户的要求：探索必须是真三维、能自由走动；2D 插画只用在对白大像、情感特写、诗影、卷末。样板是第六章：`scenes/gorge.js` 末尾那句 `if (w.v2) gorgeEras(...)`、`scenes/gorge_eras.js`、`modes/haul_3.js`、`modes/rapids_3.js`、`src/engine/eras.js`（开头注释就是说明书）。先读这几份，再读本章的 `chN_v2.js/.story`、`scrolls/<场景>.js`、`docs/V2/chN.md`、V1 的 `scenes/<场景>.js`、`docs/BIBLE.md`、`CLAUDE.md`。
 
 ## 不改什么

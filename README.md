@@ -136,16 +136,20 @@ src/books/tang/   这一本书的全部内容：剧本 .story、场景、玩法�
   encounters/     外传，一个文件夹一篇
 .claude/skills/   做历史穿越游戏的 skill
 tools/            检查、自动试玩、影片渲染、建模、立绘、配乐脚本
-docs/             EXTEND 加诗人 · CONTRACT 接口 · SCENES 场景 · CINEMA 诗影 · BIBLE 设定 · V2 制作记录
+docs/             说明和制作记录，目录在 docs/README.md
+.github/          报错表单、PR 模板、自动测试
 ```
 
 ## 测试
 
 ```bash
+npx playwright install chromium # 只需一次，npm test 里有一项要开浏览器
 npm test                        # 剧本、资源、走法等全部检查
 npm run release:check           # 发行前的完整检查（要打包、开浏览器）
 node tools/play_pack.cjs jiangxue --fast   # 自动把一篇外传从头玩到尾（需 npm run dev 开着）
 ```
+
+推到 `main` 和每个 PR，GitHub 会自动跑打包、体检和 `npm test`。每条命令管什么，见 [docs/V2/TESTING.md](docs/V2/TESTING.md)。
 
 ## 素材与许可
 
@@ -155,7 +159,7 @@ node tools/play_pack.cjs jiangxue --fast   # 自动把一篇外传从头玩到�
 - **剧本、美术、音乐、短片**：[CC BY 4.0](LICENSE-CONTENT.md)，可以商用，必须署名 Pango。
 - **三维人物模型**：转授权条款还在确认，暂时只能随本游戏使用。
 
-想报错或者一起做，看 [CONTRIBUTING.md](CONTRIBUTING.md)。
+想报错或者一起做，看 [CONTRIBUTING.md](CONTRIBUTING.md)。其余文档都列在 [docs/README.md](docs/README.md)。
 
 ## In English
 
@@ -175,4 +179,4 @@ It runs in the browser on desktop and mobile, and is currently in Chinese only: 
 
 **Make your own.** The whole process is packaged as a Claude skill, in [English](.claude/skills/history-time-travel-game-en/SKILL.md) and [Chinese](.claude/skills/history-time-travel-game/SKILL.md). It teaches how to make this kind of game rather than how to reskin this one: what to keep (a modern person brings their own skill, gets to know people, and sees what they did come back), nine steps from idea to release, and [how many agents to use in each wave](.claude/skills/history-time-travel-game-en/references/team.md), including who designs, who builds and who criticises. The agent chooses the engine, art, interface and mechanics to suit the subject. Any era, any modern hero, anyone they meet: send a detective back and it becomes a mystery. Borrowing this engine is optional; if you do, `node tools/new_book.mjs` generates a small playable book ([docs/NEW_BOOK.md](docs/NEW_BOOK.md)). Use your own repository and your own character models.
 
-**Status and licence.** This is a public beta. Code is [MIT](LICENSE). Script, art, music and films are [CC BY 4.0](LICENSE-CONTENT.md): commercial use is fine with credit to Pango. The 3D character models may only be used as part of this game for now. Third-party sources are listed in [docs/V2/LICENSES.md](docs/V2/LICENSES.md). To report a bug or help out, see [CONTRIBUTING.md](CONTRIBUTING.md).
+**Status and licence.** This is a public beta. Code is [MIT](LICENSE). Script, art, music and films are [CC BY 4.0](LICENSE-CONTENT.md): commercial use is fine with credit to Pango. The 3D character models may only be used as part of this game for now. Third-party sources are listed in [docs/V2/LICENSES.md](docs/V2/LICENSES.md). To report a bug or help out, see [CONTRIBUTING.md](CONTRIBUTING.md). All other documents, mostly in Chinese, are listed in [docs/README.md](docs/README.md).

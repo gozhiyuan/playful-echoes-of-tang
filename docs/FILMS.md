@@ -37,4 +37,4 @@
 
 ## 打包
 
-`public/assets/audio/studio/*.json`（旁白时间轴）打正式包时合成一个 `audio/narr.json`，开发时仍是一条一个。Claude 上的试玩版一个版本最多 512 个文件，现在 508 个；再加影片前，先把 `audio/cine/*.json` 或人物头像也照样合并。正式网站（Cloudflare）的上限是 20,000，不受影响。
+`public/assets/audio/studio/*.json`（旁白时间轴）打正式包时合成一个 `audio/narr.json`，开发时仍是一条一个。正式网站（Cloudflare）上限是 20,000 个文件，离得很远。只有另打的单页版（`npm run build:artifact`）要留意：一个版本最多 512 个文件、256 MiB，加影片前先看数。
