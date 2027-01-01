@@ -5,7 +5,7 @@ const DAY2 = 'flag.one_more_day && !flag.c4_extra_done', E = 745, N = 2026, L = 
 export default {
   ready: true, id: 'ch4', no: '第四章', title: '将进酒', sub: '天宝四载 · 秋 · 嵩山颍阳山居',
   scroll: 'songshan', scene: 'songshan', world: '3d', variant: null, spawn: 'start', time: 'day', weather: 'none', music: 'none', battery: 15,
-  start: 'ch4_start', paint: 'full', hours: 3, composePoet: 'dufu', letters: ['libai', 'dufu'], juan: { to: 54 }, cover: 'cg/c4_river',
+  start: 'ch4_start', paint: 'full', hours: 3, composePoet: 'dufu', letters: ['libai', 'dufu'], juan: { to: 54, pics: ['cg/c4_river', 'cg/c4_night', 'cg/c4_part'] }, cover: 'cg/c4_river',
   // 同一 id 从上到下取第一条满足者
   actors: [
     { id: 'libai', name: '李白', model: L, face: 'libai_mid', at: 'terrace', pose: 'sit', era: E, if: DAY2, talk: 'ch4_libai', wander: 0 },

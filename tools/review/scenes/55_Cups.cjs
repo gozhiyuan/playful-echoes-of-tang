@@ -1,0 +1,1 @@
+module.exports = require('./_mode.cjs')({ title: '55 杯莫停', mode: 'beimoting', max: 60, skip: 45, pre: 14, pick: [0, '不写'], save: 'gongyue.ch3', ch: 'ch4', at: 'seat_me', era: 745, flags: { c4_met: 1, c4_met_dufu: 1, c4_libai: 1, c4_dufu: 1 }, node: 'ch4_feast', env: { time: 'dusk', weather: 'none', music: 'none' }, shows: '酒席上传杯子，圈合上那一下按。故意有一回不接。' });

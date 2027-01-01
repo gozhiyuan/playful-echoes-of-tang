@@ -1,0 +1,1 @@
+module.exports = require('./_mode.cjs')({ title: '54 静坐', mode: 'jingzuo', max: 55, save: 'gongyue.ch3', ch: 'ch3', node: 'ch3_go_moss', at: 'stone', env: { time: 'dusk', weather: 'none', music: 'none' }, shows: '和王维坐着，等最后一线光穿过林子走到脚边。中间故意应了一声。' });

@@ -1,0 +1,1 @@
+module.exports = require('./_mode.cjs')({ title: '53 对影', mode: 'duiying', max: 46, skip: 7, pre: 14, save: 'gongyue.ch2', ch: 'ch2', node: 'ch2_dance', at: 'garden', env: { time: 'night', weather: 'none', music: 'none' }, shows: '李白在月下喝酒，我站进他的影子里跟着挪。' });

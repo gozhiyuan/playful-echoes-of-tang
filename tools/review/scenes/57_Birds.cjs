@@ -1,0 +1,1 @@
+module.exports = require('./_mode.cjs')({ title: '57 惊鸟', mode: 'jingniao', max: 50, save: 'gongyue.ch5', ch: 'ch5', node: 'ch5_go', env: { time: 'night', weather: 'none', music: 'none' }, shows: '趴在草里往前挪。鸟低头时能动，抬头时动了就飞，火把会转过来。故意惊了一回。' });

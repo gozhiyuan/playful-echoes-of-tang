@@ -1,0 +1,1 @@
+module.exports = require('./_mode.cjs')({ title: '51 盯住一滴水', mode: 'yinhe', max: 45, save: 'gongyue.ch1', ch: 'ch1', node: 'ch1_yinhe', at: 'ledge', era: 756, env: { time: 'night', weather: 'none', music: 'none' }, shows: '瀑布跟前，按住就跟着一滴水往下掉，掉得一样快时水停了、山往上走。选“疑是”哪一样。' });

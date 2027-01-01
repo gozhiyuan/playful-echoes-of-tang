@@ -1,0 +1,1 @@
+module.exports = require('./_mode.cjs')({ title: '61 盛月亮', mode: 'moon', max: 50, save: 'gongyue.ch7', ch: 'ch7', node: 'ch7_moon', at: 'rock', env: { time: 'night', weather: 'none', music: 'none' }, shows: '江边舀一盏月亮，低着头端回屋。走快了会洒。' });

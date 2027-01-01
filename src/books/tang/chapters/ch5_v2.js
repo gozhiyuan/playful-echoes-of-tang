@@ -6,7 +6,7 @@ export default {
   ready: true, id: 'ch5', no: '第五章', title: '春望', sub: '至德二载 · 春 · 长安',
   scroll: 'changan', world: '3d', eras: [757, 743], scene: 'changan', variant: 'ruin', spawn: 'start', time: 'day', weather: 'none', music: 'none', battery: 8,
   models: ['xiaoman_adult', 'dufu_old', 'child', 'shitou', 'peidi', 'soldier_rebel', 'xiaoman_child', 'huji'],
-  start: 'ch5_start', paint: 'full', hours: 4, composePoet: 'dufu', letters: ['dufu', 'xiaoman'], juan: { to: 108 },
+  start: 'ch5_start', paint: 'full', hours: 4, composePoet: 'dufu', letters: ['dufu', 'xiaoman'], juan: { to: 108, pics: ['cg/c5_street', 'cg/c5_read', ['flag.burned', 'cg/c5_burn'], 'cg/c5_spring'] },
   actors: [
     { id: 'xiaoman', name: '小满', model: 'xiaoman_adult', at: 'gate_k', pose: 'idle', era: 757, if: 'flag.c5_dufu_gone', talk: 'ch5_leave', wander: 0 },
     { id: 'xiaoman', name: '小满', model: 'xiaoman_adult', at: 'cl_x', pose: 'idle', era: 757, if: 'flag.c5_met_xiaoman', talk: 'ch5_xiaoman', wander: 0 },

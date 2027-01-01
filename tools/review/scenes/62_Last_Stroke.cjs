@@ -1,0 +1,1 @@
+module.exports = require('./_mode.cjs')({ title: '62 末一笔', mode: 'stroke', max: 42, pre: 26, save: 'gongyue.ch7', ch: 'ch8', flags: { c8_scroll: 1 }, node: 'ch8_peel', env: { time: 'dawn', weather: 'none', music: 'studio' }, shows: '尾声的修复日志，在最后一栏底下补上自己的字。先故意松早一回。' });

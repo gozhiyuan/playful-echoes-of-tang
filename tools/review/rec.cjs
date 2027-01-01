@@ -4,7 +4,7 @@
 // 镜次在 tools/review/scenes/<镜次>.cjs。画面下方另加一条说明（构建、录法、设备、声音、起点），不盖住游戏画面。
 const { chromium } = require('playwright'), { spawn, execFileSync } = require('child_process'), fs = require('fs'), path = require('path');
 const AV = process.argv.slice(2), opt = (k, d) => { const i = AV.indexOf('--' + k); return i < 0 ? d : AV[i + 1]; }, id = AV[0], OUT = AV[1] && !AV[1].startsWith('--') ? AV[1] : 'out/review', draft = AV.includes('--draft'), SND = AV.includes('--snd'), DRY = SND || AV.includes('--dry'); // --dry：不出片，只每 4 秒留一张小图，用来调脚本
-const S = require(path.resolve(__dirname, 'scenes', id + '.cjs')), URL_ = opt('url', process.env.BASE || 'http://localhost:5180/?v2=all'), FPS = S.fps || 24, DT = 1 / FPS, MAX = +opt('secs', S.max || 60), SR = 48000;
+const S = require(path.resolve(__dirname, 'scenes', id + '.cjs')), URL_ = opt('url', process.env.BASE || 'http://localhost:5180/?v2=all'), FPS = +opt('fps', S.fps || 24), DT = 1 / FPS, MAX = +opt('secs', S.max || 60), SR = 48000;
 const M = !!S.mobile, VW = S.w || (M ? 390 : 1280), VH = S.h || (M ? 844 : 720), DPR = (S.dpr || (M ? 720 / 390 : 1)) * (draft ? .5 : 1), prod = (() => { try { return !/src\/main|@vite/.test(execFileSync('curl', ['-s', '--noproxy', '*', URL_.split('#')[0]], { encoding: 'utf8' })); } catch { return false; } })();  // 看网页自己：开发服务器给的是 src/main.js，打好的包不是
 const git = (...a) => { try { return execFileSync('git', a, { cwd: __dirname }).toString().trim(); } catch { return ''; } }, sha = opt('sha') || git('rev-parse', '--short', 'HEAD') /* 网页可能是别的工作树开的，提交号由外面给 */, dirty = !opt('sha') && git('status', '--porcelain', '--', '../../src') ? '+改动' : '';
 const log = []; const say = (...a) => { console.log(...a); };

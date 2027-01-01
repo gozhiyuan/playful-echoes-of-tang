@@ -7,7 +7,7 @@ const D = '!flag.c3_poem';
 export default {
   ready: true, id: 'ch3', no: '第三章', title: '空山', sub: '天宝三载 · 秋 · 辋川',
   scroll: 'wangchuan', scene: 'wangchuan', world: '3d', variant: null, spawn: 'start', time: 'day', weather: 'fog', music: 'none', battery: 24,
-  start: 'ch3_start', paint: 'full', hours: 4, composePoet: 'wangwei', letters: ['wangwei', 'peidi'], juan: { to: 72 },
+  start: 'ch3_start', paint: 'full', hours: 4, composePoet: 'wangwei', letters: ['wangwei', 'peidi'], juan: { to: 72, pics: ['cg/c3_deer', ["flag.ww_friend=='friend'", 'cg/c3_zhuli'], ["flag.ww_friend!='friend'", 'cg/c3_moss'], 'cg/c3_seat'] },
   actors: [
     { id: 'wangwei', name: '王维', model: 'wangwei', at: 'ww', pose: 'sit', era: 744, if: '!flag.c3_met_wang', talk: 'ch3_wangwei', wander: 0 },
     { id: 'wangwei', name: '王维', model: 'wangwei', at: 'ww', pose: 'sit', era: 744, talk: 'ch3_wangwei', wander: 0 },

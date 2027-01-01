@@ -10,7 +10,7 @@ const limits = (w, f, x) => { if (x > 57) return [60.8, 75.2]; if (!f.c1_bridge)
 export default {
   ready: true, id: 'ch1', no: '第一章', title: '银河', sub: '开元十三年 · 秋 · 庐山',
   scroll: 'lushan', scene: 'lushan', world: '3d', variant: null, spawn: 'start', time: 'day', weather: 'none', music: 'lushan', battery: 61,
-  start: 'ch1_start', paint: 'blank', hours: 0, cover: 'cg/f1_falls', letters: ['libai', 'granny'], juan: { to: 57 }, models: ['libai_old', 'zongshi', 'weizichun', 'envoy', 'groom'],
+  start: 'ch1_start', paint: 'blank', hours: 0, cover: 'cg/f1_falls', letters: ['libai', 'granny'], juan: { to: 57, pics: ['cg/f1_falls', 'cg/c1_two', 'cg/c1_yinhe'] }, models: ['libai_old', 'zongshi', 'weizichun', 'envoy', 'groom'],
   setup(w, g) {
     if (!w.scroll) return import('../scenes/lushan_eras.js').then((m) => m.stage3(w, g, this));
     const T = w.THREE, P = w.points; w.lim = limits(w, g.state.flags, P.start.x); const ch = this; if (g.state.flags.c1_hours) ch.hours = 3; else ch.hours = 0;

@@ -4,7 +4,7 @@ const B = 'flag.banquet', D = 'flag.c7_dawn', N = 'flag.c7_night', W = 'flag.c7_
 export default {
   ready: true, id: 'ch7', no: '第七章', title: '问月', sub: '宝应元年 · 冬 · 当涂',
   scroll: 'dangtu', scene: 'caishi', world: '3d', eras: [762, 2026], variant: null, spawn: 'start', time: 'day', weather: 'none', music: 'caishi', battery: 1,
-  start: 'ch7_start', paint: 'full', hours: 3, letters: ['libai', 'xiaoman', 'liyangbing'], composePoet: 'libai', cover: 'cg/c7_river',
+  start: 'ch7_start', paint: 'full', hours: 3, letters: ['libai', 'xiaoman', 'liyangbing'], composePoet: 'libai', cover: 'cg/c7_river', juan: { pics: ['cg/c7_river', 'cg/c7_cup', 'cg/c7_light'] },
   actors: [
     { id: 'libai', name: '李白', model: 'libai_mid', at: 'banq_li', pose: 'sit', era: 762, if: B, talk: 'ch7_banquet', wander: 0 },
     { id: 'wangwei', name: '王维', model: 'wangwei', at: 'banq_wang', pose: 'sit', era: 762, if: B, talk: 'ch7_banquet', wander: 0 },

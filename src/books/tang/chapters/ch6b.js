@@ -3,7 +3,7 @@
 const A = 'flag.w8_autumn', S = '!flag.w8_autumn', M = 'flag.w8_morn', N = 'flag.w8_night', H = 'flag.w8_hall', DR = 'flag.w8_dream';
 export default {
   id: 'ch6b', no: '第六章 · 外篇', title: '客秦州', sub: '乾元二年 · 春 · 卫八家', scroll: 'weiba', scene: 'weiba', world: '3d', spawn: 'start', time: 'night', weather: 'rain', music: 'none', battery: 1,
-  start: 'w8_start', paint: 'full', hours: 3, letters: ['dufu', 'weiba', 'ajiu'], composePoet: 'dufu', cover: 'cg/w8_lamp', ready: true,
+  start: 'w8_start', paint: 'full', hours: 3, letters: ['dufu', 'weiba', 'ajiu'], composePoet: 'dufu', cover: 'cg/w8_lamp', juan: { pics: ['cg/w8_lamp', 'cg/w8_table', 'cg/w8_door'] }, ready: true,
   actors: [
     { id: 'libai', name: '李白', model: 'libai_old', at: 'maple', pose: 'sad', era: 759, if: DR, talk: 'w8_dreaming', wander: 0 },
     { id: 'dufu', name: '杜甫', model: 'dufu_old', at: 'cot', pose: 'sit', era: 759, if: A, talk: 'w8_autumn', wander: 0 },

@@ -1,0 +1,1 @@
+module.exports = require('./_mode.cjs')({ title: '59 扔下水', mode: 'overboard', max: 55, save: 'gongyue.ch6', ch: 'ch6', node: 'ch6_poem', at: 'fire', era: 759, env: { time: 'night', weather: 'none', music: 'none' }, shows: '李白写了满满一张纸，一行一行帮他扔进江里，扔到最后剩下二十八个字。' });

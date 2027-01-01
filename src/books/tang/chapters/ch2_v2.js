@@ -6,7 +6,7 @@ export default {
   ready: true, id: 'ch2', no: '第二章', title: '长安', sub: '天宝二年 · 上元夜 · 长安',
   scroll: 'changan', world: '3d', scene: 'changan', variant: 'sheng', spawn: 'start', time: 'dusk', weather: 'none', music: 'changan', battery: 38,
   models: ['libai_mid', 'xiaoman_child', 'huji', 'hezhizhang', 'dufu', 'villager_m', 'wangwei', 'chaoheng'],
-  start: 'ch2_start', paint: 'full', hours: 4, letters: ['libai', 'xiaoman'], juan: { to: 108 },
+  start: 'ch2_start', paint: 'full', hours: 4, letters: ['libai', 'xiaoman'], juan: { to: 108, pics: ['cg/c2_lamps', 'cg/c2_wall', 'cg/c2_bye'] },
   actors: [
     { id: 'libai', name: '李白', model: 'libai_mid', at: 'gd_lb', pose: 'sleep', era: 743, if: 'flag.c2_leaving', talk: 'ch2_libai', wander: 0 },
     { id: 'libai', name: '李白', model: 'libai_mid', at: 'gd_lb', pose: 'sit', era: 743, if: 'flag.c2_wait && ' + D, talk: 'ch2_wait_l', wander: 0 },

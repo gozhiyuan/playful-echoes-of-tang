@@ -1,0 +1,1 @@
+module.exports = require('./_mode.cjs')({ title: '58 顺水下江陵', mode: 'rapids', max: 45, save: 'gongyue.ch6', ch: 'ch6', node: 'ch6_rapids', at: 'boat', env: { time: 'dawn', weather: 'none', music: 'none' }, shows: '船下三峡：攥紧船帮船就慢、就晃，松开手船才轻。' });
