@@ -24,7 +24,7 @@ function gap(o, a, b) { const y0 = o.pos.y + (FLAT.test(o.basePose) ? .1 : .35),
 export function frameShot(g, t, yaw, dist, up, fov, angs, side = 0, k = 3.2, o = {}) {
   const w = g.world, keep = o.keep || [], L = around(w, t, dist + 1.6), ppl = bodies(w, g.cat).filter((p) => p !== o.self && (o.heads || Math.hypot(p.pos.x - t.x, p.pos.z - t.z) > .5 || Math.abs(p.pos.y - t.y) > 2.2)).flatMap((p) => going(p)), C = [], two = o.two, ax = two && axis(g, two);
   if (FLAT.test(o.self?.basePose || '')) o.lie = 1; const put = (da, f, u, b) => C.push({ da, f, u, b }); angs.forEach((da, i) => { for (const [f, c] of [[1, 0], [.72, .45], [.5, 1]]) put(da, f, up, i * .11 + c); put(da, .9, up + .75, i * .11 + .8); put(da, .9, up - .5, i * .11 + .7); put(da, .6, up - .45, i * .11 + 1); /* 棚檐底下往里看，得放低 */ }); for (let i = 0; i < 12; i++) { const da = angs[0] + (i % 2 ? -1 : 1) * Math.ceil(i / 2) * .52; put(da, 1, up + .1, 1.7 + i * .06); put(da, .6, up + .2, 2.1 + i * .06); put(da, .8, up + 1.3, 2.6 + i * .06); } C.sort((a, b) => a.b - b.b);
-  const th = Math.tan(Math.min(82, fov * (w.camera.aspect < 1 ? 1.32 : 1)) * Math.PI / 360), tw = th * w.camera.aspect; let best = null; const p = V(0, 0, 0), q = V(0, 0, 0), T = o.heads || [t];
+  const th = Math.tan(Math.min(FOVMAX, fov * (w.camera.aspect < 1 ? 1.32 : 1)) * Math.PI / 360), tw = th * w.camera.aspect; let best = null; const p = V(0, 0, 0), q = V(0, 0, 0), T = o.heads || [t];
   for (const c of C) { if (best && c.b >= best.c) break; const a = yaw + c.da, D = dist * c.f; p.set(t.x + Math.sin(a) * D, t.y + c.u * (c.f + 1) / 2, t.z + Math.cos(a) * D); let s = c.b; const fl = w.hf(p.x, p.z);
     if (fl > p.y - .3) { p.y = fl + .3; s += p.y - t.y > dist * .6 ? 8 : .5; } if (w.ceiled(p.x, p.y, p.z) || w.solidAt(p.x, p.y, p.z)) s += 9; if (best && s >= best.c) continue;
     if (ax && (p.x - ax.x) * ax.nx + (p.z - ax.z) * ax.nz < -.05) s += .75;
@@ -53,16 +53,56 @@ export function watch(w, who) { w.cam.who = who; w.cam.fresh = 1; w.cam.fix = w.
 export function hold(g, dt) {
   const w = g.world, c = w?.cam; if (!c || c.mode !== 'shot' || !c.who?.length || !c.sp) return; const n = c.fresh ? 5 : 1; c.fa = (c.fa || 0) + dt; let Z = zone(g), W = c.who; /* 开口的人排头 */ if (W.length > 1 && g._line?.kind === 'say') { const i = W.findIndex((h) => h.a && (h.a.id === g._dir?.who)); if (i > 0) W = [W[i], ...W.filter((_, j) => j !== i)]; }
   for (let it = 0; it < n; it++) {
-    _f.copy(c.sl).sub(c.sp); const D = _f.length(); if (D < .05) return; _f.multiplyScalar(1 / D); _r.set(-_f.z, 0, _f.x).normalize(); _u.crossVectors(_r, _f); const port = w.camera.aspect < 1, th = Math.tan(Math.min(82, c.fov * (port ? 1.32 : 1)) * Math.PI / 360), tw = th * w.camera.aspect; let x0 = 9, x1 = -9, y0 = 9, y1 = -9, m = null;
+    _f.copy(c.sl).sub(c.sp); const D = _f.length(); if (D < .05) return; _f.multiplyScalar(1 / D); _r.set(-_f.z, 0, _f.x).normalize(); _u.crossVectors(_r, _f); const port = w.camera.aspect < 1, th = Math.tan(Math.min(FOVMAX, c.fov * (port ? 1.32 : 1)) * Math.PI / 360), tw = th * w.camera.aspect; let x0 = 9, x1 = -9, y0 = 9, y1 = -9, m = null;
     if (W[0].how === '手') Z = [Math.max(Z[0], .2), Math.min(Z[1], .8), .26, .5]; for (const h of W) { if (h.p) _p.copy(h.p).sub(c.sp); else if (h.at) { const q = w.points[h.at]; if (!q) continue; _p.set(q.x, (q.y ?? w.heightAt(q.x, q.z)) + .6, q.z).sub(c.sp); } else { if (h.a.g && !h.a.g.visible) continue; (h.how === '手' ? palms(h.a, _p, port ? .24 : .55) : face(h.a, _p)).sub(c.sp); } const z = _p.dot(_f); if (z < .15) continue; let x = .5 + _p.dot(_r) / z / tw / 2; if (m && x > Z[1] && Z[1] < .8) x = Math.max(Z[1], x - .1); /* 听的人让大像的边压着一点不要紧 */ const y = .5 - _p.dot(_u) / z / th / 2, r = h.at || h.p || h.how === '手' ? 0 : Math.min(.12, .13 / z / th / 2); if (!m) m = [x, y - r]; else if (Math.abs(x - m[0]) > Z[1] - Z[0] + .12) continue; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y - r); y1 = Math.max(y1, y + r); } if (!m) return;
     if (x1 - x0 > Z[1] - Z[0]) { const e = (x1 - x0 - Z[1] + Z[0]) / 2; Z = m[0] > (x0 + x1) / 2 ? fit(x0, x1, Z, 1, g._line?.me) : fit(x0, x1, Z, 0, g._line?.me); } /* 装不下就让听的人往边上靠，开口的人不动 */ if (y1 - y0 > Z[3] - Z[2]) { if (m[1] > (y0 + y1) / 2 - .05) y0 = y1 - Z[3] + Z[2]; else y1 = y0 + Z[3] - Z[2]; } /* 一高一矮装不下：先保开口的 */ const I = c.fix || c.fresh ? .02 : 0; let ex = 0, ey = 0; if (x0 < Z[0] + I) ex = x0 - Z[0] - I; else if (x1 > Z[1] - I) ex = x1 - Z[1] + I; if (y0 < Z[2] + I) ey = y0 - Z[2] - I; else if (y1 > Z[3] - I) ey = y1 - Z[3] + I;
     if (!ex && !ey) { c.fix = 0; break; } c.fix = 1; const k = c.fresh ? 1 : 1 - Math.exp(-dt * (c.fa < .7 ? 12 : 3.5 + 8 * Math.hypot(ex, ey))) /* 刚切过来、人还在坐下，跟紧些 */; c.sl.addScaledVector(_r, ex * 2 * tw * D * k).addScaledVector(_u, -ey * 2 * th * D * k);
   }
   if (c.fresh) { tidy(g, W, Z); if (c.pos.distanceToSquared(c.sp) < 1e-6) c.look.copy(c.sl); c.fresh = 0; }
 }
+/** 镜头最多张这么开（竖着量，度）。world.js 画的时候也按它收口，两边必须是同一个数 */
+export const FOVMAX = 82;
+/** 张到头还装不下一首诗：镜头最多往后退几米，一个字最少多少像素 */
+const BACK = 1.5, GLYPH = 24;
+/** 这个机位拍的是写在墙上、门上的一首诗。box 是字占的地方：[左上, 右下, 一竖行几个字]，世界坐标；area() 给出屏幕上能放字的 [上沿, 下沿]（像素），不写就是黑边以下、对话框以上 */
+export function setPage(w, box, area) { const c = w.cam; c.page = { box, area, sp: c.sp.clone(), sl: c.sl.clone(), fov: c.fov, k: '' }; }
+const plain = (c, P) => { c.sp.copy(P.sp); c.sl.copy(P.sl); c.fov = P.fov; }, corners = ([[x0, y0, z0], [x1, y1, z1]]) => [V(x0, y0, z0), V(x1, y0, z1), V(x0, y1, z0), V(x1, y1, z1)];
+/** 从原来看的地方起，把 Q 这四个角装进画面的 [左, 右, 下, 上]（-1 到 1）：装不下先拉开，再挪，挪到刚好够。两边的大像让得开就让。装不下还 0，镜头没动 */
+function into(c, P, Q, A, [m0, n0, lo, hi], gap) {
+  if (hi - lo < .1) return 0; const port = A < 1 ? 1.32 : 1, max = Math.tan(FOVMAX * Math.PI / 360), sl = P.sl.clone(); let th = Math.tan(P.fov * port * Math.PI / 360);
+  for (let i = 0; i < 24; i++) {
+    const [l, r, d, t, D] = onto(c, sl, th, A, Q); if (!(D > 0)) return 0; let s = Math.max(1, (t - d) / (hi - lo), (r - l) / (n0 - m0)), wide = (r - l) / s; const G = gap ? gap[1] - gap[0] : 0; if (wide > G && wide < G * 1.15) { s *= wide / G; wide = G; } /* 就差一点：字小一点，两边的大像都留得住 */ if (th * s > max * 1.001) return 0;
+    const [m, n] = gap && wide <= G ? gap : gap && wide <= gap[1] - m0 ? [m0, gap[1]] : [m0, n0]; /* 两边让不开，先让右边那位：对着诗说话的多半是他 */
+    const off = (a, b, u, v) => (b / s > v ? b / s - v : a / s < u ? a / s - u : 0), ex = off(l, r, m, n), ey = off(d, t, lo, hi); if (s < 1.001 && Math.abs(ex) + Math.abs(ey) < .002) { c.sl.copy(sl); c.fov = Math.atan(th) * 360 / Math.PI / port; return 1; }
+    th *= s; sl.addScaledVector(_r, ex * th * A * D).addScaledVector(_u, ey * th * D);
+  } return 0;
+}
+/** 张到头还装不下：顺着来路直直往后退，刚够就停。退的路上、退了以后到字之间，都不许多出墙、树、人来 */
+function back(w, cat, P, Q, A, safe, H) {
+  const c = w.cam, n = P.box[2] || 1, dir = V(P.sp.x - P.sl.x, 0, P.sp.z - P.sl.z).normalize(); if ((safe[3] - safe[2]) * H / 2 / n < GLYPH) return 0;
+  for (let d = .05; d <= BACK + 1e-6; d += .05) {
+    c.sp.copy(P.sp).addScaledVector(dir, d); if (!into(c, P, Q, A, safe)) continue; const [, , y0, y1] = onto(c, c.sl, Math.tan(c.fov * (A < 1 ? 1.32 : 1) * Math.PI / 360), A, Q); if ((y1 - y0) * H / 2 / n < GLYPH) return 0;
+    const L = around(w, P.sl, P.sl.distanceTo(c.sp) + 1), B = bodies(w, cat), pts = [...Q, Q[0].clone().lerp(Q[3], .5)], bad = (p) => pts.filter((q) => hit(L, p, q) != null || B.some((o) => gap(o, p, q) < .3)).length; return hit(L, c.sp, P.sp, 0) == null && !w.solidAt(c.sp.x, c.sp.y, c.sp.z) && !B.some((o) => inLens(o, c.sp)) && bad(c.sp) <= bad(P.sp);
+  } return 0;
+}
+/** 这几个点在画面上占的 [左, 右, 下, 上]，和到看的地方多远；有点跑到镜头后头，远近就是 0 */
+function onto(c, sl, th, A, Q) { _f.copy(sl).sub(c.sp); let D = _f.length(); _f.multiplyScalar(1 / D); _r.set(-_f.z, 0, _f.x).normalize(); _u.crossVectors(_r, _f); let l = 1e9, r = -1e9, d = 1e9, t = -1e9; for (const p of Q) { _p.copy(p).sub(c.sp); const z = _p.dot(_f); if (z < .05) D = 0; const x = _p.dot(_r) / z / th / A, y = _p.dot(_u) / z / th; l = Math.min(l, x); r = Math.max(r, x); d = Math.min(d, y); t = Math.max(t, y); } return [l, r, d, t, D]; }
+/** 哪边的大像收起来（ui.css 的 .pt.paged） */
+function veil(g, L = 0, R = 0) { const u = g?.ui; u?.ptP?.classList?.toggle('paged', !!L); u?.ptN?.classList?.toggle('paged', !!R); }
+/** 换场景时收拾干净 */
+export function endPage(g) { veil(g); }
+/** 字不许叫对话框压住，每帧问一次，屏幕、刘海、框高变了才重算，每次都从原机位算起：拉开、挪，不够再往后退，还不行就照原机位。大像只有真盖住字才收 */
+export function page(g, w) {
+  const c = w.cam, P = c.mode === 'shot' && c.page; if (!P) { c.page = null; /* 视角已经是跟随、凝视或新机位自己定的，不许再动 */ if (w._pg) { w._pg = null; veil(g); } return false; } const W = g?.root?.clientWidth, H = g?.root?.clientHeight, u = g?.ui; if (!(W > 0 && H > 0)) return false;
+  const px = (v, d) => (typeof v === 'number' ? v : d), [a0, b0] = P.area?.() || [], sat = typeof getComputedStyle === 'function' && u.el ? parseFloat(getComputedStyle(u.el).getPropertyValue('--sat')) || 0 : 0, a = Math.max(H * .055, sat, px(a0, 0)), b = px(b0, px(u?.bandEl?.offsetTop, H - (W < H * .8 ? 256 : H <= 500 ? 142 : clamp(168, 250, H * .27) - 6)));
+  const at = (e) => (e && e.offsetWidth > 0 ? [e.offsetLeft + e.offsetWidth * .03, e.offsetLeft + e.offsetWidth * .96, e.offsetTop] : null), L = at(u?.ptP), R = at(u?.ptN); if (R) R[0] -= 14; /* 画边上空着一条；听着的时候往左退 14 像素 */ const k = [W, H, a, b, L, R].join(); if (k === P.k) return true; P.k = k; w._pg = P;
+  const A = W / H, Q = corners(P.box), X = (x) => 2 * x / W - 1, safe = [-.92, .92, 1 - 2 * (b - 8) / H, 1 - 2 * (a + 8) / H], room = L && R && !P.area ? [Math.max(-.92, X(L[1] + 8)), Math.min(.92, X(R[0] - 8))] : null;
+  c.sp.copy(P.sp); if (!into(c, P, Q, A, safe, room) && !back(w, g.cat, P, Q, A, safe, H)) plain(c, P); if (c.fs) { c.pos.copy(c.sp); c.look.copy(c.sl); }
+  const [l, r, d] = onto(c, c.sl, Math.tan(Math.min(FOVMAX, c.fov * (A < 1 ? 1.32 : 1)) * Math.PI / 360), A, Q), over = (q) => q && X(q[0]) < r && X(q[1]) > l && 1 - 2 * q[2] / H > d; veil(g, over(L), over(R)); return true;
+}
 /** 刚摆好的镜头，画边上要是切着旁人半张脸：往旁边转一点，让他整个出去；出不去就让他整个进来。要看的人仍得留在他该在的地方 */
 export function tidy(g, W, Z) {
-  const w = g.world, c = w.cam; if (!W[0]?.a || W[0].how === '手') return 0; _f.copy(c.sl).sub(c.sp); const D = _f.length(); if (D < .05) return 0; _f.multiplyScalar(1 / D); _r.set(-_f.z, 0, _f.x).normalize(); _u.crossVectors(_r, _f); const th = Math.tan(Math.min(82, c.fov * (w.camera.aspect < 1 ? 1.32 : 1)) * Math.PI / 360), tw = th * w.camera.aspect;
+  const w = g.world, c = w.cam; if (!W[0]?.a || W[0].how === '手') return 0; _f.copy(c.sl).sub(c.sp); const D = _f.length(); if (D < .05) return 0; _f.multiplyScalar(1 / D); _r.set(-_f.z, 0, _f.x).normalize(); _u.crossVectors(_r, _f); const th = Math.tan(Math.min(FOVMAX, c.fov * (w.camera.aspect < 1 ? 1.32 : 1)) * Math.PI / 360), tw = th * w.camera.aspect;
   const at = (a) => { face(a, _p).sub(c.sp); const z = _p.dot(_f); return z < .3 ? null : { x: .5 + _p.dot(_r) / z / tw / 2, y: .5 - _p.dot(_u) / z / th / 2, r: .17 / z / tw / 2 }; }, X = W.map((h) => h.a && at(h.a)).filter(Boolean); if (!X.length) return 0;
   const lo = Math.min(...X.map((q) => q.x)) - Z[0], hi = Z[1] - Math.max(...X.map((q) => q.x)); let best = 0; // 整个画面最多能往左、往右挪多少
   for (const o of bodies(w, g.cat)) { if (o.kind === 'horse' || W.some((h) => h.a === o)) continue; const q = at(o); if (!q || q.r > .3 || q.y < -.08 || q.y > .95) continue; const L = q.x < q.r && q.x > -q.r, R = q.x > 1 - q.r && q.x < 1 + q.r && !(g._line?.kind === 'say' && g._line.bust && !g._line.me) /* 那边有大像盖着 */; if (!L && !R) continue; const out = (L ? q.x : 1 - q.x) + q.r + .01, in_ = q.r - (L ? q.x : 1 - q.x) + .02, room = L ? [lo, hi] : [hi, lo]; if (out <= room[0]) best = L ? out : -out; else if (in_ <= room[1]) best = L ? -in_ : in_; if (best) break; }
@@ -71,9 +111,9 @@ export function tidy(g, W, Z) {
 /** 头露出几成；肩膀挡掉一大半的（船帮、矮墙后头），算看不见 */
 const clear = (L, c, h, a) => { const v = seen(L, c, h); return v < .4 || FLAT.test(a?.basePose || '') || shoulders(L, c, h) > .5 ? v : .3; };
 /** 该两个人都在画里的，横着隔了多宽（占画面几成） */
-function spread(g) { const w = g.world, c = w.cam, o = (c.both || c.ots) && c.who[1]?.a; if (!o || !o.g.visible) return 0; const T = Math.tan(Math.min(82, c.fov * (w.camera.aspect < 1 ? 1.32 : 1)) * Math.PI / 360) * w.camera.aspect; _f.copy(c.sl).sub(c.sp).normalize(); _r.set(-_f.z, 0, _f.x).normalize(); const x = (h) => { face(h, _p).sub(c.sp); const z = _p.dot(_f); return z < .2 ? 9 : _p.dot(_r) / z / T / 2; }; return Math.abs(x(o) - x(c.who[0].a)); }
+function spread(g) { const w = g.world, c = w.cam, o = (c.both || c.ots) && c.who[1]?.a; if (!o || !o.g.visible) return 0; const T = Math.tan(Math.min(FOVMAX, c.fov * (w.camera.aspect < 1 ? 1.32 : 1)) * Math.PI / 360) * w.camera.aspect; _f.copy(c.sl).sub(c.sp).normalize(); _r.set(-_f.z, 0, _f.x).normalize(); const x = (h) => { face(h, _p).sub(c.sp); const z = _p.dot(_f); return z < .2 ? 9 : _p.dot(_r) / z / T / 2; }; return Math.abs(x(o) - x(c.who[0].a)); }
 /** 摆出来的双人镜头不成立：太宽、一高一矮差太多、听的人整个叫东西挡着 */
-function lost(g) { const w = g.world, c = w.cam, o = (c.both || c.ots) && c.who[1]?.a, a = c.who[0]?.a; if (!o || c.who.some((h) => h.a?.path)) return false; if (spread(g) > (port(g) ? .92 : g._line?.bust && !g._line.me ? .6 : .72)) return true; const p = face(o), q = face(a, _h), d = Math.min(c.sp.distanceTo(p), c.sp.distanceTo(q)), T = Math.tan(Math.min(82, c.fov * (port(g) ? 1.32 : 1)) * Math.PI / 360); if (Math.abs(p.y - q.y) / d / T / 2 > .7) return true; return seen(around(w, p, c.sp.distanceTo(p) + 1), c.sp, p) < .5; }
+function lost(g) { const w = g.world, c = w.cam, o = (c.both || c.ots) && c.who[1]?.a, a = c.who[0]?.a; if (!o || c.who.some((h) => h.a?.path)) return false; if (spread(g) > (port(g) ? .92 : g._line?.bust && !g._line.me ? .6 : .72)) return true; const p = face(o), q = face(a, _h), d = Math.min(c.sp.distanceTo(p), c.sp.distanceTo(q)), T = Math.tan(Math.min(FOVMAX, c.fov * (port(g) ? 1.32 : 1)) * Math.PI / 360); if (Math.abs(p.y - q.y) / d / T / 2 > .7) return true; return seen(around(w, p, c.sp.distanceTo(p) + 1), c.sp, p) < .5; }
 /** 地方太挤，两个人怎么摆都装不下：改成一人一个近景，谁开口拍谁 */
 function solo(g, a, b) { if (!(g.world.cam.cost > 3.4) && !lost(g)) return; camTo(g, a.id, 'near'); g.world.cam.solo = b.id; }
 /** 旁边摆着谁的大像，三维里就得有谁：镜头要是单给了听的人，改成两个人都在。真要拍听的人什么脸色，放在旁白那句，或者写 hold */
@@ -115,7 +155,7 @@ function whole(g, a, h) {
 }
 export function camTo(g, id, how = 'mid') {
   const w = g.world; if (id === 'free') { g.camManual = false; w.follow(); return; } const a = g.actor(id), re = () => camTo(g, id, how), sh = w.shots?.[id + ' ' + how];
-  if (sh && (!a || Math.hypot(a.pos.x - sh[1][0], a.pos.z - sh[1][2]) < 4.5)) { const p = V(...sh[0]), two = !a && /^(.+)~([^:]+)/.exec(id), who = a ? [a] : two ? [g.actor(two[1]), g.actor(two[2])].filter(Boolean) : []; /* 定点机位也得看得见人：叫后来摆的东西挡死了，就回到规矩上 */ if (!who.length || clear(around(w, headOf(who[0]), p.distanceTo(headOf(who[0])) + 1), p, headOf(who[0]), who[0]) >= .4) { const far = p.distanceTo(w.cam.pos) > 7; w.shot(p, V(...sh[1]), sh[2] || 42, 3); if (far || w.cam.wantCut) { w.cut(); w.cam.wantCut = 0; } return done(g, /hands|ink/.test(how) || sh[3] /* 对着地上、桌上一样小东西的机位：摆好了就不动 */ ? [] : who.length ? heads(...who) : w.points[id] ? [{ p: V(...sh[1]) /* 盯机位自己写明的目标，不是那个点位脚下的地 */ }] : []); } }
+  if (sh && (!a || Math.hypot(a.pos.x - sh[1][0], a.pos.z - sh[1][2]) < 4.5)) { const p = V(...sh[0]), two = !a && /^(.+)~([^:]+)/.exec(id), who = a ? [a] : two ? [g.actor(two[1]), g.actor(two[2])].filter(Boolean) : []; /* 定点机位也得看得见人：叫后来摆的东西挡死了，就回到规矩上 */ if (!who.length || clear(around(w, headOf(who[0]), p.distanceTo(headOf(who[0])) + 1), p, headOf(who[0]), who[0]) >= .4) { const far = p.distanceTo(w.cam.pos) > 7; w.shot(p, V(...sh[1]), sh[2] || 42, 3); if (far || w.cam.wantCut) { w.cut(); w.cam.wantCut = 0; } done(g, /hands|ink/.test(how) || sh[3] /* 对着地上、桌上一样小东西的机位：摆好了就不动 */ ? [] : who.length ? heads(...who) : w.points[id] ? [{ p: V(...sh[1]) /* 盯机位自己写明的目标，不是那个点位脚下的地 */ }] : []); if (sh[4]) setPage(w, sh[4]); return; } }
   if (how === 'close' && talky(g, a)) how = 'near'; // 大像已经是特写了
   const q = a ? null : w.points[id] || (id.includes('~') ? null : g.stage.at(id)); if (!a && id.includes('~')) return g.camPair(id, how); if (!a && !q) { console.warn('cam?', id); return; }
   const pos = a ? a.pos : V(q.x, q.y ?? w.heightAt(q.x, q.z), q.z), p = g.pl?.pos || pos, off = Math.hypot(p.x - pos.x, p.z - pos.z), yaw = a ? a.targetYaw : off > 1.5 ? Math.atan2(p.x - pos.x, p.z - pos.z) : (q.yaw || 0);

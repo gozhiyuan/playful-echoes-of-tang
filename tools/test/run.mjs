@@ -1,4 +1,4 @@
-// npm test：全部检查（只有“特写真展开”开浏览器，十来秒），机器空着两分钟上下，挤的时候十来分钟。
+// npm test：全部检查（只有“特写真展开”“标题不压字”开浏览器，各十来秒），机器空着两分钟上下，挤的时候十来分钟。
 //   npm test                 全跑      npm test -- 存档 剧情      只跑名字里带这些字的
 //   npm test -- 快          跳过最慢的几组（镜头、照真节奏走、全书走一遍、手机档、剧情走法），改字改图时用
 //   npm test -- --shard 1/4      分成四份只跑第一份（云上并行用）：按清单轮着分，新加的检查自动落进某一份，不会漏
@@ -10,7 +10,7 @@ const JOBS = [
   ['长卷', ['--test', 'tools/test/unit/scroll.test.mjs']], ['小说与影片', ['--test', 'tools/test/unit/novel.test.mjs']], ['存档', ['--test', 'tools/test/unit/save.test.mjs']], ['剧本语法', ['--test', 'tools/test/unit/story.test.mjs']], ['平台与分包', ['--test', 'tools/test/unit/platform.test.mjs']],
   ...fs.readdirSync(path.join(ROOT, 'tools/test/unit')).filter((f) => f.endsWith('.test.mjs') && !/^(walk|compose|content|assets|save|story|platform|novel|scroll)\./.test(f)).sort().map((f) => [f.replace('.test.mjs', ''), ['--test', 'tools/test/unit/' + f]]),
   ['镜头（序章到四）', ['tools/test/shots.mjs', 'ch0', 'ch1', 'ch2', 'ch3', 'ch4', 'ch4b', '--land', '--seeds=1', '--secs=20', '--hard']], ['镜头（外传）', ['tools/test/shots.mjs', '外传', '--land', '--seeds=1', '--secs=9', '--hard']], ['镜头（五到尾声）', ['tools/test/shots.mjs', 'ch5', 'ch6', 'ch6b', 'ch7', 'ch8', '--land', '--seeds=1', '--secs=20', '--hard']], ['照真节奏走（主线）', ['tools/test/shots.mjs', 'ch0', 'ch1', 'ch2', 'ch3', 'ch4', 'ch4b', 'ch5', 'ch6', 'ch6b', 'ch7', 'ch8', '--land', '--seeds=1', '--secs=40', '--real', '--hard']], ['照真节奏走（外传）', ['tools/test/shots.mjs', '外传', '--land', '--seeds=1', '--secs=20', '--real', '--hard']],
-  ['V2 剧本检查', ['tools/v2_story_check.mjs', ...ids]], ['主线静态检查', ['tools/lint_story.mjs']], ['外传检查', ['tools/check_pack.mjs']], ['特写真展开', ['tools/test/cg.mjs']],
+  ['V2 剧本检查', ['tools/v2_story_check.mjs', ...ids]], ['主线静态检查', ['tools/lint_story.mjs']], ['外传检查', ['tools/check_pack.mjs']], ['特写真展开', ['tools/test/cg.mjs']], ['标题不压字', ['tools/test/title.mjs']],
 ];
 const SLOW = ['镜头（序章到四）', '镜头（外传）', '镜头（五到尾声）', '照真节奏走（主线）', '照真节奏走（外传）', 'shots', 'stuck_all', 'phone', '剧情走法（模拟）']; JOBS.sort((a, b) => SLOW.includes(b[0]) - SLOW.includes(a[0])); // 慢的先开，不留到最后一个人磨
 const want = process.argv.slice(2), at = want.indexOf('--shard'), [si, sn] = at < 0 ? [1, 1] : (want.splice(at, 2)[1] || '').split('/').map(Number); if (!(si >= 1 && si <= sn)) { console.error('--shard 要写成 1/4 这样'); process.exit(2); }

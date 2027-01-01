@@ -4,7 +4,7 @@ import * as N from './nature.js';
 import { G, NLAMP, NSPOT, applyTime, makeSky, TIMES, paintMat, rawMat } from './paint.js';
 import { Actor, hasModel, loadModel } from './actors.js';
 import { followCam, backToFollow, calm } from './camera.js';
-import { hold } from './shots.js';
+import { hold, page, endPage, FOVMAX } from './shots.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), clamp = (a, b, x) => Math.max(a, Math.min(b, x));
 /** 人走了，把他那份骨骼贴图和脸还给显卡。模型本身留在缓存里；万一又画到他，会自动重传 */
 const strip = (o) => { o.skeleton?.dispose(); if (o.userData.own) o.geometry.dispose(); };
@@ -94,15 +94,15 @@ export class World {
   clearSpots() { G.uSpots.value.forEach((s) => s.set(0, 0, 0, 0)); this._spots = 0; this._sp = []; }
   paintAll(to = 1, ms = 3000) { this._pa = { a: G.uPaint.value, b: to, t: 0, T: Math.max(.001, ms / 1000) }; }
   // ---------- 相机 ----------
-  shot(pos, look, fov = 40, k = 3) { Object.assign(this.cam, { mode: 'shot', sp: pos.clone(), sl: look.clone(), fov, k, who: null, re: null, both: 0, ots: null, solo: null }); }
+  shot(pos, look, fov = 40, k = 3) { Object.assign(this.cam, { mode: 'shot', sp: pos.clone(), sl: look.clone(), fov, k, who: null, re: null, both: 0, ots: null, solo: null, page: null }); }
   cut() { if (this.cam.mode === 'shot') { this.cam.pos.copy(this.cam.sp); this.cam.look.copy(this.cam.sl); this.cam.fs = 1; /* 视角也一次到位，不慢慢拉 */ } }
   follow() { backToFollow(this); }
   updateCam(dt, player, input) {
-    const c = this.cam, cam = this.camera;
+    const c = this.cam, cam = this.camera, paged = page(this.app, this);
     if (c.mode === 'follow' && player) { followCam(this, dt, player, input);
-    } else if (c.mode === 'shot') { hold(this.app, dt); const k = 1 - Math.exp(-dt * c.k); c.pos.lerp(c.sp, k); c.look.lerp(c.sl, k); }
+    } else if (c.mode === 'shot') { if (!paged) hold(this.app, dt); const k = 1 - Math.exp(-dt * c.k); c.pos.lerp(c.sp, k); c.look.lerp(c.sl, k); }
     else if (c.mode === 'gaze' && player) { c.yaw -= input.look.dx * .0032; c.gp = clamp(-1.0, 1.35, (c.gp ?? .1) - input.look.dy * .003); const e = V(player.pos.x, player.pos.y + 1.55, player.pos.z); c.pos.lerp(e, Math.min(1, dt * 8)); const a = c.yaw + Math.PI; c.look.copy(c.pos).add(V(Math.sin(a) * Math.cos(c.gp) * 10, Math.sin(c.gp) * 10, Math.cos(a) * Math.cos(c.gp) * 10)); }
-    cam.position.copy(c.pos); if (this.shake > 0 && (this.shake -= dt, !calm(this.app?.settings))) { cam.position.x += (Math.random() - .5) * this.shake * .25; cam.position.y += (Math.random() - .5) * this.shake * .25; } cam.lookAt(c.look); const port = cam.aspect < 1 ? 1.32 : 1; cam.fov += (Math.min(82, c.fov * port + (c.mode === 'follow' ? c.wide || 0 : 0)) - cam.fov) * (c.fs ? 1 : Math.min(1, dt * 5)); c.fs = 0; cam.updateProjectionMatrix();
+    cam.position.copy(c.pos); if (this.shake > 0 && (this.shake -= dt, !calm(this.app?.settings))) { cam.position.x += (Math.random() - .5) * this.shake * .25; cam.position.y += (Math.random() - .5) * this.shake * .25; } cam.lookAt(c.look); const port = cam.aspect < 1 ? 1.32 : 1; cam.fov += (Math.min(FOVMAX, c.fov * port + (c.mode === 'follow' ? c.wide || 0 : 0)) - cam.fov) * (c.fs ? 1 : Math.min(1, dt * 5)); c.fs = 0; cam.updateProjectionMatrix();
     const cut = G.uCut.value, on = c.mode === 'follow' && player; if (on) cut.set(c.tgt.x, c.tgt.y - .25, c.tgt.z, Math.min(1, cut.w + dt * 5)); else cut.w = Math.max(0, cut.w - dt * 6);
   }
   /** 屋顶：w.ceils=[{x,z,hw,hd,deg,y}]，镜头不得穿到 y 之上（出檐范围内） */
@@ -120,5 +120,5 @@ export class World {
     this.lampT = (this.lampT || 0) - dt; if (this.lampT <= 0) { this.lampT = .25; const act = this.lamps.filter((l) => l.on && (!l.nightOnly || this.isNight)).sort((a, b) => a.p.distanceToSquared(c) - b.p.distanceToSquared(c)).slice(0, NLAMP); this._act = act; }
     for (let i = 0; i < NLAMP; i++) { const l = this._act[i], p = G.uLampP.value[i], q = G.uLampC.value[i]; if (l) { p.set(l.p.x, l.p.y, l.p.z, l.r); q.set(l.c.r, l.c.g, l.c.b, l.k * l.on * (this.lampK ?? 1) * (.9 + .1 * Math.sin(this.time * 7 + i * 3) * Math.sin(this.time * 3.1 + i))); } else q.w = 0; }
   }
-  dispose() { this.verse?.close(); /* 诗写到一半就走了 */ this.scene.traverse((o) => { if (o.isSkinnedMesh) strip(o); if (o.geometry && !o.geometry.userData.srgb && !o.isSkinnedMesh) o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); for (const m of [o.material].flat()) if (m) for (const t of [m.map, ...Object.values(m.uniforms || {}).map((u) => u?.value)]) if (t?.isCanvasTexture) t.dispose(); /* 匾额、墙画这些现画的贴图；共用的下次用到会自动重传 */ }); this.sun.shadow.map?.dispose(); }
+  dispose() { this.verse?.close(); /* 诗写到一半就走了 */ endPage(this.app); this.scene.traverse((o) => { if (o.isSkinnedMesh) strip(o); if (o.geometry && !o.geometry.userData.srgb && !o.isSkinnedMesh) o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); for (const m of [o.material].flat()) if (m) for (const t of [m.map, ...Object.values(m.uniforms || {}).map((u) => u?.value)]) if (t?.isCanvasTexture) t.dispose(); /* 匾额、墙画这些现画的贴图；共用的下次用到会自动重传 */ }); this.sun.shadow.map?.dispose(); }
 }
