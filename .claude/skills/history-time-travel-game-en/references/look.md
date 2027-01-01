@@ -13,15 +13,7 @@ Before browsing image libraries and museum collections, answer four questions:
 
 Build the interface from the answers. Best of all is **one object at the hero's hand** that can hold dialogue and choices and also matters to the mechanic.
 
-These only show how to reason. **Treat every row as used up**: if one happens to match the user's subject, think of another:
-
-| Subject | The interface could be | Type | The player takes away |
-|---|---|---|---|
-| Stone conservator × Florence | A conservation bench: dialogue like record cards clipped to a board, choices chalked on stone | Old-style roman, with titles like carved capitals | A conservation report |
-| Bus driver × 1920s Berlin | Tram tickets and the line map: a choice is a punched hole, the map is the route travelled | Bold sans-serif from station signs | One long strip of punched tickets |
-| Nurse × ancient Rome | Wax tablets and stone walls: choices are scratched marks, time is a sundial's shadow | Inscriptional capitals with a clear text face | A roll of patients |
-| Sailor × the age of sail | A chart and logbook: each choice draws another leg of the course | Handwritten log with a printed face | A chart of their own voyage |
-| Tang or Song China | Not necessarily seals and brushes: ledgers, travel passes, playbills and porcelain also work | Chosen by use, not brush lettering by reflex | Think afresh each time |
+There is no list of ready-made pairings here, because lists get copied. Reason in three steps: write down several real objects for each question; pick the one most closely tied to the core verb; see whether it can naturally become the dialogue box, the choices, the map and the thing taken away. If it cannot, pick another. Do not force it.
 
 ## Decide every part
 

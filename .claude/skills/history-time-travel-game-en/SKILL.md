@@ -35,6 +35,8 @@ Think each of these through for this subject, choose, and put a one-line reason 
 | What the player takes away | What would this trade leave behind? |
 | How many agents, and who does what | See the next section |
 
+**Every example, table and number in this skill is only a reference.** Examples show how to think; they are not a menu. Counts of chapters, endings, minutes and agents are starting suggestions, to be changed when the subject needs it. When in doubt, go by the essence and by what passing looks like, not by the examples.
+
 If the user specified something, follow it. Otherwise decide, say what you decided, and keep going; do not hand the user a form. Ask only about what would overturn the whole project, such as whose story it is.
 
 ## Who does the work: how many agents, doing what
