@@ -33,7 +33,7 @@ export default {
   rolls: { c8_full: (g, max) => import('./fulljuan.js').then((m) => m.composeFull({ flags: g.state.flags, body: g.state.player?.body === 'm' ? 'm' : 'f', fill: g.state.flags.final === 'stay', max: Math.min(8192, max) })) },
   novelImages: (s) => ({ 'cg:c8_full': () => import('./fulljuan.js').then((m) => m.novelArt(s)) }),
   /** 标题页角上的两条小字，点了另开一页。只有上线版摆出来；单页版、试玩版常被关在别人的页面里，往外的链接打不开 */
-  links: [{ text: '回 Pango Play', label: '回 Pango Play，新窗口打开', href: 'https://play.pango.page/' }, { text: '发现毛病，说一声', label: '发现毛病，说一声：去 GitHub 填一张表，新窗口打开', href: 'https://github.com/gozhiyuan/playful-echoes-of-tang/issues/new/choose' }],
+  links: [{ text: '回 Pango Play', label: '回 Pango Play，新窗口打开', href: 'https://play.pango.page/' }, { text: '发现毛病，说一声', label: '发现毛病，说一声：去 GitHub 填一张表，新窗口打开', href: 'https://github.com/gozhiyuan/playful-echoes-of-tang/issues/new/choose', rel: 'noopener noreferrer' }],
   titlePaint: { art: 'title/home' },
   title3d: { scene: 'lushan', time: 'dusk', cam: [-3, 9.5, 9, 1, 15, -50], fov: 44, actors: [['libai', 'libai_young', 'ledge', 'sit']] },
 };
