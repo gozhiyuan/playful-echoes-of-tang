@@ -9,7 +9,7 @@ export default async function yinhe(ctx) {
   const g = ctx.game; if (g.fast) return 'win'; ctx.player.lock(true); const w = ctx.world, TH = w.THREE, N = w.N;
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches ? .45 : 1, touch = g.ui.input.touch, K = touch ? '按住' : '按住空格', el = document.createElement('div'); el.className = 'v2mode yinhe'; el.style.cssText = 'color:#ebe6d6;text-shadow:0 1px 3px rgba(4,8,20,.95),0 0 14px rgba(4,8,20,.9)';
   el.innerHTML = '<p class="yh-t" role="status" style="position:absolute;left:8%;right:8%;top:10%;margin:0;padding:.7em 0;text-align:center;background:radial-gradient(closest-side,rgba(6,11,28,.62),rgba(6,11,28,0));font-size:clamp(18px,2.8vmin,28px);letter-spacing:.12em;opacity:0;transition:opacity .8s"></p><div class="yh-a" role="group" aria-label="那是什么" style="position:absolute;left:0;right:0;bottom:16%;padding:12px 0;background:radial-gradient(closest-side,rgba(6,11,28,.55),rgba(6,11,28,0));display:none;justify-content:center;gap:clamp(14px,5vw,64px)"></div><p class="hm-hint"></p>';
-  g.ui.el.append(el); g.ui.hud(false); const tl = el.querySelector('.yh-t'), al = el.querySelector('.yh-a'), hl = el.querySelector('.hm-hint'); hl.style.color = 'inherit'; hl.style.fontWeight = 600; hl.style.textShadow = 'inherit';
+  g.ui.el.append(el); g.ui.hud(false); const tl = el.querySelector('.yh-t'), al = el.querySelector('.yh-a'), hl = el.querySelector('.hm-hint'); hl.style.color = 'inherit'; hl.style.fontWeight = 600; hl.style.textShadow = 'inherit'; hl.style.cssText += ';white-space:pre-line;padding:.5em 0;background:radial-gradient(closest-side,rgba(6,11,28,.78),rgba(6,11,28,.55) 50%,transparent)';
   let tt = 0; const say = (t, ms = 3800) => { tl.textContent = t; tl.style.opacity = 1; clearTimeout(tt); if (ms) tt = setTimeout(() => tl.style.opacity = 0, ms); }, hint = (t) => { if (hl.textContent !== t) hl.textContent = t; };
   // ---------- 半空里的那一道 ----------
   const root = new TH.Group(); root.position.set(...O); root.name = 'yinhe';
@@ -40,7 +40,7 @@ export default async function yinhe(ctx) {
   const pick = (v, b) => { if (ans) return; ans = v; ctx.audio.sfx('ui_tap', .5); for (const x of btns) x.style.opacity = x === b ? 1 : .15; g.state.flags.c1_yi = v; setTimeout(done, 1100); };
   const askKey = (e) => { const i = btns.indexOf(document.activeElement); if (LK[e.code]) { e.preventDefault(); btns[(Math.max(0, i) + LK[e.code] + 3) % 3].focus(); } else if (/^Digit[123]$/.test(e.code)) btns[+e.code[5] - 1].click(); else if (HK.includes(e.code) && i < 0) { e.preventDefault(); btns[2].click(); } };
   addEventListener('keydown', kd); addEventListener('keyup', ku); addEventListener('blur', clear); el.addEventListener('pointerdown', pd); el.addEventListener('pointermove', pm); addEventListener('pointerup', pu); addEventListener('pointercancel', pu);
-  say(T.start, 5200); hint(`${touch ? '手指挪一挪，' : '左右挪一挪，'}${K}：盯住一滴`);
+  say(T.start, 5200); hint(`${K}：盯住一滴\n${touch ? '手指挪一挪' : '左右方向键'}，换一滴`);
   const where = (i) => { const p = D, y0 = p[i * 4 + 1] - (u.uA1.value + p[i * 4 + 3] * u.uA2.value) * FALL; return [p[i * 4] * u.uB.value * (1 + Math.max(0, -p[i * 4 + 2] - 9) * .05), ((y0 % SPAN) + SPAN) % SPAN - SPAN / 2, p[i * 4 + 2]]; };
   const letGo = (t) => { S.round++; S.k = 0; S.arm = false; S.tgt = null; if (t) say(t); ctx.audio.sfx('splash', .25, 1.6); };
   const release = () => { S.ph = 'fall'; S.tgt = null; down = auto = false; hint(''); say(T.fall, 3600); ctx.audio.sfx('gaze_lock', .5); };
@@ -53,7 +53,7 @@ export default async function yinhe(ctx) {
       S.c += ((on ? 1 : 0) - S.c) * Math.min(1, dt * (on ? 1.25 : 2)); if (on && S.c > .8) { const was = S.k; S.k += dt; if (S.round === 1 && was < .5 && S.k >= .5) say(T.still); if (S.round === 1 && was < 2 && S.k >= 2) say(T.which); if (S.round === 2 && was < 2.2 && S.k >= 2.2) say(T.gone); }
       if (S.round === 2) { const z = clamp(0, 1, S.k / 3); S.mt += ((on ? 1 - z : .9) - S.mt) * Math.min(1, dt * 1.2); S.tilt += ((on ? z : 0) - S.tilt) * Math.min(1, dt * 1.1); }
       if (S.k >= HOLD[S.round]) { if (S.round === 0) letGo(T.lost1); else if (S.round === 1) letGo(T.lost2); else { hint(auto || S.k > HOLD[2] + 6 ? '' : '松开'); if (!on || auto || S.k > HOLD[2] + 6) release(); } } else if (S.round === 2 && !on && S.k > 3) release();
-      if (S.ph === 'play' && S.k < HOLD[S.round]) hint(on ? '' : `${touch ? '手指挪一挪，' : '左右挪一挪，'}${K}：盯住一滴`);
+      if (S.ph === 'play' && S.k < HOLD[S.round]) hint(on ? '' : `${K}：盯住一滴\n${touch ? '手指挪一挪' : '左右方向键'}，换一滴`);
       if (!S.arm) hint('松开，再找一滴');
     } else if (S.ph === 'fall') { S.q += dt; S.fall = Math.min(1, S.fall + dt * .8); if (S.q > 3.6) ask(); } else S.fall = Math.max(.12, S.fall - dt * .35);
     S.x += ((S.tgt ? S.tgt.x / u.uB.value : S.aim) - S.x) * Math.min(1, dt * 5); S.m += S.c * V * dt * calm; snd.c = S.c; snd.round = S.round; snd.ph = S.ph;

@@ -10,7 +10,7 @@ const keys = {
   jingniao: async (R) => { await R.sec(1.5); for (let i = 0; await live(R); i++) { if (i === 2) { R.log('故意一直爬'); await hold(R, 'KeyE', 4.5); R.log('火把来了，不动'); await R.sec(4.3); } else { await hold(R, 'KeyE', 1.2); await R.sec(.9); } } },
   rapids: async (R) => { for (let i = 0; await live(R); i++) { await R.sec(i ? 6 : 3); if (i < 3) { R.log('攥紧船帮'); await hold(R, 'KeyE', 1.8); R.log('松手'); } } },
   overboard: async (R) => { await R.sec(2); while (await live(R)) { await R.key('ArrowDown'); await R.sec(.7); await R.key('KeyE'); await R.sec(2.1); } },
-  jiu: async (R) => { await R.sec(1.5); for (let i = 0; await live(R); i++) { if (i === 2) R.log('故意剪深'); await hold(R, 'KeyE', i === 2 ? 2.6 : 1); await R.sec(1.6); } },
+  jiu: async (R) => { const ph = (x) => R.until(new Function(`return !__game.modeOn||__game.world._jiu?.ph==='${x}'`), 12); for (let i = 0; i < 7 && await live(R); i++) { if (!await ph('cut') || !await live(R)) break; /* 等卫八家那丛真能剪了才按 */ await R.sec(.5); if (i === 2) R.log('故意剪深'); await hold(R, 'KeyE', i === 2 ? 2.2 : 1); R.log('第 ' + (i + 1) + ' 丛'); await ph('say'); } },
   moon: async (R) => { while (await live(R)) { const ph = await R.g(() => __game.world._moon?.ph); if (ph === 'in') { await R.sec(3); await R.key('Space'); await R.sec(.7); } else { await hold(R, 'Space', 1.6); await R.sec(.9); } } },
   stroke: async (R) => { await R.sec(1); R.log('故意松早'); await hold(R, 'Space', .5); await R.sec(2); while (await live(R)) { await hold(R, 'Space', 3); await R.sec(.6); } },
   qiangshi: async (R) => { for (let i = 0; i < 4 && await live(R); i++) { await hold(R, i % 2 ? 'ArrowRight' : 'ArrowLeft', .8); await R.sec(3); } await R.key('KeyE'); await R.sec(1); } };

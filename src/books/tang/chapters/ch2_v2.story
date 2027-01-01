@@ -658,7 +658,7 @@
 @prop gui to hz+-.3,.42,.8 260 arc=.08
 @sfx tap
 : 他低头跟腰带较了会儿劲，解下一只小[[金龟|a_jingui]]，拍在桌上。
-@cam gui near
+@cam gui~hezhizhang near
 @plate c2_turtle
 贺知章: 押这个！
 @goto huji hz+-.78,0,.86 face=gui &

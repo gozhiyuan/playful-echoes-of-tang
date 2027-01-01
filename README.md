@@ -75,7 +75,7 @@ node tools/integ.cjs save|novel|cine|rec 输出目录
 
 ## 素材与许可
 
-诗文为公版，英译为本项目自撰。三维模型、贴图、立绘、音乐、音效均为本项目用代码生成。朗诵使用 Kokoro-82M v1.1-zh（Apache-2.0）合成。字体（霞鹜文楷、Ma Shan Zheng、Zhi Mang Xing、EB Garamond）均为 OFL，见 `public/assets/fonts/LICENSE-OFL.txt`。渲染使用 three.js（MIT）。
+诗文为公版，英译为本项目自撰。三维模型、贴图、立绘、音乐、音效均为本项目用代码生成。朗诵、旁白和影片人声用 VoxCPM2（Apache-2.0）在本地合成；V1 用的是 Kokoro-82M v1.1-zh（Apache-2.0）。字体（霞鹜文楷、Ma Shan Zheng、Zhi Mang Xing、EB Garamond）均为 OFL，见 `public/assets/fonts/LICENSE-OFL.txt`。渲染使用 three.js（MIT）。
 
 ## In English
 

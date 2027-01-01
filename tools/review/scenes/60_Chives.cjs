@@ -1,1 +1,1 @@
-module.exports = require('./_mode.cjs')({ title: '60 夜雨剪春韭', mode: 'jiu', max: 45, save: 'gongyue.ch6b', ch: 'ch6b', node: 'w8_cut_go', env: { time: 'night', weather: 'rain', music: 'none' }, shows: '蹲在菜畦边剪韭菜，窗纸上两个人在对名单：问一个名字，剪一把，听一声回话。故意有一把剪深了。' });
+module.exports = require('./_mode.cjs')({ title: '60 夜雨剪春韭', mode: 'jiu', max: 85, save: 'gongyue.ch6b', ch: 'ch6b', node: 'w8_cut_go', env: { time: 'night', weather: 'rain', music: 'none' }, shows: '蹲在菜畦边剪韭菜，窗纸上两个人在对名单：问一个名字，剪一把，听一声回话。故意有一把剪深了。' });

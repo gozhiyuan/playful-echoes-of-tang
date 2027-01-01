@@ -2622,7 +2622,7 @@
   李白: 这么一想，就好像有人陪着。
 @end
 @pose libai idle
-@goto libai me+.12,0,.62 speed=.9 face=me
+@goto libai me+.12,0,.62 speed=.9 face=me close
 @pose libai sit
 @cam libai~me mid
 李白|serious: 三十四年了，我一直想，那是谁。
@@ -2698,7 +2698,7 @@
   李白: 然后洞庭，宣城。[[敬亭山|d_jingting]]还没看够。
 ? （把外衣披在他肩上）
   @heart qing 1
-  @goto me libai+.1,0,-.42 face=libai
+  @goto me libai+.1,0,-.42 face=libai close
   @prop jk at me/R model=jacket
   @hand me libai/B LR stay
   @prop jk to libai/B 300 arc=.03

@@ -261,3 +261,8 @@
 @media (max-height:480px){.dl-teach{display:grid;grid-template-columns:1fr 1.25fr;gap:0 22px;padding:12px 20px;font-size:15px;line-height:1.45;width:min(800px,96vw)}.dl-teach h3{grid-column:1/3;font-size:22px;margin:0}.dl-teach .dl-card{width:50px;height:70px;--ch:70px}.dl-teach .one .dl-card{width:72px;height:101px;--ch:101px}.dl-teach .row{margin-top:8px}.dl-teach p{margin:.2em 0}.dl-teach .fo{margin:4px 0}}
 /* 横着拿的手机：开席的按钮不许掉出去 */
 @media (max-height:480px) and (orientation:landscape){.dl-intro h1{font-size:15vh}.dl-intro .ep{writing-mode:horizontal-tb;font-size:15px;position:static;height:auto}.dl-intro .ru{margin:1.2vh 0}.dl-intro .stk{margin:.2em 0}.dl-intro .how{margin-bottom:.6em}}
+
+/* 一句落定的账：你几分、他几分、差几分；没选下一张牌之前一直留着 */
+.dl-last{font-size:.94em;opacity:.95}.dl-last b{font-weight:400;color:var(--gold)}.dl-last b.lo{color:#ffb08f}.dl-last.now{font-size:1.16em}
+.dl-teach.short .b p{font-size:1.14em;line-height:1.75}
+@media (max-height:500px){.dl-teach.short{display:block!important}.dl-teach.short .b{max-width:none}.dl-teach.short .b p{margin:.15em 0}}
