@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: renaissance-first-build
+expected_outcome: |
+  一个能在浏览器里从标题走到结局的小游戏，剧情是写好的，史料有出处并分清真假，不同选择看得见不同后果。

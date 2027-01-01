@@ -9,11 +9,13 @@
 import { handOver } from './save.js';
 const H = globalThis.__EOT_HOST__ || {};
 export const host = H, desktop = !!H.name;
+/** 每本书各存各的。《梦回大唐》沿用老键名（旧存档要能用），别的书前面加上“书名id:” */
+const PRE = typeof __BOOK__ === 'undefined' || __BOOK__ === 'tang' ? '' : __BOOK__ + ':';
 const mem = new Map(), web = {
-  get(k) { try { return localStorage.getItem(k); } catch { return mem.get(k) ?? null; } },
-  set(k, v) { try { localStorage.setItem(k, v); return true; } catch { mem.set(k, v); return false; } },
-  del(k) { try { localStorage.removeItem(k); } catch { } mem.delete(k); },
-  keys() { try { return Object.keys(localStorage); } catch { return [...mem.keys()]; } },
+  get(k) { k = PRE + k; try { return localStorage.getItem(k); } catch { return mem.get(k) ?? null; } },
+  set(k, v) { k = PRE + k; try { localStorage.setItem(k, v); return true; } catch { mem.set(k, v); return false; } },
+  del(k) { k = PRE + k; try { localStorage.removeItem(k); } catch { } mem.delete(k); },
+  keys() { let K; try { K = Object.keys(localStorage); } catch { K = [...mem.keys()]; } return PRE ? K.filter((k) => k.startsWith(PRE)).map((k) => k.slice(PRE.length)) : K; },
 };
 /** 键值存储（一律同步，值是字符串） */
 export const store = H.store || web;

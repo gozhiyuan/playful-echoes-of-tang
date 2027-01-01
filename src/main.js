@@ -1,5 +1,5 @@
 import './ui/ui.css'; import './duel/duel.css';
-import { Game } from './engine/game.js'; import book from './books/tang/index.js';
+import { Game } from './engine/game.js'; import book from '#book';
 const game = new Game(document.getElementById('app'), book); window.__game = game;
 // 换了新版之后旧页面取不到旧分片：存好档，自动刷新一次
 addEventListener('vite:preloadError', async () => { if (!navigator.onLine) return; try { const t = await (await fetch('./', { cache: 'no-store' })).text(); if (t.includes(import.meta.url.split('/').pop()) || sessionStorage.eot_re === import.meta.url) return; sessionStorage.eot_re = import.meta.url; if (game.playing) game.save(); location.reload(); } catch { } });

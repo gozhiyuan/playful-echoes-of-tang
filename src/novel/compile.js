@@ -1,7 +1,8 @@
 // 存档 → 结构化书稿。纯数据，不碰 DOM。
-import * as TANG from './tang.js';
+import * as TANG from './tang.js'; import * as BLANK from './blank.js';
 import { weave, prose } from './scene.js';
-export const dataOf = (book) => book?.novel?.chapters ? { ...TANG, ...book.novel } : TANG;
+/** 《梦回大唐》用 tang.js；别的书自己给 book.novel，没给的字段用空底子 */
+export const dataOf = (book) => book?.novel?.chapters ? { ...BLANK, ...book.novel, meta: { ...BLANK.meta, ...book.novel.meta } } : TANG;
 const PUNCT = /[“”‘’「」『』（）()《》\s….,，。？！?!、：:]/g;
 export const cn = (n) => { n = Math.round(n); const d = '零一二三四五六七八九'; if (n < 10) return d[n]; if (n < 20) return '十' + (n % 10 ? d[n % 10] : ''); if (n < 100) return d[n / 10 | 0] + '十' + (n % 10 ? d[n % 10] : ''); if (n < 1000) { const r = n % 100; return d[n / 100 | 0] + '百' + (r ? (r < 10 ? '零' : r < 20 ? '一' : '') + cn(r) : ''); } return String(n); };
 
