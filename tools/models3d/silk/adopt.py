@@ -39,7 +39,7 @@ def lo(src,out,cloth=2900,flesh=4300,keep=None):
         else:q=part(j,acc,m,['sit','kneel']);C=forge.glue(C,q) if C else q
     if keep:
         kj,_,ka=read(keep);assert len(kj['meshes'])==2;C=part(kj,ka,next(m for m in kj['meshes'] if 'Blink' not in m.get('extras',{}).get('targetNames',[])),['sit','kneel'])
-    im=j['bufferViews'][j['images'][0]['bufferView']];tex=np.asarray(Image.open(io.BytesIO(B[im.get('byteOffset',0):][:im['byteLength']])).convert('RGB').resize((256,320),Image.LANCZOS))/255.
+    im=j['bufferViews'][j['images'][0]['bufferView']];pic=Image.open(io.BytesIO(B[im.get('byteOffset',0):][:im['byteLength']])).convert('RGB');tex=np.asarray(pic.resize((pic.width//2,pic.height//2),Image.LANCZOS))/255.   # 一律缩一半（平常 512×640；头皮另占一块的有 1920×1408，压成一样大脸就糊了）
     n=len(C['F'])+len(F['F']);w=lambda k:np.linalg.norm(F['T'][k],axis=1);F['K']=((w('Blink')>.0012)|(w('Speak')>.0015))*2.   # 2 = 连重合的点也不许并（上下唇就贴在一处）：眼皮和嘴缝一个点都不减，不然手机上闭不上眼、张不开嘴
     C=C if keep else forge.slim(C,cloth);F=forge.slim(F,flesh,1.2);z=forge.save(Path(out),kit,C,F,tex,31,src=j['asset'].get('extras',{}).get('src',''));tidy(out);return n,len(C['F'])+len(F['F']),z,int((F['K']>0).sum())
 if __name__=='__main__':
