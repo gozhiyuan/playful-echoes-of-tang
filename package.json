@@ -1,9 +1,8 @@
 {
  "name": "echoes-of-tang",
- "version": "1.0.0",
- "description": "",
- "main": "index.js",
- "scripts": {
+ "version": "2.0.0",
+ "description": "梦回大唐 Echoes of Tang: a browser RPG that walks you back into the Tang dynasty to meet its poets",
+  "scripts": {
   "review:pack": "node tools/review/pack.mjs",
   "dev": "vite",
   "build": "vite build",
@@ -27,7 +26,8 @@
  },
  "keywords": [],
  "author": "",
- "license": "ISC",
+ "license": "UNLICENSED",
+ "private": true,
  "dependencies": {
   "@fontsource/eb-garamond": "^6.0.0",
   "@fontsource/ma-shan-zheng": "^6.0.0",
