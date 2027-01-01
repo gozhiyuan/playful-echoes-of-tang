@@ -42,6 +42,15 @@ def lo(src,out,cloth=2900,flesh=4300,keep=None):
     im=j['bufferViews'][j['images'][0]['bufferView']];pic=Image.open(io.BytesIO(B[im.get('byteOffset',0):][:im['byteLength']])).convert('RGB');tex=np.asarray(pic.resize((pic.width//2,pic.height//2),Image.LANCZOS))/255.   # 一律缩一半（平常 512×640；头皮另占一块的有 1920×1408，压成一样大脸就糊了）
     n=len(C['F'])+len(F['F']);w=lambda k:np.linalg.norm(F['T'][k],axis=1);F['K']=((w('Blink')>.0012)|(w('Speak')>.0015))*2.   # 2 = 连重合的点也不许并（上下唇就贴在一处）：眼皮和嘴缝一个点都不减，不然手机上闭不上眼、张不开嘴
     C=C if keep else forge.slim(C,cloth);F=forge.slim(F,flesh,1.2);z=forge.save(Path(out),kit,C,F,tex,31,src=j['asset'].get('extras',{}).get('src',''));tidy(out);return n,len(C['F'])+len(F['F']),z,int((F['K']>0).sum())
+def jpeg(f,most=400_000,q=88):
+    """贴图超过 40 万字节的重压一遍（公测版一版最多 256 MiB，每个字节装包后还要多三分之一）。别的数据一字不动。"""
+    b=Path(f).read_bytes();l=struct.unpack_from('<I',b,12)[0];j=json.loads(b[20:20+l]);B=b[28+l:];k=j['images'][0]['bufferView'];V=j['bufferViews'];g=lambda v:B[v.get('byteOffset',0):][:v['byteLength']]
+    if V[k]['byteLength']<=most:return
+    o=io.BytesIO();Image.open(io.BytesIO(g(V[k]))).convert('RGB').save(o,'JPEG',quality=q,subsampling=0,optimize=True);N=b''
+    for i,v in enumerate(V):
+        r=o.getvalue() if i==k else g(v);N+=b'\0'*(-len(N)%4);v['byteOffset']=len(N);v['byteLength']=len(r);N+=r
+    N+=b'\0'*(-len(N)%4);j['buffers'][0]['byteLength']=len(N);h=json.dumps(j,ensure_ascii=False,separators=(',',':')).encode();h+=b' '*(-len(h)%4)
+    Path(f).write_bytes(struct.pack('<III',0x46546C67,2,28+len(h)+len(N))+struct.pack('<II',len(h),0x4E4F534A)+h+struct.pack('<II',len(N),0x004E4942)+N);print(f'{Path(f).stem} 贴图 {V[k]["byteLength"]//1000} KB',flush=True)
 if __name__=='__main__':
     D=Path(sys.argv[1]);man=json.load(open(M/'manifest.json'));raw=open(M/'manifest.json').read()
     for i in sys.argv[2:]:
@@ -50,7 +59,7 @@ if __name__=='__main__':
         assert k.joints==old.joints,f'{i} 骨头对不上';assert k.scale==old.scale,f'{i} 比例变了 {old.scale}→{k.scale}'
         dev=max(np.abs(k.pos[n]-old.pos[n]).max() for n in k.pos);assert dev<.08,f'{i} 骨头位置差 {dev:.3f}';leg=max(np.abs(k.pos[n]-old.pos[n])[1] for n in k.pos if n[:4] in('foot','shin','toe_','calf'));assert leg<.005,f'{i} 腿长变了 {leg:.3f}，现有的步子和坐姿会踩空'
         keys=[t for m in j['meshes'] for t in m.get('extras',{}).get('targetNames',[])];miss={'sit','kneel','Blink','Smile','Concern','Speak','Anger','Wide'}-set(keys);assert not miss,f'{i} 缺 {miss}'
-        shutil.copyfile(D/f'{i}.glb',M/f'{i}.glb');tidy(M/f'{i}.glb');n,t,z,lk=lo(M/f'{i}.glb',M/f'{i}@lo.glb')
+        shutil.copyfile(D/f'{i}.glb',M/f'{i}.glb');tidy(M/f'{i}.glb');jpeg(M/f'{i}.glb');n,t,z,lk=lo(M/f'{i}.glb',M/f'{i}@lo.glb')
         hi=max(j['accessors'][m['primitives'][0]['attributes']['POSITION']]['max'][1] for m in j['meshes'])*(k.scale or [1])[0];man[i]['height']=round(hi,3);f=part(j,acc,next(m for m in j['meshes'] if 'Blink' in m.get('extras',{}).get('targetNames',[])),['Blink']);w=np.linalg.norm(f['T']['Blink'],axis=1);eye=float((f['P'][:,1]*w).sum()/w.sum())*(k.scale or [1])[0];man[i]['eye']=round(eye,3)
         print(f"{i} 骨头差 {dev*1000:.1f} 毫米  {n} 面 → 手机 {t} 面 {z//1024} KB（留住 {lk} 点）  高 {hi:.3f} 眼 {eye:.3f}",flush=True)
     ind=raw.startswith('{\n');json.dump(man,open(M/'manifest.json','w'),ensure_ascii=False,indent=1 if ind else None,separators=None if ind else (',',':'))
