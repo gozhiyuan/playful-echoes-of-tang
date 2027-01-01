@@ -1,8 +1,10 @@
 # 怎么知道游戏还好着
 
+先装一次：`npm ci && npx playwright install chromium`（Node 版本见 `.node-version`）。Playwright 已经写进 `package.json`，浏览器只要 Chromium。
+
 | 命令 | 管什么 | 多久 | 要不要浏览器 |
 |---|---|---|---|
-| `npm test` | 剧本走不走得完、存档读不读得进、作诗规矩、文字规矩、素材在不在、分包上限 | 两三分钟，机器挤时十来分钟 | 不要 |
+| `npm test` | 剧本走不走得完、存档读不读得进、作诗规矩、文字规矩、素材在不在、分包上限 | 两三分钟，机器挤时十来分钟 | 要（只有“特写真展开”一项） |
 | `npm run coverage` | 哪些话谁也听不到 | 半分钟 | 不要 |
 | `npm run test:cg` | 每张剧情特写在真浏览器里展开一次（横竖屏），读屏幕像素跟原图比 | 十来秒 | 要（`npm test` 里已带） |
 | `npm run test:play` | 真按键把每一章走到底，外传各走一遍 | 每章一到两分钟，机器忙时更久 | 要（不渲染） |
@@ -19,6 +21,7 @@
 
 - 只跑一部分：`npm test -- 素材`、`npm test -- 剧情`（按名字里的字找）。
 - `npm test -- 快`：跳过最慢的几组（镜头、照真节奏走、手机档、剧情走法）。改字改图时用；交之前还是全跑。
+- `npm test -- --shard 1/4`：分成四份只跑第一份，云上并行用。四份合起来就是全部，新加的检查自动分进去。
 - `npm test -- 照真节奏`：别的检查都是快进的，走路直接放到位。这一项不快进：时钟是假的，每拍 33 毫秒，走路、等待、动作的先后跟真玩一样，一章几秒到二十几秒。`@goto` 说走到的，量一下到没到；八秒没走到的、叫了不在场的人的，都不许过。单跑一章：`node tools/test/shots.mjs ch5 --land --seeds=3 --real --hard`。
 - `✗` 是错，要修。`§提醒` 是还在路上的东西（画没到、模型没到、字体没重做），不拦人，清单在 `out/test/提醒/`。发行前用 `STRICT=1 npm test`，提醒也算错。
 - `WALKS=2000 npm test -- 剧情`：多走几遍。`POEMS=60 npm test -- 作诗`：多写几首。
@@ -88,23 +91,9 @@ BASE=http://localhost:5203 npm run test:play    用已经开着的开发服务�
 
 ## 云上自动跑
 
-没有配。仓库是私有的，自动化分钟数算在账号额度里，这边查不到额度和付费设置，不敢说一定不花钱。要开的话，把下面这段存成 `.github/workflows/test.yml`（只跑 `npm test`，不要浏览器，不要密钥）：
+`.github/workflows/test.yml`：每个 PR、每次推到 `main` 都跑。`build` 一份管打包和体检，`test` 四份同时跑完 `npm test`。只有读权限，不用密钥，不部署。
 
-```yaml
-name: test
-on: { workflow_dispatch: {}, pull_request: {} }
-concurrency: { group: test-${{ github.ref }}, cancel-in-progress: true }
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm }
-      - run: npm ci --ignore-scripts
-      - run: npm test
-```
+别的检查（`test:play`、`test:look`、`test:build` 等）不在云上跑，照上面的表在自己机器上跑。
 
 ## 每样检查都故意弄坏过一次
 

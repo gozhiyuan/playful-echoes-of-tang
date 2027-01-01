@@ -18,12 +18,16 @@
 步骤：Fork → 新建分支 → 改 → 跑检查 → 提 PR。
 
 ```bash
-npm install
+npm ci                                   # Node 版本见 .node-version
+npx playwright install chromium          # 只需一次：npm test 里有一项要开浏览器
 npm run build
+npm run audit
 node tools/lint_story.mjs
 npm test
 node tools/check_pack.mjs <外传 id>      # 只改外传时
 ```
+
+提了 PR，GitHub 会自动把打包、体检和 `npm test` 再跑一遍。
 
 几条规矩：
 - 诗文一字不差。史料标明「史」（写出处）、「疑」（有争议）或「演」（虚构），拿不准就标「疑」，不要编出处。

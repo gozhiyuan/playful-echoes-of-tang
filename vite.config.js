@@ -6,6 +6,8 @@ import { defineConfig } from 'vite'; import fs from 'node:fs'; import path from 
 // EOT_BOOK=<id>：打哪一本书（src/books/<id>/），不写就是《梦回大唐》。网页的书名、简介来自 src/books/<id>/book.json，里面的 skip 是打包时不带的素材目录（别的书的配音、插画）
 const BOOK = process.env.EOT_BOOK || 'tang', META = fs.existsSync(`src/books/${BOOK}/book.json`) ? JSON.parse(fs.readFileSync(`src/books/${BOOK}/book.json`, 'utf8')) : null; if (!fs.existsSync(`src/books/${BOOK}/index.js`)) throw new Error(`没有这本书：src/books/${BOOK}/index.js。新建用 node tools/new_book.mjs`);
 const ttl = (html) => { if (!META) return html; const e = (x) => String(x || '').replace(/[&<>"]/g, (c) => '&#' + c.charCodeAt(0) + ';'), T = e(META.title), D = e(META.description); return html.replace(/<title>.*?<\/title>/, () => `<title>${T} ${e(META.en)}</title>`).replace(/<meta name="claude:search"[^>]*>\n?/, '').replace(/(<meta name="description" content=")[^"]*/, (_, a) => a + D).replace(/<b>梦回大唐<\/b>/, () => `<b>${T}</b>`); };
+// 分享卡片和图标：地址要固定，不带哈希，放在网站根上。只有《梦回大唐》上线版带；单页版、试玩版和别的书把 <!--share--> 那一段整个去掉
+const ROOTS = ['favicon.ico', 'apple-touch-icon.png', 'share.jpg'], unshare = (html) => html.replace(/<!--share-->[\s\S]*?<!--\/share-->\n?/, '');
 const PUB = 'public/assets', SKIP = /^fonts\/boot|^ui\/poster_lq|^ui\/(brush_frame|ink_blot|paper|seal_\w+)\.webp$/; // 设计稿素材，游戏里没用到，不发布
 const b64 = (f) => fs.readFileSync(path.join(PUB, f)).toString('base64');
 const walk = (d, r = '') => fs.readdirSync(path.join(d, r), { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(d, r + e.name + '/') : [r + e.name]);
@@ -18,7 +20,7 @@ function assets(artifact, demo) {
   const url = (f) => './assets/' + (map?.[f] || f);
   return { name: 'eot-assets', config: (_, { command }) => command === 'build' ? { publicDir: false } : {}, configResolved(c) { build = c.command === 'build'; out = path.resolve(c.root, c.build.outDir); }, buildStart() { if (build) load(); },
     resolveId: (id) => id === 'virtual:assets' ? '\0assets' : null, load: (id) => id === '\0assets' ? 'export default ' + JSON.stringify(build ? map : null) + ';export const CUT = ' + JSON.stringify(build ? cut : null) : null,
-    transformIndexHtml: { order: 'post', handler(html, ctx) { html = ttl(html);
+    transformIndexHtml: { order: 'post', handler(html, ctx) { html = ttl(html); html = artifact || BOOK !== 'tang' ? unshare(html) : html.replace(/<!--\/?share-->\n?/g, '');
       const p = url('ui/poster.webp'); html = html.replace('<!--poster-->', `<div id="poster"><i style="background-image:url(data:image/webp;base64,${b64('ui/poster_lq.webp')})"></i><img class="ink" src="${p}" alt="" fetchpriority="high" onload="this.parentNode.className='on'"><img class="col" src="${p}" alt="" fetchpriority="high"></div>`).replace('BOOTFONT', b64('fonts/boot.woff2')); if (!build) return html.replace('<!--preload-->', '');
       // 开场要用的东西一开始就并行去取，不等脚本跑到那一步
       const scene = Object.values(ctx.bundle || {}).find((c) => c.type === 'chunk' && c.facadeModuleId?.endsWith('/scenes/lushan.js')), ext = artifact ? 'json' : 'glb', L = [`<link rel="preload" as="image" fetchpriority="high" href="${p}">`];
@@ -28,7 +30,7 @@ function assets(artifact, demo) {
       for (const m of demo ? [] : ['anims_human', ...(META ? [] : ['libai_young'])]) tag.push(`<link rel="preload" as="fetch" fetchpriority="low" crossorigin="anonymous" href="${artifact ? `./assets/${(ext === 'json' && packOf(`models/${m}.json`)) || `models/${m}.${ext}`}` : url(`models/${m}.glb`)}">`);
       // 样式表放到画的后面：它不来，墨痕和书名也能先画出来
       const css = html.match(/<link rel="stylesheet"[^>]*>/g) || []; for (const c of css) html = html.replace(c, ''); html = html.replace('<noscript>', css.join('') + '<noscript>'); return html.replace('<!--preload-->', tag.join('\n')); } },
-    closeBundle() { if (!build || !fs.existsSync(out)) return; for (const [, n, b] of files) { const p = path.join(out, 'assets', n); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, b); } if (!artifact) fs.copyFileSync('deploy/_headers', path.join(out, '_headers')); } };
+    closeBundle() { if (!build || !fs.existsSync(out)) return; for (const [, n, b] of files) { const p = path.join(out, 'assets', n); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, b); } if (!artifact) fs.copyFileSync('deploy/_headers', path.join(out, '_headers')); if (!artifact && BOOK === 'tang') for (const f of ROOTS) fs.copyFileSync('public/' + f, path.join(out, f)); } };
 }
 export default defineConfig(({ mode, command }) => { if (command === 'build') process.env.NODE_ENV = 'production'; /* 谁来打都按正式的打：带着 NODE_ENV=development 打出来的包会去要 .glb、还认 ?v2=all */ const demo = mode === 'demo', artifact = demo || mode === 'artifact', h = artifact ? '' : '-[hash]'; return {
   base: './', cacheDir: process.env.VITE_CACHE || undefined, plugins: [assets(artifact, demo)], resolve: { alias: { '#book': path.resolve(`src/books/${BOOK}/index.js`) } }, define: { __BOOK__: JSON.stringify(BOOK), __DEMO__: JSON.stringify(demo), __MODELS__: JSON.stringify(fs.readdirSync(PUB + '/models').filter((f) => f.endsWith('.glb')).map((f) => f.slice(0, -4))), __NARR_PACK__: JSON.stringify(command === 'build'), __MODEL_JSON__: JSON.stringify(artifact) }, server: { port: 5173, hmr: false, watch: { ignored: ['**/dist/**', '**/dist-artifact/**', '**/tools/**', '**/docs/**'] } }, assetsInclude: ['**/*.story'],
