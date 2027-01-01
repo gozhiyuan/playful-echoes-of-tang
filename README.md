@@ -102,7 +102,7 @@ npm run dev      # 在舆图上点开，已经能从头走到尾
 
 ## 做你自己的历史穿越游戏
 
-做这个游戏的整套流程，写成了一份给 Claude 用的 skill：[history-time-travel-game](.claude/skills/history-time-travel-game/SKILL.md)。从立意、查史料、写剧本，到美术、配音、测试、审片、上线，分九步，每一步都写明怎样才算过关，也写进了我们返工换来的教训。换个朝代可以，换成文艺复兴的佛罗伦萨也可以。
+做这个游戏的整套流程，写成了一份给 Claude 用的 skill：[history-time-travel-game](.claude/skills/history-time-travel-game/SKILL.md)。从立意、查史料、写剧本，到美术、配音、测试、审片、上线，分九步，每一步都写明怎样才算过关，也写进了我们返工换来的教训。我们[怎么做出这个游戏](.claude/skills/history-time-travel-game/references/process.md)也写在里面：三维的世界配二维的画，哪些地方用 2.5D，用了哪些工具，哪几步走错过。换个朝代可以，换成文艺复兴的佛罗伦萨也可以。
 
 在 Claude Code 里打开这个仓库，直接说想去哪儿：
 
