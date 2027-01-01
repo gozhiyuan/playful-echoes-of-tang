@@ -29,7 +29,7 @@
 - 第一版：一条需求，约两个半小时，序章到四个结局能玩通。
 - 现在这一版：约 40 条消息，五天半，AI 实际工作约 79 小时。
 - 1 个主代理加 59 个子代理，写出约 1,960 万 token，连缓存共处理约 36 亿。
-- 一部分三维人物的建模和精修借助 Codex Astra 6.3。插画用 FLUX.2 klein 4B，朗诵用 VoxCPM2，都在本机跑。
+- 109 个三维人物由 Claude Code 照立绘改造，再由 Codex Astra 6.3 逐一精修；动物、道具、场景是 Claude Code 写代码做的。插画用 FLUX.2 klein 4B，朗诵用 VoxCPM2，都在本机跑。
 
 代码公开：https://github.com/gozhiyuan/playful-echoes-of-tang
 

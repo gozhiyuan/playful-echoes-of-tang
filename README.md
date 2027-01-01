@@ -50,7 +50,7 @@
 
 ## 怎么做出来的
 
-这个游戏由 [Claude Code](https://claude.com/claude-code) 写成：引擎、剧本、场景、玩法、界面、配乐、短片、成书和测试。人负责提需求、试玩、挑毛病、拿主意。
+这个游戏由 [Claude Code](https://claude.com/claude-code) 写成：引擎、剧本、场景、玩法、界面、配乐、短片、成书、测试，以及出图、配音、处理模型用的全部工具脚本。人负责提需求、试玩、挑毛病、拿主意。人物的脸和头发另有帮手，见下。
 
 | | |
 |---|---|
@@ -64,11 +64,17 @@
 
 <sub>由本机运行日志统计，截至 2027-01-01。“实际在工作”指相邻两条日志间隔不到 15 分钟的时间之和。</sub>
 
-用到的其他工具：
+### 三维模型，一共多少，谁做的
 
-- **三维人物**：一部分人物的建模和精修（脸、头发、表情、几段走路）借助 **Codex Astra 6.3**，绑骨、动作、表演和游戏内整合在本项目完成。游戏切片也请它审过几轮。
-- **插画**：FLUX.2 klein 4B，本机生成。
-- **朗诵与旁白**：VoxCPM2，本机合成，不模仿任何真人。
+| | 数量 | 怎么来的 |
+|---|---|---|
+| 人物 | 109 个，每个另有一份手机用的轻模型 | 身体和衣料的底子来自 Silk 3.2 模型包；Claude Code 照立绘重做脸、头发、衣色和表情并装进游戏；**Codex Astra 6.3** 再把 109 个逐一精修；Claude Code 验收、修口型、做手机版 |
+| 动物 | 11 个：马四匹，猫、驴、鹿、鹤、鸦、猴、虎 | Claude Code 写代码雕出来。老虎弹瑟的样子由 Astra 改 |
+| 人物动作 | 109 段 | Claude Code 写代码做；其中 8 段走路由 Astra 做 |
+| 道具 | 模型文件 21 个，另有 215 种直接用代码拼 | Claude Code |
+| 场景 | 17 处，多数有两三个年代的样子 | Claude Code 写代码搭，没有用现成的场景包 |
+
+生成素材时用到的模型，都由 Claude Code 写脚本在本机跑：插画用 FLUX.2 klein 4B，朗诵与旁白用 VoxCPM2（不模仿任何真人）。有三条音效由 Astra 提供。游戏切片也请 Astra 审过几轮。
 
 游戏运行时不调用任何模型，也没有后端。
 
@@ -92,7 +98,28 @@ node tools/new_encounter.mjs liangzhou 王翰 凉州词 --scene gorge --place yo
 npm run dev      # 在舆图上点开，已经能从头走到尾
 ```
 
-生成的是骨架，故事要你来写。提示词、剧本写法、史实核对单都在 **[docs/EXTEND.md](docs/EXTEND.md)**。想做宋词、三国，或者任何一本书，照 [docs/NEW_BOOK.md](docs/NEW_BOOK.md) 来。
+生成的是骨架，故事要你来写。提示词、剧本写法、史实核对单都在 **[docs/EXTEND.md](docs/EXTEND.md)**。
+
+## 做你自己的历史穿越游戏
+
+做这个游戏的整套流程，写成了一份给 Claude 用的 skill：[history-time-travel-game](.claude/skills/history-time-travel-game/SKILL.md)。从立意、查史料、写剧本，到美术、配音、测试、审片、上线，分九步，每一步都写明怎样才算过关，也写进了我们返工换来的教训。换个朝代可以，换成文艺复兴的佛罗伦萨也可以。
+
+在 Claude Code 里打开这个仓库，直接说想去哪儿：
+
+> 用 history-time-travel-game，帮我做一个穿越到 1504 年佛罗伦萨的游戏，先做一段十分钟能玩的。
+
+想在别的项目里也能用，把 `.claude/skills/history-time-travel-game` 整个文件夹复制到 `~/.claude/skills/`。
+
+不用 Claude 也能开始。一条命令生成一本三章、两个结局、能走通的小书，再把占位的文字换成你的：
+
+```bash
+node tools/new_book.mjs florence --title 未完成的人 --en "The Unfinished" --craft 湿壁画修复师 \
+     --relic 一页素描 --era "1504 年 · 春" --place 佛罗伦萨 --host 列奥纳多 --now "2026 · 佛罗伦萨"
+node tools/check_book.mjs florence
+EOT_BOOK=florence npm run dev
+```
+
+文件怎么分、哪些地方还带着唐朝的样子，见 [docs/NEW_BOOK.md](docs/NEW_BOOK.md)。新游戏请放进自己的仓库，并换掉三维人物：它们不在授权里。
 
 ## 目录
 
@@ -101,6 +128,7 @@ src/engine/       与题材无关的引擎：绘画材质、世界、角色、�
 src/ui src/duel src/novel   界面、斗诗、成书
 src/books/tang/   这一本书的全部内容：剧本 .story、场景、玩法、诗影、人物、史料、舆图
   encounters/     外传，一个文件夹一篇
+.claude/skills/   做历史穿越游戏的 skill
 tools/            检查、自动试玩、影片渲染、建模、立绘、配乐脚本
 docs/             EXTEND 加诗人 · CONTRACT 接口 · SCENES 场景 · CINEMA 诗影 · BIBLE 设定 · V2 制作记录
 ```
@@ -137,6 +165,8 @@ You restore old manuscripts in present-day Xi'an. The scroll on your table is em
 
 It runs in the browser on desktop and mobile, and is currently in Chinese only. To run it yourself: `npm install && npm run dev`, then open http://localhost:5173 (WebGL2 required).
 
-**How it was made.** Written with [Claude Code](https://claude.com/claude-code). The first version, playable from prologue to all four endings, came from a single prompt in about two and a half hours. This version took about 40 messages from one person over five and a half days, with about 79 hours of actual agent work: one lead agent and 59 subagents, 19.6 million tokens written, and about 3.6 billion processed in total, 3.4 billion of them read from cache. Some of the 3D character modelling and retouching was done with Codex Astra 6.3. Illustrations use FLUX.2 klein 4B and voices use VoxCPM2, both run locally. The game itself calls no model and has no backend.
+**How it was made.** Written with [Claude Code](https://claude.com/claude-code). The first version, playable from prologue to all four endings, came from a single prompt in about two and a half hours. This version took about 40 messages from one person over five and a half days, with about 79 hours of actual agent work: one lead agent and 59 subagents, 19.6 million tokens written, and about 3.6 billion processed in total, 3.4 billion of them read from cache. Claude Code also wrote every tool script used for art, voices and models. The game has 109 human characters (each with a lighter phone version), 11 animals, 109 character animation clips, 21 prop models plus 215 props built in code, and 17 places. The human bodies start from the Silk 3.2 model pack; Claude Code rebuilt the faces, hair and expressions, and Codex Astra 6.3 then refined all 109, along with 8 walk cycles, the zither-playing tiger and three sound effects. The animals, props, places and remaining animation are Claude Code's. Illustrations use FLUX.2 klein 4B and voices use VoxCPM2, both run locally. The game itself calls no model and has no backend.
+
+**Make your own.** The whole process is packaged as a Claude skill, [history-time-travel-game](.claude/skills/history-time-travel-game/SKILL.md): nine steps from idea and research to release, for any dynasty, city or century. Open this repository in Claude Code and say where you want to go. `node tools/new_book.mjs` also generates a small playable book to start from; see [docs/NEW_BOOK.md](docs/NEW_BOOK.md). Use your own repository and your own character models.
 
 **Status and licence.** This is a public beta. Code is [MIT](LICENSE). Script, art, music and films are [CC BY 4.0](LICENSE-CONTENT.md): commercial use is fine with credit to Pango. The 3D character models may only be used as part of this game for now. Third-party sources are listed in [docs/V2/LICENSES.md](docs/V2/LICENSES.md). To report a bug or help out, see [CONTRIBUTING.md](CONTRIBUTING.md).
