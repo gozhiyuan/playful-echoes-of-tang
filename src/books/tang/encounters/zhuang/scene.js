@@ -5,8 +5,8 @@ import * as N from '../../../../engine/nature.js';
 import * as A from '../../../../engine/arch.js';
 import { onFlags, clamp, lerp, damp, wrap } from '../_kit.js';
 export const Y0 = 795, Y1 = 796;
-/** 门上那首诗占的地方（门关着的时候）：[左上, 右下]。手机上取景靠它，字不叫对话框压住 */
-export const VERSE = [[-.82, 2.13, .034], [-.13, .66, .034]];
+/** 门上那首诗占的地方（门关着的时候）：[左上, 右下, 一竖行几个字]。镜头靠它取景，字不叫对话框压住 */
+export const VERSE = [[-.82, 2.13, .034], [-.13, .66, .034], 7];
 export const LAY = { tree: [-2.2, -5.6], graft: [-1.02, 1.34, -5.3], seat: [.75, -4.5], tub: [-3.1, -3.3], coop: [6.6, -2.2], well: [7.2, -7.2], ma: [2.8, -8.8], stool: [-.75, -4.25], peek: [3.4, .62], hens: [4.4, -4.2], rows: [-7.8, -6.2] };
 const sm = N.smooth, H = (x, z) => .05 * N.fbm(x * .3, z * .3, 2) + 1.6 * sm(26, 70, Math.abs(z + 4)) * N.fbm(x * .02 + 3, z * .02, 2);
 const DAY = { sun: [.5, .72, .46], sunCol: '#fff0d4', shade: '#8f9db0', mist: '#e9e4d6', top: '#a9c3cf', low: '#efe6d3', fog: [38, 230, 7, .82], stars: 0, moon: 0, cloud: .45, ink: '#2b2622' };

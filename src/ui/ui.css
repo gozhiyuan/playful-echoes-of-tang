@@ -107,7 +107,7 @@ body{position:fixed;inset:0}
 .eot-talk.open[data-kind=say] .pt.on{opacity:1;transform:none}
 .eot-talk.open[data-kind=say] .pt.dim{filter:brightness(.55) saturate(.6);opacity:.8;transform:translateX(-14px)}
 .pt img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:0;transition:opacity .28s;mask:linear-gradient(#000 80%,rgba(0,0,0,.25) 97%,transparent)}
-.pt .in{opacity:1}.pt .gone{opacity:0!important}
+.pt .in{opacity:1}.pt .gone{opacity:0!important}.pt.paged{opacity:0!important}/* 镜头正对着一首诗，这张大像会盖住字：先收起来（engine/shots.js 的 page） */
 .glyph{position:absolute;left:0;right:0;bottom:calc(var(--bh)*.8);display:flex;flex-direction:column;align-items:center;font-family:var(--brush);font-size:clamp(76px,17vh,158px);line-height:.96;color:var(--ink);opacity:0;transition:opacity .4s;isolation:isolate}
 .glyph[data-n='3']{font-size:clamp(60px,14vh,128px)}.glyph[data-n='4']{font-size:clamp(50px,11.5vh,104px)}
 .glyph::before{content:'';position:absolute;inset:-22% -6%;z-index:-1;background:var(--tex-paper);mask:var(--tex-wash) center/100% 100% no-repeat}
@@ -454,7 +454,6 @@ body{position:fixed;inset:0}
  .eot-talk{--bh:262px;--tx:0px}
  .pt{height:min(56vh,520px);width:72vw;bottom:calc(var(--bh)*.52 + var(--sab))}.pl{left:-4vw}.pr{right:-4vw}.pt img{mask:linear-gradient(#000 72%,transparent 96%)}.glyph{bottom:22%}
  .band{height:calc(var(--bh) + var(--sab))}.eot-talk.open.choosing[data-kind=say] .pt.on{transform:translateY(calc(-1*var(--ol,0px)))}.eot-talk.open.choosing.crowd[data-kind=say] .pt.on{opacity:0}
- .eot-talk.open.paged[data-kind=say] .pt.on{opacity:0}/* 镜头正对着一首诗：大像会盖住前两行，先收起来 */
  .name{left:20px;bottom:calc(var(--bh) - 54px + var(--sab));font-size:21px}.rt .name{left:auto;right:20px}
  .txt{font-size:20px;line-height:1.72}[data-kind=say] .txt,.rt[data-kind=say] .txt{left:24px;right:24px;height:auto;max-width:none;top:auto;bottom:auto;top:calc(100% - var(--bh) + 60px - var(--sab));display:block}
  .eot-talk[data-kind=say] .next,.eot-talk.me[data-kind=say]:not(.rt) .next{right:auto}[data-kind=say] .txt,.rt[data-kind=say] .txt{left:26px!important;right:30px!important}
