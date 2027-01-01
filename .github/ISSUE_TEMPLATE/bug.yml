@@ -1,0 +1,23 @@
+name: 游戏出错 · Bug
+description: 卡住、黑屏、按键没反应、画面或声音不对
+title: "[bug] "
+labels: [bug]
+body:
+  - type: input
+    id: where
+    attributes: { label: "在哪里 · Where", description: "哪一章、哪个地方、在和谁说话", placeholder: "第二章 长安，西市灯谜摊前" }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: "发生了什么 · What happened", description: "你做了什么，看到了什么，本来以为会怎样" }
+    validations: { required: true }
+  - type: input
+    id: device
+    attributes: { label: "设备和浏览器 · Device and browser", placeholder: "iPhone 15，Safari" }
+    validations: { required: true }
+  - type: dropdown
+    id: again
+    attributes: { label: "再试一次还会这样吗 · Can you repeat it?", options: ["每次都会 Always", "有时会 Sometimes", "只有一次 Once", "没再试 Not tried"] }
+  - type: textarea
+    id: shot
+    attributes: { label: "截图或录像 · Screenshot or video", description: "直接拖进来。请先看看里面有没有你不想公开的东西。" }

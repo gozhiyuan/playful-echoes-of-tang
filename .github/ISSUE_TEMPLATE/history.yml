@@ -1,0 +1,17 @@
+name: 史实或诗句有误 · Historical or text error
+description: 诗句、年代、人物、典故、翻译
+title: "[史实] "
+labels: [history]
+body:
+  - type: input
+    id: where
+    attributes: { label: "在哪里 · Where", placeholder: "典故页“金龟换酒”" }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: "现在写的，和你认为对的 · What it says, and what it should say" }
+    validations: { required: true }
+  - type: textarea
+    id: source
+    attributes: { label: "出处 · Source", description: "书名、篇名、版本，或可靠的网址" }
+    validations: { required: true }

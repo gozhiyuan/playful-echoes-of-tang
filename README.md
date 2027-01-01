@@ -2,6 +2,8 @@
 
 **掉进一卷空白的唐代手卷，在诗还没写出来之前，先认识写诗的人。**
 
+`公测版 · Public beta`　玩到不对劲的地方，请[告诉我们](https://github.com/gozhiyuan/playful-echoes-of-tang/issues/new/choose)。
+
 [游戏主页](https://play.pango.page/zh/games/echoes-of-tang/) · [English](#in-english) · [这游戏是怎么做出来的](#怎么做出来的)
 
 ![上元夜的长安，满街灯笼](docs/img/changan.webp)
@@ -115,7 +117,11 @@ node tools/play_pack.cjs jiangxue --fast   # 自动把一篇外传从头玩到�
 
 诗文为公版，英译为本项目自撰。字体为 OFL，three.js 为 MIT，环境声和乐器采样为 CC0。每一类素材的来源和许可见 [docs/V2/LICENSES.md](docs/V2/LICENSES.md)，史料出处见 [docs/V2/SOURCES.md](docs/V2/SOURCES.md)。
 
-本项目自己的代码、剧本和美术暂未选定开源许可，目前保留所有权利。
+- **代码**：[MIT](LICENSE)。
+- **剧本、美术、音乐、短片**：[CC BY 4.0](LICENSE-CONTENT.md)，可以商用，必须署名 Pango。
+- **三维人物模型**：转授权条款还在确认，暂时只能随本游戏使用。
+
+想报错或者一起做，看 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## In English
 
@@ -133,4 +139,4 @@ It runs in the browser on desktop and mobile, and is currently in Chinese only. 
 
 **How it was made.** Written with [Claude Code](https://claude.com/claude-code). The first version, playable from prologue to all four endings, came from a single prompt in about two and a half hours. This version took about 40 messages from one person over five and a half days, with about 79 hours of actual agent work: one lead agent and 59 subagents, 19.6 million tokens written, and about 3.6 billion processed in total, 3.4 billion of them read from cache. Some of the 3D character modelling and retouching was done with Codex Astra 6.3. Illustrations use FLUX.2 klein 4B and voices use VoxCPM2, both run locally. The game itself calls no model and has no backend.
 
-The project's own code, script and art have no open-source licence yet; all rights reserved for now. Third-party sources are listed in [docs/V2/LICENSES.md](docs/V2/LICENSES.md).
+**Status and licence.** This is a public beta. Code is [MIT](LICENSE). Script, art, music and films are [CC BY 4.0](LICENSE-CONTENT.md): commercial use is fine with credit to Pango. The 3D character models may only be used as part of this game for now. Third-party sources are listed in [docs/V2/LICENSES.md](docs/V2/LICENSES.md). To report a bug or help out, see [CONTRIBUTING.md](CONTRIBUTING.md).

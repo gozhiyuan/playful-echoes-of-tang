@@ -1,0 +1,12 @@
+name: 建议 · Idea
+description: 想见哪位诗人，哪里不好玩，想多点什么
+title: "[建议] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes: { label: "你的想法 · Your idea" }
+    validations: { required: true }
+  - type: dropdown
+    id: make
+    attributes: { label: "你想自己动手做吗 · Would you like to build it?", options: ["想 Yes", "不了 No", "需要人带 With some help"] }
