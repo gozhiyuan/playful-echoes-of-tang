@@ -24,6 +24,9 @@ test('门上的诗一个字也不叫对话框、按钮压住；中途转屏、�
   { const A = w.actors.get('cuihu'), p = A.pos.clone(), v = A.g.visible, here = w.here; A.g.visible = true; w.here = () => true; A.pos.set(1, p.y, 2.5); const r = pick(375, 553, 56, 250); same('身后站着人，不许退 ' + r[0], s); A.pos.copy(p); A.g.visible = v; w.here = here; fits(...pick(390, 844, 56, 541)); }
   // 只有刘海变了也要重算
   { const sat = globalThis.getComputedStyle; let v = 0; globalThis.getComputedStyle = () => ({ getPropertyValue: () => `${v}px` }); try { g.ui.el ??= {}; g.camTo('door', 'near'); const b = size(390, 844); at(); v = 120; fits('刘海变高', at(), 120, b); } finally { if (sat) globalThis.getComputedStyle = sat; else delete globalThis.getComputedStyle; } }
+  // 离开这个镜头，视角归接手的人定：跟随 46、凝视 42、新机位照它自己写的
+  { const word = () => { setPage(w, shot('door write')[4], () => [60, 605]); }, out = { 跟随: [() => w.follow(), 46], 凝视: [() => { w.cam.mode = 'gaze'; w.cam.fov = 42; }, 42], 新机位: [() => shot('dusk two'), 40] };
+    for (const [n, go] of [['door near', () => g.camTo('door', 'near')], ['挑字', word]]) for (const [m, [leave1, fov]] of Object.entries(out)) for (const [W, H] of [[1440, 900], [390, 844]]) { size(W, H); go(); at(); leave1(); const sl = c.sl.clone(); w.updateCam(1 / 60, null, null); w.updateCam(1 / 60, null, null); if (c.fov !== fov || c.sl.distanceTo(sl) > 1e-6 || c.page) no.push(`${n} → ${m} ${W}x${H}：视角该是 ${fov}，却是 ${c.fov.toFixed(1)}${c.page ? '，还记着那首诗' : ''}`); } }
   ok(!no.length, no.join('\n')); // 换了别的镜头、离开这一场，大像都得放回来
-  size(390, 844); at(); ok(hid(g.ui.ptN), '手机上大像没收'); w.follow(); w.updateCam(1 / 60, null, null); equal(hid(g.ui.ptN), false, '换了镜头大像没放回来'); g.camTo('door', 'near'); at(); ok(hid(g.ui.ptN)); await leave(g); equal(hid(g.ui.ptN), false, '离开以后大像没放回来');
+  size(390, 844); g.camTo('door', 'near'); at(); ok(hid(g.ui.ptN), '手机上大像没收'); w.follow(); w.updateCam(1 / 60, null, null); equal(hid(g.ui.ptN), false, '换了镜头大像没放回来'); g.camTo('door', 'near'); at(); ok(hid(g.ui.ptN)); await leave(g); equal(hid(g.ui.ptN), false, '离开以后大像没放回来');
 });

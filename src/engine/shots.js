@@ -93,7 +93,7 @@ function veil(g, L = 0, R = 0) { const u = g?.ui; u?.ptP?.classList?.toggle('pag
 export function endPage(g) { veil(g); }
 /** 字不许叫对话框压住，每帧问一次，屏幕、刘海、框高变了才重算，每次都从原机位算起：拉开、挪，不够再往后退，还不行就照原机位。大像只有真盖住字才收 */
 export function page(g, w) {
-  const c = w.cam, P = c.mode === 'shot' && c.page; if (!P) { if (w._pg) { if (c.page === w._pg) plain(c, c.page); w._pg = null; veil(g); } return false; } const W = g?.root?.clientWidth, H = g?.root?.clientHeight, u = g?.ui; if (!(W > 0 && H > 0)) return false;
+  const c = w.cam, P = c.mode === 'shot' && c.page; if (!P) { c.page = null; /* 视角已经是跟随、凝视或新机位自己定的，不许再动 */ if (w._pg) { w._pg = null; veil(g); } return false; } const W = g?.root?.clientWidth, H = g?.root?.clientHeight, u = g?.ui; if (!(W > 0 && H > 0)) return false;
   const px = (v, d) => (typeof v === 'number' ? v : d), [a0, b0] = P.area?.() || [], sat = typeof getComputedStyle === 'function' && u.el ? parseFloat(getComputedStyle(u.el).getPropertyValue('--sat')) || 0 : 0, a = Math.max(H * .055, sat, px(a0, 0)), b = px(b0, px(u?.bandEl?.offsetTop, H - (W < H * .8 ? 256 : H <= 500 ? 142 : clamp(168, 250, H * .27) - 6)));
   const at = (e) => (e && e.offsetWidth > 0 ? [e.offsetLeft + e.offsetWidth * .03, e.offsetLeft + e.offsetWidth * .96, e.offsetTop] : null), L = at(u?.ptP), R = at(u?.ptN); if (R) R[0] -= 14; /* 画边上空着一条；听着的时候往左退 14 像素 */ const k = [W, H, a, b, L, R].join(); if (k === P.k) return true; P.k = k; w._pg = P;
   const A = W / H, Q = corners(P.box), X = (x) => 2 * x / W - 1, safe = [-.92, .92, 1 - 2 * (b - 8) / H, 1 - 2 * (a + 8) / H], room = L && R && !P.area ? [Math.max(-.92, X(L[1] + 8)), Math.min(.92, X(R[0] - 8))] : null;
