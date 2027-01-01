@@ -13,12 +13,12 @@ Before browsing image libraries and museum collections, answer four questions:
 
 Build the interface from the answers. Best of all is **one object at the hero's hand** that can hold dialogue and choices and also matters to the mechanic.
 
-These only show how to reason; do not copy them:
+These only show how to reason. **Treat every row as used up**: if one happens to match the user's subject, think of another:
 
 | Subject | The interface could be | Type | The player takes away |
 |---|---|---|---|
 | Stone conservator × Florence | A conservation bench: dialogue like record cards clipped to a board, choices chalked on stone | Old-style roman, with titles like carved capitals | A conservation report |
-| Detective × Victorian London | A police file: dialogue on ruled statement paper, clues pinned and joined by thread | Newspaper headline faces with a typewriter face | The closed file, or one never handed in |
+| Bus driver × 1920s Berlin | Tram tickets and the line map: a choice is a punched hole, the map is the route travelled | Bold sans-serif from station signs | One long strip of punched tickets |
 | Nurse × ancient Rome | Wax tablets and stone walls: choices are scratched marks, time is a sundial's shadow | Inscriptional capitals with a clear text face | A roll of patients |
 | Sailor × the age of sail | A chart and logbook: each choice draws another leg of the course | Handwritten log with a printed face | A chart of their own voyage |
 | Tang or Song China | Not necessarily seals and brushes: ledgers, travel passes, playbills and porcelain also work | Chosen by use, not brush lettering by reflex | Think afresh each time |
@@ -37,7 +37,7 @@ Put all of these in the "Look and sound" section of the bible. Anything missing 
 - Colour: three to five, each with a known origin
 - Sound: what object makes the noise when the player taps, turns a page or decides?
 
-The same goes for the picture. Look at the era's own images first (fresco, woodblock print, daguerreotype, Persian miniature, mosaic), then settle line, light and composition. Do not carry over the last game's ink outlines and paper-grain filter.
+The same goes for the picture. Look at the era's own images first (fresco, woodblock print, daguerreotype, Persian miniature, mosaic), then settle line, light and composition. Do not carry over the last game's ink outlines and paper-grain filter. Draw people with respect: simplified styles such as silhouette, woodcut and cartoon easily turn into caricature, especially of faces from different peoples. Look at every one, and ask the critic too.
 
 ## Let the user choose
 

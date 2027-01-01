@@ -38,6 +38,8 @@ Any job will do. **Changing the job is not changing the costume**: it decides wh
 
 ## The character card
 
+The last column only shows how to fill the card and is used up too. If the user wants a detective, find another situation, verb, flaw and unfinished business.
+
 | Field | Question | Example: a detective |
 |---|---|---|
 | Job and situation | Why today, and why this person? | Close to retirement, with one case unsolved |

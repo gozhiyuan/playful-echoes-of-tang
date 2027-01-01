@@ -43,6 +43,8 @@ A suggestion; adjust it to the subject and budget.
 
 Without subagents, take the roles in turn in the same order. Put other work between writing the bible and criticising, so you can come back with a player's eyes.
 
+To estimate cost: including what the director wrote, Echoes of Tang averaged about 330,000 tokens written per helper. Sample helpers do less. Tokens read are extra and far more than those written.
+
 ## The brief
 
 Helpers cannot see the earlier conversation, so every brief must be complete:

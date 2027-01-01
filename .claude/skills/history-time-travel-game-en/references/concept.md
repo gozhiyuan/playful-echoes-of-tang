@@ -19,7 +19,7 @@ Both right-hand columns are taken. They only show how to fill the card. If the u
 ## Choosing an idea
 
 1. Look for the era's strangest fact, not its most famous one. A great person's small trouble beats their achievements: an unpaid bar bill, a broken sandal, an unfinished picture, one misspelt word.
-2. Produce three ideas that do not resemble each other, each on a card. Ideally several designers do this separately (`team.md`). **Cross out the one that came first**: in testing, two separate plans for the Song capital both chose a food-delivery rider at the night market, which means anyone would think of it. If it truly is best, it must still beat three less obvious ones. When the user chooses, say which you recommend and why.
+2. Produce at least three ideas that do not resemble each other, each on a card. Ideally several designers do this separately (`team.md`). Ideas one mind thinks up in a row resemble each other, so tell the user if that is how they were made. **Cross out the one that came first**: in testing, two separate plans for the Song capital both chose a food-delivery rider at the night market, which means anyone would think of it. If it truly is best, it must still beat the less obvious ones. When the user chooses, say which you recommend and why.
 3. Filter with these questions:
    - Can the hero's skill become play? If not, change the skill. If the user fixed the job, keep it and change the core verb; `characters.md` shows how jobs become play.
    - Can the core verb be used three times in fifteen minutes and mean something different each time?
@@ -41,7 +41,7 @@ Four pillars. Every feature must say which it supports: **beautiful, fun, cultur
 
 ## Do not make a reskin
 
-The Echoes of Tang column is used up, not a template. By default do **not** reuse: peeling a picture to see another year, teaching a small girl to read, meeting at one place decades apart, falling into a blank scroll, a grandmother's book, a guiding cat, a rice-paper-and-seal interface. Reuse one only if it means something entirely different here. Ask first, "How did people in this era remember something?" The core verb is usually in the answer.
+The Echoes of Tang column is used up, not a template. By default do **not** reuse: peeling a picture to see another year, teaching a small girl to read, meeting at one place decades apart, falling into a blank scroll, a grandmother's book, a guiding cat, a rice-paper-and-seal interface. Reuse one only if it means something entirely different here. What the player did returning years later is part of the essence and is fine; what is used up is the structure of meeting the same person decades apart at every stop. Ask first, "How did people in this era remember something?" The core verb is usually in the answer.
 
 ## Finding mechanics for a new subject
 

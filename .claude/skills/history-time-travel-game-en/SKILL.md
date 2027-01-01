@@ -39,7 +39,7 @@ If the user specified something, follow it. Otherwise decide, say what you decid
 
 ## Who does the work: how many agents, doing what
 
-You are the **director**: you set the direction, write the rules, brief, merge, play the game yourself and talk to the user. Scale the other roles to the project. If subagents are not available, play each role yourself in the same order.
+You are the **director**: you set the direction, write the rules, brief, merge, play the game yourself and talk to the user. Scale the other roles to the project. If subagents are not available, play each role yourself in the same order, and tell the user that the ideas were not independent and the critic was not an outsider.
 
 | Stage | Suggested | Who does what |
 |---|---|---|
@@ -68,7 +68,7 @@ Pass each step before going on, because every later step magnifies earlier fault
 | 8 Polish | Random automated play, real key presses, screenshots, outside review, fixes | No dead ends, nothing said but not shown, smooth on phones | `references/testing.md` |
 | 9 Release | Licence, presentation, deployment, public beta | You opened the live address and played it at desktop and phone size | `references/ship.md` |
 
-- If the user wants only a plan and no code, stop after steps 1–3. Deliver one Markdown file, with step 4 described in words and a page on how many agents you would use and for what. Give each rejected idea two sentences and the reason.
+- If the user wants only a plan and no code, stop after steps 1–3. Deliver one Markdown file, with step 4 described in words (if they want to see it, make a clickable interface mock-up) and a page on how many agents you would use and for what. Give each rejected idea two sentences and the reason. Until the user has approved the idea, fill in the concept, rules, people, core verb, chapters, endings, interface and staffing; keep the storyboard to what makes sense of it, and leave flag names, positions and the glossary for later.
 - If the user did not say how big, make the sample first. If the sample is not fun, the full game will not be.
 - If you are picking up unfinished work, read the bible, the progress file and the test results, then continue. Do not start over.
 - To see how this went in practice, mistakes included, read `references/process.md`.
@@ -79,7 +79,7 @@ Each of these was paid for with rework:
 
 - **Fun first, then teaching.** Players called the first version "an electronic textbook", because they only stood and listened. Start with a small, concrete trouble and hide the learning inside it.
 - **Show it, then say it.** Any action, object or sound that is mentioned must be there. "He hands you a cup of wine" means a cup really reaches your hand.
-- **Never invent a source or a quotation.** Quote exactly. If you cannot find it, mark it disputed and say where you looked. One error here costs the whole game its credibility.
+- **Never invent a source or a quotation.** Quote exactly. If you cannot find it, mark it unchecked and say where you looked. One error here costs the whole game its credibility.
 - **Consequences must be visible.** A tree has grown, or someone mentions what you did. That beats "Affection +5".
 - **Label fiction gracefully.** "Imagined for this story" or "the records are silent", not "we made this up".
 - **It is not finished until you have played it.** Passing checks only shows that nothing is broken. Look at the screenshots and press the keys.

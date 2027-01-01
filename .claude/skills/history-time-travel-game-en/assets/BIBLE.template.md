@@ -10,7 +10,7 @@ Core verb:
 What stays:
 Emotional question:
 The limit:
-Two rejected ideas, and why:
+Rejected ideas (at least two), and why; were they made separately or by one mind:
 
 ## World rules (seven at most)
 1. How they cross over and return:
