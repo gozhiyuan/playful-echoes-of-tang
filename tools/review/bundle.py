@@ -1,5 +1,5 @@
 # 把录好的镜次按章改名、抽查图、打成 zip：python tools/review/bundle.py 录像目录 输出目录
-import sys,os,json,shutil,zipfile,subprocess,hashlib
+import sys,os,json,zipfile
 D,O=sys.argv[1:3]
 N={'ch0_序章':{'11_Opening':'开场','42_First_Peel':'玩法_揭命纸'},'ch1_庐山':{'50_Duel':'玩法_斗诗','51_One_Drop':'玩法_盯住一滴水','08_Mobile_Gameplay':'手机_走路说话','21_Hut_Night':'剧情_草堂夜','64_End_Lushan':'章末'},
 'ch2_长安':{'52_Changan_Mobile':'手机_上元夜街上','53_Shadow_Play':'玩法_对影','18_Golden_Turtle':'剧情_金龟换酒','19_Lantern_Pole':'剧情_挂灯'},'ch3_辋川':{'54_Sit_Still':'玩法_静坐','16_Bridge_Farewell':'剧情_桥头送别'},
@@ -11,5 +11,16 @@ for ch,m in N.items():
     for i,t in m.items():
         f=f'{D}/{i}.mp4'
         if not os.path.exists(f):print('缺',ch,t);continue
-        j=json.load(open(f'{D}/{i}.json'));n=f'{ch}_{t}.mp4';shutil.copy(f,f'{O}/{n}');L.append(n);rows.append(f"| {n} | {j['secs']} 秒 | {j['shows']} |");j['errors'] and print('报错',n,j['errors'])
+        j=json.load(open(f'{D}/{i}.json'));n=f'{ch}_{t}.mp4';(os.path.exists(f'{O}/{n}') or os.link(f,f'{O}/{n}'));L.append(n);rows.append(f"| {n} | {j['secs']} 秒 | {j['shows']} |");j['errors'] and print('报错',n,j['errors'])
 open(f'{O}/列表.md','w').write('| 文件 | 长度 | 录了什么 |\n|---|---|---|\n'+'\n'.join(rows)+'\n');print(len(L),sum(os.path.getsize(f'{O}/{n}') for n in L)//10**6,'MB')
+# 按章分包，每包不超过 95 MB；说明和列表每包都放
+Z=[[]];T=0
+for n in L:
+    b=os.path.getsize(f'{O}/{n}')
+    if T+b>95e6:Z.append([]);T=0
+    Z[-1].append(n);T+=b
+for k,g in enumerate(Z,1):
+    with zipfile.ZipFile(f'{O}/Tang39-Clips{k}.zip','w',zipfile.ZIP_STORED) as z:
+        for n in g:z.write(f'{O}/{n}',n)
+        z.write(f'{O}/列表.md','列表.md');len(sys.argv)>3 and z.write(sys.argv[3],os.path.basename(sys.argv[3]))
+    print(k,g[0],'…',g[-1],os.path.getsize(f'{O}/Tang39-Clips{k}.zip')//10**6,'MB')

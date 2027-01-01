@@ -6,6 +6,7 @@
 //   achieve (id, 定义) / presence(文字)              商店的成就、好友栏
 //   tier    'mobile' | 'standard' | 'high' | 'cinema' 建议的画质档
 //   quit()  存在时标题页可以有“离开”
+import { handOver } from './save.js';
 const H = globalThis.__EOT_HOST__ || {};
 export const host = H, desktop = !!H.name;
 const mem = new Map(), web = {
@@ -22,9 +23,7 @@ export const setJSON = (k, v) => store.set(k, JSON.stringify(v));
 /** 把文件交到玩家手里 */
 export async function saveFile(name, blob, say = () => 0) {
   const r = await H.saveFile?.(name, blob); if (r !== undefined) return r;
-  const cl = window.claude?.use ? await Promise.race([window.claude.use('downloads'), new Promise((r) => setTimeout(r, 4000))]).catch(() => null) : null;
-  if (cl) { try { await cl.save({ filename: name, data: blob }); return true; } catch (e) { say('没有保存：' + (e?.message || '已取消')); return false; } }
-  const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); return true;
+  return handOver(name, blob, say);
 }
 
 /** 存档包：全部键值打成一份，网页版的进度可以整个搬进桌面版 */
