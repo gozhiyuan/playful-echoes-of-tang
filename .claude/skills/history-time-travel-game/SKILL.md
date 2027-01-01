@@ -1,6 +1,6 @@
 ---
 name: history-time-travel-game
-description: 做一款“穿越到某个历史年代、和真实历史人物做朋友”的网页剧情游戏，从一句想法做到能上线（立意、史料、样章、剧本、美术、三维、配音、结局、专属小说、测试、审片、发布）。用的是《梦回大唐》验证过的引擎和流程，适合宋朝、三国、敦煌等任何朝代，也适合国外题材，如文艺复兴的佛罗伦萨、古希腊、江户、维多利亚伦敦。Build a browser story RPG where the player travels into a historical era and befriends real people, reusing the Echoes of Tang engine. Use this whenever the user wants a history time-travel game, a new "book" or sequel in the Playful Books series, "像梦回大唐那样再做一个", "穿越到XX朝代的游戏", a Renaissance / ancient Rome / any-period educational adventure, or asks to plan, scaffold, write, test, or ship one, even if they only give a dynasty or a city and never say "skill".
+description: 做一款“穿越到某个历史年代、和真实历史人物做朋友”的网页剧情游戏，从一句想法做到能上线（立意、史料、样章、剧本、美术、三维、配音、结局、专属小说、测试、审片、发布）。用的是《梦回大唐》验证过的引擎和流程，适合宋朝、三国、敦煌等任何朝代，也适合国外题材，如文艺复兴的佛罗伦萨、古希腊、江户、维多利亚伦敦。现代主角可以自定：刑警侦探穿越去破案、医生去救人、记者去追真相，职业决定玩法和类型。Build a browser story RPG where the player travels into a historical era and befriends real people, reusing the Echoes of Tang engine. Use this whenever the user wants a history time-travel game, a new "book" or sequel in the Playful Books series, "像梦回大唐那样再做一个", "穿越到XX朝代的游戏", "现代警察穿越到古代破案", a Renaissance / ancient Rome / any-period educational adventure, or asks to plan, scaffold, write, test, or ship one, even if they only give a dynasty or a city and never say "skill".
 ---
 
 # 历史穿越游戏
@@ -11,7 +11,7 @@ description: 做一款“穿越到某个历史年代、和真实历史人物做�
 
 ## 先看清三件事
 
-1. **用户给了什么**：年代、地点、人物、语言、给谁玩、做多大。没说的自己定一个好的，说出来，继续做。只有会推翻整件事的才问，比如“讲谁的故事”。
+1. **用户给了什么**：年代、地点、**现代主角是谁**、历史人物、语言、给谁玩、做多大。主角的职业决定这是哪一类游戏：刑警是破案，医生是救人。用户指定了职业就照他的来，没指定就给几个不同职业的主意让他挑；怎么把职业变成玩法，见 `references/roles.md`。没说的自己定一个好的，说出来，继续做。只有会推翻整件事的才问，比如“讲谁的故事”。
 2. **现在在哪一步**：看有没有 `src/books/<id>/`、`docs/<id>/BIBLE.md`、测试结果。接着做，不要重来。
 3. **做多大**：用户没说时，默认先做一个 10 到 15 分钟的样章。整本是它的十倍以上，样章不好玩，整本也不会好玩。
 
@@ -27,7 +27,7 @@ description: 做一款“穿越到某个历史年代、和真实历史人物做�
 
 | 步 | 做什么 | 过关的样子 | 读 |
 |---|---|---|---|
-| 1 立意 | 一个主意、一个主角职业、一个核心动作、一个情感问题 | 一句话讲给外人听，对方会问“然后呢” | `references/process.md`、`references/concept.md` |
+| 1 立意 | 一个主意、一个主角职业、一个核心动作、一个情感问题 | 一句话讲给外人听，对方会问“然后呢” | `references/process.md`、`references/roles.md`、`references/concept.md` |
 | 2 史料 | 人物小传、年表、争议、每处出处 | 每条标了 史 / 疑 / 演，写得出书名或馆藏号 | `references/history-writing.md` |
 | 3 设定书 | 世界规则、画法、人物说话方式、章节表、结局条件 | 照 `assets/BIBLE.template.md` 填满，没有互相打架的地方 | 同上 |
 | 4 搭架子 | 起仓库，生成新书，原样跑通 | `check_book` 通过，浏览器里能走到结局 | 下面“搭架子” |
