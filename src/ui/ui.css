@@ -256,6 +256,9 @@ body{position:fixed;inset:0}
 .tm:hover b,.tm:focus-visible b{color:#f4ead4}.tm:hover small,.tm:focus-visible small{color:#cfc3a8}
 .eot-ui .tm:focus-visible{outline:none}
 .t-foot{position:absolute;left:calc(26px + var(--sal));bottom:calc(20px + var(--sab));font-size:14px;color:#f3ead5;opacity:.8;letter-spacing:.12em;text-shadow:0 0 6px rgba(18,15,13,.9),0 0 2px rgba(18,15,13,.8)}
+/* 左上角两条往外的小字：不跟主菜单抢，手指点得准（高 44） */
+.t-links{position:absolute;left:calc(14px + var(--sal));top:calc(8px + var(--sat));display:flex;gap:4px;opacity:0;transition:opacity .7s .9s,visibility .3s}.title.in .t-links{opacity:1}.asking .t-links{opacity:0!important;visibility:hidden;transition:none!important}
+.t-links a{display:flex;align-items:center;min-height:44px;padding:0 12px;font-size:14px;letter-spacing:.08em;color:var(--ink2);text-decoration:none;white-space:nowrap;text-shadow:0 0 6px rgba(240,232,212,.95),0 0 2px rgba(240,232,212,.9)}.t-links a:hover,.t-links a:focus-visible{text-decoration:underline;text-underline-offset:5px}
 .t-ask{position:absolute;right:calc(12vw + var(--sar));bottom:calc(8vh + var(--sab));text-align:right;opacity:0;visibility:hidden;transition:opacity .4s}
 .t-ask p{font-size:19px;margin-bottom:10px!important}
 .asking .t-ask{opacity:1;visibility:visible}.asking .t-menu{opacity:0!important;visibility:hidden;transition:none!important}

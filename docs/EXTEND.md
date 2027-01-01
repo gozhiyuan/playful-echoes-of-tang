@@ -218,7 +218,7 @@ export default {
 ```bash
 node tools/check_pack.mjs liangzhou                 # 几秒。“错”必须改，“注意”看着办
 npm run dev                                         # 另开一个窗口，一直开着
-npm i -D playwright && npx playwright install chromium   # 只需要一次
+npm ci && npx playwright install chromium   # 只需要一次
 node tools/play_pack.cjs liangzhou --fast            # 自动从头走到尾，核对主线存档没被动过
 node tools/play_pack.cjs liangzhou --fast --pick 1   # 第一个选择选第二项，再来一遍
 node tools/play_pack.cjs liangzhou --fast --also door,snore:lz_quiet   # 顺路去碰这几个点（冒号后面是要先立起来的旗标），藏着的东西也走一遍
