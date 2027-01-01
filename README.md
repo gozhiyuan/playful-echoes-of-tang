@@ -102,13 +102,19 @@ npm run dev      # 在舆图上点开，已经能从头走到尾
 
 ## 做你自己的历史穿越游戏
 
-做这个游戏的整套流程，写成了一份给 Claude 用的 skill：[history-time-travel-game](.claude/skills/history-time-travel-game/SKILL.md)。从立意、查史料、写剧本，到美术、配音、测试、审片、上线，分九步，每一步都写明怎样才算过关，也写进了我们返工换来的教训。我们[怎么做出这个游戏](.claude/skills/history-time-travel-game/references/process.md)也写在里面：三维的世界配二维的画，哪些地方用 2.5D，用了哪些工具，哪几步走错过。换个朝代可以，换成文艺复兴的佛罗伦萨也可以。现代主角和去见的人都由你定：刑警穿过去是破案，医生是救人；见的可以是名人，也可以是一条街上的普通人、虚构人物，或者你自己的曾祖母。
+做这个游戏的整套流程，写成了给 Claude 用的 skill，[中文版](.claude/skills/history-time-travel-game/SKILL.md)和[英文版](.claude/skills/history-time-travel-game-en/SKILL.md)各一份。它教的是**怎么做**，不是拿《梦回大唐》换皮：
+
+- **精髓**：现代人带着自己的本事过去，认识几个放不下的人，做过的事隔了年月会回来，史书写了的改不了。
+- **流程**：从立意、史料、样章到上线分九步，每一步写明怎样才算过关。
+- **分工**：几个 agent 设计、几个开发、谁来挑刺、分几波。《梦回大唐》用过的 59 个帮手、九波分工[都记在里面](.claude/skills/history-time-travel-game/references/team.md)，[走错过的几步](.claude/skills/history-time-travel-game/references/process.md)也是。
+
+引擎、画风、界面和玩法都由 agent 按题材自己定；这个仓库的引擎可以借，也可以不借。年代、主角和去见的人由你定：刑警穿过去是破案，医生是救人；见的可以是名人、一条街上的普通人、虚构人物，或者你自己的曾祖母。
 
 在 Claude Code 里打开这个仓库，直接说想去哪儿：
 
 > 用 history-time-travel-game，帮我做一个穿越到 1504 年佛罗伦萨的游戏，先做一段十分钟能玩的。
 
-想在别的项目里也能用，把 `.claude/skills/history-time-travel-game` 整个文件夹复制到 `~/.claude/skills/`。
+想在别的项目里也能用，把 `.claude/skills/history-time-travel-game` （英文版是 `history-time-travel-game-en`）整个文件夹复制到 `~/.claude/skills/`。
 
 不用 Claude 也能开始。一条命令生成一本三章、两个结局、能走通的小书，再把占位的文字换成你的：
 
@@ -167,6 +173,6 @@ It runs in the browser on desktop and mobile, and is currently in Chinese only: 
 
 **How it was made.** Written with [Claude Code](https://claude.com/claude-code). The first version, playable from prologue to all four endings, came from a single prompt in about two and a half hours. This version took about 40 messages from one person over five and a half days, with about 79 hours of actual agent work: one lead agent and 59 subagents, 19.6 million tokens written, and about 3.6 billion processed in total, 3.4 billion of them read from cache. Claude Code also wrote every tool script used for art, voices and models. The game has 109 human characters (each with a lighter phone version), 11 animals, 109 character animation clips, 21 prop models plus 215 props built in code, and 17 places. The human bodies start from the Silk 3.2 model pack; Claude Code rebuilt the faces, hair and expressions, and Codex Astra 6.3 then refined all 109, along with 8 walk cycles, the zither-playing tiger and three sound effects. The animals, props, places and remaining animation are Claude Code's. Illustrations use FLUX.2 klein 4B and voices use VoxCPM2, both run locally. The game itself calls no model and has no backend.
 
-**Make your own.** The whole process is packaged as a Claude skill, [history-time-travel-game](.claude/skills/history-time-travel-game/SKILL.md): nine steps from idea and research to release, for any dynasty, city or century, with any modern hero and anyone you want them to meet, famous, ordinary or invented: send a detective back and it becomes a mystery. Open this repository in Claude Code and say where you want to go. `node tools/new_book.mjs` also generates a small playable book to start from; see [docs/NEW_BOOK.md](docs/NEW_BOOK.md). Use your own repository and your own character models.
+**Make your own.** The whole process is packaged as a Claude skill, in [English](.claude/skills/history-time-travel-game-en/SKILL.md) and [Chinese](.claude/skills/history-time-travel-game/SKILL.md). It teaches how to make this kind of game rather than how to reskin this one: what to keep (a modern person brings their own skill, gets to know people, and sees what they did come back), nine steps from idea to release, and [how many agents to use in each wave](.claude/skills/history-time-travel-game-en/references/team.md), including who designs, who builds and who criticises. The agent chooses the engine, art, interface and mechanics to suit the subject. Any era, any modern hero, anyone they meet: send a detective back and it becomes a mystery. Borrowing this engine is optional; if you do, `node tools/new_book.mjs` generates a small playable book ([docs/NEW_BOOK.md](docs/NEW_BOOK.md)). Use your own repository and your own character models.
 
 **Status and licence.** This is a public beta. Code is [MIT](LICENSE). Script, art, music and films are [CC BY 4.0](LICENSE-CONTENT.md): commercial use is fine with credit to Pango. The 3D character models may only be used as part of this game for now. Third-party sources are listed in [docs/V2/LICENSES.md](docs/V2/LICENSES.md). To report a bug or help out, see [CONTRIBUTING.md](CONTRIBUTING.md).

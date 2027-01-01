@@ -1,6 +1,6 @@
 # 新的一本书
 
-引擎（`src/engine` `src/ui` `src/novel`）只认一个 `book` 对象。一本书就是 `src/books/<id>/` 一个文件夹。从立意到上线的整套做法写在 `.claude/skills/history-time-travel-game/`；这一页只讲文件。
+引擎（`src/engine` `src/ui` `src/novel`）只认一个 `book` 对象。一本书就是 `src/books/<id>/` 一个文件夹。从立意到上线的整套做法写在 `.claude/skills/history-time-travel-game/`；这一页只讲借用这个引擎时的文件。界面默认是《梦回大唐》的样子，新游戏要换成自己的。
 
 ```bash
 node tools/new_book.mjs <id> --title 书名 --en "English Title" --craft 职业 --relic 物件 --era 年代 --place 地点 --host 人物 --now 现代地点
