@@ -1,6 +1,6 @@
 # V2 进度（跨会话接力用：先读这页）
 
-分支 `v2`。`main` 是 V1，不动。设计见 DESIGN.md，片段见 SLICE.md，引擎约定见 ENGINE.md，出图见 ART.md，声音见 AUDIO.md。
+**2027-01-01：V2 已并入 `main`，以后在 `main` 上做。** V1 留在标签 `v1.0`，V2 首个正式版是 `v2.0`。上线走 Cloudflare（docs/DEPLOY.md），主页文案在 `pango-play` 仓库的 `catalog/games/echoes-of-tang/`，宣传文字在 docs/PROMO.md。设计见 DESIGN.md，片段见 SLICE.md，引擎约定见 ENGINE.md，出图见 ART.md，声音见 AUDIO.md。
 
 ## 现在在做：人物大换（2026-12-29 起，先读这段）
 身子用 Silk 3.2 素材包（有手指的 61 骨），脸用我们自己的大像。包里的脸、帽子、颜色和我们的定稿对不上，不直接用。
