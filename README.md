@@ -4,7 +4,7 @@
 
 `公测版 · Public beta`　玩到不对劲的地方，请[告诉我们](https://github.com/gozhiyuan/playful-echoes-of-tang/issues/new/choose)。
 
-[游戏主页](https://play.pango.page/zh/games/echoes-of-tang/) · [English](#in-english) · [这游戏是怎么做出来的](#怎么做出来的)
+**[现在就玩 · Play now](https://tang.pango.page)** · [游戏主页](https://play.pango.page/zh/games/echoes-of-tang/) · [English](#in-english) · [这游戏是怎么做出来的](#怎么做出来的)
 
 ![上元夜的长安，满街灯笼](docs/img/changan.webp)
 
@@ -163,7 +163,7 @@ You restore old manuscripts in present-day Xi'an. The scroll on your table is em
 - **Things to do, not just read.** Duel Li Bai in verse, haul a boat up the Three Gorges, run the rapids, carry the moon home in a bowl.
 - **Nine short poem films** with recitation and music, which you can export as video.
 
-It runs in the browser on desktop and mobile, and is currently in Chinese only. To run it yourself: `npm install && npm run dev`, then open http://localhost:5173 (WebGL2 required).
+It runs in the browser on desktop and mobile, and is currently in Chinese only: **[tang.pango.page](https://tang.pango.page)**. To run it yourself: `npm install && npm run dev`, then open http://localhost:5173 (WebGL2 required).
 
 **How it was made.** Written with [Claude Code](https://claude.com/claude-code). The first version, playable from prologue to all four endings, came from a single prompt in about two and a half hours. This version took about 40 messages from one person over five and a half days, with about 79 hours of actual agent work: one lead agent and 59 subagents, 19.6 million tokens written, and about 3.6 billion processed in total, 3.4 billion of them read from cache. Claude Code also wrote every tool script used for art, voices and models. The game has 109 human characters (each with a lighter phone version), 11 animals, 109 character animation clips, 21 prop models plus 215 props built in code, and 17 places. The human bodies start from the Silk 3.2 model pack; Claude Code rebuilt the faces, hair and expressions, and Codex Astra 6.3 then refined all 109, along with 8 walk cycles, the zither-playing tiger and three sound effects. The animals, props, places and remaining animation are Claude Code's. Illustrations use FLUX.2 klein 4B and voices use VoxCPM2, both run locally. The game itself calls no model and has no backend.
 
