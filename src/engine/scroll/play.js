@@ -61,7 +61,7 @@ export const cmds = {
   /** 屏幕上不放，只当一张插图记进成书 */ plate(g, a) { g.markMeta?.('cgs', a[0]); g.state.log.push({ t: 'illus', id: 'cg:' + a[0] }); },
   panel(g, a) { if (!g.world.scroll) return g.world.panel?.(a[0]); const p = g.world.def.panels.find((p) => p.id === a[0]); if (p) { g.pl.pos.x = a[1] === 'end' ? p.x[1] - 1.5 : p.x[0] + 1.5; g.pl.pos.y = g.world.heightAt(g.pl.pos.x); g.world.cam.snap = 1; g.catNear(); } },
   memo(g, a) { const id = a[a.length - 1], m = memoOf(g, id), s = g.state; s.memos ||= []; if (s.memos.includes(id)) return; s.memos.push(id); if (!m) { console.warn('memo?', id); return; } g.audio.tip('paint', .25, 1); const who = g.book.cast[m.who || a[0]]?.name || a[0]; g.ui.memo?.(who, m) ?? g.ui.toast(who + '会记得。'); },
-  road(g, a) { const s = g.state; s.roads ||= []; if (!s.roads.includes(a[0])) s.roads.push(a[0]); if (!roadOf(g, a[0])) console.warn('road?', a[0]); (g.meta.roads ||= []).includes(a[0]) || (g.meta.roads.push(a[0]), g.saveMeta()); },
+  road(g, a) { const s = g.state; s.roads ||= []; if (!s.roads.includes(a[0])) { s.roads.push(a[0]); g.fresh?.('roads', a[0]); } if (!roadOf(g, a[0])) console.warn('road?', a[0]); (g.meta.roads ||= []).includes(a[0]) || (g.meta.roads.push(a[0]), g.saveMeta()); },
   lead(g, a) { ink.lead(g, a[0]); }, // 外传的引子，见 engine/ink.js
   know(g, a) { (g.meta.knows ||= []).includes(a[0]) || (g.meta.knows.push(a[0]), g.saveMeta()); },
   hour(g, a) { const s = g.state; const more = g.settings.way === 'wander' ? 2 : 0; if (a[0] === 'set') s.hour = +a[1] + more; else s.hour = Math.max(0, (s.hour ?? 0) - +(a[0] || 1)); g.ui.hours?.(s.hour, g.chapter.hours + more); },

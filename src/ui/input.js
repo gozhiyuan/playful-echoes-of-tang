@@ -4,6 +4,7 @@
 //   on('interact'|'gaze'|'book'|'esc', cb)    gaze 回调参数为 true/false
 //   block(key)/unblock(key)  有任一 block 时 move/look/buttons 皆归零（对话、菜单由 UI 自动处理；斗诗等可自行调用）
 const typing = t => t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) && t.type !== 'range' && t.type !== 'button');
+const rolls = t => { for (; t?.matches && t !== document.body; t = t.parentElement) { if (t.matches('.eot-scroll,input,#duel')) return true; const s = getComputedStyle(t), on = v => v === 'auto' || v === 'scroll'; if ((on(s.overflowY) && t.scrollHeight > t.clientHeight + 1) || (on(s.overflowX) && t.scrollWidth > t.clientWidth + 1)) return true; } return false; };
 export class Input {
   constructor(ui, pad) {
     this.ui = ui; this.pad = pad; this._mv = { x: 0, y: 0 }; this._stick = { x: 0, y: 0 }; this._zero = { x: 0, y: 0 }; this.look = { dx: 0, dy: 0 }; this.pinch = 0; this.buttons = new Set(); this.blocks = new Set(); this.keys = new Set(); this.cbs = {}; this.sens = 1; this.touch = matchMedia('(pointer:coarse)').matches; this.ptr = new Map(); this.gazeOn = false;
@@ -12,7 +13,8 @@ export class Input {
     pad.addEventListener('wheel', e => { e.preventDefault(); if (!this.blocked) this.pinch -= Math.sign(e.deltaY) * Math.min(1, Math.abs(e.deltaY) / 100) * .5; }, { passive: false });
     // iOS：禁双击缩放、捏合缩放、回弹
     for (const n of ['gesturestart', 'gesturechange', 'dblclick']) document.addEventListener(n, e => e.preventDefault(), { passive: false });
-    document.addEventListener('touchmove', e => { if (!(e.target.closest && e.target.closest('.eot-scroll,input,#duel'))) e.cancelable && e.preventDefault(); }, { passive: false });
+    // 整页不许被手指拖动，真能滚的地方除外：看它滚不滚得动，不靠各处记得标 .eot-scroll（手卷就漏标过，在手机上从来拖不动）
+    let roll = null; document.addEventListener('touchstart', () => { roll = null; }, { passive: true }); document.addEventListener('touchmove', e => { if (!(roll ??= rolls(e.target))) e.cancelable && e.preventDefault(); }, { passive: false });
     addEventListener('pointerdown', e => { const t = e.pointerType !== 'mouse'; if (t !== this.touch) { this.touch = t; ui.el.classList.toggle('touch', t); } }, true);
   }
   get blocked() { return this.blocks.size > 0; }

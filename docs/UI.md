@@ -27,5 +27,6 @@ bus 事件（引擎发）：'state' 状态变化。UI 通过 `bus.game` 读取 s
 ```js
 {v:1, player:{name,body}, heart:{hao,qing,jing,shi废弃,qi}, bond:{libai,dufu,wangwei,xiaoman}, flags:{}, images:[id], poems:[id], codex:[id], items:{id:n}, cines:[id], endings:[id], myPoems:[{ch,title,lines:[4],with,score}], log:[{t:'novel'|'quote'|'illus'|'poem'|'chapter'|'choice',...}], chapter, scene, at:[x,z,yaw], node:null, playtime, met:[charId], settings:{...}, cats:n}
 ```
+`nw:{images:[],poems:[],people:[],mine:[],roads:[],last:栏名}`：行卷里新得、还没点进那一栏看过的。得东西时 `game.fresh(栏, 编号)`；点进那一栏就清（`ui.sawNew`）。典故用自己的账 `cx[id]`：`s` 栏目翻过了，`r` 这条读过了。旧存档没有 `nw`，当作都看过。
 endings/cines/images 图鉴另存一份跨周目的 meta（localStorage key `eot_meta`），存档 key `eot_save`。
 book 对象（src/books/tang/index.js 导出）：{title, cast:{id:{name,model,portrait,bond?:true,bio}}, cards:{id:{name,cat,mood,ch,hidden,desc}}, poems, codex:{id:{title,type:'史'|'演'|'疑',text,src}}, items:{id:{name,desc}}, chapters:[...], endings:{id:{title,text,hint}}, cinema:{id:{title}}}

@@ -198,7 +198,10 @@ export class UI {
   markRead(id) { const s = this.state; if (!s.codex?.includes(id)) return; const c = (s.cx ||= {})[id] ||= {}; if (!c.r) { c.r = 1; this.syncDot(); } }
   /** 舆图两个字边上那一点墨：听见了外传的引子，还没打开舆图看过 */
   inkDot() { const g = this.game; if (!g?.book || !g.has) return; const on = dot(g); this.mapBtn.classList.toggle('wet', on); this.mapBtn.setAttribute('aria-label', on ? '打开舆图，有一处墨还没干' : '打开舆图'); }
-  syncDot() { const n = this.state?.codex ? this.unread().length : 0; this.dotEl.textContent = n > 9 ? '9+' : n || ''; this.dotEl.classList.toggle('on', n > 0); }
+  /** 行卷各栏还没点进去看过的：{ 栏: [编号] }。点进那一栏就算看过（sawNew）；典故点进栏里算看过，一条条读没读另记在 cx[id].r */
+  news(s = this.state) { if (!s?.codex) return {}; const { last, ...n } = s.nw || {}; return { ...n, codex: this.unread(s).filter(id => !s.cx[id].s) }; }
+  sawNew(k, s = this.state) { if (k === 'codex') for (const id of this.news(s).codex || []) s.cx[id].s = 1; else if (s.nw) delete s.nw[k]; }
+  syncDot() { const n = Object.values(this.news()).reduce((a, L) => a + L.length, 0); this.dotEl.textContent = n > 9 ? '9+' : n || ''; this.dotEl.classList.toggle('on', n > 0); this.bookBtn.setAttribute('aria-label', n ? `打开行卷，有 ${n} 样新的` : '打开行卷'); }
   nameEntry() { return nameEntry(this); }
   chapterCard(o) { return chapterCard(this, o); }
   ending(o) { return endingPage(this, o); }

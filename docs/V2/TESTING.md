@@ -89,6 +89,9 @@ BASE=http://localhost:5203 npm run test:play    用已经开着的开发服务�
 `npm test -- half`：每一章、每篇外传都把场景真搭起来演几段，每段随便挑一处“拔电源”，照存档重新进场接着演。两次比：后面说的每一句、最后的状态、接上那一刻谁在场、站在哪、什么姿势、手里拿着什么、台上的道具、年代和天色。坏的、对不上的记录要当没有。
 多试几回：`SCENES=8 SEED=3 npm test -- half`；只试一处：`node tools/test/half.mjs ch5 8 3`。它不看画面，也不玩小游戏（输赢随机给）。
 
+## 手机上存长图
+`node tools/test/save.cjs http://localhost:5173/`（先开 `npm run dev`）：手指滑手卷、点“存成长图”、收起、进下一章，六种手机环境各走一遍（苹果、安卓、微信、嵌在别的应用里的三种）。不在 `npm test` 里，改了 `src/platform/save.js`、`src/ui/juan.js`、`src/ui/input.js` 就跑一次。苹果的系统分享在这里测不了，要真机。
+
 ## V1 的存档
 
 `fixtures/v1_book.json` 是拿第一版（标签 `v1.0`）自己的代码和剧本走出来的：主线每章一份，漫游中途三份，通关后一份。`npm test -- v1save` 把每一份读进全书 V2：章对得上，卡、诗、典故、影片、结局、物件一样不少，从那里接着走三遍都到得了结局，编得出书。V1 的站位在 V2 里没有意义，所以一律从那一章开头走，进场时说一句“这一章重新画过了……”。`VITE_ALL_V2=1 npm run test:build` 会在真包里一份一份点“续卷”。

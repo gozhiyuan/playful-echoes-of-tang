@@ -63,6 +63,7 @@
 @media (max-width:700px){.hm-face{left:8vw;height:40vh;width:60vw}}
 .juan{position:absolute;inset:0;z-index:60;background:#211d1a;opacity:0;transition:opacity .9s;pointer-events:auto;display:flex;flex-direction:column;justify-content:center;gap:2.4vh}.juan.in{opacity:1}.juan.out{opacity:0}
 .juan-v{overflow-x:auto;overflow-y:hidden;height:min(72vh,900px);cursor:grab;scrollbar-width:none;touch-action:pan-x;box-shadow:0 18px 60px #0009;clip-path:inset(0 0 0 100%);transition:clip-path 1.8s cubic-bezier(.3,.7,.2,1)}.juan.in .juan-v{clip-path:inset(0)}.juan-v:active{cursor:grabbing}.juan-v img{height:100%;width:auto;max-width:none;display:block;user-select:none}
+.juan.tall{gap:14px;padding:calc(6px + var(--sat)) 0 calc(14px + var(--sab));justify-content:flex-start}.juan.tall .juan-v{flex:1;min-height:0;height:auto;overflow:hidden auto;touch-action:pan-y;clip-path:inset(0 0 100% 0)}.juan.tall.in .juan-v{clip-path:inset(0)}.juan.tall .juan-v img{width:100%;height:auto;max-width:620px;margin:0 auto}
 .juan-f{display:flex;align-items:center;justify-content:center;gap:22px;color:#d9ccae}.juan-f small{opacity:.6}.juan-f .eot-plain{color:#e8dcc0}
 .eot-ui:has(.juan) :is(.toast,.toasts,.tips){display:none}
 .eot-ui:has(.juan) .tip{display:none}
