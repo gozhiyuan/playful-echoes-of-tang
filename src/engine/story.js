@@ -37,17 +37,21 @@ function compile(s) {
 export class Runner {
   constructor(host) { this.h = host; this.nodes = {}; this.busy = false; this.queue = null; }
   add(nodes) { Object.assign(this.nodes, nodes); }
-  async run(id) { if (this.busy) { this.queue = id; return; } this.busy = true; this.halted = false; try { let to = id; while (to) { this.h.enter?.(to); const n = this.nodes[to]; if (!n) { console.warn('missing node', to); break; } to = await this.exec(n); if (to === true || this.halted) break; } } catch (e) { if (e !== 'halt') console.error('story', id, e); } finally { this.busy = false; } const q = this.queue; this.queue = null; if (q) return this.run(q); }
+  /** n 走过的步数，t 一路上的岔口（选了第几个、进了哪个分支）。两样加上开头的节点，就说得清“演到哪儿了”（engine/mid.js 拿它存、拿它接）。
+   *  rp = { n, t } 时是在补演：话不说、岔口照 t 走，命令交给 h.redo；走到第 n 步叫 h.land，往下照常 */
+  async run(id) { if (this.busy) { this.queue = id; return; } this.busy = true; this.halted = false; this.n = 0; this.t = []; try { let to = id; while (to) { this.h.enter?.(to); const n = this.nodes[to]; if (!n) { console.warn('missing node', to); break; } to = await this.exec(n); if (to === true || this.halted) break; } } catch (e) { if (e !== 'halt') console.error('story', id, e); } finally { this.busy = false; } const q = this.queue; this.queue = null; if (q) return this.run(q); }
   halt() { this.halted = true; }
   /** 从眼下这一步到下一次换镜头，中间接着要说的话（机位得先知道旁边摆不摆大像） */
   coming() { const L = []; if (!this.busy || !this.at) return L; const [list, i] = this.at; for (let j = i; j < list.length; j++) { const s = list[j]; if (s.k === 'say') L.push(s); else if (s.k !== 'cmd' || j > i && ['cam', 'goto', 'mode', 'era', 'cg', 'call'].includes(s.c)) break; } return L; }
+  /** 岔口：f 算出走哪个；补演时照记下的来 */
+  async fork(f) { const k = this.rp ? this.rp.t[this.t.length] ?? -1 : await f(); this.t.push(k); return k; }
   async exec(list) {
-    for (let i = 0; i < list.length; i++) { const s = list[i]; if (this.halted) return true; this.at = [list, i];
-      if (s.k === 'say') await this.h.say(s);
+    for (let i = 0; i < list.length; i++) { const s = list[i]; if (this.halted) return true; this.at = [list, i]; this.n++; if (this.rp && this.n >= this.rp.n) { const m = this.rp; this.rp = null; await this.h.land?.(m); if (this.halted) return true; this.at = [list, i]; } if (!this.rp) this.h.mark?.(s);
+      if (s.k === 'say') await (this.rp ? this.h.redo(s) : this.h.say(s));
       else if (s.k === 'go') return s.to;
-      else if (s.k === 'if') { for (const b of s.br) if (expr(b.c, this.h.get)) { const r = await this.exec(b.body); if (r) return r; break; } }
-      else if (s.k === 'choice') { const av = s.ch.filter((c) => expr(c.iff, this.h.get)); if (!av.length) continue; const k = await this.h.choose(av.map((c) => ({ text: c.text, locked: !!c.need && !expr(c.need, this.h.get), lockText: c.needText, need: c.need }))); if (this.halted) return true; const c = av[k]; const r = await this.exec(c.body); if (r) return r; if (c.go) return c.go; }
-      else if (s.k === 'cmd') { if (s.c === 'call') { let to = s.a[0]; while (to && to !== true) { const n = this.nodes[to]; if (!n) { console.warn('missing call', to); break; } to = await this.exec(n); if (this.halted) return true; } } else { const r = await this.h.cmd(s.c, s.a, s.rest); if (r === 'halt') { this.halted = true; return true; } } }
+      else if (s.k === 'if') { const b = s.br[await this.fork(() => s.br.findIndex((b) => expr(b.c, this.h.get)))]; if (b) { const r = await this.exec(b.body); if (r) return r; } }
+      else if (s.k === 'choice') { const k = await this.fork(async () => { const av = s.ch.filter((c) => expr(c.iff, this.h.get)); if (!av.length) return -1; return s.ch.indexOf(av[await this.h.choose(av.map((c) => ({ text: c.text, locked: !!c.need && !expr(c.need, this.h.get), lockText: c.needText, need: c.need })))]); }); if (this.halted) return true; const c = s.ch[k]; if (!c) continue; const r = await this.exec(c.body); if (r) return r; if (c.go) return c.go; }
+      else if (s.k === 'cmd') { if (s.c === 'call') { let to = s.a[0]; while (to && to !== true) { const n = this.nodes[to]; if (!n) { console.warn('missing call', to); break; } to = await this.exec(n); if (this.halted) return true; } } else if (this.rp) await this.h.redo(s); else { const r = await this.h.cmd(s.c, s.a, s.rest); if (r === 'halt') { this.halted = true; return true; } } }
     } return undefined;
   }
 }

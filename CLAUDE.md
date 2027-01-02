@@ -36,6 +36,7 @@ node tools/new_book.mjs <id> …                  # 另起一本书；check_book
 src/main.js            入口
 src/engine/            与题材无关。改这里会影响整本书
   game.js              状态、章节、命令分发(command)、存档、explore/leaveExplore（外传的进出）
+  mid.js               话说到一半、外传走到一半的存档，和“续卷”时怎么接上
   story.js             .story 语法：parse / expr / Runner
   stage.js             演出命令：@act @goto @prop @fx @emote @ride @hold @look
   world.js             地形、点位(points)、寻路、镜头(shot/follow)、天气、上色(paint)
@@ -72,6 +73,7 @@ docs/                  README.md 是目录
 - **母题**：每首诗都有一个小谎（通常是没写玩家在场），写在诗的 `lie` 字段里。
 - 外传的卡、史料、诗、玩法 id 和要留下来的 flag 都以 `x_` 开头；其余 flag 随便起，离开就没了。
 - 旧存档必须能用：localStorage `eot_save` / `eot_meta`（v:1），字段只加不改。
+- 半段戏和外传里的进度另存在 `eot_mid` / `eot_side`（`src/engine/mid.js`），对不上存档或剧本就作废，退回 `eot_save`。加新的剧情命令时看一眼那里的 `redo`：台上看得见的要能补演，改状态的不用管。改完跑 `npm test -- half`。
 - 不用：eval / new Function、外链资源、alert/confirm/prompt、表情符号。资源一律 `A('…')`（`src/engine/asset.js`），不要手写 `assets/…`，正式版文件名带哈希。localStorage 包 try/catch。
 - 手机也要能玩：每个玩法都要支持摇杆和一个按钮；注册的 tick、监听、DOM 在 finally 里清干净。
 - 用了生僻字，跑一次 `python tools/fonts.py`（字体是按内容裁过的），否则会显示成别的字体。
